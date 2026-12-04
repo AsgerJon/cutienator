@@ -117,7 +117,8 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QLoggingRegistry *QLoggingRegistry::instance()
-    address = Rituals.call('ritual_ZN16QLoggingRegistry8instanceEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QLoggingRegistry8instanceEv')
     return QLoggingRegistry._cuteAt(address)
 
   @staticmethod
@@ -140,11 +141,10 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
     """
     #  void QLoggingRegistry::defaultCategoryFilter(QLoggingCategory
     #      *category)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QLoggingRegistry21defaultCategoryFilterEP16QLoggingCate'
-        'gory',
-        CuteMixin._addressOf(category),
-    )
+        'gory', CuteMixin._addressOf(category))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

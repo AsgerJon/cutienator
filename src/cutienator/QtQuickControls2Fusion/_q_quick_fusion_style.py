@@ -140,10 +140,9 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickFusionStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickFusionStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def lightShade() -> QColor:
@@ -159,7 +158,9 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::lightShade()
-    address = Rituals.call('ritual_ZN17QQuickFusionStyle10lightShadeEv')
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
+        'ritual_ZN17QQuickFusionStyle10lightShadeEv')
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -177,7 +178,8 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::darkShade()
-    address = Rituals.call('ritual_ZN17QQuickFusionStyle9darkShadeEv')
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionStyle9darkShadeEv')
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -195,7 +197,8 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::topShadow()
-    address = Rituals.call('ritual_ZN17QQuickFusionStyle9topShadowEv')
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionStyle9topShadowEv')
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -214,9 +217,9 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::innerContrastLine()
-    address = Rituals.call(
-        'ritual_ZN17QQuickFusionStyle17innerContrastLineEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
+        'ritual_ZN17QQuickFusionStyle17innerContrastLineEv')
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -229,7 +232,9 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickfusionstyle.html#isHighContrast
     """
     #  bool QQuickFusionStyle::isHighContrast()
-    return Rituals.call('ritual_ZN17QQuickFusionStyle14isHighContrastEv')
+    return Rituals.callFrom(
+        'QtQuickControls2Fusion',
+        'ritual_ZN17QQuickFusionStyle14isHighContrastEv')
 
   @staticmethod
   @overload(QQuickPalette)
@@ -254,10 +259,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::highlight(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle9highlightEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -286,10 +291,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::highlightedText(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle15highlightedTextEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -316,10 +321,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::outline(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle7outlineEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -348,10 +353,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::highlightedOutline(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle18highlightedOutlineEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -380,10 +385,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::tabFrameColor(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle13tabFrameColorEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -432,10 +437,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QQuickFusionStyle::buttonColor(QQuickPalette *palette, bool
     #      highlighted, bool down, bool hovered)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle11buttonColorEP13QQuickPalettebbb',
-        CuteMixin._addressOf(palette), highlighted, down, hovered,
-    )
+        CuteMixin._addressOf(palette), highlighted, down, hovered)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -479,10 +484,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QQuickFusionStyle::buttonOutline(QQuickPalette *palette, bool
     #      highlighted, bool enabled)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle13buttonOutlineEP13QQuickPalettebb',
-        CuteMixin._addressOf(palette), highlighted, enabled,
-    )
+        CuteMixin._addressOf(palette), highlighted, enabled)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -510,10 +515,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::gradientStart(const QColor &baseColor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle13gradientStartERK6QColor',
-        CuteMixin._valueOf(baseColor),
-    )
+        CuteMixin._valueOf(baseColor))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -541,10 +546,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::gradientStop(const QColor &baseColor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle12gradientStopERK6QColor',
-        CuteMixin._valueOf(baseColor),
-    )
+        CuteMixin._valueOf(baseColor))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -585,10 +590,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QQuickFusionStyle::mergedColors(const QColor &colorA, const
     #      QColor &colorB, int factor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle12mergedColorsERK6QColorS2_i',
-        CuteMixin._valueOf(colorA), CuteMixin._valueOf(colorB), factor,
-    )
+        CuteMixin._valueOf(colorA), CuteMixin._valueOf(colorB), factor)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -616,10 +621,10 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QQuickFusionStyle::grooveColor(QQuickPalette *palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionStyle11grooveColorEP13QQuickPalette',
-        CuteMixin._addressOf(palette),
-    )
+        CuteMixin._addressOf(palette))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -707,10 +712,9 @@ class QQuickFusionStyle(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFusionStyle::QQuickFusionStyle(QObject *parent)
-    self._noteCreation(QQuickFusionStyle, lambda: Rituals.call(
-        'ritual_ZN17QQuickFusionStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickFusionStyle, lambda: Rituals.callFrom(
+        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionStyleC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

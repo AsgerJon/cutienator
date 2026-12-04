@@ -147,9 +147,8 @@ class QAbstractLightForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractlightforeign.html#QAbstractLightForeign
     """
     #  QAbstractLightForeign::QAbstractLightForeign()
-    self._noteCreation(QAbstractLightForeign, lambda: Rituals.call(
-        'ritual_ZN21QAbstractLightForeignC1Ev',
-    ))
+    self._noteCreation(QAbstractLightForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QAbstractLightForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractLightForeign) -> None:
@@ -170,9 +169,9 @@ class QAbstractLightForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractLightForeign::QAbstractLightForeign(const
     #      QAbstractLightForeign &other)
-    self._noteCreation(QAbstractLightForeign, lambda: Rituals.call(
-        'ritual_ZN21QAbstractLightForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAbstractLightForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QAbstractLightForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

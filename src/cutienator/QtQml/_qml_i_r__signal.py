@@ -265,9 +265,8 @@ class Signal(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-signal.html#Signal
     """
     #  QmlIR::Signal::Signal()
-    self._noteCreation(Signal, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6SignalC1Ev',
-    ))
+    self._noteCreation(Signal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6SignalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Signal) -> None:
@@ -285,9 +284,8 @@ class Signal(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QmlIR::Signal::Signal(const QmlIR::Signal &other)
-    self._noteCreation(Signal, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6SignalC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Signal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6SignalC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

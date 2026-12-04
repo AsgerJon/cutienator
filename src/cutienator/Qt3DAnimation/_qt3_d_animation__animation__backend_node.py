@@ -239,11 +239,10 @@ class BackendNode(Qt3DCore.QBackendNode):
     """
     #  Qt3DAnimation::Animation::BackendNode::BackendNode(Qt3DCore::
     #      QBackendNode::Mode mode)
-    self._noteCreation(BackendNode, lambda: Rituals.call(
+    self._noteCreation(BackendNode, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation11BackendNodeC1EN8Qt3DCore12QBac'
-        'kendNode4ModeE',
-        mode.value,
-    ))
+        'kendNode4ModeE', mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

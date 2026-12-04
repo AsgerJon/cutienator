@@ -376,12 +376,11 @@ class QSvgFeBlend(QSvgFeFilterPrimitive):
     #  QSvgFeBlend::QSvgFeBlend(QSvgNode *parent, const QString &input, const
     #      QString &result, const QSvgRectF &rect, const QString &input2,
     #      Mode mode)
-    self._noteCreation(QSvgFeBlend, lambda: Rituals.call(
+    self._noteCreation(QSvgFeBlend, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN11QSvgFeBlendC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectFS4_NS_'
-        '4ModeE',
-        self._addressOf(parent), input, result, self._valueOf(rect), input2,
-        mode.value,
-    ))
+        '4ModeE', self._addressOf(parent), input, result,
+        self._valueOf(rect), input2, mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

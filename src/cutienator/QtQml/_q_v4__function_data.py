@@ -151,11 +151,11 @@ class FunctionData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::FunctionData::FunctionData(EngineBase *engine,
     #      ExecutableCompilationUnit *compilationUnit_)
-    self._noteCreation(FunctionData, lambda: Rituals.call(
+    self._noteCreation(FunctionData, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412FunctionDataC1EPNS_10EngineBaseEPNS_25ExecutableCom'
-        'pilationUnitE',
-        self._addressOf(engine), self._addressOf(compilationUnit_),
-    ))
+        'pilationUnitE', self._addressOf(engine),
+        self._addressOf(compilationUnit_)))
 
   @overload(THIS)
   def __init__(self, other: FunctionData) -> None:
@@ -173,9 +173,9 @@ class FunctionData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::FunctionData::FunctionData(const QV4::FunctionData &other)
-    self._noteCreation(FunctionData, lambda: Rituals.call(
-        'ritual_ZN3QV412FunctionDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(FunctionData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412FunctionDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

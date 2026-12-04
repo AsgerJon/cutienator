@@ -190,9 +190,8 @@ class QPauseAnimationJob(QAbstractAnimationJob):
       Passed on as it is. May be left out, as in Qt: it is then 250.
     """
     #  QPauseAnimationJob::QPauseAnimationJob(int duration)
-    self._noteCreation(QPauseAnimationJob, lambda: Rituals.call(
-        'ritual_ZN18QPauseAnimationJobC1Ei', duration,
-    ))
+    self._noteCreation(QPauseAnimationJob, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QPauseAnimationJobC1Ei', duration))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

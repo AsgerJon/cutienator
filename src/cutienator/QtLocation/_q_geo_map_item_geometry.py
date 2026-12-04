@@ -109,10 +109,10 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QGeoCoordinate> QGeoMapItemGeometry::path(const QGeoRectangle
     #      &rect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry4pathERK13QGeoRectangle',
-        CuteMixin._valueOf(rect),
-    )
+        CuteMixin._valueOf(rect))
     from ..QtPositioning import QGeoCoordinate
     return QList[QGeoCoordinate]._cuteOwning(address)
 
@@ -140,10 +140,10 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QGeoCoordinate> QGeoMapItemGeometry::perimeter(const
     #      QGeoRectangle &rect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry9perimeterERK13QGeoRectangle',
-        CuteMixin._valueOf(rect),
-    )
+        CuteMixin._valueOf(rect))
     from ..QtPositioning import QGeoCoordinate
     return QList[QGeoCoordinate]._cuteOwning(address)
 
@@ -173,11 +173,10 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QDoubleVector2D> QGeoMapItemGeometry::pathMercator(const
     #      QList<QGeoCoordinate> &p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry12pathMercatorERK5QListI14QGeoCoordi'
-        'nateE',
-        CuteMixin._valueOf(p),
-    )
+        'nateE', CuteMixin._valueOf(p))
     from ..QtPositioning import QDoubleVector2D
     return QList[QDoubleVector2D]._cuteOwning(address)
 
@@ -853,9 +852,8 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeomapitemgeometry.html#QGeoMapItemGeometry
     """
     #  QGeoMapItemGeometry::QGeoMapItemGeometry()
-    self._noteCreation(QGeoMapItemGeometry, lambda: Rituals.call(
-        'ritual_ZN19QGeoMapItemGeometryC1Ev',
-    ))
+    self._noteCreation(QGeoMapItemGeometry, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoMapItemGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

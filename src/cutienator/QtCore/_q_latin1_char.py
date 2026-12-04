@@ -184,10 +184,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __eq__(self, rhs: str) -> bool:
@@ -204,10 +203,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator==(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -234,10 +232,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ne__(self, rhs: str) -> bool:
@@ -254,10 +251,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator!=(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -284,10 +280,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZltRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __lt__(self, rhs: str) -> bool:
@@ -304,10 +299,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator<(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZltRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -334,10 +328,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __gt__(self, rhs: str) -> bool:
@@ -354,10 +347,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator>(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -384,10 +376,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<=(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZleRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __le__(self, rhs: str) -> bool:
@@ -404,10 +395,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator<=(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZleRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -434,10 +424,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>=(const QLatin1Char &lhs, const QLatin1Char &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK11QLatin1CharS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK11QLatin1CharS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ge__(self, rhs: str) -> bool:
@@ -454,10 +443,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator>=(const QLatin1Char &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK11QLatin1CharRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK11QLatin1CharRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -488,9 +476,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  QLatin1Char::QLatin1Char(char c)
-    self._noteCreation(QLatin1Char, lambda: Rituals.call(
-        'ritual_ZN11QLatin1CharC1Ec', c.encode('latin-1'),
-    ))
+    self._noteCreation(QLatin1Char, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QLatin1CharC1Ec', c.encode('latin-1')))
 
   @overload(THIS)
   def __init__(self, other: QLatin1Char) -> None:
@@ -508,9 +495,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLatin1Char::QLatin1Char(const QLatin1Char &other)
-    self._noteCreation(QLatin1Char, lambda: Rituals.call(
-        'ritual_ZN11QLatin1CharC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLatin1Char, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QLatin1CharC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

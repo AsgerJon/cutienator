@@ -257,9 +257,8 @@ class LayerFilterNode(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-layerfilternode.html
     """
     #  Qt3DRender::Render::LayerFilterNode::LayerFilterNode()
-    self._noteCreation(LayerFilterNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render15LayerFilterNodeC1Ev',
-    ))
+    self._noteCreation(LayerFilterNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15LayerFilterNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

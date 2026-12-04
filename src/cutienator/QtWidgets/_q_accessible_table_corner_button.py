@@ -422,10 +422,11 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
     """
     #  QAccessibleTableCornerButton::QAccessibleTableCornerButton(
     #      QAbstractItemView *view_)
-    self._noteCreation(QAccessibleTableCornerButton, lambda: Rituals.call(
-        'ritual_ZN28QAccessibleTableCornerButtonC1EP17QAbstractItemView',
-        self._addressOf(view_),
-    ))
+    self._noteCreation(
+        QAccessibleTableCornerButton, lambda: Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN28QAccessibleTableCornerButtonC1EP17QAbstractItemView',
+            self._addressOf(view_)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

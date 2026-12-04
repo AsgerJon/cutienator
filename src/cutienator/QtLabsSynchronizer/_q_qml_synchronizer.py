@@ -132,10 +132,9 @@ class QQmlSynchronizer(QObject):
       The text Qt gave back.
     """
     #  QString QQmlSynchronizer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlSynchronizer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsSynchronizer', 'ritual_ZN16QQmlSynchronizer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,10 +410,9 @@ class QQmlSynchronizer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlSynchronizer::QQmlSynchronizer(QObject *parent)
-    self._noteCreation(QQmlSynchronizer, lambda: Rituals.call(
-        'ritual_ZN16QQmlSynchronizerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlSynchronizer, lambda: Rituals.callFrom(
+        'QtLabsSynchronizer', 'ritual_ZN16QQmlSynchronizerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,9 @@ class ScatterChartItem(XYChart):
       The text Qt gave back.
     """
     #  QString ScatterChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16ScatterChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16ScatterChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,10 +678,10 @@ class ScatterChartItem(XYChart):
     """
     #  ScatterChartItem::ScatterChartItem(QScatterSeries *series,
     #      QGraphicsItem *item)
-    self._noteCreation(ScatterChartItem, lambda: Rituals.call(
+    self._noteCreation(ScatterChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16ScatterChartItemC1EP14QScatterSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

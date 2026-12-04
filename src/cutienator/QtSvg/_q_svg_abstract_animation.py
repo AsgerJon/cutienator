@@ -505,9 +505,8 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgabstractanimation.html#QSvgAbstractAnimation
     """
     #  QSvgAbstractAnimation::QSvgAbstractAnimation()
-    self._noteCreation(QSvgAbstractAnimation, lambda: Rituals.call(
-        'ritual_ZN21QSvgAbstractAnimationC1Ev',
-    ))
+    self._noteCreation(QSvgAbstractAnimation, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN21QSvgAbstractAnimationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

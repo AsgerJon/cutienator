@@ -91,10 +91,9 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QPlatformIntegrationFactory::keys(const QString
     #      &platformPluginPath)
-    address = Rituals.call(
-        'ritual_ZN27QPlatformIntegrationFactory4keysERK7QString',
-        platformPluginPath,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformIntegrationFactory4keysERK7QString',
+        platformPluginPath)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -144,12 +143,11 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QPlatformIntegration *QPlatformIntegrationFactory::create(const
     #      QString &name, const QStringList &args, int &argc, char **argv,
     #      const QString &platformPluginPath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QPlatformIntegrationFactory6createERK7QStringRK5QListIS'
-        '0_ERiPPcS2_',
-        name, CuteMixin._valueOf(args), *CuteMixin._startTextsOf(argv),
-        platformPluginPath,
-    )
+        '0_ERiPPcS2_', name, CuteMixin._valueOf(args),
+        *CuteMixin._startTextsOf(argv), platformPluginPath)
     from . import QPlatformIntegration
     return QPlatformIntegration._cuteAt(address)
 
@@ -217,9 +215,8 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformintegrationfactory.html
     """
     #  QPlatformIntegrationFactory::QPlatformIntegrationFactory()
-    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN27QPlatformIntegrationFactoryC1Ev',
-    ))
+    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformIntegrationFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformIntegrationFactory) -> None:
@@ -240,10 +237,9 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformIntegrationFactory::QPlatformIntegrationFactory(const
     #      QPlatformIntegrationFactory &other)
-    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN27QPlatformIntegrationFactoryC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformIntegrationFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,10 +134,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QWaylandIviSurface::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QWaylandIviSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandIviSurface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -167,11 +166,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     """
     #  void QWaylandIviSurface::appendFunction(QQmlListProperty<QObject>
     #      *list, QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface14appendFunctionEP16QQmlListPropertyI'
-        '7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
-    )
+        '7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -194,11 +192,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QWaylandIviSurface::countFunction(QQmlListProperty<QObject>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface13countFunctionEP16QQmlListPropertyI7'
-        'QObjectE',
-        list,
-    )
+        'QObjectE', list)
 
   @staticmethod
   @overload(int, int)
@@ -231,11 +228,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QWaylandIviSurface::atFunction(QQmlListProperty<QObject>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface10atFunctionEP16QQmlListPropertyI7QOb'
-        'jectEx',
-        list, index,
-    )
+        'jectEx', list, index)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -260,11 +256,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     """
     #  void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface13clearFunctionEP16QQmlListPropertyI7'
-        'QObjectE',
-        list,
-    )
+        'QObjectE', list)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -281,7 +276,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandIviSurface::interface()
-    return Rituals.call('ritual_ZN18QWaylandIviSurface9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandIviSurface9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -298,7 +294,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandIviSurface::interfaceName()
-    address = Rituals.call('ritual_ZN18QWaylandIviSurface13interfaceNameEv')
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN18QWaylandIviSurface13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -317,7 +315,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QWaylandSurfaceRole *QWaylandIviSurface::role()
-    address = Rituals.call('ritual_ZN18QWaylandIviSurface4roleEv')
+    address = Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandIviSurface4roleEv')
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
@@ -348,10 +347,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandIviSurface *QWaylandIviSurface::fromResource(::wl_resource
     #      *resource)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface12fromResourceEP11wl_resource',
-        resource,
-    )
+        resource)
     return QWaylandIviSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,9 +510,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandivisurface.html#QWaylandIviSurface
     """
     #  QWaylandIviSurface::QWaylandIviSurface()
-    self._noteCreation(QWaylandIviSurface, lambda: Rituals.call(
-        'ritual_ZN18QWaylandIviSurfaceC1Ev',
-    ))
+    self._noteCreation(QWaylandIviSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandIviSurfaceC1Ev'))
 
   @overload(QWaylandIviApplication, QWaylandSurface, int, QWaylandResource)
   @overload(QWaylandIviApplication, NoneType, int, QWaylandResource)
@@ -556,12 +554,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     #  QWaylandIviSurface::QWaylandIviSurface(QWaylandIviApplication
     #      *application, QWaylandSurface *surface, uint iviId, const
     #      QWaylandResource &resource)
-    self._noteCreation(QWaylandIviSurface, lambda: Rituals.call(
+    self._noteCreation(QWaylandIviSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurfaceC1EP22QWaylandIviApplicationP15QWayla'
-        'ndSurfacejRK16QWaylandResource',
-        self._addressOf(application), self._addressOf(surface), iviId,
-        self._valueOf(resource),
-    ))
+        'ndSurfacejRK16QWaylandResource', self._addressOf(application),
+        self._addressOf(surface), iviId, self._valueOf(resource)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

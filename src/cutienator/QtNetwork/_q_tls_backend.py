@@ -172,10 +172,9 @@ class QTlsBackend(QObject):
       The text Qt gave back.
     """
     #  QString QTlsBackend::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QTlsBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def availableBackendNames() -> QStringList:
@@ -192,7 +191,8 @@ class QTlsBackend(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QString> QTlsBackend::availableBackendNames()
-    address = Rituals.call('ritual_ZN11QTlsBackend21availableBackendNamesEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend21availableBackendNamesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -210,7 +210,8 @@ class QTlsBackend(QObject):
       The text Qt gave back.
     """
     #  QString QTlsBackend::defaultBackendName()
-    return Rituals.call('ritual_ZN11QTlsBackend18defaultBackendNameEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend18defaultBackendNameEv')
 
   @staticmethod
   @overload(str)
@@ -235,9 +236,9 @@ class QTlsBackend(QObject):
       no object.
     """
     #  QTlsBackend *QTlsBackend::findBackend(const QString &backendName)
-    address = Rituals.call(
-        'ritual_ZN11QTlsBackend11findBackendERK7QString', backendName,
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend11findBackendERK7QString',
+        backendName)
     return QTlsBackend._cuteAt(address)
 
   @staticmethod
@@ -256,7 +257,8 @@ class QTlsBackend(QObject):
       no object.
     """
     #  QTlsBackend *QTlsBackend::activeOrAnyBackend()
-    address = Rituals.call('ritual_ZN11QTlsBackend18activeOrAnyBackendEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend18activeOrAnyBackendEv')
     return QTlsBackend._cuteAt(address)
 
   @staticmethod
@@ -285,11 +287,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::resetBackend(QSslKey &key, QTlsPrivate::TlsKey
     #      *keyBackend)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend12resetBackendER7QSslKeyPN11QTlsPrivate6TlsK'
-        'eyE',
-        CuteMixin._addressOf(key), CuteMixin._addressOf(keyBackend),
-    )
+        'eyE', CuteMixin._addressOf(key), CuteMixin._addressOf(keyBackend))
 
   @staticmethod
   @overload(QSslPreSharedKeyAuthenticator, bytes, int, int)
@@ -329,12 +330,11 @@ class QTlsBackend(QObject):
     #  void QTlsBackend::setupClientPskAuth(QSslPreSharedKeyAuthenticator
     #      *auth, const char *hint, int hintLength, unsigned int
     #      maxIdentityLen, unsigned int maxPskLen)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend18setupClientPskAuthEP29QSslPreSharedKeyAuth'
-        'enticatorPKcijj',
-        CuteMixin._addressOf(auth), hint, len(hint), maxIdentityLen,
-        maxPskLen,
-    )
+        'enticatorPKcijj', CuteMixin._addressOf(auth), hint, len(hint),
+        maxIdentityLen, maxPskLen)
 
   @staticmethod
   @overload(QSslPreSharedKeyAuthenticator, str, QByteArray, int)
@@ -376,12 +376,12 @@ class QTlsBackend(QObject):
     #  void QTlsBackend::setupServerPskAuth(QSslPreSharedKeyAuthenticator
     #      *auth, const char *identity, const QByteArray &identityHint,
     #      unsigned int maxPskLen)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend18setupServerPskAuthEP29QSslPreSharedKeyAuth'
-        'enticatorPKcRK10QByteArrayj',
-        CuteMixin._addressOf(auth), CuteMixin._bytesOf(identity),
-        CuteMixin._valueOf(identityHint), maxPskLen,
-    )
+        'enticatorPKcRK10QByteArrayj', CuteMixin._addressOf(auth),
+        CuteMixin._bytesOf(identity), CuteMixin._valueOf(identityHint),
+        maxPskLen)
 
   @staticmethod
   @overload(str, int, int)
@@ -416,10 +416,10 @@ class QTlsBackend(QObject):
     """
     #  QSslCipher QTlsBackend::createCiphersuite(const QString &description,
     #      int bits, int supportedBits)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend17createCiphersuiteERK7QStringii',
-        description, bits, supportedBits,
-    )
+        description, bits, supportedBits)
     from . import QSslCipher
     return QSslCipher._cuteOwning(address)
 
@@ -456,11 +456,10 @@ class QTlsBackend(QObject):
     """
     #  QSslCipher QTlsBackend::createCiphersuite(const QString &suiteName,
     #      QSsl::SslProtocol protocol, const QString &protocolString)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend17createCiphersuiteERK7QStringN4QSsl11SslPro'
-        'tocolES2_',
-        suiteName, protocol.value, protocolString,
-    )
+        'tocolES2_', suiteName, protocol.value, protocolString)
     from . import QSslCipher
     return QSslCipher._cuteOwning(address)
 
@@ -517,12 +516,11 @@ class QTlsBackend(QObject):
     #      QString &keyExchangeMethod, const QString &encryptionMethod, const
     #      QString &authenticationMethod, int bits, QSsl::SslProtocol
     #      protocol, const QString &protocolString)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend17createCiphersuiteERK7QStringS2_S2_S2_iN4QS'
-        'sl11SslProtocolES2_',
-        name, keyExchangeMethod, encryptionMethod, authenticationMethod,
-        bits, protocol.value, protocolString,
-    )
+        'sl11SslProtocolES2_', name, keyExchangeMethod, encryptionMethod,
+        authenticationMethod, bits, protocol.value, protocolString)
     from . import QSslCipher
     return QSslCipher._cuteOwning(address)
 
@@ -540,7 +538,8 @@ class QTlsBackend(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QTlsBackend::defaultCiphers()
-    address = Rituals.call('ritual_ZN11QTlsBackend14defaultCiphersEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend14defaultCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -559,7 +558,8 @@ class QTlsBackend(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QTlsBackend::defaultDtlsCiphers()
-    address = Rituals.call('ritual_ZN11QTlsBackend18defaultDtlsCiphersEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend18defaultDtlsCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -581,10 +581,10 @@ class QTlsBackend(QObject):
       an element does not fit.
     """
     #  void QTlsBackend::setDefaultCiphers(const QList<QSslCipher> &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend17setDefaultCiphersERK5QListI10QSslCipherE',
-        CuteMixin._valueOf(ciphers),
-    )
+        CuteMixin._valueOf(ciphers))
 
   @staticmethod
   @overload(QList[QSslCipher])
@@ -606,11 +606,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setDefaultDtlsCiphers(const QList<QSslCipher>
     #      &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend21setDefaultDtlsCiphersERK5QListI10QSslCiphe'
-        'rE',
-        CuteMixin._valueOf(ciphers),
-    )
+        'rE', CuteMixin._valueOf(ciphers))
 
   @staticmethod
   @overload(QList[QSslCipher])
@@ -632,11 +631,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setDefaultSupportedCiphers(const QList<QSslCipher>
     #      &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend26setDefaultSupportedCiphersERK5QListI10QSsl'
-        'CipherE',
-        CuteMixin._valueOf(ciphers),
-    )
+        'CipherE', CuteMixin._valueOf(ciphers))
 
   @staticmethod
   def resetDefaultEllipticCurves() -> None:
@@ -647,7 +645,8 @@ class QTlsBackend(QObject):
     https://doc.qt.io/qt-6/qtlsbackend.html#resetDefaultEllipticCurves
     """
     #  void QTlsBackend::resetDefaultEllipticCurves()
-    Rituals.call('ritual_ZN11QTlsBackend26resetDefaultEllipticCurvesEv')
+    Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackend26resetDefaultEllipticCurvesEv')
 
   @staticmethod
   @overload(QList[QSslCertificate])
@@ -669,11 +668,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setDefaultCaCertificates(const
     #      QList<QSslCertificate> &certs)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend24setDefaultCaCertificatesERK5QListI15QSslCe'
-        'rtificateE',
-        CuteMixin._valueOf(certs),
-    )
+        'rtificateE', CuteMixin._valueOf(certs))
 
   @staticmethod
   @overload(QSslConfiguration)
@@ -694,11 +692,10 @@ class QTlsBackend(QObject):
     """
     #  bool QTlsBackend::rootLoadingOnDemandAllowed(const QSslConfiguration
     #      &configuration)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend26rootLoadingOnDemandAllowedERK17QSslConfigu'
-        'ration',
-        CuteMixin._valueOf(configuration),
-    )
+        'ration', CuteMixin._valueOf(configuration))
 
   @staticmethod
   @overload(QSslConfiguration, QSslCertificate)
@@ -726,11 +723,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::storePeerCertificate(QSslConfiguration
     #      &configuration, const QSslCertificate &peerCert)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend20storePeerCertificateER17QSslConfigurationR'
-        'K15QSslCertificate',
-        CuteMixin._addressOf(configuration), CuteMixin._valueOf(peerCert),
-    )
+        'K15QSslCertificate', CuteMixin._addressOf(configuration),
+        CuteMixin._valueOf(peerCert))
 
   @staticmethod
   @overload(QSslSocketPrivate, QSslCertificate)
@@ -759,11 +756,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::storePeerCertificate(QSslSocketPrivate *d, const
     #      QSslCertificate &peerCert)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend20storePeerCertificateEP17QSslSocketPrivateR'
-        'K15QSslCertificate',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(peerCert),
-    )
+        'K15QSslCertificate', CuteMixin._addressOf(d),
+        CuteMixin._valueOf(peerCert))
 
   @staticmethod
   @overload(QSslConfiguration, QList[QSslCertificate])
@@ -793,12 +790,12 @@ class QTlsBackend(QObject):
     #  void QTlsBackend::storePeerCertificateChain(QSslConfiguration
     #      &configuration, const QList<QSslCertificate>
     #      &peerCertificateChain)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend25storePeerCertificateChainER17QSslConfigura'
         'tionRK5QListI15QSslCertificateE',
         CuteMixin._addressOf(configuration),
-        CuteMixin._valueOf(peerCertificateChain),
-    )
+        CuteMixin._valueOf(peerCertificateChain))
 
   @staticmethod
   @overload(QSslSocketPrivate, QList[QSslCertificate])
@@ -828,11 +825,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::storePeerCertificateChain(QSslSocketPrivate *d,
     #      const QList<QSslCertificate> &peerChain)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend25storePeerCertificateChainEP17QSslSocketPri'
-        'vateRK5QListI15QSslCertificateE',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(peerChain),
-    )
+        'vateRK5QListI15QSslCertificateE', CuteMixin._addressOf(d),
+        CuteMixin._valueOf(peerChain))
 
   @staticmethod
   @overload(QSslConfiguration)
@@ -853,10 +850,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::clearPeerCertificates(QSslConfiguration
     #      &configuration)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend21clearPeerCertificatesER17QSslConfiguration',
-        CuteMixin._addressOf(configuration),
-    )
+        CuteMixin._addressOf(configuration))
 
   @staticmethod
   @overload(QSslSocketPrivate)
@@ -877,10 +874,10 @@ class QTlsBackend(QObject):
       object.
     """
     #  void QTlsBackend::clearPeerCertificates(QSslSocketPrivate *d)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend21clearPeerCertificatesEP17QSslSocketPrivate',
-        CuteMixin._addressOf(d),
-    )
+        CuteMixin._addressOf(d))
 
   @staticmethod
   @overload(QSslSocketPrivate, bool)
@@ -908,10 +905,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setPeerSessionShared(QSslSocketPrivate *d, bool
     #      shared)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend20setPeerSessionSharedEP17QSslSocketPrivateb',
-        CuteMixin._addressOf(d), shared,
-    )
+        CuteMixin._addressOf(d), shared)
 
   @staticmethod
   @overload(QSslSocketPrivate, QByteArray)
@@ -939,11 +936,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setSessionAsn1(QSslSocketPrivate *d, const
     #      QByteArray &asn1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend14setSessionAsn1EP17QSslSocketPrivateRK10QBy'
-        'teArray',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(asn1),
-    )
+        'teArray', CuteMixin._addressOf(d), CuteMixin._valueOf(asn1))
 
   @staticmethod
   @overload(QSslSocketPrivate, int)
@@ -971,11 +967,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setSessionLifetimeHint(QSslSocketPrivate *d, int
     #      hint)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend22setSessionLifetimeHintEP17QSslSocketPrivat'
-        'ei',
-        CuteMixin._addressOf(d), hint,
-    )
+        'ei', CuteMixin._addressOf(d), hint)
 
   @staticmethod
   @overload(
@@ -1004,11 +999,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setAlpnStatus(QSslSocketPrivate *d,
     #      AlpnNegotiationStatus st)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend13setAlpnStatusEP17QSslSocketPrivateN17QSslC'
         'onfiguration29NextProtocolNegotiationStatusE',
-        CuteMixin._addressOf(d), st.value,
-    )
+        CuteMixin._addressOf(d), st.value)
 
   @staticmethod
   @overload(QSslSocketPrivate, QByteArray)
@@ -1037,11 +1032,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setNegotiatedProtocol(QSslSocketPrivate *d, const
     #      QByteArray &protocol)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend21setNegotiatedProtocolEP17QSslSocketPrivate'
-        'RK10QByteArray',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(protocol),
-    )
+        'RK10QByteArray', CuteMixin._addressOf(d),
+        CuteMixin._valueOf(protocol))
 
   @staticmethod
   @overload(QSslSocketPrivate, QSslCertificate)
@@ -1069,11 +1064,11 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::addTrustedRoot(QSslSocketPrivate *d, const
     #      QSslCertificate &rootCert)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend14addTrustedRootEP17QSslSocketPrivateRK15QSs'
-        'lCertificate',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(rootCert),
-    )
+        'lCertificate', CuteMixin._addressOf(d),
+        CuteMixin._valueOf(rootCert))
 
   @staticmethod
   @overload(QSslSocketPrivate, QSslKey)
@@ -1098,11 +1093,10 @@ class QTlsBackend(QObject):
     """
     #  void QTlsBackend::setEphemeralKey(QSslSocketPrivate *d, const QSslKey
     #      &key)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsBackend15setEphemeralKeyEP17QSslSocketPrivateRK7QSs'
-        'lKey',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(key),
-    )
+        'lKey', CuteMixin._addressOf(d), CuteMixin._valueOf(key))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1858,9 +1852,8 @@ class QTlsBackend(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#QTlsBackend
     """
     #  QTlsBackend::QTlsBackend()
-    self._noteCreation(QTlsBackend, lambda: Rituals.call(
-        'ritual_ZN11QTlsBackendC1Ev',
-    ))
+    self._noteCreation(QTlsBackend, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsBackendC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

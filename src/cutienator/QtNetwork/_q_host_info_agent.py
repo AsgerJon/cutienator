@@ -101,9 +101,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
       A new cute QHostInfo around the copy Qt gave back. Python owns it.
     """
     #  QHostInfo QHostInfoAgent::lookup(const QString &hostName)
-    address = Rituals.call(
-        'ritual_ZN14QHostInfoAgent6lookupERK7QString', hostName,
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QHostInfoAgent6lookupERK7QString', hostName)
     from . import QHostInfo
     return QHostInfo._cuteOwning(address)
 
@@ -130,10 +129,10 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
       A new cute QHostInfo around the copy Qt gave back. Python owns it.
     """
     #  QHostInfo QHostInfoAgent::reverseLookup(const QHostAddress &address)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN14QHostInfoAgent13reverseLookupERK12QHostAddress',
-        CuteMixin._valueOf(address),
-    )
+        CuteMixin._valueOf(address))
     from . import QHostInfo
     return QHostInfo._cuteOwning(address)
 
@@ -199,9 +198,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhostinfoagent.html#QHostInfoAgent
     """
     #  QHostInfoAgent::QHostInfoAgent()
-    self._noteCreation(QHostInfoAgent, lambda: Rituals.call(
-        'ritual_ZN14QHostInfoAgentC1Ev',
-    ))
+    self._noteCreation(QHostInfoAgent, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QHostInfoAgentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHostInfoAgent) -> None:
@@ -219,9 +217,9 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHostInfoAgent::QHostInfoAgent(const QHostInfoAgent &other)
-    self._noteCreation(QHostInfoAgent, lambda: Rituals.call(
-        'ritual_ZN14QHostInfoAgentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHostInfoAgent, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QHostInfoAgentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

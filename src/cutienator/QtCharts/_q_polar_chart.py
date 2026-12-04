@@ -138,10 +138,9 @@ class QPolarChart(QChart):
       The text Qt gave back.
     """
     #  QString QPolarChart::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QPolarChart2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11QPolarChart2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QAbstractAxis)
@@ -173,10 +172,10 @@ class QPolarChart(QChart):
     """
     #  PolarOrientation QPolarChart::axisPolarOrientation(QAbstractAxis
     #      *axis)
-    return QPolarChart.PolarOrientation(Rituals.call(
+    return QPolarChart.PolarOrientation(Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN11QPolarChart20axisPolarOrientationEP13QAbstractAxis',
-        CuteMixin._addressOf(axis),
-    ))
+        CuteMixin._addressOf(axis)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,11 +310,10 @@ class QPolarChart(QChart):
     """
     #  QPolarChart::QPolarChart(QGraphicsItem *parent, Qt::WindowFlags
     #      wFlags)
-    self._noteCreation(QPolarChart, lambda: Rituals.call(
+    self._noteCreation(QPolarChart, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN11QPolarChartC1EP13QGraphicsItem6QFlagsIN2Qt10WindowTypeE'
-        'E',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        'E', self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

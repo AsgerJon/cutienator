@@ -144,10 +144,9 @@ class QRubberBand(QWidget):
       The text Qt gave back.
     """
     #  QString QRubberBand::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QRubberBand2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QRubberBand2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,10 +305,9 @@ class QRubberBand(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRubberBand::QRubberBand(Shape a0, QWidget *a1)
-    self._noteCreation(QRubberBand, lambda: Rituals.call(
-        'ritual_ZN11QRubberBandC1ENS_5ShapeEP7QWidget',
-        s.value, self._addressOf(p),
-    ))
+    self._noteCreation(QRubberBand, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QRubberBandC1ENS_5ShapeEP7QWidget', s.value,
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

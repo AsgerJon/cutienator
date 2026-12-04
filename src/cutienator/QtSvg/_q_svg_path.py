@@ -397,10 +397,9 @@ class QSvgPath(QSvgNode):
       Python's own.
     """
     #  QSvgPath::QSvgPath(QSvgNode *parent, const QPainterPath &qpath)
-    self._noteCreation(QSvgPath, lambda: Rituals.call(
-        'ritual_ZN8QSvgPathC1EP8QSvgNodeRK12QPainterPath',
-        self._addressOf(parent), self._valueOf(qpath),
-    ))
+    self._noteCreation(QSvgPath, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN8QSvgPathC1EP8QSvgNodeRK12QPainterPath',
+        self._addressOf(parent), self._valueOf(qpath)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

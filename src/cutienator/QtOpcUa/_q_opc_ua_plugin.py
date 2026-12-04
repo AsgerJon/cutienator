@@ -119,10 +119,9 @@ class QOpcUaPlugin(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaPlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QOpcUaPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN12QOpcUaPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,10 +214,9 @@ class QOpcUaPlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
-    self._noteCreation(QOpcUaPlugin, lambda: Rituals.call(
-        'ritual_ZN12QOpcUaPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpcUaPlugin, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN12QOpcUaPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

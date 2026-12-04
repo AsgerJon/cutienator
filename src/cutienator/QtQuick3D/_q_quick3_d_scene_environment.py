@@ -281,10 +281,9 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  QString QQuick3DSceneEnvironment::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuick3DSceneEnvironment2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DSceneEnvironment2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultAoDistance() -> float:
@@ -295,9 +294,9 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     https://doc.qt.io/qt-6/qquick3dsceneenvironment.html#defaultAoDistance
     """
     #  float QQuick3DSceneEnvironment::defaultAoDistance()
-    return Rituals.call(
-        'ritual_ZN24QQuick3DSceneEnvironment17defaultAoDistanceEv',
-    )
+    return Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN24QQuick3DSceneEnvironment17defaultAoDistanceEv')
 
   @staticmethod
   @overload(int, QQuick3DEffect)
@@ -329,11 +328,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  void QQuick3DSceneEnvironment::qmlAppendEffect(
     #      QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DSceneEnvironment15qmlAppendEffectEP16QQmlListPr'
-        'opertyI14QQuick3DEffectEPS1_',
-        list, CuteMixin._addressOf(effect),
-    )
+        'opertyI14QQuick3DEffectEPS1_', list, CuteMixin._addressOf(effect))
 
   @staticmethod
   @overload(int, int)
@@ -370,11 +368,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  QQuick3DEffect *QQuick3DSceneEnvironment::qmlEffectAt(
     #      QQmlListProperty<QQuick3DEffect> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DSceneEnvironment11qmlEffectAtEP16QQmlListProper'
-        'tyI14QQuick3DEffectEx',
-        list, index,
-    )
+        'tyI14QQuick3DEffectEx', list, index)
     from . import QQuick3DEffect
     return QQuick3DEffect._cuteAt(address)
 
@@ -399,11 +396,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  qsizetype QQuick3DSceneEnvironment::qmlEffectsCount(
     #      QQmlListProperty<QQuick3DEffect> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DSceneEnvironment15qmlEffectsCountEP16QQmlListPr'
-        'opertyI14QQuick3DEffectE',
-        list,
-    )
+        'opertyI14QQuick3DEffectE', list)
 
   @staticmethod
   @overload(int)
@@ -426,11 +422,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  void QQuick3DSceneEnvironment::qmlClearEffects(
     #      QQmlListProperty<QQuick3DEffect> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DSceneEnvironment15qmlClearEffectsEP16QQmlListPr'
-        'opertyI14QQuick3DEffectE',
-        list,
-    )
+        'opertyI14QQuick3DEffectE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2953,10 +2948,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     """
     #  QQuick3DSceneEnvironment::QQuick3DSceneEnvironment(QQuick3DObject
     #      *parent)
-    self._noteCreation(QQuick3DSceneEnvironment, lambda: Rituals.call(
+    self._noteCreation(QQuick3DSceneEnvironment, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DSceneEnvironmentC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

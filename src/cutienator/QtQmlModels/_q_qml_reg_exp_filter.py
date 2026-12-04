@@ -129,10 +129,9 @@ class QQmlRegExpFilter(QQmlRoleFilter):
       The text Qt gave back.
     """
     #  QString QQmlRegExpFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlRegExpFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlRegExpFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +296,9 @@ class QQmlRegExpFilter(QQmlRoleFilter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlRegExpFilter::QQmlRegExpFilter(QObject *parent)
-    self._noteCreation(QQmlRegExpFilter, lambda: Rituals.call(
-        'ritual_ZN16QQmlRegExpFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlRegExpFilter, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlRegExpFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

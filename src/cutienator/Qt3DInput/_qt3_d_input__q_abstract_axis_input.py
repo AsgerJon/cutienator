@@ -123,10 +123,9 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     """
     #  QString Qt3DInput::QAbstractAxisInput::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput18QAbstractAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QAbstractAxisInput2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,11 +281,11 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     """
     #  Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
     #      QAbstractAxisInputPrivate &dd, QNode *parent)
-    self._noteCreation(QAbstractAxisInput, lambda: Rituals.call(
+    self._noteCreation(QAbstractAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput18QAbstractAxisInputC1ERNS_25QAbstractAxisInput'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

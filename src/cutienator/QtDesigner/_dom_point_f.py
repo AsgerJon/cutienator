@@ -261,9 +261,8 @@ class DomPointF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dompointf.html#DomPointF
     """
     #  DomPointF::DomPointF()
-    self._noteCreation(DomPointF, lambda: Rituals.call(
-        'ritual_ZN9DomPointFC1Ev',
-    ))
+    self._noteCreation(DomPointF, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomPointFC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

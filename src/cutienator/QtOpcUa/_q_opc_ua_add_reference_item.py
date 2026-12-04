@@ -382,9 +382,8 @@ class QOpcUaAddReferenceItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaaddreferenceitem.html#QOpcUaAddReferenceItem
     """
     #  QOpcUaAddReferenceItem::QOpcUaAddReferenceItem()
-    self._noteCreation(QOpcUaAddReferenceItem, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaAddReferenceItemC1Ev',
-    ))
+    self._noteCreation(QOpcUaAddReferenceItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN22QOpcUaAddReferenceItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaAddReferenceItem) -> None:
@@ -405,9 +404,9 @@ class QOpcUaAddReferenceItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaAddReferenceItem::QOpcUaAddReferenceItem(const
     #      QOpcUaAddReferenceItem &other)
-    self._noteCreation(QOpcUaAddReferenceItem, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaAddReferenceItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaAddReferenceItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN22QOpcUaAddReferenceItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

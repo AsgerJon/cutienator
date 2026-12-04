@@ -170,10 +170,9 @@ class QWebEngineView(QWidget):
       The text Qt gave back.
     """
     #  QString QWebEngineView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWebEngineView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineWidgets', 'ritual_ZN14QWebEngineView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWebEnginePage)
@@ -200,10 +199,10 @@ class QWebEngineView(QWidget):
       no object.
     """
     #  QWebEngineView *QWebEngineView::forPage(const QWebEnginePage *page)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineView7forPageEPK14QWebEnginePage',
-        CuteMixin._addressOf(page),
-    )
+        CuteMixin._addressOf(page))
     return QWebEngineView._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,9 +659,9 @@ class QWebEngineView(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebEngineView::QWebEngineView(QWidget *parent)
-    self._noteCreation(QWebEngineView, lambda: Rituals.call(
-        'ritual_ZN14QWebEngineViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
+        'QtWebEngineWidgets', 'ritual_ZN14QWebEngineViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QWebEngineProfile)
   @overload(QWebEngineProfile, QWidget)
@@ -694,10 +693,10 @@ class QWebEngineView(QWidget):
     """
     #  QWebEngineView::QWebEngineView(QWebEngineProfile *profile, QWidget
     #      *parent)
-    self._noteCreation(QWebEngineView, lambda: Rituals.call(
+    self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
+        'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineViewC1EP17QWebEngineProfileP7QWidget',
-        self._addressOf(profile), self._addressOf(parent),
-    ))
+        self._addressOf(profile), self._addressOf(parent)))
 
   @overload(QWebEnginePage)
   @overload(QWebEnginePage, QWidget)
@@ -726,10 +725,10 @@ class QWebEngineView(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebEngineView::QWebEngineView(QWebEnginePage *page, QWidget *parent)
-    self._noteCreation(QWebEngineView, lambda: Rituals.call(
+    self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
+        'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineViewC1EP14QWebEnginePageP7QWidget',
-        self._addressOf(page), self._addressOf(parent),
-    ))
+        self._addressOf(page), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

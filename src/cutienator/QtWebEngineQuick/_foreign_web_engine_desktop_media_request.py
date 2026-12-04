@@ -137,9 +137,9 @@ class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     #  ForeignWebEngineDesktopMediaRequest::
     #      ForeignWebEngineDesktopMediaRequest()
     self._noteCreation(
-        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.call(
-            'ritual_ZN35ForeignWebEngineDesktopMediaRequestC1Ev',
-        ))
+        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN35ForeignWebEngineDesktopMediaRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineDesktopMediaRequest) -> None:
@@ -163,10 +163,10 @@ class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEngineDesktopMediaRequest(const
     #      ForeignWebEngineDesktopMediaRequest &other)
     self._noteCreation(
-        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.call(
+        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN35ForeignWebEngineDesktopMediaRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

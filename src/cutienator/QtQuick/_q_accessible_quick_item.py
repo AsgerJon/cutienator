@@ -1136,10 +1136,9 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       object.
     """
     #  QAccessibleQuickItem::QAccessibleQuickItem(QQuickItem *item)
-    self._noteCreation(QAccessibleQuickItem, lambda: Rituals.call(
-        'ritual_ZN20QAccessibleQuickItemC1EP10QQuickItem',
-        self._addressOf(item),
-    ))
+    self._noteCreation(QAccessibleQuickItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QAccessibleQuickItemC1EP10QQuickItem',
+        self._addressOf(item)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

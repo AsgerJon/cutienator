@@ -226,9 +226,8 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicktimelinecallback.html#QQuickTimeLineCallback
     """
     #  QQuickTimeLineCallback::QQuickTimeLineCallback()
-    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.call(
-        'ritual_ZN22QQuickTimeLineCallbackC1Ev',
-    ))
+    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTimeLineCallbackC1Ev'))
 
   @overload(THIS)
   def __init__(self, o: QQuickTimeLineCallback) -> None:
@@ -249,9 +248,9 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTimeLineCallback::QQuickTimeLineCallback(const
     #      QQuickTimeLineCallback &o)
-    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.call(
-        'ritual_ZN22QQuickTimeLineCallbackC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTimeLineCallbackC1ERKS_',
+        self._valueOf(o)))
 
   @overload(QQuickTimeLineObject, int)
   @overload(QQuickTimeLineObject, NoneType)
@@ -296,11 +295,10 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     #  QQuickTimeLineCallback::QQuickTimeLineCallback(QQuickTimeLineObject
     #      *b, Callback a1, void *a2)
     d = self._memoryOf(d, None, True)
-    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.call(
+    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickTimeLineCallbackC1EP20QQuickTimeLineObjectPFvPvES'
-        '2_',
-        self._addressOf(b), f, d[0],
-    ))
+        '2_', self._addressOf(b), f, d[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

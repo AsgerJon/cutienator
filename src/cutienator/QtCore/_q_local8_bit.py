@@ -104,11 +104,10 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLocal8Bit::convertToUnicode(QByteArrayView in,
     #      QStringConverter::State *state)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QLocal8Bit16convertToUnicodeE14QByteArrayViewPN20QStrin'
-        'gConverterBase5StateE',
-        CuteMixin._valueOf(in_), state,
-    )
+        'gConverterBase5StateE', CuteMixin._valueOf(in_), state)
 
   @staticmethod
   @overload(str, int)
@@ -139,11 +138,10 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QLocal8Bit::convertFromUnicode(QStringView in,
     #      QStringConverter::State *state)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QLocal8Bit18convertFromUnicodeE11QStringViewPN20QString'
-        'ConverterBase5StateE',
-        in_, state,
-    )
+        'ConverterBase5StateE', in_, state)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -207,9 +205,8 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlocal8bit.html#QLocal8Bit
     """
     #  QLocal8Bit::QLocal8Bit()
-    self._noteCreation(QLocal8Bit, lambda: Rituals.call(
-        'ritual_ZN10QLocal8BitC1Ev',
-    ))
+    self._noteCreation(QLocal8Bit, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QLocal8BitC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLocal8Bit) -> None:
@@ -227,9 +224,8 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLocal8Bit::QLocal8Bit(const QLocal8Bit &other)
-    self._noteCreation(QLocal8Bit, lambda: Rituals.call(
-        'ritual_ZN10QLocal8BitC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLocal8Bit, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QLocal8BitC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

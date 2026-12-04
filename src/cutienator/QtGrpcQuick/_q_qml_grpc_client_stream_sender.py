@@ -128,10 +128,9 @@ class QQmlGrpcClientStreamSender(QObject):
     """
     #  QString QQmlGrpcClientStreamSender::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QQmlGrpcClientStreamSender2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN26QQmlGrpcClientStreamSender2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,11 +227,10 @@ class QQmlGrpcClientStreamSender(QObject):
     """
     #  QQmlGrpcClientStreamSender::QQmlGrpcClientStreamSender(
     #      QGrpcClientStream *stream, QObject *parent)
-    self._noteCreation(QQmlGrpcClientStreamSender, lambda: Rituals.call(
+    self._noteCreation(QQmlGrpcClientStreamSender, lambda: Rituals.callFrom(
+        'QtGrpcQuick',
         'ritual_ZN26QQmlGrpcClientStreamSenderC1EP17QGrpcClientStreamP7QObj'
-        'ect',
-        self._addressOf(stream), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(stream), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

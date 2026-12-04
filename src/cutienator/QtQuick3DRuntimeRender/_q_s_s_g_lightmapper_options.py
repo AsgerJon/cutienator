@@ -404,9 +404,8 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssglightmapperoptions.html#QSSGLightmapperOptions
     """
     #  QSSGLightmapperOptions::QSSGLightmapperOptions()
-    self._noteCreation(QSSGLightmapperOptions, lambda: Rituals.call(
-        'ritual_ZN22QSSGLightmapperOptionsC1Ev',
-    ))
+    self._noteCreation(QSSGLightmapperOptions, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGLightmapperOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGLightmapperOptions) -> None:
@@ -427,9 +426,9 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLightmapperOptions::QSSGLightmapperOptions(const
     #      QSSGLightmapperOptions &other)
-    self._noteCreation(QSSGLightmapperOptions, lambda: Rituals.call(
-        'ritual_ZN22QSSGLightmapperOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGLightmapperOptions, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGLightmapperOptionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

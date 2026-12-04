@@ -150,10 +150,9 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
     """
     #  QString QDeclarativePolygonMapItem::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QDeclarativePolygonMapItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN26QDeclarativePolygonMapItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,10 +537,10 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
     """
     #  QDeclarativePolygonMapItem::QDeclarativePolygonMapItem(QQuickItem
     #      *parent)
-    self._noteCreation(QDeclarativePolygonMapItem, lambda: Rituals.call(
+    self._noteCreation(QDeclarativePolygonMapItem, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN26QDeclarativePolygonMapItemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

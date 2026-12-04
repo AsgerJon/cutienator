@@ -211,9 +211,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qttasktree-iterator-lazylist.html#LazyList
       """
       #  QtTaskTree::Iterator::LazyList::LazyList()
-      self._noteCreation(Iterator.LazyList, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree8Iterator8LazyListC1Ev',
-      ))
+      self._noteCreation(Iterator.LazyList, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree8Iterator8LazyListC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Iterator.LazyList) -> None:
@@ -235,10 +234,9 @@ class Iterator(CuteMixin, metaclass=MetaCute):
       """
       #  QtTaskTree::Iterator::LazyList::LazyList(const
       #      QtTaskTree::Iterator::LazyList &other)
-      self._noteCreation(Iterator.LazyList, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree8Iterator8LazyListC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Iterator.LazyList, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree8Iterator8LazyListC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,9 +339,9 @@ class Iterator(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::Iterator::Iterator(const Iterator &other)
-    self._noteCreation(Iterator, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8IteratorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Iterator, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8IteratorC1ERKS0_',
+        self._valueOf(other)))
 
   @overload()
   def __init__(self) -> None:
@@ -354,9 +352,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qttasktree-iterator.html#Iterator
     """
     #  QtTaskTree::Iterator::Iterator()
-    self._noteCreation(Iterator, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8IteratorC1Ev',
-    ))
+    self._noteCreation(Iterator, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8IteratorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -354,10 +354,10 @@ class QMetaObjectPublisher(QObject):
       """
       #  QMetaObjectPublisher::ObjectInfo::ObjectInfo(QObject *o)
       self._noteCreation(
-          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.call(
+          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.callFrom(
+              'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1EP7QObject',
-              self._addressOf(o, 'QObject'),
-          ))
+              self._addressOf(o, 'QObject')))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.ObjectInfo) -> None:
@@ -380,10 +380,10 @@ class QMetaObjectPublisher(QObject):
       #  QMetaObjectPublisher::ObjectInfo::ObjectInfo(const
       #      QMetaObjectPublisher::ObjectInfo &other)
       self._noteCreation(
-          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.call(
+          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.callFrom(
+              'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,9 +567,9 @@ class QMetaObjectPublisher(QObject):
       """
       #  QMetaObjectPublisher::PropertyUpdate::PropertyUpdate()
       self._noteCreation(
-          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.call(
-              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev',
-          ))
+          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.callFrom(
+              'QtWebChannel',
+              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.PropertyUpdate) -> None:
@@ -592,10 +592,10 @@ class QMetaObjectPublisher(QObject):
       #  QMetaObjectPublisher::PropertyUpdate::PropertyUpdate(const
       #      QMetaObjectPublisher::PropertyUpdate &other)
       self._noteCreation(
-          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.call(
+          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.callFrom(
+              'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -780,9 +780,9 @@ class QMetaObjectPublisher(QObject):
       """
       #  QMetaObjectPublisher::TransportState::TransportState()
       self._noteCreation(
-          QMetaObjectPublisher.TransportState, lambda: Rituals.call(
-              'ritual_ZN20QMetaObjectPublisher14TransportStateC1Ev',
-          ))
+          QMetaObjectPublisher.TransportState, lambda: Rituals.callFrom(
+              'QtWebChannel',
+              'ritual_ZN20QMetaObjectPublisher14TransportStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.TransportState) -> None:
@@ -805,10 +805,10 @@ class QMetaObjectPublisher(QObject):
       #  QMetaObjectPublisher::TransportState::TransportState(const
       #      QMetaObjectPublisher::TransportState &other)
       self._noteCreation(
-          QMetaObjectPublisher.TransportState, lambda: Rituals.call(
+          QMetaObjectPublisher.TransportState, lambda: Rituals.callFrom(
+              'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher14TransportStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,10 +872,9 @@ class QMetaObjectPublisher(QObject):
       The text Qt gave back.
     """
     #  QString QMetaObjectPublisher::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QMetaObjectPublisher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebChannel', 'ritual_ZN20QMetaObjectPublisher2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_blockUpdatesStatus_offset() -> int:
@@ -887,10 +886,10 @@ class QMetaObjectPublisher(QObject):
     https://doc.qt.io/qt-6/qmetaobjectpublisher.html
     """
     #  size_t QMetaObjectPublisher::_qt_property_blockUpdatesStatus_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebChannel',
         'ritual_ZN20QMetaObjectPublisher38_qt_property_blockUpdatesStatus_o'
-        'ffsetEv',
-    )
+        'ffsetEv')
 
   @staticmethod
   def _qt_property_propertyUpdateIntervalTime_offset() -> int:
@@ -903,10 +902,10 @@ class QMetaObjectPublisher(QObject):
     """
     #  size_t QMetaObjectPublisher::
     #      _qt_property_propertyUpdateIntervalTime_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebChannel',
         'ritual_ZN20QMetaObjectPublisher46_qt_property_propertyUpdateInterv'
-        'alTime_offsetEv',
-    )
+        'alTime_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1425,10 +1424,9 @@ class QMetaObjectPublisher(QObject):
       object.
     """
     #  QMetaObjectPublisher::QMetaObjectPublisher(QWebChannel *webChannel)
-    self._noteCreation(QMetaObjectPublisher, lambda: Rituals.call(
-        'ritual_ZN20QMetaObjectPublisherC1EP11QWebChannel',
-        self._addressOf(webChannel),
-    ))
+    self._noteCreation(QMetaObjectPublisher, lambda: Rituals.callFrom(
+        'QtWebChannel', 'ritual_ZN20QMetaObjectPublisherC1EP11QWebChannel',
+        self._addressOf(webChannel)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

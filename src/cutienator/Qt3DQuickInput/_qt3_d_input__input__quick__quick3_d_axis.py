@@ -129,10 +129,10 @@ class Quick3DAxis(QObject):
     """
     #  QString Qt3DInput::Input::Quick::Quick3DAxis::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick11Quick3DAxis2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,10 +239,10 @@ class Quick3DAxis(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::Input::Quick::Quick3DAxis::Quick3DAxis(QObject *parent)
-    self._noteCreation(Quick3DAxis, lambda: Rituals.call(
+    self._noteCreation(Quick3DAxis, lambda: Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick11Quick3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

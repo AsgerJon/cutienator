@@ -151,10 +151,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
       no object.
     """
     #  QQmlVMEMetaObject *QQmlVMEMetaObject::get(QObject *o)
-    address = Rituals.call(
-        'ritual_ZN17QQmlVMEMetaObject3getEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlVMEMetaObject3getEP7QObject',
+        CuteMixin._addressOf(o, 'QObject'))
     return QQmlVMEMetaObject._cuteAt(address)
 
   @staticmethod
@@ -190,10 +189,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  QQmlVMEMetaObject *QQmlVMEMetaObject::getForProperty(QObject *o, int
     #      coreIndex)
-    address = Rituals.call(
-        'ritual_ZN17QQmlVMEMetaObject14getForPropertyEP7QObjecti',
-        CuteMixin._addressOf(o, 'QObject'), coreIndex,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlVMEMetaObject14getForPropertyEP7QObjecti',
+        CuteMixin._addressOf(o, 'QObject'), coreIndex)
     return QQmlVMEMetaObject._cuteAt(address)
 
   @staticmethod
@@ -229,10 +227,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  QQmlVMEMetaObject *QQmlVMEMetaObject::getForMethod(QObject *o, int
     #      coreIndex)
-    address = Rituals.call(
-        'ritual_ZN17QQmlVMEMetaObject12getForMethodEP7QObjecti',
-        CuteMixin._addressOf(o, 'QObject'), coreIndex,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlVMEMetaObject12getForMethodEP7QObjecti',
+        CuteMixin._addressOf(o, 'QObject'), coreIndex)
     return QQmlVMEMetaObject._cuteAt(address)
 
   @staticmethod
@@ -268,10 +265,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  QQmlVMEMetaObject *QQmlVMEMetaObject::getForSignal(QObject *o, int
     #      coreIndex)
-    address = Rituals.call(
-        'ritual_ZN17QQmlVMEMetaObject12getForSignalEP7QObjecti',
-        CuteMixin._addressOf(o, 'QObject'), coreIndex,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlVMEMetaObject12getForSignalEP7QObjecti',
+        CuteMixin._addressOf(o, 'QObject'), coreIndex)
     return QQmlVMEMetaObject._cuteAt(address)
 
   @staticmethod
@@ -300,11 +296,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject> *prop,
     #      QObject *o)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlVMEMetaObject11list_appendEP16QQmlListPropertyI7QOb'
-        'jectEPS1_',
-        prop, CuteMixin._addressOf(o, 'QObject'),
-    )
+        'jectEPS1_', prop, CuteMixin._addressOf(o, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -325,11 +320,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
       as no address.
     """
     #  void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject> *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlVMEMetaObject10list_clearEP16QQmlListPropertyI7QObj'
-        'ectE',
-        prop,
-    )
+        'ectE', prop)
 
   @staticmethod
   @overload(int, QObject)
@@ -362,11 +356,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  void QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject>
     #      *prop, QObject *o)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlVMEMetaObject20list_append_nosignalEP16QQmlListProp'
-        'ertyI7QObjectEPS1_',
-        prop, CuteMixin._addressOf(o, 'QObject'),
-    )
+        'ertyI7QObjectEPS1_', prop, CuteMixin._addressOf(o, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -389,11 +382,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  void QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject>
     #      *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlVMEMetaObject19list_clear_nosignalEP16QQmlListPrope'
-        'rtyI7QObjectE',
-        prop,
-    )
+        'rtyI7QObjectE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -307,10 +307,10 @@ class ComputeFilteredBoundingVolumeJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::
     #      ComputeFilteredBoundingVolumeJob()
     self._noteCreation(
-        ComputeFilteredBoundingVolumeJob, lambda: Rituals.call(
+        ComputeFilteredBoundingVolumeJob, lambda: Rituals.callFrom(
+            'Qt3DRender',
             'ritual_ZN10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob'
-            'C1Ev',
-        ))
+            'C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

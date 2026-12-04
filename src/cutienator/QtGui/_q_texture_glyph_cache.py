@@ -339,9 +339,8 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       https://doc.qt.io/qt-6/qtextureglyphcache-coord.html#Coord
       """
       #  QTextureGlyphCache::Coord::Coord()
-      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.call(
-          'ritual_ZN18QTextureGlyphCache5CoordC1Ev',
-      ))
+      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN18QTextureGlyphCache5CoordC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextureGlyphCache.Coord) -> None:
@@ -361,10 +360,9 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       """
       #  QTextureGlyphCache::Coord::Coord(const QTextureGlyphCache::Coord
       #      &other)
-      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.call(
-          'ritual_ZN18QTextureGlyphCache5CoordC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN18QTextureGlyphCache5CoordC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,11 +626,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       #  QTextureGlyphCache::GlyphAndSubPixelPosition::
       #      GlyphAndSubPixelPosition(glyph_t g, const QFixedPoint &spp)
       self._noteCreation(
-          QTextureGlyphCache.GlyphAndSubPixelPosition, lambda: Rituals.call(
+          QTextureGlyphCache.GlyphAndSubPixelPosition,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1EjR'
-              'K11QFixedPoint',
-              g, self._valueOf(spp),
-          ))
+              'K11QFixedPoint', g, self._valueOf(spp)))
 
     @overload(THIS)
     def __init__(
@@ -661,11 +659,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       #      GlyphAndSubPixelPosition(const
       #      QTextureGlyphCache::GlyphAndSubPixelPosition &other)
       self._noteCreation(
-          QTextureGlyphCache.GlyphAndSubPixelPosition, lambda: Rituals.call(
+          QTextureGlyphCache.GlyphAndSubPixelPosition,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1087,11 +1085,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     if color is None:
       from . import QColor
       color = QColor()
-    self._noteCreation(QTextureGlyphCache, lambda: Rituals.call(
+    self._noteCreation(QTextureGlyphCache, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QTextureGlyphCacheC1EN11QFontEngine11GlyphFormatERK10QT'
-        'ransformRK6QColor',
-        format.value, self._valueOf(matrix), self._valueOf(color),
-    ))
+        'ransformRK6QColor', format.value, self._valueOf(matrix),
+        self._valueOf(color)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

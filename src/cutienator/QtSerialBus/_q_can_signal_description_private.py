@@ -113,11 +113,10 @@ class QCanSignalDescriptionPrivate(QSharedData):
     """
     #  QCanSignalDescriptionPrivate *QCanSignalDescriptionPrivate::get(const
     #      QCanSignalDescription &desc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN28QCanSignalDescriptionPrivate3getERK21QCanSignalDescript'
-        'ion',
-        CuteMixin._valueOf(desc),
-    )
+        'ion', CuteMixin._valueOf(desc))
     return QCanSignalDescriptionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -615,9 +614,9 @@ class QCanSignalDescriptionPrivate(QSharedData):
     https://doc.qt.io/qt-6/qcansignaldescriptionprivate.html
     """
     #  QCanSignalDescriptionPrivate::QCanSignalDescriptionPrivate()
-    self._noteCreation(QCanSignalDescriptionPrivate, lambda: Rituals.call(
-        'ritual_ZN28QCanSignalDescriptionPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QCanSignalDescriptionPrivate, lambda: Rituals.callFrom(
+            'QtSerialBus', 'ritual_ZN28QCanSignalDescriptionPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanSignalDescriptionPrivate) -> None:
@@ -638,10 +637,10 @@ class QCanSignalDescriptionPrivate(QSharedData):
     """
     #  QCanSignalDescriptionPrivate::QCanSignalDescriptionPrivate(const
     #      QCanSignalDescriptionPrivate &other)
-    self._noteCreation(QCanSignalDescriptionPrivate, lambda: Rituals.call(
-        'ritual_ZN28QCanSignalDescriptionPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QCanSignalDescriptionPrivate, lambda: Rituals.callFrom(
+            'QtSerialBus', 'ritual_ZN28QCanSignalDescriptionPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

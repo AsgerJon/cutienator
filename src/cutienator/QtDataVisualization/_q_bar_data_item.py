@@ -258,9 +258,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbardataitem.html#QBarDataItem
     """
     #  QBarDataItem::QBarDataItem()
-    self._noteCreation(QBarDataItem, lambda: Rituals.call(
-        'ritual_ZN12QBarDataItemC1Ev',
-    ))
+    self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ev'))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -277,9 +276,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBarDataItem::QBarDataItem(float value)
-    self._noteCreation(QBarDataItem, lambda: Rituals.call(
-        'ritual_ZN12QBarDataItemC1Ef', value,
-    ))
+    self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ef', value))
 
   @overload(float, float)
   def __init__(self, value: float, angle: float) -> None:
@@ -299,9 +297,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBarDataItem::QBarDataItem(float value, float angle)
-    self._noteCreation(QBarDataItem, lambda: Rituals.call(
-        'ritual_ZN12QBarDataItemC1Eff', value, angle,
-    ))
+    self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Eff', value, angle))
 
   @overload(THIS)
   def __init__(self, other: QBarDataItem) -> None:
@@ -319,9 +316,9 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QBarDataItem::QBarDataItem(const QBarDataItem &other)
-    self._noteCreation(QBarDataItem, lambda: Rituals.call(
-        'ritual_ZN12QBarDataItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

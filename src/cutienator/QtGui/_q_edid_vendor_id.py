@@ -133,9 +133,8 @@ class QEdidVendorId(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QEdidVendorId::QEdidVendorId(const QEdidVendorId &other)
-    self._noteCreation(QEdidVendorId, lambda: Rituals.call(
-        'ritual_ZN13QEdidVendorIdC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEdidVendorId, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QEdidVendorIdC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

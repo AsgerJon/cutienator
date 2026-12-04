@@ -484,10 +484,10 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
       Qt.Alignment().
     """
     #  QLayoutItem::QLayoutItem(Qt::Alignment alignment)
-    self._noteCreation(QLayoutItem, lambda: Rituals.call(
+    self._noteCreation(QLayoutItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QLayoutItemC1E6QFlagsIN2Qt13AlignmentFlagEE',
-        alignment.value,
-    ))
+        alignment.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

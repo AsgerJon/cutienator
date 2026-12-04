@@ -125,10 +125,9 @@ class QQuickRow(QQuickBasePositioner):
       The text Qt gave back.
     """
     #  QString QQuickRow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QQuickRow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN9QQuickRow2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,9 +271,9 @@ class QQuickRow(QQuickBasePositioner):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRow::QQuickRow(QQuickItem *parent)
-    self._noteCreation(QQuickRow, lambda: Rituals.call(
-        'ritual_ZN9QQuickRowC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRow, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN9QQuickRowC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

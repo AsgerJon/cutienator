@@ -141,9 +141,8 @@ class QAnimationCallback(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qanimationcallback.html
     """
     #  Qt3DAnimation::QAnimationCallback::QAnimationCallback()
-    self._noteCreation(QAnimationCallback, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev',
-    ))
+    self._noteCreation(QAnimationCallback, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

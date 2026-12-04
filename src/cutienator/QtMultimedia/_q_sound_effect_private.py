@@ -113,10 +113,9 @@ class QSoundEffectPrivate(QObjectPrivate):
       no object.
     """
     #  QSoundEffectPrivate *QSoundEffectPrivate::get(QSoundEffect *a0)
-    address = Rituals.call(
-        'ritual_ZN19QSoundEffectPrivate3getEP12QSoundEffect',
-        CuteMixin._addressOf(sfx),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QSoundEffectPrivate3getEP12QSoundEffect',
+        CuteMixin._addressOf(sfx))
     return QSoundEffectPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

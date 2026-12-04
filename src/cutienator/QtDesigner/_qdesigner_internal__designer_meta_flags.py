@@ -248,11 +248,10 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags(const QString
     #      &enumName, const QString &scope, const QString &separator)
-    self._noteCreation(DesignerMetaFlags, lambda: Rituals.call(
+    self._noteCreation(DesignerMetaFlags, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1ERK7QStringS3_S3'
-        '_',
-        enumName, scope, separator,
-    ))
+        '_', enumName, scope, separator))
 
   @overload()
   def __init__(self) -> None:
@@ -265,9 +264,9 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-designermetaflags.html
     """
     #  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags()
-    self._noteCreation(DesignerMetaFlags, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1Ev',
-    ))
+    self._noteCreation(DesignerMetaFlags, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DesignerMetaFlags) -> None:
@@ -289,10 +288,10 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags(const
     #      qdesigner_internal::DesignerMetaFlags &other)
-    self._noteCreation(DesignerMetaFlags, lambda: Rituals.call(
+    self._noteCreation(DesignerMetaFlags, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

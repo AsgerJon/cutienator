@@ -108,10 +108,10 @@ class QInputDevicePrivate(QObjectPrivate):
       object.
     """
     #  void QInputDevicePrivate::registerDevice(const QInputDevice *dev)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QInputDevicePrivate14registerDeviceEPK12QInputDevice',
-        CuteMixin._addressOf(dev),
-    )
+        CuteMixin._addressOf(dev))
 
   @staticmethod
   @overload(QInputDevice)
@@ -132,10 +132,10 @@ class QInputDevicePrivate(QObjectPrivate):
       object.
     """
     #  void QInputDevicePrivate::unregisterDevice(const QInputDevice *dev)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QInputDevicePrivate16unregisterDeviceEPK12QInputDevice',
-        CuteMixin._addressOf(dev),
-    )
+        CuteMixin._addressOf(dev))
 
   @staticmethod
   @overload(QInputDevice)
@@ -156,10 +156,10 @@ class QInputDevicePrivate(QObjectPrivate):
       object.
     """
     #  bool QInputDevicePrivate::isRegistered(const QInputDevice *dev)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QInputDevicePrivate12isRegisteredEPK12QInputDevice',
-        CuteMixin._addressOf(dev),
-    )
+        CuteMixin._addressOf(dev))
 
   @staticmethod
   @overload(int)
@@ -184,9 +184,8 @@ class QInputDevicePrivate(QObjectPrivate):
       no object.
     """
     #  const QInputDevice *QInputDevicePrivate::fromId(qint64 systemId)
-    address = Rituals.call(
-        'ritual_ZN19QInputDevicePrivate6fromIdEx', systemId,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QInputDevicePrivate6fromIdEx', systemId)
     return QInputDevice._cuteAt(address)
 
   @staticmethod
@@ -214,10 +213,9 @@ class QInputDevicePrivate(QObjectPrivate):
       no object.
     """
     #  QInputDevicePrivate *QInputDevicePrivate::get(QInputDevice *q)
-    address = Rituals.call(
-        'ritual_ZN19QInputDevicePrivate3getEP12QInputDevice',
-        CuteMixin._addressOf(q),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QInputDevicePrivate3getEP12QInputDevice',
+        CuteMixin._addressOf(q))
     return QInputDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,11 +556,11 @@ class QInputDevicePrivate(QObjectPrivate):
     #  QInputDevicePrivate::QInputDevicePrivate(const QString &name, qint64
     #      winSysId, QInputDevice::DeviceType type,
     #      QInputDevice::Capabilities caps, const QString &seatName)
-    self._noteCreation(QInputDevicePrivate, lambda: Rituals.call(
+    self._noteCreation(QInputDevicePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QInputDevicePrivateC1ERK7QStringxN12QInputDevice10Devic'
-        'eTypeE6QFlagsINS3_10CapabilityEES2_',
-        name, winSysId, type.value, caps.value, seatName,
-    ))
+        'eTypeE6QFlagsINS3_10CapabilityEES2_', name, winSysId, type.value,
+        caps.value, seatName))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

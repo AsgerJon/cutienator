@@ -143,10 +143,9 @@ class QQuickTouchPoint(QObject):
       The text Qt gave back.
     """
     #  QString QQuickTouchPoint::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickTouchPoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickTouchPoint2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1121,9 +1120,8 @@ class QQuickTouchPoint(QObject):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  QQuickTouchPoint::QQuickTouchPoint(bool qmlDefined)
-    self._noteCreation(QQuickTouchPoint, lambda: Rituals.call(
-        'ritual_ZN16QQuickTouchPointC1Eb', qmlDefined,
-    ))
+    self._noteCreation(QQuickTouchPoint, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickTouchPointC1Eb', qmlDefined))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

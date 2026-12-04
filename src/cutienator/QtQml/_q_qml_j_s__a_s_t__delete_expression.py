@@ -256,10 +256,10 @@ class DeleteExpression(QQmlJS.AST.ExpressionNode):
       object.
     """
     #  QQmlJS::AST::DeleteExpression::DeleteExpression(ExpressionNode *e)
-    self._noteCreation(DeleteExpression, lambda: Rituals.call(
+    self._noteCreation(DeleteExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16DeleteExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e),
-    ))
+        self._addressOf(pool), self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

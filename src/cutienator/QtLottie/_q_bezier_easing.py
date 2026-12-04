@@ -219,9 +219,8 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbeziereasing.html#QBezierEasing
     """
     #  QBezierEasing::QBezierEasing()
-    self._noteCreation(QBezierEasing, lambda: Rituals.call(
-        'ritual_ZN13QBezierEasingC1Ev',
-    ))
+    self._noteCreation(QBezierEasing, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN13QBezierEasingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBezierEasing) -> None:
@@ -239,9 +238,8 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QBezierEasing::QBezierEasing(const QBezierEasing &other)
-    self._noteCreation(QBezierEasing, lambda: Rituals.call(
-        'ritual_ZN13QBezierEasingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBezierEasing, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN13QBezierEasingC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

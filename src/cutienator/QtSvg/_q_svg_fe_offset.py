@@ -327,10 +327,10 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
     """
     #  QSvgFeOffset::QSvgFeOffset(QSvgNode *parent, const QString &input,
     #      const QString &result, const QSvgRectF &rect, qreal dx, qreal dy)
-    self._noteCreation(QSvgFeOffset, lambda: Rituals.call(
+    self._noteCreation(QSvgFeOffset, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN12QSvgFeOffsetC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectFdd',
-        self._addressOf(parent), input, result, self._valueOf(rect), dx, dy,
-    ))
+        self._addressOf(parent), input, result, self._valueOf(rect), dx, dy))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

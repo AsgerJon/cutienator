@@ -109,11 +109,10 @@ class QNetworkCookiePrivate(QSharedData):
     #  QList<QNetworkCookie>
     #      QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView
     #      cookieString)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QNetworkCookiePrivate24parseSetCookieHeaderLineE14QByte'
-        'ArrayView',
-        CuteMixin._valueOf(cookieString),
-    )
+        'ArrayView', CuteMixin._valueOf(cookieString))
     return QList[QNetworkCookie]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,9 +400,8 @@ class QNetworkCookiePrivate(QSharedData):
     https://doc.qt.io/qt-6/qnetworkcookieprivate.html#QNetworkCookiePrivate
     """
     #  QNetworkCookiePrivate::QNetworkCookiePrivate()
-    self._noteCreation(QNetworkCookiePrivate, lambda: Rituals.call(
-        'ritual_ZN21QNetworkCookiePrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkCookiePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkCookiePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkCookiePrivate) -> None:
@@ -424,9 +422,9 @@ class QNetworkCookiePrivate(QSharedData):
     """
     #  QNetworkCookiePrivate::QNetworkCookiePrivate(const
     #      QNetworkCookiePrivate &other)
-    self._noteCreation(QNetworkCookiePrivate, lambda: Rituals.call(
-        'ritual_ZN21QNetworkCookiePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkCookiePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkCookiePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

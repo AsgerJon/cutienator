@@ -178,9 +178,8 @@ class QCompassReadingPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcompassreadingprivate.html#QCompassReadingPrivate
     """
     #  QCompassReadingPrivate::QCompassReadingPrivate()
-    self._noteCreation(QCompassReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN22QCompassReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QCompassReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN22QCompassReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCompassReadingPrivate) -> None:
@@ -201,9 +200,9 @@ class QCompassReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCompassReadingPrivate::QCompassReadingPrivate(const
     #      QCompassReadingPrivate &other)
-    self._noteCreation(QCompassReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN22QCompassReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCompassReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN22QCompassReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -183,9 +183,8 @@ class QFilePrivate(QFileDevicePrivate):
     Qt's own words: https://doc.qt.io/qt-6/qfileprivate.html#QFilePrivate
     """
     #  QFilePrivate::QFilePrivate()
-    self._noteCreation(QFilePrivate, lambda: Rituals.call(
-        'ritual_ZN12QFilePrivateC1Ev',
-    ))
+    self._noteCreation(QFilePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QFilePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

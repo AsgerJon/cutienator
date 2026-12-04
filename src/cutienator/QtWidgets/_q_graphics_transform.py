@@ -124,10 +124,9 @@ class QGraphicsTransform(QObject):
       The text Qt gave back.
     """
     #  QString QGraphicsTransform::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QGraphicsTransform2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QGraphicsTransform2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,10 +229,9 @@ class QGraphicsTransform(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsTransform::QGraphicsTransform(QObject *parent)
-    self._noteCreation(QGraphicsTransform, lambda: Rituals.call(
-        'ritual_ZN18QGraphicsTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QGraphicsTransformC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGraphicsTransformPrivate, QObject)
   @overload(QGraphicsTransformPrivate, NoneType)
@@ -263,11 +261,10 @@ class QGraphicsTransform(QObject):
     """
     #  QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
     #      QObject *parent)
-    self._noteCreation(QGraphicsTransform, lambda: Rituals.call(
+    self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN18QGraphicsTransformC1ER25QGraphicsTransformPrivateP7QObj'
-        'ect',
-        self._addressOf(p), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(p), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

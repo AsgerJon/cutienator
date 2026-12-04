@@ -108,10 +108,10 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::Method QQmlSA::MethodPrivate::createMethod(const
     #      QQmlJSMetaMethod &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA13MethodPrivate12createMethodERK16QQmlJSMetaMethod',
-        CuteMixin._valueOf(jsMethod),
-    )
+        CuteMixin._valueOf(jsMethod))
     return QQmlSA.Method._cuteOwning(address)
 
   @staticmethod
@@ -139,10 +139,10 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaMethod QQmlSA::MethodPrivate::method(const QQmlSA::Method
     #      &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA13MethodPrivate6methodERKNS_6MethodE',
-        CuteMixin._valueOf(method),
-    )
+        CuteMixin._valueOf(method))
     from . import QQmlJSMetaMethod
     return QQmlJSMetaMethod._cuteOwning(address)
 
@@ -337,10 +337,9 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlSA::MethodPrivate::MethodPrivate(Method *a0)
-    self._noteCreation(MethodPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodE',
-        self._addressOf(iface),
-    ))
+    self._noteCreation(MethodPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodE',
+        self._addressOf(iface)))
 
   @overload(WAIT['QQmlSA.Method'], THIS)
   @overload(NoneType, THIS)
@@ -370,10 +369,10 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::MethodPrivate::MethodPrivate(Method *a0, const MethodPrivate
     #      &a1)
-    self._noteCreation(MethodPrivate, lambda: Rituals.call(
+    self._noteCreation(MethodPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodERKS0_',
-        self._addressOf(iface), self._valueOf(other),
-    ))
+        self._addressOf(iface), self._valueOf(other)))
 
   @overload(THIS)
   def __init__(self, other: MethodPrivate) -> None:
@@ -394,9 +393,9 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::MethodPrivate::MethodPrivate(const QQmlSA::MethodPrivate
     #      &other)
-    self._noteCreation(MethodPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA13MethodPrivateC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MethodPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA13MethodPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

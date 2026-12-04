@@ -865,9 +865,8 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     https://doc.qt.io/qt-6/qsvgstrokestyle.html#QSvgStrokeStyle
     """
     #  QSvgStrokeStyle::QSvgStrokeStyle()
-    self._noteCreation(QSvgStrokeStyle, lambda: Rituals.call(
-        'ritual_ZN15QSvgStrokeStyleC1Ev',
-    ))
+    self._noteCreation(QSvgStrokeStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgStrokeStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgStrokeStyle) -> None:
@@ -886,9 +885,8 @@ class QSvgStrokeStyle(QSvgStyleProperty):
       Python's own.
     """
     #  QSvgStrokeStyle::QSvgStrokeStyle(const QSvgStrokeStyle &other)
-    self._noteCreation(QSvgStrokeStyle, lambda: Rituals.call(
-        'ritual_ZN15QSvgStrokeStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgStrokeStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgStrokeStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

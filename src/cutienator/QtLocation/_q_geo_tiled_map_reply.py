@@ -147,10 +147,9 @@ class QGeoTiledMapReply(QObject):
       The text Qt gave back.
     """
     #  QString QGeoTiledMapReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QGeoTiledMapReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN17QGeoTiledMapReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,10 +502,10 @@ class QGeoTiledMapReply(QObject):
     """
     #  QGeoTiledMapReply::QGeoTiledMapReply(const QGeoTileSpec &spec, QObject
     #      *parent)
-    self._noteCreation(QGeoTiledMapReply, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMapReply, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoTiledMapReplyC1ERK12QGeoTileSpecP7QObject',
-        self._valueOf(spec), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(spec), self._addressOf(parent, 'QObject')))
 
   @overload(Error, str)
   @overload(Error, str, QObject)
@@ -540,10 +539,10 @@ class QGeoTiledMapReply(QObject):
     """
     #  QGeoTiledMapReply::QGeoTiledMapReply(Error error, const QString
     #      &errorString, QObject *parent)
-    self._noteCreation(QGeoTiledMapReply, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMapReply, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoTiledMapReplyC1ENS_5ErrorERK7QStringP7QObject',
-        error.value, errorString, self._addressOf(parent, 'QObject'),
-    ))
+        error.value, errorString, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

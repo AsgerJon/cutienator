@@ -129,10 +129,9 @@ class QQuickRotation(QQuickTransform):
       The text Qt gave back.
     """
     #  QString QQuickRotation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickRotation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickRotation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,10 +367,9 @@ class QQuickRotation(QQuickTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRotation::QQuickRotation(QObject *parent)
-    self._noteCreation(QQuickRotation, lambda: Rituals.call(
-        'ritual_ZN14QQuickRotationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickRotation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickRotationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

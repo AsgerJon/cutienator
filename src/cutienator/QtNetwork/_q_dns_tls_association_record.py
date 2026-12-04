@@ -296,9 +296,8 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdnstlsassociationrecord.html
     """
     #  QDnsTlsAssociationRecord::QDnsTlsAssociationRecord()
-    self._noteCreation(QDnsTlsAssociationRecord, lambda: Rituals.call(
-        'ritual_ZN24QDnsTlsAssociationRecordC1Ev',
-    ))
+    self._noteCreation(QDnsTlsAssociationRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QDnsTlsAssociationRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsTlsAssociationRecord) -> None:
@@ -319,9 +318,9 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsTlsAssociationRecord::QDnsTlsAssociationRecord(const
     #      QDnsTlsAssociationRecord &other)
-    self._noteCreation(QDnsTlsAssociationRecord, lambda: Rituals.call(
-        'ritual_ZN24QDnsTlsAssociationRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsTlsAssociationRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QDnsTlsAssociationRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

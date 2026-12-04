@@ -467,10 +467,10 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     #  Qt3DRender::Render::Sphere::Sphere(Qt3DCore::QNodeId i)
     if i is None:
       i = Qt3DCore.QNodeId()
-    self._noteCreation(Sphere, lambda: Rituals.call(
+    self._noteCreation(Sphere, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render6SphereC1EN8Qt3DCore7QNodeIdE',
-        self._valueOf(i),
-    ))
+        self._valueOf(i)))
 
   @overload(QVector3D, float)
   @overload(QVector3D, float, WAIT['Qt3DCore.QNodeId'])
@@ -507,11 +507,10 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     #      Qt3DCore::QNodeId i)
     if i is None:
       i = Qt3DCore.QNodeId()
-    self._noteCreation(Sphere, lambda: Rituals.call(
+    self._noteCreation(Sphere, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render6SphereC1ERK9QVector3DfN8Qt3DCore7QNod'
-        'eIdE',
-        self._valueOf(c), r, self._valueOf(i),
-    ))
+        'eIdE', self._valueOf(c), r, self._valueOf(i)))
 
   @overload(THIS)
   def __init__(self, other: Sphere) -> None:
@@ -531,9 +530,9 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     """
     #  Qt3DRender::Render::Sphere::Sphere(const Qt3DRender::Render::Sphere
     #      &other)
-    self._noteCreation(Sphere, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Sphere, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

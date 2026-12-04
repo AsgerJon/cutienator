@@ -113,10 +113,9 @@ class QtROServerIoDevice(QtROIoDeviceBase):
       The text Qt gave back.
     """
     #  QString QtROServerIoDevice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QtROServerIoDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN18QtROServerIoDevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,10 +216,9 @@ class QtROServerIoDevice(QtROIoDeviceBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtROServerIoDevice::QtROServerIoDevice(QObject *parent)
-    self._noteCreation(QtROServerIoDevice, lambda: Rituals.call(
-        'ritual_ZN18QtROServerIoDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QtROServerIoDevice, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN18QtROServerIoDeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

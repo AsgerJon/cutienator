@@ -230,10 +230,9 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  Qt3DExtras::AreaAllocator::AreaAllocator(const QSize &size)
-    self._noteCreation(AreaAllocator, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERK5QSize',
-        self._valueOf(size),
-    ))
+    self._noteCreation(AreaAllocator, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERK5QSize',
+        self._valueOf(size)))
 
   @overload(THIS)
   def __init__(self, other: AreaAllocator) -> None:
@@ -254,9 +253,9 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DExtras::AreaAllocator::AreaAllocator(const
     #      Qt3DExtras::AreaAllocator &other)
-    self._noteCreation(AreaAllocator, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AreaAllocator, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

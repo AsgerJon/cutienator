@@ -223,10 +223,10 @@ class DataElement(DocumentModel.Node):
     """
     #  DocumentModel::DataElement::DataElement(const XmlLocation
     #      &xmlLocation)
-    self._noteCreation(DataElement, lambda: Rituals.call(
+    self._noteCreation(DataElement, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN13DocumentModel11DataElementC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

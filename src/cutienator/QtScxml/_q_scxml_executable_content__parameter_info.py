@@ -220,9 +220,8 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-parameterinfo.html
     """
     #  QScxmlExecutableContent::ParameterInfo::ParameterInfo()
-    self._noteCreation(ParameterInfo, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1Ev',
-    ))
+    self._noteCreation(ParameterInfo, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ParameterInfo) -> None:
@@ -244,10 +243,10 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::ParameterInfo::ParameterInfo(const
     #      QScxmlExecutableContent::ParameterInfo &other)
-    self._noteCreation(ParameterInfo, lambda: Rituals.call(
+    self._noteCreation(ParameterInfo, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

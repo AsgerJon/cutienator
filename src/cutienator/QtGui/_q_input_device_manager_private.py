@@ -104,10 +104,10 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
     """
     #  QInputDeviceManagerPrivate
     #      *QInputDeviceManagerPrivate::get(QInputDeviceManager *mgr)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QInputDeviceManagerPrivate3getEP19QInputDeviceManager',
-        CuteMixin._addressOf(mgr),
-    )
+        CuteMixin._addressOf(mgr))
     return QInputDeviceManagerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +251,8 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qinputdevicemanagerprivate.html
     """
     #  QInputDeviceManagerPrivate::QInputDeviceManagerPrivate()
-    self._noteCreation(QInputDeviceManagerPrivate, lambda: Rituals.call(
-        'ritual_ZN26QInputDeviceManagerPrivateC1Ev',
-    ))
+    self._noteCreation(QInputDeviceManagerPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QInputDeviceManagerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -207,9 +207,9 @@ class QPlatformAudioDevices(QObject):
       """
       #  QPlatformAudioDevices::PrivateTag::PrivateTag()
       self._noteCreation(
-          QPlatformAudioDevices.PrivateTag, lambda: Rituals.call(
-              'ritual_ZN21QPlatformAudioDevices10PrivateTagC1Ev',
-          ))
+          QPlatformAudioDevices.PrivateTag, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN21QPlatformAudioDevices10PrivateTagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPlatformAudioDevices.PrivateTag) -> None:
@@ -232,10 +232,10 @@ class QPlatformAudioDevices(QObject):
       #  QPlatformAudioDevices::PrivateTag::PrivateTag(const
       #      QPlatformAudioDevices::PrivateTag &other)
       self._noteCreation(
-          QPlatformAudioDevices.PrivateTag, lambda: Rituals.call(
+          QPlatformAudioDevices.PrivateTag, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN21QPlatformAudioDevices10PrivateTagC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,10 +299,9 @@ class QPlatformAudioDevices(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformAudioDevices::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QPlatformAudioDevices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QPlatformAudioDevices2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,9 +547,8 @@ class QPlatformAudioDevices(QObject):
     https://doc.qt.io/qt-6/qplatformaudiodevices.html#QPlatformAudioDevices
     """
     #  QPlatformAudioDevices::QPlatformAudioDevices()
-    self._noteCreation(QPlatformAudioDevices, lambda: Rituals.call(
-        'ritual_ZN21QPlatformAudioDevicesC1Ev',
-    ))
+    self._noteCreation(QPlatformAudioDevices, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QPlatformAudioDevicesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

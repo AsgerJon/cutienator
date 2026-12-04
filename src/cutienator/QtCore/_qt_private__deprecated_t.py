@@ -119,9 +119,8 @@ class Deprecated_t(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-deprecated_t.html#Deprecated_t
     """
     #  QtPrivate::Deprecated_t::Deprecated_t()
-    self._noteCreation(Deprecated_t, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12Deprecated_tC1Ev',
-    ))
+    self._noteCreation(Deprecated_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12Deprecated_tC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Deprecated_t) -> None:
@@ -142,9 +141,9 @@ class Deprecated_t(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::Deprecated_t::Deprecated_t(const QtPrivate::Deprecated_t
     #      &other)
-    self._noteCreation(Deprecated_t, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12Deprecated_tC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Deprecated_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12Deprecated_tC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

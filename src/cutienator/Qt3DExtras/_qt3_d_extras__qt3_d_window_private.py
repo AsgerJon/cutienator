@@ -473,9 +473,8 @@ class Qt3DWindowPrivate(QWindowPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qt3dwindowprivate.html
     """
     #  Qt3DExtras::Qt3DWindowPrivate::Qt3DWindowPrivate()
-    self._noteCreation(Qt3DWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras17Qt3DWindowPrivateC1Ev',
-    ))
+    self._noteCreation(Qt3DWindowPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras17Qt3DWindowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,10 +133,10 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
     """
     #  QString QQuick3DParticleRepeller::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleRepeller2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,10 +396,10 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
     """
     #  QQuick3DParticleRepeller::QQuick3DParticleRepeller(QQuick3DNode
     #      *parent)
-    self._noteCreation(QQuick3DParticleRepeller, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleRepeller, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleRepellerC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -179,10 +179,9 @@ class QScatterSeriesPrivate(QXYSeriesPrivate):
       object.
     """
     #  QScatterSeriesPrivate::QScatterSeriesPrivate(QScatterSeries *q)
-    self._noteCreation(QScatterSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN21QScatterSeriesPrivateC1EP14QScatterSeries',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QScatterSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21QScatterSeriesPrivateC1EP14QScatterSeries',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

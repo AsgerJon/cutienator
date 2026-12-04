@@ -130,9 +130,8 @@ class QVkConvenience(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvkconvenience.html#QVkConvenience
     """
     #  QVkConvenience::QVkConvenience()
-    self._noteCreation(QVkConvenience, lambda: Rituals.call(
-        'ritual_ZN14QVkConvenienceC1Ev',
-    ))
+    self._noteCreation(QVkConvenience, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVkConvenience) -> None:
@@ -150,9 +149,9 @@ class QVkConvenience(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVkConvenience::QVkConvenience(const QVkConvenience &other)
-    self._noteCreation(QVkConvenience, lambda: Rituals.call(
-        'ritual_ZN14QVkConvenienceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVkConvenience, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

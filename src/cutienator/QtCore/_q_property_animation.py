@@ -133,10 +133,9 @@ class QPropertyAnimation(QVariantAnimation):
       The text Qt gave back.
     """
     #  QString QPropertyAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QPropertyAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QPropertyAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,10 +309,9 @@ class QPropertyAnimation(QVariantAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPropertyAnimation::QPropertyAnimation(QObject *parent)
-    self._noteCreation(QPropertyAnimation, lambda: Rituals.call(
-        'ritual_ZN18QPropertyAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QPropertyAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObject, QByteArray)
   @overload(NoneType, QByteArray)
@@ -352,11 +350,11 @@ class QPropertyAnimation(QVariantAnimation):
     """
     #  QPropertyAnimation::QPropertyAnimation(QObject *target, const
     #      QByteArray &propertyName, QObject *parent)
-    self._noteCreation(QPropertyAnimation, lambda: Rituals.call(
+    self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QPropertyAnimationC1EP7QObjectRK10QByteArrayS1_',
         self._addressOf(target, 'QObject'), self._valueOf(propertyName),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

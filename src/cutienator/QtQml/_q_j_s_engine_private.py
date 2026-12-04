@@ -109,10 +109,9 @@ class QJSEnginePrivate(QObjectPrivate):
       no object.
     """
     #  QJSEnginePrivate *QJSEnginePrivate::get(QJSEngine *e)
-    address = Rituals.call(
-        'ritual_ZN16QJSEnginePrivate3getEP9QJSEngine',
-        CuteMixin._addressOf(e),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSEnginePrivate3getEP9QJSEngine',
+        CuteMixin._addressOf(e))
     return QJSEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -138,9 +137,9 @@ class QJSEnginePrivate(QObjectPrivate):
       no object.
     """
     #  QJSEngine *QJSEnginePrivate::get(QJSEnginePrivate *e)
-    address = Rituals.call(
-        'ritual_ZN16QJSEnginePrivate3getEPS_', CuteMixin._addressOf(e),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSEnginePrivate3getEPS_',
+        CuteMixin._addressOf(e))
     from . import QJSEngine
     return QJSEngine._cuteAt(address)
 
@@ -168,10 +167,9 @@ class QJSEnginePrivate(QObjectPrivate):
       no object.
     """
     #  QJSEnginePrivate *QJSEnginePrivate::get(QV4::ExecutionEngine *e)
-    address = Rituals.call(
-        'ritual_ZN16QJSEnginePrivate3getEPN3QV415ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSEnginePrivate3getEPN3QV415ExecutionEngineE',
+        CuteMixin._addressOf(e))
     return QJSEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -192,10 +190,9 @@ class QJSEnginePrivate(QObjectPrivate):
       object.
     """
     #  void QJSEnginePrivate::addToDebugServer(QJSEngine *q)
-    Rituals.call(
-        'ritual_ZN16QJSEnginePrivate16addToDebugServerEP9QJSEngine',
-        CuteMixin._addressOf(q),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSEnginePrivate16addToDebugServerEP9QJSEngine',
+        CuteMixin._addressOf(q))
 
   @staticmethod
   @overload(QJSEngine)
@@ -215,10 +212,10 @@ class QJSEnginePrivate(QObjectPrivate):
       object.
     """
     #  void QJSEnginePrivate::removeFromDebugServer(QJSEngine *q)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN16QJSEnginePrivate21removeFromDebugServerEP9QJSEngine',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
 
   @staticmethod
   def _qt_property_uiLanguage_offset() -> int:
@@ -229,9 +226,9 @@ class QJSEnginePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qjsengineprivate.html
     """
     #  size_t QJSEnginePrivate::_qt_property_uiLanguage_offset()
-    return Rituals.call(
-        'ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtQml',
+        'ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,9 +281,8 @@ class QJSEnginePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qjsengineprivate.html#QJSEnginePrivate
     """
     #  QJSEnginePrivate::QJSEnginePrivate()
-    self._noteCreation(QJSEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN16QJSEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QJSEnginePrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

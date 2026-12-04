@@ -248,9 +248,8 @@ class QRhiStats(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhistats.html#QRhiStats
     """
     #  QRhiStats::QRhiStats()
-    self._noteCreation(QRhiStats, lambda: Rituals.call(
-        'ritual_ZN9QRhiStatsC1Ev',
-    ))
+    self._noteCreation(QRhiStats, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QRhiStatsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiStats) -> None:
@@ -268,9 +267,8 @@ class QRhiStats(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRhiStats::QRhiStats(const QRhiStats &other)
-    self._noteCreation(QRhiStats, lambda: Rituals.call(
-        'ritual_ZN9QRhiStatsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiStats, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QRhiStatsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

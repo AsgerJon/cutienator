@@ -393,10 +393,10 @@ class ActionData(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  bool operator==(const ActionData &lhs, const ActionData &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_10ActionDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -424,10 +424,10 @@ class ActionData(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  bool operator!=(const ActionData &lhs, const ActionData &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_10ActionDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -453,9 +453,8 @@ class ActionData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-actiondata.html#ActionData
     """
     #  qdesigner_internal::ActionData::ActionData()
-    self._noteCreation(ActionData, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal10ActionDataC1Ev',
-    ))
+    self._noteCreation(ActionData, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10ActionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ActionData) -> None:
@@ -477,10 +476,9 @@ class ActionData(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::ActionData::ActionData(const
     #      qdesigner_internal::ActionData &other)
-    self._noteCreation(ActionData, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal10ActionDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ActionData, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10ActionDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -141,10 +141,9 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     """
     #  QQmlInterceptorMetaObject *QQmlInterceptorMetaObject::get(QObject
     #      *obj)
-    address = Rituals.call(
-        'ritual_ZN25QQmlInterceptorMetaObject3getEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlInterceptorMetaObject3getEP7QObject',
+        CuteMixin._addressOf(obj, 'QObject'))
     return QQmlInterceptorMetaObject._cuteAt(address)
 
   @staticmethod
@@ -173,11 +172,11 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     """
     #  void QQmlInterceptorMetaObject::setInterceptionMode(QObject *object,
     #      InterceptionBehavior behavior)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN25QQmlInterceptorMetaObject19setInterceptionModeEP7QObjec'
         'tNS_20InterceptionBehaviorE',
-        CuteMixin._addressOf(object, 'QObject'), behavior.value,
-    )
+        CuteMixin._addressOf(object, 'QObject'), behavior.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,11 +403,11 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     """
     #  QQmlInterceptorMetaObject::QQmlInterceptorMetaObject(QObject *obj,
     #      const QQmlPropertyCache::ConstPtr &cache)
-    self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.call(
+    self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN25QQmlInterceptorMetaObjectC1EP7QObjectRKN17QQmlPropertyC'
-        'ache8ConstPtrE',
-        self._addressOf(obj, 'QObject'), self._valueOf(cache),
-    ))
+        'ache8ConstPtrE', self._addressOf(obj, 'QObject'),
+        self._valueOf(cache)))
 
   @overload(THIS)
   def __init__(self, other: QQmlInterceptorMetaObject) -> None:
@@ -429,9 +428,9 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     """
     #  QQmlInterceptorMetaObject::QQmlInterceptorMetaObject(const
     #      QQmlInterceptorMetaObject &other)
-    self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.call(
-        'ritual_ZN25QQmlInterceptorMetaObjectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlInterceptorMetaObjectC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

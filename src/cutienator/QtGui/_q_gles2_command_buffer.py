@@ -294,9 +294,8 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         """
         #  QGles2CommandBuffer::Command::Args::Args()
         self._noteCreation(
-            QGles2CommandBuffer.Command.Args, lambda: Rituals.call(
-                'ritual_ZN19QGles2CommandBuffer7Command4ArgsC1Ev',
-            ))
+            QGles2CommandBuffer.Command.Args, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN19QGles2CommandBuffer7Command4ArgsC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QGles2CommandBuffer.Command.Args) -> None:
@@ -319,10 +318,10 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         #  QGles2CommandBuffer::Command::Args::Args(const
         #      QGles2CommandBuffer::Command::Args &other)
         self._noteCreation(
-            QGles2CommandBuffer.Command.Args, lambda: Rituals.call(
+            QGles2CommandBuffer.Command.Args, lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer7Command4ArgsC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,9 +443,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       https://doc.qt.io/qt-6/qgles2commandbuffer-command.html#Command
       """
       #  QGles2CommandBuffer::Command::Command()
-      self._noteCreation(QGles2CommandBuffer.Command, lambda: Rituals.call(
-          'ritual_ZN19QGles2CommandBuffer7CommandC1Ev',
-      ))
+      self._noteCreation(
+          QGles2CommandBuffer.Command, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN19QGles2CommandBuffer7CommandC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2CommandBuffer.Command) -> None:
@@ -468,10 +467,10 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       """
       #  QGles2CommandBuffer::Command::Command(const
       #      QGles2CommandBuffer::Command &other)
-      self._noteCreation(QGles2CommandBuffer.Command, lambda: Rituals.call(
-          'ritual_ZN19QGles2CommandBuffer7CommandC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QGles2CommandBuffer.Command, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN19QGles2CommandBuffer7CommandC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -618,9 +617,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       """
       #  QGles2CommandBuffer::ComputePassState::ComputePassState()
       self._noteCreation(
-          QGles2CommandBuffer.ComputePassState, lambda: Rituals.call(
-              'ritual_ZN19QGles2CommandBuffer16ComputePassStateC1Ev',
-          ))
+          QGles2CommandBuffer.ComputePassState, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN19QGles2CommandBuffer16ComputePassStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2CommandBuffer.ComputePassState) -> None:
@@ -643,10 +642,10 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       #  QGles2CommandBuffer::ComputePassState::ComputePassState(const
       #      QGles2CommandBuffer::ComputePassState &other)
       self._noteCreation(
-          QGles2CommandBuffer.ComputePassState, lambda: Rituals.call(
+          QGles2CommandBuffer.ComputePassState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN19QGles2CommandBuffer16ComputePassStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,10 +1038,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         """
         #  QGles2CommandBuffer::GraphicsPassState::Blend::Blend()
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.Blend, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.Blend,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState5BlendC1E'
-                'v',
-            ))
+                'v'))
 
       @overload(THIS)
       def __init__(
@@ -1069,11 +1069,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         #  QGles2CommandBuffer::GraphicsPassState::Blend::Blend(const
         #      QGles2CommandBuffer::GraphicsPassState::Blend &other)
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.Blend, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.Blend,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState5BlendC1E'
-                'RKS1_',
-                self._valueOf(other),
-            ))
+                'RKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1344,10 +1344,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         """
         #  QGles2CommandBuffer::GraphicsPassState::ColorMask::ColorMask()
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.ColorMask, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.ColorMask,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMas'
-                'kC1Ev',
-            ))
+                'kC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1374,11 +1375,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         #  QGles2CommandBuffer::GraphicsPassState::ColorMask::ColorMask(const
         #      QGles2CommandBuffer::GraphicsPassState::ColorMask &other)
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.ColorMask, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.ColorMask,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMas'
-                'kC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'kC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1651,10 +1652,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         """
         #  QGles2CommandBuffer::GraphicsPassState::StencilFace::StencilFace()
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.StencilFace, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.StencilFace,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState11Stencil'
-                'FaceC1Ev',
-            ))
+                'FaceC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1682,11 +1684,11 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
         #      StencilFace(const
         #      QGles2CommandBuffer::GraphicsPassState::StencilFace &other)
         self._noteCreation(
-            QGles2CommandBuffer.GraphicsPassState.StencilFace, lambda: Rituals.call(
+            QGles2CommandBuffer.GraphicsPassState.StencilFace,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN19QGles2CommandBuffer17GraphicsPassState11Stencil'
-                'FaceC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'FaceC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2316,9 +2318,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       """
       #  QGles2CommandBuffer::GraphicsPassState::GraphicsPassState()
       self._noteCreation(
-          QGles2CommandBuffer.GraphicsPassState, lambda: Rituals.call(
-              'ritual_ZN19QGles2CommandBuffer17GraphicsPassStateC1Ev',
-          ))
+          QGles2CommandBuffer.GraphicsPassState, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN19QGles2CommandBuffer17GraphicsPassStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2CommandBuffer.GraphicsPassState) -> None:
@@ -2341,10 +2343,10 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       #  QGles2CommandBuffer::GraphicsPassState::GraphicsPassState(const
       #      QGles2CommandBuffer::GraphicsPassState &other)
       self._noteCreation(
-          QGles2CommandBuffer.GraphicsPassState, lambda: Rituals.call(
+          QGles2CommandBuffer.GraphicsPassState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN19QGles2CommandBuffer17GraphicsPassStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2572,9 +2574,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       """
       #  QGles2CommandBuffer::TextureUnitState::TextureUnitState()
       self._noteCreation(
-          QGles2CommandBuffer.TextureUnitState, lambda: Rituals.call(
-              'ritual_ZN19QGles2CommandBuffer16TextureUnitStateC1Ev',
-          ))
+          QGles2CommandBuffer.TextureUnitState, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN19QGles2CommandBuffer16TextureUnitStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2CommandBuffer.TextureUnitState) -> None:
@@ -2597,10 +2599,10 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       #  QGles2CommandBuffer::TextureUnitState::TextureUnitState(const
       #      QGles2CommandBuffer::TextureUnitState &other)
       self._noteCreation(
-          QGles2CommandBuffer.TextureUnitState, lambda: Rituals.call(
+          QGles2CommandBuffer.TextureUnitState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN19QGles2CommandBuffer16TextureUnitStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3024,10 +3026,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       object.
     """
     #  QGles2CommandBuffer::QGles2CommandBuffer(QRhiImplementation *rhi)
-    self._noteCreation(QGles2CommandBuffer, lambda: Rituals.call(
-        'ritual_ZN19QGles2CommandBufferC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QGles2CommandBuffer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QGles2CommandBufferC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

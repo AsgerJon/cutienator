@@ -132,9 +132,8 @@ class QBufferCaptureForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbuffercaptureforeign.html#QBufferCaptureForeign
     """
     #  QBufferCaptureForeign::QBufferCaptureForeign()
-    self._noteCreation(QBufferCaptureForeign, lambda: Rituals.call(
-        'ritual_ZN21QBufferCaptureForeignC1Ev',
-    ))
+    self._noteCreation(QBufferCaptureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QBufferCaptureForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBufferCaptureForeign) -> None:
@@ -155,9 +154,9 @@ class QBufferCaptureForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QBufferCaptureForeign::QBufferCaptureForeign(const
     #      QBufferCaptureForeign &other)
-    self._noteCreation(QBufferCaptureForeign, lambda: Rituals.call(
-        'ritual_ZN21QBufferCaptureForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBufferCaptureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QBufferCaptureForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

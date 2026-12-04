@@ -202,10 +202,9 @@ class QSignalBlocker(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSignalBlocker::QSignalBlocker(QObject *o)
-    self._noteCreation(QSignalBlocker, lambda: Rituals.call(
-        'ritual_ZN14QSignalBlockerC1EP7QObject',
-        self._addressOf(o, 'QObject'),
-    ))
+    self._noteCreation(QSignalBlocker, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QSignalBlockerC1EP7QObject',
+        self._addressOf(o, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

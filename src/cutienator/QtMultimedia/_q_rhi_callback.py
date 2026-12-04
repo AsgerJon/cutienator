@@ -127,9 +127,8 @@ class QRhiCallback(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhicallback.html#QRhiCallback
     """
     #  QRhiCallback::QRhiCallback()
-    self._noteCreation(QRhiCallback, lambda: Rituals.call(
-        'ritual_ZN12QRhiCallbackC1Ev',
-    ))
+    self._noteCreation(QRhiCallback, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QRhiCallbackC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

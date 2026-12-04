@@ -594,9 +594,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qlocaledata-datarange.html#DataRange
       """
       #  QLocaleData::DataRange::DataRange()
-      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData9DataRangeC1Ev',
-      ))
+      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData9DataRangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.DataRange) -> None:
@@ -616,9 +615,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::DataRange::DataRange(const QLocaleData::DataRange
       #      &other)
-      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData9DataRangeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData9DataRangeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1102,9 +1101,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  QLocaleData::DigitSequence::DigitSequence(const DigitSequence &a0)
-      self._noteCreation(QLocaleData.DigitSequence, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData13DigitSequenceC1ERKS0_', self._valueOf(a0),
-      ))
+      self._noteCreation(QLocaleData.DigitSequence, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData13DigitSequenceC1ERKS0_',
+          self._valueOf(a0)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1339,9 +1338,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qlocaledata-groupsizes.html#GroupSizes
       """
       #  QLocaleData::GroupSizes::GroupSizes()
-      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData10GroupSizesC1Ev',
-      ))
+      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData10GroupSizesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.GroupSizes) -> None:
@@ -1362,9 +1360,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::GroupSizes::GroupSizes(const QLocaleData::GroupSizes
       #      &other)
-      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData10GroupSizesC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData10GroupSizesC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1894,10 +1892,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::NumericData::NumericData(const QLocaleData::NumericData
       #      &other)
-      self._noteCreation(QLocaleData.NumericData, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData11NumericDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QLocaleData.NumericData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData11NumericDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2098,9 +2095,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qlocaledata-parsingresult.html#ParsingResult
       """
       #  QLocaleData::ParsingResult::ParsingResult()
-      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData13ParsingResultC1Ev',
-      ))
+      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData13ParsingResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.ParsingResult) -> None:
@@ -2121,10 +2117,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::ParsingResult::ParsingResult(const
       #      QLocaleData::ParsingResult &other)
-      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.call(
-          'ritual_ZN11QLocaleData13ParsingResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QLocaleData13ParsingResultC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2173,10 +2168,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     #  float QLocaleData::convertDoubleToFloat(double d, bool *ok)
     ok = ctypes.c_bool()
-    given = Rituals.call(
-        'ritual_ZN11QLocaleData20convertDoubleToFloatEdPb',
-        d, ctypes.addressof(ok),
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QLocaleData20convertDoubleToFloatEdPb', d,
+        ctypes.addressof(ok))
     return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4932,9 +4926,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlocaledata.html#QLocaleData
     """
     #  QLocaleData::QLocaleData()
-    self._noteCreation(QLocaleData, lambda: Rituals.call(
-        'ritual_ZN11QLocaleDataC1Ev',
-    ))
+    self._noteCreation(QLocaleData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QLocaleDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLocaleData) -> None:
@@ -4952,9 +4945,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLocaleData::QLocaleData(const QLocaleData &other)
-    self._noteCreation(QLocaleData, lambda: Rituals.call(
-        'ritual_ZN11QLocaleDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLocaleData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QLocaleDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -352,9 +352,8 @@ class QGraphicsGridLayoutEngine(QGridLayoutEngine):
     https://doc.qt.io/qt-6/qgraphicsgridlayoutengine.html
     """
     #  QGraphicsGridLayoutEngine::QGraphicsGridLayoutEngine()
-    self._noteCreation(QGraphicsGridLayoutEngine, lambda: Rituals.call(
-        'ritual_ZN25QGraphicsGridLayoutEngineC1Ev',
-    ))
+    self._noteCreation(QGraphicsGridLayoutEngine, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN25QGraphicsGridLayoutEngineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsGridLayoutEngine) -> None:
@@ -375,9 +374,9 @@ class QGraphicsGridLayoutEngine(QGridLayoutEngine):
     """
     #  QGraphicsGridLayoutEngine::QGraphicsGridLayoutEngine(const
     #      QGraphicsGridLayoutEngine &other)
-    self._noteCreation(QGraphicsGridLayoutEngine, lambda: Rituals.call(
-        'ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsGridLayoutEngine, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

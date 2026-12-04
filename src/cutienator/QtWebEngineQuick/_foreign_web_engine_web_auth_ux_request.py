@@ -153,9 +153,9 @@ class ForeignWebEngineWebAuthUxRequest(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineWebAuthUxRequest::ForeignWebEngineWebAuthUxRequest()
     self._noteCreation(
-        ForeignWebEngineWebAuthUxRequest, lambda: Rituals.call(
-            'ritual_ZN32ForeignWebEngineWebAuthUxRequestC1Ev',
-        ))
+        ForeignWebEngineWebAuthUxRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN32ForeignWebEngineWebAuthUxRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineWebAuthUxRequest) -> None:
@@ -179,10 +179,10 @@ class ForeignWebEngineWebAuthUxRequest(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEngineWebAuthUxRequest(const
     #      ForeignWebEngineWebAuthUxRequest &other)
     self._noteCreation(
-        ForeignWebEngineWebAuthUxRequest, lambda: Rituals.call(
+        ForeignWebEngineWebAuthUxRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN32ForeignWebEngineWebAuthUxRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

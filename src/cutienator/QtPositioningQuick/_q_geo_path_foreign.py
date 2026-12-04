@@ -130,9 +130,8 @@ class QGeoPathForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeopathforeign.html#QGeoPathForeign
     """
     #  QGeoPathForeign::QGeoPathForeign()
-    self._noteCreation(QGeoPathForeign, lambda: Rituals.call(
-        'ritual_ZN15QGeoPathForeignC1Ev',
-    ))
+    self._noteCreation(QGeoPathForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN15QGeoPathForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoPathForeign) -> None:
@@ -151,9 +150,9 @@ class QGeoPathForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoPathForeign::QGeoPathForeign(const QGeoPathForeign &other)
-    self._noteCreation(QGeoPathForeign, lambda: Rituals.call(
-        'ritual_ZN15QGeoPathForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPathForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN15QGeoPathForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

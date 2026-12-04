@@ -276,9 +276,8 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgles2uniformdescription.html
     """
     #  QGles2UniformDescription::QGles2UniformDescription()
-    self._noteCreation(QGles2UniformDescription, lambda: Rituals.call(
-        'ritual_ZN24QGles2UniformDescriptionC1Ev',
-    ))
+    self._noteCreation(QGles2UniformDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QGles2UniformDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGles2UniformDescription) -> None:
@@ -299,9 +298,9 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QGles2UniformDescription::QGles2UniformDescription(const
     #      QGles2UniformDescription &other)
-    self._noteCreation(QGles2UniformDescription, lambda: Rituals.call(
-        'ritual_ZN24QGles2UniformDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGles2UniformDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QGles2UniformDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

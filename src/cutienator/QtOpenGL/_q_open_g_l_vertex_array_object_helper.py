@@ -122,11 +122,10 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVertexArrayObjectHelper *QOpenGLVertexArrayObjectHelper::
     #      vertexArrayObjectHelperForContext(QOpenGLContext *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN30QOpenGLVertexArrayObjectHelper33vertexArrayObjectHelper'
-        'ForContextEP14QOpenGLContext',
-        CuteMixin._addressOf(context),
-    )
+        'ForContextEP14QOpenGLContext', CuteMixin._addressOf(context))
     return QOpenGLVertexArrayObjectHelper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,10 +279,11 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVertexArrayObjectHelper::QOpenGLVertexArrayObjectHelper(
     #      QOpenGLContext *context)
-    self._noteCreation(QOpenGLVertexArrayObjectHelper, lambda: Rituals.call(
-        'ritual_ZN30QOpenGLVertexArrayObjectHelperC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(
+        QOpenGLVertexArrayObjectHelper, lambda: Rituals.callFrom(
+            'QtOpenGL',
+            'ritual_ZN30QOpenGLVertexArrayObjectHelperC1EP14QOpenGLContext',
+            self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

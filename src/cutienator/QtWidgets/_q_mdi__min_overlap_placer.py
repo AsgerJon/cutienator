@@ -103,11 +103,10 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  int QMdi::MinOverlapPlacer::accumulatedOverlap(const QRect &source,
     #      const QList<QRect> &rects)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18accumulatedOverlapERK5QRectRK5QL'
-        'istIS1_E',
-        CuteMixin._valueOf(source), CuteMixin._valueOf(rects),
-    )
+        'istIS1_E', CuteMixin._valueOf(source), CuteMixin._valueOf(rects))
 
   @staticmethod
   @overload(QList[QRect], QList[QRect])
@@ -140,11 +139,10 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QRect QMdi::MinOverlapPlacer::findMinOverlapRect(const QList<QRect>
     #      &source, const QList<QRect> &rects)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18findMinOverlapRectERK5QListI5QRe'
-        'ctES5_',
-        CuteMixin._valueOf(source), CuteMixin._valueOf(rects),
-    )
+        'ctES5_', CuteMixin._valueOf(source), CuteMixin._valueOf(rects))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -185,12 +183,11 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QList<QRect> QMdi::MinOverlapPlacer::getCandidatePlacements(const
     #      QSize &size, const QList<QRect> &rects, const QRect &domain)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer22getCandidatePlacementsERK5QSizeR'
-        'K5QListI5QRectERKS5_',
-        CuteMixin._valueOf(size), CuteMixin._valueOf(rects),
-        CuteMixin._valueOf(domain),
-    )
+        'K5QListI5QRectERKS5_', CuteMixin._valueOf(size),
+        CuteMixin._valueOf(rects), CuteMixin._valueOf(domain))
     from ..QtCore import QRect
     return QList[QRect]._cuteOwning(address)
 
@@ -232,12 +229,11 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect &domain,
     #      const QList<QRect> &rects, QList<QRect> &source)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer17findBestPlacementERK5QRectRK5QLi'
-        'stIS1_ERS5_',
-        CuteMixin._valueOf(domain), CuteMixin._valueOf(rects),
-        CuteMixin._valueOf(source),
-    )
+        'stIS1_ERS5_', CuteMixin._valueOf(domain), CuteMixin._valueOf(rects),
+        CuteMixin._valueOf(source))
     from ..QtCore import QPoint
     given = QPoint._cuteOwning(address)
     return given, source
@@ -274,11 +270,10 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
     #      &domain, QList<QRect> &source)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer15findNonInsidersERK5QRectR5QListI'
-        'S1_E',
-        CuteMixin._valueOf(domain), CuteMixin._valueOf(source),
-    )
+        'S1_E', CuteMixin._valueOf(domain), CuteMixin._valueOf(source))
     from ..QtCore import QRect
     given = QList[QRect]._cuteOwning(address)
     return given, source
@@ -315,11 +310,10 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QList<QRect> QMdi::MinOverlapPlacer::findMaxOverlappers(const QRect
     #      &domain, const QList<QRect> &source)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18findMaxOverlappersERK5QRectRK5QL'
-        'istIS1_E',
-        CuteMixin._valueOf(domain), CuteMixin._valueOf(source),
-    )
+        'istIS1_E', CuteMixin._valueOf(domain), CuteMixin._valueOf(source))
     from ..QtCore import QRect
     return QList[QRect]._cuteOwning(address)
 
@@ -431,9 +425,8 @@ class MinOverlapPlacer(QMdi.Placer):
     https://doc.qt.io/qt-6/qmdi-minoverlapplacer.html#MinOverlapPlacer
     """
     #  QMdi::MinOverlapPlacer::MinOverlapPlacer()
-    self._noteCreation(MinOverlapPlacer, lambda: Rituals.call(
-        'ritual_ZN4QMdi16MinOverlapPlacerC1Ev',
-    ))
+    self._noteCreation(MinOverlapPlacer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi16MinOverlapPlacerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MinOverlapPlacer) -> None:
@@ -454,9 +447,9 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QMdi::MinOverlapPlacer::MinOverlapPlacer(const QMdi::MinOverlapPlacer
     #      &other)
-    self._noteCreation(MinOverlapPlacer, lambda: Rituals.call(
-        'ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MinOverlapPlacer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

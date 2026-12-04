@@ -130,10 +130,10 @@ class QWaylandQuickHardwareLayer(QObject):
     """
     #  QString QWaylandQuickHardwareLayer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN26QWaylandQuickHardwareLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +297,10 @@ class QWaylandQuickHardwareLayer(QObject):
     """
     #  QWaylandQuickHardwareLayer::QWaylandQuickHardwareLayer(QObject
     #      *parent)
-    self._noteCreation(QWaylandQuickHardwareLayer, lambda: Rituals.call(
+    self._noteCreation(QWaylandQuickHardwareLayer, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN26QWaylandQuickHardwareLayerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,10 +264,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QPermission &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK11QPermission',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zls6QDebugRK11QPermission',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -293,9 +292,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpermission.html#QPermission
     """
     #  QPermission::QPermission()
-    self._noteCreation(QPermission, lambda: Rituals.call(
-        'ritual_ZN11QPermissionC1Ev',
-    ))
+    self._noteCreation(QPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QPermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPermission) -> None:
@@ -313,9 +311,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPermission::QPermission(const QPermission &other)
-    self._noteCreation(QPermission, lambda: Rituals.call(
-        'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

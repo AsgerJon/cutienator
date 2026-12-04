@@ -180,9 +180,8 @@ class Pt(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-pt.html#Pt
     """
     #  QSGBatchRenderer::Pt::Pt()
-    self._noteCreation(Pt, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer2PtC1Ev',
-    ))
+    self._noteCreation(Pt, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer2PtC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Pt) -> None:
@@ -200,9 +199,9 @@ class Pt(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QSGBatchRenderer::Pt::Pt(const QSGBatchRenderer::Pt &other)
-    self._noteCreation(Pt, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer2PtC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Pt, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer2PtC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,10 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
     """
     #  QString QmlAmbientLightSensorReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN28QmlAmbientLightSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_lightLevel_offset() -> int:
@@ -172,10 +172,10 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
     """
     #  size_t
     #      QmlAmbientLightSensorReading::_qt_property_m_lightLevel_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN28QmlAmbientLightSensorReading32_qt_property_m_lightLevel'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,10 +345,11 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
     """
     #  QmlAmbientLightSensorReading::QmlAmbientLightSensorReading(
     #      QAmbientLightSensor *sensor)
-    self._noteCreation(QmlAmbientLightSensorReading, lambda: Rituals.call(
-        'ritual_ZN28QmlAmbientLightSensorReadingC1EP19QAmbientLightSensor',
-        self._addressOf(sensor),
-    ))
+    self._noteCreation(
+        QmlAmbientLightSensorReading, lambda: Rituals.callFrom(
+            'QtSensorsQuick',
+            'ritual_ZN28QmlAmbientLightSensorReadingC1EP19QAmbientLightSenso'
+            'r', self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

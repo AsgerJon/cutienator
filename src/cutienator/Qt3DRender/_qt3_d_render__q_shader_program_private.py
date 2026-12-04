@@ -111,11 +111,10 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     """
     #  QByteArray Qt3DRender::QShaderProgramPrivate::deincludify(const
     #      QByteArray &contents, const QString &filePath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate11deincludifyERK10QByt'
-        'eArrayRK7QString',
-        CuteMixin._valueOf(contents), filePath,
-    )
+        'eArrayRK7QString', CuteMixin._valueOf(contents), filePath)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -143,11 +142,10 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     """
     #  QByteArray Qt3DRender::QShaderProgramPrivate::deincludify(const
     #      QString &filePath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate11deincludifyERK7QStri'
-        'ng',
-        filePath,
-    )
+        'ng', filePath)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -202,13 +200,13 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     currentBinding = ctypes.c_int(currentBinding)
     currentInputLocation = ctypes.c_int(currentInputLocation)
     currentOutputLocation = ctypes.c_int(currentOutputLocation)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate25resolveAutoBindingIn'
-        'dicesERK10QByteArrayRiS4_S4_',
-        CuteMixin._valueOf(content), ctypes.addressof(currentBinding),
+        'dicesERK10QByteArrayRiS4_S4_', CuteMixin._valueOf(content),
+        ctypes.addressof(currentBinding),
         ctypes.addressof(currentInputLocation),
-        ctypes.addressof(currentOutputLocation),
-    )
+        ctypes.addressof(currentOutputLocation))
     from ..QtCore import QByteArray
     given = QByteArray._cuteOwning(address)
     return (
@@ -243,11 +241,10 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     #  QByteArray
     #      Qt3DRender::QShaderProgramPrivate::resolveAutoBindingIndices(const
     #      QByteArray &content)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate25resolveAutoBindingIn'
-        'dicesERK10QByteArray',
-        CuteMixin._valueOf(content),
-    )
+        'dicesERK10QByteArray', CuteMixin._valueOf(content))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -660,9 +657,8 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qshaderprogramprivate.html
     """
     #  Qt3DRender::QShaderProgramPrivate::QShaderProgramPrivate()
-    self._noteCreation(QShaderProgramPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QShaderProgramPrivateC1Ev',
-    ))
+    self._noteCreation(QShaderProgramPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QShaderProgramPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

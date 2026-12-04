@@ -330,9 +330,8 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmltypenamecache-result.html#Result
       """
       #  QQmlTypeNameCache::Result::Result()
-      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
-          'ritual_ZN17QQmlTypeNameCache6ResultC1Ev',
-      ))
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN17QQmlTypeNameCache6ResultC1Ev'))
 
     @overload(QQmlImportRef)
     @overload(NoneType)
@@ -353,10 +352,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypeNameCache::Result::Result(const QQmlImportRef
       #      *importNamespace)
-      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
-          'ritual_ZN17QQmlTypeNameCache6ResultC1EPK13QQmlImportRef',
-          self._addressOf(importNamespace),
-      ))
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN17QQmlTypeNameCache6ResultC1EPK13QQmlImportRef',
+          self._addressOf(importNamespace)))
 
     @overload(QQmlType)
     def __init__(self, type: QQmlType) -> None:
@@ -375,10 +373,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
         own.
       """
       #  QQmlTypeNameCache::Result::Result(const QQmlType &type)
-      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
-          'ritual_ZN17QQmlTypeNameCache6ResultC1ERK8QQmlType',
-          self._valueOf(type),
-      ))
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN17QQmlTypeNameCache6ResultC1ERK8QQmlType',
+          self._valueOf(type)))
 
     @overload(int)
     def __init__(self, scriptIndex: int) -> None:
@@ -396,9 +393,8 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QQmlTypeNameCache::Result::Result(int scriptIndex)
-      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
-          'ritual_ZN17QQmlTypeNameCache6ResultC1Ei', scriptIndex,
-      ))
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN17QQmlTypeNameCache6ResultC1Ei', scriptIndex))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeNameCache.Result) -> None:
@@ -418,10 +414,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypeNameCache::Result::Result(const QQmlTypeNameCache::Result
       #      &other)
-      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
-          'ritual_ZN17QQmlTypeNameCache6ResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN17QQmlTypeNameCache6ResultC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,11 +468,10 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef QQmlTypeNameCache::toHashedStringRef(const
     #      QHashedStringRef &key)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlTypeNameCache17toHashedStringRefERK16QHashedStringR'
-        'ef',
-        CuteMixin._valueOf(key),
-    )
+        'ef', CuteMixin._valueOf(key))
     from . import QHashedStringRef
     return QHashedStringRef._cuteOwning(address)
 
@@ -508,10 +502,10 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef QQmlTypeNameCache::toHashedStringRef(const
     #      QV4::String *key)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlTypeNameCache17toHashedStringRefEPKN3QV46StringE',
-        CuteMixin._addressOf(key),
-    )
+        CuteMixin._addressOf(key))
     from . import QHashedStringRef
     return QHashedStringRef._cuteOwning(address)
 
@@ -538,10 +532,10 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQmlTypeNameCache::toQString(const QHashedStringRef &key)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlTypeNameCache9toQStringERK16QHashedStringRef',
-        CuteMixin._valueOf(key),
-    )
+        CuteMixin._valueOf(key))
 
   @staticmethod
   @overload(WAIT['QV4.String'])
@@ -567,10 +561,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQmlTypeNameCache::toQString(const QV4::String *key)
-    return Rituals.call(
-        'ritual_ZN17QQmlTypeNameCache9toQStringEPKN3QV46StringE',
-        CuteMixin._addressOf(key),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlTypeNameCache9toQStringEPKN3QV46StringE',
+        CuteMixin._addressOf(key))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

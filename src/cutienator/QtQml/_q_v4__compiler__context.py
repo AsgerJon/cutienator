@@ -310,9 +310,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-context-keyvaluepair.html
       """
       #  QV4::Compiler::Context::KeyValuePair::KeyValuePair()
-      self._noteCreation(Context.KeyValuePair, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ev',
-      ))
+      self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ev'))
 
     @overload(int, int)
     def __init__(self, key: int, value: int) -> None:
@@ -335,9 +334,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::KeyValuePair::KeyValuePair(quint32 key,
       #      quint32 value)
-      self._noteCreation(Context.KeyValuePair, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ejj', key, value,
-      ))
+      self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ejj', key,
+          value))
 
     @overload(THIS)
     def __init__(self, other: Context.KeyValuePair) -> None:
@@ -359,10 +358,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::KeyValuePair::KeyValuePair(const
       #      QV4::Compiler::Context::KeyValuePair &other)
-      self._noteCreation(Context.KeyValuePair, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context12KeyValuePairC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -722,9 +720,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-context-member.html#Member
       """
       #  QV4::Compiler::Context::Member::Member()
-      self._noteCreation(Context.Member, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context6MemberC1Ev',
-      ))
+      self._noteCreation(Context.Member, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context6MemberC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Context.Member) -> None:
@@ -746,10 +743,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::Member::Member(const
       #      QV4::Compiler::Context::Member &other)
-      self._noteCreation(Context.Member, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context6MemberC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Context.Member, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context6MemberC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,9 +880,10 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::PropertyDependencyMap::
       #      PropertyDependencyMap()
-      self._noteCreation(Context.PropertyDependencyMap, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1Ev',
-      ))
+      self._noteCreation(
+          Context.PropertyDependencyMap, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Context.PropertyDependencyMap) -> None:
@@ -910,10 +907,11 @@ class Context(CuteMixin, metaclass=MetaCute):
       #  QV4::Compiler::Context::PropertyDependencyMap::
       #      PropertyDependencyMap(const
       #      QV4::Compiler::Context::PropertyDependencyMap &other)
-      self._noteCreation(Context.PropertyDependencyMap, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Context.PropertyDependencyMap, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1ERKS2'
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1348,9 +1346,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-context-resolvedname.html
       """
       #  QV4::Compiler::Context::ResolvedName::ResolvedName()
-      self._noteCreation(Context.ResolvedName, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context12ResolvedNameC1Ev',
-      ))
+      self._noteCreation(Context.ResolvedName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12ResolvedNameC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Context.ResolvedName) -> None:
@@ -1372,10 +1369,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::ResolvedName::ResolvedName(const
       #      QV4::Compiler::Context::ResolvedName &other)
-      self._noteCreation(Context.ResolvedName, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context12ResolvedNameC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Context.ResolvedName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12ResolvedNameC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1637,10 +1633,10 @@ class Context(CuteMixin, metaclass=MetaCute):
         """
         #  QV4::Compiler::Context::SourceLocationTable::Entry::Entry()
         self._noteCreation(
-            Context.SourceLocationTable.Entry, lambda: Rituals.call(
+            Context.SourceLocationTable.Entry, lambda: Rituals.callFrom(
+                'QtQml',
                 'ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC'
-                '1Ev',
-            ))
+                '1Ev'))
 
       @overload(THIS)
       def __init__(self, other: Context.SourceLocationTable.Entry) -> None:
@@ -1664,11 +1660,10 @@ class Context(CuteMixin, metaclass=MetaCute):
         #  QV4::Compiler::Context::SourceLocationTable::Entry::Entry(const
         #      QV4::Compiler::Context::SourceLocationTable::Entry &other)
         self._noteCreation(
-            Context.SourceLocationTable.Entry, lambda: Rituals.call(
+            Context.SourceLocationTable.Entry, lambda: Rituals.callFrom(
+                'QtQml',
                 'ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC'
-                '1ERKS3_',
-                self._valueOf(other),
-            ))
+                '1ERKS3_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1817,9 +1812,10 @@ class Context(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-context-sourcelocationtable.html
       """
       #  QV4::Compiler::Context::SourceLocationTable::SourceLocationTable()
-      self._noteCreation(Context.SourceLocationTable, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev',
-      ))
+      self._noteCreation(
+          Context.SourceLocationTable, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Context.SourceLocationTable) -> None:
@@ -1843,10 +1839,11 @@ class Context(CuteMixin, metaclass=MetaCute):
       #  QV4::Compiler::Context::SourceLocationTable::
       #      SourceLocationTable(const
       #      QV4::Compiler::Context::SourceLocationTable &other)
-      self._noteCreation(Context.SourceLocationTable, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Context.SourceLocationTable, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1ERKS2_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3255,10 +3252,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QV4::Compiler::Context::Context(Context *parent, ContextType type)
-    self._noteCreation(Context, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler7ContextC1EPS1_NS0_11ContextTypeE',
-        self._addressOf(parent), type.value,
-    ))
+    self._noteCreation(Context, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler7ContextC1EPS1_NS0_11ContextTypeE',
+        self._addressOf(parent), type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

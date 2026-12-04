@@ -305,9 +305,10 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
       https://doc.qt.io/qt-6/qt3dextras-quickextrasnodefactory-type.html#Type
       """
       #  Qt3DExtras::QuickExtrasNodeFactory::Type::Type()
-      self._noteCreation(QuickExtrasNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1Ev',
-      ))
+      self._noteCreation(
+          QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickExtras',
+              'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1Ev'))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -339,10 +340,11 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
       """
       #  Qt3DExtras::QuickExtrasNodeFactory::Type::Type(const char
       #      *quickName, int major, int minor)
-      self._noteCreation(QuickExtrasNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1EPKcii',
-          self._bytesOf(quickName), major, minor,
-      ))
+      self._noteCreation(
+          QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickExtras',
+              'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1EPKcii',
+              self._bytesOf(quickName), major, minor))
 
     @overload(THIS)
     def __init__(self, other: QuickExtrasNodeFactory.Type) -> None:
@@ -364,10 +366,11 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
       """
       #  Qt3DExtras::QuickExtrasNodeFactory::Type::Type(const
       #      Qt3DExtras::QuickExtrasNodeFactory::Type &other)
-      self._noteCreation(QuickExtrasNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickExtras',
+              'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,9 +460,9 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
     https://doc.qt.io/qt-6/qt3dextras-quickextrasnodefactory.html
     """
     #  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory()
-    self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev',
-    ))
+    self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras',
+        'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QuickExtrasNodeFactory) -> None:
@@ -481,10 +484,10 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory(const
     #      Qt3DExtras::QuickExtrasNodeFactory &other)
-    self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.call(
+    self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

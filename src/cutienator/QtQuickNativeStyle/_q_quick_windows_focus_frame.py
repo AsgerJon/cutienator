@@ -124,10 +124,10 @@ class QQuickWindowsFocusFrame(QQuickFocusFrame):
     """
     #  QString QQuickWindowsFocusFrame::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN23QQuickWindowsFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,9 +198,8 @@ class QQuickWindowsFocusFrame(QQuickFocusFrame):
     https://doc.qt.io/qt-6/qquickwindowsfocusframe.html
     """
     #  QQuickWindowsFocusFrame::QQuickWindowsFocusFrame()
-    self._noteCreation(QQuickWindowsFocusFrame, lambda: Rituals.call(
-        'ritual_ZN23QQuickWindowsFocusFrameC1Ev',
-    ))
+    self._noteCreation(QQuickWindowsFocusFrame, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN23QQuickWindowsFocusFrameC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

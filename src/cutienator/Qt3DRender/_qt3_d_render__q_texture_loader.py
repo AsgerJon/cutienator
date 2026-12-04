@@ -126,10 +126,9 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
     """
     #  QString Qt3DRender::QTextureLoader::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QTextureLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QTextureLoader2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,10 +288,10 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QTextureLoader::QTextureLoader(Qt3DCore::QNode *parent)
-    self._noteCreation(QTextureLoader, lambda: Rituals.call(
+    self._noteCreation(QTextureLoader, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QTextureLoaderC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

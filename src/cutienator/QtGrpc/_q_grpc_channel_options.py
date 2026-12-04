@@ -141,9 +141,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QtGrpc::CompressionAlgorithms
     #      QGrpcChannelOptions::supportedCompressionAlgorithms()
-    return QtGrpc.CompressionAlgorithms(Rituals.call(
-        'ritual_ZN19QGrpcChannelOptions30supportedCompressionAlgorithmsEv',
-    ))
+    return QtGrpc.CompressionAlgorithms(Rituals.callFrom(
+        'QtGrpc',
+        'ritual_ZN19QGrpcChannelOptions30supportedCompressionAlgorithmsEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,10 +626,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGrpcChannelOptions &lhs, const
     #      QGrpcChannelOptions &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QGrpcChannelOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZeqRK19QGrpcChannelOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -658,10 +657,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGrpcChannelOptions &lhs, const
     #      QGrpcChannelOptions &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QGrpcChannelOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZneRK19QGrpcChannelOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -695,10 +693,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QGrpcChannelOptions &chOpts)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QGrpcChannelOptions',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGrpc', 'ritual_Zls6QDebugRK19QGrpcChannelOptions',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -726,9 +723,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpcchanneloptions.html#QGrpcChannelOptions
     """
     #  QGrpcChannelOptions::QGrpcChannelOptions()
-    self._noteCreation(QGrpcChannelOptions, lambda: Rituals.call(
-        'ritual_ZN19QGrpcChannelOptionsC1Ev',
-    ))
+    self._noteCreation(QGrpcChannelOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGrpcChannelOptions) -> None:
@@ -749,9 +745,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcChannelOptions::QGrpcChannelOptions(const QGrpcChannelOptions
     #      &other)
-    self._noteCreation(QGrpcChannelOptions, lambda: Rituals.call(
-        'ritual_ZN19QGrpcChannelOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGrpcChannelOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

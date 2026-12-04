@@ -302,9 +302,8 @@ class QIconTheme(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qicontheme.html#QIconTheme
     """
     #  QIconTheme::QIconTheme()
-    self._noteCreation(QIconTheme, lambda: Rituals.call(
-        'ritual_ZN10QIconThemeC1Ev',
-    ))
+    self._noteCreation(QIconTheme, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QIconThemeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIconTheme) -> None:
@@ -322,9 +321,8 @@ class QIconTheme(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QIconTheme::QIconTheme(const QIconTheme &other)
-    self._noteCreation(QIconTheme, lambda: Rituals.call(
-        'ritual_ZN10QIconThemeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIconTheme, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QIconThemeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -632,9 +632,9 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       """
       #  QStyleKitStylePrivate::ControlMetrics::ControlMetrics()
       self._noteCreation(
-          QStyleKitStylePrivate.ControlMetrics, lambda: Rituals.call(
-              'ritual_ZN21QStyleKitStylePrivate14ControlMetricsC1Ev',
-          ))
+          QStyleKitStylePrivate.ControlMetrics, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
+              'ritual_ZN21QStyleKitStylePrivate14ControlMetricsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStyleKitStylePrivate.ControlMetrics) -> None:
@@ -657,10 +657,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #  QStyleKitStylePrivate::ControlMetrics::ControlMetrics(const
       #      QStyleKitStylePrivate::ControlMetrics &other)
       self._noteCreation(
-          QStyleKitStylePrivate.ControlMetrics, lambda: Rituals.call(
+          QStyleKitStylePrivate.ControlMetrics, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate14ControlMetricsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -860,10 +860,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         QStyleKitStylePrivate::MetricsCacheKey, which stays Python's own.
       """
       #  bool operator==(MetricsCacheKey lhs, MetricsCacheKey rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtLabsStyleKit',
           'ritual_ZeqN21QStyleKitStylePrivate15MetricsCacheKeyES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -890,9 +890,9 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       """
       #  QStyleKitStylePrivate::MetricsCacheKey::MetricsCacheKey()
       self._noteCreation(
-          QStyleKitStylePrivate.MetricsCacheKey, lambda: Rituals.call(
-              'ritual_ZN21QStyleKitStylePrivate15MetricsCacheKeyC1Ev',
-          ))
+          QStyleKitStylePrivate.MetricsCacheKey, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
+              'ritual_ZN21QStyleKitStylePrivate15MetricsCacheKeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStyleKitStylePrivate.MetricsCacheKey) -> None:
@@ -915,10 +915,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #  QStyleKitStylePrivate::MetricsCacheKey::MetricsCacheKey(const
       #      QStyleKitStylePrivate::MetricsCacheKey &other)
       self._noteCreation(
-          QStyleKitStylePrivate.MetricsCacheKey, lambda: Rituals.call(
+          QStyleKitStylePrivate.MetricsCacheKey, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate15MetricsCacheKeyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1276,10 +1276,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #  QStyleKitStylePrivate::QQStyleKitLayoutResolved::
       #      QQStyleKitLayoutResolved()
       self._noteCreation(
-          QStyleKitStylePrivate.QQStyleKitLayoutResolved, lambda: Rituals.call(
+          QStyleKitStylePrivate.QQStyleKitLayoutResolved,
+          lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate24QQStyleKitLayoutResolvedC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1308,11 +1309,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #      QQStyleKitLayoutResolved(const
       #      QStyleKitStylePrivate::QQStyleKitLayoutResolved &other)
       self._noteCreation(
-          QStyleKitStylePrivate.QQStyleKitLayoutResolved, lambda: Rituals.call(
+          QStyleKitStylePrivate.QQStyleKitLayoutResolved,
+          lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate24QQStyleKitLayoutResolvedC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1652,9 +1653,9 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       """
       #  QStyleKitStylePrivate::QQStyleKitResolved::QQStyleKitResolved()
       self._noteCreation(
-          QStyleKitStylePrivate.QQStyleKitResolved, lambda: Rituals.call(
-              'ritual_ZN21QStyleKitStylePrivate18QQStyleKitResolvedC1Ev',
-          ))
+          QStyleKitStylePrivate.QQStyleKitResolved, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
+              'ritual_ZN21QStyleKitStylePrivate18QQStyleKitResolvedC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1680,10 +1681,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #  QStyleKitStylePrivate::QQStyleKitResolved::QQStyleKitResolved(const
       #      QStyleKitStylePrivate::QQStyleKitResolved &other)
       self._noteCreation(
-          QStyleKitStylePrivate.QQStyleKitResolved, lambda: Rituals.call(
+          QStyleKitStylePrivate.QQStyleKitResolved, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate18QQStyleKitResolvedC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1911,10 +1912,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
           own.
         """
         #  bool operator==(const Action &l, const Action &r)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtLabsStyleKit',
             'ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey6ActionES3_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(r),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(r))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -1941,9 +1942,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         """
         #  QStyleKitStylePrivate::SubElementKey::Action::Action()
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.Action, lambda: Rituals.call(
-                'ritual_ZN21QStyleKitStylePrivate13SubElementKey6ActionC1Ev',
-            ))
+            QStyleKitStylePrivate.SubElementKey.Action,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
+                'ritual_ZN21QStyleKitStylePrivate13SubElementKey6ActionC1E'
+                'v'))
 
       @overload(THIS)
       def __init__(
@@ -1970,11 +1973,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         #  QStyleKitStylePrivate::SubElementKey::Action::Action(const
         #      QStyleKitStylePrivate::SubElementKey::Action &other)
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.Action, lambda: Rituals.call(
+            QStyleKitStylePrivate.SubElementKey.Action,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
                 'ritual_ZN21QStyleKitStylePrivate13SubElementKey6ActionC1ER'
-                'KS1_',
-                self._valueOf(other),
-            ))
+                'KS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2240,11 +2243,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
           Python's own.
         """
         #  bool operator==(const ItemViewCell &l, const ItemViewCell &r)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtLabsStyleKit',
             'ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey12ItemViewC'
-            'ellES3_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(r),
-        )
+            'ellES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(r))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -2271,10 +2273,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         """
         #  QStyleKitStylePrivate::SubElementKey::ItemViewCell::ItemViewCell()
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.ItemViewCell, lambda: Rituals.call(
+            QStyleKitStylePrivate.SubElementKey.ItemViewCell,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
                 'ritual_ZN21QStyleKitStylePrivate13SubElementKey12ItemViewC'
-                'ellC1Ev',
-            ))
+                'ellC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2302,11 +2305,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         #      ItemViewCell(const
         #      QStyleKitStylePrivate::SubElementKey::ItemViewCell &other)
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.ItemViewCell, lambda: Rituals.call(
+            QStyleKitStylePrivate.SubElementKey.ItemViewCell,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
                 'ritual_ZN21QStyleKitStylePrivate13SubElementKey12ItemViewC'
-                'ellC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'ellC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2478,10 +2481,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
           own.
         """
         #  bool operator==(const Tab &l, const Tab &r)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtLabsStyleKit',
             'ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey3TabES3_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(r),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(r))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -2508,9 +2511,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         """
         #  QStyleKitStylePrivate::SubElementKey::Tab::Tab()
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.Tab, lambda: Rituals.call(
-                'ritual_ZN21QStyleKitStylePrivate13SubElementKey3TabC1Ev',
-            ))
+            QStyleKitStylePrivate.SubElementKey.Tab,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
+                'ritual_ZN21QStyleKitStylePrivate13SubElementKey3TabC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2537,11 +2541,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         #  QStyleKitStylePrivate::SubElementKey::Tab::Tab(const
         #      QStyleKitStylePrivate::SubElementKey::Tab &other)
         self._noteCreation(
-            QStyleKitStylePrivate.SubElementKey.Tab, lambda: Rituals.call(
+            QStyleKitStylePrivate.SubElementKey.Tab,
+            lambda: Rituals.callFrom(
+                'QtLabsStyleKit',
                 'ritual_ZN21QStyleKitStylePrivate13SubElementKey3TabC1ERKS1'
-                '_',
-                self._valueOf(other),
-            ))
+                '_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2685,10 +2689,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
         QStyleKitStylePrivate::SubElementKey, which stays Python's own.
       """
       #  bool operator==(const SubElementKey &l, const SubElementKey &r)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtLabsStyleKit',
           'ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKeyES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(r),
-      )
+          CuteMixin._valueOf(self), CuteMixin._valueOf(r))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -2715,9 +2719,9 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       """
       #  QStyleKitStylePrivate::SubElementKey::SubElementKey()
       self._noteCreation(
-          QStyleKitStylePrivate.SubElementKey, lambda: Rituals.call(
-              'ritual_ZN21QStyleKitStylePrivate13SubElementKeyC1Ev',
-          ))
+          QStyleKitStylePrivate.SubElementKey, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
+              'ritual_ZN21QStyleKitStylePrivate13SubElementKeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStyleKitStylePrivate.SubElementKey) -> None:
@@ -2740,10 +2744,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
       #  QStyleKitStylePrivate::SubElementKey::SubElementKey(const
       #      QStyleKitStylePrivate::SubElementKey &other)
       self._noteCreation(
-          QStyleKitStylePrivate.SubElementKey, lambda: Rituals.call(
+          QStyleKitStylePrivate.SubElementKey, lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN21QStyleKitStylePrivate13SubElementKeyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2806,11 +2810,11 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
     """
     #  SubElementKey QStyleKitStylePrivate::subElementKeyForOption(const
     #      QStyleOption *opt, const QWidget *widget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN21QStyleKitStylePrivate22subElementKeyForOptionEPK12QStyl'
-        'eOptionPK7QWidget',
-        CuteMixin._addressOf(opt), CuteMixin._addressOf(widget),
-    )
+        'eOptionPK7QWidget', CuteMixin._addressOf(opt),
+        CuteMixin._addressOf(widget))
     return QStyleKitStylePrivate.SubElementKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3261,9 +3265,8 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
     https://doc.qt.io/qt-6/qstylekitstyleprivate.html#QStyleKitStylePrivate
     """
     #  QStyleKitStylePrivate::QStyleKitStylePrivate()
-    self._noteCreation(QStyleKitStylePrivate, lambda: Rituals.call(
-        'ritual_ZN21QStyleKitStylePrivateC1Ev',
-    ))
+    self._noteCreation(QStyleKitStylePrivate, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN21QStyleKitStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

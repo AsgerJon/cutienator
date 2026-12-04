@@ -184,9 +184,9 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
     https://doc.qt.io/qt-6/qt3danimation-qblendedclipanimatordata.html
     """
     #  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData()
-    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1Ev',
-    ))
+    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBlendedClipAnimatorData) -> None:
@@ -208,10 +208,10 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
     """
     #  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData(
     #      const Qt3DAnimation::QBlendedClipAnimatorData &other)
-    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.call(
+    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

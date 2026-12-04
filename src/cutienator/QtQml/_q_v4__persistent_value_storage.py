@@ -321,10 +321,9 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QV4::PersistentValueStorage::free(Value *v)
-    Rituals.call(
-        'ritual_ZN3QV422PersistentValueStorage4freeEPNS_5ValueE',
-        CuteMixin._addressOf(v),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV422PersistentValueStorage4freeEPNS_5ValueE',
+        CuteMixin._addressOf(v))
 
   @staticmethod
   @overload(WAIT['QV4.Value'])
@@ -353,10 +352,10 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     """
     #  ExecutionEngine *QV4::PersistentValueStorage::getEngine(const Value
     #      *v)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422PersistentValueStorage9getEngineEPKNS_5ValueE',
-        CuteMixin._addressOf(v),
-    )
+        CuteMixin._addressOf(v))
     return QV4.ExecutionEngine._cuteAt(address)
 
   @staticmethod
@@ -377,10 +376,10 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QV4::PersistentValueStorage::freeUnchecked(Value *v)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422PersistentValueStorage13freeUncheckedEPNS_5ValueE',
-        CuteMixin._addressOf(v),
-    )
+        CuteMixin._addressOf(v))
 
   @staticmethod
   @overload(object)
@@ -403,9 +402,9 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::PersistentValueStorage::freePage(void *page)
     page = CuteMixin._memoryOf(page, None, True)
-    Rituals.call(
-        'ritual_ZN3QV422PersistentValueStorage8freePageEPv', page[0],
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV422PersistentValueStorage8freePageEPv',
+        page[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,10 +544,10 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PersistentValueStorage::PersistentValueStorage(ExecutionEngine
     #      *engine)
-    self._noteCreation(PersistentValueStorage, lambda: Rituals.call(
+    self._noteCreation(PersistentValueStorage, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422PersistentValueStorageC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+        self._addressOf(engine)))
 
   @overload(THIS)
   def __init__(self, other: PersistentValueStorage) -> None:
@@ -569,10 +568,9 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PersistentValueStorage::PersistentValueStorage(const
     #      QV4::PersistentValueStorage &other)
-    self._noteCreation(PersistentValueStorage, lambda: Rituals.call(
-        'ritual_ZN3QV422PersistentValueStorageC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(PersistentValueStorage, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV422PersistentValueStorageC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

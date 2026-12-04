@@ -153,9 +153,9 @@ class ForeignWebEngineExtensionManager(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineExtensionManager::ForeignWebEngineExtensionManager()
     self._noteCreation(
-        ForeignWebEngineExtensionManager, lambda: Rituals.call(
-            'ritual_ZN32ForeignWebEngineExtensionManagerC1Ev',
-        ))
+        ForeignWebEngineExtensionManager, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN32ForeignWebEngineExtensionManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineExtensionManager) -> None:
@@ -179,10 +179,10 @@ class ForeignWebEngineExtensionManager(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEngineExtensionManager(const
     #      ForeignWebEngineExtensionManager &other)
     self._noteCreation(
-        ForeignWebEngineExtensionManager, lambda: Rituals.call(
+        ForeignWebEngineExtensionManager, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN32ForeignWebEngineExtensionManagerC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

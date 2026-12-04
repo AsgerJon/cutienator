@@ -129,10 +129,9 @@ class QWasmAnimationDriver(QAnimationDriver):
       The text Qt gave back.
     """
     #  QString QWasmAnimationDriver::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QWasmAnimationDriver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QWasmAnimationDriver2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +328,9 @@ class QWasmAnimationDriver(QAnimationDriver):
     """
     #  QWasmAnimationDriver::QWasmAnimationDriver(QUnifiedTimer
     #      *unifiedTimer)
-    self._noteCreation(QWasmAnimationDriver, lambda: Rituals.call(
-        'ritual_ZN20QWasmAnimationDriverC1EP13QUnifiedTimer',
-        self._addressOf(unifiedTimer),
-    ))
+    self._noteCreation(QWasmAnimationDriver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QWasmAnimationDriverC1EP13QUnifiedTimer',
+        self._addressOf(unifiedTimer)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

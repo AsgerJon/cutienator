@@ -138,11 +138,10 @@ class Quick3DTechniqueFilter(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DTechniqueFilter::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DTechniqueFilter2trEPKcS'
-        '4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,11 +255,10 @@ class Quick3DTechniqueFilter(QObject):
     """
     #  Qt3DRender::Render::Quick::Quick3DTechniqueFilter::
     #      Quick3DTechniqueFilter(QObject *parent)
-    self._noteCreation(Quick3DTechniqueFilter, lambda: Rituals.call(
+    self._noteCreation(Quick3DTechniqueFilter, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DTechniqueFilterC1EP7QOb'
-        'ject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ject', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

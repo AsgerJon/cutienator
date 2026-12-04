@@ -143,10 +143,10 @@ class PlatformSurfaceFilter(QObject):
     """
     #  QString Qt3DRender::Render::PlatformSurfaceFilter::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def lockSurface() -> None:
@@ -158,9 +158,9 @@ class PlatformSurfaceFilter(QObject):
     https://doc.qt.io/qt-6/qt3drender-render-platformsurfacefilter.html
     """
     #  void Qt3DRender::Render::PlatformSurfaceFilter::lockSurface()
-    Rituals.call(
-        'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter11lockSurfaceEv',
-    )
+    Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter11lockSurfaceEv')
 
   @staticmethod
   def releaseSurface() -> None:
@@ -172,10 +172,10 @@ class PlatformSurfaceFilter(QObject):
     https://doc.qt.io/qt-6/qt3drender-render-platformsurfacefilter.html
     """
     #  void Qt3DRender::Render::PlatformSurfaceFilter::releaseSurface()
-    Rituals.call(
+    Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter14releaseSurfac'
-        'eEv',
-    )
+        'eEv')
 
   @staticmethod
   @overload(QSurface)
@@ -199,11 +199,10 @@ class PlatformSurfaceFilter(QObject):
     #  bool
     #      Qt3DRender::Render::PlatformSurfaceFilter::isSurfaceValid(QSurface
     #      *surface)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter14isSurfaceVali'
-        'dEP8QSurface',
-        CuteMixin._addressOf(surface, 'QSurface'),
-    )
+        'dEP8QSurface', CuteMixin._addressOf(surface, 'QSurface'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,10 +327,10 @@ class PlatformSurfaceFilter(QObject):
     """
     #  Qt3DRender::Render::PlatformSurfaceFilter::PlatformSurfaceFilter(
     #      QObject *parent)
-    self._noteCreation(PlatformSurfaceFilter, lambda: Rituals.call(
+    self._noteCreation(PlatformSurfaceFilter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

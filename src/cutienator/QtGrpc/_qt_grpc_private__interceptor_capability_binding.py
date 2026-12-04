@@ -197,9 +197,10 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QtGrpcPrivate::InterceptorCapabilityBinding::
     #      InterceptorCapabilityBinding()
-    self._noteCreation(InterceptorCapabilityBinding, lambda: Rituals.call(
-        'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1Ev',
-    ))
+    self._noteCreation(
+        InterceptorCapabilityBinding, lambda: Rituals.callFrom(
+            'QtGrpc',
+            'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: InterceptorCapabilityBinding) -> None:
@@ -223,10 +224,11 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
     #  QtGrpcPrivate::InterceptorCapabilityBinding::
     #      InterceptorCapabilityBinding(const
     #      QtGrpcPrivate::InterceptorCapabilityBinding &other)
-    self._noteCreation(InterceptorCapabilityBinding, lambda: Rituals.call(
-        'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        InterceptorCapabilityBinding, lambda: Rituals.callFrom(
+            'QtGrpc',
+            'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1ERKS0_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

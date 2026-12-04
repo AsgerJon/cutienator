@@ -241,10 +241,10 @@ class ListContents(CuteMixin, metaclass=MetaCute):
       qdesigner_internal::ListContents, which stays Python's own.
     """
     #  bool operator==(const ListContents &lhs, const ListContents &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_12ListContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -272,10 +272,10 @@ class ListContents(CuteMixin, metaclass=MetaCute):
       qdesigner_internal::ListContents, which stays Python's own.
     """
     #  bool operator!=(const ListContents &lhs, const ListContents &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_12ListContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -301,9 +301,8 @@ class ListContents(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-listcontents.html#ListContents
     """
     #  qdesigner_internal::ListContents::ListContents()
-    self._noteCreation(ListContents, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal12ListContentsC1Ev',
-    ))
+    self._noteCreation(ListContents, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal12ListContentsC1Ev'))
 
   @overload(QTreeWidgetItem)
   @overload(NoneType)
@@ -325,10 +324,10 @@ class ListContents(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::ListContents::ListContents(const QTreeWidgetItem
     #      *item)
-    self._noteCreation(ListContents, lambda: Rituals.call(
+    self._noteCreation(ListContents, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12ListContentsC1EPK15QTreeWidgetItem',
-        self._addressOf(item),
-    ))
+        self._addressOf(item)))
 
   @overload(THIS)
   def __init__(self, other: ListContents) -> None:
@@ -350,10 +349,9 @@ class ListContents(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::ListContents::ListContents(const
     #      qdesigner_internal::ListContents &other)
-    self._noteCreation(ListContents, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal12ListContentsC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ListContents, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal12ListContentsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

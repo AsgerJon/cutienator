@@ -170,10 +170,10 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QCryptographicHash::hash(QByteArrayView data, Algorithm
     #      method)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QCryptographicHash4hashE14QByteArrayViewNS_9AlgorithmE',
-        CuteMixin._valueOf(data), method.value,
-    )
+        CuteMixin._valueOf(data), method.value)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -192,10 +192,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  int QCryptographicHash::hashLength(Algorithm method)
-    return Rituals.call(
-        'ritual_ZN18QCryptographicHash10hashLengthENS_9AlgorithmE',
-        method.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCryptographicHash10hashLengthENS_9AlgorithmE',
+        method.value)
 
   @staticmethod
   @overload(Algorithm)
@@ -214,10 +213,10 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QCryptographicHash::supportsAlgorithm(Algorithm method)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QCryptographicHash17supportsAlgorithmENS_9AlgorithmE',
-        method.value,
-    )
+        method.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +341,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QCryptographicHash::QCryptographicHash(Algorithm method)
-    self._noteCreation(QCryptographicHash, lambda: Rituals.call(
-        'ritual_ZN18QCryptographicHashC1ENS_9AlgorithmE', method.value,
-    ))
+    self._noteCreation(QCryptographicHash, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCryptographicHashC1ENS_9AlgorithmE',
+        method.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

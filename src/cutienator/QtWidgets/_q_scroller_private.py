@@ -456,9 +456,8 @@ class QScrollerPrivate(QObject):
       """
       #  QScrollerPrivate::ScrollSegment::ScrollSegment()
       self._noteCreation(
-          QScrollerPrivate.ScrollSegment, lambda: Rituals.call(
-              'ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev',
-          ))
+          QScrollerPrivate.ScrollSegment, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QScrollerPrivate.ScrollSegment) -> None:
@@ -481,10 +480,10 @@ class QScrollerPrivate(QObject):
       #  QScrollerPrivate::ScrollSegment::ScrollSegment(const
       #      QScrollerPrivate::ScrollSegment &other)
       self._noteCreation(
-          QScrollerPrivate.ScrollSegment, lambda: Rituals.call(
+          QScrollerPrivate.ScrollSegment, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN16QScrollerPrivate13ScrollSegmentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,10 +531,10 @@ class QScrollerPrivate(QObject):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QScrollerPrivate::stateName(QScroller::State state)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QScrollerPrivate9stateNameEN9QScroller5StateE',
-        state.value,
-    )
+        state.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -560,10 +559,10 @@ class QScrollerPrivate(QObject):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QScrollerPrivate::inputName(QScroller::Input input)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QScrollerPrivate9inputNameEN9QScroller5InputE',
-        input.value,
-    )
+        input.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

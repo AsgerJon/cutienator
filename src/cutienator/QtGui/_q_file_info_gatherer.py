@@ -146,10 +146,9 @@ class QFileInfoGatherer(QThread):
       The text Qt gave back.
     """
     #  QString QFileInfoGatherer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QFileInfoGatherer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QFileInfoGatherer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,10 +498,9 @@ class QFileInfoGatherer(QThread):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileInfoGatherer::QFileInfoGatherer(QObject *parent)
-    self._noteCreation(QFileInfoGatherer, lambda: Rituals.call(
-        'ritual_ZN17QFileInfoGathererC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileInfoGatherer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QFileInfoGathererC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -414,10 +414,9 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGrpcCallOptions &lhs, const QGrpcCallOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QGrpcCallOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZeqRK16QGrpcCallOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -445,10 +444,9 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGrpcCallOptions &lhs, const QGrpcCallOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QGrpcCallOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZneRK16QGrpcCallOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -481,10 +479,9 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QGrpcCallOptions &callOpts)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK16QGrpcCallOptions',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGrpc', 'ritual_Zls6QDebugRK16QGrpcCallOptions',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -511,9 +508,8 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpccalloptions.html#QGrpcCallOptions
     """
     #  QGrpcCallOptions::QGrpcCallOptions()
-    self._noteCreation(QGrpcCallOptions, lambda: Rituals.call(
-        'ritual_ZN16QGrpcCallOptionsC1Ev',
-    ))
+    self._noteCreation(QGrpcCallOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN16QGrpcCallOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGrpcCallOptions) -> None:
@@ -532,9 +528,9 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGrpcCallOptions::QGrpcCallOptions(const QGrpcCallOptions &other)
-    self._noteCreation(QGrpcCallOptions, lambda: Rituals.call(
-        'ritual_ZN16QGrpcCallOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGrpcCallOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN16QGrpcCallOptionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

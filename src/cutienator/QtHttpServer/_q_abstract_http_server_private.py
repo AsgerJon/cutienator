@@ -282,9 +282,8 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstracthttpserverprivate.html
     """
     #  QAbstractHttpServerPrivate::QAbstractHttpServerPrivate()
-    self._noteCreation(QAbstractHttpServerPrivate, lambda: Rituals.call(
-        'ritual_ZN26QAbstractHttpServerPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractHttpServerPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN26QAbstractHttpServerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

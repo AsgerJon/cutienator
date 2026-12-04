@@ -129,10 +129,9 @@ class QHelpContentModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QHelpContentModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QHelpContentModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpContentModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,10 +441,9 @@ class QHelpContentModel(QAbstractItemModel):
       object.
     """
     #  QHelpContentModel::QHelpContentModel(QHelpEngineCore *helpEngine)
-    self._noteCreation(QHelpContentModel, lambda: Rituals.call(
-        'ritual_ZN17QHelpContentModelC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine),
-    ))
+    self._noteCreation(QHelpContentModel, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpContentModelC1EP15QHelpEngineCore',
+        self._addressOf(helpEngine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

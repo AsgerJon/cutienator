@@ -1025,10 +1025,9 @@ class QSGRenderer(QSGAbstractRenderer):
       object.
     """
     #  QSGRenderer::QSGRenderer(QSGRenderContext *context)
-    self._noteCreation(QSGRenderer, lambda: Rituals.call(
-        'ritual_ZN11QSGRendererC1EP16QSGRenderContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QSGRenderer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGRendererC1EP16QSGRenderContext',
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

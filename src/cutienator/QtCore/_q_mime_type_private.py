@@ -154,9 +154,8 @@ class QMimeTypePrivate(QSharedData):
     https://doc.qt.io/qt-6/qmimetypeprivate.html#QMimeTypePrivate
     """
     #  QMimeTypePrivate::QMimeTypePrivate()
-    self._noteCreation(QMimeTypePrivate, lambda: Rituals.call(
-        'ritual_ZN16QMimeTypePrivateC1Ev',
-    ))
+    self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -174,9 +173,8 @@ class QMimeTypePrivate(QSharedData):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QMimeTypePrivate::QMimeTypePrivate(const QString &name)
-    self._noteCreation(QMimeTypePrivate, lambda: Rituals.call(
-        'ritual_ZN16QMimeTypePrivateC1ERK7QString', name,
-    ))
+    self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERK7QString', name))
 
   @overload(THIS)
   def __init__(self, other: QMimeTypePrivate) -> None:
@@ -195,9 +193,9 @@ class QMimeTypePrivate(QSharedData):
       Python's own.
     """
     #  QMimeTypePrivate::QMimeTypePrivate(const QMimeTypePrivate &other)
-    self._noteCreation(QMimeTypePrivate, lambda: Rituals.call(
-        'ritual_ZN16QMimeTypePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

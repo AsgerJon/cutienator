@@ -217,9 +217,9 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     https://doc.qt.io/qt-6/qssgrendershadermetadata-image.html#Image
     """
     #  QSSGRenderShaderMetadata::Image::Image()
-    self._noteCreation(Image, lambda: Rituals.call(
-        'ritual_ZN24QSSGRenderShaderMetadata5ImageC1Ev',
-    ))
+    self._noteCreation(Image, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN24QSSGRenderShaderMetadata5ImageC1Ev'))
 
   @overload(QSSGRenderShaderMetadata.Uniform)
   def __init__(self, u: QSSGRenderShaderMetadata.Uniform) -> None:
@@ -239,10 +239,10 @@ class Image(QSSGRenderShaderMetadata.Uniform):
       QSSGRenderShaderMetadata::Uniform, which stays Python's own.
     """
     #  QSSGRenderShaderMetadata::Image::Image(const Uniform &u)
-    self._noteCreation(Image, lambda: Rituals.call(
+    self._noteCreation(Image, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKNS_7UniformE',
-        self._valueOf(u),
-    ))
+        self._valueOf(u)))
 
   @overload(THIS)
   def __init__(self, other: Image) -> None:
@@ -264,10 +264,10 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     """
     #  QSSGRenderShaderMetadata::Image::Image(const
     #      QSSGRenderShaderMetadata::Image &other)
-    self._noteCreation(Image, lambda: Rituals.call(
+    self._noteCreation(Image, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

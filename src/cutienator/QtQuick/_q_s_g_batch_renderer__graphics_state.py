@@ -673,9 +673,8 @@ class GraphicsState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-graphicsstate.html#GraphicsState
     """
     #  QSGBatchRenderer::GraphicsState::GraphicsState()
-    self._noteCreation(GraphicsState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer13GraphicsStateC1Ev',
-    ))
+    self._noteCreation(GraphicsState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer13GraphicsStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GraphicsState) -> None:
@@ -697,10 +696,9 @@ class GraphicsState(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::GraphicsState::GraphicsState(const
     #      QSGBatchRenderer::GraphicsState &other)
-    self._noteCreation(GraphicsState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer13GraphicsStateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(GraphicsState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer13GraphicsStateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

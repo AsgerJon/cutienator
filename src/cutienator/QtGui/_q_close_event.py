@@ -161,9 +161,8 @@ class QCloseEvent(QEvent):
       Python's own.
     """
     #  QCloseEvent::QCloseEvent(const QCloseEvent &a0)
-    self._noteCreation(QCloseEvent, lambda: Rituals.call(
-        'ritual_ZN11QCloseEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCloseEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QCloseEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -174,9 +173,8 @@ class QCloseEvent(QEvent):
     Qt's own words: https://doc.qt.io/qt-6/qcloseevent.html#QCloseEvent
     """
     #  QCloseEvent::QCloseEvent()
-    self._noteCreation(QCloseEvent, lambda: Rituals.call(
-        'ritual_ZN11QCloseEventC1Ev',
-    ))
+    self._noteCreation(QCloseEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QCloseEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -378,10 +378,10 @@ class QAccessibleQuickScrollBar(QAccessibleQuickControl):
     """
     #  QAccessibleQuickScrollBar::QAccessibleQuickScrollBar(QQuickScrollBar
     #      *scrollBar)
-    self._noteCreation(QAccessibleQuickScrollBar, lambda: Rituals.call(
+    self._noteCreation(QAccessibleQuickScrollBar, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QAccessibleQuickScrollBarC1EP15QQuickScrollBar',
-        self._addressOf(scrollBar),
-    ))
+        self._addressOf(scrollBar)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

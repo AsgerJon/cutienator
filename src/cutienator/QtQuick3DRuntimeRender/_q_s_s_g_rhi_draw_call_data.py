@@ -353,9 +353,8 @@ class QSSGRhiDrawCallData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhidrawcalldata.html#QSSGRhiDrawCallData
     """
     #  QSSGRhiDrawCallData::QSSGRhiDrawCallData()
-    self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiDrawCallDataC1Ev',
-    ))
+    self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiDrawCallDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiDrawCallData) -> None:
@@ -376,9 +375,9 @@ class QSSGRhiDrawCallData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiDrawCallData::QSSGRhiDrawCallData(const QSSGRhiDrawCallData
     #      &other)
-    self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiDrawCallDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiDrawCallDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

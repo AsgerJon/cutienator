@@ -206,9 +206,8 @@ class QInheritedListNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qinheritedlistnode.html#QInheritedListNode
     """
     #  QInheritedListNode::QInheritedListNode()
-    self._noteCreation(QInheritedListNode, lambda: Rituals.call(
-        'ritual_ZN18QInheritedListNodeC1Ev',
-    ))
+    self._noteCreation(QInheritedListNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QInheritedListNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QInheritedListNode) -> None:
@@ -229,10 +228,9 @@ class QInheritedListNode(CuteMixin, metaclass=MetaCute):
     """
     #  QInheritedListNode::QInheritedListNode(const QInheritedListNode
     #      &other)
-    self._noteCreation(QInheritedListNode, lambda: Rituals.call(
-        'ritual_ZN18QInheritedListNodeC1ERKS_',
-        self._valueOf(other, 'QInheritedListNode'),
-    ))
+    self._noteCreation(QInheritedListNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QInheritedListNodeC1ERKS_',
+        self._valueOf(other, 'QInheritedListNode')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

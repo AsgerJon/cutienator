@@ -124,10 +124,9 @@ class QUndoGroup(QObject):
       The text Qt gave back.
     """
     #  QString QUndoGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QUndoGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QUndoGroup2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,10 +408,9 @@ class QUndoGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUndoGroup::QUndoGroup(QObject *parent)
-    self._noteCreation(QUndoGroup, lambda: Rituals.call(
-        'ritual_ZN10QUndoGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QUndoGroup, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QUndoGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

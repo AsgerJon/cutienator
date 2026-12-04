@@ -151,10 +151,9 @@ class QOpcUaNode(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QOpcUaNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def mandatoryBaseAttributes() -> QOpcUa.NodeAttributes:
@@ -172,9 +171,8 @@ class QOpcUaNode(QObject):
       The value standing for the combination Qt gave back.
     """
     #  QOpcUa::NodeAttributes QOpcUaNode::mandatoryBaseAttributes()
-    return QOpcUa.NodeAttributes(Rituals.call(
-        'ritual_ZN10QOpcUaNode23mandatoryBaseAttributesEv',
-    ))
+    return QOpcUa.NodeAttributes(Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode23mandatoryBaseAttributesEv'))
 
   @staticmethod
   def allBaseAttributes() -> QOpcUa.NodeAttributes:
@@ -190,9 +188,8 @@ class QOpcUaNode(QObject):
       The value standing for the combination Qt gave back.
     """
     #  QOpcUa::NodeAttributes QOpcUaNode::allBaseAttributes()
-    return QOpcUa.NodeAttributes(Rituals.call(
-        'ritual_ZN10QOpcUaNode17allBaseAttributesEv',
-    ))
+    return QOpcUa.NodeAttributes(Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode17allBaseAttributesEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,11 +490,11 @@ class QOpcUaNode(QObject):
     """
     #  QOpcUaNode::QOpcUaNode(QOpcUaNodeImpl *impl, QOpcUaClient *client,
     #      QObject *parent)
-    self._noteCreation(QOpcUaNode, lambda: Rituals.call(
+    self._noteCreation(QOpcUaNode, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN10QOpcUaNodeC1EP14QOpcUaNodeImplP12QOpcUaClientP7QObject',
         self._addressOf(impl), self._addressOf(client),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -409,9 +409,9 @@ class DistanceFieldTextRendererPrivate(Qt3DCore.QEntityPrivate):
     #  Qt3DExtras::DistanceFieldTextRendererPrivate::
     #      DistanceFieldTextRendererPrivate()
     self._noteCreation(
-        DistanceFieldTextRendererPrivate, lambda: Rituals.call(
-            'ritual_ZN10Qt3DExtras32DistanceFieldTextRendererPrivateC1Ev',
-        ))
+        DistanceFieldTextRendererPrivate, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras32DistanceFieldTextRendererPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

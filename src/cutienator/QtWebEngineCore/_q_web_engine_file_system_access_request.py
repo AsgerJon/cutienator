@@ -260,10 +260,10 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QWebEngineFileSystemAccessRequest &lhs, const
     #      QWebEngineFileSystemAccessRequest &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZeqRK33QWebEngineFileSystemAccessRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -292,10 +292,10 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QWebEngineFileSystemAccessRequest &lhs, const
     #      QWebEngineFileSystemAccessRequest &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZneRK33QWebEngineFileSystemAccessRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -322,9 +322,9 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineFileSystemAccessRequest::QWebEngineFileSystemAccessRequest()
     self._noteCreation(
-        QWebEngineFileSystemAccessRequest, lambda: Rituals.call(
-            'ritual_ZN33QWebEngineFileSystemAccessRequestC1Ev',
-        ))
+        QWebEngineFileSystemAccessRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN33QWebEngineFileSystemAccessRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineFileSystemAccessRequest) -> None:
@@ -348,10 +348,10 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     #      QWebEngineFileSystemAccessRequest(const
     #      QWebEngineFileSystemAccessRequest &other)
     self._noteCreation(
-        QWebEngineFileSystemAccessRequest, lambda: Rituals.call(
+        QWebEngineFileSystemAccessRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN33QWebEngineFileSystemAccessRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

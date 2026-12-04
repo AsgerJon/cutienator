@@ -136,10 +136,9 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickSideBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickSideBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN13QQuickSideBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,9 +505,9 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSideBar::QQuickSideBar(QQuickItem *parent)
-    self._noteCreation(QQuickSideBar, lambda: Rituals.call(
-        'ritual_ZN13QQuickSideBarC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickSideBar, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN13QQuickSideBarC1EP10QQuickItem', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

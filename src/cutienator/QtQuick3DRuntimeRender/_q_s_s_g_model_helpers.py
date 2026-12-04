@@ -123,11 +123,11 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const QSSGFrameData
     #      &frameData, QSSGNodeId model, QSSGPrepContextId prepId)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers18getGlobalTransformERK13QSSGFrameData1'
-        '0QSSGNodeId17QSSGPrepContextId',
-        CuteMixin._valueOf(frameData), model.value, prepId.value,
-    )
+        '0QSSGNodeId17QSSGPrepContextId', CuteMixin._valueOf(frameData),
+        model.value, prepId.value)
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -162,11 +162,10 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QMatrix4x4 QSSGModelHelpers::getLocalTransform(const QSSGFrameData
     #      &frameData, QSSGNodeId model)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers17getLocalTransformERK13QSSGFrameData10'
-        'QSSGNodeId',
-        CuteMixin._valueOf(frameData), model.value,
-    )
+        'QSSGNodeId', CuteMixin._valueOf(frameData), model.value)
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -192,11 +191,10 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
     #      &frameData, QSSGNodeId model)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers16getGlobalOpacityERK13QSSGFrameData10Q'
-        'SSGNodeId',
-        CuteMixin._valueOf(frameData), model.value,
-    )
+        'SSGNodeId', CuteMixin._valueOf(frameData), model.value)
 
   @staticmethod
   @overload(QSSGFrameData, QSSGNodeId, QSSGPrepContextId)
@@ -227,11 +225,11 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
     #      &frameData, QSSGNodeId model, QSSGPrepContextId prepId)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers16getGlobalOpacityERK13QSSGFrameData10Q'
-        'SSGNodeId17QSSGPrepContextId',
-        CuteMixin._valueOf(frameData), model.value, prepId.value,
-    )
+        'SSGNodeId17QSSGPrepContextId', CuteMixin._valueOf(frameData),
+        model.value, prepId.value)
 
   @staticmethod
   @overload(QSSGFrameData, QSSGNodeId)
@@ -255,11 +253,10 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData
     #      &frameData, QSSGNodeId model)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers15getLocalOpacityERK13QSSGFrameData10QS'
-        'SGNodeId',
-        CuteMixin._valueOf(frameData), model.value,
-    )
+        'SGNodeId', CuteMixin._valueOf(frameData), model.value)
 
   @staticmethod
   @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, QMatrix4x4)
@@ -297,12 +294,12 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     #  void QSSGModelHelpers::setGlobalTransform(const QSSGFrameData
     #      &frameData, QSSGRenderablesId prepId, QSSGNodeId model, const
     #      QMatrix4x4 &transform)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers18setGlobalTransformERK13QSSGFrameData1'
         '7QSSGRenderablesId10QSSGNodeIdRK10QMatrix4x4',
         CuteMixin._valueOf(frameData), prepId.value, model.value,
-        CuteMixin._valueOf(transform),
-    )
+        CuteMixin._valueOf(transform))
 
   @staticmethod
   @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, float)
@@ -339,12 +336,11 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     #  void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData
     #      &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
     #      float opacity)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGModelHelpers16setGlobalOpacityERK13QSSGFrameData17Q'
-        'SSGRenderablesId10QSSGNodeIdf',
-        CuteMixin._valueOf(frameData), renderablesId.value, model.value,
-        opacity,
-    )
+        'SSGRenderablesId10QSSGNodeIdf', CuteMixin._valueOf(frameData),
+        renderablesId.value, model.value, opacity)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,9 +412,9 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGModelHelpers::QSSGModelHelpers(const QSSGModelHelpers &other)
-    self._noteCreation(QSSGModelHelpers, lambda: Rituals.call(
-        'ritual_ZN16QSSGModelHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGModelHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGModelHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

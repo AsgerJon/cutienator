@@ -303,10 +303,9 @@ class QSvgTspan(QSvgNode):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  QSvgTspan::QSvgTspan(QSvgNode *parent, bool isProperTspan)
-    self._noteCreation(QSvgTspan, lambda: Rituals.call(
-        'ritual_ZN9QSvgTspanC1EP8QSvgNodeb',
-        self._addressOf(parent), isProperTspan,
-    ))
+    self._noteCreation(QSvgTspan, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgTspanC1EP8QSvgNodeb',
+        self._addressOf(parent), isProperTspan))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

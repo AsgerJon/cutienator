@@ -175,10 +175,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -206,10 +205,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -237,10 +235,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZltRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -268,10 +265,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -299,10 +295,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZleRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -330,10 +325,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QCollatorSortKey &lhs, const QCollatorSortKey
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK16QCollatorSortKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -365,9 +359,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCollatorSortKey::QCollatorSortKey(const QCollatorSortKey &other)
-    self._noteCreation(QCollatorSortKey, lambda: Rituals.call(
-        'ritual_ZN16QCollatorSortKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCollatorSortKey, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCollatorSortKeyC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QCollatorSortKeyPrivate)
   @overload(NoneType)
@@ -388,10 +382,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCollatorSortKey::QCollatorSortKey(QCollatorSortKeyPrivate *a0)
-    self._noteCreation(QCollatorSortKey, lambda: Rituals.call(
-        'ritual_ZN16QCollatorSortKeyC1EP23QCollatorSortKeyPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QCollatorSortKey, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCollatorSortKeyC1EP23QCollatorSortKeyPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

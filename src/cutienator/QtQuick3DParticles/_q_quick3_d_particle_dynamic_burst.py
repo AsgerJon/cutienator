@@ -144,10 +144,10 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
     """
     #  QString QQuick3DParticleDynamicBurst::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN28QQuick3DParticleDynamicBurst2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,10 +428,11 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
     """
     #  QQuick3DParticleDynamicBurst::QQuick3DParticleDynamicBurst(QObject
     #      *parent)
-    self._noteCreation(QQuick3DParticleDynamicBurst, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DParticleDynamicBurstC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DParticleDynamicBurst, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN28QQuick3DParticleDynamicBurstC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

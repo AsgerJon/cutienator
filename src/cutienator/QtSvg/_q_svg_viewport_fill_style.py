@@ -275,9 +275,9 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
       own.
     """
     #  QSvgViewportFillStyle::QSvgViewportFillStyle(const QBrush &brush)
-    self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.call(
-        'ritual_ZN21QSvgViewportFillStyleC1ERK6QBrush', self._valueOf(brush),
-    ))
+    self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN21QSvgViewportFillStyleC1ERK6QBrush',
+        self._valueOf(brush)))
 
   @overload(THIS)
   def __init__(self, other: QSvgViewportFillStyle) -> None:
@@ -298,9 +298,9 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
     """
     #  QSvgViewportFillStyle::QSvgViewportFillStyle(const
     #      QSvgViewportFillStyle &other)
-    self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.call(
-        'ritual_ZN21QSvgViewportFillStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN21QSvgViewportFillStyleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

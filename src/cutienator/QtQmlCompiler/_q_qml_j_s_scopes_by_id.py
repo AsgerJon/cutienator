@@ -270,9 +270,10 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmljsscopesbyid-idwithscope.html#IdWithScope
       """
       #  QQmlJSScopesById::IdWithScope::IdWithScope()
-      self._noteCreation(QQmlJSScopesById.IdWithScope, lambda: Rituals.call(
-          'ritual_ZN16QQmlJSScopesById11IdWithScopeC1Ev',
-      ))
+      self._noteCreation(
+          QQmlJSScopesById.IdWithScope, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN16QQmlJSScopesById11IdWithScopeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSScopesById.IdWithScope) -> None:
@@ -294,10 +295,11 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSScopesById::IdWithScope::IdWithScope(const
       #      QQmlJSScopesById::IdWithScope &other)
-      self._noteCreation(QQmlJSScopesById.IdWithScope, lambda: Rituals.call(
-          'ritual_ZN16QQmlJSScopesById11IdWithScopeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlJSScopesById.IdWithScope, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN16QQmlJSScopesById11IdWithScopeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,11 +357,10 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     """
     #  Confidence QQmlJSScopesById::confidence(QQmlJSScope::IsComponentRoot
     #      a, QQmlJSScope::IsComponentRoot b)
-    return QQmlJSScopesById.Confidence(Rituals.call(
+    return QQmlJSScopesById.Confidence(Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN16QQmlJSScopesById10confidenceEN11QQmlJSScope15IsComponen'
-        'tRootES1_',
-        a.value, b.value,
-    ))
+        'tRootES1_', a.value, b.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -683,9 +684,8 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsscopesbyid.html#QQmlJSScopesById
     """
     #  QQmlJSScopesById::QQmlJSScopesById()
-    self._noteCreation(QQmlJSScopesById, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSScopesByIdC1Ev',
-    ))
+    self._noteCreation(QQmlJSScopesById, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSScopesByIdC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSScopesById) -> None:
@@ -704,9 +704,9 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSScopesById::QQmlJSScopesById(const QQmlJSScopesById &other)
-    self._noteCreation(QQmlJSScopesById, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSScopesByIdC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSScopesById, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSScopesByIdC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -124,10 +124,10 @@ class QQuickSwipeDelegateAttached(QObject):
     """
     #  QString QQuickSwipeDelegateAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN27QQuickSwipeDelegateAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +242,10 @@ class QQuickSwipeDelegateAttached(QObject):
     """
     #  QQuickSwipeDelegateAttached::QQuickSwipeDelegateAttached(QObject
     #      *object)
-    self._noteCreation(QQuickSwipeDelegateAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickSwipeDelegateAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN27QQuickSwipeDelegateAttachedC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

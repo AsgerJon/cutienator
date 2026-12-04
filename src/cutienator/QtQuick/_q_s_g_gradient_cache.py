@@ -354,9 +354,9 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsggradientcache-gradientdesc.html#GradientDesc
       """
       #  QSGGradientCache::GradientDesc::GradientDesc()
-      self._noteCreation(QSGGradientCache.GradientDesc, lambda: Rituals.call(
-          'ritual_ZN16QSGGradientCache12GradientDescC1Ev',
-      ))
+      self._noteCreation(
+          QSGGradientCache.GradientDesc, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGGradientCache12GradientDescC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGGradientCache.GradientDesc) -> None:
@@ -378,10 +378,10 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       """
       #  QSGGradientCache::GradientDesc::GradientDesc(const
       #      QSGGradientCache::GradientDesc &other)
-      self._noteCreation(QSGGradientCache.GradientDesc, lambda: Rituals.call(
-          'ritual_ZN16QSGGradientCache12GradientDescC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGGradientCache.GradientDesc, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGGradientCache12GradientDescC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,9 +540,9 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsggradientcache-indexholder.html#IndexHolder
       """
       #  QSGGradientCache::IndexHolder::IndexHolder()
-      self._noteCreation(QSGGradientCache.IndexHolder, lambda: Rituals.call(
-          'ritual_ZN16QSGGradientCache11IndexHolderC1Ev',
-      ))
+      self._noteCreation(
+          QSGGradientCache.IndexHolder, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGGradientCache11IndexHolderC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGGradientCache.IndexHolder) -> None:
@@ -564,10 +564,10 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       """
       #  QSGGradientCache::IndexHolder::IndexHolder(const
       #      QSGGradientCache::IndexHolder &other)
-      self._noteCreation(QSGGradientCache.IndexHolder, lambda: Rituals.call(
-          'ritual_ZN16QSGGradientCache11IndexHolderC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGGradientCache.IndexHolder, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGGradientCache11IndexHolderC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,10 +617,9 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGGradientCache *QSGGradientCache::cacheForRhi(QRhi *rhi)
-    address = Rituals.call(
-        'ritual_ZN16QSGGradientCache11cacheForRhiEP4QRhi',
-        CuteMixin._addressOf(rhi),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGGradientCache11cacheForRhiEP4QRhi',
+        CuteMixin._addressOf(rhi))
     return QSGGradientCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,9 +759,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsggradientcache.html#QSGGradientCache
     """
     #  QSGGradientCache::QSGGradientCache()
-    self._noteCreation(QSGGradientCache, lambda: Rituals.call(
-        'ritual_ZN16QSGGradientCacheC1Ev',
-    ))
+    self._noteCreation(QSGGradientCache, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGGradientCacheC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

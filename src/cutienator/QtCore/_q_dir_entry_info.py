@@ -259,9 +259,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirentryinfo-iterator.html#Iterator
       """
       #  QDirEntryInfo::Iterator::Iterator()
-      self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.call(
-          'ritual_ZN13QDirEntryInfo8IteratorC1Ev',
-      ))
+      self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QDirEntryInfo8IteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDirEntryInfo.Iterator) -> None:
@@ -281,9 +280,9 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QDirEntryInfo::Iterator::Iterator(const QDirEntryInfo::Iterator
       #      &other)
-      self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.call(
-          'ritual_ZN13QDirEntryInfo8IteratorC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QDirEntryInfo8IteratorC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,9 +503,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdirentryinfo-native.html#Native
       """
       #  QDirEntryInfo::Native::Native()
-      self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.call(
-          'ritual_ZN13QDirEntryInfo6NativeC1Ev',
-      ))
+      self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QDirEntryInfo6NativeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDirEntryInfo.Native) -> None:
@@ -524,9 +522,9 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QDirEntryInfo::Native::Native(const QDirEntryInfo::Native &other)
-      self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.call(
-          'ritual_ZN13QDirEntryInfo6NativeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QDirEntryInfo6NativeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,9 +632,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdirentryinfo.html#QDirEntryInfo
     """
     #  QDirEntryInfo::QDirEntryInfo()
-    self._noteCreation(QDirEntryInfo, lambda: Rituals.call(
-        'ritual_ZN13QDirEntryInfoC1Ev',
-    ))
+    self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QDirEntryInfoC1Ev'))
 
   @overload(QAbstractFileEngineIterator)
   @overload(NoneType)
@@ -660,10 +657,10 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDirEntryInfo::QDirEntryInfo(const QAbstractFileEngineIterator
     #      *iterator)
-    self._noteCreation(QDirEntryInfo, lambda: Rituals.call(
+    self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QDirEntryInfoC1EPK27QAbstractFileEngineIterator',
-        self._addressOf(iterator),
-    ))
+        self._addressOf(iterator)))
 
   @overload(THIS)
   def __init__(self, other: QDirEntryInfo) -> None:
@@ -681,9 +678,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDirEntryInfo::QDirEntryInfo(const QDirEntryInfo &other)
-    self._noteCreation(QDirEntryInfo, lambda: Rituals.call(
-        'ritual_ZN13QDirEntryInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QDirEntryInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

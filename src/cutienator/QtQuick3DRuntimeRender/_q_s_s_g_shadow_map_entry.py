@@ -291,9 +291,10 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgshadowmapentry-atlasentry.html#AtlasEntry
       """
       #  QSSGShadowMapEntry::AtlasEntry::AtlasEntry()
-      self._noteCreation(QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.call(
-          'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1Ev',
-      ))
+      self._noteCreation(
+          QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGShadowMapEntry.AtlasEntry) -> None:
@@ -315,10 +316,11 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGShadowMapEntry::AtlasEntry::AtlasEntry(const
       #      QSSGShadowMapEntry::AtlasEntry &other)
-      self._noteCreation(QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.call(
-          'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,9 +369,9 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QSSGShadowMapEntry QSSGShadowMapEntry::withAtlas(quint32 lightIdx)
-    address = Rituals.call(
-        'ritual_ZN18QSSGShadowMapEntry9withAtlasEj', lightIdx,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGShadowMapEntry9withAtlasEj', lightIdx)
     return QSSGShadowMapEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,9 +745,8 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgshadowmapentry.html#QSSGShadowMapEntry
     """
     #  QSSGShadowMapEntry::QSSGShadowMapEntry()
-    self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.call(
-        'ritual_ZN18QSSGShadowMapEntryC1Ev',
-    ))
+    self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShadowMapEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGShadowMapEntry) -> None:
@@ -766,9 +767,9 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShadowMapEntry::QSSGShadowMapEntry(const QSSGShadowMapEntry
     #      &other)
-    self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.call(
-        'ritual_ZN18QSSGShadowMapEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShadowMapEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

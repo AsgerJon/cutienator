@@ -282,7 +282,8 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
     #      horizontalTileMode, int verticalTileMode, qreal devicePixelRatio,
     #      QRectF *targetRect, QRectF *innerTargetRect, QRectF
     #      *innerSourceRect, QRectF *subSourceRect)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickBorderImagePrivate14calculateRectsEPK15QQuickScal'
         'eGridRK5QSizeRK6QSizeFiidP6QRectFSA_SA_SA_',
         CuteMixin._addressOf(border), CuteMixin._valueOf(sourceSize),
@@ -290,8 +291,7 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
         devicePixelRatio, CuteMixin._addressOf(targetRect),
         CuteMixin._addressOf(innerTargetRect),
         CuteMixin._addressOf(innerSourceRect),
-        CuteMixin._addressOf(subSourceRect),
-    )
+        CuteMixin._addressOf(subSourceRect))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,9 +531,8 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
     https://doc.qt.io/qt-6/qquickborderimageprivate.html
     """
     #  QQuickBorderImagePrivate::QQuickBorderImagePrivate()
-    self._noteCreation(QQuickBorderImagePrivate, lambda: Rituals.call(
-        'ritual_ZN24QQuickBorderImagePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickBorderImagePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickBorderImagePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

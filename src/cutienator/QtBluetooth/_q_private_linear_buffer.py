@@ -224,9 +224,8 @@ class QPrivateLinearBuffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qprivatelinearbuffer.html#QPrivateLinearBuffer
     """
     #  QPrivateLinearBuffer::QPrivateLinearBuffer()
-    self._noteCreation(QPrivateLinearBuffer, lambda: Rituals.call(
-        'ritual_ZN20QPrivateLinearBufferC1Ev',
-    ))
+    self._noteCreation(QPrivateLinearBuffer, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN20QPrivateLinearBufferC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,10 +118,9 @@ class QQuickOpacityAnimator(QQuickAnimator):
       The text Qt gave back.
     """
     #  QString QQuickOpacityAnimator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickOpacityAnimator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickOpacityAnimator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QQuickOpacityAnimator(QQuickAnimator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickOpacityAnimator::QQuickOpacityAnimator(QObject *parent)
-    self._noteCreation(QQuickOpacityAnimator, lambda: Rituals.call(
-        'ritual_ZN21QQuickOpacityAnimatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickOpacityAnimator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickOpacityAnimatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

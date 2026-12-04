@@ -153,10 +153,9 @@ class QmlTapSensorReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlTapSensorReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QmlTapSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN19QmlTapSensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_tapDirection_offset() -> int:
@@ -168,10 +167,10 @@ class QmlTapSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmltapsensorreading.html
     """
     #  size_t QmlTapSensorReading::_qt_property_m_tapDirection_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN19QmlTapSensorReading34_qt_property_m_tapDirection_offset'
-        'Ev',
-    )
+        'Ev')
 
   @staticmethod
   def _qt_property_m_isDoubleTap_offset() -> int:
@@ -183,10 +182,10 @@ class QmlTapSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmltapsensorreading.html
     """
     #  size_t QmlTapSensorReading::_qt_property_m_isDoubleTap_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN19QmlTapSensorReading33_qt_property_m_isDoubleTap_offsetE'
-        'v',
-    )
+        'v')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,10 +355,9 @@ class QmlTapSensorReading(QmlSensorReading):
       object.
     """
     #  QmlTapSensorReading::QmlTapSensorReading(QTapSensor *sensor)
-    self._noteCreation(QmlTapSensorReading, lambda: Rituals.call(
-        'ritual_ZN19QmlTapSensorReadingC1EP10QTapSensor',
-        self._addressOf(sensor),
-    ))
+    self._noteCreation(QmlTapSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN19QmlTapSensorReadingC1EP10QTapSensor',
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

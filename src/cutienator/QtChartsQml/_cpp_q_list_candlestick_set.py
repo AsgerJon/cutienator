@@ -158,9 +158,8 @@ class CppQListCandlestickSet(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqlistcandlestickset.html#CppQListCandlestickSet
     """
     #  CppQListCandlestickSet::CppQListCandlestickSet()
-    self._noteCreation(CppQListCandlestickSet, lambda: Rituals.call(
-        'ritual_ZN22CppQListCandlestickSetC1Ev',
-    ))
+    self._noteCreation(CppQListCandlestickSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN22CppQListCandlestickSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQListCandlestickSet) -> None:
@@ -181,9 +180,9 @@ class CppQListCandlestickSet(CuteMixin, metaclass=MetaCute):
     """
     #  CppQListCandlestickSet::CppQListCandlestickSet(const
     #      CppQListCandlestickSet &other)
-    self._noteCreation(CppQListCandlestickSet, lambda: Rituals.call(
-        'ritual_ZN22CppQListCandlestickSetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQListCandlestickSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN22CppQListCandlestickSetC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

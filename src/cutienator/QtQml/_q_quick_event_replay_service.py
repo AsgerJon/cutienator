@@ -121,10 +121,9 @@ class QQuickEventReplayService(QQmlDebugService):
     """
     #  QString QQuickEventReplayService::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickEventReplayService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQuickEventReplayService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,10 +216,9 @@ class QQuickEventReplayService(QQmlDebugService):
     """
     #  QQuickEventReplayService::QQuickEventReplayService(float version,
     #      QObject *parent)
-    self._noteCreation(QQuickEventReplayService, lambda: Rituals.call(
-        'ritual_ZN24QQuickEventReplayServiceC1EfP7QObject',
-        version, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickEventReplayService, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQuickEventReplayServiceC1EfP7QObject', version,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

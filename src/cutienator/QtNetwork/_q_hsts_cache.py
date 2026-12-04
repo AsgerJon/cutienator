@@ -271,9 +271,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
         Passed on as it is: a QString is made of it for the call.
       """
       #  QHstsCache::HostName::HostName(const QString &n)
-      self._noteCreation(QHstsCache.HostName, lambda: Rituals.call(
-          'ritual_ZN10QHstsCache8HostNameC1ERK7QString', n,
-      ))
+      self._noteCreation(QHstsCache.HostName, lambda: Rituals.callFrom(
+          'QtNetwork', 'ritual_ZN10QHstsCache8HostNameC1ERK7QString', n))
 
     @overload(THIS)
     def __init__(self, other: QHstsCache.HostName) -> None:
@@ -292,9 +291,9 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QHstsCache::HostName::HostName(const QHstsCache::HostName &other)
-      self._noteCreation(QHstsCache.HostName, lambda: Rituals.call(
-          'ritual_ZN10QHstsCache8HostNameC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QHstsCache.HostName, lambda: Rituals.callFrom(
+          'QtNetwork', 'ritual_ZN10QHstsCache8HostNameC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,9 +462,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhstscache.html#QHstsCache
     """
     #  QHstsCache::QHstsCache()
-    self._noteCreation(QHstsCache, lambda: Rituals.call(
-        'ritual_ZN10QHstsCacheC1Ev',
-    ))
+    self._noteCreation(QHstsCache, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QHstsCacheC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHstsCache) -> None:
@@ -483,9 +481,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHstsCache::QHstsCache(const QHstsCache &other)
-    self._noteCreation(QHstsCache, lambda: Rituals.call(
-        'ritual_ZN10QHstsCacheC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHstsCache, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QHstsCacheC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

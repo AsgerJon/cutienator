@@ -275,9 +275,8 @@ class QRenderPassPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qrenderpassprivate.html
     """
     #  Qt3DRender::QRenderPassPrivate::QRenderPassPrivate()
-    self._noteCreation(QRenderPassPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QRenderPassPrivateC1Ev',
-    ))
+    self._noteCreation(QRenderPassPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QRenderPassPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

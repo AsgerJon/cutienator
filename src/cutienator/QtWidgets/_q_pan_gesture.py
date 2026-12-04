@@ -123,10 +123,9 @@ class QPanGesture(QGesture):
       The text Qt gave back.
     """
     #  QString QPanGesture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QPanGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPanGesture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,10 +320,9 @@ class QPanGesture(QGesture):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPanGesture::QPanGesture(QObject *parent)
-    self._noteCreation(QPanGesture, lambda: Rituals.call(
-        'ritual_ZN11QPanGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPanGesture, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPanGestureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -166,9 +166,8 @@ class QRenderStateSetPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qrenderstatesetprivate.html
     """
     #  Qt3DRender::QRenderStateSetPrivate::QRenderStateSetPrivate()
-    self._noteCreation(QRenderStateSetPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender22QRenderStateSetPrivateC1Ev',
-    ))
+    self._noteCreation(QRenderStateSetPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QRenderStateSetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

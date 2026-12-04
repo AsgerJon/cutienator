@@ -319,9 +319,8 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvertexindexvector.html#QVertexIndexVector
     """
     #  QVertexIndexVector::QVertexIndexVector()
-    self._noteCreation(QVertexIndexVector, lambda: Rituals.call(
-        'ritual_ZN18QVertexIndexVectorC1Ev',
-    ))
+    self._noteCreation(QVertexIndexVector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QVertexIndexVectorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVertexIndexVector) -> None:
@@ -342,9 +341,9 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
     """
     #  QVertexIndexVector::QVertexIndexVector(const QVertexIndexVector
     #      &other)
-    self._noteCreation(QVertexIndexVector, lambda: Rituals.call(
-        'ritual_ZN18QVertexIndexVectorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVertexIndexVector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QVertexIndexVectorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

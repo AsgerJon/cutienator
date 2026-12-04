@@ -719,10 +719,9 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(QQmlJSRegisterContent a, QQmlJSRegisterContent b)
-    return Rituals.call(
-        'ritual_Zeq21QQmlJSRegisterContentS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_Zeq21QQmlJSRegisterContentS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -750,10 +749,9 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(QQmlJSRegisterContent a, QQmlJSRegisterContent b)
-    return Rituals.call(
-        'ritual_Zne21QQmlJSRegisterContentS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_Zne21QQmlJSRegisterContentS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -779,9 +777,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsregistercontent.html#QQmlJSRegisterContent
     """
     #  QQmlJSRegisterContent::QQmlJSRegisterContent()
-    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
-        'ritual_ZN21QQmlJSRegisterContentC1Ev',
-    ))
+    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN21QQmlJSRegisterContentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSRegisterContent) -> None:
@@ -802,9 +799,9 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSRegisterContent::QQmlJSRegisterContent(const
     #      QQmlJSRegisterContent &other)
-    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
-        'ritual_ZN21QQmlJSRegisterContentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN21QQmlJSRegisterContentC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -827,10 +824,10 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSRegisterContent::QQmlJSRegisterContent(
     #      QQmlJSRegisterContentPrivate *dd)
-    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
+    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN21QQmlJSRegisterContentC1EP28QQmlJSRegisterContentPrivate',
-        dd,
-    ))
+        dd))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

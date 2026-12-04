@@ -213,10 +213,10 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
       IteratorFlags.NoIteratorFlags.
     """
     #  QDirIterator::QDirIterator(const QDir &dir, IteratorFlags flags)
-    self._noteCreation(QDirIterator, lambda: Rituals.call(
+    self._noteCreation(QDirIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QDirIteratorC1ERK4QDir6QFlagsINS_12IteratorFlagEE',
-        self._valueOf(dir), flags.value,
-    ))
+        self._valueOf(dir), flags.value))
 
   @overload(str)
   @overload(str, IteratorFlags)
@@ -242,10 +242,10 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
       IteratorFlags.NoIteratorFlags.
     """
     #  QDirIterator::QDirIterator(const QString &path, IteratorFlags flags)
-    self._noteCreation(QDirIterator, lambda: Rituals.call(
+    self._noteCreation(QDirIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QDirIteratorC1ERK7QString6QFlagsINS_12IteratorFlagEE',
-        path, flags.value,
-    ))
+        path, flags.value))
 
   @overload(str, QDir.Filters)
   @overload(str, QDir.Filters, IteratorFlags)
@@ -277,11 +277,10 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QDirIterator::QDirIterator(const QString &path, QDir::Filters filter,
     #      IteratorFlags flags)
-    self._noteCreation(QDirIterator, lambda: Rituals.call(
+    self._noteCreation(QDirIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QDirIteratorC1ERK7QString6QFlagsIN4QDir6FilterEES3_INS_'
-        '12IteratorFlagEE',
-        path, filter.value, flags.value,
-    ))
+        '12IteratorFlagEE', path, filter.value, flags.value))
 
   @overload(str, QStringList)
   @overload(str, QStringList, QDir.Filters)
@@ -321,11 +320,11 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QDirIterator::QDirIterator(const QString &path, const QStringList
     #      &nameFilters, QDir::Filters filters, IteratorFlags flags)
-    self._noteCreation(QDirIterator, lambda: Rituals.call(
+    self._noteCreation(QDirIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QDirIteratorC1ERK7QStringRK5QListIS0_E6QFlagsIN4QDir6Fi'
-        'lterEES7_INS_12IteratorFlagEE',
-        path, self._valueOf(nameFilters), filters.value, flags.value,
-    ))
+        'lterEES7_INS_12IteratorFlagEE', path, self._valueOf(nameFilters),
+        filters.value, flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,10 +147,9 @@ class QFontDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QFontDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QFontDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFontDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -178,10 +177,9 @@ class QFontDialog(QDialog):
     """
     #  QFont QFontDialog::getFont(bool *ok, QWidget *parent)
     ok = ctypes.c_bool()
-    address = Rituals.call(
-        'ritual_ZN11QFontDialog7getFontEPbP7QWidget',
-        ctypes.addressof(ok), CuteMixin._addressOf(parent),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFontDialog7getFontEPbP7QWidget',
+        ctypes.addressof(ok), CuteMixin._addressOf(parent))
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
     return given, ok.value
@@ -234,12 +232,12 @@ class QFontDialog(QDialog):
     #  QFont QFontDialog::getFont(bool *ok, const QFont &initial, QWidget
     #      *parent, const QString &title, FontDialogOptions options)
     ok = ctypes.c_bool()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFontDialog7getFontEPbRK5QFontP7QWidgetRK7QString6QFlag'
-        'sINS_16FontDialogOptionEE',
-        ctypes.addressof(ok), CuteMixin._valueOf(initial),
-        CuteMixin._addressOf(parent), title, options.value,
-    )
+        'sINS_16FontDialogOptionEE', ctypes.addressof(ok),
+        CuteMixin._valueOf(initial), CuteMixin._addressOf(parent), title,
+        options.value)
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
     return given, ok.value
@@ -475,9 +473,9 @@ class QFontDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFontDialog::QFontDialog(QWidget *parent)
-    self._noteCreation(QFontDialog, lambda: Rituals.call(
-        'ritual_ZN11QFontDialogC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QFontDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFontDialogC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QFont)
   @overload(QFont, QWidget)
@@ -504,10 +502,9 @@ class QFontDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFontDialog::QFontDialog(const QFont &initial, QWidget *parent)
-    self._noteCreation(QFontDialog, lambda: Rituals.call(
-        'ritual_ZN11QFontDialogC1ERK5QFontP7QWidget',
-        self._valueOf(initial), self._addressOf(parent),
-    ))
+    self._noteCreation(QFontDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFontDialogC1ERK5QFontP7QWidget',
+        self._valueOf(initial), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

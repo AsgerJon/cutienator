@@ -125,9 +125,8 @@ class Joint(QSSGSceneDesc.Node):
     Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-joint.html#Joint
     """
     #  QSSGSceneDesc::Joint::Joint()
-    self._noteCreation(Joint, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5JointC1Ev',
-    ))
+    self._noteCreation(Joint, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5JointC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Joint) -> None:
@@ -145,9 +144,9 @@ class Joint(QSSGSceneDesc.Node):
       stays Python's own.
     """
     #  QSSGSceneDesc::Joint::Joint(const QSSGSceneDesc::Joint &other)
-    self._noteCreation(Joint, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5JointC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Joint, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5JointC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

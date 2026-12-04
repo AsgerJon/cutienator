@@ -287,9 +287,10 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator-memberinfo.html
       """
       #  QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo()
-      self._noteCreation(JSUnitGenerator.MemberInfo, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1Ev',
-      ))
+      self._noteCreation(
+          JSUnitGenerator.MemberInfo, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: JSUnitGenerator.MemberInfo) -> None:
@@ -311,10 +312,11 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo(const
       #      QV4::Compiler::JSUnitGenerator::MemberInfo &other)
-      self._noteCreation(JSUnitGenerator.MemberInfo, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          JSUnitGenerator.MemberInfo, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1ERKS2_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,11 +363,10 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Compiler::JSUnitGenerator::generateUnitChecksum(
     #      CompiledData::Unit *unit)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48Compiler15JSUnitGenerator20generateUnitChecksumEPNS_'
-        '12CompiledData4UnitE',
-        CuteMixin._addressOf(unit),
-    )
+        '12CompiledData4UnitE', CuteMixin._addressOf(unit))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -947,10 +948,9 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::Compiler::JSUnitGenerator::JSUnitGenerator(Module *module)
-    self._noteCreation(JSUnitGenerator, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler15JSUnitGeneratorC1EPNS0_6ModuleE',
-        self._addressOf(module),
-    ))
+    self._noteCreation(JSUnitGenerator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler15JSUnitGeneratorC1EPNS0_6ModuleE',
+        self._addressOf(module)))
 
   @overload(THIS)
   def __init__(self, other: JSUnitGenerator) -> None:
@@ -972,10 +972,9 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::JSUnitGenerator::JSUnitGenerator(const
     #      QV4::Compiler::JSUnitGenerator &other)
-    self._noteCreation(JSUnitGenerator, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler15JSUnitGeneratorC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(JSUnitGenerator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler15JSUnitGeneratorC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

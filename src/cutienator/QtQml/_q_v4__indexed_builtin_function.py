@@ -79,9 +79,8 @@ class IndexedBuiltinFunction(QV4.DynamicFunctionObject):
       no object.
     """
     #  const QV4::VTable *QV4::IndexedBuiltinFunction::staticVTable()
-    address = Rituals.call(
-        'ritual_ZN3QV422IndexedBuiltinFunction12staticVTableEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV422IndexedBuiltinFunction12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

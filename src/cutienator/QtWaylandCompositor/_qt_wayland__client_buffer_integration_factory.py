@@ -96,9 +96,9 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QtWayland::ClientBufferIntegrationFactory::keys()
-    address = Rituals.call(
-        'ritual_ZN9QtWayland30ClientBufferIntegrationFactory4keysEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN9QtWayland30ClientBufferIntegrationFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,9 +168,10 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QtWayland::ClientBufferIntegrationFactory::
     #      ClientBufferIntegrationFactory()
-    self._noteCreation(ClientBufferIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev',
-    ))
+    self._noteCreation(
+        ClientBufferIntegrationFactory, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClientBufferIntegrationFactory) -> None:
@@ -194,10 +195,11 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QtWayland::ClientBufferIntegrationFactory::
     #      ClientBufferIntegrationFactory(const
     #      QtWayland::ClientBufferIntegrationFactory &other)
-    self._noteCreation(ClientBufferIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        ClientBufferIntegrationFactory, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

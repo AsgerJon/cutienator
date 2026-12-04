@@ -150,9 +150,10 @@ class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractclipblendnodeforeign.html
     """
     #  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign()
-    self._noteCreation(QAbstractClipBlendNodeForeign, lambda: Rituals.call(
-        'ritual_ZN29QAbstractClipBlendNodeForeignC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractClipBlendNodeForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickAnimation',
+            'ritual_ZN29QAbstractClipBlendNodeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractClipBlendNodeForeign) -> None:
@@ -173,10 +174,11 @@ class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign(const
     #      QAbstractClipBlendNodeForeign &other)
-    self._noteCreation(QAbstractClipBlendNodeForeign, lambda: Rituals.call(
-        'ritual_ZN29QAbstractClipBlendNodeForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QAbstractClipBlendNodeForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickAnimation',
+            'ritual_ZN29QAbstractClipBlendNodeForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

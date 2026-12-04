@@ -225,11 +225,10 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue(int
     #      v, const DesignerMetaFlags &mf)
-    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1EiRKNS_17De'
-        'signerMetaFlagsE',
-        v, self._valueOf(mf),
-    ))
+        'signerMetaFlagsE', v, self._valueOf(mf)))
 
   @overload()
   def __init__(self) -> None:
@@ -242,9 +241,9 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-propertysheetflagvalue.html
     """
     #  qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue()
-    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1Ev',
-    ))
+    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetFlagValue) -> None:
@@ -267,10 +266,10 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetFlagValue::
     #      PropertySheetFlagValue(const
     #      qdesigner_internal::PropertySheetFlagValue &other)
-    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

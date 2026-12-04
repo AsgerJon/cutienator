@@ -282,9 +282,9 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
       """
       #  QCss::AnimationRule::AnimationRuleSet::AnimationRuleSet()
       self._noteCreation(
-          AnimationRule.AnimationRuleSet, lambda: Rituals.call(
-              'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1Ev',
-          ))
+          AnimationRule.AnimationRuleSet, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: AnimationRule.AnimationRuleSet) -> None:
@@ -307,10 +307,10 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
       #  QCss::AnimationRule::AnimationRuleSet::AnimationRuleSet(const
       #      QCss::AnimationRule::AnimationRuleSet &other)
       self._noteCreation(
-          AnimationRule.AnimationRuleSet, lambda: Rituals.call(
+          AnimationRule.AnimationRuleSet, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,9 +469,8 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcss-animationrule.html#AnimationRule
     """
     #  QCss::AnimationRule::AnimationRule()
-    self._noteCreation(AnimationRule, lambda: Rituals.call(
-        'ritual_ZN4QCss13AnimationRuleC1Ev',
-    ))
+    self._noteCreation(AnimationRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss13AnimationRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AnimationRule) -> None:
@@ -490,9 +489,9 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::AnimationRule::AnimationRule(const QCss::AnimationRule &other)
-    self._noteCreation(AnimationRule, lambda: Rituals.call(
-        'ritual_ZN4QCss13AnimationRuleC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AnimationRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss13AnimationRuleC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

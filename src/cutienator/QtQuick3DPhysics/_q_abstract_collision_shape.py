@@ -142,10 +142,9 @@ class QAbstractCollisionShape(QQuick3DNode):
     """
     #  QString QAbstractCollisionShape::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QAbstractCollisionShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN23QAbstractCollisionShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,10 +384,10 @@ class QAbstractCollisionShape(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractCollisionShape::QAbstractCollisionShape(QQuick3DNode *parent)
-    self._noteCreation(QAbstractCollisionShape, lambda: Rituals.call(
+    self._noteCreation(QAbstractCollisionShape, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN23QAbstractCollisionShapeC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

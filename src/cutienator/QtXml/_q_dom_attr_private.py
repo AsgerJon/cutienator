@@ -251,11 +251,10 @@ class QDomAttrPrivate(QDomNodePrivate):
     """
     #  QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
     #      QDomNodePrivate *a1, const QString &name)
-    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePriv'
-        'ateRK7QString',
-        self._addressOf(d), self._addressOf(parent), name,
-    ))
+        'ateRK7QString', self._addressOf(d), self._addressOf(parent), name))
 
   @overload(QDomDocumentPrivate, QDomNodePrivate, str, str)
   @overload(QDomDocumentPrivate, NoneType, str, str)
@@ -296,11 +295,11 @@ class QDomAttrPrivate(QDomNodePrivate):
     """
     #  QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
     #      QDomNodePrivate *a1, const QString &nsURI, const QString &qName)
-    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePriv'
-        'ateRK7QStringS6_',
-        self._addressOf(d), self._addressOf(p), nsURI, qName,
-    ))
+        'ateRK7QStringS6_', self._addressOf(d), self._addressOf(p), nsURI,
+        qName))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -324,9 +323,9 @@ class QDomAttrPrivate(QDomNodePrivate):
       Passed on as it is.
     """
     #  QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)
-    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
-        'ritual_ZN15QDomAttrPrivateC1EPS_b', self._addressOf(n), deep,
-    ))
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN15QDomAttrPrivateC1EPS_b', self._addressOf(n),
+        deep))
 
   @overload(THIS)
   def __init__(self, other: QDomAttrPrivate) -> None:
@@ -345,9 +344,8 @@ class QDomAttrPrivate(QDomNodePrivate):
       Python's own.
     """
     #  QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)
-    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
-        'ritual_ZN15QDomAttrPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN15QDomAttrPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

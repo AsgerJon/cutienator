@@ -121,11 +121,10 @@ class Value(CuteMixin, metaclass=MetaCute):
     #  uint QBinaryJsonPrivate::Value::requiredStorage(const QBinaryJsonValue
     #      &v, bool *compressed)
     compressed = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate5Value15requiredStorageERK16QBinaryJs'
-        'onValuePb',
-        CuteMixin._addressOf(v), ctypes.addressof(compressed),
-    )
+        'onValuePb', CuteMixin._addressOf(v), ctypes.addressof(compressed))
     return given, compressed.value
 
   @staticmethod
@@ -150,11 +149,10 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  uint QBinaryJsonPrivate::Value::valueToStore(const QBinaryJsonValue
     #      &v, uint offset)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate5Value12valueToStoreERK16QBinaryJsonV'
-        'aluej',
-        CuteMixin._addressOf(v), offset,
-    )
+        'aluej', CuteMixin._addressOf(v), offset)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -604,9 +602,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbinaryjsonprivate-value.html#Value
     """
     #  QBinaryJsonPrivate::Value::Value()
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5ValueC1Ev',
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -626,9 +623,9 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Value::Value(const QBinaryJsonPrivate::Value
     #      &other)
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5ValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ValueC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

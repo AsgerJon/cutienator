@@ -214,9 +214,8 @@ class QSSGAllocateTexture(QSSGCommand):
     https://doc.qt.io/qt-6/qssgallocatetexture.html#QSSGAllocateTexture
     """
     #  QSSGAllocateTexture::QSSGAllocateTexture()
-    self._noteCreation(QSSGAllocateTexture, lambda: Rituals.call(
-        'ritual_ZN19QSSGAllocateTextureC1Ev',
-    ))
+    self._noteCreation(QSSGAllocateTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGAllocateTextureC1Ev'))
 
   @overload(QSSGRenderTextureFormat)
   def __init__(self, inFormat: QSSGRenderTextureFormat) -> None:
@@ -237,10 +236,10 @@ class QSSGAllocateTexture(QSSGCommand):
     """
     #  QSSGAllocateTexture::QSSGAllocateTexture(QSSGRenderTextureFormat
     #      inFormat)
-    self._noteCreation(QSSGAllocateTexture, lambda: Rituals.call(
+    self._noteCreation(QSSGAllocateTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGAllocateTextureC1E23QSSGRenderTextureFormat',
-        self._valueOf(inFormat),
-    ))
+        self._valueOf(inFormat)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

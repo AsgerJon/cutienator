@@ -264,9 +264,8 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgplane.html#QSSGPlane
     """
     #  QSSGPlane::QSSGPlane()
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1Ev',
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1Ev'))
 
   @overload(float, float, float, float)
   def __init__(
@@ -298,9 +297,9 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSSGPlane::QSSGPlane(float nx, float ny, float nz, float distance)
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1Effff', nx, ny, nz, distance,
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1Effff', nx, ny, nz,
+        distance))
 
   @overload(QVector3D, float)
   def __init__(self, normal: QVector3D, distance: float) -> None:
@@ -321,10 +320,9 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSSGPlane::QSSGPlane(const QVector3D &normal, float distance)
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1ERK9QVector3Df',
-        self._valueOf(normal), distance,
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1ERK9QVector3Df',
+        self._valueOf(normal), distance))
 
   @overload(QVector3D, QVector3D)
   def __init__(self, point: QVector3D, normal: QVector3D) -> None:
@@ -346,10 +344,9 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSSGPlane::QSSGPlane(const QVector3D &point, const QVector3D &normal)
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1ERK9QVector3DS2_',
-        self._valueOf(point), self._valueOf(normal),
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1ERK9QVector3DS2_',
+        self._valueOf(point), self._valueOf(normal)))
 
   @overload(QVector3D, QVector3D, QVector3D)
   def __init__(self, p0: QVector3D, p1: QVector3D, p2: QVector3D) -> None:
@@ -377,10 +374,9 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGPlane::QSSGPlane(const QVector3D &p0, const QVector3D &p1, const
     #      QVector3D &p2)
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1ERK9QVector3DS2_S2_',
-        self._valueOf(p0), self._valueOf(p1), self._valueOf(p2),
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1ERK9QVector3DS2_S2_',
+        self._valueOf(p0), self._valueOf(p1), self._valueOf(p2)))
 
   @overload(THIS)
   def __init__(self, other: QSSGPlane) -> None:
@@ -398,9 +394,9 @@ class QSSGPlane(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSSGPlane::QSSGPlane(const QSSGPlane &other)
-    self._noteCreation(QSSGPlane, lambda: Rituals.call(
-        'ritual_ZN9QSSGPlaneC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGPlane, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN9QSSGPlaneC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

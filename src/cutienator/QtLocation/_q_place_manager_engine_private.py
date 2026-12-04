@@ -198,9 +198,8 @@ class QPlaceManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplacemanagerengineprivate.html
     """
     #  QPlaceManagerEnginePrivate::QPlaceManagerEnginePrivate()
-    self._noteCreation(QPlaceManagerEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN26QPlaceManagerEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QPlaceManagerEnginePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN26QPlaceManagerEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

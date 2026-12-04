@@ -135,9 +135,8 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwaitcondition.html#QWaitCondition
     """
     #  QWaitCondition::QWaitCondition()
-    self._noteCreation(QWaitCondition, lambda: Rituals.call(
-        'ritual_ZN14QWaitConditionC1Ev',
-    ))
+    self._noteCreation(QWaitCondition, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QWaitConditionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,9 +147,8 @@ class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginehistory.html
     """
     #  ForeignWebEngineHistory::ForeignWebEngineHistory()
-    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.call(
-        'ritual_ZN23ForeignWebEngineHistoryC1Ev',
-    ))
+    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23ForeignWebEngineHistoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineHistory) -> None:
@@ -170,9 +169,9 @@ class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineHistory::ForeignWebEngineHistory(const
     #      ForeignWebEngineHistory &other)
-    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.call(
-        'ritual_ZN23ForeignWebEngineHistoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23ForeignWebEngineHistoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

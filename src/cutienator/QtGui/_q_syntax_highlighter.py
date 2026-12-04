@@ -132,10 +132,9 @@ class QSyntaxHighlighter(QObject):
       The text Qt gave back.
     """
     #  QString QSyntaxHighlighter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QSyntaxHighlighter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QSyntaxHighlighter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,10 +497,9 @@ class QSyntaxHighlighter(QObject):
       object.
     """
     #  QSyntaxHighlighter::QSyntaxHighlighter(QTextDocument *parent)
-    self._noteCreation(QSyntaxHighlighter, lambda: Rituals.call(
-        'ritual_ZN18QSyntaxHighlighterC1EP13QTextDocument',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QSyntaxHighlighter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QSyntaxHighlighterC1EP13QTextDocument',
+        self._addressOf(parent)))
 
   @overload(QObject)
   @overload(NoneType)
@@ -522,10 +520,9 @@ class QSyntaxHighlighter(QObject):
       object.
     """
     #  QSyntaxHighlighter::QSyntaxHighlighter(QObject *parent)
-    self._noteCreation(QSyntaxHighlighter, lambda: Rituals.call(
-        'ritual_ZN18QSyntaxHighlighterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSyntaxHighlighter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QSyntaxHighlighterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

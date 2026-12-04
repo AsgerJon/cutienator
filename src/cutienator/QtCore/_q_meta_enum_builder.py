@@ -474,9 +474,8 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetaenumbuilder.html#QMetaEnumBuilder
     """
     #  QMetaEnumBuilder::QMetaEnumBuilder()
-    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.call(
-        'ritual_ZN16QMetaEnumBuilderC1Ev',
-    ))
+    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaEnumBuilderC1Ev'))
 
   @overload(QMetaObjectBuilder, int)
   @overload(NoneType, int)
@@ -500,10 +499,9 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaEnumBuilder::QMetaEnumBuilder(const QMetaObjectBuilder *mobj, int
     #      index)
-    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.call(
-        'ritual_ZN16QMetaEnumBuilderC1EPK18QMetaObjectBuilderi',
-        self._addressOf(mobj), index,
-    ))
+    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaEnumBuilderC1EPK18QMetaObjectBuilderi',
+        self._addressOf(mobj), index))
 
   @overload(THIS)
   def __init__(self, other: QMetaEnumBuilder) -> None:
@@ -522,9 +520,9 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMetaEnumBuilder::QMetaEnumBuilder(const QMetaEnumBuilder &other)
-    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.call(
-        'ritual_ZN16QMetaEnumBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaEnumBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaEnumBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

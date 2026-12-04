@@ -539,9 +539,8 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#QSSGRenderer
     """
     #  QSSGRenderer::QSSGRenderer()
-    self._noteCreation(QSSGRenderer, lambda: Rituals.call(
-        'ritual_ZN12QSSGRendererC1Ev',
-    ))
+    self._noteCreation(QSSGRenderer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN12QSSGRendererC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

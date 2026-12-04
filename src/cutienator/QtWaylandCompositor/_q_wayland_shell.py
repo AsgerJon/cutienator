@@ -146,10 +146,9 @@ class QWaylandShell(QWaylandCompositorExtension):
       The text Qt gave back.
     """
     #  QString QWaylandShell::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QWaylandShell2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN13QWaylandShell2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,9 +265,8 @@ class QWaylandShell(QWaylandCompositorExtension):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#QWaylandShell
     """
     #  QWaylandShell::QWaylandShell()
-    self._noteCreation(QWaylandShell, lambda: Rituals.call(
-        'ritual_ZN13QWaylandShellC1Ev',
-    ))
+    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN13QWaylandShellC1Ev'))
 
   @overload(QWaylandObject)
   @overload(NoneType)
@@ -288,10 +286,10 @@ class QWaylandShell(QWaylandCompositorExtension):
       object.
     """
     #  QWaylandShell::QWaylandShell(QWaylandObject *waylandObject)
-    self._noteCreation(QWaylandShell, lambda: Rituals.call(
+    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1EP14QWaylandObject',
-        self._addressOf(waylandObject),
-    ))
+        self._addressOf(waylandObject)))
 
   @overload(QWaylandShellPrivate)
   def __init__(self, dd: QWaylandShellPrivate) -> None:
@@ -310,10 +308,10 @@ class QWaylandShell(QWaylandCompositorExtension):
       change: the change is seen in the object.
     """
     #  QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)
-    self._noteCreation(QWaylandShell, lambda: Rituals.call(
+    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1ER20QWaylandShellPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   @overload(QWaylandObject, QWaylandShellPrivate)
   @overload(NoneType, QWaylandShellPrivate)
@@ -342,11 +340,10 @@ class QWaylandShell(QWaylandCompositorExtension):
     """
     #  QWaylandShell::QWaylandShell(QWaylandObject *container,
     #      QWaylandShellPrivate &dd)
-    self._noteCreation(QWaylandShell, lambda: Rituals.call(
+    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivat'
-        'e',
-        self._addressOf(container), self._addressOf(dd),
-    ))
+        'e', self._addressOf(container), self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

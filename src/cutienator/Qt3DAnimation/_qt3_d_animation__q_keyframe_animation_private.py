@@ -611,9 +611,9 @@ class QKeyframeAnimationPrivate(Qt3DAnimation.QAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimationprivate.html
     """
     #  Qt3DAnimation::QKeyframeAnimationPrivate::QKeyframeAnimationPrivate()
-    self._noteCreation(QKeyframeAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation25QKeyframeAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(QKeyframeAnimationPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation25QKeyframeAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

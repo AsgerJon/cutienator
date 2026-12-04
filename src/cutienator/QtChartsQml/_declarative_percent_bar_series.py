@@ -149,10 +149,9 @@ class DeclarativePercentBarSeries(QPercentBarSeries, QQmlParserStatus):
     """
     #  QString DeclarativePercentBarSeries::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27DeclarativePercentBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN27DeclarativePercentBarSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -184,11 +183,11 @@ class DeclarativePercentBarSeries(QPercentBarSeries, QQmlParserStatus):
     """
     #  void DeclarativePercentBarSeries::appendSeriesChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN27DeclarativePercentBarSeries20appendSeriesChildrenEP16QQ'
-        'mlListPropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'mlListPropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,10 +418,10 @@ class DeclarativePercentBarSeries(QPercentBarSeries, QQmlParserStatus):
     """
     #  DeclarativePercentBarSeries::DeclarativePercentBarSeries(QQuickItem
     #      *parent)
-    self._noteCreation(DeclarativePercentBarSeries, lambda: Rituals.call(
+    self._noteCreation(DeclarativePercentBarSeries, lambda: Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN27DeclarativePercentBarSeriesC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

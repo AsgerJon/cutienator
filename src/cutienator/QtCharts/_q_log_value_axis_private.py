@@ -138,10 +138,9 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
       The text Qt gave back.
     """
     #  QString QLogValueAxisPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QLogValueAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QLogValueAxisPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,10 +456,9 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
       object.
     """
     #  QLogValueAxisPrivate::QLogValueAxisPrivate(QLogValueAxis *q)
-    self._noteCreation(QLogValueAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN20QLogValueAxisPrivateC1EP13QLogValueAxis',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QLogValueAxisPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QLogValueAxisPrivateC1EP13QLogValueAxis',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

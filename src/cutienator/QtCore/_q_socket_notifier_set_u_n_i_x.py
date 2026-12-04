@@ -146,9 +146,8 @@ class QSocketNotifierSetUNIX(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsocketnotifiersetunix.html#QSocketNotifierSetUNIX
     """
     #  QSocketNotifierSetUNIX::QSocketNotifierSetUNIX()
-    self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.call(
-        'ritual_ZN22QSocketNotifierSetUNIXC1Ev',
-    ))
+    self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QSocketNotifierSetUNIXC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSocketNotifierSetUNIX) -> None:
@@ -169,9 +168,9 @@ class QSocketNotifierSetUNIX(CuteMixin, metaclass=MetaCute):
     """
     #  QSocketNotifierSetUNIX::QSocketNotifierSetUNIX(const
     #      QSocketNotifierSetUNIX &other)
-    self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.call(
-        'ritual_ZN22QSocketNotifierSetUNIXC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QSocketNotifierSetUNIXC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

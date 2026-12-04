@@ -133,9 +133,10 @@ class CapabilitiesExecutorWrapperData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::CapabilitiesExecutorWrapperData::
     #      CapabilitiesExecutorWrapperData()
-    self._noteCreation(CapabilitiesExecutorWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap31CapabilitiesExecutorWrapperDataC1Ev',
-    ))
+    self._noteCreation(
+        CapabilitiesExecutorWrapperData, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap31CapabilitiesExecutorWrapperDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CapabilitiesExecutorWrapperData) -> None:
@@ -159,10 +160,11 @@ class CapabilitiesExecutorWrapperData(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::CapabilitiesExecutorWrapperData::
     #      CapabilitiesExecutorWrapperData(const
     #      QV4::Heap::CapabilitiesExecutorWrapperData &other)
-    self._noteCreation(CapabilitiesExecutorWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap31CapabilitiesExecutorWrapperDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::CapabilitiesExecutorWrapperData'),
-    ))
+    self._noteCreation(
+        CapabilitiesExecutorWrapperData, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap31CapabilitiesExecutorWrapperDataC1ERKS1_',
+            self._valueOf(other, 'QV4::Heap::CapabilitiesExecutorWrapperData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

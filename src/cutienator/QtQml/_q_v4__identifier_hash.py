@@ -352,9 +352,8 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-identifierhash.html#IdentifierHash
     """
     #  QV4::IdentifierHash::IdentifierHash()
-    self._noteCreation(IdentifierHash, lambda: Rituals.call(
-        'ritual_ZN3QV414IdentifierHashC1Ev',
-    ))
+    self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414IdentifierHashC1Ev'))
 
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)
@@ -375,10 +374,9 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::IdentifierHash::IdentifierHash(ExecutionEngine *engine)
-    self._noteCreation(IdentifierHash, lambda: Rituals.call(
-        'ritual_ZN3QV414IdentifierHashC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414IdentifierHashC1EPNS_15ExecutionEngineE',
+        self._addressOf(engine)))
 
   @overload(THIS)
   def __init__(self, other: IdentifierHash) -> None:
@@ -397,9 +395,9 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::IdentifierHash::IdentifierHash(const IdentifierHash &other)
-    self._noteCreation(IdentifierHash, lambda: Rituals.call(
-        'ritual_ZN3QV414IdentifierHashC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414IdentifierHashC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

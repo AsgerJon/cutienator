@@ -189,10 +189,10 @@ class PromotionTaskMenu(QObject):
     """
     #  QString qdesigner_internal::PromotionTaskMenu::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17PromotionTaskMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -224,11 +224,11 @@ class PromotionTaskMenu(QObject):
     """
     #  void qdesigner_internal::PromotionTaskMenu::editPromotedWidgets(
     #      QDesignerFormEditorInterface *core, QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17PromotionTaskMenu19editPromotedWidg'
         'etsEP28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(core), CuteMixin._addressOf(parent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,12 +723,11 @@ class PromotionTaskMenu(QObject):
     """
     #  qdesigner_internal::PromotionTaskMenu::PromotionTaskMenu(QWidget
     #      *widget, Mode mode, QObject *parent)
-    self._noteCreation(PromotionTaskMenu, lambda: Rituals.call(
+    self._noteCreation(PromotionTaskMenu, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17PromotionTaskMenuC1EP7QWidgetNS0_4M'
-        'odeEP7QObject',
-        self._addressOf(widget), mode.value, self._addressOf(parent,
-        'QObject'),
-    ))
+        'odeEP7QObject', self._addressOf(widget), mode.value,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

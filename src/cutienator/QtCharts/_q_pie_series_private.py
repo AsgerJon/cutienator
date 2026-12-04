@@ -145,10 +145,9 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
       The text Qt gave back.
     """
     #  QString QPieSeriesPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QPieSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QPieSeriesPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPieSeries)
@@ -177,10 +176,9 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
       no object.
     """
     #  QPieSeriesPrivate *QPieSeriesPrivate::fromSeries(QPieSeries *series)
-    address = Rituals.call(
-        'ritual_ZN17QPieSeriesPrivate10fromSeriesEP10QPieSeries',
-        CuteMixin._addressOf(series),
-    )
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QPieSeriesPrivate10fromSeriesEP10QPieSeries',
+        CuteMixin._addressOf(series))
     return QPieSeriesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,10 +572,9 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
       object.
     """
     #  QPieSeriesPrivate::QPieSeriesPrivate(QPieSeries *parent)
-    self._noteCreation(QPieSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN17QPieSeriesPrivateC1EP10QPieSeries',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QPieSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QPieSeriesPrivateC1EP10QPieSeries',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

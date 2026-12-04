@@ -295,9 +295,10 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       https://doc.qt.io/qt-6/qssgrendergeometry-attribute.html#Attribute
       """
       #  QSSGRenderGeometry::Attribute::Attribute()
-      self._noteCreation(QSSGRenderGeometry.Attribute, lambda: Rituals.call(
-          'ritual_ZN18QSSGRenderGeometry9AttributeC1Ev',
-      ))
+      self._noteCreation(
+          QSSGRenderGeometry.Attribute, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN18QSSGRenderGeometry9AttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderGeometry.Attribute) -> None:
@@ -319,10 +320,11 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       """
       #  QSSGRenderGeometry::Attribute::Attribute(const
       #      QSSGRenderGeometry::Attribute &other)
-      self._noteCreation(QSSGRenderGeometry.Attribute, lambda: Rituals.call(
-          'ritual_ZN18QSSGRenderGeometry9AttributeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGRenderGeometry.Attribute, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN18QSSGRenderGeometry9AttributeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,9 +521,9 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       """
       #  QSSGRenderGeometry::TargetAttribute::TargetAttribute()
       self._noteCreation(
-          QSSGRenderGeometry.TargetAttribute, lambda: Rituals.call(
-              'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1Ev',
-          ))
+          QSSGRenderGeometry.TargetAttribute, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderGeometry.TargetAttribute) -> None:
@@ -544,10 +546,10 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       #  QSSGRenderGeometry::TargetAttribute::TargetAttribute(const
       #      QSSGRenderGeometry::TargetAttribute &other)
       self._noteCreation(
-          QSSGRenderGeometry.TargetAttribute, lambda: Rituals.call(
+          QSSGRenderGeometry.TargetAttribute, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,9 +1041,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrendergeometry.html#QSSGRenderGeometry
     """
     #  QSSGRenderGeometry::QSSGRenderGeometry()
-    self._noteCreation(QSSGRenderGeometry, lambda: Rituals.call(
-        'ritual_ZN18QSSGRenderGeometryC1Ev',
-    ))
+    self._noteCreation(QSSGRenderGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

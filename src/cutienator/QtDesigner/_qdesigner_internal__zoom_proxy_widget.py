@@ -150,11 +150,11 @@ class ZoomProxyWidget(QGraphicsProxyWidget):
     """
     #  qdesigner_internal::ZoomProxyWidget::ZoomProxyWidget(QGraphicsItem
     #      *parent, Qt::WindowFlags wFlags)
-    self._noteCreation(ZoomProxyWidget, lambda: Rituals.call(
+    self._noteCreation(ZoomProxyWidget, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal15ZoomProxyWidgetC1EP13QGraphicsItem6'
         'QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

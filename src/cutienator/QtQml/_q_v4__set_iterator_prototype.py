@@ -99,11 +99,10 @@ class SetIteratorPrototype(QV4.Object):
     #  QV4::Object
     #      *QV4::SetIteratorPrototype::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV420SetIteratorPrototype16defaultPrototypeEPNS_15Execut'
-        'ionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'ionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

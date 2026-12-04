@@ -123,10 +123,9 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
     """
     #  QString Qt3DRender::QPickPointEvent::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender15QPickPointEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QPickPointEvent2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,9 +213,8 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
     https://doc.qt.io/qt-6/qt3drender-qpickpointevent.html#QPickPointEvent
     """
     #  Qt3DRender::QPickPointEvent::QPickPointEvent()
-    self._noteCreation(QPickPointEvent, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender15QPickPointEventC1Ev',
-    ))
+    self._noteCreation(QPickPointEvent, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QPickPointEventC1Ev'))
 
   @overload(
       QPointF, QVector3D, QVector3D, float, int,
@@ -277,13 +275,12 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
     #      const QVector3D &worldIntersection, const QVector3D
     #      &localIntersection, float distance, uint pointIndex, Buttons
     #      button, int buttons, int modifiers)
-    self._noteCreation(QPickPointEvent, lambda: Rituals.call(
+    self._noteCreation(QPickPointEvent, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender15QPickPointEventC1ERK7QPointFRK9QVector3DS6_'
-        'fjNS_10QPickEvent7ButtonsEii',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
-        self._valueOf(localIntersection), distance, pointIndex, button.value,
-        buttons, modifiers,
-    ))
+        'fjNS_10QPickEvent7ButtonsEii', self._valueOf(position, 'QPointF'),
+        self._valueOf(worldIntersection), self._valueOf(localIntersection),
+        distance, pointIndex, button.value, buttons, modifiers))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

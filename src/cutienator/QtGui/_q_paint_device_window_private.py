@@ -196,9 +196,8 @@ class QPaintDeviceWindowPrivate(QWindowPrivate):
     https://doc.qt.io/qt-6/qpaintdevicewindowprivate.html
     """
     #  QPaintDeviceWindowPrivate::QPaintDeviceWindowPrivate()
-    self._noteCreation(QPaintDeviceWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN25QPaintDeviceWindowPrivateC1Ev',
-    ))
+    self._noteCreation(QPaintDeviceWindowPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QPaintDeviceWindowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

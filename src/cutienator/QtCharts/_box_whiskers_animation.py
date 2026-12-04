@@ -138,10 +138,9 @@ class BoxWhiskersAnimation(ChartAnimation):
       The text Qt gave back.
     """
     #  QString BoxWhiskersAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20BoxWhiskersAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20BoxWhiskersAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,12 +424,11 @@ class BoxWhiskersAnimation(ChartAnimation):
     #  BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box,
     #      BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve
     #      &curve)
-    self._noteCreation(BoxWhiskersAnimation, lambda: Rituals.call(
+    self._noteCreation(BoxWhiskersAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN20BoxWhiskersAnimationC1EP11BoxWhiskersP16BoxPlotAnimatio'
-        'niR12QEasingCurve',
-        self._addressOf(box), self._addressOf(boxPlotAnimation), duration,
-        self._addressOf(curve),
-    ))
+        'niR12QEasingCurve', self._addressOf(box),
+        self._addressOf(boxPlotAnimation), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

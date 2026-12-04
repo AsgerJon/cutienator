@@ -280,9 +280,8 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html
     """
     #  QDesignerDnDItemInterface::QDesignerDnDItemInterface()
-    self._noteCreation(QDesignerDnDItemInterface, lambda: Rituals.call(
-        'ritual_ZN25QDesignerDnDItemInterfaceC1Ev',
-    ))
+    self._noteCreation(QDesignerDnDItemInterface, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QDesignerDnDItemInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

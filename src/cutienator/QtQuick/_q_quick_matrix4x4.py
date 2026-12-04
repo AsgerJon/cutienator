@@ -127,10 +127,9 @@ class QQuickMatrix4x4(QQuickTransform):
       The text Qt gave back.
     """
     #  QString QQuickMatrix4x4::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickMatrix4x42trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickMatrix4x42trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,10 +250,9 @@ class QQuickMatrix4x4(QQuickTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMatrix4x4::QQuickMatrix4x4(QObject *parent)
-    self._noteCreation(QQuickMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN15QQuickMatrix4x4C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickMatrix4x4, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickMatrix4x4C1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

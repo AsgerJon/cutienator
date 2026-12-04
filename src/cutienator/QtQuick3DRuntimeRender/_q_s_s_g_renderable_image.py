@@ -307,12 +307,11 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const
     #      QSSGRenderImage &inImageNode, const QSSGRenderImageTexture
     #      &inTexture)
-    self._noteCreation(QSSGRenderableImage, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderableImage, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRenderableImageC1ENS_4TypeERK15QSSGRenderImageRK22Q'
-        'SSGRenderImageTexture',
-        inMapType.value, self._addressOf(inImageNode),
-        self._valueOf(inTexture),
-    ))
+        'SSGRenderImageTexture', inMapType.value,
+        self._addressOf(inImageNode), self._valueOf(inTexture)))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderableImage) -> None:
@@ -333,9 +332,9 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableImage::QSSGRenderableImage(const QSSGRenderableImage
     #      &other)
-    self._noteCreation(QSSGRenderableImage, lambda: Rituals.call(
-        'ritual_ZN19QSSGRenderableImageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderableImage, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderableImageC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

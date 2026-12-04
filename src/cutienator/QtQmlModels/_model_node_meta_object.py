@@ -121,10 +121,9 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
       no object.
     """
     #  ModelNodeMetaObject *ModelNodeMetaObject::get(QObject *obj)
-    address = Rituals.call(
-        'ritual_ZN19ModelNodeMetaObject3getEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN19ModelNodeMetaObject3getEP7QObject',
+        CuteMixin._addressOf(obj, 'QObject'))
     return ModelNodeMetaObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

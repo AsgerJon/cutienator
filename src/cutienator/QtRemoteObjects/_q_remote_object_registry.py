@@ -146,10 +146,9 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
       The text Qt gave back.
     """
     #  QString QRemoteObjectRegistry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QRemoteObjectRegistry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN21QRemoteObjectRegistry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def registerMetatypes() -> None:
@@ -160,7 +159,9 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     https://doc.qt.io/qt-6/qremoteobjectregistry.html#registerMetatypes
     """
     #  void QRemoteObjectRegistry::registerMetatypes()
-    Rituals.call('ritual_ZN21QRemoteObjectRegistry17registerMetatypesEv')
+    Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN21QRemoteObjectRegistry17registerMetatypesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,10 +271,9 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRemoteObjectRegistry::QRemoteObjectRegistry(QObject *parent)
-    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.call(
-        'ritual_ZN21QRemoteObjectRegistryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN21QRemoteObjectRegistryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QRemoteObjectNode, str)
   @overload(NoneType, str)
@@ -311,11 +311,11 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     """
     #  QRemoteObjectRegistry::QRemoteObjectRegistry(QRemoteObjectNode *node,
     #      const QString &name, QObject *parent)
-    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN21QRemoteObjectRegistryC1EP17QRemoteObjectNodeRK7QStringP'
-        '7QObject',
-        self._addressOf(node), name, self._addressOf(parent, 'QObject'),
-    ))
+        '7QObject', self._addressOf(node), name,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -98,7 +98,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QPen &QChartPrivate::defaultPen()
-    address = Rituals.call('ritual_ZN13QChartPrivate10defaultPenEv')
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QChartPrivate10defaultPenEv')
     from ..QtGui import QPen
     return QPen._cuteAt(address)
 
@@ -117,7 +118,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QBrush &QChartPrivate::defaultBrush()
-    address = Rituals.call('ritual_ZN13QChartPrivate12defaultBrushEv')
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QChartPrivate12defaultBrushEv')
     from ..QtGui import QBrush
     return QBrush._cuteAt(address)
 
@@ -136,7 +138,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QFont &QChartPrivate::defaultFont()
-    address = Rituals.call('ritual_ZN13QChartPrivate11defaultFontEv')
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QChartPrivate11defaultFontEv')
     from ..QtGui import QFont
     return QFont._cuteAt(address)
 
@@ -369,10 +372,9 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QChartPrivate::QChartPrivate(QChart *q, QChart::ChartType type)
-    self._noteCreation(QChartPrivate, lambda: Rituals.call(
-        'ritual_ZN13QChartPrivateC1EP6QChartNS0_9ChartTypeE',
-        self._addressOf(q), type.value,
-    ))
+    self._noteCreation(QChartPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QChartPrivateC1EP6QChartNS0_9ChartTypeE',
+        self._addressOf(q), type.value))
 
   @overload(THIS)
   def __init__(self, other: QChartPrivate) -> None:
@@ -390,9 +392,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QChartPrivate::QChartPrivate(const QChartPrivate &other)
-    self._noteCreation(QChartPrivate, lambda: Rituals.call(
-        'ritual_ZN13QChartPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QChartPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QChartPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

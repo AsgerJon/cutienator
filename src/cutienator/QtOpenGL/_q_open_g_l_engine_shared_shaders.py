@@ -177,11 +177,10 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QOpenGLEngineSharedShaders::snippetNameStr(SnippetName
     #      snippetName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN26QOpenGLEngineSharedShaders14snippetNameStrENS_11Snippet'
-        'NameE',
-        snippetName.value,
-    )
+        'NameE', snippetName.value)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -215,11 +214,10 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
     #  QOpenGLEngineSharedShaders
     #      *QOpenGLEngineSharedShaders::shadersForContext(QOpenGLContext
     #      *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN26QOpenGLEngineSharedShaders17shadersForContextEP14QOpenG'
-        'LContext',
-        CuteMixin._addressOf(context),
-    )
+        'LContext', CuteMixin._addressOf(context))
     return QOpenGLEngineSharedShaders._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,10 +394,10 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLEngineSharedShaders::QOpenGLEngineSharedShaders(QOpenGLContext
     #      *context)
-    self._noteCreation(QOpenGLEngineSharedShaders, lambda: Rituals.call(
+    self._noteCreation(QOpenGLEngineSharedShaders, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN26QOpenGLEngineSharedShadersC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -161,10 +161,9 @@ class QPdfView(QAbstractScrollArea):
       The text Qt gave back.
     """
     #  QString QPdfView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QPdfView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN8QPdfView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,9 +527,8 @@ class QPdfView(QAbstractScrollArea):
     Qt's own words: https://doc.qt.io/qt-6/qpdfview.html#QPdfView
     """
     #  QPdfView::QPdfView()
-    self._noteCreation(QPdfView, lambda: Rituals.call(
-        'ritual_ZN8QPdfViewC1Ev',
-    ))
+    self._noteCreation(QPdfView, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN8QPdfViewC1Ev'))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -549,9 +547,9 @@ class QPdfView(QAbstractScrollArea):
       object.
     """
     #  QPdfView::QPdfView(QWidget *parent)
-    self._noteCreation(QPdfView, lambda: Rituals.call(
-        'ritual_ZN8QPdfViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QPdfView, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN8QPdfViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

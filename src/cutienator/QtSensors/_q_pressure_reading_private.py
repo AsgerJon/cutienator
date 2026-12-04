@@ -182,9 +182,8 @@ class QPressureReadingPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpressurereadingprivate.html
     """
     #  QPressureReadingPrivate::QPressureReadingPrivate()
-    self._noteCreation(QPressureReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN23QPressureReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QPressureReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN23QPressureReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPressureReadingPrivate) -> None:
@@ -205,9 +204,9 @@ class QPressureReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPressureReadingPrivate::QPressureReadingPrivate(const
     #      QPressureReadingPrivate &other)
-    self._noteCreation(QPressureReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN23QPressureReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPressureReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN23QPressureReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -539,10 +539,9 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     """
     #  QQmlOpenMetaObject::QQmlOpenMetaObject(QObject *a0, const QMetaObject
     #      *a1)
-    self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.call(
-        'ritual_ZN18QQmlOpenMetaObjectC1EP7QObjectPK11QMetaObject',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject'),
-    ))
+    self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlOpenMetaObjectC1EP7QObjectPK11QMetaObject',
+        self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject')))
 
   @overload(THIS)
   def __init__(self, other: QQmlOpenMetaObject) -> None:
@@ -563,9 +562,9 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     """
     #  QQmlOpenMetaObject::QQmlOpenMetaObject(const QQmlOpenMetaObject
     #      &other)
-    self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.call(
-        'ritual_ZN18QQmlOpenMetaObjectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlOpenMetaObjectC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

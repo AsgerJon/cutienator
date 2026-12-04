@@ -132,9 +132,8 @@ class CppQBarCategoryAxis(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqbarcategoryaxis.html#CppQBarCategoryAxis
     """
     #  CppQBarCategoryAxis::CppQBarCategoryAxis()
-    self._noteCreation(CppQBarCategoryAxis, lambda: Rituals.call(
-        'ritual_ZN19CppQBarCategoryAxisC1Ev',
-    ))
+    self._noteCreation(CppQBarCategoryAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN19CppQBarCategoryAxisC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQBarCategoryAxis) -> None:
@@ -155,9 +154,9 @@ class CppQBarCategoryAxis(CuteMixin, metaclass=MetaCute):
     """
     #  CppQBarCategoryAxis::CppQBarCategoryAxis(const CppQBarCategoryAxis
     #      &other)
-    self._noteCreation(CppQBarCategoryAxis, lambda: Rituals.call(
-        'ritual_ZN19CppQBarCategoryAxisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQBarCategoryAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN19CppQBarCategoryAxisC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

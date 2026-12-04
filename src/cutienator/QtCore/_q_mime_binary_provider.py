@@ -270,9 +270,8 @@ class QMimeBinaryProvider(QMimeProviderBase):
       """
       #  QMimeBinaryProvider::MimeTypeExtra::MimeTypeExtra()
       self._noteCreation(
-          QMimeBinaryProvider.MimeTypeExtra, lambda: Rituals.call(
-              'ritual_ZN19QMimeBinaryProvider13MimeTypeExtraC1Ev',
-          ))
+          QMimeBinaryProvider.MimeTypeExtra, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QMimeBinaryProvider13MimeTypeExtraC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMimeBinaryProvider.MimeTypeExtra) -> None:
@@ -295,10 +294,10 @@ class QMimeBinaryProvider(QMimeProviderBase):
       #  QMimeBinaryProvider::MimeTypeExtra::MimeTypeExtra(const
       #      QMimeBinaryProvider::MimeTypeExtra &other)
       self._noteCreation(
-          QMimeBinaryProvider.MimeTypeExtra, lambda: Rituals.call(
+          QMimeBinaryProvider.MimeTypeExtra, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN19QMimeBinaryProvider13MimeTypeExtraC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

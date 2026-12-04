@@ -155,9 +155,8 @@ class QSharedData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshareddata.html#QSharedData
     """
     #  QSharedData::QSharedData()
-    self._noteCreation(QSharedData, lambda: Rituals.call(
-        'ritual_ZN11QSharedDataC1Ev',
-    ))
+    self._noteCreation(QSharedData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QSharedDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QSharedData) -> None:
@@ -175,9 +174,9 @@ class QSharedData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSharedData::QSharedData(const QSharedData &a0)
-    self._noteCreation(QSharedData, lambda: Rituals.call(
-        'ritual_ZN11QSharedDataC1ERKS_', self._valueOf(a0, 'QSharedData'),
-    ))
+    self._noteCreation(QSharedData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QSharedDataC1ERKS_',
+        self._valueOf(a0, 'QSharedData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

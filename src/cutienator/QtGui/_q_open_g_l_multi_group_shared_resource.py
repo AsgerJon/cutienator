@@ -231,9 +231,9 @@ class QOpenGLMultiGroupSharedResource(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglmultigroupsharedresource.html
     """
     #  QOpenGLMultiGroupSharedResource::QOpenGLMultiGroupSharedResource()
-    self._noteCreation(QOpenGLMultiGroupSharedResource, lambda: Rituals.call(
-        'ritual_ZN31QOpenGLMultiGroupSharedResourceC1Ev',
-    ))
+    self._noteCreation(
+        QOpenGLMultiGroupSharedResource, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN31QOpenGLMultiGroupSharedResourceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

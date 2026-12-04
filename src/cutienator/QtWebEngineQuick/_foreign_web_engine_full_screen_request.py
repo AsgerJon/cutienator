@@ -137,9 +137,9 @@ class ForeignWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineFullScreenRequest::ForeignWebEngineFullScreenRequest()
     self._noteCreation(
-        ForeignWebEngineFullScreenRequest, lambda: Rituals.call(
-            'ritual_ZN33ForeignWebEngineFullScreenRequestC1Ev',
-        ))
+        ForeignWebEngineFullScreenRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN33ForeignWebEngineFullScreenRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineFullScreenRequest) -> None:
@@ -163,10 +163,10 @@ class ForeignWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEngineFullScreenRequest(const
     #      ForeignWebEngineFullScreenRequest &other)
     self._noteCreation(
-        ForeignWebEngineFullScreenRequest, lambda: Rituals.call(
+        ForeignWebEngineFullScreenRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN33ForeignWebEngineFullScreenRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

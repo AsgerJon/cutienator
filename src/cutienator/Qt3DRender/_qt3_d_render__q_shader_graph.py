@@ -351,9 +351,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qt3drender-qshadergraph-edge.html#Edge
       """
       #  Qt3DRender::QShaderGraph::Edge::Edge()
-      self._noteCreation(QShaderGraph.Edge, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1Ev',
-      ))
+      self._noteCreation(QShaderGraph.Edge, lambda: Rituals.callFrom(
+          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderGraph.Edge) -> None:
@@ -375,10 +374,9 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::QShaderGraph::Edge::Edge(const
       #      Qt3DRender::QShaderGraph::Edge &other)
-      self._noteCreation(QShaderGraph.Edge, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QShaderGraph.Edge, lambda: Rituals.callFrom(
+          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -684,9 +682,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qt3drender-qshadergraph-statement.html#Statement
       """
       #  Qt3DRender::QShaderGraph::Statement::Statement()
-      self._noteCreation(QShaderGraph.Statement, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1Ev',
-      ))
+      self._noteCreation(QShaderGraph.Statement, lambda: Rituals.callFrom(
+          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderGraph.Statement) -> None:
@@ -708,10 +705,10 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::QShaderGraph::Statement::Statement(const
       #      Qt3DRender::QShaderGraph::Statement &other)
-      self._noteCreation(QShaderGraph.Statement, lambda: Rituals.call(
+      self._noteCreation(QShaderGraph.Statement, lambda: Rituals.callFrom(
+          'Qt3DRender',
           'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,9 +959,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qshadergraph.html#QShaderGraph
     """
     #  Qt3DRender::QShaderGraph::QShaderGraph()
-    self._noteCreation(QShaderGraph, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender12QShaderGraphC1Ev',
-    ))
+    self._noteCreation(QShaderGraph, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraphC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderGraph) -> None:
@@ -985,9 +981,9 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderGraph::QShaderGraph(const Qt3DRender::QShaderGraph
     #      &other)
-    self._noteCreation(QShaderGraph, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender12QShaderGraphC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderGraph, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraphC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -114,12 +114,11 @@ class SharedArrayBufferPrototype(QV4.Object):
     #      QV4::SharedArrayBufferPrototype::method_get_byteLength(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV426SharedArrayBufferPrototype21method_get_byteLengthEP'
-        'KNS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'KNS_14FunctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -165,12 +164,11 @@ class SharedArrayBufferPrototype(QV4.Object):
     #  ReturnedValue QV4::SharedArrayBufferPrototype::method_slice(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV426SharedArrayBufferPrototype12method_sliceEPKNS_14Fun'
-        'ctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int, bool)
@@ -220,12 +218,12 @@ class SharedArrayBufferPrototype(QV4.Object):
     #  ReturnedValue QV4::SharedArrayBufferPrototype::slice(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc, bool shared)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV426SharedArrayBufferPrototype5sliceEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_ib',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc, shared,
-    )
+        'ectEPKNS_5ValueES6_ib', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc,
+        shared)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

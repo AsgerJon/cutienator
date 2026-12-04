@@ -165,10 +165,10 @@ class StyleSheetEditorDialog(QDialog):
     """
     #  QString qdesigner_internal::StyleSheetEditorDialog::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22StyleSheetEditorDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -189,11 +189,10 @@ class StyleSheetEditorDialog(QDialog):
     """
     #  bool qdesigner_internal::StyleSheetEditorDialog::isStyleSheetValid(
     #      const QString &styleSheet)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22StyleSheetEditorDialog17isStyleShee'
-        'tValidERK7QString',
-        styleSheet,
-    )
+        'tValidERK7QString', styleSheet)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,11 +710,11 @@ class StyleSheetEditorDialog(QDialog):
     #  qdesigner_internal::StyleSheetEditorDialog::
     #      StyleSheetEditorDialog(QDesignerFormEditorInterface *core, QWidget
     #      *parent, Mode mode)
-    self._noteCreation(StyleSheetEditorDialog, lambda: Rituals.call(
+    self._noteCreation(StyleSheetEditorDialog, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22StyleSheetEditorDialogC1EP28QDesign'
-        'erFormEditorInterfaceP7QWidgetNS0_4ModeE',
-        self._addressOf(core), self._addressOf(parent), mode.value,
-    ))
+        'erFormEditorInterfaceP7QWidgetNS0_4ModeE', self._addressOf(core),
+        self._addressOf(parent), mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,10 +126,9 @@ class QTcpSocketWrapper(QObject):
     """
     #  QString QtTaskTree::QTcpSocketWrapper::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QtTaskTree17QTcpSocketWrapper2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree17QTcpSocketWrapper2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,9 +293,8 @@ class QTcpSocketWrapper(QObject):
     https://doc.qt.io/qt-6/qttasktree-qtcpsocketwrapper.html
     """
     #  QtTaskTree::QTcpSocketWrapper::QTcpSocketWrapper()
-    self._noteCreation(QTcpSocketWrapper, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree17QTcpSocketWrapperC1Ev',
-    ))
+    self._noteCreation(QTcpSocketWrapper, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree17QTcpSocketWrapperC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -317,10 +315,9 @@ class QTcpSocketWrapper(QObject):
       object.
     """
     #  QtTaskTree::QTcpSocketWrapper::QTcpSocketWrapper(QObject *parent)
-    self._noteCreation(QTcpSocketWrapper, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree17QTcpSocketWrapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTcpSocketWrapper, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree17QTcpSocketWrapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

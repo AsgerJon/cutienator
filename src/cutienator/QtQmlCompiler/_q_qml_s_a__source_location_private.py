@@ -97,11 +97,10 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
     #  const QQmlJS::SourceLocation
     #      &QQmlSA::SourceLocationPrivate::sourceLocation(const
     #      QQmlSA::SourceLocation &sourceLocation)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA21SourceLocationPrivate14sourceLocationERKNS_14Sou'
-        'rceLocationE',
-        CuteMixin._valueOf(sourceLocation),
-    )
+        'rceLocationE', CuteMixin._valueOf(sourceLocation))
     return QQmlJS.SourceLocation._cuteOwning(address)
 
   @staticmethod
@@ -134,11 +133,10 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::SourceLocation
     #      QQmlSA::SourceLocationPrivate::createQQmlSASourceLocation(const
     #      QQmlJS::SourceLocation &jsLocation)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA21SourceLocationPrivate26createQQmlSASourceLocatio'
-        'nERKN6QQmlJS14SourceLocationE',
-        CuteMixin._valueOf(jsLocation),
-    )
+        'nERKN6QQmlJS14SourceLocationE', CuteMixin._valueOf(jsLocation))
     return QQmlSA.SourceLocation._cuteOwning(address)
 
   @staticmethod
@@ -151,9 +149,9 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlsa-sourcelocationprivate.html
     """
     #  qsizetype QQmlSA::SourceLocationPrivate::sizeOfSourceLocation()
-    return Rituals.call(
-        'ritual_ZN6QQmlSA21SourceLocationPrivate20sizeOfSourceLocationEv',
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN6QQmlSA21SourceLocationPrivate20sizeOfSourceLocationEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,9 +217,8 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlsa-sourcelocationprivate.html
     """
     #  QQmlSA::SourceLocationPrivate::SourceLocationPrivate()
-    self._noteCreation(SourceLocationPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA21SourceLocationPrivateC1Ev',
-    ))
+    self._noteCreation(SourceLocationPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA21SourceLocationPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SourceLocationPrivate) -> None:
@@ -242,10 +239,9 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::SourceLocationPrivate::SourceLocationPrivate(const
     #      QQmlSA::SourceLocationPrivate &other)
-    self._noteCreation(SourceLocationPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA21SourceLocationPrivateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SourceLocationPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA21SourceLocationPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

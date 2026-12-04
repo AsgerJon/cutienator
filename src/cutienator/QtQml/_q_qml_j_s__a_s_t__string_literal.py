@@ -233,10 +233,9 @@ class StringLiteral(QQmlJS.AST.LeftHandSideExpression):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJS::AST::StringLiteral::StringLiteral(QStringView v)
-    self._noteCreation(StringLiteral, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST13StringLiteralC1E11QStringView',
-        self._addressOf(pool), v,
-    ))
+    self._noteCreation(StringLiteral, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST13StringLiteralC1E11QStringView',
+        self._addressOf(pool), v))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

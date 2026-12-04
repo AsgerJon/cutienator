@@ -173,11 +173,10 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     #  QOpenGLDebugMessage
     #      QOpenGLDebugMessage::createApplicationMessage(const QString &text,
     #      GLuint id, Severity severity, Type type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN19QOpenGLDebugMessage24createApplicationMessageERK7QStrin'
-        'gjNS_8SeverityENS_4TypeE',
-        text, id, severity.value, type.value,
-    )
+        'gjNS_8SeverityENS_4TypeE', text, id, severity.value, type.value)
     return QOpenGLDebugMessage._cuteOwning(address)
 
   @staticmethod
@@ -225,11 +224,10 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLDebugMessage QOpenGLDebugMessage::createThirdPartyMessage(const
     #      QString &text, GLuint id, Severity severity, Type type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN19QOpenGLDebugMessage23createThirdPartyMessageERK7QString'
-        'jNS_8SeverityENS_4TypeE',
-        text, id, severity.value, type.value,
-    )
+        'jNS_8SeverityENS_4TypeE', text, id, severity.value, type.value)
     return QOpenGLDebugMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,9 +436,8 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopengldebugmessage.html#QOpenGLDebugMessage
     """
     #  QOpenGLDebugMessage::QOpenGLDebugMessage()
-    self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.call(
-        'ritual_ZN19QOpenGLDebugMessageC1Ev',
-    ))
+    self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN19QOpenGLDebugMessageC1Ev'))
 
   @overload(THIS)
   def __init__(self, debugMessage: QOpenGLDebugMessage) -> None:
@@ -461,9 +458,9 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLDebugMessage::QOpenGLDebugMessage(const QOpenGLDebugMessage
     #      &debugMessage)
-    self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.call(
-        'ritual_ZN19QOpenGLDebugMessageC1ERKS_', self._valueOf(debugMessage),
-    ))
+    self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN19QOpenGLDebugMessageC1ERKS_',
+        self._valueOf(debugMessage)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

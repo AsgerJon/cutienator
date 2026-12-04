@@ -292,9 +292,10 @@ class QQuickImageParticle(QQuickParticlePainter):
       https://doc.qt.io/qt-6/qquickimageparticle-imagedata.html#ImageData
       """
       #  QQuickImageParticle::ImageData::ImageData()
-      self._noteCreation(QQuickImageParticle.ImageData, lambda: Rituals.call(
-          'ritual_ZN19QQuickImageParticle9ImageDataC1Ev',
-      ))
+      self._noteCreation(
+          QQuickImageParticle.ImageData, lambda: Rituals.callFrom(
+              'QtQuickParticles',
+              'ritual_ZN19QQuickImageParticle9ImageDataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +359,9 @@ class QQuickImageParticle(QQuickParticlePainter):
       The text Qt gave back.
     """
     #  QString QQuickImageParticle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickImageParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN19QQuickImageParticle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2114,10 +2114,9 @@ class QQuickImageParticle(QQuickParticlePainter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickImageParticle::QQuickImageParticle(QQuickItem *parent)
-    self._noteCreation(QQuickImageParticle, lambda: Rituals.call(
-        'ritual_ZN19QQuickImageParticleC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickImageParticle, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN19QQuickImageParticleC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

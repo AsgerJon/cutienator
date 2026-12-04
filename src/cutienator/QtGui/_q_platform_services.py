@@ -220,9 +220,8 @@ class QPlatformServices(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformservices.html#QPlatformServices
     """
     #  QPlatformServices::QPlatformServices()
-    self._noteCreation(QPlatformServices, lambda: Rituals.call(
-        'ritual_ZN17QPlatformServicesC1Ev',
-    ))
+    self._noteCreation(QPlatformServices, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QPlatformServicesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

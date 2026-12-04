@@ -275,12 +275,12 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
     #      const QUrl &accessTokenUrl, const QString &clientIdentifier,
     #      QNetworkAccessManager *manager)
     self._noteCreation(
-        QOAuth2AuthorizationCodeFlowPrivate, lambda: Rituals.call(
+        QOAuth2AuthorizationCodeFlowPrivate, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
             'ritual_ZN35QOAuth2AuthorizationCodeFlowPrivateC1ERK4QUrlS2_RK7'
             'QStringP21QNetworkAccessManager',
             self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
-            clientIdentifier, self._addressOf(manager),
-        ))
+            clientIdentifier, self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

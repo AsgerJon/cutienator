@@ -120,7 +120,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       A new cute QLineF around the copy Qt gave back. Python owns it.
     """
     #  QLineF QLineF::fromPolar(qreal length, qreal angle)
-    address = Rituals.call('ritual_ZN6QLineF9fromPolarEdd', length, angle)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineF9fromPolarEdd', length, angle)
     return QLineF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,10 +689,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QLineF &lhs, const QLineF &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QLineFS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK6QLineFS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QLine)
   def __eq__(self, rhs: QLine) -> bool:
@@ -707,10 +707,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLine, which stays Python's own.
     """
     #  bool operator==(const QLineF &lhs, const QLine &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QLineFRK5QLine',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK6QLineFRK5QLine', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -736,10 +735,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QLineF &lhs, const QLineF &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QLineFS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK6QLineFS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QLine)
   def __ne__(self, rhs: QLine) -> bool:
@@ -755,10 +753,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLine, which stays Python's own.
     """
     #  bool operator!=(const QLineF &lhs, const QLine &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QLineFRK5QLine',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK6QLineFRK5QLine', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -782,7 +779,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlinef.html#QLineF
     """
     #  QLineF::QLineF()
-    self._noteCreation(QLineF, lambda: Rituals.call('ritual_ZN6QLineFC1Ev'))
+    self._noteCreation(QLineF, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineFC1Ev'))
 
   @overload(QPointF, QPointF)
   def __init__(self, pt1: QPointF, pt2: QPointF) -> None:
@@ -804,10 +802,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLineF::QLineF(const QPointF &pt1, const QPointF &pt2)
-    self._noteCreation(QLineF, lambda: Rituals.call(
-        'ritual_ZN6QLineFC1ERK7QPointFS2_',
-        self._valueOf(pt1, 'QPointF'), self._valueOf(pt2, 'QPointF'),
-    ))
+    self._noteCreation(QLineF, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineFC1ERK7QPointFS2_',
+        self._valueOf(pt1, 'QPointF'), self._valueOf(pt2, 'QPointF')))
 
   @overload(float, float, float, float)
   def __init__(self, x1: float, y1: float, x2: float, y2: float) -> None:
@@ -833,9 +830,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QLineF::QLineF(qreal x1, qreal y1, qreal x2, qreal y2)
-    self._noteCreation(QLineF, lambda: Rituals.call(
-        'ritual_ZN6QLineFC1Edddd', x1, y1, x2, y2,
-    ))
+    self._noteCreation(QLineF, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineFC1Edddd', x1, y1, x2, y2))
 
   @overload(QLine)
   def __init__(self, line: QLine) -> None:
@@ -852,9 +848,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLine, which stays Python's own.
     """
     #  QLineF::QLineF(const QLine &line)
-    self._noteCreation(QLineF, lambda: Rituals.call(
-        'ritual_ZN6QLineFC1ERK5QLine', self._valueOf(line),
-    ))
+    self._noteCreation(QLineF, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineFC1ERK5QLine', self._valueOf(line)))
 
   @overload(THIS)
   def __init__(self, other: QLineF) -> None:
@@ -872,9 +867,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLineF::QLineF(const QLineF &other)
-    self._noteCreation(QLineF, lambda: Rituals.call(
-        'ritual_ZN6QLineFC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLineF, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLineFC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

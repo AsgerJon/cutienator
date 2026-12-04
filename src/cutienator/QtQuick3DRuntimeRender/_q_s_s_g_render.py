@@ -132,9 +132,8 @@ class QSSGRender(QSSGCommand):
     Qt's own words: https://doc.qt.io/qt-6/qssgrender.html#QSSGRender
     """
     #  QSSGRender::QSSGRender()
-    self._noteCreation(QSSGRender, lambda: Rituals.call(
-        'ritual_ZN10QSSGRenderC1Ev',
-    ))
+    self._noteCreation(QSSGRender, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN10QSSGRenderC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QSSGRender) -> None:
@@ -152,9 +151,9 @@ class QSSGRender(QSSGCommand):
       own.
     """
     #  QSSGRender::QSSGRender(const QSSGRender &a0)
-    self._noteCreation(QSSGRender, lambda: Rituals.call(
-        'ritual_ZN10QSSGRenderC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QSSGRender, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN10QSSGRenderC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

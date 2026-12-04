@@ -152,10 +152,9 @@ class QTableView(QAbstractItemView):
       The text Qt gave back.
     """
     #  QString QTableView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTableView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QTableView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1091,9 +1090,9 @@ class QTableView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTableView::QTableView(QWidget *parent)
-    self._noteCreation(QTableView, lambda: Rituals.call(
-        'ritual_ZN10QTableViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTableView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QTableViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QTableViewPrivate, QWidget)
   @overload(QTableViewPrivate, NoneType)
@@ -1120,10 +1119,9 @@ class QTableView(QAbstractItemView):
       object.
     """
     #  QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)
-    self._noteCreation(QTableView, lambda: Rituals.call(
-        'ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QTableView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,11 +116,10 @@ class QBitmap(QPixmap):
     """
     #  QBitmap QBitmap::fromImage(const QImage &image,
     #      Qt::ImageConversionFlags flags)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN7QBitmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversion'
-        'FlagEE',
-        CuteMixin._valueOf(image), flags.value,
-    )
+        'FlagEE', CuteMixin._valueOf(image), flags.value)
     return QBitmap._cuteOwning(address)
 
   @staticmethod
@@ -163,10 +162,9 @@ class QBitmap(QPixmap):
     #  QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
     #      QImage::Format monoFormat)
     bits = CuteMixin._memoryOf(bits, ctypes.c_ubyte, False)
-    address = Rituals.call(
-        'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
-        CuteMixin._valueOf(size), bits[0], monoFormat.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
+        CuteMixin._valueOf(size), bits[0], monoFormat.value)
     return QBitmap._cuteOwning(address)
 
   @staticmethod
@@ -191,10 +189,9 @@ class QBitmap(QPixmap):
       A new cute QBitmap around the copy Qt gave back. Python owns it.
     """
     #  QBitmap QBitmap::fromPixmap(const QPixmap &pixmap)
-    address = Rituals.call(
-        'ritual_ZN7QBitmap10fromPixmapERK7QPixmap',
-        CuteMixin._valueOf(pixmap),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmap10fromPixmapERK7QPixmap',
+        CuteMixin._valueOf(pixmap))
     return QBitmap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,9 +287,8 @@ class QBitmap(QPixmap):
     Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#QBitmap
     """
     #  QBitmap::QBitmap()
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1Ev',
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBitmap) -> None:
@@ -310,9 +306,8 @@ class QBitmap(QPixmap):
       own.
     """
     #  QBitmap::QBitmap(const QBitmap &other)
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other)))
 
   @overload(QPixmap)
   def __init__(self, a0: QPixmap) -> None:
@@ -330,9 +325,8 @@ class QBitmap(QPixmap):
       own.
     """
     #  QBitmap::QBitmap(const QPixmap &a0)
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1ERK7QPixmap', self._valueOf(a0),
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1ERK7QPixmap', self._valueOf(a0)))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -352,9 +346,8 @@ class QBitmap(QPixmap):
       Passed on as it is.
     """
     #  QBitmap::QBitmap(int w, int h)
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1Eii', w, h,
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1Eii', w, h))
 
   @overload(QSize)
   def __init__(self, a0: QSize) -> None:
@@ -371,9 +364,8 @@ class QBitmap(QPixmap):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QBitmap::QBitmap(const QSize &a0)
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1ERK5QSize', self._valueOf(a0),
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1ERK5QSize', self._valueOf(a0)))
 
   @overload(str)
   @overload(str, str)
@@ -396,9 +388,9 @@ class QBitmap(QPixmap):
       be left out, as in Qt: it is then None.
     """
     #  QBitmap::QBitmap(const QString &fileName, const char *format)
-    self._noteCreation(QBitmap, lambda: Rituals.call(
-        'ritual_ZN7QBitmapC1ERK7QStringPKc', fileName, self._bytesOf(format),
-    ))
+    self._noteCreation(QBitmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QBitmapC1ERK7QStringPKc', fileName,
+        self._bytesOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

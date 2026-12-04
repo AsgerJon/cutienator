@@ -214,10 +214,9 @@ class QFileDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QFileDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QFileDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFileDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -288,12 +287,11 @@ class QFileDialog(QDialog):
     #  QString QFileDialog::getOpenFileName(QWidget *parent, const QString
     #      &caption, const QString &dir, const QString &filter, QString
     #      *selectedFilter, Options options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog15getOpenFileNameEP7QWidgetRK7QStringS4_S4_P'
-        'S2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
-        CuteMixin._addressOf(selectedFilter), options.value,
-    )
+        'S2_6QFlagsINS_6OptionEE', CuteMixin._addressOf(parent), caption,
+        dir, filter, CuteMixin._addressOf(selectedFilter), options.value)
 
   @staticmethod
   @overload()
@@ -381,13 +379,13 @@ class QFileDialog(QDialog):
       dir = QUrl()
     if supportedSchemes is None:
       supportedSchemes = QStringList()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog14getOpenFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
         CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
-        CuteMixin._valueOf(supportedSchemes),
-    )
+        CuteMixin._valueOf(supportedSchemes))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -460,12 +458,11 @@ class QFileDialog(QDialog):
     #  QString QFileDialog::getSaveFileName(QWidget *parent, const QString
     #      &caption, const QString &dir, const QString &filter, QString
     #      *selectedFilter, Options options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog15getSaveFileNameEP7QWidgetRK7QStringS4_S4_P'
-        'S2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
-        CuteMixin._addressOf(selectedFilter), options.value,
-    )
+        'S2_6QFlagsINS_6OptionEE', CuteMixin._addressOf(parent), caption,
+        dir, filter, CuteMixin._addressOf(selectedFilter), options.value)
 
   @staticmethod
   @overload()
@@ -553,13 +550,13 @@ class QFileDialog(QDialog):
       dir = QUrl()
     if supportedSchemes is None:
       supportedSchemes = QStringList()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog14getSaveFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
         CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
-        CuteMixin._valueOf(supportedSchemes),
-    )
+        CuteMixin._valueOf(supportedSchemes))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -613,11 +610,11 @@ class QFileDialog(QDialog):
     """
     #  QString QFileDialog::getExistingDirectory(QWidget *parent, const
     #      QString &caption, const QString &dir, Options options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog20getExistingDirectoryEP7QWidgetRK7QStringS4'
-        '_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, options.value,
-    )
+        '_6QFlagsINS_6OptionEE', CuteMixin._addressOf(parent), caption, dir,
+        options.value)
 
   @staticmethod
   @overload()
@@ -685,12 +682,12 @@ class QFileDialog(QDialog):
       dir = QUrl()
     if supportedSchemes is None:
       supportedSchemes = QStringList()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog23getExistingDirectoryUrlEP7QWidgetRK7QStrin'
         'gRK4QUrl6QFlagsINS_6OptionEERK5QListIS2_E',
         CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
-        options.value, CuteMixin._valueOf(supportedSchemes),
-    )
+        options.value, CuteMixin._valueOf(supportedSchemes))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -763,12 +760,11 @@ class QFileDialog(QDialog):
     #  QStringList QFileDialog::getOpenFileNames(QWidget *parent, const
     #      QString &caption, const QString &dir, const QString &filter,
     #      QString *selectedFilter, Options options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog16getOpenFileNamesEP7QWidgetRK7QStringS4_S4_'
-        'PS2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
-        CuteMixin._addressOf(selectedFilter), options.value,
-    )
+        'PS2_6QFlagsINS_6OptionEE', CuteMixin._addressOf(parent), caption,
+        dir, filter, CuteMixin._addressOf(selectedFilter), options.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -857,13 +853,13 @@ class QFileDialog(QDialog):
       dir = QUrl()
     if supportedSchemes is None:
       supportedSchemes = QStringList()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog15getOpenFileUrlsEP7QWidgetRK7QStringRK4QUrl'
         'S4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
         CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
-        CuteMixin._valueOf(supportedSchemes),
-    )
+        CuteMixin._valueOf(supportedSchemes))
     from ..QtCore import QUrl
     return QList[QUrl]._cuteOwning(address)
 
@@ -898,12 +894,11 @@ class QFileDialog(QDialog):
     """
     #  void QFileDialog::saveFileContent(const QByteArray &fileContent, const
     #      QString &fileNameHint, QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialog15saveFileContentERK10QByteArrayRK7QStringP7'
-        'QWidget',
-        CuteMixin._valueOf(fileContent), fileNameHint,
-        CuteMixin._addressOf(parent),
-    )
+        'QWidget', CuteMixin._valueOf(fileContent), fileNameHint,
+        CuteMixin._addressOf(parent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1832,10 +1827,10 @@ class QFileDialog(QDialog):
       Passed on as its number.
     """
     #  QFileDialog::QFileDialog(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QFileDialog, lambda: Rituals.call(
+    self._noteCreation(QFileDialog, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QFileDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   @overload()
   @overload(QWidget)
@@ -1881,10 +1876,9 @@ class QFileDialog(QDialog):
     """
     #  QFileDialog::QFileDialog(QWidget *parent, const QString &caption,
     #      const QString &directory, const QString &filter)
-    self._noteCreation(QFileDialog, lambda: Rituals.call(
-        'ritual_ZN11QFileDialogC1EP7QWidgetRK7QStringS4_S4_',
-        self._addressOf(parent), caption, directory, filter,
-    ))
+    self._noteCreation(QFileDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFileDialogC1EP7QWidgetRK7QStringS4_S4_',
+        self._addressOf(parent), caption, directory, filter))
 
   @overload(QFileDialogArgs)
   def __init__(self, args: QFileDialogArgs) -> None:
@@ -1902,9 +1896,9 @@ class QFileDialog(QDialog):
       Python's own.
     """
     #  QFileDialog::QFileDialog(const QFileDialogArgs &args)
-    self._noteCreation(QFileDialog, lambda: Rituals.call(
-        'ritual_ZN11QFileDialogC1ERK15QFileDialogArgs', self._valueOf(args),
-    ))
+    self._noteCreation(QFileDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFileDialogC1ERK15QFileDialogArgs',
+        self._valueOf(args)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

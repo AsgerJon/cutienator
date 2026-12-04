@@ -355,10 +355,10 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
       object.
     """
     #  QQuickPopupPositioner::QQuickPopupPositioner(QQuickPopup *popup)
-    self._noteCreation(QQuickPopupPositioner, lambda: Rituals.call(
+    self._noteCreation(QQuickPopupPositioner, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN21QQuickPopupPositionerC1EP11QQuickPopup',
-        self._addressOf(popup),
-    ))
+        self._addressOf(popup)))
 
   @overload(THIS)
   def __init__(self, other: QQuickPopupPositioner) -> None:
@@ -379,9 +379,9 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
     """
     #  QQuickPopupPositioner::QQuickPopupPositioner(const
     #      QQuickPopupPositioner &other)
-    self._noteCreation(QQuickPopupPositioner, lambda: Rituals.call(
-        'ritual_ZN21QQuickPopupPositionerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickPopupPositioner, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickPopupPositionerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

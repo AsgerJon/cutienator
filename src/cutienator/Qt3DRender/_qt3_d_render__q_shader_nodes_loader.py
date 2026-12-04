@@ -295,9 +295,8 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qshadernodesloader.html
     """
     #  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader()
-    self._noteCreation(QShaderNodesLoader, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1Ev',
-    ))
+    self._noteCreation(QShaderNodesLoader, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderNodesLoader) -> None:
@@ -319,10 +318,9 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader(const
     #      Qt3DRender::QShaderNodesLoader &other)
-    self._noteCreation(QShaderNodesLoader, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QShaderNodesLoader, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

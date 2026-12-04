@@ -412,9 +412,8 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstringhashnode.html#QStringHashNode
     """
     #  QStringHashNode::QStringHashNode()
-    self._noteCreation(QStringHashNode, lambda: Rituals.call(
-        'ritual_ZN15QStringHashNodeC1Ev',
-    ))
+    self._noteCreation(QStringHashNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashNodeC1Ev'))
 
   @overload(QHashedString)
   def __init__(self, key: QHashedString) -> None:
@@ -433,9 +432,9 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringHashNode::QStringHashNode(const QHashedString &key)
-    self._noteCreation(QStringHashNode, lambda: Rituals.call(
-        'ritual_ZN15QStringHashNodeC1ERK13QHashedString', self._valueOf(key),
-    ))
+    self._noteCreation(QStringHashNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashNodeC1ERK13QHashedString',
+        self._valueOf(key)))
 
   @overload(QHashedCStringRef)
   def __init__(self, key: QHashedCStringRef) -> None:
@@ -454,10 +453,9 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringHashNode::QStringHashNode(const QHashedCStringRef &key)
-    self._noteCreation(QStringHashNode, lambda: Rituals.call(
-        'ritual_ZN15QStringHashNodeC1ERK17QHashedCStringRef',
-        self._valueOf(key),
-    ))
+    self._noteCreation(QStringHashNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashNodeC1ERK17QHashedCStringRef',
+        self._valueOf(key)))
 
   @overload(THIS)
   def __init__(self, o: QStringHashNode) -> None:
@@ -476,9 +474,8 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringHashNode::QStringHashNode(const QStringHashNode &o)
-    self._noteCreation(QStringHashNode, lambda: Rituals.call(
-        'ritual_ZN15QStringHashNodeC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QStringHashNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashNodeC1ERKS_', self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

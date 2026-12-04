@@ -225,9 +225,8 @@ class HeaderField(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hpack-headerfield.html#HeaderField
     """
     #  HPack::HeaderField::HeaderField()
-    self._noteCreation(HeaderField, lambda: Rituals.call(
-        'ritual_ZN5HPack11HeaderFieldC1Ev',
-    ))
+    self._noteCreation(HeaderField, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack11HeaderFieldC1Ev'))
 
   @overload(QByteArray, QByteArray)
   def __init__(self, n: QByteArray, v: QByteArray) -> None:
@@ -250,10 +249,9 @@ class HeaderField(CuteMixin, metaclass=MetaCute):
     """
     #  HPack::HeaderField::HeaderField(const QByteArray &n, const QByteArray
     #      &v)
-    self._noteCreation(HeaderField, lambda: Rituals.call(
-        'ritual_ZN5HPack11HeaderFieldC1ERK10QByteArrayS3_',
-        self._valueOf(n), self._valueOf(v),
-    ))
+    self._noteCreation(HeaderField, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack11HeaderFieldC1ERK10QByteArrayS3_',
+        self._valueOf(n), self._valueOf(v)))
 
   @overload(THIS)
   def __init__(self, other: HeaderField) -> None:
@@ -271,9 +269,9 @@ class HeaderField(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  HPack::HeaderField::HeaderField(const HPack::HeaderField &other)
-    self._noteCreation(HeaderField, lambda: Rituals.call(
-        'ritual_ZN5HPack11HeaderFieldC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(HeaderField, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack11HeaderFieldC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

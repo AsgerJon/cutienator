@@ -495,9 +495,8 @@ class QNativeGestureEvent(QSinglePointEvent):
     """
     #  QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
     #      &a0)
-    self._noteCreation(QNativeGestureEvent, lambda: Rituals.call(
-        'ritual_ZN19QNativeGestureEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QNativeGestureEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QNativeGestureEventC1ERKS_', self._valueOf(a0)))
 
   @overload(
       Qt.NativeGestureType, QPointingDevice, QPointF, QPointF, QPointF,
@@ -563,13 +562,13 @@ class QNativeGestureEvent(QSinglePointEvent):
     #      const QPointingDevice *dev, const QPointF &localPos, const QPointF
     #      &scenePos, const QPointF &globalPos, qreal value, quint64
     #      sequenceId, quint64 intArgument)
-    self._noteCreation(QNativeGestureEvent, lambda: Rituals.call(
+    self._noteCreation(QNativeGestureEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QNativeGestureEventC1EN2Qt17NativeGestureTypeEPK15QPoin'
-        'tingDeviceRK7QPointFS7_S7_dyy',
-        type.value, self._addressOf(dev), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
-        'QPointF'), value, sequenceId, intArgument,
-    ))
+        'tingDeviceRK7QPointFS7_S7_dyy', type.value, self._addressOf(dev),
+        self._valueOf(localPos, 'QPointF'),
+        self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(globalPos, 'QPointF'), value, sequenceId, intArgument))
 
   @overload(
       Qt.NativeGestureType, QPointingDevice, int, QPointF, QPointF, QPointF,
@@ -649,14 +648,14 @@ class QNativeGestureEvent(QSinglePointEvent):
     #      const QPointingDevice *dev, int fingerCount, const QPointF
     #      &localPos, const QPointF &scenePos, const QPointF &globalPos,
     #      qreal value, const QPointF &delta, quint64 sequenceId)
-    self._noteCreation(QNativeGestureEvent, lambda: Rituals.call(
+    self._noteCreation(QNativeGestureEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QNativeGestureEventC1EN2Qt17NativeGestureTypeEPK15QPoin'
-        'tingDeviceiRK7QPointFS7_S7_dS7_y',
-        type.value, self._addressOf(dev), fingerCount,
-        self._valueOf(localPos, 'QPointF'), self._valueOf(scenePos,
-        'QPointF'), self._valueOf(globalPos, 'QPointF'), value,
-        self._valueOf(delta, 'QPointF'), sequenceId,
-    ))
+        'tingDeviceiRK7QPointFS7_S7_dS7_y', type.value, self._addressOf(dev),
+        fingerCount, self._valueOf(localPos, 'QPointF'),
+        self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(globalPos, 'QPointF'), value,
+        self._valueOf(delta, 'QPointF'), sequenceId))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -228,10 +228,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QSSGRenderPath &p1, const QSSGRenderPath &p2)
-    return Rituals.call(
-        'ritual_ZeqRK14QSSGRenderPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZeqRK14QSSGRenderPathS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -258,10 +257,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QSSGRenderPath &p1, const QSSGRenderPath &p2)
-    return Rituals.call(
-        'ritual_ZneRK14QSSGRenderPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZneRK14QSSGRenderPathS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -285,9 +283,8 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderpath.html#QSSGRenderPath
     """
     #  QSSGRenderPath::QSSGRenderPath()
-    self._noteCreation(QSSGRenderPath, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderPathC1Ev',
-    ))
+    self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPathC1Ev'))
 
   @overload(str)
   @overload(str, str)
@@ -311,9 +308,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderPath::QSSGRenderPath(const QString &p, const QString
     #      &lightmapKey)
-    self._noteCreation(QSSGRenderPath, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderPathC1ERK7QStringS2_', p, lightmapKey,
-    ))
+    self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN14QSSGRenderPathC1ERK7QStringS2_', p, lightmapKey))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderPath) -> None:
@@ -331,9 +328,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRenderPath::QSSGRenderPath(const QSSGRenderPath &other)
-    self._noteCreation(QSSGRenderPath, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPathC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

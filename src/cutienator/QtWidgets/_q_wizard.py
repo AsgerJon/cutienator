@@ -222,10 +222,9 @@ class QWizard(QDialog):
       The text Qt gave back.
     """
     #  QString QWizard::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QWizard2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWizard2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1056,10 +1055,10 @@ class QWizard(QDialog):
       Qt.WindowFlags().
     """
     #  QWizard::QWizard(QWidget *parent, Qt::WindowFlags flags)
-    self._noteCreation(QWizard, lambda: Rituals.call(
+    self._noteCreation(QWizard, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QWizardC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value,
-    ))
+        self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

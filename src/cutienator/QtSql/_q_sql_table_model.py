@@ -150,10 +150,9 @@ class QSqlTableModel(QSqlQueryModel):
       The text Qt gave back.
     """
     #  QString QSqlTableModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QSqlTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN14QSqlTableModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -907,10 +906,9 @@ class QSqlTableModel(QSqlQueryModel):
     if db is None:
       from . import QSqlDatabase
       db = QSqlDatabase()
-    self._noteCreation(QSqlTableModel, lambda: Rituals.call(
-        'ritual_ZN14QSqlTableModelC1EP7QObjectRK12QSqlDatabase',
-        self._addressOf(parent, 'QObject'), self._valueOf(db),
-    ))
+    self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN14QSqlTableModelC1EP7QObjectRK12QSqlDatabase',
+        self._addressOf(parent, 'QObject'), self._valueOf(db)))
 
   @overload(QSqlTableModelPrivate)
   @overload(QSqlTableModelPrivate, QObject)
@@ -951,12 +949,11 @@ class QSqlTableModel(QSqlQueryModel):
     if db is None:
       from . import QSqlDatabase
       db = QSqlDatabase()
-    self._noteCreation(QSqlTableModel, lambda: Rituals.call(
+    self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
+        'QtSql',
         'ritual_ZN14QSqlTableModelC1ER21QSqlTableModelPrivateP7QObjectRK12Q'
-        'SqlDatabase',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-        self._valueOf(db),
-    ))
+        'SqlDatabase', self._addressOf(dd),
+        self._addressOf(parent, 'QObject'), self._valueOf(db)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

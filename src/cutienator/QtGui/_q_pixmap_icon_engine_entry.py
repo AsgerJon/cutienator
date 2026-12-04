@@ -273,9 +273,8 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpixmapiconengineentry.html#QPixmapIconEngineEntry
     """
     #  QPixmapIconEngineEntry::QPixmapIconEngineEntry()
-    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
-        'ritual_ZN22QPixmapIconEngineEntryC1Ev',
-    ))
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPixmapIconEngineEntryC1Ev'))
 
   @overload(QPixmap, QIcon.Mode, QIcon.State)
   def __init__(self, pm: QPixmap, m: QIcon.Mode, s: QIcon.State) -> None:
@@ -302,11 +301,10 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const QPixmap &pm,
     #      QIcon::Mode m, QIcon::State s)
-    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPixmapIconEngineEntryC1ERK7QPixmapN5QIcon4ModeENS3_5St'
-        'ateE',
-        self._valueOf(pm), m.value, s.value,
-    ))
+        'ateE', self._valueOf(pm), m.value, s.value))
 
   @overload(str, QSize, QIcon.Mode, QIcon.State)
   def __init__(
@@ -342,11 +340,10 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const QString &file,
     #      const QSize &sz, QIcon::Mode m, QIcon::State s)
-    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPixmapIconEngineEntryC1ERK7QStringRK5QSizeN5QIcon4Mode'
-        'ENS6_5StateE',
-        file, self._valueOf(sz), m.value, s.value,
-    ))
+        'ENS6_5StateE', file, self._valueOf(sz), m.value, s.value))
 
   @overload(str, QImage, QIcon.Mode, QIcon.State)
   def __init__(
@@ -383,11 +380,10 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const QString &file,
     #      const QImage &image, QIcon::Mode m, QIcon::State s)
-    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPixmapIconEngineEntryC1ERK7QStringRK6QImageN5QIcon4Mod'
-        'eENS6_5StateE',
-        file, self._valueOf(image), m.value, s.value,
-    ))
+        'eENS6_5StateE', file, self._valueOf(image), m.value, s.value))
 
   @overload(THIS)
   def __init__(self, other: QPixmapIconEngineEntry) -> None:
@@ -408,9 +404,9 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const
     #      QPixmapIconEngineEntry &other)
-    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
-        'ritual_ZN22QPixmapIconEngineEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPixmapIconEngineEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

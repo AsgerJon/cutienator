@@ -125,9 +125,8 @@ class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpccancelinterceptor.html#QGrpcCancelInterceptor
     """
     #  QGrpcCancelInterceptor::QGrpcCancelInterceptor()
-    self._noteCreation(QGrpcCancelInterceptor, lambda: Rituals.call(
-        'ritual_ZN22QGrpcCancelInterceptorC1Ev',
-    ))
+    self._noteCreation(QGrpcCancelInterceptor, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN22QGrpcCancelInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

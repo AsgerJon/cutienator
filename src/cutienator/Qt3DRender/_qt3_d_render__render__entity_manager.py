@@ -102,9 +102,8 @@ class EntityManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-entitymanager.html#EntityManager
     """
     #  Qt3DRender::Render::EntityManager::EntityManager()
-    self._noteCreation(EntityManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13EntityManagerC1Ev',
-    ))
+    self._noteCreation(EntityManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EntityManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

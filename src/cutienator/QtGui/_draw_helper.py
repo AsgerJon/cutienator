@@ -185,9 +185,8 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/drawhelper.html#DrawHelper
     """
     #  DrawHelper::DrawHelper()
-    self._noteCreation(DrawHelper, lambda: Rituals.call(
-        'ritual_ZN10DrawHelperC1Ev',
-    ))
+    self._noteCreation(DrawHelper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10DrawHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DrawHelper) -> None:
@@ -205,9 +204,8 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  DrawHelper::DrawHelper(const DrawHelper &other)
-    self._noteCreation(DrawHelper, lambda: Rituals.call(
-        'ritual_ZN10DrawHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DrawHelper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10DrawHelperC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

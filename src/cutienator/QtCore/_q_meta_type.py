@@ -256,9 +256,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  int QMetaType::type(const char *typeName)
-    return Rituals.call(
-        'ritual_ZN9QMetaType4typeEPKc', CuteMixin._bytesOf(typeName),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType4typeEPKc',
+        CuteMixin._bytesOf(typeName))
 
   @staticmethod
   @overload(int)
@@ -281,7 +281,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QMetaType::typeName(int type)
-    chars = Rituals.call('ritual_ZN9QMetaType8typeNameEi', type)
+    chars = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType8typeNameEi', type)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -299,7 +300,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QMetaType::sizeOf(int type)
-    return Rituals.call('ritual_ZN9QMetaType6sizeOfEi', type)
+    return Rituals.callFrom('QtCore', 'ritual_ZN9QMetaType6sizeOfEi', type)
 
   @overload()
   def sizeOf(self) -> int:
@@ -332,9 +333,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  TypeFlags QMetaType::typeFlags(int type)
-    return QMetaType.TypeFlags(Rituals.call(
-        'ritual_ZN9QMetaType9typeFlagsEi', type,
-    ))
+    return QMetaType.TypeFlags(Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType9typeFlagsEi', type))
 
   @staticmethod
   @overload(int)
@@ -358,7 +358,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QMetaObject *QMetaType::metaObjectForType(int type)
-    address = Rituals.call('ritual_ZN9QMetaType17metaObjectForTypeEi', type)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType17metaObjectForTypeEi', type)
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -393,7 +394,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void *QMetaType::create(int type, const void *copy)
     copy = CuteMixin._memoryOf(copy, None, False)
-    return Rituals.call('ritual_ZN9QMetaType6createEiPKv', type, copy[0])
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType6createEiPKv', type, copy[0])
 
   @overload()
   @overload(object)
@@ -447,7 +449,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QMetaType::destroy(int type, void *data)
     data = CuteMixin._memoryOf(data, None, True)
-    Rituals.call('ritual_ZN9QMetaType7destroyEiPv', type, data[0])
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType7destroyEiPv', type, data[0])
 
   @overload(object)
   def destroy(self, data: object) -> None:
@@ -508,9 +511,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  void *QMetaType::construct(int type, void *where, const void *copy)
     where = CuteMixin._memoryOf(where, None, True)
     copy = CuteMixin._memoryOf(copy, None, False)
-    return Rituals.call(
-        'ritual_ZN9QMetaType9constructEiPvPKv', type, where[0], copy[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType9constructEiPvPKv', type, where[0],
+        copy[0])
 
   @overload(object)
   @overload(object, object)
@@ -575,7 +578,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QMetaType::destruct(int type, void *where)
     where = CuteMixin._memoryOf(where, None, True)
-    Rituals.call('ritual_ZN9QMetaType8destructEiPv', type, where[0])
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType8destructEiPv', type, where[0])
 
   @overload(object)
   def destruct(self, data: object) -> None:
@@ -613,7 +617,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QMetaType::isRegistered(int type)
-    return Rituals.call('ritual_ZN9QMetaType12isRegisteredEi', type)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType12isRegisteredEi', type)
 
   @overload(WAIT['Qt.Disambiguated_t'])
   def isRegistered(self, type: Qt.Disambiguated_t) -> bool:
@@ -657,10 +662,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       A new cute QMetaType around the copy Qt gave back. Python owns it.
     """
     #  QMetaType QMetaType::fromName(QByteArrayView name)
-    address = Rituals.call(
-        'ritual_ZN9QMetaType8fromNameE14QByteArrayView',
-        CuteMixin._valueOf(name),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType8fromNameE14QByteArrayView',
+        CuteMixin._valueOf(name))
     return QMetaType._cuteOwning(address)
 
   @staticmethod
@@ -705,11 +709,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #      QMetaType toType, void *to)
     from_ = CuteMixin._memoryOf(from_, None, False)
     to = CuteMixin._memoryOf(to, None, True)
-    return Rituals.call(
-        'ritual_ZN9QMetaType7convertES_PKvS_Pv',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType7convertES_PKvS_Pv',
         CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
-        to[0],
-    )
+        to[0])
 
   @staticmethod
   @overload(object, int, object, int)
@@ -751,10 +754,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #      int toTypeId)
     from_ = CuteMixin._memoryOf(from_, None, False)
     to = CuteMixin._memoryOf(to, None, True)
-    return Rituals.call(
-        'ritual_ZN9QMetaType7convertEPKviPvi',
-        from_[0], fromTypeId, to[0], toTypeId,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType7convertEPKviPvi', from_[0],
+        fromTypeId, to[0], toTypeId)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -777,10 +779,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QMetaType::canConvert(QMetaType fromType, QMetaType toType)
-    return Rituals.call(
-        'ritual_ZN9QMetaType10canConvertES_S_',
-        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType10canConvertES_S_',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType))
 
   @staticmethod
   @overload(THIS, object, THIS, object)
@@ -825,11 +826,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #      void *to)
     from_ = CuteMixin._memoryOf(from_, None, True)
     to = CuteMixin._memoryOf(to, None, True)
-    return Rituals.call(
-        'ritual_ZN9QMetaType4viewES_PvS_S0_',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType4viewES_PvS_S0_',
         CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
-        to[0],
-    )
+        to[0])
 
   @staticmethod
   @overload(THIS, THIS)
@@ -852,10 +852,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QMetaType::canView(QMetaType fromType, QMetaType toType)
-    return Rituals.call(
-        'ritual_ZN9QMetaType7canViewES_S_',
-        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType7canViewES_S_',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -883,10 +882,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::hasRegisteredConverterFunction(QMetaType fromType,
     #      QMetaType toType)
-    return Rituals.call(
-        'ritual_ZN9QMetaType30hasRegisteredConverterFunctionES_S_',
-        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType30hasRegisteredConverterFunctionES_S_',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -914,10 +912,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::hasRegisteredMutableViewFunction(QMetaType fromType,
     #      QMetaType toType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType32hasRegisteredMutableViewFunctionES_S_',
-        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
-    )
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -942,10 +940,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QMetaType::unregisterConverterFunction(QMetaType from, QMetaType
     #      to)
-    Rituals.call(
-        'ritual_ZN9QMetaType27unregisterConverterFunctionES_S_',
-        CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType27unregisterConverterFunctionES_S_',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -970,10 +967,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QMetaType::unregisterMutableViewFunction(QMetaType from,
     #      QMetaType to)
-    Rituals.call(
-        'ritual_ZN9QMetaType29unregisterMutableViewFunctionES_S_',
-        CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType29unregisterMutableViewFunctionES_S_',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to))
 
   @staticmethod
   @overload(THIS)
@@ -991,10 +987,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QMetaType::unregisterMetaType(QMetaType type)
-    Rituals.call(
-        'ritual_ZN9QMetaType18unregisterMetaTypeES_',
-        CuteMixin._valueOf(type),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType18unregisterMetaTypeES_',
+        CuteMixin._valueOf(type))
 
   @staticmethod
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
@@ -1015,11 +1010,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaType::registerHelper(const QtPrivate::QMetaTypeInterface
     #      *iface)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType14registerHelperEPKN9QtPrivate18QMetaTypeInterf'
-        'aceE',
-        CuteMixin._addressOf(iface),
-    )
+        'aceE', CuteMixin._addressOf(iface))
 
   @overload()
   def registerHelper(self) -> int:
@@ -1256,10 +1250,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     lhs = CuteMixin._memoryOf(lhs, None, False)
     rhs = CuteMixin._memoryOf(rhs, None, False)
     result = ctypes.c_int()
-    given = Rituals.call(
-        'ritual_ZN9QMetaType7compareEPKvS1_iPi',
-        lhs[0], rhs[0], typeId, ctypes.addressof(result),
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType7compareEPKvS1_iPi', lhs[0], rhs[0],
+        typeId, ctypes.addressof(result))
     return given, result.value
 
   @overload(object, object)
@@ -1330,10 +1323,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     lhs = CuteMixin._memoryOf(lhs, None, False)
     rhs = CuteMixin._memoryOf(rhs, None, False)
     result = ctypes.c_int()
-    given = Rituals.call(
-        'ritual_ZN9QMetaType6equalsEPKvS1_iPi',
-        lhs[0], rhs[0], typeId, ctypes.addressof(result),
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType6equalsEPKvS1_iPi', lhs[0], rhs[0],
+        typeId, ctypes.addressof(result))
     return given, result.value
 
   @overload()
@@ -1371,11 +1363,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isDefaultConstructible(const
     #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType22isDefaultConstructibleEPKN9QtPrivate18QMetaTy'
-        'peInterfaceE',
-        CuteMixin._addressOf(iface),
-    )
+        'peInterfaceE', CuteMixin._addressOf(iface))
 
   @overload()
   def isCopyConstructible(self) -> bool:
@@ -1408,11 +1399,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isCopyConstructible(const
     #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType19isCopyConstructibleEPKN9QtPrivate18QMetaTypeI'
-        'nterfaceE',
-        CuteMixin._addressOf(iface),
-    )
+        'nterfaceE', CuteMixin._addressOf(iface))
 
   @overload()
   def isMoveConstructible(self) -> bool:
@@ -1445,11 +1435,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isMoveConstructible(const
     #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType19isMoveConstructibleEPKN9QtPrivate18QMetaTypeI'
-        'nterfaceE',
-        CuteMixin._addressOf(iface),
-    )
+        'nterfaceE', CuteMixin._addressOf(iface))
 
   @overload()
   def isDestructible(self) -> bool:
@@ -1480,11 +1469,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isDestructible(const QtPrivate::QMetaTypeInterface
     #      *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QMetaType14isDestructibleEPKN9QtPrivate18QMetaTypeInterf'
-        'aceE',
-        CuteMixin._addressOf(iface),
-    )
+        'aceE', CuteMixin._addressOf(iface))
 
   def isEqualityComparable(self) -> bool:
     """
@@ -1560,10 +1548,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::save(QDataStream &stream, int type, const void *data)
     data = CuteMixin._memoryOf(data, None, False)
-    return Rituals.call(
-        'ritual_ZN9QMetaType4saveER11QDataStreamiPKv',
-        CuteMixin._addressOf(stream), type, data[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType4saveER11QDataStreamiPKv',
+        CuteMixin._addressOf(stream), type, data[0])
 
   @overload(QDataStream, object)
   def load(self, stream: QDataStream, data: object) -> bool:
@@ -1621,10 +1608,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::load(QDataStream &stream, int type, void *data)
     data = CuteMixin._memoryOf(data, None, True)
-    return Rituals.call(
-        'ritual_ZN9QMetaType4loadER11QDataStreamiPv',
-        CuteMixin._addressOf(stream), type, data[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType4loadER11QDataStreamiPv',
+        CuteMixin._addressOf(stream), type, data[0])
 
   def hasRegisteredDataStreamOperators(self) -> bool:
     """
@@ -1684,9 +1670,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QMetaType::hasRegisteredDebugStreamOperator(int typeId)
-    return Rituals.call(
-        'ritual_ZN9QMetaType32hasRegisteredDebugStreamOperatorEi', typeId,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType32hasRegisteredDebugStreamOperatorEi',
+        typeId)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1740,10 +1726,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QMetaType &lhs, const QMetaType &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QMetaTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QMetaTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1769,10 +1754,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QMetaType &lhs, const QMetaType &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QMetaTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QMetaTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1804,10 +1788,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug d, QMetaType m)
-    address = Rituals.call(
-        'ritual_Zls6QDebug9QMetaType',
-        CuteMixin._valueOf(d), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zls6QDebug9QMetaType', CuteMixin._valueOf(d),
+        CuteMixin._valueOf(self))
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1839,9 +1822,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMetaType::QMetaType(int type)
-    self._noteCreation(QMetaType, lambda: Rituals.call(
-        'ritual_ZN9QMetaTypeC1Ei', type,
-    ))
+    self._noteCreation(QMetaType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaTypeC1Ei', type))
 
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
   @overload(NoneType)
@@ -1860,10 +1842,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QMetaType::QMetaType(const QtPrivate::QMetaTypeInterface *d)
-    self._noteCreation(QMetaType, lambda: Rituals.call(
-        'ritual_ZN9QMetaTypeC1EPKN9QtPrivate18QMetaTypeInterfaceE',
-        self._addressOf(d),
-    ))
+    self._noteCreation(QMetaType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaTypeC1EPKN9QtPrivate18QMetaTypeInterfaceE',
+        self._addressOf(d)))
 
   @overload()
   def __init__(self) -> None:
@@ -1874,9 +1855,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#QMetaType
     """
     #  QMetaType::QMetaType()
-    self._noteCreation(QMetaType, lambda: Rituals.call(
-        'ritual_ZN9QMetaTypeC1Ev',
-    ))
+    self._noteCreation(QMetaType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaType) -> None:
@@ -1894,9 +1874,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMetaType::QMetaType(const QMetaType &other)
-    self._noteCreation(QMetaType, lambda: Rituals.call(
-        'ritual_ZN9QMetaTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaTypeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1981,10 +1960,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int typeId)
     rhs = CuteMixin._memoryOf(rhs, None, False)
-    return Rituals.call(
-        'ritual_ZN9QMetaType11debugStreamER6QDebugPKvi',
-        CuteMixin._addressOf(dbg), rhs[0], typeId,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaType11debugStreamER6QDebugPKvi',
+        CuteMixin._addressOf(dbg), rhs[0], typeId)
 
   def iface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
     """

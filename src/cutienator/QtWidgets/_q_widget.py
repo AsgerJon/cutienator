@@ -262,10 +262,9 @@ class QWidget(QObject, QPaintDevice):
       The text Qt gave back.
     """
     #  QString QWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWidget2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -293,10 +292,9 @@ class QWidget(QObject, QPaintDevice):
       object.
     """
     #  void QWidget::setTabOrder(QWidget *a0, QWidget *a1)
-    Rituals.call(
-        'ritual_ZN7QWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWidget11setTabOrderEPS_S0_',
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second))
 
   @staticmethod
   def mouseGrabber() -> Optional[QWidget]:
@@ -313,7 +311,8 @@ class QWidget(QObject, QPaintDevice):
       no object.
     """
     #  QWidget *QWidget::mouseGrabber()
-    address = Rituals.call('ritual_ZN7QWidget12mouseGrabberEv')
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWidget12mouseGrabberEv')
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -331,7 +330,8 @@ class QWidget(QObject, QPaintDevice):
       no object.
     """
     #  QWidget *QWidget::keyboardGrabber()
-    address = Rituals.call('ritual_ZN7QWidget15keyboardGrabberEv')
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWidget15keyboardGrabberEv')
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -356,7 +356,7 @@ class QWidget(QObject, QPaintDevice):
       no object.
     """
     #  QWidget *QWidget::find(WId a0)
-    address = Rituals.call('ritual_ZN7QWidget4findEy', id)
+    address = Rituals.callFrom('QtWidgets', 'ritual_ZN7QWidget4findEy', id)
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -405,12 +405,11 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QWidget *QWidget::createWindowContainer(QWindow *window, QWidget
     #      *parent, Qt::WindowFlags flags)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QWidget21createWindowContainerEP7QWindowPS_6QFlagsIN2Qt1'
-        '0WindowTypeEE',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(parent),
-        flags.value,
-    )
+        '0WindowTypeEE', CuteMixin._addressOf(window),
+        CuteMixin._addressOf(parent), flags.value)
     return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4301,10 +4300,9 @@ class QWidget(QObject, QPaintDevice):
       Qt.WindowFlags().
     """
     #  QWidget::QWidget(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QWidget, lambda: Rituals.call(
-        'ritual_ZN7QWidgetC1EPS_6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+    self._noteCreation(QWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QWidgetC1EPS_6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(parent), f.value))
 
   @overload(QWidgetPrivate, THIS, Qt.WindowFlags)
   @overload(QWidgetPrivate, NoneType, Qt.WindowFlags)
@@ -4336,10 +4334,10 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QWidget::QWidget(QWidgetPrivate &d, QWidget *parent, Qt::WindowFlags
     #      f)
-    self._noteCreation(QWidget, lambda: Rituals.call(
+    self._noteCreation(QWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(d), self._addressOf(parent), f.value,
-    ))
+        self._addressOf(d), self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

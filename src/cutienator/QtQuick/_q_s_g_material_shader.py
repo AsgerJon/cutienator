@@ -706,9 +706,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       """
       #  QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState()
       self._noteCreation(
-          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.call(
-              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev',
-          ))
+          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -734,10 +734,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       #  QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState(
       #      const QSGMaterialShader::GraphicsPipelineState &other)
       self._noteCreation(
-          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.call(
+          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1206,9 +1206,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#RenderState
       """
       #  QSGMaterialShader::RenderState::RenderState()
-      self._noteCreation(QSGMaterialShader.RenderState, lambda: Rituals.call(
-          'ritual_ZN17QSGMaterialShader11RenderStateC1Ev',
-      ))
+      self._noteCreation(
+          QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGMaterialShader.RenderState) -> None:
@@ -1230,10 +1230,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       """
       #  QSGMaterialShader::RenderState::RenderState(const
       #      QSGMaterialShader::RenderState &other)
-      self._noteCreation(QSGMaterialShader.RenderState, lambda: Rituals.call(
-          'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1587,9 +1587,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgmaterialshader.html#QSGMaterialShader
     """
     #  QSGMaterialShader::QSGMaterialShader()
-    self._noteCreation(QSGMaterialShader, lambda: Rituals.call(
-        'ritual_ZN17QSGMaterialShaderC1Ev',
-    ))
+    self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGMaterialShaderC1Ev'))
 
   @overload(QSGMaterialShaderPrivate)
   def __init__(self, dd: QSGMaterialShaderPrivate) -> None:
@@ -1609,10 +1608,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QSGMaterialShader::QSGMaterialShader(QSGMaterialShaderPrivate &dd)
-    self._noteCreation(QSGMaterialShader, lambda: Rituals.call(
+    self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN17QSGMaterialShaderC1ER24QSGMaterialShaderPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

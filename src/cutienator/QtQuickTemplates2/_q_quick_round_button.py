@@ -126,10 +126,9 @@ class QQuickRoundButton(QQuickButton):
       The text Qt gave back.
     """
     #  QString QQuickRoundButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickRoundButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickRoundButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,10 +234,9 @@ class QQuickRoundButton(QQuickButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRoundButton::QQuickRoundButton(QQuickItem *parent)
-    self._noteCreation(QQuickRoundButton, lambda: Rituals.call(
-        'ritual_ZN17QQuickRoundButtonC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRoundButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickRoundButtonC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

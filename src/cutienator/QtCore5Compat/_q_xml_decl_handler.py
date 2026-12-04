@@ -159,9 +159,8 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmldeclhandler.html#QXmlDeclHandler
     """
     #  QXmlDeclHandler::QXmlDeclHandler()
-    self._noteCreation(QXmlDeclHandler, lambda: Rituals.call(
-        'ritual_ZN15QXmlDeclHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlDeclHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QXmlDeclHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

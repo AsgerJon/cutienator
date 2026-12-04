@@ -397,10 +397,9 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaHistoryReadRawRequest &lhs, const
     #      QOpcUaHistoryReadRawRequest &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK27QOpcUaHistoryReadRawRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK27QOpcUaHistoryReadRawRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -429,10 +428,9 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaHistoryReadRawRequest &lhs, const
     #      QOpcUaHistoryReadRawRequest &rhs)
-    return Rituals.call(
-        'ritual_ZneRK27QOpcUaHistoryReadRawRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK27QOpcUaHistoryReadRawRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -458,9 +456,8 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuahistoryreadrawrequest.html
     """
     #  QOpcUaHistoryReadRawRequest::QOpcUaHistoryReadRawRequest()
-    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaHistoryReadRawRequestC1Ev',
-    ))
+    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaHistoryReadRawRequestC1Ev'))
 
   @overload(QList[QOpcUaReadItem], QDateTime, QDateTime)
   @overload(QList[QOpcUaReadItem], QDateTime, QDateTime, int)
@@ -509,12 +506,12 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     #      QList<QOpcUaReadItem> &nodesToRead, const QDateTime
     #      &startTimestamp, const QDateTime &endTimestamp, quint32
     #      numValuesPerNode, bool returnBounds)
-    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.call(
+    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN27QOpcUaHistoryReadRawRequestC1ERK5QListI14QOpcUaReadItem'
-        'ERK9QDateTimeS7_jb',
-        self._valueOf(nodesToRead), self._valueOf(startTimestamp),
-        self._valueOf(endTimestamp), numValuesPerNode, returnBounds,
-    ))
+        'ERK9QDateTimeS7_jb', self._valueOf(nodesToRead),
+        self._valueOf(startTimestamp), self._valueOf(endTimestamp),
+        numValuesPerNode, returnBounds))
 
   @overload(
       QList[QOpcUaReadItem], QDateTime, QDateTime, QOpcUa.TimestampsToReturn,
@@ -559,12 +556,12 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     #      QList<QOpcUaReadItem> &nodesToRead, const QDateTime
     #      &startTimestamp, const QDateTime &endTimestamp,
     #      QOpcUa::TimestampsToReturn timestampsToReturn)
-    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.call(
+    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN27QOpcUaHistoryReadRawRequestC1ERK5QListI14QOpcUaReadItem'
         'ERK9QDateTimeS7_N6QOpcUa18TimestampsToReturnE',
         self._valueOf(nodesToRead), self._valueOf(startTimestamp),
-        self._valueOf(endTimestamp), timestampsToReturn.value,
-    ))
+        self._valueOf(endTimestamp), timestampsToReturn.value))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryReadRawRequest) -> None:
@@ -585,10 +582,9 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryReadRawRequest::QOpcUaHistoryReadRawRequest(const
     #      QOpcUaHistoryReadRawRequest &other)
-    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaHistoryReadRawRequestC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaHistoryReadRawRequest, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaHistoryReadRawRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

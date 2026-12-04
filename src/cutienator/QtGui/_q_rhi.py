@@ -290,12 +290,12 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi *QRhi::create(Implementation impl, QRhiInitParams *params, Flags
     #      flags, QRhiNativeHandles *importDevice)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QRhi6createENS_14ImplementationEP14QRhiInitParams6QFlags'
-        'INS_4FlagEEP17QRhiNativeHandles',
-        impl.value, CuteMixin._addressOf(params), flags.value,
-        CuteMixin._addressOf(importDevice),
-    )
+        'INS_4FlagEEP17QRhiNativeHandles', impl.value,
+        CuteMixin._addressOf(params), flags.value,
+        CuteMixin._addressOf(importDevice))
     return QRhi._cuteAt(address)
 
   @staticmethod
@@ -355,12 +355,12 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi *QRhi::create(Implementation impl, QRhiInitParams *params, Flags
     #      flags, QRhiNativeHandles *importDevice, QRhiAdapter *adapter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QRhi6createENS_14ImplementationEP14QRhiInitParams6QFlags'
-        'INS_4FlagEEP17QRhiNativeHandlesP11QRhiAdapter',
-        impl.value, CuteMixin._addressOf(params), flags.value,
-        CuteMixin._addressOf(importDevice), CuteMixin._addressOf(adapter),
-    )
+        'INS_4FlagEEP17QRhiNativeHandlesP11QRhiAdapter', impl.value,
+        CuteMixin._addressOf(params), flags.value,
+        CuteMixin._addressOf(importDevice), CuteMixin._addressOf(adapter))
     return QRhi._cuteAt(address)
 
   @staticmethod
@@ -384,10 +384,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QRhi::probe(Implementation impl, QRhiInitParams *params)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QRhi5probeENS_14ImplementationEP14QRhiInitParams',
-        impl.value, CuteMixin._addressOf(params),
-    )
+        impl.value, CuteMixin._addressOf(params))
 
   @staticmethod
   @overload(Implementation, QRhiInitParams)
@@ -429,12 +429,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  AdapterList QRhi::enumerateAdapters(Implementation impl,
     #      QRhiInitParams *params, QRhiNativeHandles *nativeHandles)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QRhi17enumerateAdaptersENS_14ImplementationEP14QRhiInitP'
-        'aramsP17QRhiNativeHandles',
-        impl.value, CuteMixin._addressOf(params),
-        CuteMixin._addressOf(nativeHandles),
-    )
+        'aramsP17QRhiNativeHandles', impl.value,
+        CuteMixin._addressOf(params), CuteMixin._addressOf(nativeHandles))
     from . import QRhiAdapter
     return QList[QRhiAdapter]._cuteOwning(address)
 
@@ -453,10 +452,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  int QRhi::mipLevelsForSize(const QSize &size)
-    return Rituals.call(
-        'ritual_ZN4QRhi16mipLevelsForSizeERK5QSize',
-        CuteMixin._valueOf(size),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QRhi16mipLevelsForSizeERK5QSize',
+        CuteMixin._valueOf(size))
 
   @staticmethod
   @overload(int, QSize)
@@ -483,10 +481,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QRhi::sizeForMipLevel(int mipLevel, const QSize &baseLevelSize)
-    address = Rituals.call(
-        'ritual_ZN4QRhi15sizeForMipLevelEiRK5QSize',
-        mipLevel, CuteMixin._valueOf(baseLevelSize),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QRhi15sizeForMipLevelEiRK5QSize', mipLevel,
+        CuteMixin._valueOf(baseLevelSize))
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -522,11 +519,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiSwapChainProxyData QRhi::updateSwapChainProxyData(Implementation
     #      impl, QWindow *window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QRhi24updateSwapChainProxyDataENS_14ImplementationEP7QWi'
-        'ndow',
-        impl.value, CuteMixin._addressOf(window),
-    )
+        'ndow', impl.value, CuteMixin._addressOf(window))
     from . import QRhiSwapChainProxyData
     return QRhiSwapChainProxyData._cuteOwning(address)
 
@@ -623,9 +619,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QRhi::backendName(Implementation impl)
-    chars = Rituals.call(
-        'ritual_ZN4QRhi11backendNameENS_14ImplementationE', impl.value,
-    )
+    chars = Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QRhi11backendNameENS_14ImplementationE',
+        impl.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   def driverInfo(self) -> QRhiDriverInfo:
@@ -967,7 +963,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhi.html#QRhi
     """
     #  QRhi::QRhi()
-    self._noteCreation(QRhi, lambda: Rituals.call('ritual_ZN4QRhiC1Ev'))
+    self._noteCreation(QRhi, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QRhiC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

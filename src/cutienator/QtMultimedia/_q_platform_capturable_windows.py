@@ -211,9 +211,8 @@ class QPlatformCapturableWindows(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformcapturablewindows.html
     """
     #  QPlatformCapturableWindows::QPlatformCapturableWindows()
-    self._noteCreation(QPlatformCapturableWindows, lambda: Rituals.call(
-        'ritual_ZN26QPlatformCapturableWindowsC1Ev',
-    ))
+    self._noteCreation(QPlatformCapturableWindows, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN26QPlatformCapturableWindowsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

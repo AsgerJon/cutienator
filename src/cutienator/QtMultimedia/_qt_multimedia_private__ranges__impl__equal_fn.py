@@ -137,9 +137,9 @@ class equal_fn(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-equal_fn.html
     """
     #  QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn()
-    self._noteCreation(equal_fn, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl8equal_fnC1Ev',
-    ))
+    self._noteCreation(equal_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl8equal_fnC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: equal_fn) -> None:
@@ -161,10 +161,10 @@ class equal_fn(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn(const
     #      QtMultimediaPrivate::ranges::impl::equal_fn &other)
-    self._noteCreation(equal_fn, lambda: Rituals.call(
+    self._noteCreation(equal_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl8equal_fnC1ERKS2_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

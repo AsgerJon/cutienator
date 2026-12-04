@@ -316,10 +316,9 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlaceContentRequest &lhs, const
     #      QPlaceContentRequest &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK20QPlaceContentRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK20QPlaceContentRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -348,10 +347,9 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPlaceContentRequest &lhs, const
     #      QPlaceContentRequest &rhs)
-    return Rituals.call(
-        'ritual_ZneRK20QPlaceContentRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK20QPlaceContentRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -377,9 +375,8 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplacecontentrequest.html#QPlaceContentRequest
     """
     #  QPlaceContentRequest::QPlaceContentRequest()
-    self._noteCreation(QPlaceContentRequest, lambda: Rituals.call(
-        'ritual_ZN20QPlaceContentRequestC1Ev',
-    ))
+    self._noteCreation(QPlaceContentRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QPlaceContentRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContentRequest) -> None:
@@ -400,9 +397,9 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceContentRequest::QPlaceContentRequest(const QPlaceContentRequest
     #      &other)
-    self._noteCreation(QPlaceContentRequest, lambda: Rituals.call(
-        'ritual_ZN20QPlaceContentRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceContentRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QPlaceContentRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -195,9 +195,8 @@ class ProxyReplicaInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/proxyreplicainfo.html#ProxyReplicaInfo
     """
     #  ProxyReplicaInfo::ProxyReplicaInfo()
-    self._noteCreation(ProxyReplicaInfo, lambda: Rituals.call(
-        'ritual_ZN16ProxyReplicaInfoC1Ev',
-    ))
+    self._noteCreation(ProxyReplicaInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16ProxyReplicaInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ProxyReplicaInfo) -> None:
@@ -216,9 +215,9 @@ class ProxyReplicaInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  ProxyReplicaInfo::ProxyReplicaInfo(const ProxyReplicaInfo &other)
-    self._noteCreation(ProxyReplicaInfo, lambda: Rituals.call(
-        'ritual_ZN16ProxyReplicaInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ProxyReplicaInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16ProxyReplicaInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

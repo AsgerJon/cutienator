@@ -156,9 +156,8 @@ class CullFace(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-cullface.html#CullFace
     """
     #  Qt3DRender::Render::CullFace::CullFace()
-    self._noteCreation(CullFace, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render8CullFaceC1Ev',
-    ))
+    self._noteCreation(CullFace, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8CullFaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CullFace) -> None:
@@ -179,10 +178,9 @@ class CullFace(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::CullFace::CullFace(const
     #      Qt3DRender::Render::CullFace &other)
-    self._noteCreation(CullFace, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render8CullFaceC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(CullFace, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8CullFaceC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

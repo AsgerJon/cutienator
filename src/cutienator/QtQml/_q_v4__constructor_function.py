@@ -98,11 +98,10 @@ class ConstructorFunction(QV4.ScriptFunction):
     #  Heap::InternalClass
     #      *QV4::ConstructorFunction::defaultInternalClass(QV4::EngineBase
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV419ConstructorFunction20defaultInternalClassEPNS_10Eng'
-        'ineBaseE',
-        CuteMixin._addressOf(e),
-    )
+        'ineBaseE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -149,12 +148,11 @@ class ConstructorFunction(QV4.ScriptFunction):
     #  ReturnedValue QV4::ConstructorFunction::virtualCall(const
     #      FunctionObject *f, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV419ConstructorFunction11virtualCallEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,10 +120,9 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQuickMatrix4x4ValueType::create(const QJSValue &params)
-    address = Rituals.call(
-        'ritual_ZN24QQuickMatrix4x4ValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickMatrix4x4ValueType6createERK8QJSValue',
+        CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -990,9 +989,8 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
     https://doc.qt.io/qt-6/qquickmatrix4x4valuetype.html
     """
     #  QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType()
-    self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.call(
-        'ritual_ZN24QQuickMatrix4x4ValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickMatrix4x4ValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickMatrix4x4ValueType) -> None:
@@ -1013,9 +1011,9 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
     """
     #  QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType(const
     #      QQuickMatrix4x4ValueType &other)
-    self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.call(
-        'ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

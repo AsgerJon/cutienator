@@ -353,11 +353,10 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::FieldMemberExpression::FieldMemberExpression(
     #      ExpressionNode *b, QStringView n)
-    self._noteCreation(FieldMemberExpression, lambda: Rituals.call(
+    self._noteCreation(FieldMemberExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST21FieldMemberExpressionC1EPNS0_14ExpressionNod'
-        'eE11QStringView',
-        self._addressOf(pool), self._addressOf(b), n,
-    ))
+        'eE11QStringView', self._addressOf(pool), self._addressOf(b), n))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

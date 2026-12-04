@@ -205,9 +205,9 @@ class UpdateEntityLayersJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3drender-render-updateentitylayersjob.html
     """
     #  Qt3DRender::Render::UpdateEntityLayersJob::UpdateEntityLayersJob()
-    self._noteCreation(UpdateEntityLayersJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render21UpdateEntityLayersJobC1Ev',
-    ))
+    self._noteCreation(UpdateEntityLayersJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render21UpdateEntityLayersJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

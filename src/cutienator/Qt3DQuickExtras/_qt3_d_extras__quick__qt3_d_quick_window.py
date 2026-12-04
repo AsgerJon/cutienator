@@ -151,10 +151,10 @@ class Qt3DQuickWindow(QWindow):
     """
     #  QString Qt3DExtras::Quick::Qt3DQuickWindow::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,10 +373,10 @@ class Qt3DQuickWindow(QWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::Quick::Qt3DQuickWindow::Qt3DQuickWindow(QWindow *parent)
-    self._noteCreation(Qt3DQuickWindow, lambda: Rituals.call(
+    self._noteCreation(Qt3DQuickWindow, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindowC1EP7QWindow',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

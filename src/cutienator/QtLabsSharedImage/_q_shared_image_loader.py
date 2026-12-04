@@ -138,10 +138,9 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSharedImageLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QSharedImageLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsSharedImage', 'ritual_ZN18QSharedImageLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,10 +244,9 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSharedImageLoader::QSharedImageLoader(QObject *parent)
-    self._noteCreation(QSharedImageLoader, lambda: Rituals.call(
-        'ritual_ZN18QSharedImageLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSharedImageLoader, lambda: Rituals.callFrom(
+        'QtLabsSharedImage', 'ritual_ZN18QSharedImageLoaderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -112,11 +112,10 @@ class QQmlContextWrapper(QV4.Heap.Object, QV4.Heap.QQmlContextWrapperData):
     """
     #  void QV4::Heap::QQmlContextWrapper::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap18QQmlContextWrapper11markObjectsEPNS0_4BaseEPNS'
-        '_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        '_9MarkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

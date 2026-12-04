@@ -139,10 +139,9 @@ class GLXYSeriesDataManager(QObject):
       The text Qt gave back.
     """
     #  QString GLXYSeriesDataManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21GLXYSeriesDataManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21GLXYSeriesDataManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,10 +309,9 @@ class GLXYSeriesDataManager(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  GLXYSeriesDataManager::GLXYSeriesDataManager(QObject *parent)
-    self._noteCreation(GLXYSeriesDataManager, lambda: Rituals.call(
-        'ritual_ZN21GLXYSeriesDataManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(GLXYSeriesDataManager, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21GLXYSeriesDataManagerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

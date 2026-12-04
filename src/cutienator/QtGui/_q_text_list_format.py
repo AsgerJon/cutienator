@@ -311,9 +311,8 @@ class QTextListFormat(QTextFormat):
     https://doc.qt.io/qt-6/qtextlistformat.html#QTextListFormat
     """
     #  QTextListFormat::QTextListFormat()
-    self._noteCreation(QTextListFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextListFormatC1Ev',
-    ))
+    self._noteCreation(QTextListFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextListFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextListFormat) -> None:
@@ -332,9 +331,8 @@ class QTextListFormat(QTextFormat):
       Python's own.
     """
     #  QTextListFormat::QTextListFormat(const QTextListFormat &other)
-    self._noteCreation(QTextListFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextListFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextListFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextListFormatC1ERKS_', self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -353,9 +351,9 @@ class QTextListFormat(QTextFormat):
       Python's own.
     """
     #  QTextListFormat::QTextListFormat(const QTextFormat &fmt)
-    self._noteCreation(QTextListFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextListFormatC1ERK11QTextFormat', self._valueOf(fmt),
-    ))
+    self._noteCreation(QTextListFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextListFormatC1ERK11QTextFormat',
+        self._valueOf(fmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,10 +131,9 @@ class QGeoMapPrivate(QObjectPrivate):
       no object.
     """
     #  const QGeoMapPrivate *QGeoMapPrivate::get(const QGeoMap &map)
-    address = Rituals.call(
-        'ritual_ZN14QGeoMapPrivate3getERK7QGeoMap',
-        CuteMixin._addressOf(map),
-    )
+    address = Rituals.callFrom(
+        'QtLocation', 'ritual_ZN14QGeoMapPrivate3getERK7QGeoMap',
+        CuteMixin._addressOf(map))
     return QGeoMapPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -830,11 +829,10 @@ class QGeoMapPrivate(QObjectPrivate):
     """
     #  QGeoMapPrivate::QGeoMapPrivate(QGeoMappingManagerEngine *engine,
     #      QGeoProjection *geoProjection)
-    self._noteCreation(QGeoMapPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoMapPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN14QGeoMapPrivateC1EP24QGeoMappingManagerEngineP14QGeoProj'
-        'ection',
-        self._addressOf(engine), self._addressOf(geoProjection),
-    ))
+        'ection', self._addressOf(engine), self._addressOf(geoProjection)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

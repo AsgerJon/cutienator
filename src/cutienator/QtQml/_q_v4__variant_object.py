@@ -84,7 +84,8 @@ class VariantObject(QV4.Object):
       no object.
     """
     #  const QV4::VTable *QV4::VariantObject::staticVTable()
-    address = Rituals.call('ritual_ZN3QV413VariantObject12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV413VariantObject12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -116,11 +117,10 @@ class VariantObject(QV4.Object):
     """
     #  QV4::Object *QV4::VariantObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV413VariantObject16defaultPrototypeEPNS_15ExecutionEngi'
-        'neE',
-        CuteMixin._addressOf(e),
-    )
+        'neE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -151,10 +151,10 @@ class VariantObject(QV4.Object):
       object.
     """
     #  bool QV4::VariantObject::virtualIsEqualTo(Managed *m, Managed *other)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV413VariantObject16virtualIsEqualToEPNS_7ManagedES2_',
-        CuteMixin._addressOf(m), CuteMixin._addressOf(other),
-    )
+        CuteMixin._addressOf(m), CuteMixin._addressOf(other))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvideoframetextureshandles.html
     """
     #  QVideoFrameTexturesHandles::QVideoFrameTexturesHandles()
-    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.call(
-        'ritual_ZN26QVideoFrameTexturesHandlesC1Ev',
-    ))
+    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN26QVideoFrameTexturesHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVideoFrameTexturesHandles) -> None:
@@ -179,10 +178,9 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoFrameTexturesHandles::QVideoFrameTexturesHandles(const
     #      QVideoFrameTexturesHandles &other)
-    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.call(
-        'ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_',
-        self._valueOf(other, 'QVideoFrameTexturesHandles'),
-    ))
+    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_',
+        self._valueOf(other, 'QVideoFrameTexturesHandles')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

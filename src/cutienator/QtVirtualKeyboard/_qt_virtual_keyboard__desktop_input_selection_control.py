@@ -165,11 +165,10 @@ class DesktopInputSelectionControl(QObject):
     """
     #  QString QtVirtualKeyboard::DesktopInputSelectionControl::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard28DesktopInputSelectionControl2trEPKcS'
-        '2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '2_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -844,11 +843,13 @@ class DesktopInputSelectionControl(QObject):
     #  QtVirtualKeyboard::DesktopInputSelectionControl::
     #      DesktopInputSelectionControl(QObject *parent,
     #      QVirtualKeyboardInputContext *inputContext)
-    self._noteCreation(DesktopInputSelectionControl, lambda: Rituals.call(
-        'ritual_ZN17QtVirtualKeyboard28DesktopInputSelectionControlC1EP7QOb'
-        'jectP28QVirtualKeyboardInputContext',
-        self._addressOf(parent, 'QObject'), self._addressOf(inputContext),
-    ))
+    self._noteCreation(
+        DesktopInputSelectionControl, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
+            'ritual_ZN17QtVirtualKeyboard28DesktopInputSelectionControlC1EP7'
+            'QOb' 'jectP28QVirtualKeyboardInputContext',
+            self._addressOf(parent, 'QObject'),
+            self._addressOf(inputContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

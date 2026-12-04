@@ -199,9 +199,8 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhelpsearchquery.html#QHelpSearchQuery
     """
     #  QHelpSearchQuery::QHelpSearchQuery()
-    self._noteCreation(QHelpSearchQuery, lambda: Rituals.call(
-        'ritual_ZN16QHelpSearchQueryC1Ev',
-    ))
+    self._noteCreation(QHelpSearchQuery, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN16QHelpSearchQueryC1Ev'))
 
   @overload(FieldName, QStringList)
   def __init__(self, field: FieldName, wordList_: QStringList) -> None:
@@ -226,10 +225,10 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpSearchQuery::QHelpSearchQuery(FieldName field, const QStringList
     #      &wordList_)
-    self._noteCreation(QHelpSearchQuery, lambda: Rituals.call(
+    self._noteCreation(QHelpSearchQuery, lambda: Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN16QHelpSearchQueryC1ENS_9FieldNameERK5QListI7QStringE',
-        field.value, self._valueOf(wordList_),
-    ))
+        field.value, self._valueOf(wordList_)))
 
   @overload(THIS)
   def __init__(self, other: QHelpSearchQuery) -> None:
@@ -248,9 +247,9 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHelpSearchQuery::QHelpSearchQuery(const QHelpSearchQuery &other)
-    self._noteCreation(QHelpSearchQuery, lambda: Rituals.call(
-        'ritual_ZN16QHelpSearchQueryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHelpSearchQuery, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN16QHelpSearchQueryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

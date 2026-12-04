@@ -172,9 +172,8 @@ class hci_command_hdr(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/hci_command_hdr.html#hci_command_hdr
     """
     #  hci_command_hdr::hci_command_hdr()
-    self._noteCreation(hci_command_hdr, lambda: Rituals.call(
-        'ritual_ZN15hci_command_hdrC1Ev',
-    ))
+    self._noteCreation(hci_command_hdr, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN15hci_command_hdrC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: hci_command_hdr) -> None:
@@ -193,9 +192,9 @@ class hci_command_hdr(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  hci_command_hdr::hci_command_hdr(const hci_command_hdr &other)
-    self._noteCreation(hci_command_hdr, lambda: Rituals.call(
-        'ritual_ZN15hci_command_hdrC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(hci_command_hdr, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN15hci_command_hdrC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

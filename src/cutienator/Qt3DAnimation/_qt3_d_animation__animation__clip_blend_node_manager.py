@@ -206,9 +206,9 @@ class ClipBlendNodeManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnodemanager.html
     """
     #  Qt3DAnimation::Animation::ClipBlendNodeManager::ClipBlendNodeManager()
-    self._noteCreation(ClipBlendNodeManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1Ev',
-    ))
+    self._noteCreation(ClipBlendNodeManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClipBlendNodeManager) -> None:
@@ -232,10 +232,10 @@ class ClipBlendNodeManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClipBlendNodeManager::
     #      ClipBlendNodeManager(const
     #      Qt3DAnimation::Animation::ClipBlendNodeManager &other)
-    self._noteCreation(ClipBlendNodeManager, lambda: Rituals.call(
+    self._noteCreation(ClipBlendNodeManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

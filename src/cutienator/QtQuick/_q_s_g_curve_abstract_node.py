@@ -213,9 +213,8 @@ class QSGCurveAbstractNode(QSGGeometryNode):
     https://doc.qt.io/qt-6/qsgcurveabstractnode.html#QSGCurveAbstractNode
     """
     #  QSGCurveAbstractNode::QSGCurveAbstractNode()
-    self._noteCreation(QSGCurveAbstractNode, lambda: Rituals.call(
-        'ritual_ZN20QSGCurveAbstractNodeC1Ev',
-    ))
+    self._noteCreation(QSGCurveAbstractNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QSGCurveAbstractNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

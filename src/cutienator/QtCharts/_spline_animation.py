@@ -254,10 +254,10 @@ class SplineAnimation(XYAnimation):
     """
     #  SplineAnimation::SplineAnimation(SplineChartItem *item, int duration,
     #      QEasingCurve &curve)
-    self._noteCreation(SplineAnimation, lambda: Rituals.call(
+    self._noteCreation(SplineAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN15SplineAnimationC1EP15SplineChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve),
-    ))
+        self._addressOf(item), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

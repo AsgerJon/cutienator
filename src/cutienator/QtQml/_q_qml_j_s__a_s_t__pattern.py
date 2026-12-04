@@ -197,9 +197,8 @@ class Pattern(QQmlJS.AST.LeftHandSideExpression):
       object.
     """
     #  QQmlJS::AST::Pattern::Pattern()
-    self._noteCreation(Pattern, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST7PatternC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(Pattern, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST7PatternC1Ev', self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

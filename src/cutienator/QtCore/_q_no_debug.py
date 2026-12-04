@@ -200,9 +200,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#QNoDebug
     """
     #  QNoDebug::QNoDebug()
-    self._noteCreation(QNoDebug, lambda: Rituals.call(
-        'ritual_ZN8QNoDebugC1Ev',
-    ))
+    self._noteCreation(QNoDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QNoDebugC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNoDebug) -> None:
@@ -220,9 +219,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QNoDebug::QNoDebug(const QNoDebug &other)
-    self._noteCreation(QNoDebug, lambda: Rituals.call(
-        'ritual_ZN8QNoDebugC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNoDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QNoDebugC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

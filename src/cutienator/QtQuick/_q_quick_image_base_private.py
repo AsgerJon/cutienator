@@ -105,10 +105,10 @@ class QQuickImageBasePrivate(QQuickImplicitSizeItemPrivate):
     """
     #  QQuickImageBasePrivate *QQuickImageBasePrivate::get(QQuickImageBase
     #      *image)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickImageBasePrivate3getEP15QQuickImageBase',
-        CuteMixin._addressOf(image),
-    )
+        CuteMixin._addressOf(image))
     return QQuickImageBasePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -732,9 +732,8 @@ class QQuickImageBasePrivate(QQuickImplicitSizeItemPrivate):
     https://doc.qt.io/qt-6/qquickimagebaseprivate.html#QQuickImageBasePrivate
     """
     #  QQuickImageBasePrivate::QQuickImageBasePrivate()
-    self._noteCreation(QQuickImageBasePrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickImageBasePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickImageBasePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickImageBasePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

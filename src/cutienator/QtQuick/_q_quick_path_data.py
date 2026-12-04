@@ -210,9 +210,8 @@ class QQuickPathData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickpathdata.html#QQuickPathData
     """
     #  QQuickPathData::QQuickPathData()
-    self._noteCreation(QQuickPathData, lambda: Rituals.call(
-        'ritual_ZN14QQuickPathDataC1Ev',
-    ))
+    self._noteCreation(QQuickPathData, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickPathDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickPathData) -> None:
@@ -230,9 +229,8 @@ class QQuickPathData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickPathData::QQuickPathData(const QQuickPathData &other)
-    self._noteCreation(QQuickPathData, lambda: Rituals.call(
-        'ritual_ZN14QQuickPathDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickPathData, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickPathDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

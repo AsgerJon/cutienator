@@ -260,9 +260,8 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuabrowsepathtarget.html#QOpcUaBrowsePathTarget
     """
     #  QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget()
-    self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaBrowsePathTargetC1Ev',
-    ))
+    self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN22QOpcUaBrowsePathTargetC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaBrowsePathTarget) -> None:
@@ -283,9 +282,9 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget(const
     #      QOpcUaBrowsePathTarget &a0)
-    self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaBrowsePathTargetC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN22QOpcUaBrowsePathTargetC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

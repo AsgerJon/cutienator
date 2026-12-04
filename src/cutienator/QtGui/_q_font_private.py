@@ -129,9 +129,9 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QFontPrivate *QFontPrivate::get(const QFont &font)
-    address = Rituals.call(
-        'ritual_ZN12QFontPrivate3getERK5QFont', CuteMixin._valueOf(font),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QFontPrivate3getERK5QFont',
+        CuteMixin._valueOf(font))
     return QFontPrivate._cuteAt(address)
 
   @staticmethod
@@ -152,10 +152,9 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QFontPrivate::detachButKeepEngineData(QFont *font)
-    Rituals.call(
-        'ritual_ZN12QFontPrivate23detachButKeepEngineDataEP5QFont',
-        CuteMixin._addressOf(font),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QFontPrivate23detachButKeepEngineDataEP5QFont',
+        CuteMixin._addressOf(font))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -697,9 +696,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfontprivate.html#QFontPrivate
     """
     #  QFontPrivate::QFontPrivate()
-    self._noteCreation(QFontPrivate, lambda: Rituals.call(
-        'ritual_ZN12QFontPrivateC1Ev',
-    ))
+    self._noteCreation(QFontPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QFontPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFontPrivate) -> None:
@@ -717,9 +715,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFontPrivate::QFontPrivate(const QFontPrivate &other)
-    self._noteCreation(QFontPrivate, lambda: Rituals.call(
-        'ritual_ZN12QFontPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFontPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QFontPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

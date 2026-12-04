@@ -199,10 +199,10 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerResponderPrivate::QHttpServerResponderPrivate(
     #      QHttpServerStream *stream)
-    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.call(
+    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN27QHttpServerResponderPrivateC1EP17QHttpServerStream',
-        self._addressOf(stream),
-    ))
+        self._addressOf(stream)))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerResponderPrivate) -> None:
@@ -223,10 +223,9 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerResponderPrivate::QHttpServerResponderPrivate(const
     #      QHttpServerResponderPrivate &other)
-    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.call(
-        'ritual_ZN27QHttpServerResponderPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN27QHttpServerResponderPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

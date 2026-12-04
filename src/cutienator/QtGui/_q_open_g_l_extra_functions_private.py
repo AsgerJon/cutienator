@@ -4069,9 +4069,9 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
       """
       #  QOpenGLExtraFunctionsPrivate::Functions::Functions()
       self._noteCreation(
-          QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.call(
-              'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev',
-          ))
+          QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -4097,10 +4097,10 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
       #  QOpenGLExtraFunctionsPrivate::Functions::Functions(const
       #      QOpenGLExtraFunctionsPrivate::Functions &other)
       self._noteCreation(
-          QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.call(
+          QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4198,10 +4198,10 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
     """
     #  QOpenGLExtraFunctionsPrivate::QOpenGLExtraFunctionsPrivate(const
     #      QOpenGLExtraFunctionsPrivate &other)
-    self._noteCreation(QOpenGLExtraFunctionsPrivate, lambda: Rituals.call(
-        'ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QOpenGLExtraFunctionsPrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

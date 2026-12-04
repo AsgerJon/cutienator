@@ -330,11 +330,11 @@ class CaseClause(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::CaseClause::CaseClause(ExpressionNode *e, StatementList
     #      *slist)
-    self._noteCreation(CaseClause, lambda: Rituals.call(
+    self._noteCreation(CaseClause, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST10CaseClauseC1EPNS0_14ExpressionNodeEPNS0_13St'
-        'atementListE',
-        self._addressOf(pool), self._addressOf(e), self._addressOf(slist),
-    ))
+        'atementListE', self._addressOf(pool), self._addressOf(e),
+        self._addressOf(slist)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

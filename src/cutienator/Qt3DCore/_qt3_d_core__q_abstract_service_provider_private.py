@@ -205,10 +205,11 @@ class QAbstractServiceProviderPrivate(QObjectPrivate):
     #  Qt3DCore::QAbstractServiceProviderPrivate::
     #      QAbstractServiceProviderPrivate(int type, const QString
     #      &description)
-    self._noteCreation(QAbstractServiceProviderPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore31QAbstractServiceProviderPrivateC1EiRK7QString',
-        type, description,
-    ))
+    self._noteCreation(
+        QAbstractServiceProviderPrivate, lambda: Rituals.callFrom(
+            'Qt3DCore',
+            'ritual_ZN8Qt3DCore31QAbstractServiceProviderPrivateC1EiRK7QStri'
+            'ng', type, description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

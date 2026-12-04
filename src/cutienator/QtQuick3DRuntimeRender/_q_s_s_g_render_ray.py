@@ -297,9 +297,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgrenderray-hitresult.html#HitResult
       """
       #  QSSGRenderRay::HitResult::HitResult()
-      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.call(
-          'ritual_ZN13QSSGRenderRay9HitResultC1Ev',
-      ))
+      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN13QSSGRenderRay9HitResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderRay.HitResult) -> None:
@@ -320,9 +320,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderRay::HitResult::HitResult(const QSSGRenderRay::HitResult
       #      &other)
-      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.call(
-          'ritual_ZN13QSSGRenderRay9HitResultC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN13QSSGRenderRay9HitResultC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -701,9 +702,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderRay::IntersectionResult::IntersectionResult()
       self._noteCreation(
-          QSSGRenderRay.IntersectionResult, lambda: Rituals.call(
-              'ritual_ZN13QSSGRenderRay18IntersectionResultC1Ev',
-          ))
+          QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN13QSSGRenderRay18IntersectionResultC1Ev'))
 
     @overload(float, QVector2D, QVector3D, QVector3D, QVector3D, QVector3D)
     def __init__(
@@ -756,13 +757,12 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       #      QVector3D &localPosition, const QVector3D &normal, const
       #      QVector3D &sceneNormal)
       self._noteCreation(
-          QSSGRenderRay.IntersectionResult, lambda: Rituals.call(
+          QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN13QSSGRenderRay18IntersectionResultC1EfRK9QVector2D'
-              'RK9QVector3DS6_S6_S6_',
-              rl, self._valueOf(relxy), self._valueOf(scenePosition),
-              self._valueOf(localPosition), self._valueOf(normal),
-              self._valueOf(sceneNormal),
-          ))
+              'RK9QVector3DS6_S6_S6_', rl, self._valueOf(relxy),
+              self._valueOf(scenePosition), self._valueOf(localPosition),
+              self._valueOf(normal), self._valueOf(sceneNormal)))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderRay.IntersectionResult) -> None:
@@ -785,10 +785,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderRay::IntersectionResult::IntersectionResult(const
       #      QSSGRenderRay::IntersectionResult &other)
       self._noteCreation(
-          QSSGRenderRay.IntersectionResult, lambda: Rituals.call(
+          QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN13QSSGRenderRay18IntersectionResultC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1017,9 +1017,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGRenderRay::RayData::RayData(const QSSGRenderRay::RayData &other)
-      self._noteCreation(QSSGRenderRay.RayData, lambda: Rituals.call(
-          'ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QSSGRenderRay.RayData, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1077,10 +1077,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<QVector3D> QSSGRenderRay::intersect(const QSSGPlane
     #      &inPlane, const QSSGRenderRay &ray)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay9intersectERK9QSSGPlaneRKS_',
-        CuteMixin._valueOf(inPlane), CuteMixin._valueOf(ray),
-    )
+        CuteMixin._valueOf(inPlane), CuteMixin._valueOf(ray))
     if address is None:
       return None
     from ..QtGui import QVector3D
@@ -1156,13 +1156,13 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #      float &v, QVector3D &normal, QSSGCullFaceMode cullMode)
     u = ctypes.c_float(u)
     v = ctypes.c_float(v)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay17triangleIntersectERKS_RK9QVector3DS4_S4_'
-        'RfS5_RS2_16QSSGCullFaceMode',
-        CuteMixin._valueOf(ray), CuteMixin._valueOf(v0),
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2), ctypes.addressof(u),
-        ctypes.addressof(v), CuteMixin._addressOf(normal), cullMode.value,
-    )
+        'RfS5_RS2_16QSSGCullFaceMode', CuteMixin._valueOf(ray),
+        CuteMixin._valueOf(v0), CuteMixin._valueOf(v1),
+        CuteMixin._valueOf(v2), ctypes.addressof(u), ctypes.addressof(v),
+        CuteMixin._addressOf(normal), cullMode.value)
     return given, u.value, v.value
 
   @staticmethod
@@ -1197,10 +1197,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  RayData QSSGRenderRay::createRayData(const QMatrix4x4
     #      &globalTransform, const QSSGRenderRay &ray)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay13createRayDataERK10QMatrix4x4RKS_',
-        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(ray),
-    )
+        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(ray))
     return QSSGRenderRay.RayData._cuteOwning(address)
 
   @staticmethod
@@ -1237,11 +1237,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  IntersectionResult QSSGRenderRay::createIntersectionResult(const
     #      RayData &data, const HitResult &hit)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay24createIntersectionResultERKNS_7RayDataER'
-        'KNS_9HitResultE',
-        CuteMixin._valueOf(data), CuteMixin._valueOf(hit),
-    )
+        'KNS_9HitResultE', CuteMixin._valueOf(data), CuteMixin._valueOf(hit))
     return QSSGRenderRay.IntersectionResult._cuteOwning(address)
 
   @staticmethod
@@ -1274,11 +1273,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  HitResult QSSGRenderRay::intersectWithAABBv2(const RayData &data,
     #      const QSSGBounds3 &bounds)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay19intersectWithAABBv2ERKNS_7RayDataERK11QS'
-        'SGBounds3',
-        CuteMixin._valueOf(data), CuteMixin._valueOf(bounds),
-    )
+        'SGBounds3', CuteMixin._valueOf(data), CuteMixin._valueOf(bounds))
     return QSSGRenderRay.HitResult._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1492,9 +1490,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderray.html#QSSGRenderRay
     """
     #  QSSGRenderRay::QSSGRenderRay()
-    self._noteCreation(QSSGRenderRay, lambda: Rituals.call(
-        'ritual_ZN13QSSGRenderRayC1Ev',
-    ))
+    self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRayC1Ev'))
 
   @overload(QVector3D, QVector3D)
   def __init__(self, inOrigin: QVector3D, inDirection: QVector3D) -> None:
@@ -1518,10 +1515,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderRay::QSSGRenderRay(const QVector3D &inOrigin, const
     #      QVector3D &inDirection)
-    self._noteCreation(QSSGRenderRay, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRayC1ERK9QVector3DS2_',
-        self._valueOf(inOrigin), self._valueOf(inDirection),
-    ))
+        self._valueOf(inOrigin), self._valueOf(inDirection)))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderRay) -> None:
@@ -1539,9 +1536,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRenderRay::QSSGRenderRay(const QSSGRenderRay &other)
-    self._noteCreation(QSSGRenderRay, lambda: Rituals.call(
-        'ritual_ZN13QSSGRenderRayC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRayC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

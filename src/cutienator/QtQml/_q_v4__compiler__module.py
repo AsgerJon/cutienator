@@ -613,10 +613,9 @@ class Module(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::Module::Module(const QString &fileName, const QString
     #      &finalUrl, bool debugMode)
-    self._noteCreation(Module, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler6ModuleC1ERK7QStringS4_b',
-        fileName, finalUrl, debugMode,
-    ))
+    self._noteCreation(Module, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler6ModuleC1ERK7QStringS4_b', fileName,
+        finalUrl, debugMode))
 
   @overload(THIS)
   def __init__(self, other: Module) -> None:
@@ -634,9 +633,9 @@ class Module(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Compiler::Module::Module(const QV4::Compiler::Module &other)
-    self._noteCreation(Module, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler6ModuleC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Module, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler6ModuleC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

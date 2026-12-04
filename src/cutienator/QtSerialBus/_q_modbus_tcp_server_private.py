@@ -191,9 +191,8 @@ class QModbusTcpServerPrivate(QModbusServerPrivate):
     https://doc.qt.io/qt-6/qmodbustcpserverprivate.html
     """
     #  QModbusTcpServerPrivate::QModbusTcpServerPrivate()
-    self._noteCreation(QModbusTcpServerPrivate, lambda: Rituals.call(
-        'ritual_ZN23QModbusTcpServerPrivateC1Ev',
-    ))
+    self._noteCreation(QModbusTcpServerPrivate, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN23QModbusTcpServerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

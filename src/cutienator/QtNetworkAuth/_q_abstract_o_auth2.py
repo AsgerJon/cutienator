@@ -169,10 +169,9 @@ class QAbstractOAuth2(QAbstractOAuth):
       The text Qt gave back.
     """
     #  QString QAbstractOAuth2::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstractOAuth22trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN15QAbstractOAuth22trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,10 +896,10 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QAbstractOAuth2::QAbstractOAuth2(QNetworkAccessManager *manager,
     #      QObject *parent)
-    self._noteCreation(QAbstractOAuth2, lambda: Rituals.call(
+    self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN15QAbstractOAuth2C1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(manager), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -921,10 +920,9 @@ class QAbstractOAuth2(QAbstractOAuth):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractOAuth2::QAbstractOAuth2(QObject *parent)
-    self._noteCreation(QAbstractOAuth2, lambda: Rituals.call(
-        'ritual_ZN15QAbstractOAuth2C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN15QAbstractOAuth2C1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractOAuth2Private)
   @overload(QAbstractOAuth2Private, QObject)
@@ -955,10 +953,10 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
     #      *parent)
-    self._noteCreation(QAbstractOAuth2, lambda: Rituals.call(
+    self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(a0), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

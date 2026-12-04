@@ -254,10 +254,10 @@ class QSvgFeUnsupported(QSvgFeFilterPrimitive):
     """
     #  QSvgFeUnsupported::QSvgFeUnsupported(QSvgNode *parent, const QString
     #      &input, const QString &result, const QSvgRectF &rect)
-    self._noteCreation(QSvgFeUnsupported, lambda: Rituals.call(
+    self._noteCreation(QSvgFeUnsupported, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN17QSvgFeUnsupportedC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF',
-        self._addressOf(parent), input, result, self._valueOf(rect),
-    ))
+        self._addressOf(parent), input, result, self._valueOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

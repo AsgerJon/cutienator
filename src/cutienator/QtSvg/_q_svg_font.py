@@ -320,9 +320,8 @@ class QSvgFont(QSvgNode):
       Passed on as it is.
     """
     #  QSvgFont::QSvgFont(qreal horizAdvX)
-    self._noteCreation(QSvgFont, lambda: Rituals.call(
-        'ritual_ZN8QSvgFontC1Ed', horizAdvX,
-    ))
+    self._noteCreation(QSvgFont, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN8QSvgFontC1Ed', horizAdvX))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

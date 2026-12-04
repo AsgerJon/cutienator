@@ -133,9 +133,8 @@ class QGeoManeuverDerived(QGeoManeuver):
     https://doc.qt.io/qt-6/qgeomaneuverderived.html#QGeoManeuverDerived
     """
     #  QGeoManeuverDerived::QGeoManeuverDerived()
-    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.call(
-        'ritual_ZN19QGeoManeuverDerivedC1Ev',
-    ))
+    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoManeuverDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoManeuverDerived) -> None:
@@ -156,9 +155,9 @@ class QGeoManeuverDerived(QGeoManeuver):
     """
     #  QGeoManeuverDerived::QGeoManeuverDerived(const QGeoManeuverDerived
     #      &other)
-    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.call(
-        'ritual_ZN19QGeoManeuverDerivedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoManeuverDerivedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

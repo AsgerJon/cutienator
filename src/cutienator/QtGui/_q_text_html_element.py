@@ -198,9 +198,8 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtexthtmlelement.html#QTextHtmlElement
     """
     #  QTextHtmlElement::QTextHtmlElement()
-    self._noteCreation(QTextHtmlElement, lambda: Rituals.call(
-        'ritual_ZN16QTextHtmlElementC1Ev',
-    ))
+    self._noteCreation(QTextHtmlElement, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextHtmlElementC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextHtmlElement) -> None:
@@ -219,9 +218,8 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextHtmlElement::QTextHtmlElement(const QTextHtmlElement &other)
-    self._noteCreation(QTextHtmlElement, lambda: Rituals.call(
-        'ritual_ZN16QTextHtmlElementC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextHtmlElement, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextHtmlElementC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

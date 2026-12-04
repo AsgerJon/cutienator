@@ -313,9 +313,8 @@ class QFramePrivate(QWidgetPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qframeprivate.html#QFramePrivate
     """
     #  QFramePrivate::QFramePrivate()
-    self._noteCreation(QFramePrivate, lambda: Rituals.call(
-        'ritual_ZN13QFramePrivateC1Ev',
-    ))
+    self._noteCreation(QFramePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QFramePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

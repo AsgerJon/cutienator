@@ -263,11 +263,10 @@ class ChangeListContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  qdesigner_internal::ChangeListContentsCommand::
     #      ChangeListContentsCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(ChangeListContentsCommand, lambda: Rituals.call(
+    self._noteCreation(ChangeListContentsCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal25ChangeListContentsCommandC1EP28QDes'
-        'ignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'ignerFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

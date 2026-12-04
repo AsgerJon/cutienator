@@ -366,9 +366,8 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
     """
     #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray()
-    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaMultiDimensionalArrayC1Ev',
-    ))
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaMultiDimensionalArray) -> None:
@@ -389,10 +388,9 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
     #      QOpcUaMultiDimensionalArray &other)
-    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QList[QVariant], QList['quint32'])
   def __init__(
@@ -424,11 +422,10 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
     #      QVariantList &valueArray, const QList<quint32> &arrayDimensions)
-    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListI8QVariantERKS0_I'
-        'jE',
-        self._valueOf(valueArray), self._valueOf(arrayDimensions),
-    ))
+        'jE', self._valueOf(valueArray), self._valueOf(arrayDimensions)))
 
   @overload(QList['quint32'])
   def __init__(self, arrayDimensions: QList['quint32']) -> None:
@@ -450,10 +447,9 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
     #      QList<quint32> &arrayDimensions)
-    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListIjE',
-        self._valueOf(arrayDimensions),
-    ))
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListIjE',
+        self._valueOf(arrayDimensions)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

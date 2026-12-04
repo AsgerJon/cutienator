@@ -162,9 +162,8 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtfontsize.html#QtFontSize
     """
     #  QtFontSize::QtFontSize()
-    self._noteCreation(QtFontSize, lambda: Rituals.call(
-        'ritual_ZN10QtFontSizeC1Ev',
-    ))
+    self._noteCreation(QtFontSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QtFontSizeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QtFontSize) -> None:
@@ -182,9 +181,8 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QtFontSize::QtFontSize(const QtFontSize &other)
-    self._noteCreation(QtFontSize, lambda: Rituals.call(
-        'ritual_ZN10QtFontSizeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtFontSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QtFontSizeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

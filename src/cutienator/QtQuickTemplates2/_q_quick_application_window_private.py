@@ -136,11 +136,10 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
     #  QQuickApplicationWindowPrivate
     #      *QQuickApplicationWindowPrivate::get(QQuickApplicationWindow
     #      *window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN30QQuickApplicationWindowPrivate3getEP23QQuickApplication'
-        'Window',
-        CuteMixin._addressOf(window),
-    )
+        'Window', CuteMixin._addressOf(window))
     return QQuickApplicationWindowPrivate._cuteAt(address)
 
   @staticmethod
@@ -173,11 +172,11 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
     """
     #  void QQuickApplicationWindowPrivate::contentData_append(
     #      QQmlListProperty<QObject> *prop, QObject *obj)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN30QQuickApplicationWindowPrivate18contentData_appendEP16Q'
-        'QmlListPropertyI7QObjectEPS1_',
-        prop, CuteMixin._addressOf(obj, 'QObject'),
-    )
+        'QmlListPropertyI7QObjectEPS1_', prop,
+        CuteMixin._addressOf(obj, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,9 +681,10 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
     https://doc.qt.io/qt-6/qquickapplicationwindowprivate.html
     """
     #  QQuickApplicationWindowPrivate::QQuickApplicationWindowPrivate()
-    self._noteCreation(QQuickApplicationWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickApplicationWindowPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickApplicationWindowPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN30QQuickApplicationWindowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

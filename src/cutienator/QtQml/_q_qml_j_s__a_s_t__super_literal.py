@@ -214,9 +214,9 @@ class SuperLiteral(QQmlJS.AST.LeftHandSideExpression):
       object.
     """
     #  QQmlJS::AST::SuperLiteral::SuperLiteral()
-    self._noteCreation(SuperLiteral, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12SuperLiteralC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(SuperLiteral, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12SuperLiteralC1Ev',
+        self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

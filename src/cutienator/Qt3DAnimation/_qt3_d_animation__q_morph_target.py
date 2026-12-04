@@ -119,10 +119,9 @@ class QMorphTarget(QObject):
     """
     #  QString Qt3DAnimation::QMorphTarget::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN13Qt3DAnimation12QMorphTarget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation12QMorphTarget2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(WAIT['Qt3DCore.QGeometry'], QStringList)
@@ -161,11 +160,11 @@ class QMorphTarget(QObject):
     #  QMorphTarget
     #      *Qt3DAnimation::QMorphTarget::fromGeometry(Qt3DCore::QGeometry
     #      *geometry, const QStringList &attributes)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation12QMorphTarget12fromGeometryEPN8Qt3DCore9Q'
-        'GeometryERK5QListI7QStringE',
-        CuteMixin._addressOf(geometry), CuteMixin._valueOf(attributes),
-    )
+        'GeometryERK5QListI7QStringE', CuteMixin._addressOf(geometry),
+        CuteMixin._valueOf(attributes))
     return QMorphTarget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,10 +314,10 @@ class QMorphTarget(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QMorphTarget::QMorphTarget(QObject *parent)
-    self._noteCreation(QMorphTarget, lambda: Rituals.call(
+    self._noteCreation(QMorphTarget, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation12QMorphTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

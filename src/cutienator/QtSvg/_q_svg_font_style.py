@@ -590,9 +590,8 @@ class QSvgFontStyle(QSvgStyleProperty):
     Qt's own words: https://doc.qt.io/qt-6/qsvgfontstyle.html#QSvgFontStyle
     """
     #  QSvgFontStyle::QSvgFontStyle()
-    self._noteCreation(QSvgFontStyle, lambda: Rituals.call(
-        'ritual_ZN13QSvgFontStyleC1Ev',
-    ))
+    self._noteCreation(QSvgFontStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgFontStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgFontStyle) -> None:
@@ -610,9 +609,8 @@ class QSvgFontStyle(QSvgStyleProperty):
       Python's own.
     """
     #  QSvgFontStyle::QSvgFontStyle(const QSvgFontStyle &other)
-    self._noteCreation(QSvgFontStyle, lambda: Rituals.call(
-        'ritual_ZN13QSvgFontStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgFontStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgFontStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

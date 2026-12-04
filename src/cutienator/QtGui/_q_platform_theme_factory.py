@@ -89,10 +89,9 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QPlatformThemeFactory::keys(const QString
     #      &platformPluginPath)
-    address = Rituals.call(
-        'ritual_ZN21QPlatformThemeFactory4keysERK7QString',
-        platformPluginPath,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformThemeFactory4keysERK7QString',
+        platformPluginPath)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -127,10 +126,9 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformTheme *QPlatformThemeFactory::create(const QString &key,
     #      const QString &platformPluginPath)
-    address = Rituals.call(
-        'ritual_ZN21QPlatformThemeFactory6createERK7QStringS2_',
-        key, platformPluginPath,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformThemeFactory6createERK7QStringS2_',
+        key, platformPluginPath)
     from . import QPlatformTheme
     return QPlatformTheme._cuteAt(address)
 
@@ -198,9 +196,8 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformthemefactory.html#QPlatformThemeFactory
     """
     #  QPlatformThemeFactory::QPlatformThemeFactory()
-    self._noteCreation(QPlatformThemeFactory, lambda: Rituals.call(
-        'ritual_ZN21QPlatformThemeFactoryC1Ev',
-    ))
+    self._noteCreation(QPlatformThemeFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformThemeFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformThemeFactory) -> None:
@@ -221,9 +218,9 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformThemeFactory::QPlatformThemeFactory(const
     #      QPlatformThemeFactory &other)
-    self._noteCreation(QPlatformThemeFactory, lambda: Rituals.call(
-        'ritual_ZN21QPlatformThemeFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformThemeFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformThemeFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

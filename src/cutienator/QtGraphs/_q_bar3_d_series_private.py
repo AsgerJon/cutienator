@@ -127,10 +127,9 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
       no object.
     """
     #  QBar3DSeriesPrivate *QBar3DSeriesPrivate::get(QBar3DSeries *item)
-    address = Rituals.call(
-        'ritual_ZN19QBar3DSeriesPrivate3getEP12QBar3DSeries',
-        CuteMixin._addressOf(item),
-    )
+    address = Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN19QBar3DSeriesPrivate3getEP12QBar3DSeries',
+        CuteMixin._addressOf(item))
     return QBar3DSeriesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -755,9 +754,8 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     https://doc.qt.io/qt-6/qbar3dseriesprivate.html#QBar3DSeriesPrivate
     """
     #  QBar3DSeriesPrivate::QBar3DSeriesPrivate()
-    self._noteCreation(QBar3DSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN19QBar3DSeriesPrivateC1Ev',
-    ))
+    self._noteCreation(QBar3DSeriesPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN19QBar3DSeriesPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

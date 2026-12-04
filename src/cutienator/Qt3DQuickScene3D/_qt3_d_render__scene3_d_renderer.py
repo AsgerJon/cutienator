@@ -833,9 +833,10 @@ class Scene3DRenderer(QObject):
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
       """
       #  Qt3DRender::Scene3DRenderer::QuickRenderer::QuickRenderer()
-      self._noteCreation(Scene3DRenderer.QuickRenderer, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev',
-      ))
+      self._noteCreation(
+          Scene3DRenderer.QuickRenderer, lambda: Rituals.callFrom(
+              'Qt3DQuickScene3D',
+              'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

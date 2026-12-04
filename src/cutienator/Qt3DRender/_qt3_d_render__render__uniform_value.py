@@ -150,11 +150,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     """
     #  UniformValue Qt3DRender::Render::UniformValue::fromVariant(const
     #      QVariant &variant)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValue11fromVariantERK8QVarian'
-        't',
-        CuteMixin._valueOf(variant),
-    )
+        't', CuteMixin._valueOf(variant))
     return UniformValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,9 +465,8 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-uniformvalue.html#UniformValue
     """
     #  Qt3DRender::Render::UniformValue::UniformValue()
-    self._noteCreation(UniformValue, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12UniformValueC1Ev',
-    ))
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12UniformValueC1Ev'))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -487,9 +485,8 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(int i)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12UniformValueC1Ei', i,
-    ))
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12UniformValueC1Ei', i))
 
   @overload(float)
   def __init__(self, f: float) -> None:
@@ -508,9 +505,8 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(float f)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12UniformValueC1Ef', f,
-    ))
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12UniformValueC1Ef', f))
 
   @overload(bool)
   def __init__(self, b: bool) -> None:
@@ -529,9 +525,8 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(bool b)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12UniformValueC1Eb', b,
-    ))
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12UniformValueC1Eb', b))
 
   @overload(QVector2D)
   def __init__(self, vec2: QVector2D) -> None:
@@ -551,10 +546,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(const QVector2D &vec2)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1ERK9QVector2D',
-        self._valueOf(vec2),
-    ))
+        self._valueOf(vec2)))
 
   @overload(QVector3D)
   def __init__(self, vec3: QVector3D) -> None:
@@ -574,10 +569,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(const Vector3D &vec3)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1ERK9QVector3D',
-        self._valueOf(vec3),
-    ))
+        self._valueOf(vec3)))
 
   @overload(QVector4D)
   def __init__(self, vec4: QVector4D) -> None:
@@ -597,10 +592,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(const Vector4D &vec4)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1ERK9QVector4D',
-        self._valueOf(vec4),
-    ))
+        self._valueOf(vec4)))
 
   @overload(QMatrix4x4)
   def __init__(self, mat44: QMatrix4x4) -> None:
@@ -621,10 +616,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(const QMatrix4x4
     #      &mat44)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1ERK10QMatrix4x4',
-        self._valueOf(mat44),
-    ))
+        self._valueOf(mat44)))
 
   @overload(int, ValueType)
   def __init__(self, byteSize: int, valueType: ValueType) -> None:
@@ -647,10 +642,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(int byteSize, ValueType
     #      valueType)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1EiNS1_9ValueTypeE',
-        byteSize, valueType.value,
-    ))
+        byteSize, valueType.value))
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def __init__(self, id: Qt3DCore.QNodeId) -> None:
@@ -670,10 +665,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(Qt3DCore::QNodeId id)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12UniformValueC1EN8Qt3DCore7QNodeIdE',
-        self._valueOf(id),
-    ))
+        self._valueOf(id)))
 
   @overload(THIS)
   def __init__(self, other: UniformValue) -> None:
@@ -695,10 +690,9 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::UniformValue::UniformValue(const
     #      Qt3DRender::Render::UniformValue &other)
-    self._noteCreation(UniformValue, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12UniformValueC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(UniformValue, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12UniformValueC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

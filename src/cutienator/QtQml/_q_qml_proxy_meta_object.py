@@ -313,9 +313,9 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       https://doc.qt.io/qt-6/qqmlproxymetaobject-proxydata.html#ProxyData
       """
       #  QQmlProxyMetaObject::ProxyData::ProxyData()
-      self._noteCreation(QQmlProxyMetaObject.ProxyData, lambda: Rituals.call(
-          'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1Ev',
-      ))
+      self._noteCreation(
+          QQmlProxyMetaObject.ProxyData, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlProxyMetaObject.ProxyData) -> None:
@@ -337,10 +337,10 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       """
       #  QQmlProxyMetaObject::ProxyData::ProxyData(const
       #      QQmlProxyMetaObject::ProxyData &other)
-      self._noteCreation(QQmlProxyMetaObject.ProxyData, lambda: Rituals.call(
-          'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlProxyMetaObject.ProxyData, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,9 +395,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       Passed on as it is.
     """
     #  int QQmlProxyMetaObject::extensionObjectId(int id)
-    return Rituals.call(
-        'ritual_ZN19QQmlProxyMetaObject17extensionObjectIdEi', id,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlProxyMetaObject17extensionObjectIdEi', id)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,9 +582,9 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     """
     #  QQmlProxyMetaObject::QQmlProxyMetaObject(const QQmlProxyMetaObject
     #      &other)
-    self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.call(
-        'ritual_ZN19QQmlProxyMetaObjectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlProxyMetaObjectC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QObject, int)
   @overload(QObject, NoneType)
@@ -614,10 +613,10 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     """
     #  QQmlProxyMetaObject::QQmlProxyMetaObject(QObject *a0, const
     #      QList<ProxyData> *a1)
-    self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.call(
+    self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlProxyMetaObjectC1EP7QObjectPK5QListINS_9ProxyDataEE',
-        self._addressOf(obj, 'QObject'), mList,
-    ))
+        self._addressOf(obj, 'QObject'), mList))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

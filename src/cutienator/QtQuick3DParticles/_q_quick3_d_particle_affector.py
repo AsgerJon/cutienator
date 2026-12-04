@@ -161,10 +161,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  QString QQuick3DParticleAffector::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,11 +376,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  qsizetype QQuick3DParticleAffector::particleCount(
     #      QQmlListProperty<QQuick3DParticle> *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector13particleCountEP16QQmlListProp'
-        'ertyI16QQuick3DParticleE',
-        list,
-    )
+        'ertyI16QQuick3DParticleE', list)
 
   @overload(int)
   def particle(self, index: int) -> Optional[QQuick3DParticle]:
@@ -444,11 +443,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  QQuick3DParticle *QQuick3DParticleAffector::particle(
     #      QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector8particleEP16QQmlListPropertyI1'
-        '6QQuick3DParticleEx',
-        list, i,
-    )
+        '6QQuick3DParticleEx', list, i)
     from . import QQuick3DParticle
     return QQuick3DParticle._cuteAt(address)
 
@@ -600,10 +598,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  QQuick3DParticleAffector::QQuick3DParticleAffector(QQuick3DNode
     #      *parent)
-    self._noteCreation(QQuick3DParticleAffector, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleAffector, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffectorC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,11 +677,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  void QQuick3DParticleAffector::appendParticle(
     #      QQmlListProperty<QQuick3DParticle> *a0, QQuick3DParticle *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector14appendParticleEP16QQmlListPro'
-        'pertyI16QQuick3DParticleEPS1_',
-        list, CuteMixin._addressOf(p),
-    )
+        'pertyI16QQuick3DParticleEPS1_', list, CuteMixin._addressOf(p))
 
   @overload()
   def clearParticles(self) -> None:
@@ -719,11 +716,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  void QQuick3DParticleAffector::clearParticles(
     #      QQmlListProperty<QQuick3DParticle> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector14clearParticlesEP16QQmlListPro'
-        'pertyI16QQuick3DParticleE',
-        list,
-    )
+        'pertyI16QQuick3DParticleE', list)
 
   @overload(int, QQuick3DParticle)
   @overload(int, NoneType)
@@ -793,11 +789,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  void QQuick3DParticleAffector::replaceParticle(
     #      QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1,
     #      QQuick3DParticle *a2)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector15replaceParticleEP16QQmlListPr'
-        'opertyI16QQuick3DParticleExPS1_',
-        list, i, CuteMixin._addressOf(p),
-    )
+        'opertyI16QQuick3DParticleExPS1_', list, i, CuteMixin._addressOf(p))
 
   @overload()
   def removeLastParticle(self) -> None:
@@ -833,11 +828,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     """
     #  void QQuick3DParticleAffector::removeLastParticle(
     #      QQmlListProperty<QQuick3DParticle> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector18removeLastParticleEP16QQmlLis'
-        'tPropertyI16QQuick3DParticleE',
-        list,
-    )
+        'tPropertyI16QQuick3DParticleE', list)
 
   def update(self) -> None:
     """

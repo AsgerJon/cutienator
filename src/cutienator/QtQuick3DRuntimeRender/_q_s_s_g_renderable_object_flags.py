@@ -917,9 +917,9 @@ class QSSGRenderableObjectFlags(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderableobjectflags.html
     """
     #  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags()
-    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.call(
-        'ritual_ZN25QSSGRenderableObjectFlagsC1Ev',
-    ))
+    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRenderableObjectFlagsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderableObjectFlags) -> None:
@@ -940,9 +940,9 @@ class QSSGRenderableObjectFlags(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags(const
     #      QSSGRenderableObjectFlags &other)
-    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.call(
-        'ritual_ZN25QSSGRenderableObjectFlagsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRenderableObjectFlagsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

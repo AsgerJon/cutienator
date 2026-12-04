@@ -135,10 +135,9 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
     """
     #  QString QQuickSpriteGoalAffector::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickSpriteGoalAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN24QQuickSpriteGoalAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,10 +470,10 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSpriteGoalAffector::QQuickSpriteGoalAffector(QQuickItem *parent)
-    self._noteCreation(QQuickSpriteGoalAffector, lambda: Rituals.call(
+    self._noteCreation(QQuickSpriteGoalAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN24QQuickSpriteGoalAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

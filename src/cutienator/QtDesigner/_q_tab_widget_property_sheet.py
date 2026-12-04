@@ -360,9 +360,9 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
       """
       #  QTabWidgetPropertySheet::PageData::PageData()
       self._noteCreation(
-          QTabWidgetPropertySheet.PageData, lambda: Rituals.call(
-              'ritual_ZN23QTabWidgetPropertySheet8PageDataC1Ev',
-          ))
+          QTabWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
+              'QtDesigner',
+              'ritual_ZN23QTabWidgetPropertySheet8PageDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTabWidgetPropertySheet.PageData) -> None:
@@ -385,10 +385,10 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
       #  QTabWidgetPropertySheet::PageData::PageData(const
       #      QTabWidgetPropertySheet::PageData &other)
       self._noteCreation(
-          QTabWidgetPropertySheet.PageData, lambda: Rituals.call(
+          QTabWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN23QTabWidgetPropertySheet8PageDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,10 +432,10 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  bool QTabWidgetPropertySheet::checkProperty(const QString
     #      &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheet13checkPropertyERK7QString',
-        propertyName,
-    )
+        propertyName)
 
   @staticmethod
   @overload(str)
@@ -464,11 +464,10 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     #  TabWidgetProperty
     #      QTabWidgetPropertySheet::tabWidgetPropertyFromName(const QString
     #      &name)
-    return QTabWidgetPropertySheet.TabWidgetProperty(Rituals.call(
+    return QTabWidgetPropertySheet.TabWidgetProperty(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheet25tabWidgetPropertyFromNameERK7Q'
-        'String',
-        name,
-    ))
+        'String', name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,10 +649,10 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  QTabWidgetPropertySheet::QTabWidgetPropertySheet(QTabWidget *object,
     #      QObject *parent)
-    self._noteCreation(QTabWidgetPropertySheet, lambda: Rituals.call(
+    self._noteCreation(QTabWidgetPropertySheet, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheetC1EP10QTabWidgetP7QObject',
-        self._addressOf(object), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(object), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

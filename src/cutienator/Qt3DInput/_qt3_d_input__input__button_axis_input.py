@@ -397,9 +397,8 @@ class ButtonAxisInput(Qt3DInput.Input.AbstractAxisInput):
     https://doc.qt.io/qt-6/qt3dinput-input-buttonaxisinput.html
     """
     #  Qt3DInput::Input::ButtonAxisInput::ButtonAxisInput()
-    self._noteCreation(ButtonAxisInput, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input15ButtonAxisInputC1Ev',
-    ))
+    self._noteCreation(ButtonAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15ButtonAxisInputC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -164,9 +164,8 @@ class Property(QV4.CompiledData.Property):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-property.html#Property
     """
     #  QmlIR::Property::Property()
-    self._noteCreation(Property, lambda: Rituals.call(
-        'ritual_ZN5QmlIR8PropertyC1Ev',
-    ))
+    self._noteCreation(Property, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR8PropertyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Property) -> None:
@@ -184,9 +183,8 @@ class Property(QV4.CompiledData.Property):
       Python's own.
     """
     #  QmlIR::Property::Property(const QmlIR::Property &other)
-    self._noteCreation(Property, lambda: Rituals.call(
-        'ritual_ZN5QmlIR8PropertyC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Property, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR8PropertyC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

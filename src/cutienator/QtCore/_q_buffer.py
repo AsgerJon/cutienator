@@ -125,10 +125,9 @@ class QBuffer(QIODevice):
       The text Qt gave back.
     """
     #  QString QBuffer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QBuffer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QBuffer2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,9 +333,9 @@ class QBuffer(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBuffer::QBuffer(QObject *parent)
-    self._noteCreation(QBuffer, lambda: Rituals.call(
-        'ritual_ZN7QBufferC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBuffer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QBufferC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QByteArray)
   @overload(QByteArray, QObject)
@@ -366,10 +365,9 @@ class QBuffer(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBuffer::QBuffer(QByteArray *buf, QObject *parent)
-    self._noteCreation(QBuffer, lambda: Rituals.call(
-        'ritual_ZN7QBufferC1EP10QByteArrayP7QObject',
-        self._addressOf(buf), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBuffer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QBufferC1EP10QByteArrayP7QObject',
+        self._addressOf(buf), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

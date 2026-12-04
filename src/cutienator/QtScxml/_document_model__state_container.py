@@ -185,9 +185,8 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/documentmodel-statecontainer.html#StateContainer
     """
     #  DocumentModel::StateContainer::StateContainer()
-    self._noteCreation(StateContainer, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel14StateContainerC1Ev',
-    ))
+    self._noteCreation(StateContainer, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel14StateContainerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

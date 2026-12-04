@@ -196,10 +196,9 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     """
     #  QString QDBusConnectionInterface::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QDBusConnectionInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN24QDBusConnectionInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def staticInterfaceName() -> Optional[str]:
@@ -216,9 +215,9 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QDBusConnectionInterface::staticInterfaceName()
-    chars = Rituals.call(
-        'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtDBus',
+        'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,10 +313,10 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     """
     #  QDBusConnectionInterface::QDBusConnectionInterface(const
     #      QDBusConnection &connection, QObject *parent)
-    self._noteCreation(QDBusConnectionInterface, lambda: Rituals.call(
+    self._noteCreation(QDBusConnectionInterface, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN24QDBusConnectionInterfaceC1ERK15QDBusConnectionP7QObject',
-        self._valueOf(connection), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(connection), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,7 +685,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
       got = Rituals.takeText(value.value)
       #  The QString the ritual made for Python is removed; 10 is
       #  QMetaType's number of QString.
-      Rituals.call('ritual_cute_value_free', value.value, 10)
+      Rituals.callFrom('QtDBus', 'ritual_cute_value_free', value.value, 10)
     return QDBusReply(got, reply)
 
   @overload(str)

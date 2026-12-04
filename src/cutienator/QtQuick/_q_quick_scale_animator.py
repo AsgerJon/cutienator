@@ -118,10 +118,9 @@ class QQuickScaleAnimator(QQuickAnimator):
       The text Qt gave back.
     """
     #  QString QQuickScaleAnimator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickScaleAnimator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickScaleAnimator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,10 +250,9 @@ class QQuickScaleAnimator(QQuickAnimator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScaleAnimator::QQuickScaleAnimator(QObject *parent)
-    self._noteCreation(QQuickScaleAnimator, lambda: Rituals.call(
-        'ritual_ZN19QQuickScaleAnimatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickScaleAnimator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickScaleAnimatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -292,11 +292,10 @@ class VariableDeclarationList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::VariableDeclarationList::VariableDeclarationList(
     #      PatternElement *decl)
-    self._noteCreation(VariableDeclarationList, lambda: Rituals.call(
+    self._noteCreation(VariableDeclarationList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST23VariableDeclarationListC1EPNS0_14PatternElem'
-        'entE',
-        self._addressOf(pool), self._addressOf(decl),
-    ))
+        'entE', self._addressOf(pool), self._addressOf(decl)))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.PatternElement'],
@@ -342,12 +341,11 @@ class VariableDeclarationList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::VariableDeclarationList::VariableDeclarationList(
     #      VariableDeclarationList *previous, PatternElement *decl)
-    self._noteCreation(VariableDeclarationList, lambda: Rituals.call(
+    self._noteCreation(VariableDeclarationList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST23VariableDeclarationListC1EPS1_PNS0_14Pattern'
-        'ElementE',
-        self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(decl),
-    ))
+        'ElementE', self._addressOf(pool), self._addressOf(previous),
+        self._addressOf(decl)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

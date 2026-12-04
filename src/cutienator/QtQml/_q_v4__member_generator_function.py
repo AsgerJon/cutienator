@@ -102,11 +102,10 @@ class MemberGeneratorFunction(QV4.MemberFunction):
     #  Heap::InternalClass
     #      *QV4::MemberGeneratorFunction::defaultInternalClass(QV4::
     #      EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV423MemberGeneratorFunction20defaultInternalClassEPNS_1'
-        '0EngineBaseE',
-        CuteMixin._addressOf(e),
-    )
+        '0EngineBaseE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -98,10 +98,9 @@ class QModbusResponse(QModbusPdu):
       Python's own.
     """
     #  int QModbusResponse::minimumDataSize(const QModbusResponse &pdu)
-    return Rituals.call(
-        'ritual_ZN15QModbusResponse15minimumDataSizeERKS_',
-        CuteMixin._valueOf(pdu),
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusResponse15minimumDataSizeERKS_',
+        CuteMixin._valueOf(pdu))
 
   @staticmethod
   @overload(THIS)
@@ -121,10 +120,9 @@ class QModbusResponse(QModbusPdu):
       Python's own.
     """
     #  int QModbusResponse::calculateDataSize(const QModbusResponse &pdu)
-    return Rituals.call(
-        'ritual_ZN15QModbusResponse17calculateDataSizeERKS_',
-        CuteMixin._valueOf(pdu),
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusResponse17calculateDataSizeERKS_',
+        CuteMixin._valueOf(pdu))
 
   @staticmethod
   @overload(QModbusPdu.FunctionCode, int)
@@ -153,11 +151,10 @@ class QModbusResponse(QModbusPdu):
     """
     #  void QModbusResponse::registerDataSizeCalculator(FunctionCode fc,
     #      CalcFuncPtr func)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN15QModbusResponse26registerDataSizeCalculatorEN10QModbusP'
-        'du12FunctionCodeEPFiRKS_E',
-        fc.value, func,
-    )
+        'du12FunctionCodeEPFiRKS_E', fc.value, func)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,9 +230,8 @@ class QModbusResponse(QModbusPdu):
     https://doc.qt.io/qt-6/qmodbusresponse.html#QModbusResponse
     """
     #  QModbusResponse::QModbusResponse()
-    self._noteCreation(QModbusResponse, lambda: Rituals.call(
-        'ritual_ZN15QModbusResponseC1Ev',
-    ))
+    self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusResponseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QModbusResponse) -> None:
@@ -254,9 +250,9 @@ class QModbusResponse(QModbusPdu):
       Python's own.
     """
     #  QModbusResponse::QModbusResponse(const QModbusResponse &other)
-    self._noteCreation(QModbusResponse, lambda: Rituals.call(
-        'ritual_ZN15QModbusResponseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
@@ -275,9 +271,9 @@ class QModbusResponse(QModbusPdu):
       own.
     """
     #  QModbusResponse::QModbusResponse(const QModbusPdu &pdu)
-    self._noteCreation(QModbusResponse, lambda: Rituals.call(
-        'ritual_ZN15QModbusResponseC1ERK10QModbusPdu', self._valueOf(pdu),
-    ))
+    self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERK10QModbusPdu',
+        self._valueOf(pdu)))
 
   @overload(QModbusPdu.FunctionCode)
   @overload(QModbusPdu.FunctionCode, QByteArray)
@@ -309,11 +305,10 @@ class QModbusResponse(QModbusPdu):
     if newData is None:
       from ..QtCore import QByteArray
       newData = QByteArray()
-    self._noteCreation(QModbusResponse, lambda: Rituals.call(
+    self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN15QModbusResponseC1EN10QModbusPdu12FunctionCodeERK10QByte'
-        'Array',
-        code.value, self._valueOf(newData),
-    ))
+        'Array', code.value, self._valueOf(newData)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

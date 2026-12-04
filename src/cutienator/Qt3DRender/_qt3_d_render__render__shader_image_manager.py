@@ -97,9 +97,9 @@ class ShaderImageManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-shaderimagemanager.html
     """
     #  Qt3DRender::Render::ShaderImageManager::ShaderImageManager()
-    self._noteCreation(ShaderImageManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render18ShaderImageManagerC1Ev',
-    ))
+    self._noteCreation(ShaderImageManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render18ShaderImageManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

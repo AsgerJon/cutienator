@@ -125,10 +125,9 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QWaylandXdgShell::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QWaylandXdgShell2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandXdgShell2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -145,7 +144,8 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandXdgShell::interface()
-    return Rituals.call('ritual_ZN16QWaylandXdgShell9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandXdgShell9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -162,7 +162,9 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandXdgShell::interfaceName()
-    address = Rituals.call('ritual_ZN16QWaylandXdgShell13interfaceNameEv')
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN16QWaylandXdgShell13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -249,9 +251,8 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandxdgshell.html#QWaylandXdgShell
     """
     #  QWaylandXdgShell::QWaylandXdgShell()
-    self._noteCreation(QWaylandXdgShell, lambda: Rituals.call(
-        'ritual_ZN16QWaylandXdgShellC1Ev',
-    ))
+    self._noteCreation(QWaylandXdgShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandXdgShellC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -272,10 +273,10 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QWaylandXdgShell::QWaylandXdgShell(QWaylandCompositor *compositor)
-    self._noteCreation(QWaylandXdgShell, lambda: Rituals.call(
+    self._noteCreation(QWaylandXdgShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN16QWaylandXdgShellC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,10 +121,10 @@ class QAnimationClip(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  QString Qt3DAnimation::QAnimationClip::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QAnimationClip2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,10 +265,10 @@ class QAnimationClip(Qt3DAnimation.QAbstractAnimationClip):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QAnimationClip::QAnimationClip(Qt3DCore::QNode *parent)
-    self._noteCreation(QAnimationClip, lambda: Rituals.call(
+    self._noteCreation(QAnimationClip, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QAnimationClipC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QAnimationClipPrivate'])
   @overload(WAIT['Qt3DAnimation.QAnimationClipPrivate'], Qt3DCore.QNode)
@@ -299,11 +299,11 @@ class QAnimationClip(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  Qt3DAnimation::QAnimationClip::QAnimationClip(QAnimationClipPrivate
     #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAnimationClip, lambda: Rituals.call(
+    self._noteCreation(QAnimationClip, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QAnimationClipC1ERNS_21QAnimationClipPri'
-        'vateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'vateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

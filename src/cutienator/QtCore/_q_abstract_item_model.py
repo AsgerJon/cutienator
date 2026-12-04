@@ -180,10 +180,9 @@ class QAbstractItemModel(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractItemModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QAbstractItemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractItemModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QVariant, QVariant)
@@ -215,10 +214,10 @@ class QAbstractItemModel(QObject):
     """
     #  Qt::weak_ordering QAbstractItemModel::compareData(const QVariant
     #      &left, const QVariant &right)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_',
-        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-    )
+        CuteMixin._valueOf(left), CuteMixin._valueOf(right))
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
@@ -259,12 +258,11 @@ class QAbstractItemModel(QObject):
     """
     #  Qt::weak_ordering QAbstractItemModel::compareData(const QVariant
     #      &left, const QVariant &right, const QCollator &collator)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_RK9QColla'
-        'tor',
-        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-        CuteMixin._valueOf(collator),
-    )
+        'tor', CuteMixin._valueOf(left), CuteMixin._valueOf(right),
+        CuteMixin._valueOf(collator))
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
@@ -306,12 +304,11 @@ class QAbstractItemModel(QObject):
     """
     #  Qt::weak_ordering QAbstractItemModel::compareDataImpl(const QVariant
     #      &left, const QVariant &right, const QCollator *collator)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractItemModel15compareDataImplERK8QVariantS2_PK9QC'
-        'ollator',
-        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-        CuteMixin._addressOf(collator),
-    )
+        'ollator', CuteMixin._valueOf(left), CuteMixin._valueOf(right),
+        CuteMixin._addressOf(collator))
     return Qt.weak_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1610,10 +1607,9 @@ class QAbstractItemModel(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractItemModel::QAbstractItemModel(QObject *parent)
-    self._noteCreation(QAbstractItemModel, lambda: Rituals.call(
-        'ritual_ZN18QAbstractItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractItemModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModelPrivate)
   @overload(QAbstractItemModelPrivate, QObject)
@@ -1644,11 +1640,10 @@ class QAbstractItemModel(QObject):
     """
     #  QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QAbstractItemModel, lambda: Rituals.call(
+    self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

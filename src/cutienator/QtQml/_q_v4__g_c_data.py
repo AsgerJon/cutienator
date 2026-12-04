@@ -120,9 +120,8 @@ class GCData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-gcdata.html#GCData
     """
     #  QV4::GCData::GCData()
-    self._noteCreation(GCData, lambda: Rituals.call(
-        'ritual_ZN3QV46GCDataC1Ev',
-    ))
+    self._noteCreation(GCData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46GCDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GCData) -> None:
@@ -140,9 +139,8 @@ class GCData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::GCData::GCData(const QV4::GCData &other)
-    self._noteCreation(GCData, lambda: Rituals.call(
-        'ritual_ZN3QV46GCDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(GCData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46GCDataC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

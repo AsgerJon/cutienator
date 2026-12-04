@@ -222,10 +222,9 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     """
     #  QString QQuick3DDefaultMaterial::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuick3DDefaultMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN23QQuick3DDefaultMaterial2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2405,10 +2404,10 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     """
     #  QQuick3DDefaultMaterial::QQuick3DDefaultMaterial(QQuick3DObject
     #      *parent)
-    self._noteCreation(QQuick3DDefaultMaterial, lambda: Rituals.call(
+    self._noteCreation(QQuick3DDefaultMaterial, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DDefaultMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

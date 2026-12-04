@@ -151,9 +151,8 @@ class QFontEngineData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfontenginedata.html#QFontEngineData
     """
     #  QFontEngineData::QFontEngineData()
-    self._noteCreation(QFontEngineData, lambda: Rituals.call(
-        'ritual_ZN15QFontEngineDataC1Ev',
-    ))
+    self._noteCreation(QFontEngineData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QFontEngineDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

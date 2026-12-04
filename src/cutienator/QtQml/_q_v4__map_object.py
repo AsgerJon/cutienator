@@ -95,10 +95,10 @@ class MapObject(QV4.Object):
       no object.
     """
     #  QV4::Object *QV4::MapObject::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV49MapObject16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -118,10 +118,9 @@ class MapObject(QV4.Object):
       object.
     """
     #  void QV4::MapObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
-        'ritual_ZN3QV49MapObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49MapObject14virtualDestroyEPNS_4Heap4BaseE',
+        CuteMixin._addressOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

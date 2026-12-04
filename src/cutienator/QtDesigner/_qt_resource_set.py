@@ -187,9 +187,8 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtresourceset.html#QtResourceSet
     """
     #  QtResourceSet::QtResourceSet()
-    self._noteCreation(QtResourceSet, lambda: Rituals.call(
-        'ritual_ZN13QtResourceSetC1Ev',
-    ))
+    self._noteCreation(QtResourceSet, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13QtResourceSetC1Ev'))
 
   @overload(QtResourceModel)
   @overload(NoneType)
@@ -209,10 +208,9 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QtResourceSet::QtResourceSet(QtResourceModel *model)
-    self._noteCreation(QtResourceSet, lambda: Rituals.call(
-        'ritual_ZN13QtResourceSetC1EP15QtResourceModel',
-        self._addressOf(model),
-    ))
+    self._noteCreation(QtResourceSet, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13QtResourceSetC1EP15QtResourceModel',
+        self._addressOf(model)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

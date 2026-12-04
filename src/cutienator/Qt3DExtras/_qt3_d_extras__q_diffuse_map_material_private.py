@@ -943,9 +943,9 @@ class QDiffuseMapMaterialPrivate(Qt3DRender.QMaterialPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qdiffusemapmaterialprivate.html
     """
     #  Qt3DExtras::QDiffuseMapMaterialPrivate::QDiffuseMapMaterialPrivate()
-    self._noteCreation(QDiffuseMapMaterialPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras26QDiffuseMapMaterialPrivateC1Ev',
-    ))
+    self._noteCreation(QDiffuseMapMaterialPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras',
+        'ritual_ZN10Qt3DExtras26QDiffuseMapMaterialPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

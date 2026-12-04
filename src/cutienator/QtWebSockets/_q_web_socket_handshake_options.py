@@ -205,10 +205,9 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QWebSocketHandshakeOptions &lhs, const
     #      QWebSocketHandshakeOptions &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK26QWebSocketHandshakeOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZeqRK26QWebSocketHandshakeOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -237,10 +236,9 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QWebSocketHandshakeOptions &lhs, const
     #      QWebSocketHandshakeOptions &rhs)
-    return Rituals.call(
-        'ritual_ZneRK26QWebSocketHandshakeOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZneRK26QWebSocketHandshakeOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -266,9 +264,8 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebsockethandshakeoptions.html
     """
     #  QWebSocketHandshakeOptions::QWebSocketHandshakeOptions()
-    self._noteCreation(QWebSocketHandshakeOptions, lambda: Rituals.call(
-        'ritual_ZN26QWebSocketHandshakeOptionsC1Ev',
-    ))
+    self._noteCreation(QWebSocketHandshakeOptions, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN26QWebSocketHandshakeOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebSocketHandshakeOptions) -> None:
@@ -289,9 +286,9 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QWebSocketHandshakeOptions::QWebSocketHandshakeOptions(const
     #      QWebSocketHandshakeOptions &other)
-    self._noteCreation(QWebSocketHandshakeOptions, lambda: Rituals.call(
-        'ritual_ZN26QWebSocketHandshakeOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebSocketHandshakeOptions, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN26QWebSocketHandshakeOptionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

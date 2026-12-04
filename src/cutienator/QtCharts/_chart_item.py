@@ -139,10 +139,9 @@ class ChartItem(ChartElement):
       The text Qt gave back.
     """
     #  QString ChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9ChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9ChartItem2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

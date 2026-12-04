@@ -420,9 +420,9 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlTreeRow::QQmlTreeRow(QQmlTreeRow *parentItem)
-    self._noteCreation(QQmlTreeRow, lambda: Rituals.call(
-        'ritual_ZN11QQmlTreeRowC1EPS_', self._addressOf(parentItem),
-    ))
+    self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
+        'QtLabsQmlModels', 'ritual_ZN11QQmlTreeRowC1EPS_',
+        self._addressOf(parentItem)))
 
   @overload(QVariant)
   @overload(QVariant, THIS)
@@ -451,10 +451,9 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTreeRow::QQmlTreeRow(const QVariant &data, QQmlTreeRow
     #      *parentItem)
-    self._noteCreation(QQmlTreeRow, lambda: Rituals.call(
-        'ritual_ZN11QQmlTreeRowC1ERK8QVariantPS_',
-        self._valueOf(data), self._addressOf(parentItem),
-    ))
+    self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
+        'QtLabsQmlModels', 'ritual_ZN11QQmlTreeRowC1ERK8QVariantPS_',
+        self._valueOf(data), self._addressOf(parentItem)))
 
   @overload(QMap[str, QVariant])
   @overload(QMap[str, QVariant], THIS)
@@ -485,10 +484,10 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTreeRow::QQmlTreeRow(const QVariantMap &data, QQmlTreeRow
     #      *parentItem)
-    self._noteCreation(QQmlTreeRow, lambda: Rituals.call(
+    self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
+        'QtLabsQmlModels',
         'ritual_ZN11QQmlTreeRowC1ERK4QMapI7QString8QVariantEPS_',
-        self._valueOf(data), self._addressOf(parentItem),
-    ))
+        self._valueOf(data), self._addressOf(parentItem)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -292,9 +292,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstackviewarg.html#QQuickStackViewArg
     """
     #  QQuickStackViewArg::QQuickStackViewArg()
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
-        'ritual_ZN18QQuickStackViewArgC1Ev',
-    ))
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1Ev'))
 
   @overload(QQuickItem)
   @overload(NoneType)
@@ -315,10 +314,9 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQuickStackViewArg::QQuickStackViewArg(QQuickItem *item)
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
-        'ritual_ZN18QQuickStackViewArgC1EP10QQuickItem',
-        self._addressOf(item),
-    ))
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1EP10QQuickItem',
+        self._addressOf(item)))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -337,9 +335,9 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QQuickStackViewArg::QQuickStackViewArg(const QUrl &url)
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
-        'ritual_ZN18QQuickStackViewArgC1ERK4QUrl', self._valueOf(url),
-    ))
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1ERK4QUrl',
+        self._valueOf(url)))
 
   @overload(QQmlComponent)
   def __init__(self, component: Optional[QQmlComponent]) -> None:
@@ -359,10 +357,10 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQuickStackViewArg::QQuickStackViewArg(QQmlComponent *component)
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN18QQuickStackViewArgC1EP13QQmlComponent',
-        self._addressOf(component),
-    ))
+        self._addressOf(component)))
 
   @overload(QMap[str, QVariant])
   def __init__(self, properties: QMap[str, QVariant]) -> None:
@@ -383,10 +381,10 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
       a value does not fit.
     """
     #  QQuickStackViewArg::QQuickStackViewArg(const QVariantMap &properties)
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN18QQuickStackViewArgC1ERK4QMapI7QString8QVariantE',
-        self._valueOf(properties),
-    ))
+        self._valueOf(properties)))
 
   @overload(THIS)
   def __init__(self, other: QQuickStackViewArg) -> None:
@@ -407,9 +405,9 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStackViewArg::QQuickStackViewArg(const QQuickStackViewArg
     #      &other)
-    self._noteCreation(QQuickStackViewArg, lambda: Rituals.call(
-        'ritual_ZN18QQuickStackViewArgC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

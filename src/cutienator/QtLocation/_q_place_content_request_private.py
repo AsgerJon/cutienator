@@ -284,9 +284,8 @@ class QPlaceContentRequestPrivate(QSharedData):
     https://doc.qt.io/qt-6/qplacecontentrequestprivate.html
     """
     #  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate()
-    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN27QPlaceContentRequestPrivateC1Ev',
-    ))
+    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN27QPlaceContentRequestPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContentRequestPrivate) -> None:
@@ -307,10 +306,9 @@ class QPlaceContentRequestPrivate(QSharedData):
     """
     #  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate(const
     #      QPlaceContentRequestPrivate &other)
-    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN27QPlaceContentRequestPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN27QPlaceContentRequestPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

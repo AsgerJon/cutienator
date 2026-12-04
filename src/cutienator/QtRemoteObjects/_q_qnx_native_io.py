@@ -126,10 +126,9 @@ class QQnxNativeIo(QIODevice):
       The text Qt gave back.
     """
     #  QString QQnxNativeIo::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQnxNativeIo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN12QQnxNativeIo2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,10 +298,9 @@ class QQnxNativeIo(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQnxNativeIo::QQnxNativeIo(QObject *parent)
-    self._noteCreation(QQnxNativeIo, lambda: Rituals.call(
-        'ritual_ZN12QQnxNativeIoC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQnxNativeIo, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN12QQnxNativeIoC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

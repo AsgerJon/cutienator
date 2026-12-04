@@ -112,11 +112,11 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #      *unicodeRange, quint32 *codePageRange)
     unicodeRange = ctypes.c_uint()
     codePageRange = ctypes.c_uint()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase30writingSystemsFromTrueTypeBitsEP'
-        'jS0_',
-        ctypes.addressof(unicodeRange), ctypes.addressof(codePageRange),
-    )
+        'jS0_', ctypes.addressof(unicodeRange),
+        ctypes.addressof(codePageRange))
     from . import QSupportedWritingSystems
     given = QSupportedWritingSystems._cuteOwning(address)
     return given, unicodeRange.value, codePageRange.value
@@ -151,10 +151,10 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QSupportedWritingSystems
     #      QPlatformFontDatabase::writingSystemsFromOS2Table(const char
     #      *os2Table, size_t length)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase26writingSystemsFromOS2TableEPKcm',
-        os2Table, len(os2Table),
-    )
+        os2Table, len(os2Table))
     from . import QSupportedWritingSystems
     return QSupportedWritingSystems._cuteOwning(address)
 
@@ -243,14 +243,13 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #      bool colorFont, const QSupportedWritingSystems &writingSystems,
     #      void *handle)
     handle = CuteMixin._memoryOf(handle, None, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase12registerFontERK7QStringS2_S2_N5Q'
         'Font6WeightENS3_5StyleENS3_7StretchEbbibbRK24QSupportedWritingSyst'
-        'emsPv',
-        familyname, stylename, foundryname, weight.value, style.value,
-        stretch.value, antialiased, scalable, pixelSize, fixedPitch,
-        colorFont, CuteMixin._valueOf(writingSystems), handle[0],
-    )
+        'emsPv', familyname, stylename, foundryname, weight.value,
+        style.value, stretch.value, antialiased, scalable, pixelSize,
+        fixedPitch, colorFont, CuteMixin._valueOf(writingSystems), handle[0])
 
   @staticmethod
   @overload(str)
@@ -270,10 +269,10 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformFontDatabase::registerFontFamily(const QString
     #      &familyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase18registerFontFamilyERK7QString',
-        familyName,
-    )
+        familyName)
 
   @staticmethod
   @overload(str, str)
@@ -296,11 +295,10 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformFontDatabase::registerAliasToFontFamily(const QString
     #      &familyName, const QString &alias)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase25registerAliasToFontFamilyERK7QSt'
-        'ringS2_',
-        familyName, alias,
-    )
+        'ringS2_', familyName, alias)
 
   @staticmethod
   def repopulateFontDatabase() -> None:
@@ -311,9 +309,9 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformfontdatabase.html#repopulateFontDatabase
     """
     #  void QPlatformFontDatabase::repopulateFontDatabase()
-    Rituals.call(
-        'ritual_ZN21QPlatformFontDatabase22repopulateFontDatabaseEv',
-    )
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN21QPlatformFontDatabase22repopulateFontDatabaseEv')
 
   @staticmethod
   @overload(str)
@@ -333,10 +331,10 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlatformFontDatabase::isFamilyPopulated(const QString
     #      &familyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformFontDatabase17isFamilyPopulatedERK7QString',
-        familyName,
-    )
+        familyName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,9 +747,8 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformfontdatabase.html#QPlatformFontDatabase
     """
     #  QPlatformFontDatabase::QPlatformFontDatabase()
-    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.call(
-        'ritual_ZN21QPlatformFontDatabaseC1Ev',
-    ))
+    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformFontDatabaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformFontDatabase) -> None:
@@ -772,9 +769,9 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformFontDatabase::QPlatformFontDatabase(const
     #      QPlatformFontDatabase &other)
-    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.call(
-        'ritual_ZN21QPlatformFontDatabaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformFontDatabaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

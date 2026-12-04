@@ -272,9 +272,9 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmljs-aotstatsreporter-counters.html#Counters
       """
       #  QQmlJS::AotStatsReporter::Counters::Counters()
-      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.call(
-          'ritual_ZN6QQmlJS16AotStatsReporter8CountersC1Ev',
-      ))
+      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.callFrom(
+          'QtQmlCompiler',
+          'ritual_ZN6QQmlJS16AotStatsReporter8CountersC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: AotStatsReporter.Counters) -> None:
@@ -296,10 +296,10 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJS::AotStatsReporter::Counters::Counters(const
       #      QQmlJS::AotStatsReporter::Counters &other)
-      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.call(
+      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.callFrom(
+          'QtQmlCompiler',
           'ritual_ZN6QQmlJS16AotStatsReporter8CountersC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,12 +549,11 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::AotStatsReporter::AotStatsReporter(const QQmlJS::AotStats
     #      &stats, const QStringList &emptyModules, const QStringList
     #      &onlyBytecodeModules)
-    self._noteCreation(AotStatsReporter, lambda: Rituals.call(
+    self._noteCreation(AotStatsReporter, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlJS16AotStatsReporterC1ERKNS_8AotStatsERK5QListI7QStr'
-        'ingES8_',
-        self._valueOf(stats), self._valueOf(emptyModules),
-        self._valueOf(onlyBytecodeModules),
-    ))
+        'ingES8_', self._valueOf(stats), self._valueOf(emptyModules),
+        self._valueOf(onlyBytecodeModules)))
 
   @overload(THIS)
   def __init__(self, other: AotStatsReporter) -> None:
@@ -575,9 +574,9 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::AotStatsReporter::AotStatsReporter(const
     #      QQmlJS::AotStatsReporter &other)
-    self._noteCreation(AotStatsReporter, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS16AotStatsReporterC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AotStatsReporter, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16AotStatsReporterC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

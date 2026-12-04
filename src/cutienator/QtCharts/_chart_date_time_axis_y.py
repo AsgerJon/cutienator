@@ -132,10 +132,9 @@ class ChartDateTimeAxisY(VerticalAxis):
       The text Qt gave back.
     """
     #  QString ChartDateTimeAxisY::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18ChartDateTimeAxisY2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN18ChartDateTimeAxisY2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,10 +323,10 @@ class ChartDateTimeAxisY(VerticalAxis):
     """
     #  ChartDateTimeAxisY::ChartDateTimeAxisY(QDateTimeAxis *axis,
     #      QGraphicsItem *item)
-    self._noteCreation(ChartDateTimeAxisY, lambda: Rituals.call(
+    self._noteCreation(ChartDateTimeAxisY, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN18ChartDateTimeAxisYC1EP13QDateTimeAxisP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

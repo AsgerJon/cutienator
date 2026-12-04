@@ -262,10 +262,9 @@ class ChartTitle(QGraphicsTextItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  ChartTitle::ChartTitle(QGraphicsItem *parent)
-    self._noteCreation(ChartTitle, lambda: Rituals.call(
-        'ritual_ZN10ChartTitleC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(ChartTitle, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10ChartTitleC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

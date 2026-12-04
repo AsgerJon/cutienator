@@ -672,9 +672,8 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     https://doc.qt.io/qt-6/qcustom3dvolumeprivate.html#QCustom3DVolumePrivate
     """
     #  QCustom3DVolumePrivate::QCustom3DVolumePrivate()
-    self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.call(
-        'ritual_ZN22QCustom3DVolumePrivateC1Ev',
-    ))
+    self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22QCustom3DVolumePrivateC1Ev'))
 
   @overload(
       QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
@@ -747,13 +746,13 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     #      QVector3D scaling, const QQuaternion &rotation, int textureWidth,
     #      int textureHeight, int textureDepth, QList<uchar> *textureData,
     #      QImage::Format textureFormat, const QList<QRgb> &colorTable)
-    self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.call(
+    self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN22QCustom3DVolumePrivateC1E9QVector3DS0_RK11QQuaternionii'
-        'iP5QListIhEN6QImage6FormatERKS4_IjE',
-        self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
-        textureData, textureFormat.value, self._valueOf(colorTable),
-    ))
+        'iP5QListIhEN6QImage6FormatERKS4_IjE', self._valueOf(position),
+        self._valueOf(scaling), self._valueOf(rotation), textureWidth,
+        textureHeight, textureDepth, textureData, textureFormat.value,
+        self._valueOf(colorTable)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

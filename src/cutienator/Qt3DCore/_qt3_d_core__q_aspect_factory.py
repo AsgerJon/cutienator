@@ -249,9 +249,8 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qaspectfactory.html#QAspectFactory
     """
     #  Qt3DCore::QAspectFactory::QAspectFactory()
-    self._noteCreation(QAspectFactory, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore14QAspectFactoryC1Ev',
-    ))
+    self._noteCreation(QAspectFactory, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QAspectFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAspectFactory) -> None:
@@ -271,9 +270,9 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  Qt3DCore::QAspectFactory::QAspectFactory(const QAspectFactory &other)
-    self._noteCreation(QAspectFactory, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore14QAspectFactoryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QAspectFactory, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QAspectFactoryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

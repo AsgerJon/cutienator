@@ -362,11 +362,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       #  QQuick3DParticleSpriteParticle::ParticleUpdateNode::
       #      ParticleUpdateNode(QQuick3DNode *parent)
       self._noteCreation(
-          QQuick3DParticleSpriteParticle.ParticleUpdateNode, lambda: Rituals.call(
+          QQuick3DParticleSpriteParticle.ParticleUpdateNode,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18ParticleUpdateNod'
-              'eC1EP12QQuick3DNode',
-              self._addressOf(parent),
-          ))
+              'eC1EP12QQuick3DNode', self._addressOf(parent)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,10 +654,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       """
       #  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData()
       self._noteCreation(
-          QQuick3DParticleSpriteParticle.PerEmitterData, lambda: Rituals.call(
+          QQuick3DParticleSpriteParticle.PerEmitterData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
-              'v',
-          ))
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -684,11 +685,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       #  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData(const
       #      QQuick3DParticleSpriteParticle::PerEmitterData &other)
       self._noteCreation(
-          QQuick3DParticleSpriteParticle.PerEmitterData, lambda: Rituals.call(
+          QQuick3DParticleSpriteParticle.PerEmitterData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
-              'RKS0_',
-              self._valueOf(other),
-          ))
+              'RKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1072,10 +1073,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       #  QQuick3DParticleSpriteParticle::SpriteParticleData::
       #      SpriteParticleData()
       self._noteCreation(
-          QQuick3DParticleSpriteParticle.SpriteParticleData, lambda: Rituals.call(
+          QQuick3DParticleSpriteParticle.SpriteParticleData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
-              'aC1Ev',
-          ))
+              'aC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1104,11 +1106,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       #      SpriteParticleData(const
       #      QQuick3DParticleSpriteParticle::SpriteParticleData &other)
       self._noteCreation(
-          QQuick3DParticleSpriteParticle.SpriteParticleData, lambda: Rituals.call(
+          QQuick3DParticleSpriteParticle.SpriteParticleData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
-              'aC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'aC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1174,10 +1176,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     """
     #  QString QQuick3DParticleSpriteParticle::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(FeatureLevel)
@@ -1209,11 +1211,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  QSSGRenderParticles::FeatureLevel
     #      QQuick3DParticleSpriteParticle::mapFeatureLevel(
     #      QQuick3DParticleSpriteParticle::FeatureLevel level)
-    return QSSGRenderParticles.FeatureLevel(Rituals.call(
+    return QSSGRenderParticles.FeatureLevel(Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle15mapFeatureLevelENS_12Fe'
-        'atureLevelE',
-        level.value,
-    ))
+        'atureLevelE', level.value))
 
   @staticmethod
   @overload(int, QQuick3DAbstractLight)
@@ -1247,11 +1248,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  void QQuick3DParticleSpriteParticle::qmlAppendLight(
     #      QQmlListProperty<QQuick3DAbstractLight> *list,
     #      QQuick3DAbstractLight *light)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlAppendLightEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightEPS1_',
-        list, CuteMixin._addressOf(light),
-    )
+        'istPropertyI21QQuick3DAbstractLightEPS1_', list,
+        CuteMixin._addressOf(light))
 
   @staticmethod
   @overload(int, int)
@@ -1288,11 +1289,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     """
     #  QQuick3DAbstractLight *QQuick3DParticleSpriteParticle::qmlLightAt(
     #      QQmlListProperty<QQuick3DAbstractLight> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle10qmlLightAtEP16QQmlListP'
-        'ropertyI21QQuick3DAbstractLightEx',
-        list, index,
-    )
+        'ropertyI21QQuick3DAbstractLightEx', list, index)
     from ..QtQuick3D import QQuick3DAbstractLight
     return QQuick3DAbstractLight._cuteAt(address)
 
@@ -1317,11 +1317,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     """
     #  qsizetype QQuick3DParticleSpriteParticle::qmlLightsCount(
     #      QQmlListProperty<QQuick3DAbstractLight> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlLightsCountEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightE',
-        list,
-    )
+        'istPropertyI21QQuick3DAbstractLightE', list)
 
   @staticmethod
   @overload(int)
@@ -1344,11 +1343,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     """
     #  void QQuick3DParticleSpriteParticle::qmlClearLights(
     #      QQmlListProperty<QQuick3DAbstractLight> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlClearLightsEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightE',
-        list,
-    )
+        'istPropertyI21QQuick3DAbstractLightE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2279,10 +2277,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     """
     #  QQuick3DParticleSpriteParticle::QQuick3DParticleSpriteParticle(
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleSpriteParticle, lambda: Rituals.call(
-        'ritual_ZN30QQuick3DParticleSpriteParticleC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DParticleSpriteParticle, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN30QQuick3DParticleSpriteParticleC1EP12QQuick3DNode',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,11 +172,11 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
     """
     #  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
     #      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)
-    self._noteCreation(QNmeaSatelliteRealTimeReader, lambda: Rituals.call(
-        'ritual_ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfoSou'
-        'rcePrivate',
-        self._addressOf(sourcePrivate),
-    ))
+    self._noteCreation(
+        QNmeaSatelliteRealTimeReader, lambda: Rituals.callFrom(
+            'QtPositioning',
+            'ritual_ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfo'
+            'Sou' 'rcePrivate', self._addressOf(sourcePrivate)))
 
   @overload(THIS)
   def __init__(self, other: QNmeaSatelliteRealTimeReader) -> None:
@@ -197,10 +197,11 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
     """
     #  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
     #      QNmeaSatelliteRealTimeReader &other)
-    self._noteCreation(QNmeaSatelliteRealTimeReader, lambda: Rituals.call(
-        'ritual_ZN28QNmeaSatelliteRealTimeReaderC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QNmeaSatelliteRealTimeReader, lambda: Rituals.callFrom(
+            'QtPositioning',
+            'ritual_ZN28QNmeaSatelliteRealTimeReaderC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

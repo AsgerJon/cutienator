@@ -281,10 +281,10 @@ class QCoapConnectionPrivate(QObjectPrivate):
     """
     #  QCoapConnectionPrivate::QCoapConnectionPrivate(QtCoap::SecurityMode
     #      security)
-    self._noteCreation(QCoapConnectionPrivate, lambda: Rituals.call(
+    self._noteCreation(QCoapConnectionPrivate, lambda: Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN22QCoapConnectionPrivateC1EN6QtCoap12SecurityModeE',
-        security.value,
-    ))
+        security.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

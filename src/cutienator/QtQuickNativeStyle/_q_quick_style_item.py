@@ -198,10 +198,10 @@ class QQuickStyleItem(QQuickItem):
       The value standing for the combination Qt gave back.
     """
     #  QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
-    return QStyle.State(Rituals.call(
+    return QStyle.State(Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN15QQuickStyleItem11controlSizeEP10QQuickItem',
-        CuteMixin._addressOf(item),
-    ))
+        CuteMixin._addressOf(item)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

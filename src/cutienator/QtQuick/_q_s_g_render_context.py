@@ -419,10 +419,9 @@ class QSGRenderContext(QObject):
       """
       #  QSGRenderContext::FontKey::FontKey(const QRawFont &font, int
       #      renderTypeQuality)
-      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.call(
-          'ritual_ZN16QSGRenderContext7FontKeyC1ERK8QRawFonti',
-          self._valueOf(font), renderTypeQuality,
-      ))
+      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN16QSGRenderContext7FontKeyC1ERK8QRawFonti',
+          self._valueOf(font), renderTypeQuality))
 
     @overload(THIS)
     def __init__(self, other: QSGRenderContext.FontKey) -> None:
@@ -443,10 +442,9 @@ class QSGRenderContext(QObject):
       """
       #  QSGRenderContext::FontKey::FontKey(const QSGRenderContext::FontKey
       #      &other)
-      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.call(
-          'ritual_ZN16QSGRenderContext7FontKeyC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN16QSGRenderContext7FontKeyC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,9 +571,9 @@ class QSGRenderContext(QObject):
       https://doc.qt.io/qt-6/qsgrendercontext-initparams.html#InitParams
       """
       #  QSGRenderContext::InitParams::InitParams()
-      self._noteCreation(QSGRenderContext.InitParams, lambda: Rituals.call(
-          'ritual_ZN16QSGRenderContext10InitParamsC1Ev',
-      ))
+      self._noteCreation(
+          QSGRenderContext.InitParams, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGRenderContext10InitParamsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGRenderContext.InitParams) -> None:
@@ -597,10 +595,10 @@ class QSGRenderContext(QObject):
       """
       #  QSGRenderContext::InitParams::InitParams(const
       #      QSGRenderContext::InitParams &other)
-      self._noteCreation(QSGRenderContext.InitParams, lambda: Rituals.call(
-          'ritual_ZN16QSGRenderContext10InitParamsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGRenderContext.InitParams, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGRenderContext10InitParamsC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,10 +662,9 @@ class QSGRenderContext(QObject):
       The text Qt gave back.
     """
     #  QString QSGRenderContext::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QSGRenderContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGRenderContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1107,10 +1104,9 @@ class QSGRenderContext(QObject):
       object.
     """
     #  QSGRenderContext::QSGRenderContext(QSGContext *context)
-    self._noteCreation(QSGRenderContext, lambda: Rituals.call(
-        'ritual_ZN16QSGRenderContextC1EP10QSGContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QSGRenderContext, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGRenderContextC1EP10QSGContext',
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,10 +140,10 @@ class QQuickSplitHandleAttached(QObject):
     """
     #  QString QQuickSplitHandleAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -174,11 +174,10 @@ class QQuickSplitHandleAttached(QObject):
     """
     #  QQuickSplitHandleAttached
     #      *QQuickSplitHandleAttached::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttached21qmlAttachedPropertiesEP7QObj'
-        'ect',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'ect', CuteMixin._addressOf(object, 'QObject'))
     return QQuickSplitHandleAttached._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,10 +285,10 @@ class QQuickSplitHandleAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSplitHandleAttached::QQuickSplitHandleAttached(QObject *parent)
-    self._noteCreation(QQuickSplitHandleAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickSplitHandleAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

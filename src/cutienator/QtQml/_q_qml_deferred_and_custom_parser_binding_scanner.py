@@ -164,11 +164,11 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     """
     #  QString QQmlDeferredAndCustomParserBindingScanner::tr(const char
     #      *sourceText, const char *disambiguation, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN41QQmlDeferredAndCustomParserBindingScanner2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,11 +337,10 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     #      QQmlDeferredAndCustomParserBindingScanner(QQmlTypeCompiler
     #      *typeCompiler)
     self._noteCreation(
-        QQmlDeferredAndCustomParserBindingScanner, lambda: Rituals.call(
+        QQmlDeferredAndCustomParserBindingScanner, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1EP16QQml'
-            'TypeCompiler',
-            self._addressOf(typeCompiler),
-        ))
+            'TypeCompiler', self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(
@@ -369,10 +368,10 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     #      QQmlDeferredAndCustomParserBindingScanner(const
     #      QQmlDeferredAndCustomParserBindingScanner &other)
     self._noteCreation(
-        QQmlDeferredAndCustomParserBindingScanner, lambda: Rituals.call(
+        QQmlDeferredAndCustomParserBindingScanner, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

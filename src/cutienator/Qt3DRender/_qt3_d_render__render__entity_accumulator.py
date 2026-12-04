@@ -236,11 +236,10 @@ class EntityAccumulator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::EntityAccumulator::EntityAccumulator(NodeManagers
     #      *manager)
-    self._noteCreation(EntityAccumulator, lambda: Rituals.call(
+    self._noteCreation(EntityAccumulator, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17EntityAccumulatorC1EPNS0_12NodeManag'
-        'ersE',
-        self._addressOf(manager),
-    ))
+        'ersE', self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: EntityAccumulator) -> None:
@@ -262,10 +261,10 @@ class EntityAccumulator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::EntityAccumulator::EntityAccumulator(const
     #      Qt3DRender::Render::EntityAccumulator &other)
-    self._noteCreation(EntityAccumulator, lambda: Rituals.call(
+    self._noteCreation(EntityAccumulator, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17EntityAccumulatorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,10 @@ class QQuick3DParticleSystemLogging(QObject):
     """
     #  QString QQuick3DParticleSystemLogging::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN29QQuick3DParticleSystemLogging2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,10 +578,11 @@ class QQuick3DParticleSystemLogging(QObject):
     """
     #  QQuick3DParticleSystemLogging::QQuick3DParticleSystemLogging(QObject
     #      *parent)
-    self._noteCreation(QQuick3DParticleSystemLogging, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DParticleSystemLoggingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DParticleSystemLogging, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN29QQuick3DParticleSystemLoggingC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

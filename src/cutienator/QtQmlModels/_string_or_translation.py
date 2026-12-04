@@ -296,9 +296,8 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/stringortranslation.html#StringOrTranslation
     """
     #  StringOrTranslation::StringOrTranslation()
-    self._noteCreation(StringOrTranslation, lambda: Rituals.call(
-        'ritual_ZN19StringOrTranslationC1Ev',
-    ))
+    self._noteCreation(StringOrTranslation, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN19StringOrTranslationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StringOrTranslation) -> None:
@@ -319,9 +318,9 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
     """
     #  StringOrTranslation::StringOrTranslation(const StringOrTranslation
     #      &other)
-    self._noteCreation(StringOrTranslation, lambda: Rituals.call(
-        'ritual_ZN19StringOrTranslationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(StringOrTranslation, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN19StringOrTranslationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

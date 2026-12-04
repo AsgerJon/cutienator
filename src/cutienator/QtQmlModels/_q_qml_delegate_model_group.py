@@ -134,10 +134,9 @@ class QQmlDelegateModelGroup(QObject):
     """
     #  QString QQmlDelegateModelGroup::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQmlDelegateModelGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN22QQmlDelegateModelGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,10 +330,9 @@ class QQmlDelegateModelGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlDelegateModelGroup::QQmlDelegateModelGroup(QObject *parent)
-    self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.call(
-        'ritual_ZN22QQmlDelegateModelGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN22QQmlDelegateModelGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, QQmlDelegateModel, int)
   @overload(str, NoneType, int)
@@ -377,12 +375,11 @@ class QQmlDelegateModelGroup(QObject):
     """
     #  QQmlDelegateModelGroup::QQmlDelegateModelGroup(const QString &name,
     #      QQmlDelegateModel *model, int compositorType, QObject *parent)
-    self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.call(
+    self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN22QQmlDelegateModelGroupC1ERK7QStringP17QQmlDelegateModel'
-        'iP7QObject',
-        name, self._addressOf(model), compositorType, self._addressOf(parent,
-        'QObject'),
-    ))
+        'iP7QObject', name, self._addressOf(model), compositorType,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

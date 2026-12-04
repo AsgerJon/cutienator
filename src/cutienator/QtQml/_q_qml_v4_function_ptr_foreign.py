@@ -150,9 +150,8 @@ class QQmlV4FunctionPtrForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlv4functionptrforeign.html
     """
     #  QQmlV4FunctionPtrForeign::QQmlV4FunctionPtrForeign()
-    self._noteCreation(QQmlV4FunctionPtrForeign, lambda: Rituals.call(
-        'ritual_ZN24QQmlV4FunctionPtrForeignC1Ev',
-    ))
+    self._noteCreation(QQmlV4FunctionPtrForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlV4FunctionPtrForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlV4FunctionPtrForeign) -> None:
@@ -173,9 +172,9 @@ class QQmlV4FunctionPtrForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlV4FunctionPtrForeign::QQmlV4FunctionPtrForeign(const
     #      QQmlV4FunctionPtrForeign &other)
-    self._noteCreation(QQmlV4FunctionPtrForeign, lambda: Rituals.call(
-        'ritual_ZN24QQmlV4FunctionPtrForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlV4FunctionPtrForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlV4FunctionPtrForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

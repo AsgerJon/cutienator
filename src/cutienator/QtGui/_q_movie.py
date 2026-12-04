@@ -159,10 +159,9 @@ class QMovie(QObject):
       The text Qt gave back.
     """
     #  QString QMovie::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QMovie2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QMovie2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportedFormats() -> QList[QByteArray]:
@@ -178,7 +177,8 @@ class QMovie(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QMovie::supportedFormats()
-    address = Rituals.call('ritual_ZN6QMovie16supportedFormatsEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QMovie16supportedFormatsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -669,11 +669,10 @@ class QMovie(QObject):
     if format is None:
       from ..QtCore import QByteArray
       format = QByteArray()
-    self._noteCreation(QMovie, lambda: Rituals.call(
-        'ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject',
+    self._noteCreation(QMovie, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject',
         self._addressOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -693,9 +692,9 @@ class QMovie(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMovie::QMovie(QObject *parent)
-    self._noteCreation(QMovie, lambda: Rituals.call(
-        'ritual_ZN6QMovieC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMovie, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QMovieC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -733,10 +732,9 @@ class QMovie(QObject):
     if format is None:
       from ..QtCore import QByteArray
       format = QByteArray()
-    self._noteCreation(QMovie, lambda: Rituals.call(
-        'ritual_ZN6QMovieC1ERK7QStringRK10QByteArrayP7QObject',
-        fileName, self._valueOf(format), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMovie, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QMovieC1ERK7QStringRK10QByteArrayP7QObject',
+        fileName, self._valueOf(format), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

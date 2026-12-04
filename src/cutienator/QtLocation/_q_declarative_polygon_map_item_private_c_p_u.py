@@ -288,11 +288,10 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     #      QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItem
     #      &polygon)
     self._noteCreation(
-        QDeclarativePolygonMapItemPrivateCPU, lambda: Rituals.call(
+        QDeclarativePolygonMapItemPrivateCPU, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN36QDeclarativePolygonMapItemPrivateCPUC1ER26QDeclarat'
-            'ivePolygonMapItem',
-            self._addressOf(polygon),
-        ))
+            'ivePolygonMapItem', self._addressOf(polygon)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

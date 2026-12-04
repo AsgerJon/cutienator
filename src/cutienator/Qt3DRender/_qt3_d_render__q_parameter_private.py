@@ -263,9 +263,8 @@ class QParameterPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qparameterprivate.html
     """
     #  Qt3DRender::QParameterPrivate::QParameterPrivate()
-    self._noteCreation(QParameterPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17QParameterPrivateC1Ev',
-    ))
+    self._noteCreation(QParameterPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QParameterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

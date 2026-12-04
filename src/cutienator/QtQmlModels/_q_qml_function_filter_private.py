@@ -189,9 +189,9 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       """
       #  QQmlFunctionFilterPrivate::ParameterCache::ParameterCache()
       self._noteCreation(
-          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.call(
-              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev',
-          ))
+          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -217,10 +217,10 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       #  QQmlFunctionFilterPrivate::ParameterCache::ParameterCache(const
       #      QQmlFunctionFilterPrivate::ParameterCache &other)
       self._noteCreation(
-          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.call(
+          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,9 +463,9 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       """
       #  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo()
       self._noteCreation(
-          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.call(
-              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev',
-          ))
+          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -491,10 +491,10 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       #  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo(const
       #      QQmlFunctionFilterPrivate::ParameterInfo &other)
       self._noteCreation(
-          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.call(
+          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -625,9 +625,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     https://doc.qt.io/qt-6/qqmlfunctionfilterprivate.html
     """
     #  QQmlFunctionFilterPrivate::QQmlFunctionFilterPrivate()
-    self._noteCreation(QQmlFunctionFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN25QQmlFunctionFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlFunctionFilterPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN25QQmlFunctionFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

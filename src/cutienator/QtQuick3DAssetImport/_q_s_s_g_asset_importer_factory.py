@@ -82,7 +82,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSSGAssetImporterFactory::keys()
-    address = Rituals.call('ritual_ZN24QSSGAssetImporterFactory4keysEv')
+    address = Rituals.callFrom(
+        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -115,10 +116,10 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAssetImporter *QSSGAssetImporterFactory::create(const QString
     #      &name, const QStringList &args)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DAssetImport',
         'ritual_ZN24QSSGAssetImporterFactory6createERK7QStringRK5QListIS0_E',
-        name, CuteMixin._valueOf(args),
-    )
+        name, CuteMixin._valueOf(args))
     from . import QSSGAssetImporter
     return QSSGAssetImporter._cuteAt(address)
 
@@ -186,9 +187,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgassetimporterfactory.html
     """
     #  QSSGAssetImporterFactory::QSSGAssetImporterFactory()
-    self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.call(
-        'ritual_ZN24QSSGAssetImporterFactoryC1Ev',
-    ))
+    self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGAssetImporterFactory) -> None:
@@ -209,9 +209,9 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAssetImporterFactory::QSSGAssetImporterFactory(const
     #      QSSGAssetImporterFactory &other)
-    self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.call(
-        'ritual_ZN24QSSGAssetImporterFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

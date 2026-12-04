@@ -345,9 +345,9 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QSGMaterialShaderPrivate::ShaderStageData::ShaderStageData()
       self._noteCreation(
-          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.call(
-              'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1Ev',
-          ))
+          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1Ev'))
 
     @overload(QShader)
     def __init__(self, shader: QShader) -> None:
@@ -369,11 +369,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QSGMaterialShaderPrivate::ShaderStageData::ShaderStageData(const
       #      QShader &shader)
       self._noteCreation(
-          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.call(
+          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERK7QS'
-              'hader',
-              self._valueOf(shader),
-          ))
+              'hader', self._valueOf(shader)))
 
     @overload(THIS)
     def __init__(
@@ -399,10 +398,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QSGMaterialShaderPrivate::ShaderStageData::ShaderStageData(const
       #      QSGMaterialShaderPrivate::ShaderStageData &other)
       self._noteCreation(
-          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.call(
+          QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,10 +455,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialShaderPrivate
     #      *QSGMaterialShaderPrivate::get(QSGMaterialShader *s)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivate3getEP17QSGMaterialShader',
-        CuteMixin._addressOf(s),
-    )
+        CuteMixin._addressOf(s))
     return QSGMaterialShaderPrivate._cuteAt(address)
 
   @staticmethod
@@ -485,10 +484,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
       A new cute QShader around the copy Qt gave back. Python owns it.
     """
     #  QShader QSGMaterialShaderPrivate::loadShader(const QString &filename)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivate10loadShaderERK7QString',
-        filename,
-    )
+        filename)
     return QShader._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -837,10 +836,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialShaderPrivate::QSGMaterialShaderPrivate(QSGMaterialShader
     #      *q)
-    self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.call(
+    self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivateC1EP17QSGMaterialShader',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   @overload(THIS)
   def __init__(self, other: QSGMaterialShaderPrivate) -> None:
@@ -861,9 +860,9 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialShaderPrivate::QSGMaterialShaderPrivate(const
     #      QSGMaterialShaderPrivate &other)
-    self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.call(
-        'ritual_ZN24QSGMaterialShaderPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QSGMaterialShaderPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,9 +129,8 @@ class TranslationData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-translationdata.html
     """
     #  QV4::CompiledData::TranslationData::TranslationData()
-    self._noteCreation(TranslationData, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData15TranslationDataC1Ev',
-    ))
+    self._noteCreation(TranslationData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData15TranslationDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TranslationData) -> None:
@@ -153,10 +152,9 @@ class TranslationData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::TranslationData::TranslationData(const
     #      QV4::CompiledData::TranslationData &other)
-    self._noteCreation(TranslationData, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData15TranslationDataC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(TranslationData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData15TranslationDataC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

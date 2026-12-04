@@ -119,11 +119,10 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
     """
     #  QByteArray QHttpNetworkRequestPrivate::header(const
     #      QHttpNetworkRequest &request, bool throughProxy)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN26QHttpNetworkRequestPrivate6headerERK19QHttpNetworkReque'
-        'stb',
-        CuteMixin._valueOf(request), throughProxy,
-    )
+        'stb', CuteMixin._valueOf(request), throughProxy)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -717,11 +716,11 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
     if newUrl is None:
       from ..QtCore import QUrl
       newUrl = QUrl()
-    self._noteCreation(QHttpNetworkRequestPrivate, lambda: Rituals.call(
+    self._noteCreation(QHttpNetworkRequestPrivate, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN26QHttpNetworkRequestPrivateC1EN19QHttpNetworkRequest9Ope'
-        'rationENS0_8PriorityERK4QUrl',
-        op.value, pri.value, self._valueOf(newUrl),
-    ))
+        'rationENS0_8PriorityERK4QUrl', op.value, pri.value,
+        self._valueOf(newUrl)))
 
   @overload(THIS)
   def __init__(self, other: QHttpNetworkRequestPrivate) -> None:
@@ -742,9 +741,9 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
     """
     #  QHttpNetworkRequestPrivate::QHttpNetworkRequestPrivate(const
     #      QHttpNetworkRequestPrivate &other)
-    self._noteCreation(QHttpNetworkRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN26QHttpNetworkRequestPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpNetworkRequestPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN26QHttpNetworkRequestPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

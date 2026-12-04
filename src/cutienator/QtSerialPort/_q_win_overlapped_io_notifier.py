@@ -130,10 +130,9 @@ class QWinOverlappedIoNotifier(QObject):
     """
     #  QString QWinOverlappedIoNotifier::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QWinOverlappedIoNotifier2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN24QWinOverlappedIoNotifier2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,10 +288,9 @@ class QWinOverlappedIoNotifier(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWinOverlappedIoNotifier::QWinOverlappedIoNotifier(QObject *parent)
-    self._noteCreation(QWinOverlappedIoNotifier, lambda: Rituals.call(
-        'ritual_ZN24QWinOverlappedIoNotifierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWinOverlappedIoNotifier, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN24QWinOverlappedIoNotifierC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

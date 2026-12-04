@@ -160,9 +160,8 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
     https://doc.qt.io/qt-6/qrhimetalnativehandles.html#QRhiMetalNativeHandles
     """
     #  QRhiMetalNativeHandles::QRhiMetalNativeHandles()
-    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.call(
-        'ritual_ZN22QRhiMetalNativeHandlesC1Ev',
-    ))
+    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiMetalNativeHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiMetalNativeHandles) -> None:
@@ -183,9 +182,9 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
     """
     #  QRhiMetalNativeHandles::QRhiMetalNativeHandles(const
     #      QRhiMetalNativeHandles &other)
-    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.call(
-        'ritual_ZN22QRhiMetalNativeHandlesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiMetalNativeHandlesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

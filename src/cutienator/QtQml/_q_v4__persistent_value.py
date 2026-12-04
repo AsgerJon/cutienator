@@ -272,9 +272,8 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-persistentvalue.html#PersistentValue
     """
     #  QV4::PersistentValue::PersistentValue()
-    self._noteCreation(PersistentValue, lambda: Rituals.call(
-        'ritual_ZN3QV415PersistentValueC1Ev',
-    ))
+    self._noteCreation(PersistentValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415PersistentValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PersistentValue) -> None:
@@ -294,9 +293,9 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::PersistentValue::PersistentValue(const PersistentValue &other)
-    self._noteCreation(PersistentValue, lambda: Rituals.call(
-        'ritual_ZN3QV415PersistentValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PersistentValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415PersistentValueC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
   @overload(NoneType, WAIT['QV4.Value'])
@@ -326,11 +325,10 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PersistentValue::PersistentValue(ExecutionEngine *engine, const
     #      Value &value)
-    self._noteCreation(PersistentValue, lambda: Rituals.call(
+    self._noteCreation(PersistentValue, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415PersistentValueC1EPNS_15ExecutionEngineERKNS_5Value'
-        'E',
-        self._addressOf(engine), self._valueOf(value),
-    ))
+        'E', self._addressOf(engine), self._valueOf(value)))
 
   @overload(WAIT['QV4.ExecutionEngine'], int)
   @overload(NoneType, int)
@@ -359,10 +357,9 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PersistentValue::PersistentValue(ExecutionEngine *engine,
     #      ReturnedValue value)
-    self._noteCreation(PersistentValue, lambda: Rituals.call(
-        'ritual_ZN3QV415PersistentValueC1EPNS_15ExecutionEngineEy',
-        self._addressOf(engine), value,
-    ))
+    self._noteCreation(PersistentValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415PersistentValueC1EPNS_15ExecutionEngineEy',
+        self._addressOf(engine), value))
 
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Object'])
   @overload(WAIT['QV4.ExecutionEngine'], NoneType)
@@ -394,11 +391,10 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PersistentValue::PersistentValue(ExecutionEngine *engine, Object
     #      *object)
-    self._noteCreation(PersistentValue, lambda: Rituals.call(
+    self._noteCreation(PersistentValue, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415PersistentValueC1EPNS_15ExecutionEngineEPNS_6Object'
-        'E',
-        self._addressOf(engine), self._addressOf(object),
-    ))
+        'E', self._addressOf(engine), self._addressOf(object)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

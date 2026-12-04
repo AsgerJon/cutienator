@@ -391,9 +391,10 @@ class QOrbitCameraControllerPrivate(Qt3DExtras.QAbstractCameraControllerPrivate)
     """
     #  Qt3DExtras::QOrbitCameraControllerPrivate::
     #      QOrbitCameraControllerPrivate()
-    self._noteCreation(QOrbitCameraControllerPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras29QOrbitCameraControllerPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QOrbitCameraControllerPrivate, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras29QOrbitCameraControllerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

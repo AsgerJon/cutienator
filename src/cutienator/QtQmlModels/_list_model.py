@@ -341,9 +341,8 @@ class ListModel(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/listmodel-elementsync.html#ElementSync
       """
       #  ListModel::ElementSync::ElementSync()
-      self._noteCreation(ListModel.ElementSync, lambda: Rituals.call(
-          'ritual_ZN9ListModel11ElementSyncC1Ev',
-      ))
+      self._noteCreation(ListModel.ElementSync, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN9ListModel11ElementSyncC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ListModel.ElementSync) -> None:
@@ -364,9 +363,9 @@ class ListModel(CuteMixin, metaclass=MetaCute):
       """
       #  ListModel::ElementSync::ElementSync(const ListModel::ElementSync
       #      &other)
-      self._noteCreation(ListModel.ElementSync, lambda: Rituals.call(
-          'ritual_ZN9ListModel11ElementSyncC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(ListModel.ElementSync, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN9ListModel11ElementSyncC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,10 +586,9 @@ class ListModel(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  ListModel::ListModel(ListLayout *layout, QQmlListModel *modelCache)
-    self._noteCreation(ListModel, lambda: Rituals.call(
-        'ritual_ZN9ListModelC1EP10ListLayoutP13QQmlListModel',
-        self._addressOf(layout), self._addressOf(modelCache),
-    ))
+    self._noteCreation(ListModel, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN9ListModelC1EP10ListLayoutP13QQmlListModel',
+        self._addressOf(layout), self._addressOf(modelCache)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -324,9 +324,8 @@ class QCustomVolumeDirtyBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcustomvolumedirtybitfield.html
     """
     #  QCustomVolumeDirtyBitField::QCustomVolumeDirtyBitField()
-    self._noteCreation(QCustomVolumeDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN26QCustomVolumeDirtyBitFieldC1Ev',
-    ))
+    self._noteCreation(QCustomVolumeDirtyBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN26QCustomVolumeDirtyBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCustomVolumeDirtyBitField) -> None:
@@ -347,9 +346,9 @@ class QCustomVolumeDirtyBitField(CuteMixin, metaclass=MetaCute):
     """
     #  QCustomVolumeDirtyBitField::QCustomVolumeDirtyBitField(const
     #      QCustomVolumeDirtyBitField &other)
-    self._noteCreation(QCustomVolumeDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN26QCustomVolumeDirtyBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCustomVolumeDirtyBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN26QCustomVolumeDirtyBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

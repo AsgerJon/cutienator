@@ -150,10 +150,9 @@ class QGeoTiledMap(QGeoMap):
       The text Qt gave back.
     """
     #  QString QGeoTiledMap::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QGeoTiledMap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoTiledMap2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,11 +320,10 @@ class QGeoTiledMap(QGeoMap):
     """
     #  QGeoTiledMap::QGeoTiledMap(QGeoTiledMappingManagerEngine *engine,
     #      QObject *parent)
-    self._noteCreation(QGeoTiledMap, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMap, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN12QGeoTiledMapC1EP29QGeoTiledMappingManagerEngineP7QObjec'
-        't',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(engine), self._addressOf(parent, 'QObject')))
 
   @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, QObject)
   @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, NoneType)
@@ -362,12 +360,11 @@ class QGeoTiledMap(QGeoMap):
     """
     #  QGeoTiledMap::QGeoTiledMap(QGeoTiledMapPrivate &dd,
     #      QGeoTiledMappingManagerEngine *engine, QObject *parent)
-    self._noteCreation(QGeoTiledMap, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMap, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN12QGeoTiledMapC1ER19QGeoTiledMapPrivateP29QGeoTiledMappin'
-        'gManagerEngineP7QObject',
-        self._addressOf(dd), self._addressOf(engine), self._addressOf(parent,
-        'QObject'),
-    ))
+        'gManagerEngineP7QObject', self._addressOf(dd),
+        self._addressOf(engine), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

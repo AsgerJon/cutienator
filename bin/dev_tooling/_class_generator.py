@@ -20,7 +20,7 @@ from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
     APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, LIST_ROLES,
-    MAP_ROLES, NUMBER_LISTS)
+    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
@@ -1235,7 +1235,7 @@ class ClassGenerator:
 
   def _findList(self, listed: Record) -> Any:
     """
-    Says how the body names the cute class of one kind of list of Qt.
+    Says how the body names one specialization of a list of Qt.
 
     Parameters
     ----------
@@ -1257,6 +1257,8 @@ class ClassGenerator:
     #  A set of Qt is named as a list is, with 'QSet' for 'QList':
     #  'QSet[QUrl]'; see 'QSet' of QtCore.
     container = listed.get('container', 'QList')
+    if listed['crossing'] == 'list':
+      return self._findNested(listed)
     if listed['crossing'] == 'text':
       entry = 'QStringList' if container == 'QList' else 'QSet[str]'
       self._note('lists', entry.partition('[')[0])
@@ -1325,6 +1327,30 @@ class ClassGenerator:
         lateName=found['entry'], className=holds,
     )
 
+  def _findNested(self, listed: Record) -> Any:
+    """
+    Says how the body names one specialization of a list of lists, as
+    '_findList' says it for any list: the list it holds, named as
+    '_findList' names it, in 'QList[...]', as
+    'QList[QList[QBarDataItem]]' and 'QList[QStringList]'. The class the
+    inner list holds has to have the rituals of the outer one; a list of
+    lists of text or numbers has them by hand in QtCore.
+    """
+    inner = self._findList(listed['inner'])
+    if isinstance(inner, str):
+      return 'a list of %s' % inner
+    holds = listed['holds']
+    if not listed['plain'] and not self._hasListRituals(holds, listed):
+      infoSpec = """a list of '%s', whose class has no rituals of that
+      list, so its cute class makes no kind of list of it"""
+      return ' '.join((infoSpec % listed['element']).split())
+    self._note('lists', 'QList')
+    return dict(
+        inner, entry='QList[%s]' % inner['entry'],
+        name='QList[%s]' % inner['name'],
+        holder='QList[%s]' % inner['holder'], className=holds,
+    )
+
   def findHandedWhere(self, how: str, what: str) -> Optional[str]:
     """
     Says where Python finds the cute class of one thing Qt hands a
@@ -1342,8 +1368,21 @@ class ClassGenerator:
     listed = self.getRitualGenerator()._findListKind(what)
     if listed is None:
       return None
+    return self._findListWhere(listed)
+
+  def _findListWhere(self, listed: Record) -> Optional[str]:
+    """Says where Python finds the cute class of one specialization of a
+    list or set, as 'findHandedWhere' writes it. A list of lists is
+    written 'QList|' and where the list it holds is, as
+    'QList|QList|QtGraphs:QBarDataItem'."""
     crossing, holds = listed['crossing'], listed['holds']
-    if crossing == 'text':
+    if crossing == 'list':
+      held = self._findListWhere(listed['inner'])
+      if held is None:
+        return None
+      if not listed['plain'] and not self._hasListRituals(holds, listed):
+        return None
+    elif crossing == 'text':
       held = 'text'
     elif crossing == 'number':
       held = 'number:%s' % holds
@@ -1353,40 +1392,57 @@ class ClassGenerator:
       if held is None:
         return None
       if crossing != 'enum' and not self._hasListRituals(holds, listed):
-        #  No ritual of the kind, so its cute class makes no such kind.
+        #  No ritual of the specialization, so its cute class makes no such
+        #  specialization.
         return None
     return '%s|%s' % (listed['container'], held)
 
   def _findMapWhere(self, mapType: str) -> Optional[str]:
     """
-    Says where Python finds the cute class of one kind of map Qt hands
-    a function Python took over, as 'findHandedWhere' says it for a
-    list: the pattern, the keys and where the class of the values is,
-    joined by '|', as 'QMap|str|QtCore:QVariant'; 'CuteMixin.
-    _findMapKind' reads it. None where Python has no class for it.
+    Says where Python finds the cute class of one specialization of a map Qt
+    hands a function Python took over, as 'findHandedWhere' says it for a
+    list: the pattern, and the keys and the values each as a list says
+    what it holds ('text', 'number:quint32', or where its cute class or
+    enum is found), joined by '|', as 'QMap|text|QtCore:QVariant';
+    'CuteMixin._findMapKind' reads it. None where Python has no class
+    for it.
     """
     mapped = self.getRitualGenerator()._findMapKind(mapType)
-    if mapped is None:
+    if mapped is None or not self._hasMapRituals(mapped):
       return None
+    found = []
+    for side in (mapped['keySide'], mapped['valueSide']):
+      crossing, holds = side['crossing'], side['holds']
+      if crossing == 'text':
+        found.append('text')
+      elif crossing == 'number':
+        found.append('number:%s' % holds)
+      else:
+        where = self.getCuteName(holds).findWhere(
+            'enum' if crossing == 'enum' else 'value')
+        if where is None:
+          return None
+        found.append(where)
+    return '%s|%s|%s' % (mapped['pattern'], *found)
+
+  def _hasMapRituals(self, mapped: Record) -> bool:
+    """Says whether the class that writes the rituals of a specialization of
+    a map has all of them: only then does its file make the specialization.
+    A kind of text and numbers alone has them by hand in QtCore."""
     holds = mapped['holds']
-    held = self.getCuteName(holds).findWhere('value')
-    if held is None:
-      return None
+    if not holds:
+      return True
     generator = self.getRitualGenerator(
         None if holds == self.getClassName() else holds)
     roles = {
         plan['mapRole'] for plan in generator.getWritten()
         if plan['kind'] == 'map' and plan['mapped']['tag'] == mapped['tag']}
-    if any(role not in roles for role in MAP_ROLES):
-      #  No ritual of the kind, so its cute class makes no such kind.
-      return None
-    key = 'str' if mapped['keyWord'] == 'text' else 'int'
-    return '%s|%s|%s' % (mapped['pattern'], key, held)
+    return all(role in roles for role in MAP_ROLES)
 
   def _hasListRituals(self, className: str, listed: Record) -> bool:
     """Says whether the class a list holds writes the rituals of that
-    kind of list: only then does its cute class make the kind, as
-    'QList[QUrl]', which a signature names."""
+    specialization of a list: only then does its cute class make the
+    specialization, as 'QList[QUrl]', which a signature names."""
     if className == self.getClassName():
       generator = self.getRitualGenerator()
     else:
@@ -1396,10 +1452,57 @@ class ClassGenerator:
         if plan['kind'] == 'list' and plan['listed']['tag'] == listed['tag']}
     return all(role in roles for role in LIST_ROLES)
 
+  def _spellSide(self, side: Record) -> Any:
+    """
+    Says how the body names one side of a map, its keys or its values,
+    as a list names what it holds: 'str' for text, 'int' and 'float' for
+    Qt's 'int' and 'qreal', any other number by the name Qt writes it
+    by, as "'quint32'", and a class or an enum by its cute class or
+    enum. Gives the reason, in words, where it cannot be named; else
+    'entry', 'name' and 'holder' as '_findClass' has them, and 'found',
+    what '_findClass' gave for a class, or None.
+    """
+    crossing, holds = side['crossing'], side['holds']
+    if crossing == 'text':
+      return dict(entry='str', name='str', holder='str', found=None)
+    if crossing == 'number':
+      spelled = NUMBER_SIDES.get(holds, "'%s'" % holds)
+      return dict(entry=spelled, name=spelled, holder=spelled, found=None)
+    if crossing == 'enum':
+      owner = holds.rpartition('::')[0]
+      if not owner or not self._isCute(owner):
+        infoSpec = """the enum '%s', which no class declares"""
+        return ' '.join((infoSpec % holds).split())
+      found = self.getCuteName(holds).findEnumEntry(False)
+      if found is None:
+        infoSpec = """the enum '%s', whose class cannot be named here"""
+        return ' '.join((infoSpec % holds).split())
+      if found['owner']:
+        self._note('classes', found['owner'])
+      maker = found['entry']
+      if found.get('own'):
+        maker = '%s.%s' % (self.getLocalName(), maker)
+      return dict(entry=found['entry'], name=found['shown'], holder=maker,
+                  found=None)
+    found = self.getCuteName(holds).findClassEntry()
+    if isinstance(found, str):
+      return "'%s': %s" % (holds, found)
+    if found is None:
+      return "'%s', which has no cute class yet" % holds
+    entry = found['entry']
+    if entry == 'THIS':
+      #  The map of the class being written is made after the class,
+      #  further down this file, so a signature naming it waits.
+      self._note('top', 'WAIT')
+      entry = "WAIT['%s']" % self.getWaitKeyOf(holds)
+    return dict(entry=entry, name=found['name'], holder=found['holder'],
+                found=found)
+
   def _findMap(self, mapped: Record) -> Any:
     """
-    Says how the body names the cute class of one kind of map of Qt,
-    as '_findList' says it for a list: 'QMap[int, QVariant]'.
+    Says how the body names one specialization of a map of Qt,
+    as '_findList' says it for a list: 'QMap[int, QVariant]',
+    "QHash[QByteArray, 'qsizetype']".
 
     Parameters
     ----------
@@ -1407,32 +1510,27 @@ class ClassGenerator:
     mapped : Record
       The kind, as 'RitualGenerator._findMapKind' describes it.
     """
-    holds, pattern = mapped['holds'], mapped['pattern']
-    found = self.getCuteName(holds).findClassEntry()
-    if isinstance(found, str):
-      return "a map to '%s': %s" % (holds, found)
-    if found is None:
-      return "a map to '%s', which has no cute class yet" % holds
-    generator = self.getRitualGenerator(
-        None if holds == self.getClassName() else holds)
-    roles = {
-        plan['mapRole'] for plan in generator.getWritten()
-        if plan['kind'] == 'map' and plan['mapped']['tag'] == mapped['tag']}
-    if any(role not in roles for role in MAP_ROLES):
-      infoSpec = """a map to '%s', whose class has no rituals of that
+    pattern, holds = mapped['pattern'], mapped['holds']
+    spelled = []
+    for side in (mapped['keySide'], mapped['valueSide']):
+      one = self._spellSide(side)
+      if isinstance(one, str):
+        return "a map of %s" % one
+      spelled.append(one)
+    if not self._hasMapRituals(mapped):
+      infoSpec = """a map of '%s', whose class has no rituals of that
       map, so its cute class makes no kind of map of it"""
-      return ' '.join((infoSpec % holds).split())
+      return ' '.join((infoSpec % mapped['mapType']).split())
     self._note('lists', pattern)
-    entry = found['entry']
-    if entry == 'THIS':
-      self._note('top', 'WAIT')
-      entry = "WAIT['%s']" % self.getWaitKeyOf(holds)
-    key = 'str' if mapped['keyWord'] == 'text' else 'int'
+    key, value = spelled
+    base = value['found'] or key['found'] or dict(
+        late=False, bring='', hint='')
+    late = value['found'] or key['found']
     return dict(
-        found, entry='%s[%s, %s]' % (pattern, key, entry),
-        name='%s[%s, %s]' % (pattern, key, found['name']),
-        holder='%s[%s, %s]' % (pattern, key, found['holder']),
-        lateName=found['entry'], className=holds,
+        base, entry='%s[%s, %s]' % (pattern, key['entry'], value['entry']),
+        name='%s[%s, %s]' % (pattern, key['name'], value['name']),
+        holder='%s[%s, %s]' % (pattern, key['holder'], value['holder']),
+        lateName=late['entry'] if late else '', className=holds,
     )
 
   def _canBeMadeOf(self, className: str, parts: List[Record]) -> bool:
@@ -1972,7 +2070,7 @@ class ClassGenerator:
     return self._createClassText().getStandInText(reason)
 
   def getNamedLists(self) -> List[str]:
-    """Gives the names Qt has for the kinds of list that hold the
+    """Gives the names Qt has for the specializations of lists that hold the
     class, as 'QModelIndexList' in the file of QModelIndex. The package
     of the part has to know that each is found in this file."""
     generator = self.getRitualGenerator()

@@ -393,9 +393,8 @@ class AxisAccumulator(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-axisaccumulator.html
     """
     #  Qt3DInput::Input::AxisAccumulator::AxisAccumulator()
-    self._noteCreation(AxisAccumulator, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input15AxisAccumulatorC1Ev',
-    ))
+    self._noteCreation(AxisAccumulator, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15AxisAccumulatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

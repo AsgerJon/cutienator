@@ -266,9 +266,9 @@ class UpdateSkinningPaletteJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::UpdateSkinningPaletteJob::
     #      UpdateSkinningPaletteJob()
-    self._noteCreation(UpdateSkinningPaletteJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render24UpdateSkinningPaletteJobC1Ev',
-    ))
+    self._noteCreation(UpdateSkinningPaletteJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render24UpdateSkinningPaletteJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

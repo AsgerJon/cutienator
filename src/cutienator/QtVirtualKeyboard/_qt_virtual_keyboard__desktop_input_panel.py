@@ -139,10 +139,10 @@ class DesktopInputPanel(QtVirtualKeyboard.AppInputPanel):
     """
     #  QString QtVirtualKeyboard::DesktopInputPanel::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard17DesktopInputPanel2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,10 +270,10 @@ class DesktopInputPanel(QtVirtualKeyboard.AppInputPanel):
     """
     #  QtVirtualKeyboard::DesktopInputPanel::DesktopInputPanel(QObject
     #      *parent)
-    self._noteCreation(DesktopInputPanel, lambda: Rituals.call(
+    self._noteCreation(DesktopInputPanel, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard17DesktopInputPanelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

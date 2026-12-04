@@ -216,9 +216,8 @@ class QSurfaceDataProxyPrivate(QAbstractDataProxyPrivate):
     https://doc.qt.io/qt-6/qsurfacedataproxyprivate.html
     """
     #  QSurfaceDataProxyPrivate::QSurfaceDataProxyPrivate()
-    self._noteCreation(QSurfaceDataProxyPrivate, lambda: Rituals.call(
-        'ritual_ZN24QSurfaceDataProxyPrivateC1Ev',
-    ))
+    self._noteCreation(QSurfaceDataProxyPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN24QSurfaceDataProxyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

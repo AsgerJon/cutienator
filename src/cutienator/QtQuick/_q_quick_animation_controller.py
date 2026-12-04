@@ -135,10 +135,9 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
     """
     #  QString QQuickAnimationController::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuickAnimationController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickAnimationController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,10 +322,9 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAnimationController::QQuickAnimationController(QObject *parent)
-    self._noteCreation(QQuickAnimationController, lambda: Rituals.call(
-        'ritual_ZN25QQuickAnimationControllerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAnimationController, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickAnimationControllerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

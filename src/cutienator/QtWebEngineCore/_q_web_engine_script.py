@@ -425,9 +425,8 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginescript.html#QWebEngineScript
     """
     #  QWebEngineScript::QWebEngineScript()
-    self._noteCreation(QWebEngineScript, lambda: Rituals.call(
-        'ritual_ZN16QWebEngineScriptC1Ev',
-    ))
+    self._noteCreation(QWebEngineScript, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN16QWebEngineScriptC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineScript) -> None:
@@ -446,9 +445,9 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWebEngineScript::QWebEngineScript(const QWebEngineScript &other)
-    self._noteCreation(QWebEngineScript, lambda: Rituals.call(
-        'ritual_ZN16QWebEngineScriptC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineScript, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN16QWebEngineScriptC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

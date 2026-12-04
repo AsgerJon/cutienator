@@ -1164,9 +1164,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdomnode.html#QDomNode
     """
     #  QDomNode::QDomNode()
-    self._noteCreation(QDomNode, lambda: Rituals.call(
-        'ritual_ZN8QDomNodeC1Ev',
-    ))
+    self._noteCreation(QDomNode, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, node: QDomNode) -> None:
@@ -1184,9 +1183,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QDomNode::QDomNode(const QDomNode &node)
-    self._noteCreation(QDomNode, lambda: Rituals.call(
-        'ritual_ZN8QDomNodeC1ERKS_', self._valueOf(node),
-    ))
+    self._noteCreation(QDomNode, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomNodeC1ERKS_', self._valueOf(node)))
 
   @overload(QDomNodePrivate)
   @overload(NoneType)
@@ -1205,9 +1203,9 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDomNode::QDomNode(QDomNodePrivate *a0)
-    self._noteCreation(QDomNode, lambda: Rituals.call(
-        'ritual_ZN8QDomNodeC1EP15QDomNodePrivate', self._addressOf(a0),
-    ))
+    self._noteCreation(QDomNode, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomNodeC1EP15QDomNodePrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

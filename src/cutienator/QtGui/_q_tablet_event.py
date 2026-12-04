@@ -456,9 +456,8 @@ class QTabletEvent(QSinglePointEvent):
       Python's own.
     """
     #  QTabletEvent::QTabletEvent(const QTabletEvent &a0)
-    self._noteCreation(QTabletEvent, lambda: Rituals.call(
-        'ritual_ZN12QTabletEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QTabletEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QTabletEventC1ERKS_', self._valueOf(a0)))
 
   @overload(
       QEvent.Type, QPointingDevice, QPointF, QPointF, float, float, float,
@@ -544,15 +543,14 @@ class QTabletEvent(QSinglePointEvent):
     #      float xTilt, float yTilt, float tangentialPressure, qreal
     #      rotation, float z, Qt::KeyboardModifiers keyState, Qt::MouseButton
     #      button, Qt::MouseButtons buttons)
-    self._noteCreation(QTabletEvent, lambda: Rituals.call(
+    self._noteCreation(QTabletEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QTabletEventC1EN6QEvent4TypeEPK15QPointingDeviceRK7QPoi'
         'ntFS7_dfffdf6QFlagsIN2Qt16KeyboardModifierEENS9_11MouseButtonES8_I'
-        'SC_E',
-        t.value, self._addressOf(device), self._valueOf(pos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), pressure, xTilt, yTilt,
-        tangentialPressure, rotation, z, keyState.value, button.value,
-        buttons.value,
-    ))
+        'SC_E', t.value, self._addressOf(device),
+        self._valueOf(pos, 'QPointF'), self._valueOf(globalPos, 'QPointF'),
+        pressure, xTilt, yTilt, tangentialPressure, rotation, z,
+        keyState.value, button.value, buttons.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

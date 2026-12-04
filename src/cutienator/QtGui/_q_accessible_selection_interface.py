@@ -281,9 +281,9 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html
     """
     #  QAccessibleSelectionInterface::QAccessibleSelectionInterface()
-    self._noteCreation(QAccessibleSelectionInterface, lambda: Rituals.call(
-        'ritual_ZN29QAccessibleSelectionInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QAccessibleSelectionInterface, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QAccessibleSelectionInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

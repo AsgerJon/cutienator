@@ -375,9 +375,10 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/cuboidgeometry-geometrydata.html#GeometryData
       """
       #  CuboidGeometry::GeometryData::GeometryData()
-      self._noteCreation(CuboidGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN14CuboidGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          CuboidGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN14CuboidGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: CuboidGeometry.GeometryData) -> None:
@@ -399,10 +400,11 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  CuboidGeometry::GeometryData::GeometryData(const
       #      CuboidGeometry::GeometryData &other)
-      self._noteCreation(CuboidGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN14CuboidGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          CuboidGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN14CuboidGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,10 +468,9 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString CuboidGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14CuboidGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN14CuboidGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, float, float, QSize, QSize, QSize)
@@ -522,12 +523,12 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     #      CuboidGeometry::generateCuboidGeometry(float xExtent, float
     #      yExtent, float zExtent, QSize yzMeshResolution, QSize
     #      xzMeshResolution, QSize xyMeshResolution)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN14CuboidGeometry22generateCuboidGeometryEfff5QSizeS0_S0_',
         xExtent, yExtent, zExtent, CuteMixin._valueOf(yzMeshResolution),
         CuteMixin._valueOf(xzMeshResolution),
-        CuteMixin._valueOf(xyMeshResolution),
-    )
+        CuteMixin._valueOf(xyMeshResolution))
     return CuboidGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,10 +1112,9 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  CuboidGeometry::CuboidGeometry(QQuick3DObject *parent)
-    self._noteCreation(CuboidGeometry, lambda: Rituals.call(
-        'ritual_ZN14CuboidGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(CuboidGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN14CuboidGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

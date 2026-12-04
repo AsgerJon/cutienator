@@ -126,10 +126,9 @@ class QSctpSocket(QTcpSocket):
       The text Qt gave back.
     """
     #  QString QSctpSocket::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QSctpSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QSctpSocket2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +247,9 @@ class QSctpSocket(QTcpSocket):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSctpSocket::QSctpSocket(QObject *parent)
-    self._noteCreation(QSctpSocket, lambda: Rituals.call(
-        'ritual_ZN11QSctpSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSctpSocket, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QSctpSocketC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

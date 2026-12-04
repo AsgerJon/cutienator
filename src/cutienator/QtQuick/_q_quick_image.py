@@ -173,10 +173,9 @@ class QQuickImage(QQuickImageBase):
       The text Qt gave back.
     """
     #  QString QQuickImage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickImage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,9 +478,9 @@ class QQuickImage(QQuickImageBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickImage::QQuickImage(QQuickItem *parent)
-    self._noteCreation(QQuickImage, lambda: Rituals.call(
-        'ritual_ZN11QQuickImageC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickImage, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickImageC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickImagePrivate, QQuickItem)
   @overload(QQuickImagePrivate, NoneType)
@@ -509,10 +508,10 @@ class QQuickImage(QQuickImageBase):
       object.
     """
     #  QQuickImage::QQuickImage(QQuickImagePrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickImage, lambda: Rituals.call(
+    self._noteCreation(QQuickImage, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN11QQuickImageC1ER18QQuickImagePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

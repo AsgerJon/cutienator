@@ -198,10 +198,10 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
     """
     #  QString QVirtualKeyboardSelectionListModel::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN34QVirtualKeyboardSelectionListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,10 +489,10 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
     #  QVirtualKeyboardSelectionListModel::
     #      QVirtualKeyboardSelectionListModel(QObject *parent)
     self._noteCreation(
-        QVirtualKeyboardSelectionListModel, lambda: Rituals.call(
+        QVirtualKeyboardSelectionListModel, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
             'ritual_ZN34QVirtualKeyboardSelectionListModelC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

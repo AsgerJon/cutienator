@@ -252,9 +252,9 @@ class QQmlRangeFilter(QQmlRoleFilter):
       """
       #  QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary()
       self._noteCreation(
-          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.call(
-              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev',
-          ))
+          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -280,10 +280,10 @@ class QQmlRangeFilter(QQmlRoleFilter):
       #  QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary(
       #      const QQmlRangeFilter::RangeExclusiveBoundary &other)
       self._noteCreation(
-          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.call(
+          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,10 +347,9 @@ class QQmlRangeFilter(QQmlRoleFilter):
       The text Qt gave back.
     """
     #  QString QQmlRangeFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQmlRangeFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN15QQmlRangeFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QVariant)
@@ -374,10 +373,9 @@ class QQmlRangeFilter(QQmlRoleFilter):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQmlRangeFilter::exclusive(const QVariant &value)
-    address = Rituals.call(
-        'ritual_ZN15QQmlRangeFilter9exclusiveERK8QVariant',
-        CuteMixin._valueOf(value),
-    )
+    address = Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN15QQmlRangeFilter9exclusiveERK8QVariant',
+        CuteMixin._valueOf(value))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -581,10 +579,9 @@ class QQmlRangeFilter(QQmlRoleFilter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlRangeFilter::QQmlRangeFilter(QObject *parent)
-    self._noteCreation(QQmlRangeFilter, lambda: Rituals.call(
-        'ritual_ZN15QQmlRangeFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlRangeFilter, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN15QQmlRangeFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

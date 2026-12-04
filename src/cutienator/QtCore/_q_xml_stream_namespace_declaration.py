@@ -239,10 +239,9 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QXmlStreamNamespaceDeclaration &lhs, const
     #      QXmlStreamNamespaceDeclaration &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK30QXmlStreamNamespaceDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK30QXmlStreamNamespaceDeclarationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -271,10 +270,9 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QXmlStreamNamespaceDeclaration &lhs, const
     #      QXmlStreamNamespaceDeclaration &rhs)
-    return Rituals.call(
-        'ritual_ZneRK30QXmlStreamNamespaceDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK30QXmlStreamNamespaceDeclarationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -300,9 +298,9 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamnamespacedeclaration.html
     """
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration()
-    self._noteCreation(QXmlStreamNamespaceDeclaration, lambda: Rituals.call(
-        'ritual_ZN30QXmlStreamNamespaceDeclarationC1Ev',
-    ))
+    self._noteCreation(
+        QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN30QXmlStreamNamespaceDeclarationC1Ev'))
 
   @overload(str, str)
   def __init__(self, prefix: str, namespaceUri: str) -> None:
@@ -326,10 +324,11 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration(const
     #      QString &prefix, const QString &namespaceUri)
-    self._noteCreation(QXmlStreamNamespaceDeclaration, lambda: Rituals.call(
-        'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERK7QStringS2_',
-        prefix, namespaceUri,
-    ))
+    self._noteCreation(
+        QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
+            'QtCore',
+            'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERK7QStringS2_',
+            prefix, namespaceUri))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamNamespaceDeclaration) -> None:
@@ -351,10 +350,10 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration(const
     #      QXmlStreamNamespaceDeclaration &other)
-    self._noteCreation(QXmlStreamNamespaceDeclaration, lambda: Rituals.call(
-        'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

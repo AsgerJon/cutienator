@@ -445,9 +445,8 @@ class QSGInternalImageNode(QSGVisitableNode):
     https://doc.qt.io/qt-6/qsginternalimagenode.html#QSGInternalImageNode
     """
     #  QSGInternalImageNode::QSGInternalImageNode()
-    self._noteCreation(QSGInternalImageNode, lambda: Rituals.call(
-        'ritual_ZN20QSGInternalImageNodeC1Ev',
-    ))
+    self._noteCreation(QSGInternalImageNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QSGInternalImageNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

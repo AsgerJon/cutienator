@@ -1048,9 +1048,8 @@ class QSGSoftwareInternalRectangleNode(QSGInternalRectangleNode):
     """
     #  QSGSoftwareInternalRectangleNode::QSGSoftwareInternalRectangleNode()
     self._noteCreation(
-        QSGSoftwareInternalRectangleNode, lambda: Rituals.call(
-            'ritual_ZN32QSGSoftwareInternalRectangleNodeC1Ev',
-        ))
+        QSGSoftwareInternalRectangleNode, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN32QSGSoftwareInternalRectangleNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

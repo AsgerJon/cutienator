@@ -144,10 +144,9 @@ class QQmlSystemInformation(QObject):
       The text Qt gave back.
     """
     #  QString QQmlSystemInformation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQmlSystemInformation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlCore', 'ritual_ZN21QQmlSystemInformation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,10 +461,9 @@ class QQmlSystemInformation(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlSystemInformation::QQmlSystemInformation(QObject *parent)
-    self._noteCreation(QQmlSystemInformation, lambda: Rituals.call(
-        'ritual_ZN21QQmlSystemInformationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlSystemInformation, lambda: Rituals.callFrom(
+        'QtQmlCore', 'ritual_ZN21QQmlSystemInformationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

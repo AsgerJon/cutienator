@@ -373,9 +373,8 @@ class Frustum(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/frustum.html#Frustum
     """
     #  Frustum::Frustum()
-    self._noteCreation(Frustum, lambda: Rituals.call(
-        'ritual_ZN7FrustumC1Ev',
-    ))
+    self._noteCreation(Frustum, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN7FrustumC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Frustum) -> None:
@@ -393,9 +392,8 @@ class Frustum(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Frustum::Frustum(const Frustum &other)
-    self._noteCreation(Frustum, lambda: Rituals.call(
-        'ritual_ZN7FrustumC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Frustum, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN7FrustumC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

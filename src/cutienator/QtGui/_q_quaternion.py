@@ -208,9 +208,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qquaternion-axes.html#Axes
       """
       #  QQuaternion::Axes::Axes()
-      self._noteCreation(QQuaternion.Axes, lambda: Rituals.call(
-          'ritual_ZN11QQuaternion4AxesC1Ev',
-      ))
+      self._noteCreation(QQuaternion.Axes, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QQuaternion4AxesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuaternion.Axes) -> None:
@@ -228,9 +227,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QQuaternion::Axes::Axes(const QQuaternion::Axes &other)
-      self._noteCreation(QQuaternion.Axes, lambda: Rituals.call(
-          'ritual_ZN11QQuaternion4AxesC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuaternion.Axes, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QQuaternion4AxesC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +328,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  Axis QQuaternion::Axis::fromVector3D(QVector3D v)
-      address = Rituals.call(
-          'ritual_ZN11QQuaternion4Axis12fromVector3DE9QVector3D',
-          CuteMixin._valueOf(v),
-      )
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QQuaternion4Axis12fromVector3DE9QVector3D',
+          CuteMixin._valueOf(v))
       return QQuaternion.Axis._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,9 +479,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qquaternion-axis.html#Axis
       """
       #  QQuaternion::Axis::Axis()
-      self._noteCreation(QQuaternion.Axis, lambda: Rituals.call(
-          'ritual_ZN11QQuaternion4AxisC1Ev',
-      ))
+      self._noteCreation(QQuaternion.Axis, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QQuaternion4AxisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuaternion.Axis) -> None:
@@ -501,9 +498,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QQuaternion::Axis::Axis(const QQuaternion::Axis &other)
-      self._noteCreation(QQuaternion.Axis, lambda: Rituals.call(
-          'ritual_ZN11QQuaternion4AxisC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuaternion.Axis, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QQuaternion4AxisC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,10 +548,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  float QQuaternion::dotProduct(const QQuaternion &q1, const QQuaternion
     #      &q2)
-    return Rituals.call(
-        'ritual_ZN11QQuaternion10dotProductERKS_S1_',
-        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion10dotProductERKS_S1_',
+        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2))
 
   @staticmethod
   @overload(QVector3D, float)
@@ -583,10 +579,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::fromAxisAndAngle(const QVector3D &axis, float
     #      angle)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion16fromAxisAndAngleERK9QVector3Df',
-        CuteMixin._valueOf(axis), angle,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion16fromAxisAndAngleERK9QVector3Df',
+        CuteMixin._valueOf(axis), angle)
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -626,9 +621,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::fromAxisAndAngle(float x, float y, float z,
     #      float angle)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion16fromAxisAndAngleEffff', x, y, z, angle,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion16fromAxisAndAngleEffff', x, y, z,
+        angle)
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -660,9 +655,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::fromEulerAngles(float pitch, float yaw, float
     #      roll)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion15fromEulerAnglesEfff', pitch, yaw, roll,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion15fromEulerAnglesEfff', pitch, yaw,
+        roll)
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -687,10 +682,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion QQuaternion::fromAxes(Axes axes)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion8fromAxesENS_4AxesE',
-        CuteMixin._valueOf(axes),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion8fromAxesENS_4AxesE',
+        CuteMixin._valueOf(axes))
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -729,11 +723,10 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::fromAxes(const QVector3D &xAxis, const
     #      QVector3D &yAxis, const QVector3D &zAxis)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion8fromAxesERK9QVector3DS2_S2_',
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion8fromAxesERK9QVector3DS2_S2_',
         CuteMixin._valueOf(xAxis), CuteMixin._valueOf(yAxis),
-        CuteMixin._valueOf(zAxis),
-    )
+        CuteMixin._valueOf(zAxis))
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -764,10 +757,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::fromDirection(const QVector3D &direction,
     #      const QVector3D &up)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion13fromDirectionERK9QVector3DS2_',
-        CuteMixin._valueOf(direction), CuteMixin._valueOf(up),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion13fromDirectionERK9QVector3DS2_',
+        CuteMixin._valueOf(direction), CuteMixin._valueOf(up))
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -798,10 +790,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::rotationTo(const QVector3D &from, const
     #      QVector3D &to)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion10rotationToERK9QVector3DS2_',
-        CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion10rotationToERK9QVector3DS2_',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to))
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -835,10 +826,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::slerp(const QQuaternion &q1, const
     #      QQuaternion &q2, float t)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion5slerpERKS_S1_f',
-        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2), t,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion5slerpERKS_S1_f',
+        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2), t)
     return QQuaternion._cuteOwning(address)
 
   @staticmethod
@@ -872,10 +862,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion QQuaternion::nlerp(const QQuaternion &q1, const
     #      QQuaternion &q2, float t)
-    address = Rituals.call(
-        'ritual_ZN11QQuaternion5nlerpERKS_S1_f',
-        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2), t,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternion5nlerpERKS_S1_f',
+        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2), t)
     return QQuaternion._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1482,10 +1471,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QQuaternion &q1, const QQuaternion &q2)
-    return Rituals.call(
-        'ritual_ZeqRK11QQuaternionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(q2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK11QQuaternionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(q2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1512,10 +1500,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QQuaternion &q1, const QQuaternion &q2)
-    return Rituals.call(
-        'ritual_ZneRK11QQuaternionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(q2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK11QQuaternionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(q2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1548,10 +1535,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator+(const QQuaternion &q1, const QQuaternion &q2)
-    address = Rituals.call(
-        'ritual_ZplRK11QQuaternionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(q2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZplRK11QQuaternionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(q2))
     return QQuaternion._cuteOwning(address)
 
   @overload.fallback
@@ -1585,10 +1571,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator-(const QQuaternion &q1, const QQuaternion &q2)
-    address = Rituals.call(
-        'ritual_ZmiRK11QQuaternionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(q2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmiRK11QQuaternionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(q2))
     return QQuaternion._cuteOwning(address)
 
   @overload.fallback
@@ -1621,9 +1606,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator*(float factor, const QQuaternion &quaternion)
-    address = Rituals.call(
-        'ritual_ZmlfRK11QQuaternion', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlfRK11QQuaternion', factor,
+        CuteMixin._valueOf(self))
     return QQuaternion._cuteOwning(address)
 
   @overload.fallback
@@ -1656,9 +1641,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator*(const QQuaternion &quaternion, float factor)
-    address = Rituals.call(
-        'ritual_ZmlRK11QQuaternionf', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK11QQuaternionf', CuteMixin._valueOf(self),
+        factor)
     return QQuaternion._cuteOwning(address)
 
   @overload(THIS)
@@ -1683,10 +1668,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator*(const QQuaternion &q1, const QQuaternion &q2)
-    address = Rituals.call(
-        'ritual_ZmlRK11QQuaternionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(q2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK11QQuaternionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(q2))
     return QQuaternion._cuteOwning(address)
 
   @overload.fallback
@@ -1711,9 +1695,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator-(const QQuaternion &quaternion)
-    address = Rituals.call(
-        'ritual_ZngRK11QQuaternion', CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZngRK11QQuaternion', CuteMixin._valueOf(self))
     return QQuaternion._cuteOwning(address)
 
   @overload(float)
@@ -1737,9 +1720,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion operator/(const QQuaternion &quaternion, float divisor)
-    address = Rituals.call(
-        'ritual_ZdvRK11QQuaternionf', CuteMixin._valueOf(self), divisor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZdvRK11QQuaternionf', CuteMixin._valueOf(self),
+        divisor)
     return QQuaternion._cuteOwning(address)
 
   @overload.fallback
@@ -1764,9 +1747,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#QQuaternion
     """
     #  QQuaternion::QQuaternion()
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1Ev',
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1Ev'))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -1784,9 +1766,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QQuaternion::QQuaternion(Qt::Initialization a0)
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1EN2Qt14InitializationE', a0.value))
 
   @overload(float, float, float, float)
   def __init__(
@@ -1819,9 +1800,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     """
     #  QQuaternion::QQuaternion(float scalar, float xpos, float ypos, float
     #      zpos)
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1Effff', scalar, xpos, ypos, zpos,
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1Effff', scalar, xpos, ypos, zpos))
 
   @overload(float, QVector3D)
   def __init__(self, scalar: float, vector: QVector3D) -> None:
@@ -1842,10 +1822,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuaternion::QQuaternion(float scalar, const QVector3D &vector)
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1EfRK9QVector3D',
-        scalar, self._valueOf(vector),
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1EfRK9QVector3D', scalar,
+        self._valueOf(vector)))
 
   @overload(QVector4D)
   def __init__(self, vector: QVector4D) -> None:
@@ -1863,9 +1842,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuaternion::QQuaternion(const QVector4D &vector)
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1ERK9QVector4D', self._valueOf(vector),
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1ERK9QVector4D',
+        self._valueOf(vector)))
 
   @overload(THIS)
   def __init__(self, other: QQuaternion) -> None:
@@ -1883,9 +1862,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuaternion::QQuaternion(const QQuaternion &other)
-    self._noteCreation(QQuaternion, lambda: Rituals.call(
-        'ritual_ZN11QQuaternionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QQuaternionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

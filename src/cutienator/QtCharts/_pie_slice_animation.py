@@ -290,10 +290,9 @@ class PieSliceAnimation(ChartAnimation):
       object.
     """
     #  PieSliceAnimation::PieSliceAnimation(PieSliceItem *sliceItem)
-    self._noteCreation(PieSliceAnimation, lambda: Rituals.call(
-        'ritual_ZN17PieSliceAnimationC1EP12PieSliceItem',
-        self._addressOf(sliceItem),
-    ))
+    self._noteCreation(PieSliceAnimation, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17PieSliceAnimationC1EP12PieSliceItem',
+        self._addressOf(sliceItem)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

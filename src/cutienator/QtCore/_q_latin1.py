@@ -121,11 +121,10 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     #  char *QLatin1::convertFromUnicode(char *out, QStringView in,
     #      QStringConverter::State *state)
     out = CuteMixin._memoryOf(out, ctypes.c_char, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringViewPN20QStringCo'
-        'nverterBase5StateE',
-        out[0], in_, state,
-    )
+        'nverterBase5StateE', out[0], in_, state)
 
   @staticmethod
   @overload(object, str)
@@ -158,9 +157,9 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     """
     #  char *QLatin1::convertFromUnicode(char *out, QStringView in)
     out = CuteMixin._memoryOf(out, ctypes.c_char, True)
-    return Rituals.call(
-        'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringView', out[0], in_,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringView',
+        out[0], in_)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,9 +221,8 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlatin1.html#QLatin1
     """
     #  QLatin1::QLatin1()
-    self._noteCreation(QLatin1, lambda: Rituals.call(
-        'ritual_ZN7QLatin1C1Ev',
-    ))
+    self._noteCreation(QLatin1, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QLatin1C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLatin1) -> None:
@@ -242,9 +240,8 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLatin1::QLatin1(const QLatin1 &other)
-    self._noteCreation(QLatin1, lambda: Rituals.call(
-        'ritual_ZN7QLatin1C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLatin1, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QLatin1C1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

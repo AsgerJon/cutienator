@@ -760,9 +760,8 @@ class QCState(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcstate.html#QCState
     """
     #  QCState::QCState()
-    self._noteCreation(QCState, lambda: Rituals.call(
-        'ritual_ZN7QCStateC1Ev',
-    ))
+    self._noteCreation(QCState, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCState) -> None:
@@ -780,9 +779,8 @@ class QCState(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCState::QCState(const QCState &other)
-    self._noteCreation(QCState, lambda: Rituals.call(
-        'ritual_ZN7QCStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCState, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCStateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

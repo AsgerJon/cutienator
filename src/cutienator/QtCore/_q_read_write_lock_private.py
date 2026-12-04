@@ -247,9 +247,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qreadwritelockprivate-reader.html#Reader
       """
       #  QReadWriteLockPrivate::Reader::Reader()
-      self._noteCreation(QReadWriteLockPrivate.Reader, lambda: Rituals.call(
-          'ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev',
-      ))
+      self._noteCreation(
+          QReadWriteLockPrivate.Reader, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QReadWriteLockPrivate.Reader) -> None:
@@ -271,10 +271,10 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QReadWriteLockPrivate::Reader::Reader(const
       #      QReadWriteLockPrivate::Reader &other)
-      self._noteCreation(QReadWriteLockPrivate.Reader, lambda: Rituals.call(
-          'ritual_ZN21QReadWriteLockPrivate6ReaderC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QReadWriteLockPrivate.Reader, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN21QReadWriteLockPrivate6ReaderC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,9 +321,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  quintptr QReadWriteLockPrivate::describeState(void *dd)
     dd = CuteMixin._memoryOf(dd, None, True)
-    return Rituals.call(
-        'ritual_ZN21QReadWriteLockPrivate13describeStateEPv', dd[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QReadWriteLockPrivate13describeStateEPv',
+        dd[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,9 +520,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QReadWriteLockPrivate::QReadWriteLockPrivate(bool isRecursive)
-    self._noteCreation(QReadWriteLockPrivate, lambda: Rituals.call(
-        'ritual_ZN21QReadWriteLockPrivateC1Eb', isRecursive,
-    ))
+    self._noteCreation(QReadWriteLockPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QReadWriteLockPrivateC1Eb', isRecursive))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

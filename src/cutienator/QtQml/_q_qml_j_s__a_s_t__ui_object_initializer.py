@@ -292,11 +292,10 @@ class UiObjectInitializer(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiObjectInitializer::UiObjectInitializer(
     #      UiObjectMemberList *members)
-    self._noteCreation(UiObjectInitializer, lambda: Rituals.call(
+    self._noteCreation(UiObjectInitializer, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST19UiObjectInitializerC1EPNS0_18UiObjectMemberL'
-        'istE',
-        self._addressOf(pool), self._addressOf(members),
-    ))
+        'istE', self._addressOf(pool), self._addressOf(members)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

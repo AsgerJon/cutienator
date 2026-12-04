@@ -144,9 +144,8 @@ class QSvgVideo(QSvgNode):
     Qt's own words: https://doc.qt.io/qt-6/qsvgvideo.html#QSvgVideo
     """
     #  QSvgVideo::QSvgVideo()
-    self._noteCreation(QSvgVideo, lambda: Rituals.call(
-        'ritual_ZN9QSvgVideoC1Ev',
-    ))
+    self._noteCreation(QSvgVideo, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgVideoC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

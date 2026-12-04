@@ -310,9 +310,9 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphicsDevicePrivate::Adapter::Adapter()
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.Adapter, lambda: Rituals.call(
-              'ritual_ZN27QQuickGraphicsDevicePrivate7AdapterC1Ev',
-          ))
+          QQuickGraphicsDevicePrivate.Adapter, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN27QQuickGraphicsDevicePrivate7AdapterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphicsDevicePrivate.Adapter) -> None:
@@ -335,10 +335,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphicsDevicePrivate::Adapter::Adapter(const
       #      QQuickGraphicsDevicePrivate::Adapter &other)
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.Adapter, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.Adapter, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate7AdapterC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,10 +518,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::
       #      DeviceAndCommandQueue()
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceAndCommandQueue, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.DeviceAndCommandQueue,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueu'
-              'eC1Ev',
-          ))
+              'eC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -550,11 +551,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #      DeviceAndCommandQueue(const
       #      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue &other)
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceAndCommandQueue, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.DeviceAndCommandQueue,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueu'
-              'eC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'eC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,9 +732,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphicsDevicePrivate::DeviceAndContext::DeviceAndContext()
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceAndContext, lambda: Rituals.call(
-              'ritual_ZN27QQuickGraphicsDevicePrivate16DeviceAndContextC1Ev',
-          ))
+          QQuickGraphicsDevicePrivate.DeviceAndContext,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN27QQuickGraphicsDevicePrivate16DeviceAndContextC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -760,11 +763,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphicsDevicePrivate::DeviceAndContext::DeviceAndContext(
       #      const QQuickGraphicsDevicePrivate::DeviceAndContext &other)
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceAndContext, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.DeviceAndContext,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate16DeviceAndContextC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1001,9 +1004,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphicsDevicePrivate::DeviceObjects::DeviceObjects()
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceObjects, lambda: Rituals.call(
-              'ritual_ZN27QQuickGraphicsDevicePrivate13DeviceObjectsC1Ev',
-          ))
+          QQuickGraphicsDevicePrivate.DeviceObjects,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN27QQuickGraphicsDevicePrivate13DeviceObjectsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1029,11 +1033,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphicsDevicePrivate::DeviceObjects::DeviceObjects(const
       #      QQuickGraphicsDevicePrivate::DeviceObjects &other)
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.DeviceObjects, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.DeviceObjects,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate13DeviceObjectsC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1191,9 +1195,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphicsDevicePrivate::PhysicalDevice::PhysicalDevice()
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.PhysicalDevice, lambda: Rituals.call(
-              'ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1Ev',
-          ))
+          QQuickGraphicsDevicePrivate.PhysicalDevice,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1220,11 +1225,11 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphicsDevicePrivate::PhysicalDevice::PhysicalDevice(const
       #      QQuickGraphicsDevicePrivate::PhysicalDevice &other)
       self._noteCreation(
-          QQuickGraphicsDevicePrivate.PhysicalDevice, lambda: Rituals.call(
+          QQuickGraphicsDevicePrivate.PhysicalDevice,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1279,10 +1284,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsDevicePrivate
     #      *QQuickGraphicsDevicePrivate::get(QQuickGraphicsDevice *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QQuickGraphicsDevicePrivate3getEP20QQuickGraphicsDevice',
-        CuteMixin._addressOf(p),
-    )
+        CuteMixin._addressOf(p))
     return QQuickGraphicsDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1410,9 +1415,8 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickgraphicsdeviceprivate.html
     """
     #  QQuickGraphicsDevicePrivate::QQuickGraphicsDevicePrivate()
-    self._noteCreation(QQuickGraphicsDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickGraphicsDevicePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickGraphicsDevicePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickGraphicsDevicePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsDevicePrivate) -> None:
@@ -1433,10 +1437,9 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsDevicePrivate::QQuickGraphicsDevicePrivate(const
     #      QQuickGraphicsDevicePrivate &other)
-    self._noteCreation(QQuickGraphicsDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickGraphicsDevicePrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQuickGraphicsDevicePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickGraphicsDevicePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

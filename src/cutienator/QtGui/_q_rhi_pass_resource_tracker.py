@@ -306,9 +306,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       """
       #  QRhiPassResourceTracker::Buffer::Buffer()
       self._noteCreation(
-          QRhiPassResourceTracker.Buffer, lambda: Rituals.call(
-              'ritual_ZN23QRhiPassResourceTracker6BufferC1Ev',
-          ))
+          QRhiPassResourceTracker.Buffer, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QRhiPassResourceTracker6BufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiPassResourceTracker.Buffer) -> None:
@@ -331,10 +330,9 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       #  QRhiPassResourceTracker::Buffer::Buffer(const
       #      QRhiPassResourceTracker::Buffer &other)
       self._noteCreation(
-          QRhiPassResourceTracker.Buffer, lambda: Rituals.call(
-              'ritual_ZN23QRhiPassResourceTracker6BufferC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QRhiPassResourceTracker.Buffer, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QRhiPassResourceTracker6BufferC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,9 +473,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       """
       #  QRhiPassResourceTracker::Texture::Texture()
       self._noteCreation(
-          QRhiPassResourceTracker.Texture, lambda: Rituals.call(
-              'ritual_ZN23QRhiPassResourceTracker7TextureC1Ev',
-          ))
+          QRhiPassResourceTracker.Texture, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QRhiPassResourceTracker7TextureC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiPassResourceTracker.Texture) -> None:
@@ -500,10 +497,9 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       #  QRhiPassResourceTracker::Texture::Texture(const
       #      QRhiPassResourceTracker::Texture &other)
       self._noteCreation(
-          QRhiPassResourceTracker.Texture, lambda: Rituals.call(
-              'ritual_ZN23QRhiPassResourceTracker7TextureC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QRhiPassResourceTracker.Texture, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QRhiPassResourceTracker7TextureC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,9 +719,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       """
       #  QRhiPassResourceTracker::UsageState::UsageState()
       self._noteCreation(
-          QRhiPassResourceTracker.UsageState, lambda: Rituals.call(
-              'ritual_ZN23QRhiPassResourceTracker10UsageStateC1Ev',
-          ))
+          QRhiPassResourceTracker.UsageState, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QRhiPassResourceTracker10UsageStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiPassResourceTracker.UsageState) -> None:
@@ -748,10 +743,10 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
       #  QRhiPassResourceTracker::UsageState::UsageState(const
       #      QRhiPassResourceTracker::UsageState &other)
       self._noteCreation(
-          QRhiPassResourceTracker.UsageState, lambda: Rituals.call(
+          QRhiPassResourceTracker.UsageState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN23QRhiPassResourceTracker10UsageStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -806,11 +801,10 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     """
     #  BufferStage QRhiPassResourceTracker::toPassTrackerBufferStage(
     #      QRhiShaderResourceBinding::StageFlags stages)
-    return QRhiPassResourceTracker.BufferStage(Rituals.call(
+    return QRhiPassResourceTracker.BufferStage(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QRhiPassResourceTracker24toPassTrackerBufferStageE6QFla'
-        'gsIN25QRhiShaderResourceBinding9StageFlagEE',
-        stages.value,
-    ))
+        'gsIN25QRhiShaderResourceBinding9StageFlagEE', stages.value))
 
   @staticmethod
   @overload(QRhiShaderResourceBinding.StageFlags)
@@ -841,11 +835,10 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     """
     #  TextureStage QRhiPassResourceTracker::toPassTrackerTextureStage(
     #      QRhiShaderResourceBinding::StageFlags stages)
-    return QRhiPassResourceTracker.TextureStage(Rituals.call(
+    return QRhiPassResourceTracker.TextureStage(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QRhiPassResourceTracker25toPassTrackerTextureStageE6QFl'
-        'agsIN25QRhiShaderResourceBinding9StageFlagEE',
-        stages.value,
-    ))
+        'agsIN25QRhiShaderResourceBinding9StageFlagEE', stages.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -923,9 +916,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhipassresourcetracker.html
     """
     #  QRhiPassResourceTracker::QRhiPassResourceTracker()
-    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.call(
-        'ritual_ZN23QRhiPassResourceTrackerC1Ev',
-    ))
+    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiPassResourceTrackerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiPassResourceTracker) -> None:
@@ -946,9 +938,9 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiPassResourceTracker::QRhiPassResourceTracker(const
     #      QRhiPassResourceTracker &other)
-    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.call(
-        'ritual_ZN23QRhiPassResourceTrackerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiPassResourceTrackerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

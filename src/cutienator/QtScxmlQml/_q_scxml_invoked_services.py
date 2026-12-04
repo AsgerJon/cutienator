@@ -142,10 +142,9 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QScxmlInvokedServices::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QScxmlInvokedServices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN21QScxmlInvokedServices2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_stateMachine_offset() -> int:
@@ -157,10 +156,10 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qscxmlinvokedservices.html
     """
     #  size_t QScxmlInvokedServices::_qt_property_m_stateMachine_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxmlQml',
         'ritual_ZN21QScxmlInvokedServices34_qt_property_m_stateMachine_offs'
-        'etEv',
-    )
+        'etEv')
 
   @staticmethod
   def _qt_property_m_children_offset() -> int:
@@ -172,9 +171,9 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qscxmlinvokedservices.html
     """
     #  size_t QScxmlInvokedServices::_qt_property_m_children_offset()
-    return Rituals.call(
-        'ritual_ZN21QScxmlInvokedServices30_qt_property_m_children_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtScxmlQml',
+        'ritual_ZN21QScxmlInvokedServices30_qt_property_m_children_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,10 +414,9 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScxmlInvokedServices::QScxmlInvokedServices(QObject *parent)
-    self._noteCreation(QScxmlInvokedServices, lambda: Rituals.call(
-        'ritual_ZN21QScxmlInvokedServicesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScxmlInvokedServices, lambda: Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN21QScxmlInvokedServicesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

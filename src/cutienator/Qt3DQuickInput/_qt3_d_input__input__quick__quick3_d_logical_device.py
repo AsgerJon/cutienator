@@ -137,10 +137,10 @@ class Quick3DLogicalDevice(QObject):
     """
     #  QString Qt3DInput::Input::Quick::Quick3DLogicalDevice::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick20Quick3DLogicalDevice2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,10 +252,10 @@ class Quick3DLogicalDevice(QObject):
     """
     #  Qt3DInput::Input::Quick::Quick3DLogicalDevice::
     #      Quick3DLogicalDevice(QObject *parent)
-    self._noteCreation(Quick3DLogicalDevice, lambda: Rituals.call(
+    self._noteCreation(Quick3DLogicalDevice, lambda: Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick20Quick3DLogicalDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

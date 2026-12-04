@@ -339,9 +339,9 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
       """
       #  QSGSoftwareThreadedRenderLoop::WindowData::WindowData()
       self._noteCreation(
-          QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.call(
-              'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1Ev',
-          ))
+          QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -367,10 +367,10 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
       #  QSGSoftwareThreadedRenderLoop::WindowData::WindowData(const
       #      QSGSoftwareThreadedRenderLoop::WindowData &other)
       self._noteCreation(
-          QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.call(
+          QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

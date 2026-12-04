@@ -1320,9 +1320,8 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsmetamethod.html#QQmlJSMetaMethod
     """
     #  QQmlJSMetaMethod::QQmlJSMetaMethod()
-    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSMetaMethodC1Ev',
-    ))
+    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1Ev'))
 
   @overload(str)
   @overload(str, str)
@@ -1346,9 +1345,9 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QQmlJSMetaMethod::QQmlJSMetaMethod(QString name, QString returnType)
-    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSMetaMethodC1E7QStringS0_', name, returnType,
-    ))
+    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1E7QStringS0_', name,
+        returnType))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaMethod) -> None:
@@ -1367,9 +1366,9 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSMetaMethod::QQmlJSMetaMethod(const QQmlJSMetaMethod &other)
-    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSMetaMethodC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

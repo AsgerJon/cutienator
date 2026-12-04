@@ -91,9 +91,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QXmlUtils::isEncName(QStringView encName)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils9isEncNameE11QStringView', encName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils9isEncNameE11QStringView', encName)
 
   @staticmethod
   @overload(int)
@@ -110,7 +109,7 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QXmlUtils::isChar(const char32_t c)
-    return Rituals.call('ritual_ZN9QXmlUtils6isCharEDi', c)
+    return Rituals.callFrom('QtCore', 'ritual_ZN9QXmlUtils6isCharEDi', c)
 
   @staticmethod
   @overload(QChar)
@@ -127,9 +126,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isNameChar(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils10isNameCharE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils10isNameCharE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -146,9 +145,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isLetter(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils8isLetterE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils8isLetterE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(str)
@@ -165,7 +164,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QXmlUtils::isNCName(QStringView ncName)
-    return Rituals.call('ritual_ZN9QXmlUtils8isNCNameE11QStringView', ncName)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils8isNCNameE11QStringView', ncName)
 
   @staticmethod
   @overload(str)
@@ -182,9 +182,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QXmlUtils::isPublicID(QStringView candidate)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils10isPublicIDE11QStringView', candidate,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils10isPublicIDE11QStringView', candidate)
 
   @staticmethod
   @overload(int, int, QChar)
@@ -218,10 +217,10 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QXmlUtils::rangeContains(RangeIter begin, RangeIter end, const
     #      QChar c)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QXmlUtils13rangeContainsEPK13QXmlCharRangeS2_5QChar',
-        begin, end, CuteMixin._valueOf(c),
-    )
+        begin, end, CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -238,9 +237,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isBaseChar(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils10isBaseCharE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils10isBaseCharE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -257,9 +256,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isDigit(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils7isDigitE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils7isDigitE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -276,9 +275,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isExtender(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils10isExtenderE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils10isExtenderE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -295,9 +294,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isIdeographic(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils13isIdeographicE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils13isIdeographicE5QChar',
+        CuteMixin._valueOf(c))
 
   @staticmethod
   @overload(QChar)
@@ -314,9 +313,9 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QXmlUtils::isCombiningChar(const QChar c)
-    return Rituals.call(
-        'ritual_ZN9QXmlUtils15isCombiningCharE5QChar', CuteMixin._valueOf(c),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtils15isCombiningCharE5QChar',
+        CuteMixin._valueOf(c))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,9 +377,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qxmlutils.html#QXmlUtils
     """
     #  QXmlUtils::QXmlUtils()
-    self._noteCreation(QXmlUtils, lambda: Rituals.call(
-        'ritual_ZN9QXmlUtilsC1Ev',
-    ))
+    self._noteCreation(QXmlUtils, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtilsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXmlUtils) -> None:
@@ -398,9 +396,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QXmlUtils::QXmlUtils(const QXmlUtils &other)
-    self._noteCreation(QXmlUtils, lambda: Rituals.call(
-        'ritual_ZN9QXmlUtilsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlUtils, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QXmlUtilsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

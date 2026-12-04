@@ -189,9 +189,9 @@ class QQuick3DXrActionMapper(QObject):
       """
       #  QQuick3DXrActionMapper::HapticData::HapticData()
       self._noteCreation(
-          QQuick3DXrActionMapper.HapticData, lambda: Rituals.call(
-              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev',
-          ))
+          QQuick3DXrActionMapper.HapticData, lambda: Rituals.callFrom(
+              'QtQuick3DXr',
+              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DXrActionMapper.HapticData) -> None:
@@ -214,10 +214,10 @@ class QQuick3DXrActionMapper(QObject):
       #  QQuick3DXrActionMapper::HapticData::HapticData(const
       #      QQuick3DXrActionMapper::HapticData &other)
       self._noteCreation(
-          QQuick3DXrActionMapper.HapticData, lambda: Rituals.call(
+          QQuick3DXrActionMapper.HapticData, lambda: Rituals.callFrom(
+              'QtQuick3DXr',
               'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

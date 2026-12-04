@@ -155,10 +155,10 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     """
     #  QString QmlAmbientTemperatureReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN28QmlAmbientTemperatureReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_temperature_offset() -> int:
@@ -171,10 +171,10 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     """
     #  size_t
     #      QmlAmbientTemperatureReading::_qt_property_m_temperature_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN28QmlAmbientTemperatureReading33_qt_property_m_temperatur'
-        'e_offsetEv',
-    )
+        'e_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,11 +335,11 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     """
     #  QmlAmbientTemperatureReading::QmlAmbientTemperatureReading(
     #      QAmbientTemperatureSensor *sensor)
-    self._noteCreation(QmlAmbientTemperatureReading, lambda: Rituals.call(
-        'ritual_ZN28QmlAmbientTemperatureReadingC1EP25QAmbientTemperatureSe'
-        'nsor',
-        self._addressOf(sensor),
-    ))
+    self._noteCreation(
+        QmlAmbientTemperatureReading, lambda: Rituals.callFrom(
+            'QtSensorsQuick',
+            'ritual_ZN28QmlAmbientTemperatureReadingC1EP25QAmbientTemperatur'
+            'eSe' 'nsor', self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

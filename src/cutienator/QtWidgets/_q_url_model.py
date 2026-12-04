@@ -268,9 +268,8 @@ class QUrlModel(QStandardItemModel):
       https://doc.qt.io/qt-6/qurlmodel-watchitem.html#WatchItem
       """
       #  QUrlModel::WatchItem::WatchItem()
-      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.call(
-          'ritual_ZN9QUrlModel9WatchItemC1Ev',
-      ))
+      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN9QUrlModel9WatchItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QUrlModel.WatchItem) -> None:
@@ -289,9 +288,9 @@ class QUrlModel(QStandardItemModel):
         stays Python's own.
       """
       #  QUrlModel::WatchItem::WatchItem(const QUrlModel::WatchItem &other)
-      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.call(
-          'ritual_ZN9QUrlModel9WatchItemC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN9QUrlModel9WatchItemC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

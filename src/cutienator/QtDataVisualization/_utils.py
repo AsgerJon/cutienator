@@ -120,7 +120,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  GLuint Utils::getNearestPowerOfTwo(GLuint value)
-    return Rituals.call('ritual_ZN5Utils20getNearestPowerOfTwoEj', value)
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils20getNearestPowerOfTwoEj',
+        value)
 
   @staticmethod
   @overload(QColor)
@@ -144,10 +146,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QVector4D around the copy Qt gave back. Python owns it.
     """
     #  QVector4D Utils::vectorFromColor(const QColor &color)
-    address = Rituals.call(
-        'ritual_ZN5Utils15vectorFromColorERK6QColor',
-        CuteMixin._valueOf(color),
-    )
+    address = Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils15vectorFromColorERK6QColor',
+        CuteMixin._valueOf(color))
     from ..QtGui import QVector4D
     return QVector4D._cuteOwning(address)
 
@@ -173,10 +174,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor Utils::colorFromVector(const QVector3D &colorVector)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils15colorFromVectorERK9QVector3D',
-        CuteMixin._valueOf(colorVector),
-    )
+        CuteMixin._valueOf(colorVector))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -202,10 +203,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor Utils::colorFromVector(const QVector4D &colorVector)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils15colorFromVectorERK9QVector4D',
-        CuteMixin._valueOf(colorVector),
-    )
+        CuteMixin._valueOf(colorVector))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -234,10 +235,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QVector4D around the copy Qt gave back. Python owns it.
     """
     #  QVector4D Utils::getSelection(QPoint mousepos, int height)
-    address = Rituals.call(
-        'ritual_ZN5Utils12getSelectionE6QPointi',
-        CuteMixin._valueOf(mousepos), height,
-    )
+    address = Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils12getSelectionE6QPointi',
+        CuteMixin._valueOf(mousepos), height)
     from ..QtGui import QVector4D
     return QVector4D._cuteOwning(address)
 
@@ -263,10 +263,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
     #  QImage Utils::getGradientImage(QLinearGradient &gradient)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils16getGradientImageER15QLinearGradient',
-        CuteMixin._addressOf(gradient),
-    )
+        CuteMixin._addressOf(gradient))
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -304,10 +304,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
     """
     #  QString Utils::formatLabelSprintf(const QByteArray &format, ParamType
     #      paramType, qreal value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils18formatLabelSprintfERK10QByteArrayNS_9ParamTypeEd',
-        CuteMixin._valueOf(format), paramType.value, value,
-    )
+        CuteMixin._valueOf(format), paramType.value, value)
 
   @staticmethod
   @overload(ParamType, float, QLocale, str, str, int, str, QByteArray)
@@ -368,12 +368,12 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #      const QLocale &locale, const QString &preStr, const QString
     #      &postStr, int precision, char formatSpec, const QByteArray
     #      &format)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils20formatLabelLocalizedENS_9ParamTypeEdRK7QLocaleRK7'
-        'QStringS6_icRK10QByteArray',
-        paramType.value, value, CuteMixin._valueOf(locale), preStr, postStr,
-        precision, formatSpec.encode('latin-1'), CuteMixin._valueOf(format),
-    )
+        'QStringS6_icRK10QByteArray', paramType.value, value,
+        CuteMixin._valueOf(locale), preStr, postStr, precision,
+        formatSpec.encode('latin-1'), CuteMixin._valueOf(format))
 
   @staticmethod
   def defaultLabelFormat() -> str:
@@ -389,7 +389,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString Utils::defaultLabelFormat()
-    return Rituals.call('ritual_ZN5Utils18defaultLabelFormatEv')
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils18defaultLabelFormatEv')
 
   @staticmethod
   @overload(float, float, float)
@@ -412,7 +413,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  float Utils::wrapValue(float value, float min, float max)
-    return Rituals.call('ritual_ZN5Utils9wrapValueEfff', value, min, max)
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils9wrapValueEfff', value, min,
+        max)
 
   @staticmethod
   @overload(QVector3D)
@@ -437,10 +440,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
     #  QQuaternion Utils::calculateRotation(const QVector3D &xyzRotations)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN5Utils17calculateRotationERK9QVector3D',
-        CuteMixin._valueOf(xyzRotations),
-    )
+        CuteMixin._valueOf(xyzRotations))
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -468,10 +471,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'ParamType(number)' gives.
     """
     #  ParamType Utils::mapFormatCharToParamType(char formatSpec)
-    return Utils.ParamType(Rituals.call(
-        'ritual_ZN5Utils24mapFormatCharToParamTypeEc',
-        formatSpec.encode('latin-1'),
-    ))
+    return Utils.ParamType(Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5Utils24mapFormatCharToParamTypeEc',
+        formatSpec.encode('latin-1')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,7 +535,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/utils.html#Utils
     """
     #  Utils::Utils()
-    self._noteCreation(Utils, lambda: Rituals.call('ritual_ZN5UtilsC1Ev'))
+    self._noteCreation(Utils, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5UtilsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Utils) -> None:
@@ -550,9 +553,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ Utils, which stays Python's own.
     """
     #  Utils::Utils(const Utils &other)
-    self._noteCreation(Utils, lambda: Rituals.call(
-        'ritual_ZN5UtilsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Utils, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN5UtilsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

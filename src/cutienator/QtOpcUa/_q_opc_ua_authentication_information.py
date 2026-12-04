@@ -302,9 +302,9 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaauthenticationinformation.html
     """
     #  QOpcUaAuthenticationInformation::QOpcUaAuthenticationInformation()
-    self._noteCreation(QOpcUaAuthenticationInformation, lambda: Rituals.call(
-        'ritual_ZN31QOpcUaAuthenticationInformationC1Ev',
-    ))
+    self._noteCreation(
+        QOpcUaAuthenticationInformation, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN31QOpcUaAuthenticationInformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaAuthenticationInformation) -> None:
@@ -325,10 +325,10 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaAuthenticationInformation::QOpcUaAuthenticationInformation(const
     #      QOpcUaAuthenticationInformation &a0)
-    self._noteCreation(QOpcUaAuthenticationInformation, lambda: Rituals.call(
-        'ritual_ZN31QOpcUaAuthenticationInformationC1ERKS_',
-        self._valueOf(rhs),
-    ))
+    self._noteCreation(
+        QOpcUaAuthenticationInformation, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN31QOpcUaAuthenticationInformationC1ERKS_',
+            self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

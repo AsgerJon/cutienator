@@ -83,7 +83,8 @@ class QGb18030Codec(QTextCodec):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QGb18030Codec::_name()
-    address = Rituals.call('ritual_ZN13QGb18030Codec5_nameEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec5_nameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -101,7 +102,8 @@ class QGb18030Codec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QGb18030Codec::_aliases()
-    address = Rituals.call('ritual_ZN13QGb18030Codec8_aliasesEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_aliasesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -113,7 +115,8 @@ class QGb18030Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qgb18030codec.html#_mibEnum
     """
     #  int QGb18030Codec::_mibEnum()
-    return Rituals.call('ritual_ZN13QGb18030Codec8_mibEnumEv')
+    return Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_mibEnumEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,9 +307,8 @@ class QGb18030Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qgb18030codec.html#QGb18030Codec
     """
     #  QGb18030Codec::QGb18030Codec()
-    self._noteCreation(QGb18030Codec, lambda: Rituals.call(
-        'ritual_ZN13QGb18030CodecC1Ev',
-    ))
+    self._noteCreation(QGb18030Codec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QGb18030CodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

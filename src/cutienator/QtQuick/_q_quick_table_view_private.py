@@ -461,9 +461,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       """
       #  QQuickTableViewPrivate::EdgeRange::EdgeRange()
       self._noteCreation(
-          QQuickTableViewPrivate.EdgeRange, lambda: Rituals.call(
-              'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1Ev',
-          ))
+          QQuickTableViewPrivate.EdgeRange, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTableViewPrivate.EdgeRange) -> None:
@@ -486,10 +485,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       #  QQuickTableViewPrivate::EdgeRange::EdgeRange(const
       #      QQuickTableViewPrivate::EdgeRange &other)
       self._noteCreation(
-          QQuickTableViewPrivate.EdgeRange, lambda: Rituals.call(
+          QQuickTableViewPrivate.EdgeRange, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,9 +708,9 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       """
       #  QQuickTableViewPrivate::SectionData::SectionData()
       self._noteCreation(
-          QQuickTableViewPrivate.SectionData, lambda: Rituals.call(
-              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev',
-          ))
+          QQuickTableViewPrivate.SectionData, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTableViewPrivate.SectionData) -> None:
@@ -734,10 +733,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       #  QQuickTableViewPrivate::SectionData::SectionData(const
       #      QQuickTableViewPrivate::SectionData &other)
       self._noteCreation(
-          QQuickTableViewPrivate.SectionData, lambda: Rituals.call(
+          QQuickTableViewPrivate.SectionData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate11SectionDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1319,9 +1318,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       """
       #  QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest()
       self._noteCreation(
-          QQuickTableViewPrivate.TableEdgeLoadRequest, lambda: Rituals.call(
-              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev',
-          ))
+          QQuickTableViewPrivate.TableEdgeLoadRequest,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1349,11 +1349,11 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       #      TableEdgeLoadRequest(const
       #      QQuickTableViewPrivate::TableEdgeLoadRequest &other)
       self._noteCreation(
-          QQuickTableViewPrivate.TableEdgeLoadRequest, lambda: Rituals.call(
+          QQuickTableViewPrivate.TableEdgeLoadRequest,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1516,10 +1516,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     #  QQuickTableViewPrivate *QQuickTableViewPrivate::get(QQuickTableView
     #      *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickTableViewPrivate3getEP15QQuickTableView',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QQuickTableViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5214,9 +5214,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     https://doc.qt.io/qt-6/qquicktableviewprivate.html#QQuickTableViewPrivate
     """
     #  QQuickTableViewPrivate::QQuickTableViewPrivate()
-    self._noteCreation(QQuickTableViewPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickTableViewPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTableViewPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTableViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

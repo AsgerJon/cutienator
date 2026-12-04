@@ -261,9 +261,8 @@ class QSGNodeUpdater(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnodeupdater.html#QSGNodeUpdater
     """
     #  QSGNodeUpdater::QSGNodeUpdater()
-    self._noteCreation(QSGNodeUpdater, lambda: Rituals.call(
-        'ritual_ZN14QSGNodeUpdaterC1Ev',
-    ))
+    self._noteCreation(QSGNodeUpdater, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodeUpdaterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

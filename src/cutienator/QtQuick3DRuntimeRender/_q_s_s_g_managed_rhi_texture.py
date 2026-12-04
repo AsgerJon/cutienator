@@ -146,9 +146,8 @@ class QSSGManagedRhiTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmanagedrhitexture.html#QSSGManagedRhiTexture
     """
     #  QSSGManagedRhiTexture::QSSGManagedRhiTexture()
-    self._noteCreation(QSSGManagedRhiTexture, lambda: Rituals.call(
-        'ritual_ZN21QSSGManagedRhiTextureC1Ev',
-    ))
+    self._noteCreation(QSSGManagedRhiTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGManagedRhiTextureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

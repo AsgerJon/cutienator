@@ -269,9 +269,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtimerinfolist.html#QTimerInfoList
     """
     #  QTimerInfoList::QTimerInfoList()
-    self._noteCreation(QTimerInfoList, lambda: Rituals.call(
-        'ritual_ZN14QTimerInfoListC1Ev',
-    ))
+    self._noteCreation(QTimerInfoList, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTimerInfoListC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTimerInfoList) -> None:
@@ -289,9 +288,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTimerInfoList::QTimerInfoList(const QTimerInfoList &other)
-    self._noteCreation(QTimerInfoList, lambda: Rituals.call(
-        'ritual_ZN14QTimerInfoListC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTimerInfoList, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTimerInfoListC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

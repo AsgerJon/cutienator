@@ -89,9 +89,8 @@ class VariantAssociationObject(QV4.ReferenceObject):
       no object.
     """
     #  const QV4::VTable *QV4::VariantAssociationObject::staticVTable()
-    address = Rituals.call(
-        'ritual_ZN3QV424VariantAssociationObject12staticVTableEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV424VariantAssociationObject12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -124,11 +123,10 @@ class VariantAssociationObject(QV4.ReferenceObject):
     """
     #  QV4::Object *QV4::VariantAssociationObject::defaultPrototype(QV4::
     #      ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject16defaultPrototypeEPNS_15Ex'
-        'ecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'ecutionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -150,11 +148,10 @@ class VariantAssociationObject(QV4.ReferenceObject):
       object.
     """
     #  void QV4::VariantAssociationObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject14virtualDestroyEPNS_4Heap4'
-        'BaseE',
-        CuteMixin._addressOf(b),
-    )
+        'BaseE', CuteMixin._addressOf(b))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -195,12 +192,12 @@ class VariantAssociationObject(QV4.ReferenceObject):
     """
     #  bool QV4::VariantAssociationObject::virtualPut(Managed *that,
     #      PropertyKey id, const QV4::Value &value, Value *receiver)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject10virtualPutEPNS_7ManagedEN'
-        'S_11PropertyKeyERKNS_5ValueEPS4_',
-        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
-        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
-    )
+        'S_11PropertyKeyERKNS_5ValueEPS4_', CuteMixin._addressOf(that),
+        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
+        CuteMixin._addressOf(receiver))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -245,12 +242,12 @@ class VariantAssociationObject(QV4.ReferenceObject):
     #      QV4::Managed *that, PropertyKey id, const Value *receiver, bool
     #      *hasProperty)
     hasProperty = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject10virtualGetEPKNS_7ManagedE'
-        'NS_11PropertyKeyEPKNS_5ValueEPb',
-        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
-    )
+        'NS_11PropertyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(that),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
+        ctypes.addressof(hasProperty))
     return given, hasProperty.value
 
   @staticmethod
@@ -281,11 +278,11 @@ class VariantAssociationObject(QV4.ReferenceObject):
     """
     #  bool QV4::VariantAssociationObject::virtualDeleteProperty(QV4::Managed
     #      *that, PropertyKey id)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject21virtualDeletePropertyEPNS'
-        '_7ManagedENS_11PropertyKeyE',
-        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
-    )
+        '_7ManagedENS_11PropertyKeyE', CuteMixin._addressOf(that),
+        CuteMixin._valueOf(id))
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -325,11 +322,11 @@ class VariantAssociationObject(QV4.ReferenceObject):
     #  QV4::OwnPropertyKeyIterator
     #      *QV4::VariantAssociationObject::virtualOwnPropertyKeys(const
     #      Object *m, Value *target)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject22virtualOwnPropertyKeysEPK'
-        'NS_6ObjectEPNS_5ValueE',
-        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
-    )
+        'NS_6ObjectEPNS_5ValueE', CuteMixin._addressOf(m),
+        CuteMixin._addressOf(target))
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   @staticmethod
@@ -375,12 +372,12 @@ class VariantAssociationObject(QV4.ReferenceObject):
     #  PropertyAttributes
     #      QV4::VariantAssociationObject::virtualGetOwnProperty(const Managed
     #      *m, PropertyKey id, Property *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject21virtualGetOwnPropertyEPKN'
         'S_7ManagedENS_11PropertyKeyEPNS_8PropertyE',
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p),
-    )
+        CuteMixin._addressOf(p))
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
@@ -422,11 +419,11 @@ class VariantAssociationObject(QV4.ReferenceObject):
     #  int QV4::VariantAssociationObject::virtualMetacall(Object *object,
     #      QMetaObject::Call call, int index, void **a)
     a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424VariantAssociationObject15virtualMetacallEPNS_6Obje'
-        'ctEN11QMetaObject4CallEiPPv',
-        CuteMixin._addressOf(object), call.value, index, a[0],
-    )
+        'ctEN11QMetaObject4CallEiPPv', CuteMixin._addressOf(object),
+        call.value, index, a[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

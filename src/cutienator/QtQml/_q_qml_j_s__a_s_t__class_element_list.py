@@ -285,10 +285,10 @@ class ClassElementList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::ClassElementList::ClassElementList(PatternProperty
     #      *property, bool isStatic)
-    self._noteCreation(ClassElementList, lambda: Rituals.call(
+    self._noteCreation(ClassElementList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16ClassElementListC1EPNS0_15PatternPropertyEb',
-        self._addressOf(pool), self._addressOf(property), isStatic,
-    ))
+        self._addressOf(pool), self._addressOf(property), isStatic))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

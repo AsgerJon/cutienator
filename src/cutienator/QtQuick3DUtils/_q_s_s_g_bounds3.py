@@ -122,10 +122,10 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBounds3 QSSGBounds3::boundsOfPoints(const QVector3D &v0, const
     #      QVector3D &v1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN11QSSGBounds314boundsOfPointsERK9QVector3DS2_',
-        CuteMixin._valueOf(v0), CuteMixin._valueOf(v1),
-    )
+        CuteMixin._valueOf(v0), CuteMixin._valueOf(v1))
     return QSSGBounds3._cuteOwning(address)
 
   @staticmethod
@@ -156,10 +156,10 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBounds3 QSSGBounds3::centerExtents(const QVector3D &center, const
     #      QVector3D &extent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN11QSSGBounds313centerExtentsERK9QVector3DS2_',
-        CuteMixin._valueOf(center), CuteMixin._valueOf(extent),
-    )
+        CuteMixin._valueOf(center), CuteMixin._valueOf(extent))
     return QSSGBounds3._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,9 +513,8 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgbounds3.html#QSSGBounds3
     """
     #  QSSGBounds3::QSSGBounds3()
-    self._noteCreation(QSSGBounds3, lambda: Rituals.call(
-        'ritual_ZN11QSSGBounds3C1Ev',
-    ))
+    self._noteCreation(QSSGBounds3, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGBounds3C1Ev'))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -533,9 +532,9 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSSGBounds3::QSSGBounds3(Qt::Initialization a0)
-    self._noteCreation(QSSGBounds3, lambda: Rituals.call(
-        'ritual_ZN11QSSGBounds3C1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(QSSGBounds3, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGBounds3C1EN2Qt14InitializationE',
+        a0.value))
 
   @overload(QVector3D, QVector3D)
   def __init__(self, minimum: QVector3D, maximum: QVector3D) -> None:
@@ -558,10 +557,9 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBounds3::QSSGBounds3(const QVector3D &minimum, const QVector3D
     #      &maximum)
-    self._noteCreation(QSSGBounds3, lambda: Rituals.call(
-        'ritual_ZN11QSSGBounds3C1ERK9QVector3DS2_',
-        self._valueOf(minimum), self._valueOf(maximum),
-    ))
+    self._noteCreation(QSSGBounds3, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGBounds3C1ERK9QVector3DS2_',
+        self._valueOf(minimum), self._valueOf(maximum)))
 
   @overload(THIS)
   def __init__(self, other: QSSGBounds3) -> None:
@@ -579,9 +577,9 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGBounds3::QSSGBounds3(const QSSGBounds3 &other)
-    self._noteCreation(QSSGBounds3, lambda: Rituals.call(
-        'ritual_ZN11QSSGBounds3C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGBounds3, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGBounds3C1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

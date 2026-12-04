@@ -98,9 +98,9 @@ class ClipAnimatorManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-clipanimatormanager.html
     """
     #  Qt3DAnimation::Animation::ClipAnimatorManager::ClipAnimatorManager()
-    self._noteCreation(ClipAnimatorManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation19ClipAnimatorManagerC1Ev',
-    ))
+    self._noteCreation(ClipAnimatorManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation19ClipAnimatorManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

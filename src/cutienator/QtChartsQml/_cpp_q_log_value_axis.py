@@ -130,9 +130,8 @@ class CppQLogValueAxis(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqlogvalueaxis.html#CppQLogValueAxis
     """
     #  CppQLogValueAxis::CppQLogValueAxis()
-    self._noteCreation(CppQLogValueAxis, lambda: Rituals.call(
-        'ritual_ZN16CppQLogValueAxisC1Ev',
-    ))
+    self._noteCreation(CppQLogValueAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN16CppQLogValueAxisC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQLogValueAxis) -> None:
@@ -151,9 +150,9 @@ class CppQLogValueAxis(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CppQLogValueAxis::CppQLogValueAxis(const CppQLogValueAxis &other)
-    self._noteCreation(CppQLogValueAxis, lambda: Rituals.call(
-        'ritual_ZN16CppQLogValueAxisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQLogValueAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN16CppQLogValueAxisC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

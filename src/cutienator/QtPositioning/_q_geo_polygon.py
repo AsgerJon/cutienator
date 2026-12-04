@@ -398,10 +398,9 @@ class QGeoPolygon(QGeoShape):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoPolygon
     #      &polygon)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK11QGeoPolygon',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK11QGeoPolygon',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -427,9 +426,8 @@ class QGeoPolygon(QGeoShape):
     Qt's own words: https://doc.qt.io/qt-6/qgeopolygon.html#QGeoPolygon
     """
     #  QGeoPolygon::QGeoPolygon()
-    self._noteCreation(QGeoPolygon, lambda: Rituals.call(
-        'ritual_ZN11QGeoPolygonC1Ev',
-    ))
+    self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN11QGeoPolygonC1Ev'))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -448,10 +446,10 @@ class QGeoPolygon(QGeoShape):
       an element does not fit.
     """
     #  QGeoPolygon::QGeoPolygon(const QList<QGeoCoordinate> &path)
-    self._noteCreation(QGeoPolygon, lambda: Rituals.call(
+    self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN11QGeoPolygonC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path),
-    ))
+        self._valueOf(path)))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygon) -> None:
@@ -469,9 +467,9 @@ class QGeoPolygon(QGeoShape):
       Python's own.
     """
     #  QGeoPolygon::QGeoPolygon(const QGeoPolygon &other)
-    self._noteCreation(QGeoPolygon, lambda: Rituals.call(
-        'ritual_ZN11QGeoPolygonC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -489,9 +487,9 @@ class QGeoPolygon(QGeoShape):
       own.
     """
     #  QGeoPolygon::QGeoPolygon(const QGeoShape &other)
-    self._noteCreation(QGeoPolygon, lambda: Rituals.call(
-        'ritual_ZN11QGeoPolygonC1ERK9QGeoShape', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERK9QGeoShape',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

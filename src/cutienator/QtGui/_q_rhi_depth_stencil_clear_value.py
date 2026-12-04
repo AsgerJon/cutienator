@@ -240,10 +240,9 @@ class QRhiDepthStencilClearValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRhiDepthStencilClearValue &a, const
     #      QRhiDepthStencilClearValue &b)
-    return Rituals.call(
-        'ritual_ZeqRK26QRhiDepthStencilClearValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK26QRhiDepthStencilClearValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -272,10 +271,9 @@ class QRhiDepthStencilClearValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRhiDepthStencilClearValue &a, const
     #      QRhiDepthStencilClearValue &b)
-    return Rituals.call(
-        'ritual_ZneRK26QRhiDepthStencilClearValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK26QRhiDepthStencilClearValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -301,9 +299,8 @@ class QRhiDepthStencilClearValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhidepthstencilclearvalue.html
     """
     #  QRhiDepthStencilClearValue::QRhiDepthStencilClearValue()
-    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.call(
-        'ritual_ZN26QRhiDepthStencilClearValueC1Ev',
-    ))
+    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QRhiDepthStencilClearValueC1Ev'))
 
   @overload(float, int)
   def __init__(self, d: float, s: int) -> None:
@@ -326,9 +323,8 @@ class QRhiDepthStencilClearValue(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiDepthStencilClearValue::QRhiDepthStencilClearValue(float d,
     #      quint32 s)
-    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.call(
-        'ritual_ZN26QRhiDepthStencilClearValueC1Efj', d, s,
-    ))
+    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QRhiDepthStencilClearValueC1Efj', d, s))
 
   @overload(THIS)
   def __init__(self, other: QRhiDepthStencilClearValue) -> None:
@@ -349,9 +345,9 @@ class QRhiDepthStencilClearValue(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiDepthStencilClearValue::QRhiDepthStencilClearValue(const
     #      QRhiDepthStencilClearValue &other)
-    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.call(
-        'ritual_ZN26QRhiDepthStencilClearValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiDepthStencilClearValue, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QRhiDepthStencilClearValueC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

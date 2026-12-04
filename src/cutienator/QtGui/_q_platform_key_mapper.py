@@ -224,9 +224,8 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformkeymapper.html#QPlatformKeyMapper
     """
     #  QPlatformKeyMapper::QPlatformKeyMapper()
-    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.call(
-        'ritual_ZN18QPlatformKeyMapperC1Ev',
-    ))
+    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPlatformKeyMapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformKeyMapper) -> None:
@@ -247,9 +246,9 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformKeyMapper::QPlatformKeyMapper(const QPlatformKeyMapper
     #      &other)
-    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.call(
-        'ritual_ZN18QPlatformKeyMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPlatformKeyMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,9 +132,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QMimeMagicRule::typeName(Type type)
-    address = Rituals.call(
-        'ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE', type.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE', type.value)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -183,11 +182,10 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     #  bool QMimeMagicRule::matchSubstring(const char *dataPtr, qsizetype
     #      dataSize, quint64 rangeStart, quint64 rangeLength, quint64
     #      valueLength, const char *valueData, const char *mask)
-    return Rituals.call(
-        'ritual_ZN14QMimeMagicRule14matchSubstringEPKcxyyyS1_S1_',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMimeMagicRule14matchSubstringEPKcxyyyS1_S1_',
         dataPtr, len(dataPtr), rangeStart, rangeLength, valueLength,
-        CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask),
-    )
+        CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,10 +359,9 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Type(number)' gives.
     """
     #  Type QMimeMagicRule::type(const QByteArray &type)
-    return QMimeMagicRule.Type(Rituals.call(
-        'ritual_ZN14QMimeMagicRule4typeERK10QByteArray',
-        CuteMixin._valueOf(type),
-    ))
+    return QMimeMagicRule.Type(Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMimeMagicRule4typeERK10QByteArray',
+        CuteMixin._valueOf(type)))
 
   def value(self) -> QByteArray:
     """
@@ -655,9 +652,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMimeMagicRule::QMimeMagicRule(const QMimeMagicRule &other)
-    self._noteCreation(QMimeMagicRule, lambda: Rituals.call(
-        'ritual_ZN14QMimeMagicRuleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeMagicRule, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMimeMagicRuleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

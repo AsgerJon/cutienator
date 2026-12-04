@@ -291,9 +291,8 @@ class QSplitterHandlePrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qsplitterhandleprivate.html#QSplitterHandlePrivate
     """
     #  QSplitterHandlePrivate::QSplitterHandlePrivate()
-    self._noteCreation(QSplitterHandlePrivate, lambda: Rituals.call(
-        'ritual_ZN22QSplitterHandlePrivateC1Ev',
-    ))
+    self._noteCreation(QSplitterHandlePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QSplitterHandlePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

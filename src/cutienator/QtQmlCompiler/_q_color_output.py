@@ -199,9 +199,8 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcoloroutput.html#QColorOutput
     """
     #  QColorOutput::QColorOutput()
-    self._noteCreation(QColorOutput, lambda: Rituals.call(
-        'ritual_ZN12QColorOutputC1Ev',
-    ))
+    self._noteCreation(QColorOutput, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN12QColorOutputC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

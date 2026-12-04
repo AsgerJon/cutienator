@@ -108,9 +108,9 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QDBusMenuRegistrarInterface::staticInterfaceName()
-    chars = Rituals.call(
-        'ritual_ZN27QDBusMenuRegistrarInterface19staticInterfaceNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN27QDBusMenuRegistrarInterface19staticInterfaceNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

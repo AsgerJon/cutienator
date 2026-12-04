@@ -127,9 +127,9 @@ class ThenItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::ThenItem::ThenItem(const ThenItem &other)
-    self._noteCreation(ThenItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8ThenItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ThenItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8ThenItemC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

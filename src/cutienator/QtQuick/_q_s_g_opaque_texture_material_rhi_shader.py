@@ -137,9 +137,9 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
     #  QSGOpaqueTextureMaterialRhiShader::
     #      QSGOpaqueTextureMaterialRhiShader(int viewCount)
     self._noteCreation(
-        QSGOpaqueTextureMaterialRhiShader, lambda: Rituals.call(
-            'ritual_ZN33QSGOpaqueTextureMaterialRhiShaderC1Ei', viewCount,
-        ))
+        QSGOpaqueTextureMaterialRhiShader, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN33QSGOpaqueTextureMaterialRhiShaderC1Ei',
+            viewCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

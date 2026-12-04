@@ -322,9 +322,8 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshaderkey.html#QShaderKey
     """
     #  QShaderKey::QShaderKey()
-    self._noteCreation(QShaderKey, lambda: Rituals.call(
-        'ritual_ZN10QShaderKeyC1Ev',
-    ))
+    self._noteCreation(QShaderKey, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QShaderKeyC1Ev'))
 
   @overload(QShader.Source, QShaderVersion)
   @overload(QShader.Source, QShaderVersion, QShader.Variant)
@@ -357,11 +356,10 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderKey::QShaderKey(QShader::Source s, const QShaderVersion &sver,
     #      QShader::Variant svar)
-    self._noteCreation(QShaderKey, lambda: Rituals.call(
+    self._noteCreation(QShaderKey, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QShaderKeyC1EN7QShader6SourceERK14QShaderVersionNS0_7Va'
-        'riantE',
-        s.value, self._valueOf(sver), svar.value,
-    ))
+        'riantE', s.value, self._valueOf(sver), svar.value))
 
   @overload(THIS)
   def __init__(self, other: QShaderKey) -> None:
@@ -379,9 +377,8 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QShaderKey::QShaderKey(const QShaderKey &other)
-    self._noteCreation(QShaderKey, lambda: Rituals.call(
-        'ritual_ZN10QShaderKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderKey, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QShaderKeyC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

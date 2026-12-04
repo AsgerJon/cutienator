@@ -147,9 +147,8 @@ class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlscriptstringforeign.html
     """
     #  QQmlScriptStringForeign::QQmlScriptStringForeign()
-    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.call(
-        'ritual_ZN23QQmlScriptStringForeignC1Ev',
-    ))
+    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlScriptStringForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlScriptStringForeign) -> None:
@@ -170,9 +169,9 @@ class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlScriptStringForeign::QQmlScriptStringForeign(const
     #      QQmlScriptStringForeign &other)
-    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.call(
-        'ritual_ZN23QQmlScriptStringForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlScriptStringForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

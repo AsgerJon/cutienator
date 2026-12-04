@@ -126,10 +126,9 @@ class QQuickImageProvider(QQmlImageProviderBase):
       The text Qt gave back.
     """
     #  QString QQuickImageProvider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickImageProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickImageProvider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,11 +330,10 @@ class QQuickImageProvider(QQmlImageProviderBase):
       QQmlImageProviderBase.Flags().
     """
     #  QQuickImageProvider::QQuickImageProvider(ImageType type, Flags flags)
-    self._noteCreation(QQuickImageProvider, lambda: Rituals.call(
+    self._noteCreation(QQuickImageProvider, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN19QQuickImageProviderC1EN21QQmlImageProviderBase9ImageTyp'
-        'eE6QFlagsINS0_4FlagEE',
-        type.value, flags.value,
-    ))
+        'eE6QFlagsINS0_4FlagEE', type.value, flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -363,9 +363,8 @@ class Bars3DChangeBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/bars3dchangebitfield.html#Bars3DChangeBitField
     """
     #  Bars3DChangeBitField::Bars3DChangeBitField()
-    self._noteCreation(Bars3DChangeBitField, lambda: Rituals.call(
-        'ritual_ZN20Bars3DChangeBitFieldC1Ev',
-    ))
+    self._noteCreation(Bars3DChangeBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20Bars3DChangeBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Bars3DChangeBitField) -> None:
@@ -386,9 +385,9 @@ class Bars3DChangeBitField(CuteMixin, metaclass=MetaCute):
     """
     #  Bars3DChangeBitField::Bars3DChangeBitField(const Bars3DChangeBitField
     #      &other)
-    self._noteCreation(Bars3DChangeBitField, lambda: Rituals.call(
-        'ritual_ZN20Bars3DChangeBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Bars3DChangeBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20Bars3DChangeBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

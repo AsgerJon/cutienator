@@ -475,9 +475,8 @@ class QSGPainterNode(QSGVisitableNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#QSGPainterNode
     """
     #  QSGPainterNode::QSGPainterNode()
-    self._noteCreation(QSGPainterNode, lambda: Rituals.call(
-        'ritual_ZN14QSGPainterNodeC1Ev',
-    ))
+    self._noteCreation(QSGPainterNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGPainterNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

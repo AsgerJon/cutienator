@@ -114,11 +114,10 @@ class QQuickAbstractColorPickerPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickAbstractColorPickerPrivate
     #      *QQuickAbstractColorPickerPrivate::get(QQuickAbstractColorPicker
     #      *colorPicker)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN32QQuickAbstractColorPickerPrivate3getEP25QQuickAbstractC'
-        'olorPicker',
-        CuteMixin._addressOf(colorPicker),
-    )
+        'olorPicker', CuteMixin._addressOf(colorPicker))
     return QQuickAbstractColorPickerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,9 +295,9 @@ class QQuickAbstractColorPickerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickAbstractColorPickerPrivate::QQuickAbstractColorPickerPrivate()
     self._noteCreation(
-        QQuickAbstractColorPickerPrivate, lambda: Rituals.call(
-            'ritual_ZN32QQuickAbstractColorPickerPrivateC1Ev',
-        ))
+        QQuickAbstractColorPickerPrivate, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
+            'ritual_ZN32QQuickAbstractColorPickerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

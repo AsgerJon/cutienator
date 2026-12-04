@@ -200,9 +200,8 @@ class SetIteratorObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-setiteratorobjectdata.html
     """
     #  QV4::Heap::SetIteratorObjectData::SetIteratorObjectData()
-    self._noteCreation(SetIteratorObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap21SetIteratorObjectDataC1Ev',
-    ))
+    self._noteCreation(SetIteratorObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap21SetIteratorObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SetIteratorObjectData) -> None:
@@ -224,10 +223,9 @@ class SetIteratorObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::SetIteratorObjectData::SetIteratorObjectData(const
     #      QV4::Heap::SetIteratorObjectData &other)
-    self._noteCreation(SetIteratorObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap21SetIteratorObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::SetIteratorObjectData'),
-    ))
+    self._noteCreation(SetIteratorObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap21SetIteratorObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::SetIteratorObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

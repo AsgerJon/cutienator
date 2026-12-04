@@ -98,10 +98,10 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  bool QStackedWidgetPropertySheet::checkProperty(const QString
     #      &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QStackedWidgetPropertySheet13checkPropertyERK7QString',
-        propertyName,
-    )
+        propertyName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,11 +287,10 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  QStackedWidgetPropertySheet::QStackedWidgetPropertySheet(
     #      QStackedWidget *object, QObject *parent)
-    self._noteCreation(QStackedWidgetPropertySheet, lambda: Rituals.call(
+    self._noteCreation(QStackedWidgetPropertySheet, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QStackedWidgetPropertySheetC1EP14QStackedWidgetP7QObjec'
-        't',
-        self._addressOf(object), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(object), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

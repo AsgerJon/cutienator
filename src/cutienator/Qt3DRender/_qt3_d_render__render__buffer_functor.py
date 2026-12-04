@@ -311,11 +311,11 @@ class BufferFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::BufferFunctor::BufferFunctor(AbstractRenderer
     #      *renderer, BufferManager *manager)
-    self._noteCreation(BufferFunctor, lambda: Rituals.call(
+    self._noteCreation(BufferFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13BufferFunctorC1EPNS0_16AbstractRende'
-        'rerEPNS0_13BufferManagerE',
-        self._addressOf(renderer), self._addressOf(manager),
-    ))
+        'rerEPNS0_13BufferManagerE', self._addressOf(renderer),
+        self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: BufferFunctor) -> None:
@@ -337,10 +337,9 @@ class BufferFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::BufferFunctor::BufferFunctor(const
     #      Qt3DRender::Render::BufferFunctor &other)
-    self._noteCreation(BufferFunctor, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13BufferFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(BufferFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13BufferFunctorC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

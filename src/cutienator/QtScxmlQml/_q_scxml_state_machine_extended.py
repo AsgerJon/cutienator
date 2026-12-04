@@ -124,10 +124,9 @@ class QScxmlStateMachineExtended(QObject):
     """
     #  QString QScxmlStateMachineExtended::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QScxmlStateMachineExtended2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN26QScxmlStateMachineExtended2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QScxmlStateMachineExtended(QObject):
     """
     #  QScxmlStateMachineExtended::QScxmlStateMachineExtended(QObject
     #      *extendee)
-    self._noteCreation(QScxmlStateMachineExtended, lambda: Rituals.call(
-        'ritual_ZN26QScxmlStateMachineExtendedC1EP7QObject',
-        self._addressOf(extendee, 'QObject'),
-    ))
+    self._noteCreation(QScxmlStateMachineExtended, lambda: Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN26QScxmlStateMachineExtendedC1EP7QObject',
+        self._addressOf(extendee, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

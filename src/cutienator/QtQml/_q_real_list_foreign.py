@@ -156,9 +156,8 @@ class QRealListForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qreallistforeign.html#QRealListForeign
     """
     #  QRealListForeign::QRealListForeign()
-    self._noteCreation(QRealListForeign, lambda: Rituals.call(
-        'ritual_ZN16QRealListForeignC1Ev',
-    ))
+    self._noteCreation(QRealListForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QRealListForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRealListForeign) -> None:
@@ -177,9 +176,8 @@ class QRealListForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRealListForeign::QRealListForeign(const QRealListForeign &other)
-    self._noteCreation(QRealListForeign, lambda: Rituals.call(
-        'ritual_ZN16QRealListForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRealListForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QRealListForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

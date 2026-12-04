@@ -100,9 +100,11 @@ class GenericDeviceBackendNodeManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::GenericDeviceBackendNodeManager::
     #      GenericDeviceBackendNodeManager()
-    self._noteCreation(GenericDeviceBackendNodeManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input31GenericDeviceBackendNodeManagerC1Ev',
-    ))
+    self._noteCreation(
+        GenericDeviceBackendNodeManager, lambda: Rituals.callFrom(
+            'Qt3DInput',
+            'ritual_ZN9Qt3DInput5Input31GenericDeviceBackendNodeManagerC1E'
+            'v'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

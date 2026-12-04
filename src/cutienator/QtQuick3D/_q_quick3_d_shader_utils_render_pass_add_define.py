@@ -137,10 +137,10 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
     """
     #  QString QQuick3DShaderUtilsRenderPassAddDefine::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN38QQuick3DShaderUtilsRenderPassAddDefine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,9 +341,9 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
     #  QQuick3DShaderUtilsRenderPassAddDefine::
     #      QQuick3DShaderUtilsRenderPassAddDefine()
     self._noteCreation(
-        QQuick3DShaderUtilsRenderPassAddDefine, lambda: Rituals.call(
-            'ritual_ZN38QQuick3DShaderUtilsRenderPassAddDefineC1Ev',
-        ))
+        QQuick3DShaderUtilsRenderPassAddDefine, lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN38QQuick3DShaderUtilsRenderPassAddDefineC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

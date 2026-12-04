@@ -208,9 +208,8 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhibufferdata.html#QRhiBufferData
     """
     #  QRhiBufferData::QRhiBufferData()
-    self._noteCreation(QRhiBufferData, lambda: Rituals.call(
-        'ritual_ZN14QRhiBufferDataC1Ev',
-    ))
+    self._noteCreation(QRhiBufferData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiBufferDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiBufferData) -> None:
@@ -228,9 +227,8 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRhiBufferData::QRhiBufferData(const QRhiBufferData &other)
-    self._noteCreation(QRhiBufferData, lambda: Rituals.call(
-        'ritual_ZN14QRhiBufferDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiBufferData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiBufferDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

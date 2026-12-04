@@ -218,12 +218,12 @@ class QNullTexture(QRhiTexture):
     #  QNullTexture::QNullTexture(QRhiImplementation *rhi, Format format,
     #      const QSize &pixelSize, int depth, int arraySize, int sampleCount,
     #      Flags flags)
-    self._noteCreation(QNullTexture, lambda: Rituals.call(
+    self._noteCreation(QNullTexture, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QNullTextureC1EP18QRhiImplementationN11QRhiTexture6Form'
-        'atERK5QSizeiii6QFlagsINS2_4FlagEE',
-        self._addressOf(rhi), format.value, self._valueOf(pixelSize), depth,
-        arraySize, sampleCount, flags.value,
-    ))
+        'atERK5QSizeiii6QFlagsINS2_4FlagEE', self._addressOf(rhi),
+        format.value, self._valueOf(pixelSize), depth, arraySize,
+        sampleCount, flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

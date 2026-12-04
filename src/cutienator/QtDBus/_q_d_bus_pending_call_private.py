@@ -423,11 +423,10 @@ class QDBusPendingCallPrivate(QSharedData):
     """
     #  QDBusPendingCallPrivate::QDBusPendingCallPrivate(const QDBusMessage
     #      &sent, QDBusConnectionPrivate *connection)
-    self._noteCreation(QDBusPendingCallPrivate, lambda: Rituals.call(
+    self._noteCreation(QDBusPendingCallPrivate, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN23QDBusPendingCallPrivateC1ERK12QDBusMessageP22QDBusConne'
-        'ctionPrivate',
-        self._valueOf(sent), self._addressOf(connection),
-    ))
+        'ctionPrivate', self._valueOf(sent), self._addressOf(connection)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

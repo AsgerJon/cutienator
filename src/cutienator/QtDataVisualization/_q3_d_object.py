@@ -120,10 +120,9 @@ class Q3DObject(QObject):
       The text Qt gave back.
     """
     #  QString Q3DObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Q3DObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN9Q3DObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +276,9 @@ class Q3DObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DObject::Q3DObject(QObject *parent)
-    self._noteCreation(Q3DObject, lambda: Rituals.call(
-        'ritual_ZN9Q3DObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DObject, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN9Q3DObjectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

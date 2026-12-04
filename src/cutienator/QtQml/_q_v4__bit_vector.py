@@ -208,9 +208,8 @@ class BitVector(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QV4::BitVector::BitVector(int size, bool value)
-    self._noteCreation(BitVector, lambda: Rituals.call(
-        'ritual_ZN3QV49BitVectorC1Eib', size, value,
-    ))
+    self._noteCreation(BitVector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49BitVectorC1Eib', size, value))
 
   @overload(THIS)
   def __init__(self, other: BitVector) -> None:
@@ -228,9 +227,8 @@ class BitVector(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::BitVector::BitVector(const QV4::BitVector &other)
-    self._noteCreation(BitVector, lambda: Rituals.call(
-        'ritual_ZN3QV49BitVectorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BitVector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49BitVectorC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

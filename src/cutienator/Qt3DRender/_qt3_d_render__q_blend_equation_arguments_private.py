@@ -326,11 +326,11 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QBlendEquationArgumentsPrivate::
     #      QBlendEquationArgumentsPrivate(Render::StateMask type)
-    self._noteCreation(QBlendEquationArgumentsPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender30QBlendEquationArgumentsPrivateC1ENS_6Render'
-        '9StateMaskE',
-        type.value,
-    ))
+    self._noteCreation(
+        QBlendEquationArgumentsPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender30QBlendEquationArgumentsPrivateC1ENS_6Ren'
+            'der' '9StateMaskE', type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

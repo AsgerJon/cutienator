@@ -134,9 +134,8 @@ class QTextureBufferForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtexturebufferforeign.html#QTextureBufferForeign
     """
     #  QTextureBufferForeign::QTextureBufferForeign()
-    self._noteCreation(QTextureBufferForeign, lambda: Rituals.call(
-        'ritual_ZN21QTextureBufferForeignC1Ev',
-    ))
+    self._noteCreation(QTextureBufferForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QTextureBufferForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextureBufferForeign) -> None:
@@ -157,9 +156,9 @@ class QTextureBufferForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QTextureBufferForeign::QTextureBufferForeign(const
     #      QTextureBufferForeign &other)
-    self._noteCreation(QTextureBufferForeign, lambda: Rituals.call(
-        'ritual_ZN21QTextureBufferForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextureBufferForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QTextureBufferForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

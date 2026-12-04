@@ -267,9 +267,8 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgcustomshadermetadata.html
     """
     #  QSSGCustomShaderMetaData::QSSGCustomShaderMetaData()
-    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.call(
-        'ritual_ZN24QSSGCustomShaderMetaDataC1Ev',
-    ))
+    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGCustomShaderMetaDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGCustomShaderMetaData) -> None:
@@ -290,9 +289,9 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGCustomShaderMetaData::QSSGCustomShaderMetaData(const
     #      QSSGCustomShaderMetaData &other)
-    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.call(
-        'ritual_ZN24QSSGCustomShaderMetaDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN24QSSGCustomShaderMetaDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

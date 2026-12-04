@@ -1129,9 +1129,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkrequest.html#QNetworkRequest
     """
     #  QNetworkRequest::QNetworkRequest()
-    self._noteCreation(QNetworkRequest, lambda: Rituals.call(
-        'ritual_ZN15QNetworkRequestC1Ev',
-    ))
+    self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QNetworkRequestC1Ev'))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -1149,9 +1148,9 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QNetworkRequest::QNetworkRequest(const QUrl &url)
-    self._noteCreation(QNetworkRequest, lambda: Rituals.call(
-        'ritual_ZN15QNetworkRequestC1ERK4QUrl', self._valueOf(url),
-    ))
+    self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERK4QUrl',
+        self._valueOf(url)))
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequest) -> None:
@@ -1170,9 +1169,9 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNetworkRequest::QNetworkRequest(const QNetworkRequest &other)
-    self._noteCreation(QNetworkRequest, lambda: Rituals.call(
-        'ritual_ZN15QNetworkRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

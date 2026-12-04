@@ -206,10 +206,9 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN11QQuickShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,9 +639,9 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickShape::QQuickShape(QQuickItem *parent)
-    self._noteCreation(QQuickShape, lambda: Rituals.call(
-        'ritual_ZN11QQuickShapeC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickShape, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN11QQuickShapeC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickShapePrivate, QQuickItem)
   @overload(QQuickShapePrivate, NoneType)
@@ -670,10 +669,10 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQuickShape::QQuickShape(QQuickShapePrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickShape, lambda: Rituals.call(
+    self._noteCreation(QQuickShape, lambda: Rituals.callFrom(
+        'QtQuickShapes',
         'ritual_ZN11QQuickShapeC1ER18QQuickShapePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

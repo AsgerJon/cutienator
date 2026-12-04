@@ -130,9 +130,9 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssguserrenderpassmanager.html#maxUserPassSlots
     """
     #  size_t QSSGUserRenderPassManager::maxUserPassSlots()
-    return Rituals.call(
-        'ritual_ZN25QSSGUserRenderPassManager16maxUserPassSlotsEv',
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGUserRenderPassManager16maxUserPassSlotsEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,9 +347,9 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private a0)
-    self._noteCreation(QSSGUserRenderPassManager, lambda: Rituals.call(
-        'ritual_ZN25QSSGUserRenderPassManagerC1ENS_7PrivateE', a0.value,
-    ))
+    self._noteCreation(QSSGUserRenderPassManager, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGUserRenderPassManagerC1ENS_7PrivateE', a0.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

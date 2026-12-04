@@ -440,10 +440,9 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlJSMetaParameter &a, const
     #      QQmlJSMetaParameter &b)
-    return Rituals.call(
-        'ritual_ZeqRK19QQmlJSMetaParameterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZeqRK19QQmlJSMetaParameterS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -472,10 +471,9 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QQmlJSMetaParameter &a, const
     #      QQmlJSMetaParameter &b)
-    return Rituals.call(
-        'ritual_ZneRK19QQmlJSMetaParameterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZneRK19QQmlJSMetaParameterS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -509,9 +507,9 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaParameter::QQmlJSMetaParameter(const QQmlJSMetaParameter
     #      &other)
-    self._noteCreation(QQmlJSMetaParameter, lambda: Rituals.call(
-        'ritual_ZN19QQmlJSMetaParameterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaParameter, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN19QQmlJSMetaParameterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

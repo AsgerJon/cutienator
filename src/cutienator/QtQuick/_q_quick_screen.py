@@ -134,10 +134,9 @@ class QQuickScreen(QObject):
       The text Qt gave back.
     """
     #  QString QQuickScreen::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickScreen2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickScreen2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -168,10 +167,10 @@ class QQuickScreen(QObject):
     """
     #  QQuickScreenAttached *QQuickScreen::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickScreen21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickScreenAttached
     return QQuickScreenAttached._cuteAt(address)
 
@@ -243,9 +242,8 @@ class QQuickScreen(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qquickscreen.html#QQuickScreen
     """
     #  QQuickScreen::QQuickScreen()
-    self._noteCreation(QQuickScreen, lambda: Rituals.call(
-        'ritual_ZN12QQuickScreenC1Ev',
-    ))
+    self._noteCreation(QQuickScreen, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickScreenC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

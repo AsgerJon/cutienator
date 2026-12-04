@@ -303,10 +303,11 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
       #  QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
       #      OperationResult()
       self._noteCreation(
-          QRandomAccessAsyncFileThreadPoolBackend.OperationResult, lambda: Rituals.call(
+          QRandomAccessAsyncFileThreadPoolBackend.OperationResult,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15Operatio'
-              'nResultC1Ev',
-          ))
+              'nResultC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -335,11 +336,11 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
       #      OperationResult(const
       #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult &other)
       self._noteCreation(
-          QRandomAccessAsyncFileThreadPoolBackend.OperationResult, lambda: Rituals.call(
+          QRandomAccessAsyncFileThreadPoolBackend.OperationResult,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15Operatio'
-              'nResultC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'nResultC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

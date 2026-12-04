@@ -127,10 +127,10 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     """
     #  QQuickOverlayPrivate *QQuickOverlayPrivate::get(QQuickOverlay
     #      *overlay)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickOverlayPrivate3getEP13QQuickOverlay',
-        CuteMixin._addressOf(overlay),
-    )
+        CuteMixin._addressOf(overlay))
     return QQuickOverlayPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,9 +428,8 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickoverlayprivate.html#QQuickOverlayPrivate
     """
     #  QQuickOverlayPrivate::QQuickOverlayPrivate()
-    self._noteCreation(QQuickOverlayPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickOverlayPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickOverlayPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickOverlayPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

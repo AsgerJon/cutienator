@@ -376,9 +376,8 @@ class QTextTableFormat(QTextFrameFormat):
     https://doc.qt.io/qt-6/qtexttableformat.html#QTextTableFormat
     """
     #  QTextTableFormat::QTextTableFormat()
-    self._noteCreation(QTextTableFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextTableFormatC1Ev',
-    ))
+    self._noteCreation(QTextTableFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextTableFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextTableFormat) -> None:
@@ -397,9 +396,8 @@ class QTextTableFormat(QTextFrameFormat):
       Python's own.
     """
     #  QTextTableFormat::QTextTableFormat(const QTextTableFormat &other)
-    self._noteCreation(QTextTableFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextTableFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextTableFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextTableFormatC1ERKS_', self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -418,9 +416,9 @@ class QTextTableFormat(QTextFrameFormat):
       Python's own.
     """
     #  QTextTableFormat::QTextTableFormat(const QTextFormat &fmt)
-    self._noteCreation(QTextTableFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextTableFormatC1ERK11QTextFormat', self._valueOf(fmt),
-    ))
+    self._noteCreation(QTextTableFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextTableFormatC1ERK11QTextFormat',
+        self._valueOf(fmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

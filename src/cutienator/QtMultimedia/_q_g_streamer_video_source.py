@@ -125,10 +125,9 @@ class QGStreamerVideoSource(QObject):
       The text Qt gave back.
     """
     #  QString QGStreamerVideoSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QGStreamerVideoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QGStreamerVideoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,10 +359,10 @@ class QGStreamerVideoSource(QObject):
     """
     #  QGStreamerVideoSource::QGStreamerVideoSource(const QString
     #      &gstBinDescription, QObject *parent)
-    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.call(
+    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN21QGStreamerVideoSourceC1ERK7QStringP7QObject',
-        gstBinDescription, self._addressOf(parent, 'QObject'),
-    ))
+        gstBinDescription, self._addressOf(parent, 'QObject')))
 
   @overload(QObject)
   @overload(NoneType)
@@ -384,10 +383,9 @@ class QGStreamerVideoSource(QObject):
       object.
     """
     #  QGStreamerVideoSource::QGStreamerVideoSource(QObject *parent)
-    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.call(
-        'ritual_ZN21QGStreamerVideoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QGStreamerVideoSourceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -420,10 +418,10 @@ class QGStreamerVideoSource(QObject):
     """
     #  QGStreamerVideoSource::QGStreamerVideoSource(GstElement *gstElement,
     #      QObject *parent)
-    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.call(
+    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN21QGStreamerVideoSourceC1EP11_GstElementP7QObject',
-        gstElement, self._addressOf(parent, 'QObject'),
-    ))
+        gstElement, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

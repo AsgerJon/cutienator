@@ -208,11 +208,10 @@ class QCtfTraceMetadata(CuteMixin, metaclass=MetaCute):
     """
     #  QCtfTraceMetadata::QCtfTraceMetadata(QCtfTracePointProvider &provider,
     #      const QString &name, const QString &metadata)
-    self._noteCreation(QCtfTraceMetadata, lambda: Rituals.call(
+    self._noteCreation(QCtfTraceMetadata, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QCtfTraceMetadataC1ER22QCtfTracePointProviderRK7QString'
-        'S4_',
-        self._addressOf(provider), name, metadata,
-    ))
+        'S4_', self._addressOf(provider), name, metadata))
 
   @overload(THIS)
   def __init__(self, other: QCtfTraceMetadata) -> None:
@@ -232,9 +231,9 @@ class QCtfTraceMetadata(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCtfTraceMetadata::QCtfTraceMetadata(const QCtfTraceMetadata &other)
-    self._noteCreation(QCtfTraceMetadata, lambda: Rituals.call(
-        'ritual_ZN17QCtfTraceMetadataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCtfTraceMetadata, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCtfTraceMetadataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

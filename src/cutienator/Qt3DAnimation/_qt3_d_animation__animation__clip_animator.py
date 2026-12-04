@@ -995,9 +995,9 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-clipanimator.html
     """
     #  Qt3DAnimation::Animation::ClipAnimator::ClipAnimator()
-    self._noteCreation(ClipAnimator, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation12ClipAnimatorC1Ev',
-    ))
+    self._noteCreation(ClipAnimator, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation12ClipAnimatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -212,11 +212,10 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
     """
     #  QQuickPathAnimationAnimator::QQuickPathAnimationAnimator(
     #      QQuickPathAnimationPrivate *a0)
-    self._noteCreation(QQuickPathAnimationAnimator, lambda: Rituals.call(
+    self._noteCreation(QQuickPathAnimationAnimator, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QQuickPathAnimationAnimatorC1EP26QQuickPathAnimationPri'
-        'vate',
-        self._addressOf(priv),
-    ))
+        'vate', self._addressOf(priv)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -141,10 +141,10 @@ class Quick3DNodeInstantiator(Qt3DCore.QNode, QQmlParserStatus):
     """
     #  QString Qt3DCore::Quick::Quick3DNodeInstantiator::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick23Quick3DNodeInstantiator2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,10 +450,10 @@ class Quick3DNodeInstantiator(Qt3DCore.QNode, QQmlParserStatus):
     """
     #  Qt3DCore::Quick::Quick3DNodeInstantiator::Quick3DNodeInstantiator(
     #      QNode *parent)
-    self._noteCreation(Quick3DNodeInstantiator, lambda: Rituals.call(
+    self._noteCreation(Quick3DNodeInstantiator, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick23Quick3DNodeInstantiatorC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

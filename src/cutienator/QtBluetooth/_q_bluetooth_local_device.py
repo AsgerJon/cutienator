@@ -169,10 +169,9 @@ class QBluetoothLocalDevice(QObject):
       The text Qt gave back.
     """
     #  QString QBluetoothLocalDevice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QBluetoothLocalDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN21QBluetoothLocalDevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def allDevices() -> QList[QBluetoothHostInfo]:
@@ -190,7 +189,8 @@ class QBluetoothLocalDevice(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QBluetoothHostInfo> QBluetoothLocalDevice::allDevices()
-    address = Rituals.call('ritual_ZN21QBluetoothLocalDevice10allDevicesEv')
+    address = Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN21QBluetoothLocalDevice10allDevicesEv')
     from . import QBluetoothHostInfo
     return QList[QBluetoothHostInfo]._cuteOwning(address)
 
@@ -439,10 +439,9 @@ class QBluetoothLocalDevice(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBluetoothLocalDevice::QBluetoothLocalDevice(QObject *parent)
-    self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.call(
-        'ritual_ZN21QBluetoothLocalDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN21QBluetoothLocalDeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QBluetoothAddress)
   @overload(QBluetoothAddress, QObject)
@@ -473,10 +472,10 @@ class QBluetoothLocalDevice(QObject):
     """
     #  QBluetoothLocalDevice::QBluetoothLocalDevice(const QBluetoothAddress
     #      &address, QObject *parent)
-    self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.call(
+    self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN21QBluetoothLocalDeviceC1ERK17QBluetoothAddressP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(address), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

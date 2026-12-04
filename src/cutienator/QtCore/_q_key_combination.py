@@ -91,9 +91,8 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QKeyCombination QKeyCombination::fromCombined(int combined)
-    address = Rituals.call(
-        'ritual_ZN15QKeyCombination12fromCombinedEi', combined,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QKeyCombination12fromCombinedEi', combined)
     return QKeyCombination._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,10 +236,9 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QKeyCombination &lhs, const QKeyCombination
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK15QKeyCombinationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK15QKeyCombinationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -268,10 +266,9 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QKeyCombination &lhs, const QKeyCombination
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK15QKeyCombinationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK15QKeyCombinationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -304,9 +301,8 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
       Qt.Key.Key_unknown.
     """
     #  QKeyCombination::QKeyCombination(Qt::Key key)
-    self._noteCreation(QKeyCombination, lambda: Rituals.call(
-        'ritual_ZN15QKeyCombinationC1EN2Qt3KeyE', key.value,
-    ))
+    self._noteCreation(QKeyCombination, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QKeyCombinationC1EN2Qt3KeyE', key.value))
 
   @overload(Qt.Modifiers)
   @overload(Qt.Modifiers, Qt.Key)
@@ -334,10 +330,10 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
       Qt.Key.Key_unknown.
     """
     #  QKeyCombination::QKeyCombination(Qt::Modifiers modifiers, Qt::Key key)
-    self._noteCreation(QKeyCombination, lambda: Rituals.call(
+    self._noteCreation(QKeyCombination, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN15QKeyCombinationC1E6QFlagsIN2Qt8ModifierEENS1_3KeyE',
-        modifiers.value, key.value,
-    ))
+        modifiers.value, key.value))
 
   @overload(Qt.KeyboardModifiers)
   @overload(Qt.KeyboardModifiers, Qt.Key)
@@ -366,11 +362,10 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
     """
     #  QKeyCombination::QKeyCombination(Qt::KeyboardModifiers modifiers,
     #      Qt::Key key)
-    self._noteCreation(QKeyCombination, lambda: Rituals.call(
+    self._noteCreation(QKeyCombination, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN15QKeyCombinationC1E6QFlagsIN2Qt16KeyboardModifierEENS1_3'
-        'KeyE',
-        modifiers.value, key.value,
-    ))
+        'KeyE', modifiers.value, key.value))
 
   @overload(THIS)
   def __init__(self, other: QKeyCombination) -> None:
@@ -389,9 +384,8 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QKeyCombination::QKeyCombination(const QKeyCombination &other)
-    self._noteCreation(QKeyCombination, lambda: Rituals.call(
-        'ritual_ZN15QKeyCombinationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QKeyCombination, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QKeyCombinationC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

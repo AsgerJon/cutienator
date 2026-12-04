@@ -125,10 +125,9 @@ class QScatter3DSeries(QAbstract3DSeries):
       The text Qt gave back.
     """
     #  QString QScatter3DSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QScatter3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QScatter3DSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionIndex() -> int:
@@ -139,9 +138,9 @@ class QScatter3DSeries(QAbstract3DSeries):
     https://doc.qt.io/qt-6/qscatter3dseries.html#invalidSelectionIndex
     """
     #  int QScatter3DSeries::invalidSelectionIndex()
-    return Rituals.call(
-        'ritual_ZN16QScatter3DSeries21invalidSelectionIndexEv',
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization',
+        'ritual_ZN16QScatter3DSeries21invalidSelectionIndexEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,10 +353,10 @@ class QScatter3DSeries(QAbstract3DSeries):
     """
     #  QScatter3DSeries::QScatter3DSeries(QScatterDataProxy *dataProxy,
     #      QObject *parent)
-    self._noteCreation(QScatter3DSeries, lambda: Rituals.call(
+    self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN16QScatter3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
 
   @overload(QScatter3DSeriesPrivate)
   @overload(QScatter3DSeriesPrivate, QObject)
@@ -388,10 +387,10 @@ class QScatter3DSeries(QAbstract3DSeries):
     """
     #  QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate *d, QObject
     #      *parent)
-    self._noteCreation(QScatter3DSeries, lambda: Rituals.call(
+    self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN16QScatter3DSeriesC1EP23QScatter3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -413,10 +412,9 @@ class QScatter3DSeries(QAbstract3DSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
-    self._noteCreation(QScatter3DSeries, lambda: Rituals.call(
-        'ritual_ZN16QScatter3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QScatter3DSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,10 +155,9 @@ class ChartThemeManager(QObject):
       The text Qt gave back.
     """
     #  QString ChartThemeManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17ChartThemeManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QList[QColor])
@@ -186,11 +185,10 @@ class ChartThemeManager(QObject):
     """
     #  QList<QGradient> ChartThemeManager::generateSeriesGradients(const
     #      QList<QColor> &colors)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN17ChartThemeManager23generateSeriesGradientsERK5QListI6QC'
-        'olorE',
-        CuteMixin._valueOf(colors),
-    )
+        'olorE', CuteMixin._valueOf(colors))
     from ..QtGui import QGradient
     return QList[QGradient]._cuteOwning(address)
 
@@ -225,10 +223,9 @@ class ChartThemeManager(QObject):
     """
     #  QColor ChartThemeManager::colorAt(const QColor &start, const QColor
     #      &end, qreal pos)
-    address = Rituals.call(
-        'ritual_ZN17ChartThemeManager7colorAtERK6QColorS2_d',
-        CuteMixin._valueOf(start), CuteMixin._valueOf(end), pos,
-    )
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeManager7colorAtERK6QColorS2_d',
+        CuteMixin._valueOf(start), CuteMixin._valueOf(end), pos)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -259,10 +256,9 @@ class ChartThemeManager(QObject):
     """
     #  QColor ChartThemeManager::colorAt(const QGradient &gradient, qreal
     #      pos)
-    address = Rituals.call(
-        'ritual_ZN17ChartThemeManager7colorAtERK9QGradientd',
-        CuteMixin._valueOf(gradient), pos,
-    )
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeManager7colorAtERK9QGradientd',
+        CuteMixin._valueOf(gradient), pos)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -491,9 +487,9 @@ class ChartThemeManager(QObject):
       object.
     """
     #  ChartThemeManager::ChartThemeManager(QChart *chart)
-    self._noteCreation(ChartThemeManager, lambda: Rituals.call(
-        'ritual_ZN17ChartThemeManagerC1EP6QChart', self._addressOf(chart),
-    ))
+    self._noteCreation(ChartThemeManager, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeManagerC1EP6QChart',
+        self._addressOf(chart)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

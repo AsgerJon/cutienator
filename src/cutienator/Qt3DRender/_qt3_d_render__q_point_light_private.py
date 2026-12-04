@@ -117,9 +117,8 @@ class QPointLightPrivate(Qt3DRender.QAbstractLightPrivate):
     https://doc.qt.io/qt-6/qt3drender-qpointlightprivate.html
     """
     #  Qt3DRender::QPointLightPrivate::QPointLightPrivate()
-    self._noteCreation(QPointLightPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QPointLightPrivateC1Ev',
-    ))
+    self._noteCreation(QPointLightPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QPointLightPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

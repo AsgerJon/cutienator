@@ -581,9 +581,8 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstandarditemprivate.html#QStandardItemPrivate
     """
     #  QStandardItemPrivate::QStandardItemPrivate()
-    self._noteCreation(QStandardItemPrivate, lambda: Rituals.call(
-        'ritual_ZN20QStandardItemPrivateC1Ev',
-    ))
+    self._noteCreation(QStandardItemPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QStandardItemPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStandardItemPrivate) -> None:
@@ -604,9 +603,9 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItemPrivate::QStandardItemPrivate(const QStandardItemPrivate
     #      &other)
-    self._noteCreation(QStandardItemPrivate, lambda: Rituals.call(
-        'ritual_ZN20QStandardItemPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStandardItemPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QStandardItemPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

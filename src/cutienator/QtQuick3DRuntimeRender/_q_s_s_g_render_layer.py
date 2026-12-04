@@ -731,9 +731,10 @@ class QSSGRenderLayer(QSSGRenderNode):
       https://doc.qt.io/qt-6/qssgrenderlayer-fogoptions.html#FogOptions
       """
       #  QSSGRenderLayer::FogOptions::FogOptions()
-      self._noteCreation(QSSGRenderLayer.FogOptions, lambda: Rituals.call(
-          'ritual_ZN15QSSGRenderLayer10FogOptionsC1Ev',
-      ))
+      self._noteCreation(
+          QSSGRenderLayer.FogOptions, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN15QSSGRenderLayer10FogOptionsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderLayer.FogOptions) -> None:
@@ -754,10 +755,11 @@ class QSSGRenderLayer(QSSGRenderNode):
       """
       #  QSSGRenderLayer::FogOptions::FogOptions(const
       #      QSSGRenderLayer::FogOptions &other)
-      self._noteCreation(QSSGRenderLayer.FogOptions, lambda: Rituals.call(
-          'ritual_ZN15QSSGRenderLayer10FogOptionsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGRenderLayer.FogOptions, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN15QSSGRenderLayer10FogOptionsC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -990,9 +992,9 @@ class QSSGRenderLayer(QSSGRenderNode):
       """
       #  QSSGRenderLayer::LightProbeSettings::LightProbeSettings()
       self._noteCreation(
-          QSSGRenderLayer.LightProbeSettings, lambda: Rituals.call(
-              'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev',
-          ))
+          QSSGRenderLayer.LightProbeSettings, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderLayer.LightProbeSettings) -> None:
@@ -1015,10 +1017,10 @@ class QSSGRenderLayer(QSSGRenderNode):
       #  QSSGRenderLayer::LightProbeSettings::LightProbeSettings(const
       #      QSSGRenderLayer::LightProbeSettings &other)
       self._noteCreation(
-          QSSGRenderLayer.LightProbeSettings, lambda: Rituals.call(
+          QSSGRenderLayer.LightProbeSettings, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1063,11 +1065,10 @@ class QSSGRenderLayer(QSSGRenderNode):
     """
     #  float QSSGRenderLayer::ssaaMultiplierForQuality(QSSGRenderLayer::
     #      AAQuality quality)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGRenderLayer24ssaaMultiplierForQualityENS_9AAQuality'
-        'E',
-        quality.value,
-    )
+        'E', quality.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2629,9 +2630,8 @@ class QSSGRenderLayer(QSSGRenderNode):
     https://doc.qt.io/qt-6/qssgrenderlayer.html#QSSGRenderLayer
     """
     #  QSSGRenderLayer::QSSGRenderLayer()
-    self._noteCreation(QSSGRenderLayer, lambda: Rituals.call(
-        'ritual_ZN15QSSGRenderLayerC1Ev',
-    ))
+    self._noteCreation(QSSGRenderLayer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderLayerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

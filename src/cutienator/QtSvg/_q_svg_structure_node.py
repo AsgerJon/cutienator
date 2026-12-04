@@ -307,9 +307,9 @@ class QSvgStructureNode(QSvgNode):
       object.
     """
     #  QSvgStructureNode::QSvgStructureNode(QSvgNode *parent)
-    self._noteCreation(QSvgStructureNode, lambda: Rituals.call(
-        'ritual_ZN17QSvgStructureNodeC1EP8QSvgNode', self._addressOf(parent),
-    ))
+    self._noteCreation(QSvgStructureNode, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgStructureNodeC1EP8QSvgNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

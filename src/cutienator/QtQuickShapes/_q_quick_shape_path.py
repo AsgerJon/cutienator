@@ -203,10 +203,9 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickShapePath::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickShapePath2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN15QQuickShapePath2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -891,10 +890,9 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickShapePath::QQuickShapePath(QObject *parent)
-    self._noteCreation(QQuickShapePath, lambda: Rituals.call(
-        'ritual_ZN15QQuickShapePathC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickShapePath, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN15QQuickShapePathC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,9 @@ class QOpenGLWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QOpenGLWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QOpenGLWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGLWidgets', 'ritual_ZN13QOpenGLWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,10 +540,10 @@ class QOpenGLWidget(QWidget):
       Qt.WindowFlags().
     """
     #  QOpenGLWidget::QOpenGLWidget(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QOpenGLWidget, lambda: Rituals.call(
+    self._noteCreation(QOpenGLWidget, lambda: Rituals.callFrom(
+        'QtOpenGLWidgets',
         'ritual_ZN13QOpenGLWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

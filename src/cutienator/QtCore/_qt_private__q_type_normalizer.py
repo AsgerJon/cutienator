@@ -103,10 +103,9 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool QtPrivate::QTypeNormalizer::is_ident_char(char s)
-    return Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizer13is_ident_charEc',
-        s.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizer13is_ident_charEc',
+        s.encode('latin-1'))
 
   @staticmethod
   @overload(str)
@@ -125,10 +124,9 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool QtPrivate::QTypeNormalizer::is_space(char s)
-    return Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizer8is_spaceEc',
-        s.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizer8is_spaceEc',
+        s.encode('latin-1'))
 
   @staticmethod
   @overload(str)
@@ -147,10 +145,9 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool QtPrivate::QTypeNormalizer::is_number(char s)
-    return Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizer9is_numberEc',
-        s.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizer9is_numberEc',
+        s.encode('latin-1'))
 
   @staticmethod
   @overload(str, str, str)
@@ -199,11 +196,11 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     """
     #  bool QtPrivate::QTypeNormalizer::starts_with_token(const char *b,
     #      const char *e, const char *token, bool msvcKw)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate15QTypeNormalizer17starts_with_tokenEPKcS2_S2_b',
         CuteMixin._bytesOf(b), CuteMixin._bytesOf(e),
-        CuteMixin._bytesOf(token), msvcKw,
-    )
+        CuteMixin._bytesOf(token), msvcKw)
 
   @staticmethod
   @overload(str, str)
@@ -235,10 +232,9 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QtPrivate::QTypeNormalizer::skipString(const char *x,
     #      const char *e)
-    chars = Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizer10skipStringEPKcS2_',
-        CuteMixin._bytesOf(x), CuteMixin._bytesOf(e),
-    )
+    chars = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizer10skipStringEPKcS2_',
+        CuteMixin._bytesOf(x), CuteMixin._bytesOf(e))
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -282,10 +278,10 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QtPrivate::QTypeNormalizer::skipTemplate(const char *x,
     #      const char *e, bool stopAtComa)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate15QTypeNormalizer12skipTemplateEPKcS2_b',
-        CuteMixin._bytesOf(x), CuteMixin._bytesOf(e), stopAtComa,
-    )
+        CuteMixin._bytesOf(x), CuteMixin._bytesOf(e), stopAtComa)
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,9 +396,8 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#QTypeNormalizer
     """
     #  QtPrivate::QTypeNormalizer::QTypeNormalizer()
-    self._noteCreation(QTypeNormalizer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizerC1Ev',
-    ))
+    self._noteCreation(QTypeNormalizer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTypeNormalizer) -> None:
@@ -423,9 +418,9 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QTypeNormalizer::QTypeNormalizer(const
     #      QtPrivate::QTypeNormalizer &other)
-    self._noteCreation(QTypeNormalizer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15QTypeNormalizerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QTypeNormalizer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15QTypeNormalizerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

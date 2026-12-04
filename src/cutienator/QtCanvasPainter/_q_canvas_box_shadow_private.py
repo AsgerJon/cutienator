@@ -125,10 +125,10 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasBoxShadowPrivate *QCanvasBoxShadowPrivate::get(QCanvasBoxShadow
     #      *brush)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN23QCanvasBoxShadowPrivate3getEP16QCanvasBoxShadow',
-        CuteMixin._addressOf(brush),
-    )
+        CuteMixin._addressOf(brush))
     return QCanvasBoxShadowPrivate._cuteAt(address)
 
   @staticmethod
@@ -158,10 +158,9 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasBoxShadow
     #      QCanvasBoxShadowPrivate::create(QCanvasBoxShadowPrivate *p)
-    address = Rituals.call(
-        'ritual_ZN23QCanvasBoxShadowPrivate6createEPS_',
-        CuteMixin._addressOf(p),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN23QCanvasBoxShadowPrivate6createEPS_',
+        CuteMixin._addressOf(p))
     from . import QCanvasBoxShadow
     return QCanvasBoxShadow._cuteOwning(address)
 
@@ -191,11 +190,10 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasBoxShadow QCanvasBoxShadowPrivate::getFromCanvasBrush(const
     #      QCanvasBrush &brush)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN23QCanvasBoxShadowPrivate18getFromCanvasBrushERK12QCanvas'
-        'Brush',
-        CuteMixin._valueOf(brush),
-    )
+        'Brush', CuteMixin._valueOf(brush))
     from . import QCanvasBoxShadow
     return QCanvasBoxShadow._cuteOwning(address)
 
@@ -707,9 +705,8 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     https://doc.qt.io/qt-6/qcanvasboxshadowprivate.html
     """
     #  QCanvasBoxShadowPrivate::QCanvasBoxShadowPrivate()
-    self._noteCreation(QCanvasBoxShadowPrivate, lambda: Rituals.call(
-        'ritual_ZN23QCanvasBoxShadowPrivateC1Ev',
-    ))
+    self._noteCreation(QCanvasBoxShadowPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN23QCanvasBoxShadowPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasBoxShadowPrivate) -> None:
@@ -730,9 +727,9 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasBoxShadowPrivate::QCanvasBoxShadowPrivate(const
     #      QCanvasBoxShadowPrivate &a0)
-    self._noteCreation(QCanvasBoxShadowPrivate, lambda: Rituals.call(
-        'ritual_ZN23QCanvasBoxShadowPrivateC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasBoxShadowPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN23QCanvasBoxShadowPrivateC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

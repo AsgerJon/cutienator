@@ -186,9 +186,10 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
       """
       #  QQuick3DProfilerSceneGraphData::TimingData::TimingData()
       self._noteCreation(
-          QQuick3DProfilerSceneGraphData.TimingData, lambda: Rituals.call(
-              'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev',
-          ))
+          QQuick3DProfilerSceneGraphData.TimingData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -214,11 +215,11 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
       #  QQuick3DProfilerSceneGraphData::TimingData::TimingData(const
       #      QQuick3DProfilerSceneGraphData::TimingData &other)
       self._noteCreation(
-          QQuick3DProfilerSceneGraphData.TimingData, lambda: Rituals.call(
+          QQuick3DProfilerSceneGraphData.TimingData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
               'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,9 +389,9 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
       """
       #  QQuick3DProfilerSceneGraphData::Timings::Timings()
       self._noteCreation(
-          QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.call(
-              'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1Ev',
-          ))
+          QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -416,10 +417,10 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
       #  QQuick3DProfilerSceneGraphData::Timings::Timings(const
       #      QQuick3DProfilerSceneGraphData::Timings &other)
       self._noteCreation(
-          QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.call(
+          QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
               'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,9 +510,10 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dprofilerscenegraphdata.html
     """
     #  QQuick3DProfilerSceneGraphData::QQuick3DProfilerSceneGraphData()
-    self._noteCreation(QQuick3DProfilerSceneGraphData, lambda: Rituals.call(
-        'ritual_ZN30QQuick3DProfilerSceneGraphDataC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DProfilerSceneGraphData, lambda: Rituals.callFrom(
+            'QtQuick3DUtils',
+            'ritual_ZN30QQuick3DProfilerSceneGraphDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DProfilerSceneGraphData) -> None:
@@ -533,10 +535,11 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DProfilerSceneGraphData::QQuick3DProfilerSceneGraphData(const
     #      QQuick3DProfilerSceneGraphData &other)
-    self._noteCreation(QQuick3DProfilerSceneGraphData, lambda: Rituals.call(
-        'ritual_ZN30QQuick3DProfilerSceneGraphDataC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuick3DProfilerSceneGraphData, lambda: Rituals.callFrom(
+            'QtQuick3DUtils',
+            'ritual_ZN30QQuick3DProfilerSceneGraphDataC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -665,9 +665,8 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qrhiwidgetprivate.html#QRhiWidgetPrivate
     """
     #  QRhiWidgetPrivate::QRhiWidgetPrivate()
-    self._noteCreation(QRhiWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN17QRhiWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QRhiWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QRhiWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

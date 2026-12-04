@@ -90,9 +90,8 @@ class Initialize(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Initialize::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10Initialize4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10Initialize4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,9 +203,8 @@ class Initialize(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-initialize.html#Initialize
     """
     #  QScxmlExecutableContent::Initialize::Initialize()
-    self._noteCreation(Initialize, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10InitializeC1Ev',
-    ))
+    self._noteCreation(Initialize, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10InitializeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Initialize) -> None:
@@ -228,10 +226,9 @@ class Initialize(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Initialize::Initialize(const
     #      QScxmlExecutableContent::Initialize &other)
-    self._noteCreation(Initialize, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10InitializeC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Initialize, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10InitializeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,10 +218,9 @@ class QOpenGLGlyphTexture(QOpenGLSharedResource):
       object.
     """
     #  QOpenGLGlyphTexture::QOpenGLGlyphTexture(QOpenGLContext *ctx)
-    self._noteCreation(QOpenGLGlyphTexture, lambda: Rituals.call(
-        'ritual_ZN19QOpenGLGlyphTextureC1EP14QOpenGLContext',
-        self._addressOf(ctx),
-    ))
+    self._noteCreation(QOpenGLGlyphTexture, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN19QOpenGLGlyphTextureC1EP14QOpenGLContext',
+        self._addressOf(ctx)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

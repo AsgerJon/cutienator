@@ -203,10 +203,9 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN12QQuickLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -237,10 +236,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickLayoutAttached *QQuickLayout::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN12QQuickLayout21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickLayoutAttached
     return QQuickLayoutAttached._cuteAt(address)
 
@@ -288,12 +287,12 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     #      *cachedSizeHints, QQuickLayoutAttached **info, bool
     #      useFallbackToWidthOrHeight)
     info = CuteMixin._memoryOf(info, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN12QQuickLayout25effectiveSizeHints_helperEP10QQuickItemP6'
-        'QSizeFPP20QQuickLayoutAttachedb',
-        CuteMixin._addressOf(item), CuteMixin._addressOf(cachedSizeHints),
-        info[0], useFallbackToWidthOrHeight,
-    )
+        'QSizeFPP20QQuickLayoutAttachedb', CuteMixin._addressOf(item),
+        CuteMixin._addressOf(cachedSizeHints), info[0],
+        useFallbackToWidthOrHeight)
 
   @staticmethod
   @overload(QQuickItem, Qt.Orientation, QQuickLayoutAttached)
@@ -336,12 +335,12 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     #  QLayoutPolicy::Policy
     #      QQuickLayout::effectiveSizePolicy_helper(QQuickItem *item,
     #      Qt::Orientation orientation, QQuickLayoutAttached *info)
-    return QLayoutPolicy.Policy(Rituals.call(
+    return QLayoutPolicy.Policy(Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN12QQuickLayout26effectiveSizePolicy_helperEP10QQuickItemN'
         '2Qt11OrientationEP20QQuickLayoutAttached',
         CuteMixin._addressOf(item), orientation.value,
-        CuteMixin._addressOf(info),
-    ))
+        CuteMixin._addressOf(info)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -725,10 +724,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem
     #      *parent)
-    self._noteCreation(QQuickLayout, lambda: Rituals.call(
+    self._noteCreation(QQuickLayout, lambda: Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN12QQuickLayoutC1ER19QQuickLayoutPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

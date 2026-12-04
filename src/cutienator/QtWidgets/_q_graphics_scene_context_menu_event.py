@@ -366,10 +366,11 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
     """
     #  QGraphicsSceneContextMenuEvent::QGraphicsSceneContextMenuEvent(Type
     #      type)
-    self._noteCreation(QGraphicsSceneContextMenuEvent, lambda: Rituals.call(
-        'ritual_ZN30QGraphicsSceneContextMenuEventC1EN6QEvent4TypeE',
-        type.value,
-    ))
+    self._noteCreation(
+        QGraphicsSceneContextMenuEvent, lambda: Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN30QGraphicsSceneContextMenuEventC1EN6QEvent4TypeE',
+            type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

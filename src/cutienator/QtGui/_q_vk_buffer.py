@@ -242,9 +242,8 @@ class QVkBuffer(QRhiBuffer):
       https://doc.qt.io/qt-6/qvkbuffer-dynamicupdate.html#DynamicUpdate
       """
       #  QVkBuffer::DynamicUpdate::DynamicUpdate()
-      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.call(
-          'ritual_ZN9QVkBuffer13DynamicUpdateC1Ev',
-      ))
+      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QVkBuffer13DynamicUpdateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkBuffer.DynamicUpdate) -> None:
@@ -265,9 +264,9 @@ class QVkBuffer(QRhiBuffer):
       """
       #  QVkBuffer::DynamicUpdate::DynamicUpdate(const
       #      QVkBuffer::DynamicUpdate &other)
-      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.call(
-          'ritual_ZN9QVkBuffer13DynamicUpdateC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QVkBuffer13DynamicUpdateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,9 +442,8 @@ class QVkBuffer(QRhiBuffer):
       https://doc.qt.io/qt-6/qvkbuffer-usagestate.html#UsageState
       """
       #  QVkBuffer::UsageState::UsageState()
-      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.call(
-          'ritual_ZN9QVkBuffer10UsageStateC1Ev',
-      ))
+      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QVkBuffer10UsageStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkBuffer.UsageState) -> None:
@@ -465,9 +463,9 @@ class QVkBuffer(QRhiBuffer):
       """
       #  QVkBuffer::UsageState::UsageState(const QVkBuffer::UsageState
       #      &other)
-      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.call(
-          'ritual_ZN9QVkBuffer10UsageStateC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QVkBuffer10UsageStateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

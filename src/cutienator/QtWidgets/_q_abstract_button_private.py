@@ -673,10 +673,10 @@ class QAbstractButtonPrivate(QWidgetPrivate):
     """
     #  QAbstractButtonPrivate::QAbstractButtonPrivate(QSizePolicy::
     #      ControlType type)
-    self._noteCreation(QAbstractButtonPrivate, lambda: Rituals.call(
+    self._noteCreation(QAbstractButtonPrivate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QAbstractButtonPrivateC1EN11QSizePolicy11ControlTypeE',
-        type.value,
-    ))
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

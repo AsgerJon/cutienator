@@ -116,10 +116,9 @@ class QDateEdit(QDateTimeEdit):
       The text Qt gave back.
     """
     #  QString QDateEdit::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QDateEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QDateEdit2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,9 +200,9 @@ class QDateEdit(QDateTimeEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDateEdit::QDateEdit(QWidget *parent)
-    self._noteCreation(QDateEdit, lambda: Rituals.call(
-        'ritual_ZN9QDateEditC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDateEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QDateEditC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QDate)
   @overload(QDate, QWidget)
@@ -226,10 +225,9 @@ class QDateEdit(QDateTimeEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDateEdit::QDateEdit(QDate date, QWidget *parent)
-    self._noteCreation(QDateEdit, lambda: Rituals.call(
-        'ritual_ZN9QDateEditC1E5QDateP7QWidget',
-        self._valueOf(date), self._addressOf(parent),
-    ))
+    self._noteCreation(QDateEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QDateEditC1E5QDateP7QWidget',
+        self._valueOf(date), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

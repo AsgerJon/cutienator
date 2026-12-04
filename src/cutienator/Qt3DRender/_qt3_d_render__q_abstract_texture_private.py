@@ -858,9 +858,8 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qabstracttextureprivate.html
     """
     #  Qt3DRender::QAbstractTexturePrivate::QAbstractTexturePrivate()
-    self._noteCreation(QAbstractTexturePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender23QAbstractTexturePrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractTexturePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QAbstractTexturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

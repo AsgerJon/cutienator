@@ -160,9 +160,8 @@ class QHideEvent(QEvent):
       own.
     """
     #  QHideEvent::QHideEvent(const QHideEvent &a0)
-    self._noteCreation(QHideEvent, lambda: Rituals.call(
-        'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QHideEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -173,9 +172,8 @@ class QHideEvent(QEvent):
     Qt's own words: https://doc.qt.io/qt-6/qhideevent.html#QHideEvent
     """
     #  QHideEvent::QHideEvent()
-    self._noteCreation(QHideEvent, lambda: Rituals.call(
-        'ritual_ZN10QHideEventC1Ev',
-    ))
+    self._noteCreation(QHideEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QHideEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -365,9 +365,8 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlistviewitem.html#QListViewItem
     """
     #  QListViewItem::QListViewItem()
-    self._noteCreation(QListViewItem, lambda: Rituals.call(
-        'ritual_ZN13QListViewItemC1Ev',
-    ))
+    self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QListViewItemC1Ev'))
 
   @overload(QRect, int)
   def __init__(self, r: QRect, i: int) -> None:
@@ -387,9 +386,9 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QListViewItem::QListViewItem(QRect r, int i)
-    self._noteCreation(QListViewItem, lambda: Rituals.call(
-        'ritual_ZN13QListViewItemC1E5QRecti', self._valueOf(r), i,
-    ))
+    self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QListViewItemC1E5QRecti', self._valueOf(r),
+        i))
 
   @overload(THIS)
   def __init__(self, other: QListViewItem) -> None:
@@ -407,9 +406,9 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QListViewItem::QListViewItem(const QListViewItem &other)
-    self._noteCreation(QListViewItem, lambda: Rituals.call(
-        'ritual_ZN13QListViewItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QListViewItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

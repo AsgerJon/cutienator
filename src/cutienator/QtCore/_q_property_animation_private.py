@@ -96,10 +96,10 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     https://doc.qt.io/qt-6/qpropertyanimationprivate.html
     """
     #  size_t QPropertyAnimationPrivate::_qt_property_targetObject_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QPropertyAnimationPrivate32_qt_property_targetObject_of'
-        'fsetEv',
-    )
+        'fsetEv')
 
   @staticmethod
   def _qt_property_propertyName_offset() -> int:
@@ -111,10 +111,10 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     https://doc.qt.io/qt-6/qpropertyanimationprivate.html
     """
     #  size_t QPropertyAnimationPrivate::_qt_property_propertyName_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QPropertyAnimationPrivate32_qt_property_propertyName_of'
-        'fsetEv',
-    )
+        'fsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,9 +270,8 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     https://doc.qt.io/qt-6/qpropertyanimationprivate.html
     """
     #  QPropertyAnimationPrivate::QPropertyAnimationPrivate()
-    self._noteCreation(QPropertyAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN25QPropertyAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(QPropertyAnimationPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QPropertyAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

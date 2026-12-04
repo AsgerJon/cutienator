@@ -1012,9 +1012,8 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#QCanvasPainter
     """
     #  QCanvasPainter::QCanvasPainter()
-    self._noteCreation(QCanvasPainter, lambda: Rituals.call(
-        'ritual_ZN14QCanvasPainterC1Ev',
-    ))
+    self._noteCreation(QCanvasPainter, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN14QCanvasPainterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

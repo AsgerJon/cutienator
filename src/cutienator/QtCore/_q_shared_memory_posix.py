@@ -96,10 +96,10 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSharedMemoryPosix::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QSharedMemoryPosix8supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -110,9 +110,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemoryposix.html#runtimeSupportCheck
     """
     #  bool QSharedMemoryPosix::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN18QSharedMemoryPosix19runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryPosix19runtimeSupportCheckEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,9 +202,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemoryposix.html#QSharedMemoryPosix
     """
     #  QSharedMemoryPosix::QSharedMemoryPosix()
-    self._noteCreation(QSharedMemoryPosix, lambda: Rituals.call(
-        'ritual_ZN18QSharedMemoryPosixC1Ev',
-    ))
+    self._noteCreation(QSharedMemoryPosix, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryPosixC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSharedMemoryPosix) -> None:
@@ -226,9 +224,9 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedMemoryPosix::QSharedMemoryPosix(const QSharedMemoryPosix
     #      &other)
-    self._noteCreation(QSharedMemoryPosix, lambda: Rituals.call(
-        'ritual_ZN18QSharedMemoryPosixC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSharedMemoryPosix, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryPosixC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

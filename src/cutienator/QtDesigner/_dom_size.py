@@ -262,9 +262,8 @@ class DomSize(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domsize.html#DomSize
     """
     #  DomSize::DomSize()
-    self._noteCreation(DomSize, lambda: Rituals.call(
-        'ritual_ZN7DomSizeC1Ev',
-    ))
+    self._noteCreation(DomSize, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomSizeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

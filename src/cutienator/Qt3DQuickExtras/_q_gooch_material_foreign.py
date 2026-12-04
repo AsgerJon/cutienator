@@ -132,9 +132,8 @@ class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgoochmaterialforeign.html#QGoochMaterialForeign
     """
     #  QGoochMaterialForeign::QGoochMaterialForeign()
-    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN21QGoochMaterialForeignC1Ev',
-    ))
+    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN21QGoochMaterialForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGoochMaterialForeign) -> None:
@@ -155,9 +154,9 @@ class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGoochMaterialForeign::QGoochMaterialForeign(const
     #      QGoochMaterialForeign &other)
-    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN21QGoochMaterialForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN21QGoochMaterialForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

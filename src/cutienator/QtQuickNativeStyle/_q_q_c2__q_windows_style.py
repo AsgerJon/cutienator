@@ -132,10 +132,9 @@ class QWindowsStyle(QQC2.QCommonStyle):
       The text Qt gave back.
     """
     #  QString QQC2::QWindowsStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN4QQC213QWindowsStyle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC213QWindowsStyle2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,9 +482,8 @@ class QWindowsStyle(QQC2.QCommonStyle):
     https://doc.qt.io/qt-6/qqc2-qwindowsstyle.html#QWindowsStyle
     """
     #  QQC2::QWindowsStyle::QWindowsStyle()
-    self._noteCreation(QWindowsStyle, lambda: Rituals.call(
-        'ritual_ZN4QQC213QWindowsStyleC1Ev',
-    ))
+    self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC213QWindowsStyleC1Ev'))
 
   @overload(WAIT['QQC2.QWindowsStylePrivate'])
   def __init__(self, dd: QQC2.QWindowsStylePrivate) -> None:
@@ -505,10 +503,10 @@ class QWindowsStyle(QQC2.QCommonStyle):
       change: the change is seen in the object.
     """
     #  QQC2::QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)
-    self._noteCreation(QWindowsStyle, lambda: Rituals.call(
+    self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC213QWindowsStyleC1ERNS_20QWindowsStylePrivateE',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

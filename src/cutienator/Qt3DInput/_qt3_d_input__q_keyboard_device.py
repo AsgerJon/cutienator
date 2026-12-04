@@ -122,10 +122,9 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
     """
     #  QString Qt3DInput::QKeyboardDevice::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput15QKeyboardDevice2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput15QKeyboardDevice2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,10 +368,10 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QKeyboardDevice::QKeyboardDevice(QNode *parent)
-    self._noteCreation(QKeyboardDevice, lambda: Rituals.call(
+    self._noteCreation(QKeyboardDevice, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput15QKeyboardDeviceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'])
   @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'], Qt3DCore.QNode)
@@ -403,11 +402,11 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
     """
     #  Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate
     #      &dd, QNode *parent)
-    self._noteCreation(QKeyboardDevice, lambda: Rituals.call(
+    self._noteCreation(QKeyboardDevice, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput15QKeyboardDeviceC1ERNS_22QKeyboardDevicePrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

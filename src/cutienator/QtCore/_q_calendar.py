@@ -267,9 +267,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QCalendar::SystemId::SystemId(size_t i)
-      self._noteCreation(QCalendar.SystemId, lambda: Rituals.call(
-          'ritual_ZN9QCalendar8SystemIdC1Em', i,
-      ))
+      self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Em', i))
 
     @overload()
     def __init__(self) -> None:
@@ -280,9 +279,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qcalendar-systemid.html#SystemId
       """
       #  QCalendar::SystemId::SystemId()
-      self._noteCreation(QCalendar.SystemId, lambda: Rituals.call(
-          'ritual_ZN9QCalendar8SystemIdC1Ev',
-      ))
+      self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCalendar.SystemId) -> None:
@@ -300,9 +298,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QCalendar::SystemId::SystemId(const QCalendar::SystemId &other)
-      self._noteCreation(QCalendar.SystemId, lambda: Rituals.call(
-          'ritual_ZN9QCalendar8SystemIdC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,9 +513,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcalendar-yearmonthday.html#YearMonthDay
       """
       #  QCalendar::YearMonthDay::YearMonthDay()
-      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.call(
-          'ritual_ZN9QCalendar12YearMonthDayC1Ev',
-      ))
+      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Ev'))
 
     @overload(int)
     @overload(int, int)
@@ -544,9 +541,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
         Passed on as it is. May be left out, as in Qt: it is then 1.
       """
       #  QCalendar::YearMonthDay::YearMonthDay(int y, int m, int d)
-      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.call(
-          'ritual_ZN9QCalendar12YearMonthDayC1Eiii', y, m, d,
-      ))
+      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Eiii', y, m, d))
 
     @overload(THIS)
     def __init__(self, other: QCalendar.YearMonthDay) -> None:
@@ -567,9 +563,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendar::YearMonthDay::YearMonthDay(const QCalendar::YearMonthDay
       #      &other)
-      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.call(
-          'ritual_ZN9QCalendar12YearMonthDayC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,7 +605,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCalendar::availableCalendars()
-    address = Rituals.call('ritual_ZN9QCalendar18availableCalendarsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendar18availableCalendarsEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1269,9 +1266,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcalendar.html#QCalendar
     """
     #  QCalendar::QCalendar()
-    self._noteCreation(QCalendar, lambda: Rituals.call(
-        'ritual_ZN9QCalendarC1Ev',
-    ))
+    self._noteCreation(QCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendarC1Ev'))
 
   @overload(System)
   def __init__(self, system: System) -> None:
@@ -1288,9 +1284,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QCalendar::QCalendar(System system)
-    self._noteCreation(QCalendar, lambda: Rituals.call(
-        'ritual_ZN9QCalendarC1ENS_6SystemE', system.value,
-    ))
+    self._noteCreation(QCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendarC1ENS_6SystemE', system.value))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -1307,9 +1302,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QCalendar::QCalendar(QAnyStringView name)
-    self._noteCreation(QCalendar, lambda: Rituals.call(
-        'ritual_ZN9QCalendarC1E14QAnyStringView', name,
-    ))
+    self._noteCreation(QCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendarC1E14QAnyStringView', name))
 
   @overload(SystemId)
   def __init__(self, id: SystemId) -> None:
@@ -1327,9 +1321,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCalendar::QCalendar(SystemId id)
-    self._noteCreation(QCalendar, lambda: Rituals.call(
-        'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id),
-    ))
+    self._noteCreation(QCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id)))
 
   @overload(THIS)
   def __init__(self, other: QCalendar) -> None:
@@ -1347,9 +1340,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCalendar::QCalendar(const QCalendar &other)
-    self._noteCreation(QCalendar, lambda: Rituals.call(
-        'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

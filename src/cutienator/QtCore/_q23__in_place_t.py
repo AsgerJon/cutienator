@@ -122,9 +122,8 @@ class in_place_t(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/q23-in_place_t.html#in_place_t
     """
     #  q23::in_place_t::in_place_t()
-    self._noteCreation(in_place_t, lambda: Rituals.call(
-        'ritual_ZN3q2310in_place_tC1Ev',
-    ))
+    self._noteCreation(in_place_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q2310in_place_tC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: in_place_t) -> None:
@@ -142,9 +141,8 @@ class in_place_t(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  q23::in_place_t::in_place_t(const q23::in_place_t &other)
-    self._noteCreation(in_place_t, lambda: Rituals.call(
-        'ritual_ZN3q2310in_place_tC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(in_place_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q2310in_place_tC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -531,9 +531,8 @@ class QStyleOptionTab(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiontab.html#QStyleOptionTab
     """
     #  QStyleOptionTab::QStyleOptionTab()
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN15QStyleOptionTabC1Ev',
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTab) -> None:
@@ -552,9 +551,9 @@ class QStyleOptionTab(QStyleOption):
       Python's own.
     """
     #  QStyleOptionTab::QStyleOptionTab(const QStyleOptionTab &other)
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN15QStyleOptionTabC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -572,9 +571,8 @@ class QStyleOptionTab(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionTab::QStyleOptionTab(int version)
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN15QStyleOptionTabC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

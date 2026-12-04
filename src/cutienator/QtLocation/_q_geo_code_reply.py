@@ -144,10 +144,9 @@ class QGeoCodeReply(QObject):
       The text Qt gave back.
     """
     #  QString QGeoCodeReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QGeoCodeReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QGeoCodeReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,10 +490,10 @@ class QGeoCodeReply(QObject):
     """
     #  QGeoCodeReply::QGeoCodeReply(Error error, const QString &errorString,
     #      QObject *parent)
-    self._noteCreation(QGeoCodeReply, lambda: Rituals.call(
+    self._noteCreation(QGeoCodeReply, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN13QGeoCodeReplyC1ENS_5ErrorERK7QStringP7QObject',
-        error.value, errorString, self._addressOf(parent, 'QObject'),
-    ))
+        error.value, errorString, self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -514,10 +513,9 @@ class QGeoCodeReply(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGeoCodeReply::QGeoCodeReply(QObject *parent)
-    self._noteCreation(QGeoCodeReply, lambda: Rituals.call(
-        'ritual_ZN13QGeoCodeReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoCodeReply, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QGeoCodeReplyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

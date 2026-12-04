@@ -95,9 +95,9 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     """
     #  quintptr QBasicReadWriteLock::describeLockInternal(void *dd)
     dd = CuteMixin._memoryOf(dd, None, True)
-    return Rituals.call(
-        'ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv', dd[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv',
+        dd[0])
 
   @staticmethod
   @overload(QReadWriteLockPrivate)
@@ -128,11 +128,10 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     """
     #  uint QBasicReadWriteLock::describeLockForTSan(QReadWriteLockPrivate
     #      *d, uint flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QBasicReadWriteLock19describeLockForTSanEP21QReadWriteL'
-        'ockPrivatej',
-        CuteMixin._addressOf(d), flags,
-    )
+        'ockPrivatej', CuteMixin._addressOf(d), flags)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,9 +186,8 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbasicreadwritelock.html#QBasicReadWriteLock
     """
     #  QBasicReadWriteLock::QBasicReadWriteLock()
-    self._noteCreation(QBasicReadWriteLock, lambda: Rituals.call(
-        'ritual_ZN19QBasicReadWriteLockC1Ev',
-    ))
+    self._noteCreation(QBasicReadWriteLock, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QBasicReadWriteLockC1Ev'))
 
   @overload(QReadWriteLockPrivate)
   @overload(NoneType)
@@ -210,10 +208,10 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QBasicReadWriteLock::QBasicReadWriteLock(QReadWriteLockPrivate *d)
-    self._noteCreation(QBasicReadWriteLock, lambda: Rituals.call(
+    self._noteCreation(QBasicReadWriteLock, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QBasicReadWriteLockC1EP21QReadWriteLockPrivate',
-        self._addressOf(d),
-    ))
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

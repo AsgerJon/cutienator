@@ -125,9 +125,8 @@ class QScatterDataItemPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscatterdataitemprivate.html
     """
     #  QScatterDataItemPrivate::QScatterDataItemPrivate()
-    self._noteCreation(QScatterDataItemPrivate, lambda: Rituals.call(
-        'ritual_ZN23QScatterDataItemPrivateC1Ev',
-    ))
+    self._noteCreation(QScatterDataItemPrivate, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN23QScatterDataItemPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScatterDataItemPrivate) -> None:
@@ -148,9 +147,9 @@ class QScatterDataItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QScatterDataItemPrivate::QScatterDataItemPrivate(const
     #      QScatterDataItemPrivate &other)
-    self._noteCreation(QScatterDataItemPrivate, lambda: Rituals.call(
-        'ritual_ZN23QScatterDataItemPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScatterDataItemPrivate, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN23QScatterDataItemPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

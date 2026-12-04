@@ -242,9 +242,8 @@ class QDBusMenuLayoutItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusmenulayoutitem.html#QDBusMenuLayoutItem
     """
     #  QDBusMenuLayoutItem::QDBusMenuLayoutItem()
-    self._noteCreation(QDBusMenuLayoutItem, lambda: Rituals.call(
-        'ritual_ZN19QDBusMenuLayoutItemC1Ev',
-    ))
+    self._noteCreation(QDBusMenuLayoutItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QDBusMenuLayoutItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuLayoutItem) -> None:
@@ -265,9 +264,9 @@ class QDBusMenuLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuLayoutItem::QDBusMenuLayoutItem(const QDBusMenuLayoutItem
     #      &other)
-    self._noteCreation(QDBusMenuLayoutItem, lambda: Rituals.call(
-        'ritual_ZN19QDBusMenuLayoutItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMenuLayoutItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QDBusMenuLayoutItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

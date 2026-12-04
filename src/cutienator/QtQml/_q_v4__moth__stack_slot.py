@@ -90,9 +90,8 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  StackSlot QV4::Moth::StackSlot::createRegister(int index)
-    address = Rituals.call(
-        'ritual_ZN3QV44Moth9StackSlot14createRegisterEi', index,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9StackSlot14createRegisterEi', index)
     return StackSlot._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,9 +190,8 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-moth-stackslot.html#StackSlot
     """
     #  QV4::Moth::StackSlot::StackSlot()
-    self._noteCreation(StackSlot, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth9StackSlotC1Ev',
-    ))
+    self._noteCreation(StackSlot, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9StackSlotC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StackSlot) -> None:
@@ -211,9 +209,9 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Moth::StackSlot::StackSlot(const QV4::Moth::StackSlot &other)
-    self._noteCreation(StackSlot, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth9StackSlotC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(StackSlot, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9StackSlotC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -167,9 +167,8 @@ class QGeometryLoaderInterface(QObject):
     https://doc.qt.io/qt-6/qt3drender-qgeometryloaderinterface.html
     """
     #  Qt3DRender::QGeometryLoaderInterface::QGeometryLoaderInterface()
-    self._noteCreation(QGeometryLoaderInterface, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender24QGeometryLoaderInterfaceC1Ev',
-    ))
+    self._noteCreation(QGeometryLoaderInterface, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QGeometryLoaderInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

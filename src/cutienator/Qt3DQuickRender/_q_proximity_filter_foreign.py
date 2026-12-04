@@ -132,9 +132,8 @@ class QProximityFilterForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qproximityfilterforeign.html
     """
     #  QProximityFilterForeign::QProximityFilterForeign()
-    self._noteCreation(QProximityFilterForeign, lambda: Rituals.call(
-        'ritual_ZN23QProximityFilterForeignC1Ev',
-    ))
+    self._noteCreation(QProximityFilterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QProximityFilterForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QProximityFilterForeign) -> None:
@@ -155,9 +154,9 @@ class QProximityFilterForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QProximityFilterForeign::QProximityFilterForeign(const
     #      QProximityFilterForeign &other)
-    self._noteCreation(QProximityFilterForeign, lambda: Rituals.call(
-        'ritual_ZN23QProximityFilterForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QProximityFilterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QProximityFilterForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

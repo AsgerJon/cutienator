@@ -123,9 +123,9 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
     https://doc.qt.io/qt-6/qgeotiledmaptilecontainernode.html
     """
     #  QGeoTiledMapTileContainerNode::QGeoTiledMapTileContainerNode()
-    self._noteCreation(QGeoTiledMapTileContainerNode, lambda: Rituals.call(
-        'ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev',
-    ))
+    self._noteCreation(
+        QGeoTiledMapTileContainerNode, lambda: Rituals.callFrom(
+            'QtLocation', 'ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

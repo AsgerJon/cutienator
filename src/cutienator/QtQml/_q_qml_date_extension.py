@@ -139,9 +139,8 @@ class QQmlDateExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmldateextension.html#QQmlDateExtension
     """
     #  QQmlDateExtension::QQmlDateExtension()
-    self._noteCreation(QQmlDateExtension, lambda: Rituals.call(
-        'ritual_ZN17QQmlDateExtensionC1Ev',
-    ))
+    self._noteCreation(QQmlDateExtension, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlDateExtensionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlDateExtension) -> None:
@@ -161,9 +160,9 @@ class QQmlDateExtension(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlDateExtension::QQmlDateExtension(const QQmlDateExtension &other)
-    self._noteCreation(QQmlDateExtension, lambda: Rituals.call(
-        'ritual_ZN17QQmlDateExtensionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlDateExtension, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlDateExtensionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

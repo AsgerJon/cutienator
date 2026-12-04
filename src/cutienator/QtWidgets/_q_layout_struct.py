@@ -351,9 +351,8 @@ class QLayoutStruct(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlayoutstruct.html#QLayoutStruct
     """
     #  QLayoutStruct::QLayoutStruct()
-    self._noteCreation(QLayoutStruct, lambda: Rituals.call(
-        'ritual_ZN13QLayoutStructC1Ev',
-    ))
+    self._noteCreation(QLayoutStruct, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QLayoutStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLayoutStruct) -> None:
@@ -371,9 +370,9 @@ class QLayoutStruct(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLayoutStruct::QLayoutStruct(const QLayoutStruct &other)
-    self._noteCreation(QLayoutStruct, lambda: Rituals.call(
-        'ritual_ZN13QLayoutStructC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLayoutStruct, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QLayoutStructC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

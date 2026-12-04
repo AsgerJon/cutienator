@@ -181,9 +181,8 @@ class QQmlXmlListModelQueryResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlxmllistmodelqueryresult.html
     """
     #  QQmlXmlListModelQueryResult::QQmlXmlListModelQueryResult()
-    self._noteCreation(QQmlXmlListModelQueryResult, lambda: Rituals.call(
-        'ritual_ZN27QQmlXmlListModelQueryResultC1Ev',
-    ))
+    self._noteCreation(QQmlXmlListModelQueryResult, lambda: Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN27QQmlXmlListModelQueryResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlXmlListModelQueryResult) -> None:
@@ -204,10 +203,9 @@ class QQmlXmlListModelQueryResult(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlXmlListModelQueryResult::QQmlXmlListModelQueryResult(const
     #      QQmlXmlListModelQueryResult &other)
-    self._noteCreation(QQmlXmlListModelQueryResult, lambda: Rituals.call(
-        'ritual_ZN27QQmlXmlListModelQueryResultC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQmlXmlListModelQueryResult, lambda: Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN27QQmlXmlListModelQueryResultC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

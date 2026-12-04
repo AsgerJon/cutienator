@@ -189,11 +189,11 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QDebug QCanSignalDescription::MultiplexValueRange::debugStreaming(
       #      QDebug dbg, const MultiplexValueRange &range)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtSerialBus',
           'ritual_ZN21QCanSignalDescription19MultiplexValueRange14debugStre'
-          'amingE6QDebugRKS0_',
-          CuteMixin._valueOf(dbg), CuteMixin._valueOf(range),
-      )
+          'amingE6QDebugRKS0_', CuteMixin._valueOf(dbg),
+          CuteMixin._valueOf(range))
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -342,10 +342,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator==(const MultiplexValueRange &lhs, const
       #      MultiplexValueRange &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtSerialBus',
           'ritual_ZeqRKN21QCanSignalDescription19MultiplexValueRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -374,10 +374,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator!=(const MultiplexValueRange &lhs, const
       #      MultiplexValueRange &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtSerialBus',
           'ritual_ZneRKN21QCanSignalDescription19MultiplexValueRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -411,11 +411,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
         A new cute QDebug around the copy Qt gave back. Python owns it.
       """
       #  QDebug operator<<(QDebug dbg, const MultiplexValueRange &range)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtSerialBus',
           'ritual_Zls6QDebugRKN21QCanSignalDescription19MultiplexValueRange'
-          'E',
-          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-      )
+          'E', CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -444,9 +443,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QCanSignalDescription::MultiplexValueRange::MultiplexValueRange()
       self._noteCreation(
-          QCanSignalDescription.MultiplexValueRange, lambda: Rituals.call(
-              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1Ev',
-          ))
+          QCanSignalDescription.MultiplexValueRange,
+          lambda: Rituals.callFrom(
+              'QtSerialBus',
+              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -472,11 +472,11 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       #  QCanSignalDescription::MultiplexValueRange::MultiplexValueRange(
       #      const QCanSignalDescription::MultiplexValueRange &other)
       self._noteCreation(
-          QCanSignalDescription.MultiplexValueRange, lambda: Rituals.call(
+          QCanSignalDescription.MultiplexValueRange,
+          lambda: Rituals.callFrom(
+              'QtSerialBus',
               'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,10 +545,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QCanSignalDescription::debugStreaming(QDebug dbg, const
     #      QCanSignalDescription &sig)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN21QCanSignalDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(sig),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(sig))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1131,10 +1131,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QCanSignalDescription &sig)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK21QCanSignalDescription',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtSerialBus', 'ritual_Zls6QDebugRK21QCanSignalDescription',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1162,9 +1161,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcansignaldescription.html#QCanSignalDescription
     """
     #  QCanSignalDescription::QCanSignalDescription()
-    self._noteCreation(QCanSignalDescription, lambda: Rituals.call(
-        'ritual_ZN21QCanSignalDescriptionC1Ev',
-    ))
+    self._noteCreation(QCanSignalDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanSignalDescription) -> None:
@@ -1185,9 +1183,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QCanSignalDescription::QCanSignalDescription(const
     #      QCanSignalDescription &other)
-    self._noteCreation(QCanSignalDescription, lambda: Rituals.call(
-        'ritual_ZN21QCanSignalDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanSignalDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

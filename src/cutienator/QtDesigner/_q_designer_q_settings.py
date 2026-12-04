@@ -80,9 +80,9 @@ class QDesignerQSettings(QDesignerSettingsInterface):
       The text Qt gave back.
     """
     #  QString QDesignerQSettings::settingsApplicationName()
-    return Rituals.call(
-        'ritual_ZN18QDesignerQSettings23settingsApplicationNameEv',
-    )
+    return Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18QDesignerQSettings23settingsApplicationNameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,9 +218,8 @@ class QDesignerQSettings(QDesignerSettingsInterface):
     https://doc.qt.io/qt-6/qdesignerqsettings.html#QDesignerQSettings
     """
     #  QDesignerQSettings::QDesignerQSettings()
-    self._noteCreation(QDesignerQSettings, lambda: Rituals.call(
-        'ritual_ZN18QDesignerQSettingsC1Ev',
-    ))
+    self._noteCreation(QDesignerQSettings, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18QDesignerQSettingsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

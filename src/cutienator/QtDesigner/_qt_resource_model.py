@@ -138,10 +138,9 @@ class QtResourceModel(QObject):
       The text Qt gave back.
     """
     #  QString QtResourceModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QtResourceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15QtResourceModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -472,10 +471,9 @@ class QtResourceModel(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtResourceModel::QtResourceModel(QObject *parent)
-    self._noteCreation(QtResourceModel, lambda: Rituals.call(
-        'ritual_ZN15QtResourceModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QtResourceModel, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15QtResourceModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

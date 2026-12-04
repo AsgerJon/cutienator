@@ -280,9 +280,9 @@ class QSvgSolidColorPaint(QSvgPaintServer):
       own.
     """
     #  QSvgSolidColorPaint::QSvgSolidColorPaint(const QColor &color)
-    self._noteCreation(QSvgSolidColorPaint, lambda: Rituals.call(
-        'ritual_ZN19QSvgSolidColorPaintC1ERK6QColor', self._valueOf(color),
-    ))
+    self._noteCreation(QSvgSolidColorPaint, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN19QSvgSolidColorPaintC1ERK6QColor',
+        self._valueOf(color)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -331,9 +331,8 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QIconDirInfo::QIconDirInfo(const QString &_path)
-    self._noteCreation(QIconDirInfo, lambda: Rituals.call(
-        'ritual_ZN12QIconDirInfoC1ERK7QString', _path,
-    ))
+    self._noteCreation(QIconDirInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QIconDirInfoC1ERK7QString', _path))
 
   @overload(THIS)
   def __init__(self, other: QIconDirInfo) -> None:
@@ -351,9 +350,8 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIconDirInfo::QIconDirInfo(const QIconDirInfo &other)
-    self._noteCreation(QIconDirInfo, lambda: Rituals.call(
-        'ritual_ZN12QIconDirInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIconDirInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QIconDirInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

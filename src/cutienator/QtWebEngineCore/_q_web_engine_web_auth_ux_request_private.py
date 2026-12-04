@@ -211,10 +211,10 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
     #      QWebEngineWebAuthUxRequestPrivate(const
     #      QWebEngineWebAuthUxRequestPrivate &other)
     self._noteCreation(
-        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.call(
+        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -241,11 +241,10 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
     #      QWebEngineWebAuthUxRequestPrivate(QtWebEngineCore::
     #      AuthenticatorRequestDialogController *controller)
     self._noteCreation(
-        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.call(
+        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1EPN15QtWebEngine'
-            'Core36AuthenticatorRequestDialogControllerE',
-            controller,
-        ))
+            'Core36AuthenticatorRequestDialogControllerE', controller))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

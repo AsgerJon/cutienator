@@ -146,10 +146,9 @@ class QAudioEngine(QObject):
       The text Qt gave back.
     """
     #  QString QAudioEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QAudioEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,9 +429,8 @@ class QAudioEngine(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qaudioengine.html#QAudioEngine
     """
     #  QAudioEngine::QAudioEngine()
-    self._noteCreation(QAudioEngine, lambda: Rituals.call(
-        'ritual_ZN12QAudioEngineC1Ev',
-    ))
+    self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -451,10 +449,9 @@ class QAudioEngine(QObject):
       object.
     """
     #  QAudioEngine::QAudioEngine(QObject *parent)
-    self._noteCreation(QAudioEngine, lambda: Rituals.call(
-        'ritual_ZN12QAudioEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -481,10 +478,9 @@ class QAudioEngine(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAudioEngine::QAudioEngine(int sampleRate, QObject *parent)
-    self._noteCreation(QAudioEngine, lambda: Rituals.call(
-        'ritual_ZN12QAudioEngineC1EiP7QObject',
-        sampleRate, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject', sampleRate,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

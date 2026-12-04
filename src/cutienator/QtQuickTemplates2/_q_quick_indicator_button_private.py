@@ -110,11 +110,10 @@ class QQuickIndicatorButtonPrivate(QObjectPrivate):
     """
     #  QQuickIndicatorButtonPrivate
     #      *QQuickIndicatorButtonPrivate::get(QQuickIndicatorButton *button)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN28QQuickIndicatorButtonPrivate3getEP21QQuickIndicatorButt'
-        'on',
-        CuteMixin._addressOf(button),
-    )
+        'on', CuteMixin._addressOf(button))
     return QQuickIndicatorButtonPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,9 +221,10 @@ class QQuickIndicatorButtonPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickindicatorbuttonprivate.html
     """
     #  QQuickIndicatorButtonPrivate::QQuickIndicatorButtonPrivate()
-    self._noteCreation(QQuickIndicatorButtonPrivate, lambda: Rituals.call(
-        'ritual_ZN28QQuickIndicatorButtonPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickIndicatorButtonPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickIndicatorButtonPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -408,9 +408,9 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-clipblendvalue.html
     """
     #  Qt3DAnimation::Animation::ClipBlendValue::ClipBlendValue()
-    self._noteCreation(ClipBlendValue, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation14ClipBlendValueC1Ev',
-    ))
+    self._noteCreation(ClipBlendValue, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation14ClipBlendValueC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -281,9 +281,8 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmesh-assetvertexentry.html#AssetVertexEntry
     """
     #  QSSGMesh::AssetVertexEntry::AssetVertexEntry()
-    self._noteCreation(AssetVertexEntry, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh16AssetVertexEntryC1Ev',
-    ))
+    self._noteCreation(AssetVertexEntry, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16AssetVertexEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AssetVertexEntry) -> None:
@@ -304,9 +303,9 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::AssetVertexEntry::AssetVertexEntry(const
     #      QSSGMesh::AssetVertexEntry &other)
-    self._noteCreation(AssetVertexEntry, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh16AssetVertexEntryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AssetVertexEntry, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16AssetVertexEntryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

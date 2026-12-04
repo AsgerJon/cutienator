@@ -138,10 +138,10 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
       A new cute QDateTime around the copy Qt gave back. Python owns it.
     """
     #  QDateTime QNetworkHeadersPrivate::fromHttpDate(QByteArrayView value)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate12fromHttpDateE14QByteArrayView',
-        CuteMixin._valueOf(value),
-    )
+        CuteMixin._valueOf(value))
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
@@ -169,10 +169,10 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QNetworkHeadersPrivate::toHttpDate(const QDateTime &dt)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate10toHttpDateERK9QDateTime',
-        CuteMixin._valueOf(dt),
-    )
+        CuteMixin._valueOf(dt))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -200,10 +200,10 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView
     #      value)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate5toIntE14QByteArrayView',
-        CuteMixin._valueOf(value),
-    )
+        CuteMixin._valueOf(value))
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -235,11 +235,10 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QNetworkHeadersPrivate::fromCookieList(const
     #      NetworkCookieList &cookies)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate14fromCookieListERK5QListI14QNetw'
-        'orkCookieE',
-        CuteMixin._valueOf(cookies),
-    )
+        'orkCookieE', CuteMixin._valueOf(cookies))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -531,9 +530,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkheadersprivate.html#QNetworkHeadersPrivate
     """
     #  QNetworkHeadersPrivate::QNetworkHeadersPrivate()
-    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.call(
-        'ritual_ZN22QNetworkHeadersPrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QNetworkHeadersPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkHeadersPrivate) -> None:
@@ -554,10 +552,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkHeadersPrivate::QNetworkHeadersPrivate(const
     #      QNetworkHeadersPrivate &other)
-    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.call(
-        'ritual_ZN22QNetworkHeadersPrivateC1ERKS_',
-        self._valueOf(other, 'QNetworkHeadersPrivate'),
-    ))
+    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QNetworkHeadersPrivateC1ERKS_',
+        self._valueOf(other, 'QNetworkHeadersPrivate')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -214,9 +214,9 @@ class QRhiShadingRateMap(QRhiResource):
       """
       #  QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap()
       self._noteCreation(
-          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.call(
-              'ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1Ev',
-          ))
+          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -242,10 +242,10 @@ class QRhiShadingRateMap(QRhiResource):
       #  QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap(const
       #      QRhiShadingRateMap::NativeShadingRateMap &other)
       self._noteCreation(
-          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.call(
+          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,10 +378,9 @@ class QRhiShadingRateMap(QRhiResource):
       object.
     """
     #  QRhiShadingRateMap::QRhiShadingRateMap(QRhiImplementation *rhi)
-    self._noteCreation(QRhiShadingRateMap, lambda: Rituals.call(
-        'ritual_ZN18QRhiShadingRateMapC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QRhiShadingRateMap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QRhiShadingRateMapC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

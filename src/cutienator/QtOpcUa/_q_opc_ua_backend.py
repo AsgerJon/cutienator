@@ -156,10 +156,9 @@ class QOpcUaBackend(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaBackend::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QOpcUaBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN13QOpcUaBackend2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def nodeAttributeEnumBits() -> int:
@@ -170,7 +169,8 @@ class QOpcUaBackend(QObject):
     https://doc.qt.io/qt-6/qopcuabackend.html#nodeAttributeEnumBits
     """
     #  size_t QOpcUaBackend::nodeAttributeEnumBits()
-    return Rituals.call('ritual_ZN13QOpcUaBackend21nodeAttributeEnumBitsEv')
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN13QOpcUaBackend21nodeAttributeEnumBitsEv')
 
   @staticmethod
   @overload(QOpcUaEndpointDescription)
@@ -210,11 +210,11 @@ class QOpcUaBackend(QObject):
     #  QOpcUaClient::ClientError
     #      QOpcUaBackend::verifyEndpointDescription(const
     #      QOpcUaEndpointDescription &endpoint, QString *message)
-    return QOpcUaClient.ClientError(Rituals.call(
+    return QOpcUaClient.ClientError(Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN13QOpcUaBackend25verifyEndpointDescriptionERK25QOpcUaEndp'
-        'ointDescriptionP7QString',
-        CuteMixin._valueOf(endpoint), CuteMixin._addressOf(message),
-    ))
+        'ointDescriptionP7QString', CuteMixin._valueOf(endpoint),
+        CuteMixin._addressOf(message)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,9 +299,8 @@ class QOpcUaBackend(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qopcuabackend.html#QOpcUaBackend
     """
     #  QOpcUaBackend::QOpcUaBackend()
-    self._noteCreation(QOpcUaBackend, lambda: Rituals.call(
-        'ritual_ZN13QOpcUaBackendC1Ev',
-    ))
+    self._noteCreation(QOpcUaBackend, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN13QOpcUaBackendC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

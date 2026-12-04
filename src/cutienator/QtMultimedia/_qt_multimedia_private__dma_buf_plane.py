@@ -275,9 +275,8 @@ class DmaBufPlane(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-dmabufplane.html#DmaBufPlane
     """
     #  QtMultimediaPrivate::DmaBufPlane::DmaBufPlane()
-    self._noteCreation(DmaBufPlane, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate11DmaBufPlaneC1Ev',
-    ))
+    self._noteCreation(DmaBufPlane, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QtMultimediaPrivate11DmaBufPlaneC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DmaBufPlane) -> None:
@@ -299,10 +298,10 @@ class DmaBufPlane(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::DmaBufPlane::DmaBufPlane(const
     #      QtMultimediaPrivate::DmaBufPlane &other)
-    self._noteCreation(DmaBufPlane, lambda: Rituals.call(
+    self._noteCreation(DmaBufPlane, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate11DmaBufPlaneC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

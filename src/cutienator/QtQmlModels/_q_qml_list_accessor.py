@@ -340,9 +340,8 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmllistaccessor.html#QQmlListAccessor
     """
     #  QQmlListAccessor::QQmlListAccessor()
-    self._noteCreation(QQmlListAccessor, lambda: Rituals.call(
-        'ritual_ZN16QQmlListAccessorC1Ev',
-    ))
+    self._noteCreation(QQmlListAccessor, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlListAccessorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlListAccessor) -> None:
@@ -361,9 +360,9 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlListAccessor::QQmlListAccessor(const QQmlListAccessor &other)
-    self._noteCreation(QQmlListAccessor, lambda: Rituals.call(
-        'ritual_ZN16QQmlListAccessorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlListAccessor, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlListAccessorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

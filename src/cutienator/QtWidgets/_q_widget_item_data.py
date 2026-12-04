@@ -219,9 +219,8 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwidgetitemdata.html#QWidgetItemData
     """
     #  QWidgetItemData::QWidgetItemData()
-    self._noteCreation(QWidgetItemData, lambda: Rituals.call(
-        'ritual_ZN15QWidgetItemDataC1Ev',
-    ))
+    self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1Ev'))
 
   @overload(int, QVariant)
   def __init__(self, r: int, v: QVariant) -> None:
@@ -243,9 +242,9 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QWidgetItemData::QWidgetItemData(int r, const QVariant &v)
-    self._noteCreation(QWidgetItemData, lambda: Rituals.call(
-        'ritual_ZN15QWidgetItemDataC1EiRK8QVariant', r, self._valueOf(v),
-    ))
+    self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1EiRK8QVariant', r,
+        self._valueOf(v)))
 
   @overload(THIS)
   def __init__(self, other: QWidgetItemData) -> None:
@@ -264,9 +263,9 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWidgetItemData::QWidgetItemData(const QWidgetItemData &other)
-    self._noteCreation(QWidgetItemData, lambda: Rituals.call(
-        'ritual_ZN15QWidgetItemDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -201,9 +201,8 @@ class FrameGraphManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-framegraphmanager.html
     """
     #  Qt3DRender::Render::FrameGraphManager::FrameGraphManager()
-    self._noteCreation(FrameGraphManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1Ev',
-    ))
+    self._noteCreation(FrameGraphManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FrameGraphManager) -> None:
@@ -225,10 +224,10 @@ class FrameGraphManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::FrameGraphManager::FrameGraphManager(const
     #      Qt3DRender::Render::FrameGraphManager &other)
-    self._noteCreation(FrameGraphManager, lambda: Rituals.call(
+    self._noteCreation(FrameGraphManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,9 +153,8 @@ class QQQmlJSDeprecation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqqmljsdeprecation.html#QQQmlJSDeprecation
     """
     #  QQQmlJSDeprecation::QQQmlJSDeprecation()
-    self._noteCreation(QQQmlJSDeprecation, lambda: Rituals.call(
-        'ritual_ZN18QQQmlJSDeprecationC1Ev',
-    ))
+    self._noteCreation(QQQmlJSDeprecation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQQmlJSDeprecationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQQmlJSDeprecation) -> None:
@@ -176,9 +175,9 @@ class QQQmlJSDeprecation(CuteMixin, metaclass=MetaCute):
     """
     #  QQQmlJSDeprecation::QQQmlJSDeprecation(const QQQmlJSDeprecation
     #      &other)
-    self._noteCreation(QQQmlJSDeprecation, lambda: Rituals.call(
-        'ritual_ZN18QQQmlJSDeprecationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQQmlJSDeprecation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQQmlJSDeprecationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -243,9 +243,8 @@ class Effect(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-effect.html#Effect
     """
     #  Qt3DRender::Render::Effect::Effect()
-    self._noteCreation(Effect, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render6EffectC1Ev',
-    ))
+    self._noteCreation(Effect, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6EffectC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

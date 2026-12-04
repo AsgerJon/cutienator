@@ -311,11 +311,11 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcInterceptionContext::QGrpcInterceptionContext(const
     #      QAbstractGrpcChannel &channel, QGrpcOperationContext &context)
-    self._noteCreation(QGrpcInterceptionContext, lambda: Rituals.call(
+    self._noteCreation(QGrpcInterceptionContext, lambda: Rituals.callFrom(
+        'QtGrpc',
         'ritual_ZN24QGrpcInterceptionContextC1ERK20QAbstractGrpcChannelR21Q'
-        'GrpcOperationContext',
-        self._addressOf(channel), self._addressOf(context),
-    ))
+        'GrpcOperationContext', self._addressOf(channel),
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

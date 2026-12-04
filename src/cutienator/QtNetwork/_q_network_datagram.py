@@ -110,10 +110,10 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QNetworkDatagram::destroy(QNetworkDatagramPrivate *d)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate',
-        CuteMixin._addressOf(d),
-    )
+        CuteMixin._addressOf(d))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,9 +499,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkdatagram.html#QNetworkDatagram
     """
     #  QNetworkDatagram::QNetworkDatagram()
-    self._noteCreation(QNetworkDatagram, lambda: Rituals.call(
-        'ritual_ZN16QNetworkDatagramC1Ev',
-    ))
+    self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN16QNetworkDatagramC1Ev'))
 
   @overload(QByteArray)
   @overload(QByteArray, QHostAddress)
@@ -540,10 +539,10 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     if destinationAddress is None:
       from . import QHostAddress
       destinationAddress = QHostAddress()
-    self._noteCreation(QNetworkDatagram, lambda: Rituals.call(
+    self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QNetworkDatagramC1ERK10QByteArrayRK12QHostAddresst',
-        self._valueOf(data), self._valueOf(destinationAddress), port,
-    ))
+        self._valueOf(data), self._valueOf(destinationAddress), port))
 
   @overload(THIS)
   def __init__(self, other: QNetworkDatagram) -> None:
@@ -562,9 +561,9 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNetworkDatagram::QNetworkDatagram(const QNetworkDatagram &other)
-    self._noteCreation(QNetworkDatagram, lambda: Rituals.call(
-        'ritual_ZN16QNetworkDatagramC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN16QNetworkDatagramC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QNetworkDatagramPrivate)
   def __init__(self, dd: QNetworkDatagramPrivate) -> None:
@@ -584,10 +583,10 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QNetworkDatagram::QNetworkDatagram(QNetworkDatagramPrivate &dd)
-    self._noteCreation(QNetworkDatagram, lambda: Rituals.call(
+    self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QNetworkDatagramC1ER23QNetworkDatagramPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

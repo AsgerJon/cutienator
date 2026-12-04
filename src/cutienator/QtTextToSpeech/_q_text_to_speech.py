@@ -200,10 +200,9 @@ class QTextToSpeech(QObject):
       The text Qt gave back.
     """
     #  QString QTextToSpeech::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QTextToSpeech2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN13QTextToSpeech2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def availableEngines() -> QStringList:
@@ -220,7 +219,8 @@ class QTextToSpeech(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QTextToSpeech::availableEngines()
-    address = Rituals.call('ritual_ZN13QTextToSpeech16availableEnginesEv')
+    address = Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN13QTextToSpeech16availableEnginesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,10 +646,9 @@ class QTextToSpeech(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTextToSpeech::QTextToSpeech(QObject *parent)
-    self._noteCreation(QTextToSpeech, lambda: Rituals.call(
-        'ritual_ZN13QTextToSpeechC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -672,10 +671,9 @@ class QTextToSpeech(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTextToSpeech::QTextToSpeech(const QString &engine, QObject *parent)
-    self._noteCreation(QTextToSpeech, lambda: Rituals.call(
-        'ritual_ZN13QTextToSpeechC1ERK7QStringP7QObject',
-        engine, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1ERK7QStringP7QObject',
+        engine, self._addressOf(parent, 'QObject')))
 
   @overload(str, QMap[str, QVariant])
   @overload(str, QMap[str, QVariant], QObject)
@@ -710,11 +708,11 @@ class QTextToSpeech(QObject):
     """
     #  QTextToSpeech::QTextToSpeech(const QString &engine, const QVariantMap
     #      &params, QObject *parent)
-    self._noteCreation(QTextToSpeech, lambda: Rituals.call(
+    self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
+        'QtTextToSpeech',
         'ritual_ZN13QTextToSpeechC1ERK7QStringRK4QMapIS0_8QVariantEP7QObjec'
-        't',
-        engine, self._valueOf(params), self._addressOf(parent, 'QObject'),
-    ))
+        't', engine, self._valueOf(params),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

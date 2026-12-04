@@ -190,9 +190,8 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-renderstateimpl.html
     """
     #  Qt3DRender::Render::RenderStateImpl::RenderStateImpl()
-    self._noteCreation(RenderStateImpl, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render15RenderStateImplC1Ev',
-    ))
+    self._noteCreation(RenderStateImpl, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15RenderStateImplC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

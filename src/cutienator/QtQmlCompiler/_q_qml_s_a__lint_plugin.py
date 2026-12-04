@@ -129,9 +129,8 @@ class LintPlugin(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-lintplugin.html#LintPlugin
     """
     #  QQmlSA::LintPlugin::LintPlugin()
-    self._noteCreation(LintPlugin, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA10LintPluginC1Ev',
-    ))
+    self._noteCreation(LintPlugin, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA10LintPluginC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

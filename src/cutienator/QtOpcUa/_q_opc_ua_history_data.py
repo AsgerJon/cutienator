@@ -233,9 +233,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuahistorydata.html#QOpcUaHistoryData
     """
     #  QOpcUaHistoryData::QOpcUaHistoryData()
-    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.call(
-        'ritual_ZN17QOpcUaHistoryDataC1Ev',
-    ))
+    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1Ev'))
 
   @overload(str)
   def __init__(self, nodeId: str) -> None:
@@ -254,9 +253,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QOpcUaHistoryData::QOpcUaHistoryData(const QString &nodeId)
-    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.call(
-        'ritual_ZN17QOpcUaHistoryDataC1ERK7QString', nodeId,
-    ))
+    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERK7QString', nodeId))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryData) -> None:
@@ -276,9 +274,9 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaHistoryData::QOpcUaHistoryData(const QOpcUaHistoryData &other)
-    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.call(
-        'ritual_ZN17QOpcUaHistoryDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

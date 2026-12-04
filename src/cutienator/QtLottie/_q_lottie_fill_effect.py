@@ -193,9 +193,8 @@ class QLottieFillEffect(QLottieBase):
     https://doc.qt.io/qt-6/qlottiefilleffect.html#QLottieFillEffect
     """
     #  QLottieFillEffect::QLottieFillEffect()
-    self._noteCreation(QLottieFillEffect, lambda: Rituals.call(
-        'ritual_ZN17QLottieFillEffectC1Ev',
-    ))
+    self._noteCreation(QLottieFillEffect, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieFillEffectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieFillEffect) -> None:
@@ -215,9 +214,9 @@ class QLottieFillEffect(QLottieBase):
       Python's own.
     """
     #  QLottieFillEffect::QLottieFillEffect(const QLottieFillEffect &other)
-    self._noteCreation(QLottieFillEffect, lambda: Rituals.call(
-        'ritual_ZN17QLottieFillEffectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieFillEffect, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieFillEffectC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

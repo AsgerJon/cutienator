@@ -99,7 +99,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Python owns it.
     """
     #  QColorTransferGenericFunction QColorTransferGenericFunction::hlg()
-    address = Rituals.call('ritual_ZN29QColorTransferGenericFunction3hlgEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction3hlgEv')
     return QColorTransferGenericFunction._cuteOwning(address)
 
   @staticmethod
@@ -119,7 +120,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Python owns it.
     """
     #  QColorTransferGenericFunction QColorTransferGenericFunction::pq()
-    address = Rituals.call('ritual_ZN29QColorTransferGenericFunction2pqEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction2pqEv')
     return QColorTransferGenericFunction._cuteOwning(address)
 
   @staticmethod
@@ -138,9 +140,9 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  float QColorTransferGenericFunction::hlgFromLinear(float x)
-    return Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunction13hlgFromLinearEf', x,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction13hlgFromLinearEf',
+        x)
 
   @staticmethod
   @overload(float)
@@ -158,9 +160,9 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  float QColorTransferGenericFunction::hlgToLinear(float x)
-    return Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunction11hlgToLinearEf', x,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction11hlgToLinearEf',
+        x)
 
   @staticmethod
   @overload(float)
@@ -178,9 +180,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  float QColorTransferGenericFunction::pqToLinear(float e)
-    return Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunction10pqToLinearEf', e,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction10pqToLinearEf', e)
 
   @staticmethod
   @overload(float)
@@ -198,9 +199,9 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  float QColorTransferGenericFunction::pqFromLinear(float fd)
-    return Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunction12pqFromLinearEf', fd,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction12pqFromLinearEf',
+        fd)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,10 +407,10 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferGenericFunction::QColorTransferGenericFunction(const
     #      QColorTransferGenericFunction &other)
-    self._noteCreation(QColorTransferGenericFunction, lambda: Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunctionC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QColorTransferGenericFunction, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QColorTransferGenericFunctionC1ERKS_',
+            self._valueOf(other)))
 
   @overload()
   @overload(int)
@@ -447,10 +448,10 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferGenericFunction::QColorTransferGenericFunction(
     #      ConverterPtr toLinear, ConverterPtr fromLinear)
-    self._noteCreation(QColorTransferGenericFunction, lambda: Rituals.call(
-        'ritual_ZN29QColorTransferGenericFunctionC1EPFffES1_',
-        toLinear, fromLinear,
-    ))
+    self._noteCreation(
+        QColorTransferGenericFunction, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QColorTransferGenericFunctionC1EPFffES1_',
+            toLinear, fromLinear))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

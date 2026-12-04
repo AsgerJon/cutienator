@@ -100,11 +100,11 @@ class QQmlBindingFunction(QV4.Heap.JavaScriptFunctionObject, QV4.Heap.QQmlBindin
     """
     #  void QV4::Heap::QQmlBindingFunction::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap19QQmlBindingFunction11markObjectsEPNS0_4BaseEPN'
-        'S_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'S_9MarkStackE', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

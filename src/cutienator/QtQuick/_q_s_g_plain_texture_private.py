@@ -173,10 +173,9 @@ class QSGPlainTexturePrivate(QSGTexturePrivate):
       object.
     """
     #  QSGPlainTexturePrivate::QSGPlainTexturePrivate(QSGTexture *t)
-    self._noteCreation(QSGPlainTexturePrivate, lambda: Rituals.call(
-        'ritual_ZN22QSGPlainTexturePrivateC1EP10QSGTexture',
-        self._addressOf(t),
-    ))
+    self._noteCreation(QSGPlainTexturePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QSGPlainTexturePrivateC1EP10QSGTexture',
+        self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

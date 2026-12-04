@@ -152,11 +152,10 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     """
     #  QString QImageReader::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN12QImageReader2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   def supportedImageFormats() -> QList[QByteArray]:
@@ -173,9 +172,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QImageReader::supportedImageFormats()
-    address = Rituals.call(
-        'ritual_ZN12QImageReader21supportedImageFormatsEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader21supportedImageFormatsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -194,7 +192,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QImageReader::supportedMimeTypes()
-    address = Rituals.call('ritual_ZN12QImageReader18supportedMimeTypesEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader18supportedMimeTypesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -223,10 +222,10 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QImageReader::imageFormatsForMimeType(const
     #      QByteArray &mimeType)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QImageReader23imageFormatsForMimeTypeERK10QByteArray',
-        CuteMixin._valueOf(mimeType),
-    )
+        CuteMixin._valueOf(mimeType))
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -238,7 +237,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qimagereader.html#allocationLimit
     """
     #  int QImageReader::allocationLimit()
-    return Rituals.call('ritual_ZN12QImageReader15allocationLimitEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader15allocationLimitEv')
 
   @staticmethod
   @overload(int)
@@ -256,7 +256,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QImageReader::setAllocationLimit(int mbLimit)
-    Rituals.call('ritual_ZN12QImageReader18setAllocationLimitEi', mbLimit)
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader18setAllocationLimitEi', mbLimit)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,9 +443,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QImageReader::imageFormat(const QString &fileName)
-    address = Rituals.call(
-        'ritual_ZN12QImageReader11imageFormatERK7QString', fileName,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader11imageFormatERK7QString', fileName)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -471,10 +471,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QImageReader::imageFormat(QIODevice *device)
-    address = Rituals.call(
-        'ritual_ZN12QImageReader11imageFormatEP9QIODevice',
-        CuteMixin._addressOf(device),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReader11imageFormatEP9QIODevice',
+        CuteMixin._addressOf(device))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1032,9 +1031,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qimagereader.html#QImageReader
     """
     #  QImageReader::QImageReader()
-    self._noteCreation(QImageReader, lambda: Rituals.call(
-        'ritual_ZN12QImageReaderC1Ev',
-    ))
+    self._noteCreation(QImageReader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReaderC1Ev'))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -1067,10 +1065,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     if format is None:
       from ..QtCore import QByteArray
       format = QByteArray()
-    self._noteCreation(QImageReader, lambda: Rituals.call(
-        'ritual_ZN12QImageReaderC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
-    ))
+    self._noteCreation(QImageReader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReaderC1EP9QIODeviceRK10QByteArray',
+        self._addressOf(device), self._valueOf(format)))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -1100,10 +1097,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     if format is None:
       from ..QtCore import QByteArray
       format = QByteArray()
-    self._noteCreation(QImageReader, lambda: Rituals.call(
-        'ritual_ZN12QImageReaderC1ERK7QStringRK10QByteArray',
-        fileName, self._valueOf(format),
-    ))
+    self._noteCreation(QImageReader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QImageReaderC1ERK7QStringRK10QByteArray',
+        fileName, self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

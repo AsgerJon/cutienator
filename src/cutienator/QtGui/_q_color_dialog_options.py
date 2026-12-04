@@ -105,7 +105,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcolordialogoptions.html#customColorCount
     """
     #  int QColorDialogOptions::customColorCount()
-    return Rituals.call('ritual_ZN19QColorDialogOptions16customColorCountEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions16customColorCountEv')
 
   @staticmethod
   @overload(int)
@@ -123,9 +124,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QRgb QColorDialogOptions::customColor(int index)
-    return Rituals.call(
-        'ritual_ZN19QColorDialogOptions11customColorEi', index,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions11customColorEi', index)
 
   @staticmethod
   @overload(int, int)
@@ -147,9 +147,9 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QColorDialogOptions::setCustomColor(int index, QRgb color)
-    Rituals.call(
-        'ritual_ZN19QColorDialogOptions14setCustomColorEij', index, color,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions14setCustomColorEij', index,
+        color)
 
   @staticmethod
   @overload(int)
@@ -167,9 +167,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QRgb QColorDialogOptions::standardColor(int index)
-    return Rituals.call(
-        'ritual_ZN19QColorDialogOptions13standardColorEi', index,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions13standardColorEi', index)
 
   @staticmethod
   @overload(int, int)
@@ -191,9 +190,9 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QColorDialogOptions::setStandardColor(int index, QRgb color)
-    Rituals.call(
-        'ritual_ZN19QColorDialogOptions16setStandardColorEij', index, color,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions16setStandardColorEij',
+        index, color)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,9 +389,10 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivate
     #      *dd)
-    self._noteCreation(QColorDialogOptions, lambda: Rituals.call(
-        'ritual_ZN19QColorDialogOptionsC1EP26QColorDialogOptionsPrivate', dd,
-    ))
+    self._noteCreation(QColorDialogOptions, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN19QColorDialogOptionsC1EP26QColorDialogOptionsPrivate',
+        dd))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

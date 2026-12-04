@@ -381,9 +381,10 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/planegeometry-geometrydata.html#GeometryData
       """
       #  PlaneGeometry::GeometryData::GeometryData()
-      self._noteCreation(PlaneGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN13PlaneGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          PlaneGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN13PlaneGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: PlaneGeometry.GeometryData) -> None:
@@ -404,10 +405,11 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  PlaneGeometry::GeometryData::GeometryData(const
       #      PlaneGeometry::GeometryData &other)
-      self._noteCreation(PlaneGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN13PlaneGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          PlaneGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN13PlaneGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,10 +473,9 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString PlaneGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13PlaneGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN13PlaneGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, float, QSize, Plane, bool, bool)
@@ -525,12 +526,11 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     #  PlaneGeometry::GeometryData PlaneGeometry::generatePlaneGeometry(float
     #      width, float height, QSize meshResolution, Plane plane, bool
     #      reversed, bool mirrored)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN13PlaneGeometry21generatePlaneGeometryEff5QSizeNS_5PlaneE'
-        'bb',
-        width, height, CuteMixin._valueOf(meshResolution), plane.value,
-        reversed, mirrored,
-    )
+        'bb', width, height, CuteMixin._valueOf(meshResolution), plane.value,
+        reversed, mirrored)
     return PlaneGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1069,10 +1069,9 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  PlaneGeometry::PlaneGeometry(QQuick3DObject *parent)
-    self._noteCreation(PlaneGeometry, lambda: Rituals.call(
-        'ritual_ZN13PlaneGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(PlaneGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN13PlaneGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

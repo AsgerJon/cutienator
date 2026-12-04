@@ -373,9 +373,8 @@ class RenderPass(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-renderpass.html#RenderPass
     """
     #  Qt3DRender::Render::RenderPass::RenderPass()
-    self._noteCreation(RenderPass, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render10RenderPassC1Ev',
-    ))
+    self._noteCreation(RenderPass, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10RenderPassC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,9 +145,9 @@ class AppInputPanelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qtvirtualkeyboard-appinputpanelprivate.html
     """
     #  QtVirtualKeyboard::AppInputPanelPrivate::AppInputPanelPrivate()
-    self._noteCreation(AppInputPanelPrivate, lambda: Rituals.call(
-        'ritual_ZN17QtVirtualKeyboard20AppInputPanelPrivateC1Ev',
-    ))
+    self._noteCreation(AppInputPanelPrivate, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
+        'ritual_ZN17QtVirtualKeyboard20AppInputPanelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

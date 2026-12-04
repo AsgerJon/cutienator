@@ -151,10 +151,9 @@ class QOpcUaHistoryReadResponse(QObject):
     """
     #  QString QOpcUaHistoryReadResponse::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QOpcUaHistoryReadResponse2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaHistoryReadResponse2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,11 +337,10 @@ class QOpcUaHistoryReadResponse(QObject):
     """
     #  QOpcUaHistoryReadResponse::QOpcUaHistoryReadResponse(
     #      QOpcUaHistoryReadResponseImpl *impl)
-    self._noteCreation(QOpcUaHistoryReadResponse, lambda: Rituals.call(
+    self._noteCreation(QOpcUaHistoryReadResponse, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN25QOpcUaHistoryReadResponseC1EP29QOpcUaHistoryReadRespons'
-        'eImpl',
-        self._addressOf(impl),
-    ))
+        'eImpl', self._addressOf(impl)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

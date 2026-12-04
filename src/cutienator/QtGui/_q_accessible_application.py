@@ -311,9 +311,8 @@ class QAccessibleApplication(QAccessibleObject):
     https://doc.qt.io/qt-6/qaccessibleapplication.html#QAccessibleApplication
     """
     #  QAccessibleApplication::QAccessibleApplication()
-    self._noteCreation(QAccessibleApplication, lambda: Rituals.call(
-        'ritual_ZN22QAccessibleApplicationC1Ev',
-    ))
+    self._noteCreation(QAccessibleApplication, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QAccessibleApplicationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

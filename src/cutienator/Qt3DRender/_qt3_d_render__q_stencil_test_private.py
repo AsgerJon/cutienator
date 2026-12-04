@@ -192,9 +192,8 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
     https://doc.qt.io/qt-6/qt3drender-qstenciltestprivate.html
     """
     #  Qt3DRender::QStencilTestPrivate::QStencilTestPrivate()
-    self._noteCreation(QStencilTestPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QStencilTestPrivateC1Ev',
-    ))
+    self._noteCreation(QStencilTestPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QStencilTestPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

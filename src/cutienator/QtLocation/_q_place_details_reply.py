@@ -123,10 +123,9 @@ class QPlaceDetailsReply(QPlaceReply):
       The text Qt gave back.
     """
     #  QString QPlaceDetailsReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QPlaceDetailsReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceDetailsReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,10 +265,9 @@ class QPlaceDetailsReply(QPlaceReply):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlaceDetailsReply::QPlaceDetailsReply(QObject *parent)
-    self._noteCreation(QPlaceDetailsReply, lambda: Rituals.call(
-        'ritual_ZN18QPlaceDetailsReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlaceDetailsReply, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceDetailsReplyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

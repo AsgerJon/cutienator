@@ -385,9 +385,9 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/rccresourcelibrary-strings.html#Strings
       """
       #  RCCResourceLibrary::Strings::Strings()
-      self._noteCreation(RCCResourceLibrary.Strings, lambda: Rituals.call(
-          'ritual_ZN18RCCResourceLibrary7StringsC1Ev',
-      ))
+      self._noteCreation(
+          RCCResourceLibrary.Strings, lambda: Rituals.callFrom(
+              'QtDesigner', 'ritual_ZN18RCCResourceLibrary7StringsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RCCResourceLibrary.Strings) -> None:
@@ -408,10 +408,10 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
       """
       #  RCCResourceLibrary::Strings::Strings(const
       #      RCCResourceLibrary::Strings &other)
-      self._noteCreation(RCCResourceLibrary.Strings, lambda: Rituals.call(
-          'ritual_ZN18RCCResourceLibrary7StringsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          RCCResourceLibrary.Strings, lambda: Rituals.callFrom(
+              'QtDesigner', 'ritual_ZN18RCCResourceLibrary7StringsC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,11 +473,10 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     #  CompressionAlgorithm
     #      RCCResourceLibrary::parseCompressionAlgorithm(QStringView algo,
     #      QString *errorMsg)
-    return RCCResourceLibrary.CompressionAlgorithm(Rituals.call(
+    return RCCResourceLibrary.CompressionAlgorithm(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18RCCResourceLibrary25parseCompressionAlgorithmE11QString'
-        'ViewP7QString',
-        algo, CuteMixin._addressOf(errorMsg),
-    ))
+        'ViewP7QString', algo, CuteMixin._addressOf(errorMsg)))
 
   @staticmethod
   @overload(CompressionAlgorithm, str, QString)
@@ -510,11 +509,11 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  int RCCResourceLibrary::parseCompressionLevel(CompressionAlgorithm
     #      algo, const QString &level, QString *errorMsg)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18RCCResourceLibrary21parseCompressionLevelENS_20Compress'
-        'ionAlgorithmERK7QStringPS1_',
-        algo.value, level, CuteMixin._addressOf(errorMsg),
-    )
+        'ionAlgorithmERK7QStringPS1_', algo.value, level,
+        CuteMixin._addressOf(errorMsg))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1534,9 +1533,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  RCCResourceLibrary::RCCResourceLibrary(quint8 formatVersion)
-    self._noteCreation(RCCResourceLibrary, lambda: Rituals.call(
-        'ritual_ZN18RCCResourceLibraryC1Eh', formatVersion,
-    ))
+    self._noteCreation(RCCResourceLibrary, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18RCCResourceLibraryC1Eh', formatVersion))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,9 +148,8 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qxmldtdhandler.html#QXmlDTDHandler
     """
     #  QXmlDTDHandler::QXmlDTDHandler()
-    self._noteCreation(QXmlDTDHandler, lambda: Rituals.call(
-        'ritual_ZN14QXmlDTDHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlDTDHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN14QXmlDTDHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

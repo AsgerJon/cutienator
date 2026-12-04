@@ -208,10 +208,9 @@ class Q3DGraphsWidgetItem(QObject):
       The text Qt gave back.
     """
     #  QString Q3DGraphsWidgetItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19Q3DGraphsWidgetItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphsWidgets', 'ritual_ZN19Q3DGraphsWidgetItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1972,11 +1971,11 @@ class Q3DGraphsWidgetItem(QObject):
     """
     #  Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate
     #      &dd, QObject *parent, const QString &graph)
-    self._noteCreation(Q3DGraphsWidgetItem, lambda: Rituals.call(
+    self._noteCreation(Q3DGraphsWidgetItem, lambda: Rituals.callFrom(
+        'QtGraphsWidgets',
         'ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QO'
-        'bjectRK7QString',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'), graph,
-    ))
+        'bjectRK7QString', self._addressOf(dd),
+        self._addressOf(parent, 'QObject'), graph))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

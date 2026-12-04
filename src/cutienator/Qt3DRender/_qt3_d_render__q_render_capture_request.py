@@ -196,9 +196,8 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qrendercapturerequest.html
     """
     #  Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest()
-    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev',
-    ))
+    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRenderCaptureRequest) -> None:
@@ -220,10 +219,9 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest(const
     #      Qt3DRender::QRenderCaptureRequest &other)
-    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

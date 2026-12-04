@@ -234,9 +234,9 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  Q3DObjectPrivate::Q3DObjectPrivate(Q3DObject *q)
-    self._noteCreation(Q3DObjectPrivate, lambda: Rituals.call(
-        'ritual_ZN16Q3DObjectPrivateC1EP9Q3DObject', self._addressOf(q),
-    ))
+    self._noteCreation(Q3DObjectPrivate, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16Q3DObjectPrivateC1EP9Q3DObject',
+        self._addressOf(q)))
 
   @overload(THIS)
   def __init__(self, other: Q3DObjectPrivate) -> None:
@@ -255,9 +255,9 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Q3DObjectPrivate::Q3DObjectPrivate(const Q3DObjectPrivate &other)
-    self._noteCreation(Q3DObjectPrivate, lambda: Rituals.call(
-        'ritual_ZN16Q3DObjectPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Q3DObjectPrivate, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16Q3DObjectPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -122,10 +122,9 @@ class QTapGesture(QGesture):
       The text Qt gave back.
     """
     #  QString QTapGesture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QTapGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QTapGesture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,10 +240,9 @@ class QTapGesture(QGesture):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTapGesture::QTapGesture(QObject *parent)
-    self._noteCreation(QTapGesture, lambda: Rituals.call(
-        'ritual_ZN11QTapGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTapGesture, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QTapGestureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

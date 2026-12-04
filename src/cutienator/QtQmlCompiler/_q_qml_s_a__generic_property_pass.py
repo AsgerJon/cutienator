@@ -144,13 +144,13 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     #  void QQmlSA::GenericPropertyPass::onBindingDefault(PropertyPass *a0,
     #      const Element &a1, const QString &a2, const Binding &a3, const
     #      Element &a4, const Element &a5)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA19GenericPropertyPass16onBindingDefaultEPNS_12Prop'
         'ertyPassERKNS_7ElementERK7QStringRKNS_7BindingES5_S5_',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
         CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-        CuteMixin._valueOf(a5),
-    )
+        CuteMixin._valueOf(a5))
 
   @staticmethod
   @overload(
@@ -201,12 +201,12 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     #  void QQmlSA::GenericPropertyPass::onReadDefault(PropertyPass *a0,
     #      const Element &a1, const QString &a2, const Element &a3,
     #      SourceLocation a4)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA19GenericPropertyPass13onReadDefaultEPNS_12Propert'
         'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-    )
+        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4))
 
   @staticmethod
   @overload(
@@ -257,12 +257,12 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     #  void QQmlSA::GenericPropertyPass::onCallDefault(PropertyPass *a0,
     #      const Element &a1, const QString &a2, const Element &a3,
     #      SourceLocation a4)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA19GenericPropertyPass13onCallDefaultEPNS_12Propert'
         'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-    )
+        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4))
 
   @staticmethod
   @overload(
@@ -319,13 +319,13 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     #  void QQmlSA::GenericPropertyPass::onWriteDefault(PropertyPass *a0,
     #      const Element &a1, const QString &a2, const Element &a3, const
     #      Element &a4, SourceLocation a5)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA19GenericPropertyPass14onWriteDefaultEPNS_12Proper'
         'tyPassERKNS_7ElementERK7QStringS5_S5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
         CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-        CuteMixin._valueOf(a5),
-    )
+        CuteMixin._valueOf(a5))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

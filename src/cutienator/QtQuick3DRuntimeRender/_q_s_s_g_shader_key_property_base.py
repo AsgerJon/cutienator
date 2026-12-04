@@ -113,11 +113,11 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSSGShaderKeyPropertyBase::getBoolValue(const QByteArray &str,
     #      const QByteArrayView &name)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGShaderKeyPropertyBase12getBoolValueERK10QByteArrayR'
-        'K14QByteArrayView',
-        CuteMixin._valueOf(str), CuteMixin._valueOf(name),
-    )
+        'K14QByteArrayView', CuteMixin._valueOf(str),
+        CuteMixin._valueOf(name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,9 +295,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const char
     #      *inName)
-    self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.call(
-        'ritual_ZN25QSSGShaderKeyPropertyBaseC1EPKc', self._bytesOf(inName),
-    ))
+    self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGShaderKeyPropertyBaseC1EPKc', self._bytesOf(inName)))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyPropertyBase) -> None:
@@ -318,9 +318,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const
     #      QSSGShaderKeyPropertyBase &other)
-    self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.call(
-        'ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,11 +404,11 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr,
     #      const QByteArrayView &name, bool inValue)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGShaderKeyPropertyBase16internalToStringER10QByteArr'
-        'ayRK14QByteArrayViewb',
-        CuteMixin._addressOf(ioStr), CuteMixin._valueOf(name), inValue,
-    )
+        'ayRK14QByteArrayViewb', CuteMixin._addressOf(ioStr),
+        CuteMixin._valueOf(name), inValue)
 
   @staticmethod
   def getMaskTemplate(*__, **_) -> Never:

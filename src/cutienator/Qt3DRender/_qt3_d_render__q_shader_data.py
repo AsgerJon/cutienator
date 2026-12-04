@@ -131,10 +131,9 @@ class QShaderData(Qt3DCore.QComponent):
     """
     #  QString Qt3DRender::QShaderData::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender11QShaderData2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderData2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,10 +218,10 @@ class QShaderData(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QShaderData::QShaderData(Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderData, lambda: Rituals.call(
+    self._noteCreation(QShaderData, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QShaderDataC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QShaderDataPrivate'])
   @overload(WAIT['Qt3DRender.QShaderDataPrivate'], Qt3DCore.QNode)
@@ -253,11 +252,10 @@ class QShaderData(Qt3DCore.QComponent):
     """
     #  Qt3DRender::QShaderData::QShaderData(QShaderDataPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderData, lambda: Rituals.call(
+    self._noteCreation(QShaderData, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QShaderDataC1ERNS_18QShaderDataPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

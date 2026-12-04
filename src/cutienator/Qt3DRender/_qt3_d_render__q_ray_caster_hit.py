@@ -350,9 +350,8 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qraycasterhit.html#QRayCasterHit
     """
     #  Qt3DRender::QRayCasterHit::QRayCasterHit()
-    self._noteCreation(QRayCasterHit, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender13QRayCasterHitC1Ev',
-    ))
+    self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1Ev'))
 
   @overload(
       HitType, WAIT['Qt3DCore.QNodeId'], float, QVector3D, QVector3D, int,
@@ -417,13 +416,12 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::QNodeId id, float distance, const QVector3D
     #      &localIntersect, const QVector3D &worldIntersect, uint
     #      primitiveIndex, uint v1, uint v2, uint v3)
-    self._noteCreation(QRayCasterHit, lambda: Rituals.call(
+    self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRayCasterHitC1ENS0_7HitTypeEN8Qt3DCore7QNo'
-        'deIdEfRK9QVector3DS6_jjjj',
-        type.value, self._valueOf(id), distance,
+        'deIdEfRK9QVector3DS6_jjjj', type.value, self._valueOf(id), distance,
         self._valueOf(localIntersect), self._valueOf(worldIntersect),
-        primitiveIndex, v1, v2, v3,
-    ))
+        primitiveIndex, v1, v2, v3))
 
   @overload(THIS)
   def __init__(self, other: QRayCasterHit) -> None:
@@ -443,9 +441,9 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  Qt3DRender::QRayCasterHit::QRayCasterHit(const QRayCasterHit &other)
-    self._noteCreation(QRayCasterHit, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender13QRayCasterHitC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

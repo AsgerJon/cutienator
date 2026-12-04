@@ -298,10 +298,9 @@ class BreakStatement(QQmlJS.AST.Statement):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJS::AST::BreakStatement::BreakStatement(QStringView l)
-    self._noteCreation(BreakStatement, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14BreakStatementC1E11QStringView',
-        self._addressOf(pool), l,
-    ))
+    self._noteCreation(BreakStatement, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14BreakStatementC1E11QStringView',
+        self._addressOf(pool), l))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

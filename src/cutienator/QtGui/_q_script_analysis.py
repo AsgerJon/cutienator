@@ -301,9 +301,8 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscriptanalysis.html#QScriptAnalysis
     """
     #  QScriptAnalysis::QScriptAnalysis()
-    self._noteCreation(QScriptAnalysis, lambda: Rituals.call(
-        'ritual_ZN15QScriptAnalysisC1Ev',
-    ))
+    self._noteCreation(QScriptAnalysis, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QScriptAnalysisC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScriptAnalysis) -> None:
@@ -322,9 +321,8 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScriptAnalysis::QScriptAnalysis(const QScriptAnalysis &other)
-    self._noteCreation(QScriptAnalysis, lambda: Rituals.call(
-        'ritual_ZN15QScriptAnalysisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScriptAnalysis, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QScriptAnalysisC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

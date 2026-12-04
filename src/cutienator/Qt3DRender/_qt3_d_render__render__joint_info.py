@@ -239,9 +239,8 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-jointinfo.html#JointInfo
     """
     #  Qt3DRender::Render::JointInfo::JointInfo()
-    self._noteCreation(JointInfo, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9JointInfoC1Ev',
-    ))
+    self._noteCreation(JointInfo, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9JointInfoC1Ev'))
 
   @overload(WAIT['Qt3DRender.Render.Joint'], int)
   @overload(NoneType, int)
@@ -270,10 +269,10 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::JointInfo::JointInfo(Joint *joint, int
     #      parentJointIndex)
-    self._noteCreation(JointInfo, lambda: Rituals.call(
+    self._noteCreation(JointInfo, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render9JointInfoC1EPNS0_5JointEi',
-        self._addressOf(joint), parentJointIndex,
-    ))
+        self._addressOf(joint), parentJointIndex))
 
   @overload(THIS)
   def __init__(self, other: JointInfo) -> None:
@@ -294,10 +293,9 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::JointInfo::JointInfo(const
     #      Qt3DRender::Render::JointInfo &other)
-    self._noteCreation(JointInfo, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(JointInfo, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

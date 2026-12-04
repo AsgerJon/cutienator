@@ -151,10 +151,9 @@ class QTimer(QObject):
       The text Qt gave back.
     """
     #  QString QTimer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QTimer2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject, str)
@@ -187,11 +186,10 @@ class QTimer(QObject):
     """
     #  void QTimer::singleShot(int msec, const QObject *receiver, const char
     #      *member)
-    Rituals.call(
-        'ritual_ZN6QTimer10singleShotEiPK7QObjectPKc',
-        msec, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QTimer10singleShotEiPK7QObjectPKc', msec,
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._bytesOf(member))
 
   @staticmethod
   @overload(int, Qt.TimerType, QObject, str)
@@ -228,11 +226,11 @@ class QTimer(QObject):
     """
     #  void QTimer::singleShot(int msec, Qt::TimerType timerType, const
     #      QObject *receiver, const char *member)
-    Rituals.call(
-        'ritual_ZN6QTimer10singleShotEiN2Qt9TimerTypeEPK7QObjectPKc',
-        msec, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member),
-    )
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN6QTimer10singleShotEiN2Qt9TimerTypeEPK7QObjectPKc', msec,
+        timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._bytesOf(member))
 
   @staticmethod
   @overload(int, Callable)
@@ -320,11 +318,10 @@ class QTimer(QObject):
     """
     #  std::chrono::nanoseconds QTimer::from_msecs(std::chrono::milliseconds
     #      a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1'
-        '000EEEE',
-        ms,
-    )
+        '000EEEE', ms)
 
   @staticmethod
   @overload(int)
@@ -348,7 +345,8 @@ class QTimer(QObject):
       long as Qt's 'std::chrono::nanoseconds' says.
     """
     #  std::chrono::nanoseconds QTimer::toDuration(int msecs)
-    return Rituals.call('ritual_ZN6QTimer10toDurationEi', msecs)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QTimer10toDurationEi', msecs)
 
   @staticmethod
   @overload(int)
@@ -373,9 +371,8 @@ class QTimer(QObject):
       gives.
     """
     #  Qt::TimerType QTimer::defaultTypeFor(int msecs)
-    return Qt.TimerType(Rituals.call(
-        'ritual_ZN6QTimer14defaultTypeForEi', msecs,
-    ))
+    return Qt.TimerType(Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QTimer14defaultTypeForEi', msecs))
 
   @staticmethod
   @overload(int, Qt.TimerType, QObject, WAIT['QtPrivate.QSlotObjectBase'])
@@ -416,13 +413,13 @@ class QTimer(QObject):
     #  void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
     #      Qt::TimerType timerType, const QObject *receiver,
     #      QtPrivate::QSlotObjectBase *slotObj)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1'
         'ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjec'
-        'tBaseE',
-        interval, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-    )
+        'tBaseE', interval, timerType.value,
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,9 +664,9 @@ class QTimer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTimer::QTimer(QObject *parent)
-    self._noteCreation(QTimer, lambda: Rituals.call(
-        'ritual_ZN6QTimerC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QTimerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

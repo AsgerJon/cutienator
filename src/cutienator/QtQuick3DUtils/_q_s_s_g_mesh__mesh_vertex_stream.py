@@ -199,9 +199,8 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmesh-meshvertexstream.html#MeshVertexStream
     """
     #  QSSGMesh::MeshVertexStream::MeshVertexStream()
-    self._noteCreation(MeshVertexStream, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh16MeshVertexStreamC1Ev',
-    ))
+    self._noteCreation(MeshVertexStream, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16MeshVertexStreamC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MeshVertexStream) -> None:
@@ -222,9 +221,9 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::MeshVertexStream::MeshVertexStream(const
     #      QSSGMesh::MeshVertexStream &other)
-    self._noteCreation(MeshVertexStream, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh16MeshVertexStreamC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MeshVertexStream, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16MeshVertexStreamC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -293,10 +293,10 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QChannelComponent &a0, const QChannelComponent
     #      &a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationeqERKNS_17QChannelComponentES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -325,10 +325,10 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QChannelComponent &a0, const QChannelComponent
     #      &a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationneERKNS_17QChannelComponentES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -354,9 +354,8 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qchannelcomponent.html
     """
     #  Qt3DAnimation::QChannelComponent::QChannelComponent()
-    self._noteCreation(QChannelComponent, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation17QChannelComponentC1Ev',
-    ))
+    self._noteCreation(QChannelComponent, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation17QChannelComponentC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -376,9 +375,9 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QChannelComponent::QChannelComponent(const QString
     #      &name)
-    self._noteCreation(QChannelComponent, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation17QChannelComponentC1ERK7QString', name,
-    ))
+    self._noteCreation(QChannelComponent, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation17QChannelComponentC1ERK7QString', name))
 
   @overload(THIS)
   def __init__(self, a0: QChannelComponent) -> None:
@@ -399,10 +398,10 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QChannelComponent::QChannelComponent(const
     #      QChannelComponent &a0)
-    self._noteCreation(QChannelComponent, lambda: Rituals.call(
+    self._noteCreation(QChannelComponent, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation17QChannelComponentC1ERKS0_',
-        self._valueOf(a0),
-    ))
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

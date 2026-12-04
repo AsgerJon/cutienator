@@ -431,12 +431,11 @@ class QStateMachine(QState):
       """
       #  QStateMachine::SignalEvent::SignalEvent(QObject *sender, int
       #      signalIndex, const QList<QVariant> &arguments)
-      self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.call(
+      self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.callFrom(
+          'QtStateMachine',
           'ritual_ZN13QStateMachine11SignalEventC1EP7QObjectiRK5QListI8QVar'
-          'iantE',
-          self._addressOf(sender, 'QObject'), signalIndex,
-          self._valueOf(arguments),
-      ))
+          'iantE', self._addressOf(sender, 'QObject'), signalIndex,
+          self._valueOf(arguments)))
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.SignalEvent) -> None:
@@ -457,10 +456,9 @@ class QStateMachine(QState):
       """
       #  QStateMachine::SignalEvent::SignalEvent(const
       #      QStateMachine::SignalEvent &other)
-      self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.call(
-          'ritual_ZN13QStateMachine11SignalEventC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.callFrom(
+          'QtStateMachine', 'ritual_ZN13QStateMachine11SignalEventC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,10 +727,11 @@ class QStateMachine(QState):
       """
       #  QStateMachine::WrappedEvent::WrappedEvent(QObject *object, QEvent
       #      *event)
-      self._noteCreation(QStateMachine.WrappedEvent, lambda: Rituals.call(
-          'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
-          self._addressOf(object, 'QObject'), self._addressOf(event),
-      ))
+      self._noteCreation(
+          QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
+              'QtStateMachine',
+              'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
+              self._addressOf(object, 'QObject'), self._addressOf(event)))
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.WrappedEvent) -> None:
@@ -753,10 +752,11 @@ class QStateMachine(QState):
       """
       #  QStateMachine::WrappedEvent::WrappedEvent(const
       #      QStateMachine::WrappedEvent &other)
-      self._noteCreation(QStateMachine.WrappedEvent, lambda: Rituals.call(
-          'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
+              'QtStateMachine',
+              'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -820,10 +820,9 @@ class QStateMachine(QState):
       The text Qt gave back.
     """
     #  QString QStateMachine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QStateMachine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN13QStateMachine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1110,10 +1109,9 @@ class QStateMachine(QState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QStateMachine::QStateMachine(QObject *parent)
-    self._noteCreation(QStateMachine, lambda: Rituals.call(
-        'ritual_ZN13QStateMachineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN13QStateMachineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QState.ChildMode)
   @overload(QState.ChildMode, QObject)
@@ -1142,10 +1140,10 @@ class QStateMachine(QState):
     """
     #  QStateMachine::QStateMachine(QState::ChildMode childMode, QObject
     #      *parent)
-    self._noteCreation(QStateMachine, lambda: Rituals.call(
+    self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
+        'QtStateMachine',
         'ritual_ZN13QStateMachineC1EN6QState9ChildModeEP7QObject',
-        childMode.value, self._addressOf(parent, 'QObject'),
-    ))
+        childMode.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

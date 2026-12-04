@@ -135,10 +135,9 @@ class QDefaultMaskGenerator(QMaskGenerator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDefaultMaskGenerator::QDefaultMaskGenerator(QObject *parent)
-    self._noteCreation(QDefaultMaskGenerator, lambda: Rituals.call(
-        'ritual_ZN21QDefaultMaskGeneratorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDefaultMaskGenerator, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN21QDefaultMaskGeneratorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

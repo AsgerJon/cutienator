@@ -128,10 +128,10 @@ class QQuickActionGroupAttached(QObject):
     """
     #  QString QQuickActionGroupAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QQuickActionGroupAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,10 +258,10 @@ class QQuickActionGroupAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickActionGroupAttached::QQuickActionGroupAttached(QObject *parent)
-    self._noteCreation(QQuickActionGroupAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickActionGroupAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN25QQuickActionGroupAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

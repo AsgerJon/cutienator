@@ -155,10 +155,9 @@ class QmlMagnetometerReading(QmlSensorReading):
     """
     #  QString QmlMagnetometerReading::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QmlMagnetometerReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN22QmlMagnetometerReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_x_offset() -> int:
@@ -169,9 +168,9 @@ class QmlMagnetometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlmagnetometerreading.html
     """
     #  size_t QmlMagnetometerReading::_qt_property_m_x_offset()
-    return Rituals.call(
-        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_x_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_x_offsetEv')
 
   @staticmethod
   def _qt_property_m_y_offset() -> int:
@@ -182,9 +181,9 @@ class QmlMagnetometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlmagnetometerreading.html
     """
     #  size_t QmlMagnetometerReading::_qt_property_m_y_offset()
-    return Rituals.call(
-        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_y_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_y_offsetEv')
 
   @staticmethod
   def _qt_property_m_z_offset() -> int:
@@ -195,9 +194,9 @@ class QmlMagnetometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlmagnetometerreading.html
     """
     #  size_t QmlMagnetometerReading::_qt_property_m_z_offset()
-    return Rituals.call(
-        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_z_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN22QmlMagnetometerReading23_qt_property_m_z_offsetEv')
 
   @staticmethod
   def _qt_property_m_calibrationLevel_offset() -> int:
@@ -210,10 +209,10 @@ class QmlMagnetometerReading(QmlSensorReading):
     """
     #  size_t
     #      QmlMagnetometerReading::_qt_property_m_calibrationLevel_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN22QmlMagnetometerReading38_qt_property_m_calibrationLevel'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,10 +398,10 @@ class QmlMagnetometerReading(QmlSensorReading):
       object.
     """
     #  QmlMagnetometerReading::QmlMagnetometerReading(QMagnetometer *sensor)
-    self._noteCreation(QmlMagnetometerReading, lambda: Rituals.call(
+    self._noteCreation(QmlMagnetometerReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN22QmlMagnetometerReadingC1EP13QMagnetometer',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

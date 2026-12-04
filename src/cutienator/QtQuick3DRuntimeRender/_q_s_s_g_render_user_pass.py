@@ -581,9 +581,8 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrenderuserpass.html#QSSGRenderUserPass
     """
     #  QSSGRenderUserPass::QSSGRenderUserPass()
-    self._noteCreation(QSSGRenderUserPass, lambda: Rituals.call(
-        'ritual_ZN18QSSGRenderUserPassC1Ev',
-    ))
+    self._noteCreation(QSSGRenderUserPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderUserPassC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -98,10 +98,10 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSystemSemaphoreWin32::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN21QSystemSemaphoreWin328supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -112,9 +112,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphorewin32.html#runtimeSupportCheck
     """
     #  bool QSystemSemaphoreWin32::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN21QSystemSemaphoreWin3219runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphoreWin3219runtimeSupportCheckEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +193,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphorewin32.html#QSystemSemaphoreWin32
     """
     #  QSystemSemaphoreWin32::QSystemSemaphoreWin32()
-    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.call(
-        'ritual_ZN21QSystemSemaphoreWin32C1Ev',
-    ))
+    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphoreWin32C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphoreWin32) -> None:
@@ -217,9 +215,9 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphoreWin32::QSystemSemaphoreWin32(const
     #      QSystemSemaphoreWin32 &other)
-    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.call(
-        'ritual_ZN21QSystemSemaphoreWin32C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphoreWin32C1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

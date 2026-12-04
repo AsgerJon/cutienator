@@ -133,10 +133,10 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QRenderSurfaceSelector::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QRenderSurfaceSelector2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,10 +359,10 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QRenderSurfaceSelector::QRenderSurfaceSelector(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderSurfaceSelector, lambda: Rituals.call(
+    self._noteCreation(QRenderSurfaceSelector, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QRenderSurfaceSelectorC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QRenderSurfaceSelectorPrivate'])
   @overload(WAIT['Qt3DRender.QRenderSurfaceSelectorPrivate'], Qt3DCore.QNode)
@@ -394,11 +394,11 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QRenderSurfaceSelector::QRenderSurfaceSelector(
     #      QRenderSurfaceSelectorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderSurfaceSelector, lambda: Rituals.call(
+    self._noteCreation(QRenderSurfaceSelector, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QRenderSurfaceSelectorC1ERNS_29QRenderSurfa'
-        'ceSelectorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ceSelectorPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

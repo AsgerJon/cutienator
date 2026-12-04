@@ -317,9 +317,8 @@ class OITCompositePass(QSSGRenderPass):
     https://doc.qt.io/qt-6/oitcompositepass.html#OITCompositePass
     """
     #  OITCompositePass::OITCompositePass()
-    self._noteCreation(OITCompositePass, lambda: Rituals.call(
-        'ritual_ZN16OITCompositePassC1Ev',
-    ))
+    self._noteCreation(OITCompositePass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16OITCompositePassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: OITCompositePass) -> None:
@@ -338,9 +337,9 @@ class OITCompositePass(QSSGRenderPass):
       Python's own.
     """
     #  OITCompositePass::OITCompositePass(const OITCompositePass &other)
-    self._noteCreation(OITCompositePass, lambda: Rituals.call(
-        'ritual_ZN16OITCompositePassC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(OITCompositePass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16OITCompositePassC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

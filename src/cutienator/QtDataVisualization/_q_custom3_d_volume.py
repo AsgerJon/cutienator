@@ -145,10 +145,9 @@ class QCustom3DVolume(QCustom3DItem):
       The text Qt gave back.
     """
     #  QString QCustom3DVolume::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QCustom3DVolume2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15QCustom3DVolume2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -998,10 +997,9 @@ class QCustom3DVolume(QCustom3DItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCustom3DVolume::QCustom3DVolume(QObject *parent)
-    self._noteCreation(QCustom3DVolume, lambda: Rituals.call(
-        'ritual_ZN15QCustom3DVolumeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15QCustom3DVolumeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(
       QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
@@ -1096,14 +1094,13 @@ class QCustom3DVolume(QCustom3DItem):
     #      int textureHeight, int textureDepth, QList<uchar> *textureData,
     #      QImage::Format textureFormat, const QList<QRgb> &colorTable,
     #      QObject *parent)
-    self._noteCreation(QCustom3DVolume, lambda: Rituals.call(
+    self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN15QCustom3DVolumeC1ERK9QVector3DS2_RK11QQuaternioniiiP5QL'
-        'istIhEN6QImage6FormatERKS6_IjEP7QObject',
-        self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
-        textureData, textureFormat.value, self._valueOf(colorTable),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'istIhEN6QImage6FormatERKS6_IjEP7QObject', self._valueOf(position),
+        self._valueOf(scaling), self._valueOf(rotation), textureWidth,
+        textureHeight, textureDepth, textureData, textureFormat.value,
+        self._valueOf(colorTable), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,9 +137,9 @@ class QLevelOfDetailBoundingSphereForeign(CuteMixin, metaclass=MetaCute):
     #  QLevelOfDetailBoundingSphereForeign::
     #      QLevelOfDetailBoundingSphereForeign()
     self._noteCreation(
-        QLevelOfDetailBoundingSphereForeign, lambda: Rituals.call(
-            'ritual_ZN35QLevelOfDetailBoundingSphereForeignC1Ev',
-        ))
+        QLevelOfDetailBoundingSphereForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
+            'ritual_ZN35QLevelOfDetailBoundingSphereForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailBoundingSphereForeign) -> None:
@@ -163,10 +163,10 @@ class QLevelOfDetailBoundingSphereForeign(CuteMixin, metaclass=MetaCute):
     #      QLevelOfDetailBoundingSphereForeign(const
     #      QLevelOfDetailBoundingSphereForeign &other)
     self._noteCreation(
-        QLevelOfDetailBoundingSphereForeign, lambda: Rituals.call(
+        QLevelOfDetailBoundingSphereForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
             'ritual_ZN35QLevelOfDetailBoundingSphereForeignC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

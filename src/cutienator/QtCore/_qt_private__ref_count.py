@@ -108,9 +108,8 @@ class RefCount(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtprivate-refcount.html#RefCount
     """
     #  QtPrivate::RefCount::RefCount()
-    self._noteCreation(RefCount, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate8RefCountC1Ev',
-    ))
+    self._noteCreation(RefCount, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate8RefCountC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

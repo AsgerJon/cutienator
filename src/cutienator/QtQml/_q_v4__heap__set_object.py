@@ -99,11 +99,10 @@ class SetObject(QV4.Heap.Object):
     """
     #  void QV4::Heap::SetObject::markObjects(Heap::Base *that, MarkStack
     #      *markStack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap9SetObject11markObjectsEPNS0_4BaseEPNS_9MarkStac'
-        'kE',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
-    )
+        'kE', CuteMixin._addressOf(that), CuteMixin._addressOf(markStack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

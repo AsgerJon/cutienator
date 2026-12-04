@@ -119,10 +119,10 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
     """
     #  QQuickPopupItemPrivate *QQuickPopupItemPrivate::get(QQuickPopupItem
     #      *popupItem)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN22QQuickPopupItemPrivate3getEP15QQuickPopupItem',
-        CuteMixin._addressOf(popupItem),
-    )
+        CuteMixin._addressOf(popupItem))
     return QQuickPopupItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +410,10 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
       object.
     """
     #  QQuickPopupItemPrivate::QQuickPopupItemPrivate(QQuickPopup *popup)
-    self._noteCreation(QQuickPopupItemPrivate, lambda: Rituals.call(
+    self._noteCreation(QQuickPopupItemPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN22QQuickPopupItemPrivateC1EP11QQuickPopup',
-        self._addressOf(popup),
-    ))
+        self._addressOf(popup)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

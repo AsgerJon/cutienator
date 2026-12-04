@@ -278,9 +278,9 @@ class ExportClause(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::ExportClause::ExportClause()
-    self._noteCreation(ExportClause, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12ExportClauseC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(ExportClause, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12ExportClauseC1Ev',
+        self._addressOf(pool)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExportsList'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -311,10 +311,9 @@ class ExportClause(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::ExportClause::ExportClause(ExportsList *exportsList)
-    self._noteCreation(ExportClause, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12ExportClauseC1EPNS0_11ExportsListE',
-        self._addressOf(pool), self._addressOf(exportsList),
-    ))
+    self._noteCreation(ExportClause, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12ExportClauseC1EPNS0_11ExportsListE',
+        self._addressOf(pool), self._addressOf(exportsList)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

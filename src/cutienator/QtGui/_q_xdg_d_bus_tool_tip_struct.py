@@ -227,9 +227,8 @@ class QXdgDBusToolTipStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxdgdbustooltipstruct.html#QXdgDBusToolTipStruct
     """
     #  QXdgDBusToolTipStruct::QXdgDBusToolTipStruct()
-    self._noteCreation(QXdgDBusToolTipStruct, lambda: Rituals.call(
-        'ritual_ZN21QXdgDBusToolTipStructC1Ev',
-    ))
+    self._noteCreation(QXdgDBusToolTipStruct, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QXdgDBusToolTipStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXdgDBusToolTipStruct) -> None:
@@ -250,9 +249,9 @@ class QXdgDBusToolTipStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QXdgDBusToolTipStruct::QXdgDBusToolTipStruct(const
     #      QXdgDBusToolTipStruct &other)
-    self._noteCreation(QXdgDBusToolTipStruct, lambda: Rituals.call(
-        'ritual_ZN21QXdgDBusToolTipStructC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXdgDBusToolTipStruct, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QXdgDBusToolTipStructC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

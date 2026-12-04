@@ -198,9 +198,8 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetamethodargument.html#QMetaMethodArgument
     """
     #  QMetaMethodArgument::QMetaMethodArgument()
-    self._noteCreation(QMetaMethodArgument, lambda: Rituals.call(
-        'ritual_ZN19QMetaMethodArgumentC1Ev',
-    ))
+    self._noteCreation(QMetaMethodArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QMetaMethodArgumentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaMethodArgument) -> None:
@@ -221,9 +220,9 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethodArgument::QMetaMethodArgument(const QMetaMethodArgument
     #      &other)
-    self._noteCreation(QMetaMethodArgument, lambda: Rituals.call(
-        'ritual_ZN19QMetaMethodArgumentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaMethodArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QMetaMethodArgumentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,9 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuick3DRandomInstancing::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuick3DRandomInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN24QQuick3DRandomInstancing2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1000,10 +999,10 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DRandomInstancing::QQuick3DRandomInstancing(QQuick3DObject
     #      *parent)
-    self._noteCreation(QQuick3DRandomInstancing, lambda: Rituals.call(
+    self._noteCreation(QQuick3DRandomInstancing, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN24QQuick3DRandomInstancingC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

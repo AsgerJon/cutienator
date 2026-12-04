@@ -166,10 +166,9 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     """
     #  QString QQmlTableInstanceModel::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQmlTableInstanceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN22QQmlTableInstanceModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQmlDelegateModelItem)
@@ -192,11 +191,10 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     """
     #  bool QQmlTableInstanceModel::isDoneIncubating(QQmlDelegateModelItem
     #      *modelItem)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModel16isDoneIncubatingEP21QQmlDelegat'
-        'eModelItem',
-        CuteMixin._addressOf(modelItem),
-    )
+        'eModelItem', CuteMixin._addressOf(modelItem))
 
   @staticmethod
   @overload(QQmlDelegateModelItem)
@@ -222,11 +220,10 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     #  void
     #      QQmlTableInstanceModel::deleteModelItemLater(QQmlDelegateModelItem
     #      *modelItem)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModel20deleteModelItemLaterEP21QQmlDel'
-        'egateModelItem',
-        CuteMixin._addressOf(modelItem),
-    )
+        'egateModelItem', CuteMixin._addressOf(modelItem))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,10 +863,10 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     """
     #  QQmlTableInstanceModel::QQmlTableInstanceModel(QQmlContext
     #      *qmlContext, QObject *parent)
-    self._noteCreation(QQmlTableInstanceModel, lambda: Rituals.call(
+    self._noteCreation(QQmlTableInstanceModel, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModelC1EP11QQmlContextP7QObject',
-        self._addressOf(qmlContext), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(qmlContext), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

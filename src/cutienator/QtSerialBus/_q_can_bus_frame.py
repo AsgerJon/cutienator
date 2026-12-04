@@ -200,9 +200,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
         Python owns it.
       """
       #  TimeStamp QCanBusFrame::TimeStamp::fromMicroSeconds(qint64 usec)
-      address = Rituals.call(
-          'ritual_ZN12QCanBusFrame9TimeStamp16fromMicroSecondsEx', usec,
-      )
+      address = Rituals.callFrom(
+          'QtSerialBus',
+          'ritual_ZN12QCanBusFrame9TimeStamp16fromMicroSecondsEx', usec)
       return QCanBusFrame.TimeStamp._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,9 +356,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
         Passed on as it is. May be left out, as in Qt: it is then 0.
       """
       #  QCanBusFrame::TimeStamp::TimeStamp(qint64 s, qint64 usec)
-      self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.call(
-          'ritual_ZN12QCanBusFrame9TimeStampC1Exx', s, usec,
-      ))
+      self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1Exx', s, usec))
 
     @overload(THIS)
     def __init__(self, other: QCanBusFrame.TimeStamp) -> None:
@@ -379,9 +378,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       """
       #  QCanBusFrame::TimeStamp::TimeStamp(const QCanBusFrame::TimeStamp
       #      &other)
-      self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.call(
-          'ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1089,10 +1088,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QCanBusFrame &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK12QCanBusFrame',
-        CuteMixin._addressOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZlsR11QDataStreamRK12QCanBusFrame',
+        CuteMixin._addressOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1126,9 +1124,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       FrameType.DataFrame.
     """
     #  QCanBusFrame::QCanBusFrame(FrameType type)
-    self._noteCreation(QCanBusFrame, lambda: Rituals.call(
-        'ritual_ZN12QCanBusFrameC1ENS_9FrameTypeE', type.value,
-    ))
+    self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN12QCanBusFrameC1ENS_9FrameTypeE',
+        type.value))
 
   @overload(int, QByteArray)
   def __init__(self, identifier: int, data: QByteArray) -> None:
@@ -1151,10 +1149,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QCanBusFrame::QCanBusFrame(QCanBusFrame::FrameId identifier, const
     #      QByteArray &data)
-    self._noteCreation(QCanBusFrame, lambda: Rituals.call(
-        'ritual_ZN12QCanBusFrameC1EjRK10QByteArray',
-        identifier, self._valueOf(data),
-    ))
+    self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN12QCanBusFrameC1EjRK10QByteArray',
+        identifier, self._valueOf(data)))
 
   @overload(THIS)
   def __init__(self, other: QCanBusFrame) -> None:
@@ -1172,9 +1169,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanBusFrame::QCanBusFrame(const QCanBusFrame &other)
-    self._noteCreation(QCanBusFrame, lambda: Rituals.call(
-        'ritual_ZN12QCanBusFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN12QCanBusFrameC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

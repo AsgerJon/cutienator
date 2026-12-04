@@ -115,10 +115,10 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
     """
     #  QString QWaylandQuickXdgOutputV1::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN24QWaylandQuickXdgOutputV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +194,8 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
     https://doc.qt.io/qt-6/qwaylandquickxdgoutputv1.html
     """
     #  QWaylandQuickXdgOutputV1::QWaylandQuickXdgOutputV1()
-    self._noteCreation(QWaylandQuickXdgOutputV1, lambda: Rituals.call(
-        'ritual_ZN24QWaylandQuickXdgOutputV1C1Ev',
-    ))
+    self._noteCreation(QWaylandQuickXdgOutputV1, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandQuickXdgOutputV1C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

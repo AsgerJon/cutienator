@@ -232,9 +232,8 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlocaltime-systemmillisrange.html
     """
     #  QLocalTime::SystemMillisRange::SystemMillisRange()
-    self._noteCreation(SystemMillisRange, lambda: Rituals.call(
-        'ritual_ZN10QLocalTime17SystemMillisRangeC1Ev',
-    ))
+    self._noteCreation(SystemMillisRange, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QLocalTime17SystemMillisRangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SystemMillisRange) -> None:
@@ -255,10 +254,9 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
     """
     #  QLocalTime::SystemMillisRange::SystemMillisRange(const
     #      QLocalTime::SystemMillisRange &other)
-    self._noteCreation(SystemMillisRange, lambda: Rituals.call(
-        'ritual_ZN10QLocalTime17SystemMillisRangeC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SystemMillisRange, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QLocalTime17SystemMillisRangeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -177,10 +177,9 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QCanvasBrush &lhs, const QCanvasBrush &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QCanvasBrushS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK12QCanvasBrushS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -207,10 +206,9 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QCanvasBrush &lhs, const QCanvasBrush &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QCanvasBrushS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK12QCanvasBrushS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -242,10 +240,9 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCanvasBrush &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QCanvasBrush',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK12QCanvasBrush',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -271,9 +268,8 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvasbrush.html#QCanvasBrush
     """
     #  QCanvasBrush::QCanvasBrush()
-    self._noteCreation(QCanvasBrush, lambda: Rituals.call(
-        'ritual_ZN12QCanvasBrushC1Ev',
-    ))
+    self._noteCreation(QCanvasBrush, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCanvasBrushC1Ev'))
 
   @overload(THIS)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -291,9 +287,9 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasBrush::QCanvasBrush(const QCanvasBrush &brush)
-    self._noteCreation(QCanvasBrush, lambda: Rituals.call(
-        'ritual_ZN12QCanvasBrushC1ERKS_', self._valueOf(brush),
-    ))
+    self._noteCreation(QCanvasBrush, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCanvasBrushC1ERKS_',
+        self._valueOf(brush)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

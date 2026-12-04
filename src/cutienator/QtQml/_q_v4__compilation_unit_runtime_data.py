@@ -393,9 +393,8 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compilationunitruntimedata.html
     """
     #  QV4::CompilationUnitRuntimeData::CompilationUnitRuntimeData()
-    self._noteCreation(CompilationUnitRuntimeData, lambda: Rituals.call(
-        'ritual_ZN3QV426CompilationUnitRuntimeDataC1Ev',
-    ))
+    self._noteCreation(CompilationUnitRuntimeData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV426CompilationUnitRuntimeDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CompilationUnitRuntimeData) -> None:
@@ -417,10 +416,9 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompilationUnitRuntimeData::CompilationUnitRuntimeData(const
     #      QV4::CompilationUnitRuntimeData &other)
-    self._noteCreation(CompilationUnitRuntimeData, lambda: Rituals.call(
-        'ritual_ZN3QV426CompilationUnitRuntimeDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(CompilationUnitRuntimeData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV426CompilationUnitRuntimeDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

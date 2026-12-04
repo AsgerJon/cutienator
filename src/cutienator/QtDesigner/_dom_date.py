@@ -318,9 +318,8 @@ class DomDate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domdate.html#DomDate
     """
     #  DomDate::DomDate()
-    self._noteCreation(DomDate, lambda: Rituals.call(
-        'ritual_ZN7DomDateC1Ev',
-    ))
+    self._noteCreation(DomDate, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomDateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -162,10 +162,9 @@ class QQuick3DXrAnchorManager(QObject):
     """
     #  QString QQuick3DXrAnchorManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuick3DXrAnchorManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN23QQuick3DXrAnchorManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QQuick3DXrAnchorManager]:
@@ -184,7 +183,8 @@ class QQuick3DXrAnchorManager(QObject):
       no object.
     """
     #  QQuick3DXrAnchorManager *QQuick3DXrAnchorManager::instance()
-    address = Rituals.call('ritual_ZN23QQuick3DXrAnchorManager8instanceEv')
+    address = Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN23QQuick3DXrAnchorManager8instanceEv')
     return QQuick3DXrAnchorManager._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

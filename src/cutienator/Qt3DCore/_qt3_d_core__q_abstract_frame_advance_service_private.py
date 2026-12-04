@@ -125,11 +125,10 @@ class QAbstractFrameAdvanceServicePrivate(Qt3DCore.QAbstractServiceProviderPriva
     #  Qt3DCore::QAbstractFrameAdvanceServicePrivate::
     #      QAbstractFrameAdvanceServicePrivate(const QString &description)
     self._noteCreation(
-        QAbstractFrameAdvanceServicePrivate, lambda: Rituals.call(
+        QAbstractFrameAdvanceServicePrivate, lambda: Rituals.callFrom(
+            'Qt3DCore',
             'ritual_ZN8Qt3DCore35QAbstractFrameAdvanceServicePrivateC1ERK7Q'
-            'String',
-            description,
-        ))
+            'String', description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,10 +175,10 @@ class PropertyPass(QQmlSA.GenericPass):
       object.
     """
     #  QQmlSA::PropertyPass::PropertyPass(PassManager *manager)
-    self._noteCreation(PropertyPass, lambda: Rituals.call(
+    self._noteCreation(PropertyPass, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA12PropertyPassC1EPNS_11PassManagerE',
-        self._addressOf(manager),
-    ))
+        self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

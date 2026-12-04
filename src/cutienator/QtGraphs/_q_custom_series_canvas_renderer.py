@@ -166,9 +166,8 @@ class QCustomSeriesCanvasRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcustomseriescanvasrenderer.html
     """
     #  QCustomSeriesCanvasRenderer::QCustomSeriesCanvasRenderer()
-    self._noteCreation(QCustomSeriesCanvasRenderer, lambda: Rituals.call(
-        'ritual_ZN27QCustomSeriesCanvasRendererC1Ev',
-    ))
+    self._noteCreation(QCustomSeriesCanvasRenderer, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN27QCustomSeriesCanvasRendererC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

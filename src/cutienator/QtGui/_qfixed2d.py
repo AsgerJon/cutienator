@@ -196,9 +196,8 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfixed2d.html#qfixed2d
     """
     #  qfixed2d::qfixed2d()
-    self._noteCreation(qfixed2d, lambda: Rituals.call(
-        'ritual_ZN8qfixed2dC1Ev',
-    ))
+    self._noteCreation(qfixed2d, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8qfixed2dC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: qfixed2d) -> None:
@@ -216,9 +215,8 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  qfixed2d::qfixed2d(const qfixed2d &other)
-    self._noteCreation(qfixed2d, lambda: Rituals.call(
-        'ritual_ZN8qfixed2dC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(qfixed2d, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8qfixed2dC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

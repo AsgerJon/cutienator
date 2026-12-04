@@ -393,9 +393,8 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhireadbackdescription.html
     """
     #  QRhiReadbackDescription::QRhiReadbackDescription()
-    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.call(
-        'ritual_ZN23QRhiReadbackDescriptionC1Ev',
-    ))
+    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiReadbackDescriptionC1Ev'))
 
   @overload(QRhiTexture)
   @overload(NoneType)
@@ -416,10 +415,9 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QRhiReadbackDescription::QRhiReadbackDescription(QRhiTexture *texture)
-    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.call(
-        'ritual_ZN23QRhiReadbackDescriptionC1EP11QRhiTexture',
-        self._addressOf(texture),
-    ))
+    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiReadbackDescriptionC1EP11QRhiTexture',
+        self._addressOf(texture)))
 
   @overload(THIS)
   def __init__(self, other: QRhiReadbackDescription) -> None:
@@ -440,9 +438,9 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiReadbackDescription::QRhiReadbackDescription(const
     #      QRhiReadbackDescription &other)
-    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.call(
-        'ritual_ZN23QRhiReadbackDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiReadbackDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -244,9 +244,8 @@ class QLinearGradient(QGradient):
     https://doc.qt.io/qt-6/qlineargradient.html#QLinearGradient
     """
     #  QLinearGradient::QLinearGradient()
-    self._noteCreation(QLinearGradient, lambda: Rituals.call(
-        'ritual_ZN15QLinearGradientC1Ev',
-    ))
+    self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QLinearGradientC1Ev'))
 
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, finalStop: QPointF) -> None:
@@ -271,10 +270,10 @@ class QLinearGradient(QGradient):
     """
     #  QLinearGradient::QLinearGradient(const QPointF &start, const QPointF
     #      &finalStop)
-    self._noteCreation(QLinearGradient, lambda: Rituals.call(
-        'ritual_ZN15QLinearGradientC1ERK7QPointFS2_',
-        self._valueOf(start, 'QPointF'), self._valueOf(finalStop, 'QPointF'),
-    ))
+    self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QLinearGradientC1ERK7QPointFS2_',
+        self._valueOf(start, 'QPointF'),
+        self._valueOf(finalStop, 'QPointF')))
 
   @overload(float, float, float, float)
   def __init__(
@@ -309,10 +308,9 @@ class QLinearGradient(QGradient):
     """
     #  QLinearGradient::QLinearGradient(qreal xStart, qreal yStart, qreal
     #      xFinalStop, qreal yFinalStop)
-    self._noteCreation(QLinearGradient, lambda: Rituals.call(
-        'ritual_ZN15QLinearGradientC1Edddd',
-        xStart, yStart, xFinalStop, yFinalStop,
-    ))
+    self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QLinearGradientC1Edddd', xStart, yStart,
+        xFinalStop, yFinalStop))
 
   @overload(THIS)
   def __init__(self, other: QLinearGradient) -> None:
@@ -331,9 +329,8 @@ class QLinearGradient(QGradient):
       Python's own.
     """
     #  QLinearGradient::QLinearGradient(const QLinearGradient &other)
-    self._noteCreation(QLinearGradient, lambda: Rituals.call(
-        'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

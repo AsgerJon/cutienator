@@ -512,7 +512,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#maxSize
     """
     #  qsizetype QString::maxSize()
-    return Rituals.call('ritual_ZN7QString7maxSizeEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN7QString7maxSizeEv')
 
   @staticmethod
   @overload(str, int)
@@ -543,10 +543,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::vasprintf(const char *format, __va_list_tag *ap)
-    return Rituals.call(
-        'ritual_ZN7QString9vasprintfEPKcP13__va_list_tag',
-        CuteMixin._bytesOf(format), ap,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString9vasprintfEPKcP13__va_list_tag',
+        CuteMixin._bytesOf(format), ap)
 
   @staticmethod
   @overload(QByteArrayView)
@@ -570,10 +569,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromLatin1(QByteArrayView ba)
-    return Rituals.call(
-        'ritual_ZN7QString10fromLatin1E14QByteArrayView',
-        CuteMixin._valueOf(ba),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString10fromLatin1E14QByteArrayView',
+        CuteMixin._valueOf(ba))
 
   @staticmethod
   @overload(bytes)
@@ -598,7 +596,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromLatin1(const char *str, qsizetype size)
-    return Rituals.call('ritual_ZN7QString10fromLatin1EPKcx', str, len(str))
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString10fromLatin1EPKcx', str, len(str))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -622,10 +621,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromUtf8(QByteArrayView utf8)
-    return Rituals.call(
-        'ritual_ZN7QString8fromUtf8E14QByteArrayView',
-        CuteMixin._valueOf(utf8),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString8fromUtf8E14QByteArrayView',
+        CuteMixin._valueOf(utf8))
 
   @staticmethod
   @overload(bytes)
@@ -649,7 +647,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromUtf8(const char *utf8, qsizetype size)
-    return Rituals.call('ritual_ZN7QString8fromUtf8EPKcx', utf8, len(utf8))
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString8fromUtf8EPKcx', utf8, len(utf8))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -673,10 +672,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromLocal8Bit(QByteArrayView ba)
-    return Rituals.call(
-        'ritual_ZN7QString13fromLocal8BitE14QByteArrayView',
-        CuteMixin._valueOf(ba),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString13fromLocal8BitE14QByteArrayView',
+        CuteMixin._valueOf(ba))
 
   @staticmethod
   @overload(bytes)
@@ -701,9 +699,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromLocal8Bit(const char *str, qsizetype size)
-    return Rituals.call(
-        'ritual_ZN7QString13fromLocal8BitEPKcx', str, len(str),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString13fromLocal8BitEPKcx', str, len(str))
 
   @staticmethod
   @overload(object)
@@ -736,9 +733,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::fromUtf16(const char16_t *a0, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
-    return Rituals.call(
-        'ritual_ZN7QString9fromUtf16EPKDsx', unicode[0], size,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString9fromUtf16EPKDsx', unicode[0], size)
 
   @staticmethod
   @overload(object)
@@ -771,7 +767,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::fromUcs4(const char32_t *a0, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_uint, False)
-    return Rituals.call('ritual_ZN7QString8fromUcs4EPKDix', unicode[0], size)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString8fromUcs4EPKDix', unicode[0], size)
 
   @staticmethod
   @overload(QChar, int)
@@ -800,10 +797,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromRawData(const QChar *a0, qsizetype size)
-    return Rituals.call(
-        'ritual_ZN7QString11fromRawDataEPK5QCharx',
-        CuteMixin._addressOf(a0), size,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString11fromRawDataEPK5QCharx',
+        CuteMixin._addressOf(a0), size)
 
   @staticmethod
   @overload(object, int)
@@ -835,9 +831,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::fromRawData(const char16_t *unicode, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
-    return Rituals.call(
-        'ritual_ZN7QString11fromRawDataEPKDsx', unicode[0], size,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString11fromRawDataEPKDsx', unicode[0], size)
 
   @staticmethod
   @overload(int)
@@ -868,9 +863,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromWCharArray(const wchar_t *string, qsizetype size)
-    return Rituals.call(
-        'ritual_ZN7QString14fromWCharArrayEPKwx', string, size,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString14fromWCharArrayEPKwx', string, size)
 
   @staticmethod
   @overload(int)
@@ -897,7 +891,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::number(int a0, int base)
-    return Rituals.call('ritual_ZN7QString6numberEii', n, base)
+    return Rituals.callFrom('QtCore', 'ritual_ZN7QString6numberEii', n, base)
 
   @staticmethod
   @overload(float, str)
@@ -929,10 +923,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::number(double a0, char format, int precision)
-    return Rituals.call(
-        'ritual_ZN7QString6numberEdci',
-        n, format.encode('latin-1'), precision,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString6numberEdci', n,
+        format.encode('latin-1'), precision)
 
   @staticmethod
   @overload(QChar, int, QChar, int)
@@ -979,12 +972,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::compare_helper(const QChar *data1, qsizetype length1,
     #      const QChar *data2, qsizetype length2, Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QString14compare_helperEPK5QCharxS2_xN2Qt15CaseSensitivi'
-        'tyE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._addressOf(data2),
-        length2, cs.value,
-    )
+        'tyE', CuteMixin._addressOf(data1), length1,
+        CuteMixin._addressOf(data2), length2, cs.value)
 
   @staticmethod
   @overload(QChar, int, str, int)
@@ -1026,12 +1018,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::compare_helper(const QChar *data1, qsizetype length1,
     #      const char *data2, qsizetype length2, Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QString14compare_helperEPK5QCharxPKcxN2Qt15CaseSensitivi'
-        'tyE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._bytesOf(data2),
-        length2, cs.value,
-    )
+        'tyE', CuteMixin._addressOf(data1), length1,
+        CuteMixin._bytesOf(data2), length2, cs.value)
 
   @staticmethod
   @overload(QChar, int, QChar, int)
@@ -1070,11 +1061,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::localeAwareCompare_helper(const QChar *data1, qsizetype
     #      length1, const QChar *data2, qsizetype length2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QString25localeAwareCompare_helperEPK5QCharxS2_x',
         CuteMixin._addressOf(data1), length1, CuteMixin._addressOf(data2),
-        length2,
-    )
+        length2)
 
   @staticmethod
   @overload(str, int, int)
@@ -1107,9 +1098,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  QString QString::sliced_helper(QString &str, qsizetype pos, qsizetype
     #      n)
     str = Rituals.holdText(str)
-    given = Rituals.call(
-        'ritual_ZN7QString13sliced_helperERS_xx', str, pos, n,
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString13sliced_helperERS_xx', str, pos, n)
     return given, Rituals.releaseText(str)
 
   @staticmethod
@@ -1133,7 +1123,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::toLower_helper(const QString &str)
-    return Rituals.call('ritual_ZN7QString14toLower_helperERKS_', str)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString14toLower_helperERKS_', str)
 
   @staticmethod
   @overload(str)
@@ -1156,7 +1147,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::toUpper_helper(const QString &str)
-    return Rituals.call('ritual_ZN7QString14toUpper_helperERKS_', str)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString14toUpper_helperERKS_', str)
 
   @staticmethod
   @overload(str)
@@ -1179,7 +1171,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::toCaseFolded_helper(const QString &str)
-    return Rituals.call('ritual_ZN7QString19toCaseFolded_helperERKS_', str)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString19toCaseFolded_helperERKS_', str)
 
   @staticmethod
   @overload(str)
@@ -1202,7 +1195,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::trimmed_helper(const QString &str)
-    return Rituals.call('ritual_ZN7QString14trimmed_helperERKS_', str)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString14trimmed_helperERKS_', str)
 
   @staticmethod
   @overload(str)
@@ -1225,7 +1219,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::simplified_helper(const QString &str)
-    return Rituals.call('ritual_ZN7QString17simplified_helperERKS_', str)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString17simplified_helperERKS_', str)
 
   @staticmethod
   @overload(str)
@@ -1248,7 +1243,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QString::toLatin1_helper(const QString &a0)
-    address = Rituals.call('ritual_ZN7QString15toLatin1_helperERKS_', string)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString15toLatin1_helperERKS_', string)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1277,9 +1273,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QString::toLatin1_helper_inplace(QString &a0)
     s = Rituals.holdText(s)
-    address = Rituals.call(
-        'ritual_ZN7QString23toLatin1_helper_inplaceERS_', s,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString23toLatin1_helper_inplaceERS_', s)
     from . import QByteArray
     given = QByteArray._cuteOwning(address)
     return given, Rituals.releaseText(s)
@@ -1305,7 +1300,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QString::toUtf8_helper(const QString &a0)
-    address = Rituals.call('ritual_ZN7QString13toUtf8_helperERKS_', str)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString13toUtf8_helperERKS_', str)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1337,10 +1333,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QString::toLocal8Bit_helper(const QChar *data, qsizetype
     #      size)
-    address = Rituals.call(
-        'ritual_ZN7QString18toLocal8Bit_helperEPK5QCharx',
-        CuteMixin._addressOf(data), size,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString18toLocal8Bit_helperEPK5QCharx',
+        CuteMixin._addressOf(data), size)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1376,10 +1371,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     #      char32_t *out)
     uc = CuteMixin._memoryOf(uc, ctypes.c_ushort, False)
     out = ctypes.c_uint()
-    given = Rituals.call(
-        'ritual_ZN7QString13toUcs4_helperEPKDsxPDi',
-        uc[0], length, ctypes.addressof(out),
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString13toUcs4_helperEPKDsxPDi', uc[0], length,
+        ctypes.addressof(out))
     return given, out.value
 
   @staticmethod
@@ -1409,10 +1403,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  qlonglong QString::toIntegral_helper(QStringView string, bool *ok, int
     #      base)
     ok = ctypes.c_bool()
-    given = Rituals.call(
-        'ritual_ZN7QString17toIntegral_helperE11QStringViewPbi',
-        string, ctypes.addressof(ok), base,
-    )
+    given = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString17toIntegral_helperE11QStringViewPbi',
+        string, ctypes.addressof(ok), base)
     return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3410,10 +3403,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::compare(const QString &s1, const QString &s2,
     #      Qt::CaseSensitivity cs)
-    return Rituals.call(
-        'ritual_ZN7QString7compareERKS_S1_N2Qt15CaseSensitivityE',
-        s1, s2, cs.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString7compareERKS_S1_N2Qt15CaseSensitivityE',
+        s1, s2, cs.value)
 
   @staticmethod
   @overload(str, QLatin1String)
@@ -3445,11 +3437,10 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::compare(const QString &s1, QLatin1StringView s2,
     #      Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QString7compareERKS_13QLatin1StringN2Qt15CaseSensitivity'
-        'E',
-        s1, CuteMixin._valueOf(s2), cs.value,
-    )
+        'E', s1, CuteMixin._valueOf(s2), cs.value)
 
   @staticmethod
   @overload(QLatin1String, str)
@@ -3481,11 +3472,10 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  int QString::compare(QLatin1StringView s1, const QString &s2,
     #      Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QString7compareE13QLatin1StringRKS_N2Qt15CaseSensitivity'
-        'E',
-        CuteMixin._valueOf(s1), s2, cs.value,
-    )
+        'E', CuteMixin._valueOf(s1), s2, cs.value)
 
   @overload(str)
   def localeAwareCompare(self, s: str) -> int:
@@ -3524,9 +3514,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QString::localeAwareCompare(const QString &s1, const QString &s2)
-    return Rituals.call(
-        'ritual_ZN7QString18localeAwareCompareERKS_S1_', s1, s2,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QString18localeAwareCompareERKS_S1_', s1, s2)
 
   @overload()
   @overload(int)
@@ -4203,9 +4192,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
     """
     #  QString::QString()
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1Ev',
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1Ev'))
 
   @overload(QChar)
   @overload(NoneType)
@@ -4229,9 +4217,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QString::QString(const QChar *unicode, qsizetype size)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1EPK5QCharx', self._addressOf(unicode), size,
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1EPK5QCharx', self._addressOf(unicode),
+        size))
 
   @overload(int, QChar)
   def __init__(self, size: int, c: QChar) -> None:
@@ -4251,9 +4239,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  QString::QString(qsizetype size, QChar c)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1Ex5QChar', size, self._valueOf(c),
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1Ex5QChar', size, self._valueOf(c)))
 
   @overload(QLatin1String)
   def __init__(self, latin1: QLatin1String) -> None:
@@ -4271,9 +4258,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QString::QString(QLatin1StringView latin1)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1E13QLatin1String', self._valueOf(latin1),
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1E13QLatin1String',
+        self._valueOf(latin1)))
 
   @overload(str)
   def __init__(self, sv: str) -> None:
@@ -4290,9 +4277,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QString::QString(QStringView sv)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1E11QStringView', sv,
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1E11QStringView', sv))
 
   @overload(QByteArray)
   def __init__(self, a: QByteArray) -> None:
@@ -4310,9 +4296,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QString::QString(const QByteArray &a)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1ERK10QByteArray', self._valueOf(a),
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1ERK10QByteArray', self._valueOf(a)))
 
   @overload(int, Qt.Initialization)
   def __init__(self, size: int, a1: Qt.Initialization) -> None:
@@ -4332,9 +4317,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QString::QString(qsizetype size, Qt::Initialization a1)
-    self._noteCreation(QString, lambda: Rituals.call(
-        'ritual_ZN7QStringC1ExN2Qt14InitializationE', size, a1.value,
-    ))
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1ExN2Qt14InitializationE', size,
+        a1.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

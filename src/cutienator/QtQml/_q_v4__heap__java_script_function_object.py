@@ -103,11 +103,11 @@ class JavaScriptFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.JavaScriptFunct
     """
     #  void QV4::Heap::JavaScriptFunctionObject::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap24JavaScriptFunctionObject11markObjectsEPNS0_4Ba'
-        'seEPNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'seEPNS_9MarkStackE', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

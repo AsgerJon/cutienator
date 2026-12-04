@@ -130,9 +130,8 @@ class QQmlInt32TForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlint32tforeign.html#QQmlInt32TForeign
     """
     #  QQmlInt32TForeign::QQmlInt32TForeign()
-    self._noteCreation(QQmlInt32TForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlInt32TForeignC1Ev',
-    ))
+    self._noteCreation(QQmlInt32TForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlInt32TForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlInt32TForeign) -> None:
@@ -152,9 +151,9 @@ class QQmlInt32TForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlInt32TForeign::QQmlInt32TForeign(const QQmlInt32TForeign &other)
-    self._noteCreation(QQmlInt32TForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlInt32TForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlInt32TForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlInt32TForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

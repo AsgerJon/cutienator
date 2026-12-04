@@ -129,10 +129,9 @@ class QBoundingVolume(Qt3DCore.QComponent):
     """
     #  QString Qt3DCore::QBoundingVolume::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore15QBoundingVolume2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QBoundingVolume2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +409,9 @@ class QBoundingVolume(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QBoundingVolume::QBoundingVolume(Qt3DCore::QNode *parent)
-    self._noteCreation(QBoundingVolume, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore15QBoundingVolumeC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QBoundingVolumeC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'])
   @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'], Qt3DCore.QNode)
@@ -444,11 +442,10 @@ class QBoundingVolume(Qt3DCore.QComponent):
     """
     #  Qt3DCore::QBoundingVolume::QBoundingVolume(QBoundingVolumePrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QBoundingVolume, lambda: Rituals.call(
+    self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore15QBoundingVolumeC1ERNS_22QBoundingVolumePrivate'
-        'EPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'EPNS_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

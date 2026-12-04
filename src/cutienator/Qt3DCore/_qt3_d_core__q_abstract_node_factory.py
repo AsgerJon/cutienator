@@ -98,10 +98,10 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  void Qt3DCore::QAbstractNodeFactory::registerNodeFactory(
     #      QAbstractNodeFactory *factory)
-    Rituals.call(
+    Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore20QAbstractNodeFactory19registerNodeFactoryEPS0_',
-        CuteMixin._addressOf(factory),
-    )
+        CuteMixin._addressOf(factory))
 
   @staticmethod
   def nodeFactories() -> QList[QAbstractNodeFactory]:
@@ -120,9 +120,9 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QAbstractNodeFactory *>
     #      Qt3DCore::QAbstractNodeFactory::nodeFactories()
-    address = Rituals.call(
-        'ritual_ZN8Qt3DCore20QAbstractNodeFactory13nodeFactoriesEv',
-    )
+    address = Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore20QAbstractNodeFactory13nodeFactoriesEv')
     return QList[QAbstractNodeFactory]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

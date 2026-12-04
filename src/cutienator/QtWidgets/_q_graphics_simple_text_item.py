@@ -438,10 +438,9 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(QGraphicsItem
     #      *parent)
-    self._noteCreation(QGraphicsSimpleTextItem, lambda: Rituals.call(
-        'ritual_ZN23QGraphicsSimpleTextItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsSimpleTextItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QGraphicsSimpleTextItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(str)
   @overload(str, QGraphicsItem)
@@ -471,10 +470,10 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(const QString &text,
     #      QGraphicsItem *parent)
-    self._noteCreation(QGraphicsSimpleTextItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsSimpleTextItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN23QGraphicsSimpleTextItemC1ERK7QStringP13QGraphicsItem',
-        text, self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        text, self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

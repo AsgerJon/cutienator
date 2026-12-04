@@ -77,7 +77,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QNodeId Qt3DCore::QNodeId::createId()
-    address = Rituals.call('ritual_ZN8Qt3DCore7QNodeId8createIdEv')
+    address = Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeId8createIdEv')
     return QNodeId._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,9 +314,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  Qt3DCore::QNodeId::QNodeId(quint64 i)
-    self._noteCreation(QNodeId, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore7QNodeIdC1Ey', i,
-    ))
+    self._noteCreation(QNodeId, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ey', i))
 
   @overload()
   def __init__(self) -> None:
@@ -326,9 +326,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnodeid.html#QNodeId
     """
     #  Qt3DCore::QNodeId::QNodeId()
-    self._noteCreation(QNodeId, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore7QNodeIdC1Ev',
-    ))
+    self._noteCreation(QNodeId, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNodeId) -> None:
@@ -346,9 +345,9 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Qt3DCore::QNodeId::QNodeId(const Qt3DCore::QNodeId &other)
-    self._noteCreation(QNodeId, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QNodeId, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

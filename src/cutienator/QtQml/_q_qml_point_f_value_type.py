@@ -218,9 +218,8 @@ class QQmlPointFValueType(QPointF):
     https://doc.qt.io/qt-6/qqmlpointfvaluetype.html#QQmlPointFValueType
     """
     #  QQmlPointFValueType::QQmlPointFValueType()
-    self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlPointFValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlPointFValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPointFValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlPointFValueType) -> None:
@@ -241,9 +240,9 @@ class QQmlPointFValueType(QPointF):
     """
     #  QQmlPointFValueType::QQmlPointFValueType(const QQmlPointFValueType
     #      &other)
-    self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlPointFValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPointFValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPointFValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -263,10 +262,9 @@ class QQmlPointFValueType(QPointF):
       own.
     """
     #  QQmlPointFValueType::QQmlPointFValueType(const QPointF &point)
-    self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlPointFValueTypeC1ERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    ))
+    self._noteCreation(QQmlPointFValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPointFValueTypeC1ERK7QPointF',
+        self._valueOf(point, 'QPointF')))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -286,9 +284,9 @@ class QQmlPointFValueType(QPointF):
       own.
     """
     #  QQmlPointFValueType::QQmlPointFValueType(const QPoint &point)
-    self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlPointFValueTypeC1ERK6QPoint', self._valueOf(point),
-    ))
+    self._noteCreation(QQmlPointFValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPointFValueTypeC1ERK6QPoint',
+        self._valueOf(point)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

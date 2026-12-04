@@ -119,12 +119,11 @@ class RegExpPrototype(QV4.Object):
     """
     #  ReturnedValue QV4::RegExpPrototype::method_exec(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype11method_execEPKNS_14FunctionObjectE'
-        'PKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'PKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -170,12 +169,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_get_flags(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype16method_get_flagsEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -220,12 +218,11 @@ class RegExpPrototype(QV4.Object):
     """
     #  ReturnedValue QV4::RegExpPrototype::method_search(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype13method_searchEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -271,12 +268,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_get_source(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype17method_get_sourceEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -321,12 +317,11 @@ class RegExpPrototype(QV4.Object):
     """
     #  ReturnedValue QV4::RegExpPrototype::method_split(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype12method_splitEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'EPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -371,12 +366,11 @@ class RegExpPrototype(QV4.Object):
     """
     #  ReturnedValue QV4::RegExpPrototype::method_test(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype11method_testEPKNS_14FunctionObjectE'
-        'PKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'PKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -422,12 +416,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_toString(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype15method_toStringEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -473,12 +466,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_compile(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype14method_compileEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -524,12 +516,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_get_lastParen(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype20method_get_lastParenEPKNS_14Functi'
-        'onObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'onObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -575,12 +566,11 @@ class RegExpPrototype(QV4.Object):
     #  ReturnedValue QV4::RegExpPrototype::method_get_input(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype16method_get_inputEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QV4.Object, WAIT['QV4.String'])
@@ -619,12 +609,11 @@ class RegExpPrototype(QV4.Object):
     """
     #  ReturnedValue QV4::RegExpPrototype::exec(ExecutionEngine *engine,
     #      const Object *o, const String *s)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415RegExpPrototype4execEPNS_15ExecutionEngineEPKNS_6Ob'
-        'jectEPKNS_6StringE',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(o),
-        CuteMixin._addressOf(s),
-    )
+        'jectEPKNS_6StringE', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(o), CuteMixin._addressOf(s))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -279,10 +279,10 @@ class QCoapClientPrivate(QObjectPrivate):
     """
     #  QCoapClientPrivate::QCoapClientPrivate(QCoapProtocol *protocol,
     #      QCoapConnection *connection)
-    self._noteCreation(QCoapClientPrivate, lambda: Rituals.call(
+    self._noteCreation(QCoapClientPrivate, lambda: Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN18QCoapClientPrivateC1EP13QCoapProtocolP15QCoapConnection',
-        self._addressOf(protocol), self._addressOf(connection),
-    ))
+        self._addressOf(protocol), self._addressOf(connection)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

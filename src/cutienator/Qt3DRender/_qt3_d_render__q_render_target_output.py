@@ -172,10 +172,10 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QRenderTargetOutput::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,10 +471,10 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     """
     #  Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QRenderTargetOutput, lambda: Rituals.call(
+    self._noteCreation(QRenderTargetOutput, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'])
   @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'], Qt3DCore.QNode)
@@ -506,11 +506,11 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     """
     #  Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(
     #      QRenderTargetOutputPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderTargetOutput, lambda: Rituals.call(
+    self._noteCreation(QRenderTargetOutput, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutputC1ERNS_26QRenderTargetOu'
-        'tputPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'tputPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

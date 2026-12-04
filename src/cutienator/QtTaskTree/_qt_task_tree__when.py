@@ -123,10 +123,9 @@ class When(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  Group operator>>(const When &whenItem, const Do &doItem)
-    address = Rituals.call(
-        'ritual_ZN10QtTaskTreersERKNS_4WhenERKNS_2DoE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem),
-    )
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_4WhenERKNS_2DoE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem))
     return QtTaskTree.Group._cuteOwning(address)
 
   @overload.fallback
@@ -158,9 +157,9 @@ class When(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtTaskTree::When::When(const When &other)
-    self._noteCreation(When, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree4WhenC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(When, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree4WhenC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

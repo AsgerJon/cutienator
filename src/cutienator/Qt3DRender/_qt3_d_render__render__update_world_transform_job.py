@@ -244,9 +244,9 @@ class UpdateWorldTransformJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3drender-render-updateworldtransformjob.html
     """
     #  Qt3DRender::Render::UpdateWorldTransformJob::UpdateWorldTransformJob()
-    self._noteCreation(UpdateWorldTransformJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render23UpdateWorldTransformJobC1Ev',
-    ))
+    self._noteCreation(UpdateWorldTransformJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render23UpdateWorldTransformJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

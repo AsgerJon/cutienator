@@ -149,10 +149,10 @@ class DeclarativeHorizontalBarSeries(QHorizontalBarSeries, QQmlParserStatus):
     """
     #  QString DeclarativeHorizontalBarSeries::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN30DeclarativeHorizontalBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -184,11 +184,11 @@ class DeclarativeHorizontalBarSeries(QHorizontalBarSeries, QQmlParserStatus):
     """
     #  void DeclarativeHorizontalBarSeries::appendSeriesChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN30DeclarativeHorizontalBarSeries20appendSeriesChildrenEP1'
-        '6QQmlListPropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        '6QQmlListPropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,10 +422,11 @@ class DeclarativeHorizontalBarSeries(QHorizontalBarSeries, QQmlParserStatus):
     """
     #  DeclarativeHorizontalBarSeries::DeclarativeHorizontalBarSeries(
     #      QQuickItem *parent)
-    self._noteCreation(DeclarativeHorizontalBarSeries, lambda: Rituals.call(
-        'ritual_ZN30DeclarativeHorizontalBarSeriesC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        DeclarativeHorizontalBarSeries, lambda: Rituals.callFrom(
+            'QtChartsQml',
+            'ritual_ZN30DeclarativeHorizontalBarSeriesC1EP10QQuickItem',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

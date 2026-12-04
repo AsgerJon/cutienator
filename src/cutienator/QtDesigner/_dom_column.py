@@ -223,9 +223,8 @@ class DomColumn(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domcolumn.html#DomColumn
     """
     #  DomColumn::DomColumn()
-    self._noteCreation(DomColumn, lambda: Rituals.call(
-        'ritual_ZN9DomColumnC1Ev',
-    ))
+    self._noteCreation(DomColumn, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomColumnC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

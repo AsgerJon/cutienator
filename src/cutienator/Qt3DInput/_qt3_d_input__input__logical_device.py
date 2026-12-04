@@ -232,9 +232,8 @@ class LogicalDevice(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-logicaldevice.html#LogicalDevice
     """
     #  Qt3DInput::Input::LogicalDevice::LogicalDevice()
-    self._noteCreation(LogicalDevice, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input13LogicalDeviceC1Ev',
-    ))
+    self._noteCreation(LogicalDevice, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13LogicalDeviceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

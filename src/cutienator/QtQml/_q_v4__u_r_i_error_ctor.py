@@ -96,11 +96,10 @@ class URIErrorCtor(QV4.ErrorCtor):
     """
     #  QV4::Object *QV4::URIErrorCtor::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412URIErrorCtor16defaultPrototypeEPNS_15ExecutionEngin'
-        'eE',
-        CuteMixin._addressOf(e),
-    )
+        'eE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

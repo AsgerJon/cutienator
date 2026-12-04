@@ -177,9 +177,9 @@ class NodeList(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::NodeList::NodeList(const QSSGSceneDesc::NodeList
     #      &other)
-    self._noteCreation(NodeList, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(NodeList, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, data: object, n: int) -> None:
@@ -205,9 +205,9 @@ class NodeList(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::NodeList::NodeList(void *const *data, qsizetype n)
     data = self._memoryOf(data, ctypes.c_void_p, False)
-    self._noteCreation(NodeList, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc8NodeListC1EPKPvx', data[0], n,
-    ))
+    self._noteCreation(NodeList, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8NodeListC1EPKPvx',
+        data[0], n))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

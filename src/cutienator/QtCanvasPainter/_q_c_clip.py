@@ -177,7 +177,8 @@ class QCClip(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcclip.html#QCClip
     """
     #  QCClip::QCClip()
-    self._noteCreation(QCClip, lambda: Rituals.call('ritual_ZN6QCClipC1Ev'))
+    self._noteCreation(QCClip, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN6QCClipC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCClip) -> None:
@@ -195,9 +196,8 @@ class QCClip(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCClip::QCClip(const QCClip &other)
-    self._noteCreation(QCClip, lambda: Rituals.call(
-        'ritual_ZN6QCClipC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCClip, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN6QCClipC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

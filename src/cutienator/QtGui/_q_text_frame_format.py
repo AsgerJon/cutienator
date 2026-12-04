@@ -638,10 +638,9 @@ class QTextFrameFormat(QTextFormat):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QTextFrameFormat &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK16QTextFrameFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK16QTextFrameFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -668,9 +667,8 @@ class QTextFrameFormat(QTextFormat):
     https://doc.qt.io/qt-6/qtextframeformat.html#QTextFrameFormat
     """
     #  QTextFrameFormat::QTextFrameFormat()
-    self._noteCreation(QTextFrameFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextFrameFormatC1Ev',
-    ))
+    self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextFrameFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextFrameFormat) -> None:
@@ -689,9 +687,8 @@ class QTextFrameFormat(QTextFormat):
       Python's own.
     """
     #  QTextFrameFormat::QTextFrameFormat(const QTextFrameFormat &other)
-    self._noteCreation(QTextFrameFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextFrameFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextFrameFormatC1ERKS_', self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -710,9 +707,9 @@ class QTextFrameFormat(QTextFormat):
       Python's own.
     """
     #  QTextFrameFormat::QTextFrameFormat(const QTextFormat &fmt)
-    self._noteCreation(QTextFrameFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextFrameFormatC1ERK11QTextFormat', self._valueOf(fmt),
-    ))
+    self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextFrameFormatC1ERK11QTextFormat',
+        self._valueOf(fmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

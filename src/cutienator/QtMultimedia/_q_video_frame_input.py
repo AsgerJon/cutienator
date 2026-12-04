@@ -127,10 +127,9 @@ class QVideoFrameInput(QObject):
       The text Qt gave back.
     """
     #  QString QVideoFrameInput::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QVideoFrameInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN16QVideoFrameInput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,10 +306,9 @@ class QVideoFrameInput(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVideoFrameInput::QVideoFrameInput(QObject *parent)
-    self._noteCreation(QVideoFrameInput, lambda: Rituals.call(
-        'ritual_ZN16QVideoFrameInputC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN16QVideoFrameInputC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QVideoFrameFormat)
   @overload(QVideoFrameFormat, QObject)
@@ -341,10 +339,10 @@ class QVideoFrameInput(QObject):
     """
     #  QVideoFrameInput::QVideoFrameInput(const QVideoFrameFormat &format,
     #      QObject *parent)
-    self._noteCreation(QVideoFrameInput, lambda: Rituals.call(
+    self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN16QVideoFrameInputC1ERK17QVideoFrameFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(format), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

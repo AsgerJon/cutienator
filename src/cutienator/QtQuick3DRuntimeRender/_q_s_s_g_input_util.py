@@ -149,9 +149,8 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssginpututil.html#QSSGInputUtil
     """
     #  QSSGInputUtil::QSSGInputUtil()
-    self._noteCreation(QSSGInputUtil, lambda: Rituals.call(
-        'ritual_ZN13QSSGInputUtilC1Ev',
-    ))
+    self._noteCreation(QSSGInputUtil, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGInputUtilC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGInputUtil) -> None:
@@ -169,9 +168,9 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGInputUtil::QSSGInputUtil(const QSSGInputUtil &other)
-    self._noteCreation(QSSGInputUtil, lambda: Rituals.call(
-        'ritual_ZN13QSSGInputUtilC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGInputUtil, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGInputUtilC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

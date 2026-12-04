@@ -122,10 +122,9 @@ class ProceduralMeshSubset(QObject):
       The text Qt gave back.
     """
     #  QString ProceduralMeshSubset::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20ProceduralMeshSubset2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN20ProceduralMeshSubset2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,9 +352,8 @@ class ProceduralMeshSubset(QObject):
     https://doc.qt.io/qt-6/proceduralmeshsubset.html#ProceduralMeshSubset
     """
     #  ProceduralMeshSubset::ProceduralMeshSubset()
-    self._noteCreation(ProceduralMeshSubset, lambda: Rituals.call(
-        'ritual_ZN20ProceduralMeshSubsetC1Ev',
-    ))
+    self._noteCreation(ProceduralMeshSubset, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN20ProceduralMeshSubsetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

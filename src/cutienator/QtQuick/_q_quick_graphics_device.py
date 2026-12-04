@@ -110,11 +110,10 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsDevice
     #      QQuickGraphicsDevice::fromOpenGLContext(QOpenGLContext *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice17fromOpenGLContextEP14QOpenGLConte'
-        'xt',
-        CuteMixin._addressOf(context),
-    )
+        'xt', CuteMixin._addressOf(context))
     return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
@@ -155,11 +154,10 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphicsDevice
     #      QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device,
     #      MTLCommandQueue *commandQueue)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice25fromDeviceAndCommandQueueEP9MTLDe'
-        'viceP15MTLCommandQueue',
-        device, commandQueue,
-    )
+        'viceP15MTLCommandQueue', device, commandQueue)
     return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
@@ -194,11 +192,10 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphicsDevice
     #      QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice
     #      physicalDevice)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice18fromPhysicalDeviceEP18VkPhysicalD'
-        'evice_T',
-        physicalDevice,
-    )
+        'evice_T', physicalDevice)
     return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
@@ -254,11 +251,11 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     #      QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice
     #      physicalDevice, VkDevice device, int queueFamilyIndex, int
     #      queueIndex)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice17fromDeviceObjectsEP18VkPhysicalDe'
-        'vice_TP10VkDevice_Tii',
-        physicalDevice, device, queueFamilyIndex, queueIndex,
-    )
+        'vice_TP10VkDevice_Tii', physicalDevice, device, queueFamilyIndex,
+        queueIndex)
     return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
@@ -286,10 +283,9 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhi(QRhi *rhi)
-    address = Rituals.call(
-        'ritual_ZN20QQuickGraphicsDevice7fromRhiEP4QRhi',
-        CuteMixin._addressOf(rhi),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickGraphicsDevice7fromRhiEP4QRhi',
+        CuteMixin._addressOf(rhi))
     return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
@@ -319,10 +315,10 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter
     #      *adapter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice14fromRhiAdapterEP11QRhiAdapter',
-        CuteMixin._addressOf(adapter),
-    )
+        CuteMixin._addressOf(adapter))
     return QQuickGraphicsDevice._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,9 +428,8 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickgraphicsdevice.html#QQuickGraphicsDevice
     """
     #  QQuickGraphicsDevice::QQuickGraphicsDevice()
-    self._noteCreation(QQuickGraphicsDevice, lambda: Rituals.call(
-        'ritual_ZN20QQuickGraphicsDeviceC1Ev',
-    ))
+    self._noteCreation(QQuickGraphicsDevice, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickGraphicsDeviceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsDevice) -> None:
@@ -455,9 +450,9 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsDevice::QQuickGraphicsDevice(const QQuickGraphicsDevice
     #      &other)
-    self._noteCreation(QQuickGraphicsDevice, lambda: Rituals.call(
-        'ritual_ZN20QQuickGraphicsDeviceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickGraphicsDevice, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickGraphicsDeviceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

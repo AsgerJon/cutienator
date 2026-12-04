@@ -208,9 +208,8 @@ class QDomCharacterData(QDomNode):
     https://doc.qt.io/qt-6/qdomcharacterdata.html#QDomCharacterData
     """
     #  QDomCharacterData::QDomCharacterData()
-    self._noteCreation(QDomCharacterData, lambda: Rituals.call(
-        'ritual_ZN17QDomCharacterDataC1Ev',
-    ))
+    self._noteCreation(QDomCharacterData, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN17QDomCharacterDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, characterData: QDomCharacterData) -> None:
@@ -231,9 +230,9 @@ class QDomCharacterData(QDomNode):
     """
     #  QDomCharacterData::QDomCharacterData(const QDomCharacterData
     #      &characterData)
-    self._noteCreation(QDomCharacterData, lambda: Rituals.call(
-        'ritual_ZN17QDomCharacterDataC1ERKS_', self._valueOf(characterData),
-    ))
+    self._noteCreation(QDomCharacterData, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN17QDomCharacterDataC1ERKS_',
+        self._valueOf(characterData)))
 
   @overload(QDomCharacterDataPrivate)
   @overload(NoneType)
@@ -254,10 +253,10 @@ class QDomCharacterData(QDomNode):
       object.
     """
     #  QDomCharacterData::QDomCharacterData(QDomCharacterDataPrivate *a0)
-    self._noteCreation(QDomCharacterData, lambda: Rituals.call(
+    self._noteCreation(QDomCharacterData, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN17QDomCharacterDataC1EP24QDomCharacterDataPrivate',
-        self._addressOf(a0),
-    ))
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

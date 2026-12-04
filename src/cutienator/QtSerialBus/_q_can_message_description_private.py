@@ -116,11 +116,10 @@ class QCanMessageDescriptionPrivate(QSharedData):
     #  QCanMessageDescriptionPrivate
     #      *QCanMessageDescriptionPrivate::get(const QCanMessageDescription
     #      &desc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN29QCanMessageDescriptionPrivate3getERK22QCanMessageDescri'
-        'ption',
-        CuteMixin._valueOf(desc),
-    )
+        'ption', CuteMixin._valueOf(desc))
     return QCanMessageDescriptionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,9 +344,9 @@ class QCanMessageDescriptionPrivate(QSharedData):
     https://doc.qt.io/qt-6/qcanmessagedescriptionprivate.html
     """
     #  QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate()
-    self._noteCreation(QCanMessageDescriptionPrivate, lambda: Rituals.call(
-        'ritual_ZN29QCanMessageDescriptionPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QCanMessageDescriptionPrivate, lambda: Rituals.callFrom(
+            'QtSerialBus', 'ritual_ZN29QCanMessageDescriptionPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanMessageDescriptionPrivate) -> None:
@@ -368,10 +367,10 @@ class QCanMessageDescriptionPrivate(QSharedData):
     """
     #  QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate(const
     #      QCanMessageDescriptionPrivate &other)
-    self._noteCreation(QCanMessageDescriptionPrivate, lambda: Rituals.call(
-        'ritual_ZN29QCanMessageDescriptionPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QCanMessageDescriptionPrivate, lambda: Rituals.callFrom(
+            'QtSerialBus', 'ritual_ZN29QCanMessageDescriptionPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

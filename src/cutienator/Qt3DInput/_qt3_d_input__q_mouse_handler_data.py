@@ -169,9 +169,8 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qmousehandlerdata.html#QMouseHandlerData
     """
     #  Qt3DInput::QMouseHandlerData::QMouseHandlerData()
-    self._noteCreation(QMouseHandlerData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput17QMouseHandlerDataC1Ev',
-    ))
+    self._noteCreation(QMouseHandlerData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput17QMouseHandlerDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMouseHandlerData) -> None:
@@ -192,10 +191,9 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QMouseHandlerData::QMouseHandlerData(const
     #      Qt3DInput::QMouseHandlerData &other)
-    self._noteCreation(QMouseHandlerData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput17QMouseHandlerDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QMouseHandlerData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput17QMouseHandlerDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

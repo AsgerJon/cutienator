@@ -120,11 +120,10 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
     """
     #  QGStreamerVideoSourcePrivate
     #      *QGStreamerVideoSourcePrivate::get(QGStreamerVideoSource *source)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN28QGStreamerVideoSourcePrivate3getEP21QGStreamerVideoSour'
-        'ce',
-        CuteMixin._addressOf(source),
-    )
+        'ce', CuteMixin._addressOf(source))
     return QGStreamerVideoSourcePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,9 +258,9 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgstreamervideosourceprivate.html
     """
     #  QGStreamerVideoSourcePrivate::QGStreamerVideoSourcePrivate()
-    self._noteCreation(QGStreamerVideoSourcePrivate, lambda: Rituals.call(
-        'ritual_ZN28QGStreamerVideoSourcePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGStreamerVideoSourcePrivate, lambda: Rituals.callFrom(
+            'QtMultimedia', 'ritual_ZN28QGStreamerVideoSourcePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

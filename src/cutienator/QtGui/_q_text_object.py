@@ -124,10 +124,9 @@ class QTextObject(QObject):
       The text Qt gave back.
     """
     #  QString QTextObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QTextObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextObject2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,9 +277,9 @@ class QTextObject(QObject):
       object.
     """
     #  QTextObject::QTextObject(QTextDocument *doc)
-    self._noteCreation(QTextObject, lambda: Rituals.call(
-        'ritual_ZN11QTextObjectC1EP13QTextDocument', self._addressOf(doc),
-    ))
+    self._noteCreation(QTextObject, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextObjectC1EP13QTextDocument',
+        self._addressOf(doc)))
 
   @overload(QTextObjectPrivate, QTextDocument)
   @overload(QTextObjectPrivate, NoneType)
@@ -308,10 +307,10 @@ class QTextObject(QObject):
       object.
     """
     #  QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)
-    self._noteCreation(QTextObject, lambda: Rituals.call(
+    self._noteCreation(QTextObject, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QTextObjectC1ER18QTextObjectPrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(doc),
-    ))
+        self._addressOf(p), self._addressOf(doc)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

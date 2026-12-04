@@ -159,9 +159,8 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlerrorhandler.html#QXmlErrorHandler
     """
     #  QXmlErrorHandler::QXmlErrorHandler()
-    self._noteCreation(QXmlErrorHandler, lambda: Rituals.call(
-        'ritual_ZN16QXmlErrorHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlErrorHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QXmlErrorHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

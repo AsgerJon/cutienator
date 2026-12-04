@@ -134,9 +134,8 @@ class Writer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-writer.html#Writer
     """
     #  QJsonPrivate::Writer::Writer()
-    self._noteCreation(Writer, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate6WriterC1Ev',
-    ))
+    self._noteCreation(Writer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate6WriterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Writer) -> None:
@@ -154,9 +153,9 @@ class Writer(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QJsonPrivate::Writer::Writer(const QJsonPrivate::Writer &other)
-    self._noteCreation(Writer, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate6WriterC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Writer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate6WriterC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

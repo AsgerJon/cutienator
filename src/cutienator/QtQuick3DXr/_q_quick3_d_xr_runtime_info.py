@@ -138,10 +138,9 @@ class QQuick3DXrRuntimeInfo(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DXrRuntimeInfo::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DXrRuntimeInfo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN21QQuick3DXrRuntimeInfo2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,10 +312,10 @@ class QQuick3DXrRuntimeInfo(QObject):
     """
     #  QQuick3DXrRuntimeInfo::QQuick3DXrRuntimeInfo(QQuick3DXrManager
     #      *manager, QObject *parent)
-    self._noteCreation(QQuick3DXrRuntimeInfo, lambda: Rituals.call(
+    self._noteCreation(QQuick3DXrRuntimeInfo, lambda: Rituals.callFrom(
+        'QtQuick3DXr',
         'ritual_ZN21QQuick3DXrRuntimeInfoC1EP17QQuick3DXrManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(manager), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

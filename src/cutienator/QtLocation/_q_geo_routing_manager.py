@@ -132,10 +132,9 @@ class QGeoRoutingManager(QObject):
       The text Qt gave back.
     """
     #  QString QGeoRoutingManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QGeoRoutingManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QGeoRoutingManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,11 +501,10 @@ class QGeoRoutingManager(QObject):
     """
     #  QGeoRoutingManager::QGeoRoutingManager(QGeoRoutingManagerEngine
     #      *engine, QObject *parent)
-    self._noteCreation(QGeoRoutingManager, lambda: Rituals.call(
+    self._noteCreation(QGeoRoutingManager, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN18QGeoRoutingManagerC1EP24QGeoRoutingManagerEngineP7QObje'
-        'ct',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
+        'ct', self._addressOf(engine), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

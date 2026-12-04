@@ -150,9 +150,8 @@ class QSctpServerPrivate(QTcpServerPrivate):
     https://doc.qt.io/qt-6/qsctpserverprivate.html#QSctpServerPrivate
     """
     #  QSctpServerPrivate::QSctpServerPrivate()
-    self._noteCreation(QSctpServerPrivate, lambda: Rituals.call(
-        'ritual_ZN18QSctpServerPrivateC1Ev',
-    ))
+    self._noteCreation(QSctpServerPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN18QSctpServerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

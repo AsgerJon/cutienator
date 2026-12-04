@@ -144,10 +144,9 @@ class QQuickContainer(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickContainer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickContainer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickContainer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,10 +449,9 @@ class QQuickContainer(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickContainer::QQuickContainer(QQuickItem *parent)
-    self._noteCreation(QQuickContainer, lambda: Rituals.call(
-        'ritual_ZN15QQuickContainerC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickContainer, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickContainerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickContainerPrivate, QQuickItem)
   @overload(QQuickContainerPrivate, NoneType)
@@ -483,11 +481,10 @@ class QQuickContainer(QQuickControl):
     """
     #  QQuickContainer::QQuickContainer(QQuickContainerPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickContainer, lambda: Rituals.call(
+    self._noteCreation(QQuickContainer, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN15QQuickContainerC1ER22QQuickContainerPrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

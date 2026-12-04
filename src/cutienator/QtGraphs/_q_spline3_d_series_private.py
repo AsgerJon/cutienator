@@ -280,9 +280,8 @@ class QSpline3DSeriesPrivate(QScatter3DSeriesPrivate):
     https://doc.qt.io/qt-6/qspline3dseriesprivate.html#QSpline3DSeriesPrivate
     """
     #  QSpline3DSeriesPrivate::QSpline3DSeriesPrivate()
-    self._noteCreation(QSpline3DSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN22QSpline3DSeriesPrivateC1Ev',
-    ))
+    self._noteCreation(QSpline3DSeriesPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22QSpline3DSeriesPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

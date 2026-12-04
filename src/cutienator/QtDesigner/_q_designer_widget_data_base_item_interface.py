@@ -768,9 +768,9 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerWidgetDataBaseItemInterface::
     #      QDesignerWidgetDataBaseItemInterface()
     self._noteCreation(
-        QDesignerWidgetDataBaseItemInterface, lambda: Rituals.call(
-            'ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev',
-        ))
+        QDesignerWidgetDataBaseItemInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

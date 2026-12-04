@@ -126,10 +126,9 @@ class QQuickFrame(QQuickPane):
       The text Qt gave back.
     """
     #  QString QQuickFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickFrame2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,9 +222,9 @@ class QQuickFrame(QQuickPane):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFrame::QQuickFrame(QQuickItem *parent)
-    self._noteCreation(QQuickFrame, lambda: Rituals.call(
-        'ritual_ZN11QQuickFrameC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickFrame, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickFrameC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickFramePrivate, QQuickItem)
   @overload(QQuickFramePrivate, NoneType)
@@ -253,10 +252,10 @@ class QQuickFrame(QQuickPane):
       object.
     """
     #  QQuickFrame::QQuickFrame(QQuickFramePrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickFrame, lambda: Rituals.call(
+    self._noteCreation(QQuickFrame, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN11QQuickFrameC1ER18QQuickFramePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

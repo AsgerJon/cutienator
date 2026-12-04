@@ -347,9 +347,8 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qpropertybindingdata.html
     """
     #  QtPrivate::QPropertyBindingData::QPropertyBindingData()
-    self._noteCreation(QPropertyBindingData, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate20QPropertyBindingDataC1Ev',
-    ))
+    self._noteCreation(QPropertyBindingData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate20QPropertyBindingDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

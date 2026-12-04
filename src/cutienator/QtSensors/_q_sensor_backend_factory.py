@@ -130,9 +130,8 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsensorbackendfactory.html#QSensorBackendFactory
     """
     #  QSensorBackendFactory::QSensorBackendFactory()
-    self._noteCreation(QSensorBackendFactory, lambda: Rituals.call(
-        'ritual_ZN21QSensorBackendFactoryC1Ev',
-    ))
+    self._noteCreation(QSensorBackendFactory, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN21QSensorBackendFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,9 +148,8 @@ class QFileDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfiledialogoptionsforeign.html
     """
     #  QFileDialogOptionsForeign::QFileDialogOptionsForeign()
-    self._noteCreation(QFileDialogOptionsForeign, lambda: Rituals.call(
-        'ritual_ZN25QFileDialogOptionsForeignC1Ev',
-    ))
+    self._noteCreation(QFileDialogOptionsForeign, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN25QFileDialogOptionsForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFileDialogOptionsForeign) -> None:
@@ -171,9 +170,9 @@ class QFileDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFileDialogOptionsForeign::QFileDialogOptionsForeign(const
     #      QFileDialogOptionsForeign &other)
-    self._noteCreation(QFileDialogOptionsForeign, lambda: Rituals.call(
-        'ritual_ZN25QFileDialogOptionsForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFileDialogOptionsForeign, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN25QFileDialogOptionsForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

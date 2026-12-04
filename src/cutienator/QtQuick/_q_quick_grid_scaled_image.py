@@ -112,9 +112,9 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickBorderImage::TileMode
     #      QQuickGridScaledImage::stringToRule(QStringView a0)
-    return QQuickBorderImage.TileMode(Rituals.call(
-        'ritual_ZN21QQuickGridScaledImage12stringToRuleE11QStringView', s,
-    ))
+    return QQuickBorderImage.TileMode(Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN21QQuickGridScaledImage12stringToRuleE11QStringView', s))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,9 +457,8 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickgridscaledimage.html#QQuickGridScaledImage
     """
     #  QQuickGridScaledImage::QQuickGridScaledImage()
-    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.call(
-        'ritual_ZN21QQuickGridScaledImageC1Ev',
-    ))
+    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickGridScaledImageC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QQuickGridScaledImage) -> None:
@@ -480,9 +479,9 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGridScaledImage::QQuickGridScaledImage(const
     #      QQuickGridScaledImage &a0)
-    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.call(
-        'ritual_ZN21QQuickGridScaledImageC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickGridScaledImageC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -503,10 +502,9 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQuickGridScaledImage::QQuickGridScaledImage(QIODevice *a0)
-    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.call(
-        'ritual_ZN21QQuickGridScaledImageC1EP9QIODevice',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QQuickGridScaledImage, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickGridScaledImageC1EP9QIODevice',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

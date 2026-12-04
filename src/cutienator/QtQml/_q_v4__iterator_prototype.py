@@ -110,12 +110,11 @@ class IteratorPrototype(QV4.Object):
     #  ReturnedValue QV4::IteratorPrototype::method_iterator(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417IteratorPrototype15method_iteratorEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QV4.Value, bool)
@@ -150,11 +149,11 @@ class IteratorPrototype(QV4.Object):
     #  ReturnedValue
     #      QV4::IteratorPrototype::createIterResultObject(ExecutionEngine
     #      *engine, const Value &value, bool done)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417IteratorPrototype22createIterResultObjectEPNS_15Exe'
-        'cutionEngineERKNS_5ValueEb',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(value), done,
-    )
+        'cutionEngineERKNS_5ValueEb', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(value), done)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

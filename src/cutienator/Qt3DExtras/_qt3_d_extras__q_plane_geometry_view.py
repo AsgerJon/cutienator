@@ -124,10 +124,9 @@ class QPlaneGeometryView(Qt3DCore.QGeometryView):
     """
     #  QString Qt3DExtras::QPlaneGeometryView::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras18QPlaneGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras18QPlaneGeometryView2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +357,10 @@ class QPlaneGeometryView(Qt3DCore.QGeometryView):
     """
     #  Qt3DExtras::QPlaneGeometryView::QPlaneGeometryView(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QPlaneGeometryView, lambda: Rituals.call(
+    self._noteCreation(QPlaneGeometryView, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras18QPlaneGeometryViewC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

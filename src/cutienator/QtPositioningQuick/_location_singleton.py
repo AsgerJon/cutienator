@@ -145,10 +145,9 @@ class LocationSingleton(QObject):
       The text Qt gave back.
     """
     #  QString LocationSingleton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17LocationSingleton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN17LocationSingleton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,10 +816,9 @@ class LocationSingleton(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  LocationSingleton::LocationSingleton(QObject *parent)
-    self._noteCreation(LocationSingleton, lambda: Rituals.call(
-        'ritual_ZN17LocationSingletonC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(LocationSingleton, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN17LocationSingletonC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

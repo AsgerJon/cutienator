@@ -142,10 +142,9 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     """
     #  QString QQuickSinglePointHandler::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickSinglePointHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickSinglePointHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,10 +310,9 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSinglePointHandler::QQuickSinglePointHandler(QQuickItem *parent)
-    self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.call(
-        'ritual_ZN24QQuickSinglePointHandlerC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickSinglePointHandlerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickSinglePointHandlerPrivate, QQuickItem)
   @overload(QQuickSinglePointHandlerPrivate, NoneType)
@@ -345,11 +343,10 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     """
     #  QQuickSinglePointHandler::QQuickSinglePointHandler(
     #      QQuickSinglePointHandlerPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.call(
+    self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickSinglePointHandlerC1ER31QQuickSinglePointHandlerP'
-        'rivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'rivateP10QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,9 +264,8 @@ class QCRHITexture(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcrhitexture.html#QCRHITexture
     """
     #  QCRHITexture::QCRHITexture()
-    self._noteCreation(QCRHITexture, lambda: Rituals.call(
-        'ritual_ZN12QCRHITextureC1Ev',
-    ))
+    self._noteCreation(QCRHITexture, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCRHITextureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCRHITexture) -> None:
@@ -284,9 +283,9 @@ class QCRHITexture(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCRHITexture::QCRHITexture(const QCRHITexture &other)
-    self._noteCreation(QCRHITexture, lambda: Rituals.call(
-        'ritual_ZN12QCRHITextureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCRHITexture, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCRHITextureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

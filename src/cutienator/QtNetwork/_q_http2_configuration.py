@@ -356,10 +356,9 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QHttp2Configuration &lhs, const
     #      QHttp2Configuration &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QHttp2ConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZeqRK19QHttp2ConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -388,10 +387,9 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QHttp2Configuration &lhs, const
     #      QHttp2Configuration &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QHttp2ConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZneRK19QHttp2ConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -417,9 +415,8 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttp2configuration.html#QHttp2Configuration
     """
     #  QHttp2Configuration::QHttp2Configuration()
-    self._noteCreation(QHttp2Configuration, lambda: Rituals.call(
-        'ritual_ZN19QHttp2ConfigurationC1Ev',
-    ))
+    self._noteCreation(QHttp2Configuration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttp2ConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttp2Configuration) -> None:
@@ -440,9 +437,9 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  QHttp2Configuration::QHttp2Configuration(const QHttp2Configuration
     #      &other)
-    self._noteCreation(QHttp2Configuration, lambda: Rituals.call(
-        'ritual_ZN19QHttp2ConfigurationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttp2Configuration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttp2ConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

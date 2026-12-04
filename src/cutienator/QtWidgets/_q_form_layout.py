@@ -309,9 +309,8 @@ class QFormLayout(QLayout):
       https://doc.qt.io/qt-6/qformlayout-takerowresult.html#TakeRowResult
       """
       #  QFormLayout::TakeRowResult::TakeRowResult()
-      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.call(
-          'ritual_ZN11QFormLayout13TakeRowResultC1Ev',
-      ))
+      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFormLayout.TakeRowResult) -> None:
@@ -332,10 +331,9 @@ class QFormLayout(QLayout):
       """
       #  QFormLayout::TakeRowResult::TakeRowResult(const
       #      QFormLayout::TakeRowResult &other)
-      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.call(
-          'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,10 +397,9 @@ class QFormLayout(QLayout):
       The text Qt gave back.
     """
     #  QString QFormLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QFormLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFormLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1190,9 +1187,9 @@ class QFormLayout(QLayout):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFormLayout::QFormLayout(QWidget *parent)
-    self._noteCreation(QFormLayout, lambda: Rituals.call(
-        'ritual_ZN11QFormLayoutC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QFormLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFormLayoutC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

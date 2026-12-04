@@ -188,11 +188,10 @@ class RaiseWidgetCommand(qdesigner_internal.ChangeZOrderCommand):
     """
     #  qdesigner_internal::RaiseWidgetCommand::RaiseWidgetCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(RaiseWidgetCommand, lambda: Rituals.call(
+    self._noteCreation(RaiseWidgetCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18RaiseWidgetCommandC1EP28QDesignerFo'
-        'rmWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'rmWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -751,9 +751,8 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     https://doc.qt.io/qt-6/qplaintexteditprivate.html#QPlainTextEditPrivate
     """
     #  QPlainTextEditPrivate::QPlainTextEditPrivate()
-    self._noteCreation(QPlainTextEditPrivate, lambda: Rituals.call(
-        'ritual_ZN21QPlainTextEditPrivateC1Ev',
-    ))
+    self._noteCreation(QPlainTextEditPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QPlainTextEditPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

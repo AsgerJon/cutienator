@@ -127,10 +127,10 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QDecompressHelper::isSupportedEncoding(QByteArrayView encoding)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QDecompressHelper19isSupportedEncodingE14QByteArrayView',
-        CuteMixin._valueOf(encoding),
-    )
+        CuteMixin._valueOf(encoding))
 
   @staticmethod
   def acceptedEncoding() -> QList[QByteArray]:
@@ -147,9 +147,8 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QByteArrayList QDecompressHelper::acceptedEncoding()
-    address = Rituals.call(
-        'ritual_ZN17QDecompressHelper16acceptedEncodingEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QDecompressHelper16acceptedEncodingEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -714,9 +713,8 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdecompresshelper.html#QDecompressHelper
     """
     #  QDecompressHelper::QDecompressHelper()
-    self._noteCreation(QDecompressHelper, lambda: Rituals.call(
-        'ritual_ZN17QDecompressHelperC1Ev',
-    ))
+    self._noteCreation(QDecompressHelper, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QDecompressHelperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

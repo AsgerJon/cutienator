@@ -141,10 +141,10 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickRegularPolygonShape::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
         'ritual_ZN25QQuickRegularPolygonShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -726,10 +726,10 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRegularPolygonShape::QQuickRegularPolygonShape(QQuickItem
     #      *parent)
-    self._noteCreation(QQuickRegularPolygonShape, lambda: Rituals.call(
+    self._noteCreation(QQuickRegularPolygonShape, lambda: Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
         'ritual_ZN25QQuickRegularPolygonShapeC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

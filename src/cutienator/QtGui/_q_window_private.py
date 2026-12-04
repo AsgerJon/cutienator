@@ -178,10 +178,9 @@ class QWindowPrivate(QObjectPrivate):
       no object.
     """
     #  QWindowPrivate *QWindowPrivate::get(QWindow *window)
-    address = Rituals.call(
-        'ritual_ZN14QWindowPrivate3getEP7QWindow',
-        CuteMixin._addressOf(window),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QWindowPrivate3getEP7QWindow',
+        CuteMixin._addressOf(window))
     return QWindowPrivate._cuteAt(address)
 
   @staticmethod
@@ -208,11 +207,10 @@ class QWindowPrivate(QObjectPrivate):
       gives.
     """
     #  Qt::WindowState QWindowPrivate::effectiveState(Qt::WindowStates a0)
-    return Qt.WindowState(Rituals.call(
+    return Qt.WindowState(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN14QWindowPrivate14effectiveStateE6QFlagsIN2Qt11WindowStat'
-        'eEE',
-        state.value,
-    ))
+        'eEE', state.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1564,9 +1562,9 @@ class QWindowPrivate(QObjectPrivate):
     """
     #  QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion)
     #      version)
-    self._noteCreation(QWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN14QWindowPrivateC1E16QtPrivate_6_12_0', version.value,
-    ))
+    self._noteCreation(QWindowPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QWindowPrivateC1E16QtPrivate_6_12_0',
+        version.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

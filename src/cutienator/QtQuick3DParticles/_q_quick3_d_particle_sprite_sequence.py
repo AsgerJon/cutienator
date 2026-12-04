@@ -155,10 +155,10 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
     """
     #  QString QQuick3DParticleSpriteSequence::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteSequence2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -755,10 +755,11 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
     """
     #  QQuick3DParticleSpriteSequence::QQuick3DParticleSpriteSequence(QObject
     #      *parent)
-    self._noteCreation(QQuick3DParticleSpriteSequence, lambda: Rituals.call(
-        'ritual_ZN30QQuick3DParticleSpriteSequenceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DParticleSpriteSequence, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN30QQuick3DParticleSpriteSequenceC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

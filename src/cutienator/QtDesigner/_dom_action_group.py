@@ -555,9 +555,8 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domactiongroup.html#DomActionGroup
     """
     #  DomActionGroup::DomActionGroup()
-    self._noteCreation(DomActionGroup, lambda: Rituals.call(
-        'ritual_ZN14DomActionGroupC1Ev',
-    ))
+    self._noteCreation(DomActionGroup, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14DomActionGroupC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

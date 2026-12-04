@@ -150,9 +150,10 @@ class QAbstractClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractclipanimatorforeign.html
     """
     #  QAbstractClipAnimatorForeign::QAbstractClipAnimatorForeign()
-    self._noteCreation(QAbstractClipAnimatorForeign, lambda: Rituals.call(
-        'ritual_ZN28QAbstractClipAnimatorForeignC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractClipAnimatorForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickAnimation',
+            'ritual_ZN28QAbstractClipAnimatorForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractClipAnimatorForeign) -> None:
@@ -173,10 +174,11 @@ class QAbstractClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractClipAnimatorForeign::QAbstractClipAnimatorForeign(const
     #      QAbstractClipAnimatorForeign &other)
-    self._noteCreation(QAbstractClipAnimatorForeign, lambda: Rituals.call(
-        'ritual_ZN28QAbstractClipAnimatorForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QAbstractClipAnimatorForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickAnimation',
+            'ritual_ZN28QAbstractClipAnimatorForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

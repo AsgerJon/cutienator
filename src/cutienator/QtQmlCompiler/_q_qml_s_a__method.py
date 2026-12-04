@@ -200,9 +200,8 @@ class Method(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlsa-method-methods.html#Methods
       """
       #  QQmlSA::Method::Methods::Methods()
-      self._noteCreation(Method.Methods, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA6Method7MethodsC1Ev',
-      ))
+      self._noteCreation(Method.Methods, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN6QQmlSA6Method7MethodsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Method.Methods) -> None:
@@ -221,9 +220,9 @@ class Method(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlSA::Method::Methods::Methods(const Methods &a0)
-      self._noteCreation(Method.Methods, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA6Method7MethodsC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Method.Methods, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN6QQmlSA6Method7MethodsC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,10 +454,9 @@ class Method(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const Method &lhs, const Method &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAeqERKNS_6MethodES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_6MethodES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -484,10 +482,9 @@ class Method(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const Method &lhs, const Method &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAneERKNS_6MethodES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_6MethodES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -511,9 +508,8 @@ class Method(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-method.html#Method
     """
     #  QQmlSA::Method::Method()
-    self._noteCreation(Method, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA6MethodC1Ev',
-    ))
+    self._noteCreation(Method, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA6MethodC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Method) -> None:
@@ -531,9 +527,9 @@ class Method(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlSA::Method::Method(const Method &a0)
-    self._noteCreation(Method, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA6MethodC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Method, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA6MethodC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -549,9 +549,8 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextEditPrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickTextEditPrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN21QQuickTextEditPrivate9ExtraDataC1Ev',
-          ))
+          QQuickTextEditPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN21QQuickTextEditPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextEditPrivate.ExtraData) -> None:
@@ -574,10 +573,10 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
       #  QQuickTextEditPrivate::ExtraData::ExtraData(const
       #      QQuickTextEditPrivate::ExtraData &other)
       self._noteCreation(
-          QQuickTextEditPrivate.ExtraData, lambda: Rituals.call(
+          QQuickTextEditPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN21QQuickTextEditPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -864,10 +863,9 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
         A new cute QDebug around the copy Qt gave back. Python owns it.
       """
       #  QDebug operator<<(QDebug a0, const Node &a1)
-      address = Rituals.call(
-          'ritual_Zls6QDebugRKN21QQuickTextEditPrivate4NodeE',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-      )
+      address = Rituals.callFrom(
+          'QtQuick', 'ritual_Zls6QDebugRKN21QQuickTextEditPrivate4NodeE',
+          CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -912,10 +910,11 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextEditPrivate::Node::Node(int startPos, QSGInternalTextNode
       #      *node)
-      self._noteCreation(QQuickTextEditPrivate.Node, lambda: Rituals.call(
-          'ritual_ZN21QQuickTextEditPrivate4NodeC1EiP19QSGInternalTextNode',
-          startPos, self._addressOf(node),
-      ))
+      self._noteCreation(
+          QQuickTextEditPrivate.Node, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN21QQuickTextEditPrivate4NodeC1EiP19QSGInternalTextNo'
+              'de', startPos, self._addressOf(node)))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextEditPrivate.Node) -> None:
@@ -935,10 +934,10 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextEditPrivate::Node::Node(const QQuickTextEditPrivate::Node
       #      &other)
-      self._noteCreation(QQuickTextEditPrivate.Node, lambda: Rituals.call(
-          'ritual_ZN21QQuickTextEditPrivate4NodeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickTextEditPrivate.Node, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN21QQuickTextEditPrivate4NodeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1022,10 +1021,9 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
     """
     #  QQuickTextEditPrivate *QQuickTextEditPrivate::get(QQuickTextEdit
     #      *item)
-    address = Rituals.call(
-        'ritual_ZN21QQuickTextEditPrivate3getEP14QQuickTextEdit',
-        CuteMixin._addressOf(item),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickTextEditPrivate3getEP14QQuickTextEdit',
+        CuteMixin._addressOf(item))
     return QQuickTextEditPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2811,9 +2809,8 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
     https://doc.qt.io/qt-6/qquicktexteditprivate.html#QQuickTextEditPrivate
     """
     #  QQuickTextEditPrivate::QQuickTextEditPrivate()
-    self._noteCreation(QQuickTextEditPrivate, lambda: Rituals.call(
-        'ritual_ZN21QQuickTextEditPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTextEditPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickTextEditPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

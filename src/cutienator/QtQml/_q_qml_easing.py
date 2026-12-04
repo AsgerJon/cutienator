@@ -182,10 +182,9 @@ class QQmlEasing(QObject):
       The text Qt gave back.
     """
     #  QString QQmlEasing::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQmlEasing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEasing2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,9 +278,8 @@ class QQmlEasing(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qqmleasing.html#QQmlEasing
     """
     #  QQmlEasing::QQmlEasing()
-    self._noteCreation(QQmlEasing, lambda: Rituals.call(
-        'ritual_ZN10QQmlEasingC1Ev',
-    ))
+    self._noteCreation(QQmlEasing, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEasingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

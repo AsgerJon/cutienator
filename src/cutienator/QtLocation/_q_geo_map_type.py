@@ -323,10 +323,9 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGeoMapType &lhs, const QGeoMapType &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QGeoMapTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK11QGeoMapTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -353,10 +352,9 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGeoMapType &lhs, const QGeoMapType &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QGeoMapTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK11QGeoMapTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -380,9 +378,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeomaptype.html#QGeoMapType
     """
     #  QGeoMapType::QGeoMapType()
-    self._noteCreation(QGeoMapType, lambda: Rituals.call(
-        'ritual_ZN11QGeoMapTypeC1Ev',
-    ))
+    self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN11QGeoMapTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoMapType) -> None:
@@ -400,9 +397,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoMapType::QGeoMapType(const QGeoMapType &other)
-    self._noteCreation(QGeoMapType, lambda: Rituals.call(
-        'ritual_ZN11QGeoMapTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN11QGeoMapTypeC1ERKS_', self._valueOf(other)))
 
   @overload(
       MapStyle, str, str, bool, bool, int, QByteArray,
@@ -475,13 +471,12 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     if metadata is None:
       from ..QtCore import QVariant
       metadata = QMap[str, QVariant]()
-    self._noteCreation(QGeoMapType, lambda: Rituals.call(
+    self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN11QGeoMapTypeC1ENS_8MapStyleERK7QStringS3_bbiRK10QByteArr'
-        'ayRK22QGeoCameraCapabilitiesRK4QMapIS1_8QVariantE',
-        style.value, name, description, mobile, night, mapId,
-        self._valueOf(pluginName), self._valueOf(cameraCapabilities),
-        self._valueOf(metadata),
-    ))
+        'ayRK22QGeoCameraCapabilitiesRK4QMapIS1_8QVariantE', style.value,
+        name, description, mobile, night, mapId, self._valueOf(pluginName),
+        self._valueOf(cameraCapabilities), self._valueOf(metadata)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

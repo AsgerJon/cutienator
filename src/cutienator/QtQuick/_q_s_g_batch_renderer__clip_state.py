@@ -276,9 +276,8 @@ class ClipState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-clipstate.html#ClipState
     """
     #  QSGBatchRenderer::ClipState::ClipState()
-    self._noteCreation(ClipState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer9ClipStateC1Ev',
-    ))
+    self._noteCreation(ClipState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer9ClipStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClipState) -> None:
@@ -299,10 +298,9 @@ class ClipState(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::ClipState::ClipState(const
     #      QSGBatchRenderer::ClipState &other)
-    self._noteCreation(ClipState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer9ClipStateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ClipState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer9ClipStateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

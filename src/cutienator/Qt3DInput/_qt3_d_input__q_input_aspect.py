@@ -125,10 +125,9 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
     """
     #  QString Qt3DInput::QInputAspect::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput12QInputAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput12QInputAspect2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,10 +232,9 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QInputAspect::QInputAspect(QObject *parent)
-    self._noteCreation(QInputAspect, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput12QInputAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QInputAspect, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput12QInputAspectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(WAIT['Qt3DInput.QInputAspectPrivate'], QObject)
   @overload(WAIT['Qt3DInput.QInputAspectPrivate'], NoneType)
@@ -266,11 +264,10 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
     """
     #  Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QInputAspect, lambda: Rituals.call(
+    self._noteCreation(QInputAspect, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput12QInputAspectC1ERNS_19QInputAspectPrivateEP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

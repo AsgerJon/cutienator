@@ -166,9 +166,9 @@ class QAbstractSocketEngineReceiver(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
     #  QAbstractSocketEngineReceiver::QAbstractSocketEngineReceiver()
-    self._noteCreation(QAbstractSocketEngineReceiver, lambda: Rituals.call(
-        'ritual_ZN29QAbstractSocketEngineReceiverC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractSocketEngineReceiver, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN29QAbstractSocketEngineReceiverC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

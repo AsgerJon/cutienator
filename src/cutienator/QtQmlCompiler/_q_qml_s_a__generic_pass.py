@@ -162,10 +162,10 @@ class GenericPass(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlSA::GenericPass::GenericPass(PassManager *manager)
-    self._noteCreation(GenericPass, lambda: Rituals.call(
+    self._noteCreation(GenericPass, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA11GenericPassC1EPNS_11PassManagerE',
-        self._addressOf(manager),
-    ))
+        self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

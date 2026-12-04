@@ -179,9 +179,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qglxcontext-typeinfo.html
       """
       #  QNativeInterface::QGLXContext::TypeInfo::TypeInfo()
-      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGLXContext.TypeInfo) -> None:
@@ -203,10 +202,10 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QGLXContext::TypeInfo::TypeInfo(const
       #      QNativeInterface::QGLXContext::TypeInfo &other)
-      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,11 +271,11 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLContext *QNativeInterface::QGLXContext::fromNative(GLXContext
     #      configBasedContext, QOpenGLContext *shareContext)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
-        'xtRecP14QOpenGLContext',
-        configBasedContext, CuteMixin._addressOf(shareContext),
-    )
+        'xtRecP14QOpenGLContext', configBasedContext,
+        CuteMixin._addressOf(shareContext))
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -330,12 +329,11 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     #      visualBasedContext, void *visualInfo, QOpenGLContext
     #      *shareContext)
     visualInfo = CuteMixin._memoryOf(visualInfo, None, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
-        'xtRecPvP14QOpenGLContext',
-        visualBasedContext, visualInfo[0],
-        CuteMixin._addressOf(shareContext),
-    )
+        'xtRecPvP14QOpenGLContext', visualBasedContext, visualInfo[0],
+        CuteMixin._addressOf(shareContext))
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -421,9 +419,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#QGLXContext
     """
     #  QNativeInterface::QGLXContext::QGLXContext()
-    self._noteCreation(QGLXContext, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface11QGLXContextC1Ev',
-    ))
+    self._noteCreation(QGLXContext, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QNativeInterface11QGLXContextC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,10 +135,9 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
     """
     #  QString QQuick3DOrthographicCamera::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QQuick3DOrthographicCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN26QQuick3DOrthographicCamera2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,10 +474,10 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
     """
     #  QQuick3DOrthographicCamera::QQuick3DOrthographicCamera(QQuick3DNode
     #      *parent)
-    self._noteCreation(QQuick3DOrthographicCamera, lambda: Rituals.call(
+    self._noteCreation(QQuick3DOrthographicCamera, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN26QQuick3DOrthographicCameraC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

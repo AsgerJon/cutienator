@@ -265,11 +265,10 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
     #  Qt3DInput::QAbstractPhysicalDeviceBackendNode::
     #      QAbstractPhysicalDeviceBackendNode(QBackendNode::Mode mode)
     self._noteCreation(
-        QAbstractPhysicalDeviceBackendNode, lambda: Rituals.call(
+        QAbstractPhysicalDeviceBackendNode, lambda: Rituals.callFrom(
+            'Qt3DInput',
             'ritual_ZN9Qt3DInput34QAbstractPhysicalDeviceBackendNodeC1EN8Qt'
-            '3DCore12QBackendNode4ModeE',
-            mode.value,
-        ))
+            '3DCore12QBackendNode4ModeE', mode.value))
 
   @overload(WAIT['Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate'])
   def __init__(
@@ -297,11 +296,11 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
     #      QAbstractPhysicalDeviceBackendNode(
     #      QAbstractPhysicalDeviceBackendNodePrivate &dd)
     self._noteCreation(
-        QAbstractPhysicalDeviceBackendNode, lambda: Rituals.call(
+        QAbstractPhysicalDeviceBackendNode, lambda: Rituals.callFrom(
+            'Qt3DInput',
             'ritual_ZN9Qt3DInput34QAbstractPhysicalDeviceBackendNodeC1ERNS_'
             '41QAbstractPhysicalDeviceBackendNodePrivateE',
-            self._addressOf(dd),
-        ))
+            self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

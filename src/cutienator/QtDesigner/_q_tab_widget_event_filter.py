@@ -139,10 +139,9 @@ class QTabWidgetEventFilter(QObject):
       The text Qt gave back.
     """
     #  QString QTabWidgetEventFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QTabWidgetEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN21QTabWidgetEventFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QTabWidget)
@@ -161,10 +160,10 @@ class QTabWidgetEventFilter(QObject):
       object.
     """
     #  void QTabWidgetEventFilter::install(QTabWidget *tabWidget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter7installEP10QTabWidget',
-        CuteMixin._addressOf(tabWidget),
-    )
+        CuteMixin._addressOf(tabWidget))
 
   @staticmethod
   @overload(QTabWidget)
@@ -195,10 +194,10 @@ class QTabWidgetEventFilter(QObject):
     """
     #  QTabWidgetEventFilter *QTabWidgetEventFilter::eventFilterOf(const
     #      QTabWidget *tabWidget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter13eventFilterOfEPK10QTabWidget',
-        CuteMixin._addressOf(tabWidget),
-    )
+        CuteMixin._addressOf(tabWidget))
     return QTabWidgetEventFilter._cuteAt(address)
 
   @staticmethod
@@ -238,11 +237,11 @@ class QTabWidgetEventFilter(QObject):
     """
     #  QMenu *QTabWidgetEventFilter::addTabWidgetContextMenuActions(const
     #      QTabWidget *tabWidget, QMenu *popup)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter30addTabWidgetContextMenuActionsEP'
-        'K10QTabWidgetP5QMenu',
-        CuteMixin._addressOf(tabWidget), CuteMixin._addressOf(popup),
-    )
+        'K10QTabWidgetP5QMenu', CuteMixin._addressOf(tabWidget),
+        CuteMixin._addressOf(popup))
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -759,10 +758,9 @@ class QTabWidgetEventFilter(QObject):
       object.
     """
     #  QTabWidgetEventFilter::QTabWidgetEventFilter(QTabWidget *parent)
-    self._noteCreation(QTabWidgetEventFilter, lambda: Rituals.call(
-        'ritual_ZN21QTabWidgetEventFilterC1EP10QTabWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QTabWidgetEventFilter, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN21QTabWidgetEventFilterC1EP10QTabWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

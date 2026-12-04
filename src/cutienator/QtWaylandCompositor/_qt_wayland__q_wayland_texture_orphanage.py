@@ -134,10 +134,10 @@ class QWaylandTextureOrphanage(QObject):
     """
     #  QString QtWayland::QWaylandTextureOrphanage::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN9QtWayland24QWaylandTextureOrphanage2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QWaylandTextureOrphanage]:
@@ -157,9 +157,9 @@ class QWaylandTextureOrphanage(QObject):
     """
     #  QWaylandTextureOrphanage
     #      *QtWayland::QWaylandTextureOrphanage::instance()
-    address = Rituals.call(
-        'ritual_ZN9QtWayland24QWaylandTextureOrphanage8instanceEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN9QtWayland24QWaylandTextureOrphanage8instanceEv')
     return QWaylandTextureOrphanage._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,9 +237,9 @@ class QWaylandTextureOrphanage(QObject):
     https://doc.qt.io/qt-6/qtwayland-qwaylandtextureorphanage.html
     """
     #  QtWayland::QWaylandTextureOrphanage::QWaylandTextureOrphanage()
-    self._noteCreation(QWaylandTextureOrphanage, lambda: Rituals.call(
-        'ritual_ZN9QtWayland24QWaylandTextureOrphanageC1Ev',
-    ))
+    self._noteCreation(QWaylandTextureOrphanage, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN9QtWayland24QWaylandTextureOrphanageC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

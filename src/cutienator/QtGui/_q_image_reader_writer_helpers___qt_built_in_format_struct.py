@@ -135,9 +135,9 @@ class _qt_BuiltInFormatStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
     #      _qt_BuiltInFormatStruct()
-    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.call(
-        'ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1Ev',
-    ))
+    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: _qt_BuiltInFormatStruct) -> None:
@@ -162,11 +162,10 @@ class _qt_BuiltInFormatStruct(CuteMixin, metaclass=MetaCute):
     #  QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
     #      _qt_BuiltInFormatStruct(const
     #      QImageReaderWriterHelpers::_qt_BuiltInFormatStruct &other)
-    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.call(
+    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1ERK'
-        'S0_',
-        self._valueOf(other),
-    ))
+        'S0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

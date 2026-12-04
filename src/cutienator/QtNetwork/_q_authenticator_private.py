@@ -145,10 +145,10 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QAuthenticatorPrivate
     #      *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QAuthenticatorPrivate10getPrivateER14QAuthenticator',
-        CuteMixin._addressOf(auth),
-    )
+        CuteMixin._addressOf(auth))
     return QAuthenticatorPrivate._cuteAt(address)
 
   @staticmethod
@@ -169,11 +169,10 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QAuthenticatorPrivate::isMethodSupported(QByteArrayView method)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QAuthenticatorPrivate17isMethodSupportedE14QByteArrayVi'
-        'ew',
-        CuteMixin._valueOf(method),
-    )
+        'ew', CuteMixin._valueOf(method))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,9 +544,8 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qauthenticatorprivate.html#QAuthenticatorPrivate
     """
     #  QAuthenticatorPrivate::QAuthenticatorPrivate()
-    self._noteCreation(QAuthenticatorPrivate, lambda: Rituals.call(
-        'ritual_ZN21QAuthenticatorPrivateC1Ev',
-    ))
+    self._noteCreation(QAuthenticatorPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QAuthenticatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -173,10 +173,10 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickRectangleShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickRectangleShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
+        'ritual_ZN20QQuickRectangleShape2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1237,10 +1237,10 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRectangleShape::QQuickRectangleShape(QQuickItem *parent)
-    self._noteCreation(QQuickRectangleShape, lambda: Rituals.call(
+    self._noteCreation(QQuickRectangleShape, lambda: Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
         'ritual_ZN20QQuickRectangleShapeC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

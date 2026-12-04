@@ -177,10 +177,9 @@ class QAudioRoom(QObject):
       The text Qt gave back.
     """
     #  QString QAudioRoom::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QAudioRoom2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN10QAudioRoom2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,9 +539,9 @@ class QAudioRoom(QObject):
       object.
     """
     #  QAudioRoom::QAudioRoom(QAudioEngine *engine)
-    self._noteCreation(QAudioRoom, lambda: Rituals.call(
-        'ritual_ZN10QAudioRoomC1EP12QAudioEngine', self._addressOf(engine),
-    ))
+    self._noteCreation(QAudioRoom, lambda: Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN10QAudioRoomC1EP12QAudioEngine',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

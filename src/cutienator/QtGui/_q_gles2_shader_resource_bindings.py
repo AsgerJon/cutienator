@@ -205,10 +205,11 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
     """
     #  QGles2ShaderResourceBindings::QGles2ShaderResourceBindings(
     #      QRhiImplementation *rhi)
-    self._noteCreation(QGles2ShaderResourceBindings, lambda: Rituals.call(
-        'ritual_ZN28QGles2ShaderResourceBindingsC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(
+        QGles2ShaderResourceBindings, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN28QGles2ShaderResourceBindingsC1EP18QRhiImplementatio'
+            'n', self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

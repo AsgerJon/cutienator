@@ -360,11 +360,10 @@ class Type(QQmlJS.AST.Node):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlJS::AST::Type::Type(UiQualifiedId *typeId, Type *typeArgument)
-    self._noteCreation(Type, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST4TypeC1EPNS0_13UiQualifiedIdEPS1_',
+    self._noteCreation(Type, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST4TypeC1EPNS0_13UiQualifiedIdEPS1_',
         self._addressOf(pool), self._addressOf(typeId),
-        self._addressOf(typeArgument),
-    ))
+        self._addressOf(typeArgument)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

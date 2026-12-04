@@ -169,9 +169,8 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/l2capheader.html#L2CapHeader
     """
     #  L2CapHeader::L2CapHeader()
-    self._noteCreation(L2CapHeader, lambda: Rituals.call(
-        'ritual_ZN11L2CapHeaderC1Ev',
-    ))
+    self._noteCreation(L2CapHeader, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: L2CapHeader) -> None:
@@ -189,9 +188,9 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  L2CapHeader::L2CapHeader(const L2CapHeader &other)
-    self._noteCreation(L2CapHeader, lambda: Rituals.call(
-        'ritual_ZN11L2CapHeaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(L2CapHeader, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

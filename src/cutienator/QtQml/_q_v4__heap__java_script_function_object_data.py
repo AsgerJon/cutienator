@@ -182,9 +182,9 @@ class JavaScriptFunctionObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::JavaScriptFunctionObjectData::
     #      JavaScriptFunctionObjectData()
-    self._noteCreation(JavaScriptFunctionObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1Ev',
-    ))
+    self._noteCreation(
+        JavaScriptFunctionObjectData, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: JavaScriptFunctionObjectData) -> None:
@@ -207,10 +207,11 @@ class JavaScriptFunctionObjectData(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::JavaScriptFunctionObjectData::
     #      JavaScriptFunctionObjectData(const
     #      QV4::Heap::JavaScriptFunctionObjectData &other)
-    self._noteCreation(JavaScriptFunctionObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::JavaScriptFunctionObjectData'),
-    ))
+    self._noteCreation(
+        JavaScriptFunctionObjectData, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1ERKS1_',
+            self._valueOf(other, 'QV4::Heap::JavaScriptFunctionObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

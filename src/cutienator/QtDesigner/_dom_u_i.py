@@ -1975,7 +1975,8 @@ class DomUI(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domui.html#DomUI
     """
     #  DomUI::DomUI()
-    self._noteCreation(DomUI, lambda: Rituals.call('ritual_ZN5DomUIC1Ev'))
+    self._noteCreation(DomUI, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN5DomUIC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

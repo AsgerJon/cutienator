@@ -115,10 +115,9 @@ class QAccessibleBridgePlugin(QObject):
     """
     #  QString QAccessibleBridgePlugin::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QAccessibleBridgePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QAccessibleBridgePlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,10 +216,9 @@ class QAccessibleBridgePlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAccessibleBridgePlugin::QAccessibleBridgePlugin(QObject *parent)
-    self._noteCreation(QAccessibleBridgePlugin, lambda: Rituals.call(
-        'ritual_ZN23QAccessibleBridgePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAccessibleBridgePlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QAccessibleBridgePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

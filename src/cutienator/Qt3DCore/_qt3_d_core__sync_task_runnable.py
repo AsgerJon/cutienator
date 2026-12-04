@@ -405,10 +405,10 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
     #      QAbstractAspectJobManager::JobFunction func, void *arg, QAtomicInt
     #      *atomicCount)
     arg = self._memoryOf(arg, None, True)
-    self._noteCreation(SyncTaskRunnable, lambda: Rituals.call(
+    self._noteCreation(SyncTaskRunnable, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore16SyncTaskRunnableC1EPFvPvES1_P10QAtomicInt',
-        func, arg[0], self._addressOf(atomicCount),
-    ))
+        func, arg[0], self._addressOf(atomicCount)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

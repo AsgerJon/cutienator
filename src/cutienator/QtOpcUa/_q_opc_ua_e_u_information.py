@@ -323,9 +323,8 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaeuinformation.html#QOpcUaEUInformation
     """
     #  QOpcUaEUInformation::QOpcUaEUInformation()
-    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaEUInformationC1Ev',
-    ))
+    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaEUInformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaEUInformation) -> None:
@@ -346,9 +345,9 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEUInformation::QOpcUaEUInformation(const QOpcUaEUInformation
     #      &a0)
-    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaEUInformationC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaEUInformationC1ERKS_',
+        self._valueOf(rhs)))
 
   @overload(str, int, QOpcUaLocalizedText, QOpcUaLocalizedText)
   def __init__(
@@ -387,12 +386,11 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     #  QOpcUaEUInformation::QOpcUaEUInformation(const QString &namespaceUri,
     #      qint32 unitId, const QOpcUaLocalizedText &displayName, const
     #      QOpcUaLocalizedText &description)
-    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.call(
+    self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN19QOpcUaEUInformationC1ERK7QStringiRK19QOpcUaLocalizedTex'
-        'tS5_',
-        namespaceUri, unitId, self._valueOf(displayName),
-        self._valueOf(description),
-    ))
+        'tS5_', namespaceUri, unitId, self._valueOf(displayName),
+        self._valueOf(description)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

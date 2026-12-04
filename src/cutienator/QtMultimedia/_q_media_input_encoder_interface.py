@@ -132,9 +132,8 @@ class QMediaInputEncoderInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmediainputencoderinterface.html
     """
     #  QMediaInputEncoderInterface::QMediaInputEncoderInterface()
-    self._noteCreation(QMediaInputEncoderInterface, lambda: Rituals.call(
-        'ritual_ZN27QMediaInputEncoderInterfaceC1Ev',
-    ))
+    self._noteCreation(QMediaInputEncoderInterface, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN27QMediaInputEncoderInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -412,9 +412,9 @@ class QSSGRenderReflectionProbe(QSSGRenderNode):
     https://doc.qt.io/qt-6/qssgrenderreflectionprobe.html
     """
     #  QSSGRenderReflectionProbe::QSSGRenderReflectionProbe()
-    self._noteCreation(QSSGRenderReflectionProbe, lambda: Rituals.call(
-        'ritual_ZN25QSSGRenderReflectionProbeC1Ev',
-    ))
+    self._noteCreation(QSSGRenderReflectionProbe, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRenderReflectionProbeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,10 +153,9 @@ class QQuickNativeMenuItem(QObject):
       The text Qt gave back.
     """
     #  QString QQuickNativeMenuItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickNativeMenuItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickNativeMenuItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQuickMenu, QQuickItem)
@@ -196,12 +195,11 @@ class QQuickNativeMenuItem(QObject):
     #  QQuickNativeMenuItem
     #      *QQuickNativeMenuItem::createFromNonNativeItem(QQuickMenu
     #      *parentMenu, QQuickItem *nonNativeItem)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickNativeMenuItem23createFromNonNativeItemEP10QQuick'
-        'MenuP10QQuickItem',
-        CuteMixin._addressOf(parentMenu),
-        CuteMixin._addressOf(nonNativeItem),
-    )
+        'MenuP10QQuickItem', CuteMixin._addressOf(parentMenu),
+        CuteMixin._addressOf(nonNativeItem))
     return QQuickNativeMenuItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,12 +603,11 @@ class QQuickNativeMenuItem(QObject):
     """
     #  QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
     #      QQuickItem *nonNativeItem, Type type)
-    self._noteCreation(QQuickNativeMenuItem, lambda: Rituals.call(
+    self._noteCreation(QQuickNativeMenuItem, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickNativeMenuItemC1EP10QQuickMenuP10QQuickItemNS_4Ty'
-        'peE',
-        self._addressOf(parentMenu), self._addressOf(nonNativeItem),
-        type.value,
-    ))
+        'peE', self._addressOf(parentMenu), self._addressOf(nonNativeItem),
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

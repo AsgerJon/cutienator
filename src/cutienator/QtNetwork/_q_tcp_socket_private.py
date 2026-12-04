@@ -109,9 +109,8 @@ class QTcpSocketPrivate(QAbstractSocketPrivate):
     https://doc.qt.io/qt-6/qtcpsocketprivate.html#QTcpSocketPrivate
     """
     #  QTcpSocketPrivate::QTcpSocketPrivate()
-    self._noteCreation(QTcpSocketPrivate, lambda: Rituals.call(
-        'ritual_ZN17QTcpSocketPrivateC1Ev',
-    ))
+    self._noteCreation(QTcpSocketPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QTcpSocketPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

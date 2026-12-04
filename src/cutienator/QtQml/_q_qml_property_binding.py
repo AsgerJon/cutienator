@@ -129,9 +129,9 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     https://doc.qt.io/qt-6/qqmlpropertybinding.html#jsExpressionOffsetLength
     """
     #  std::size_t QQmlPropertyBinding::jsExpressionOffsetLength()
-    return Rituals.call(
-        'ritual_ZN19QQmlPropertyBinding24jsExpressionOffsetLengthEv',
-    )
+    return Rituals.callFrom(
+        'QtQml',
+        'ritual_ZN19QQmlPropertyBinding24jsExpressionOffsetLengthEv')
 
   @staticmethod
   @overload(
@@ -253,15 +253,14 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     #      QQmlPropertyBinding::createFromScriptString(const QQmlPropertyData
     #      *property, const QQmlScriptString &script, QObject *obj,
     #      QQmlContext *ctxt, QObject *target, QQmlPropertyIndex targetIndex)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyBinding22createFromScriptStringEPK16QQmlPro'
         'pertyDataRK16QQmlScriptStringP7QObjectP11QQmlContextS7_17QQmlPrope'
-        'rtyIndex',
-        CuteMixin._addressOf(property), CuteMixin._valueOf(script),
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
-        CuteMixin._addressOf(target, 'QObject'),
-        CuteMixin._valueOf(targetIndex),
-    )
+        'rtyIndex', CuteMixin._addressOf(property),
+        CuteMixin._valueOf(script), CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._addressOf(ctxt), CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._valueOf(targetIndex))
     from ..QtCore import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -284,11 +283,10 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     """
     #  bool QQmlPropertyBinding::isUndefined(const QUntypedPropertyBinding
     #      &binding)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyBinding11isUndefinedERK23QUntypedPropertyBi'
-        'nding',
-        CuteMixin._valueOf(binding),
-    )
+        'nding', CuteMixin._valueOf(binding))
 
   @staticmethod
   @overload(QPropertyBindingPrivate)
@@ -310,11 +308,10 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     """
     #  bool QQmlPropertyBinding::isUndefined(const QPropertyBindingPrivate
     #      *binding)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyBinding11isUndefinedEPK23QPropertyBindingPr'
-        'ivate',
-        CuteMixin._addressOf(binding),
-    )
+        'ivate', CuteMixin._addressOf(binding))
 
   @staticmethod
   @overload(THIS)
@@ -345,10 +342,9 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     """
     #  QUntypedPropertyBinding
     #      QQmlPropertyBinding::makeUntyped(QQmlPropertyBinding *binding)
-    address = Rituals.call(
-        'ritual_ZN19QQmlPropertyBinding11makeUntypedEPS_',
-        CuteMixin._addressOf(binding),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyBinding11makeUntypedEPS_',
+        CuteMixin._addressOf(binding))
     from ..QtCore import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -372,11 +368,10 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     """
     #  void QQmlPropertyBinding::bindingErrorCallback(QPropertyBindingPrivate
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyBinding20bindingErrorCallbackEP23QPropertyB'
-        'indingPrivate',
-        CuteMixin._addressOf(that),
-    )
+        'indingPrivate', CuteMixin._addressOf(that))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,12 +466,12 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     #  QQmlPropertyBinding::QQmlPropertyBinding(QMetaType metaType, QObject
     #      *target, QQmlPropertyIndex targetIndex, HasBoundFunction
     #      hasBoundFunction)
-    self._noteCreation(QQmlPropertyBinding, lambda: Rituals.call(
+    self._noteCreation(QQmlPropertyBinding, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyBindingC1E9QMetaTypeP7QObject17QQmlProperty'
         'IndexN23QQmlPropertyBindingBase16HasBoundFunctionE',
         self._valueOf(metaType), self._addressOf(target, 'QObject'),
-        self._valueOf(targetIndex), hasBoundFunction.value,
-    ))
+        self._valueOf(targetIndex), hasBoundFunction.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

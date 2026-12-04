@@ -186,11 +186,10 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       """
       #  void QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord &r,
       #      bool g)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtSql',
           'ritual_ZN21QSqlTableModelPrivate11ModifiedRow12setGeneratedER10Q'
-          'SqlRecordb',
-          CuteMixin._addressOf(r), g,
-      )
+          'SqlRecordb', CuteMixin._addressOf(r), g)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,10 +516,10 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       #  QSqlTableModelPrivate::ModifiedRow::ModifiedRow(const
       #      QSqlTableModelPrivate::ModifiedRow &other)
       self._noteCreation(
-          QSqlTableModelPrivate.ModifiedRow, lambda: Rituals.call(
+          QSqlTableModelPrivate.ModifiedRow, lambda: Rituals.callFrom(
+              'QtSql',
               'ritual_ZN21QSqlTableModelPrivate11ModifiedRowC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1067,9 +1066,8 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     https://doc.qt.io/qt-6/qsqltablemodelprivate.html#QSqlTableModelPrivate
     """
     #  QSqlTableModelPrivate::QSqlTableModelPrivate()
-    self._noteCreation(QSqlTableModelPrivate, lambda: Rituals.call(
-        'ritual_ZN21QSqlTableModelPrivateC1Ev',
-    ))
+    self._noteCreation(QSqlTableModelPrivate, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN21QSqlTableModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

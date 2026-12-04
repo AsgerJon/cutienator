@@ -193,10 +193,9 @@ class Param(DocumentModel.Node):
       which stays Python's own.
     """
     #  DocumentModel::Param::Param(const XmlLocation &xmlLocation)
-    self._noteCreation(Param, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel5ParamC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(Param, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel5ParamC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

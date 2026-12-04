@@ -128,9 +128,8 @@ class QPlatformWindowPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformwindowprivate.html#QPlatformWindowPrivate
     """
     #  QPlatformWindowPrivate::QPlatformWindowPrivate()
-    self._noteCreation(QPlatformWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN22QPlatformWindowPrivateC1Ev',
-    ))
+    self._noteCreation(QPlatformWindowPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPlatformWindowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

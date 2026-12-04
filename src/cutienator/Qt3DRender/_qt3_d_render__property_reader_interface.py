@@ -126,9 +126,8 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-propertyreaderinterface.html
     """
     #  Qt3DRender::PropertyReaderInterface::PropertyReaderInterface()
-    self._noteCreation(PropertyReaderInterface, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev',
-    ))
+    self._noteCreation(PropertyReaderInterface, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

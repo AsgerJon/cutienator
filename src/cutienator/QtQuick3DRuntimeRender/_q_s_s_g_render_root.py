@@ -118,7 +118,9 @@ class QSSGRenderRoot(QSSGRenderNode):
     """
     #  QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)
     ref = CuteMixin._memoryOf(ref, ctypes.c_void_p, True)
-    address = Rituals.call('ritual_ZN14QSSGRenderRoot3getEPPS_', ref[0])
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderRoot3getEPPS_',
+        ref[0])
     return QSSGRenderRoot._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,9 +291,8 @@ class QSSGRenderRoot(QSSGRenderNode):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderroot.html#QSSGRenderRoot
     """
     #  QSSGRenderRoot::QSSGRenderRoot()
-    self._noteCreation(QSSGRenderRoot, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderRootC1Ev',
-    ))
+    self._noteCreation(QSSGRenderRoot, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderRootC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -571,9 +571,10 @@ class QPerVertexColorMaterialPrivate(Qt3DRender.QMaterialPrivate):
     """
     #  Qt3DExtras::QPerVertexColorMaterialPrivate::
     #      QPerVertexColorMaterialPrivate()
-    self._noteCreation(QPerVertexColorMaterialPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras30QPerVertexColorMaterialPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QPerVertexColorMaterialPrivate, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras30QPerVertexColorMaterialPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

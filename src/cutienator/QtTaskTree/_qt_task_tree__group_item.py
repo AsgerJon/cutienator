@@ -259,9 +259,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qttasktree-groupitem-groupdata.html#GroupData
       """
       #  QtTaskTree::GroupItem::GroupData::GroupData()
-      self._noteCreation(GroupItem.GroupData, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree9GroupItem9GroupDataC1Ev',
-      ))
+      self._noteCreation(GroupItem.GroupData, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItem9GroupDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GroupItem.GroupData) -> None:
@@ -283,10 +282,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       """
       #  QtTaskTree::GroupItem::GroupData::GroupData(const
       #      QtTaskTree::GroupItem::GroupData &other)
-      self._noteCreation(GroupItem.GroupData, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree9GroupItem9GroupDataC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(GroupItem.GroupData, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItem9GroupDataC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,9 +449,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qttasktree-groupitem-grouphandler.html
       """
       #  QtTaskTree::GroupItem::GroupHandler::GroupHandler()
-      self._noteCreation(GroupItem.GroupHandler, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree9GroupItem12GroupHandlerC1Ev',
-      ))
+      self._noteCreation(GroupItem.GroupHandler, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItem12GroupHandlerC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GroupItem.GroupHandler) -> None:
@@ -475,10 +472,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       """
       #  QtTaskTree::GroupItem::GroupHandler::GroupHandler(const
       #      QtTaskTree::GroupItem::GroupHandler &other)
-      self._noteCreation(GroupItem.GroupHandler, lambda: Rituals.call(
+      self._noteCreation(GroupItem.GroupHandler, lambda: Rituals.callFrom(
+          'QtTaskTree',
           'ritual_ZN10QtTaskTree9GroupItem12GroupHandlerC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,9 +640,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qttasktree-groupitem-taskhandler.html
       """
       #  QtTaskTree::GroupItem::TaskHandler::TaskHandler()
-      self._noteCreation(GroupItem.TaskHandler, lambda: Rituals.call(
-          'ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1Ev',
-      ))
+      self._noteCreation(GroupItem.TaskHandler, lambda: Rituals.callFrom(
+          'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GroupItem.TaskHandler) -> None:
@@ -667,10 +663,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       """
       #  QtTaskTree::GroupItem::TaskHandler::TaskHandler(const
       #      QtTaskTree::GroupItem::TaskHandler &other)
-      self._noteCreation(GroupItem.TaskHandler, lambda: Rituals.call(
+      self._noteCreation(GroupItem.TaskHandler, lambda: Rituals.callFrom(
+          'QtTaskTree',
           'ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,9 +765,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::GroupItem::GroupItem(const GroupItem &other)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9GroupItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(WAIT['QtTaskTree.Iterator'])
   def __init__(self, loop: QtTaskTree.Iterator) -> None:
@@ -790,10 +786,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::GroupItem::GroupItem(const Iterator &loop)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9GroupItemC1ERKNS_8IteratorE',
-        self._valueOf(loop),
-    ))
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKNS_8IteratorE',
+        self._valueOf(loop)))
 
   @overload()
   def __init__(self) -> None:
@@ -805,9 +800,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-groupitem.html#GroupItem
     """
     #  QtTaskTree::GroupItem::GroupItem()
-    self._noteCreation(GroupItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9GroupItemC1Ev',
-    ))
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1Ev'))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -825,9 +819,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QtTaskTree::GroupItem::GroupItem(Type type)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9GroupItemC1ENS0_4TypeE', type.value,
-    ))
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ENS0_4TypeE',
+        type.value))
 
   @overload(GroupData)
   def __init__(self, data: GroupData) -> None:
@@ -846,10 +840,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       QtTaskTree::GroupItem::GroupData, which stays Python's own.
     """
     #  QtTaskTree::GroupItem::GroupItem(const GroupData &data)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9GroupItemC1ERKNS0_9GroupDataE',
-        self._valueOf(data),
-    ))
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKNS0_9GroupDataE',
+        self._valueOf(data)))
 
   @overload(TaskHandler)
   def __init__(self, handler: TaskHandler) -> None:
@@ -868,10 +861,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       QtTaskTree::GroupItem::TaskHandler, which stays Python's own.
     """
     #  QtTaskTree::GroupItem::GroupItem(const TaskHandler &handler)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree',
         'ritual_ZN10QtTaskTree9GroupItemC1ERKNS0_11TaskHandlerE',
-        self._valueOf(handler),
-    ))
+        self._valueOf(handler)))
 
   @overload(WAIT['QtTaskTree.StorageBase'])
   def __init__(self, storage: QtTaskTree.StorageBase) -> None:
@@ -890,10 +883,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::GroupItem::GroupItem(const StorageBase &storage)
-    self._noteCreation(GroupItem, lambda: Rituals.call(
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree',
         'ritual_ZN10QtTaskTree9GroupItemC1ERKNS_11StorageBaseE',
-        self._valueOf(storage),
-    ))
+        self._valueOf(storage)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

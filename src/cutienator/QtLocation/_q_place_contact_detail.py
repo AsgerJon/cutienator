@@ -226,10 +226,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlaceContactDetail &lhs, const
     #      QPlaceContactDetail &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QPlaceContactDetailS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK19QPlaceContactDetailS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -258,10 +257,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPlaceContactDetail &lhs, const
     #      QPlaceContactDetail &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QPlaceContactDetailS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK19QPlaceContactDetailS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -287,9 +285,8 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplacecontactdetail.html#QPlaceContactDetail
     """
     #  QPlaceContactDetail::QPlaceContactDetail()
-    self._noteCreation(QPlaceContactDetail, lambda: Rituals.call(
-        'ritual_ZN19QPlaceContactDetailC1Ev',
-    ))
+    self._noteCreation(QPlaceContactDetail, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QPlaceContactDetailC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContactDetail) -> None:
@@ -310,9 +307,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceContactDetail::QPlaceContactDetail(const QPlaceContactDetail
     #      &other)
-    self._noteCreation(QPlaceContactDetail, lambda: Rituals.call(
-        'ritual_ZN19QPlaceContactDetailC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceContactDetail, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QPlaceContactDetailC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

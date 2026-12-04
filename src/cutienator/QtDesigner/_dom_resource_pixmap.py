@@ -370,9 +370,8 @@ class DomResourcePixmap(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/domresourcepixmap.html#DomResourcePixmap
     """
     #  DomResourcePixmap::DomResourcePixmap()
-    self._noteCreation(DomResourcePixmap, lambda: Rituals.call(
-        'ritual_ZN17DomResourcePixmapC1Ev',
-    ))
+    self._noteCreation(DomResourcePixmap, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17DomResourcePixmapC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

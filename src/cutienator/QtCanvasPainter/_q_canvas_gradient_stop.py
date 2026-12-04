@@ -195,10 +195,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCanvasGradientStop &lhs, const
     #      QCanvasGradientStop &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QCanvasGradientStopS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK19QCanvasGradientStopS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -227,10 +226,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCanvasGradientStop &lhs, const
     #      QCanvasGradientStop &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QCanvasGradientStopS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK19QCanvasGradientStopS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -264,10 +262,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QCanvasGradientStop &stop)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QCanvasGradientStop',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK19QCanvasGradientStop',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -296,10 +293,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradientStop
     #      &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK19QCanvasGradientStop',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK19QCanvasGradientStop',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -327,9 +323,8 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasgradientstop.html#QCanvasGradientStop
     """
     #  QCanvasGradientStop::QCanvasGradientStop()
-    self._noteCreation(QCanvasGradientStop, lambda: Rituals.call(
-        'ritual_ZN19QCanvasGradientStopC1Ev',
-    ))
+    self._noteCreation(QCanvasGradientStop, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasGradientStopC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanvasGradientStop) -> None:
@@ -350,9 +345,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
     #      &other)
-    self._noteCreation(QCanvasGradientStop, lambda: Rituals.call(
-        'ritual_ZN19QCanvasGradientStopC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanvasGradientStop, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasGradientStopC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

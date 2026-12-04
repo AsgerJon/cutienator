@@ -289,9 +289,8 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-batchrootinfo.html#BatchRootInfo
     """
     #  QSGBatchRenderer::BatchRootInfo::BatchRootInfo()
-    self._noteCreation(BatchRootInfo, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer13BatchRootInfoC1Ev',
-    ))
+    self._noteCreation(BatchRootInfo, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer13BatchRootInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BatchRootInfo) -> None:
@@ -313,10 +312,9 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::BatchRootInfo::BatchRootInfo(const
     #      QSGBatchRenderer::BatchRootInfo &other)
-    self._noteCreation(BatchRootInfo, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer13BatchRootInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(BatchRootInfo, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer13BatchRootInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

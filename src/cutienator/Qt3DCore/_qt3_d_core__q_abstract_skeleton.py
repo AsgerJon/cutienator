@@ -119,10 +119,9 @@ class QAbstractSkeleton(Qt3DCore.QNode):
     """
     #  QString Qt3DCore::QAbstractSkeleton::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore17QAbstractSkeleton2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QAbstractSkeleton2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,11 +237,10 @@ class QAbstractSkeleton(Qt3DCore.QNode):
     """
     #  Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(
     #      QAbstractSkeletonPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractSkeleton, lambda: Rituals.call(
+    self._noteCreation(QAbstractSkeleton, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore17QAbstractSkeletonC1ERNS_24QAbstractSkeletonPri'
-        'vateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'vateEPNS_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

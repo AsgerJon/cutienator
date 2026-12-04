@@ -174,11 +174,11 @@ class UIDelegatesManager(CuteMixin, metaclass=MetaCute):
     """
     #  QString QtWebEngineCore::UIDelegatesManager::tr(const char
     #      *sourceText, const char *disambiguation, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN15QtWebEngineCore18UIDelegatesManager2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

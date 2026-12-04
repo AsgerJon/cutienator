@@ -132,9 +132,10 @@ class AbstractDeclarativeInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/abstractdeclarativeinterface.html
     """
     #  AbstractDeclarativeInterface::AbstractDeclarativeInterface()
-    self._noteCreation(AbstractDeclarativeInterface, lambda: Rituals.call(
-        'ritual_ZN28AbstractDeclarativeInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        AbstractDeclarativeInterface, lambda: Rituals.callFrom(
+            'QtDataVisualization',
+            'ritual_ZN28AbstractDeclarativeInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

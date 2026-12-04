@@ -145,10 +145,10 @@ class QQuickColorInputs(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickColorInputs::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickColorInputs2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN17QQuickColorInputs2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,10 +460,10 @@ class QQuickColorInputs(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickColorInputs::QQuickColorInputs(QQuickItem *parent)
-    self._noteCreation(QQuickColorInputs, lambda: Rituals.call(
+    self._noteCreation(QQuickColorInputs, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN17QQuickColorInputsC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

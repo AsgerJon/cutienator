@@ -87,10 +87,10 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeosatelliteinfosourceprivate.html
     """
     #  size_t QGeoSatelliteInfoSourcePrivate::_qt_property_interval_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN30QGeoSatelliteInfoSourcePrivate28_qt_property_interval_o'
-        'ffsetEv',
-    )
+        'ffsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +177,10 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeosatelliteinfosourceprivate.html
     """
     #  QGeoSatelliteInfoSourcePrivate::QGeoSatelliteInfoSourcePrivate()
-    self._noteCreation(QGeoSatelliteInfoSourcePrivate, lambda: Rituals.call(
-        'ritual_ZN30QGeoSatelliteInfoSourcePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGeoSatelliteInfoSourcePrivate, lambda: Rituals.callFrom(
+            'QtPositioning',
+            'ritual_ZN30QGeoSatelliteInfoSourcePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

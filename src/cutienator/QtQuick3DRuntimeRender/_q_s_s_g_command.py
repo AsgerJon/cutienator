@@ -205,9 +205,9 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSSGCommand::QSSGCommand(CommandType inType)
-    self._noteCreation(QSSGCommand, lambda: Rituals.call(
-        'ritual_ZN11QSSGCommandC1E11CommandType', inType.value,
-    ))
+    self._noteCreation(QSSGCommand, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN11QSSGCommandC1E11CommandType',
+        inType.value))
 
   @overload(THIS)
   def __init__(self, other: QSSGCommand) -> None:
@@ -225,9 +225,9 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGCommand::QSSGCommand(const QSSGCommand &other)
-    self._noteCreation(QSSGCommand, lambda: Rituals.call(
-        'ritual_ZN11QSSGCommandC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGCommand, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN11QSSGCommandC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

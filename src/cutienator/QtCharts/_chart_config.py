@@ -79,7 +79,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  ChartConfig *ChartConfig::instance()
-    address = Rituals.call('ritual_ZN11ChartConfig8instanceEv')
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11ChartConfig8instanceEv')
     return ChartConfig._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,9 +143,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/chartconfig.html#ChartConfig
     """
     #  ChartConfig::ChartConfig()
-    self._noteCreation(ChartConfig, lambda: Rituals.call(
-        'ritual_ZN11ChartConfigC1Ev',
-    ))
+    self._noteCreation(ChartConfig, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11ChartConfigC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartConfig) -> None:
@@ -162,9 +162,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  ChartConfig::ChartConfig(const ChartConfig &other)
-    self._noteCreation(ChartConfig, lambda: Rituals.call(
-        'ritual_ZN11ChartConfigC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartConfig, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11ChartConfigC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

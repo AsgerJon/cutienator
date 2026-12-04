@@ -122,10 +122,9 @@ class QAudioBufferSource(QObject):
       The text Qt gave back.
     """
     #  QString QAudioBufferSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QAudioBufferSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QAudioBufferSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,9 +201,8 @@ class QAudioBufferSource(QObject):
     https://doc.qt.io/qt-6/qaudiobuffersource.html#QAudioBufferSource
     """
     #  QAudioBufferSource::QAudioBufferSource()
-    self._noteCreation(QAudioBufferSource, lambda: Rituals.call(
-        'ritual_ZN18QAudioBufferSourceC1Ev',
-    ))
+    self._noteCreation(QAudioBufferSource, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QAudioBufferSourceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

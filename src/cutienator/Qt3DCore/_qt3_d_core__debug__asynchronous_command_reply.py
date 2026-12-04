@@ -135,10 +135,10 @@ class AsynchronousCommandReply(QObject):
     """
     #  QString Qt3DCore::Debug::AsynchronousCommandReply::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug24AsynchronousCommandReply2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,11 +432,10 @@ class AsynchronousCommandReply(QObject):
     #  Qt3DCore::Debug::AsynchronousCommandReply::
     #      AsynchronousCommandReply(const QString &commandName, QObject
     #      *parent)
-    self._noteCreation(AsynchronousCommandReply, lambda: Rituals.call(
+    self._noteCreation(AsynchronousCommandReply, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug24AsynchronousCommandReplyC1ERK7QStringP7Q'
-        'Object',
-        commandName, self._addressOf(parent, 'QObject'),
-    ))
+        'Object', commandName, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

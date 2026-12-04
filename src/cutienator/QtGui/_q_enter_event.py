@@ -297,9 +297,8 @@ class QEnterEvent(QSinglePointEvent):
       Python's own.
     """
     #  QEnterEvent::QEnterEvent(const QEnterEvent &a0)
-    self._noteCreation(QEnterEvent, lambda: Rituals.call(
-        'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QPointF, QPointF, QPointF)
   @overload(QPointF, QPointF, QPointF, QPointingDevice)
@@ -344,12 +343,12 @@ class QEnterEvent(QSinglePointEvent):
     if device is ...:
       from . import QPointingDevice
       device = QPointingDevice.primaryPointingDevice()
-    self._noteCreation(QEnterEvent, lambda: Rituals.call(
+    self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QEnterEventC1ERK7QPointFS2_S2_PK15QPointingDevice',
-        self._valueOf(localPos, 'QPointF'), self._valueOf(scenePos,
-        'QPointF'), self._valueOf(globalPos, 'QPointF'),
-        self._addressOf(device),
-    ))
+        self._valueOf(localPos, 'QPointF'),
+        self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(globalPos, 'QPointF'), self._addressOf(device)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

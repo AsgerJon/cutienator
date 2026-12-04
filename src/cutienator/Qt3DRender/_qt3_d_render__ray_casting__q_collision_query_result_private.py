@@ -216,10 +216,11 @@ class QCollisionQueryResultPrivate(QSharedData):
     """
     #  Qt3DRender::RayCasting::QCollisionQueryResultPrivate::
     #      QCollisionQueryResultPrivate()
-    self._noteCreation(QCollisionQueryResultPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting28QCollisionQueryResultPrivateC1E'
-        'v',
-    ))
+    self._noteCreation(
+        QCollisionQueryResultPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender10RayCasting28QCollisionQueryResultPrivate'
+            'C1E' 'v'))
 
   @overload(THIS)
   def __init__(self, copy: QCollisionQueryResultPrivate) -> None:
@@ -243,11 +244,11 @@ class QCollisionQueryResultPrivate(QSharedData):
     #  Qt3DRender::RayCasting::QCollisionQueryResultPrivate::
     #      QCollisionQueryResultPrivate(const QCollisionQueryResultPrivate
     #      &copy)
-    self._noteCreation(QCollisionQueryResultPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting28QCollisionQueryResultPrivateC1E'
-        'RKS1_',
-        self._valueOf(copy),
-    ))
+    self._noteCreation(
+        QCollisionQueryResultPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender10RayCasting28QCollisionQueryResultPrivate'
+            'C1E' 'RKS1_', self._valueOf(copy)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

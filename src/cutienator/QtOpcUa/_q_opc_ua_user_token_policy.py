@@ -392,9 +392,8 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuausertokenpolicy.html#QOpcUaUserTokenPolicy
     """
     #  QOpcUaUserTokenPolicy::QOpcUaUserTokenPolicy()
-    self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaUserTokenPolicyC1Ev',
-    ))
+    self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN21QOpcUaUserTokenPolicyC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaUserTokenPolicy) -> None:
@@ -415,9 +414,9 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaUserTokenPolicy::QOpcUaUserTokenPolicy(const
     #      QOpcUaUserTokenPolicy &a0)
-    self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaUserTokenPolicyC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN21QOpcUaUserTokenPolicyC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

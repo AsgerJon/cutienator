@@ -283,10 +283,10 @@ class QSSGDefaultMaterialPreparationResult(CuteMixin, metaclass=MetaCute):
     #      QSSGDefaultMaterialPreparationResult(const
     #      QSSGDefaultMaterialPreparationResult &other)
     self._noteCreation(
-        QSSGDefaultMaterialPreparationResult, lambda: Rituals.call(
+        QSSGDefaultMaterialPreparationResult, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN36QSSGDefaultMaterialPreparationResultC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

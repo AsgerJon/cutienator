@@ -127,10 +127,9 @@ class QGraphicsObject(QObject, QGraphicsItem):
       The text Qt gave back.
     """
     #  QString QGraphicsObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGraphicsObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,10 +225,9 @@ class QGraphicsObject(QObject, QGraphicsItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsObject::QGraphicsObject(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsObject, lambda: Rituals.call(
-        'ritual_ZN15QGraphicsObjectC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsObject, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsObjectC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QGraphicsItemPrivate, QGraphicsItem)
   @overload(QGraphicsItemPrivate, NoneType)
@@ -259,11 +257,10 @@ class QGraphicsObject(QObject, QGraphicsItem):
     """
     #  QGraphicsObject::QGraphicsObject(QGraphicsItemPrivate &dd,
     #      QGraphicsItem *parent)
-    self._noteCreation(QGraphicsObject, lambda: Rituals.call(
+    self._noteCreation(QGraphicsObject, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsObjectC1ER20QGraphicsItemPrivateP13QGraphicsIt'
-        'em',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        'em', self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

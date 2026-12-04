@@ -156,12 +156,12 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
     #      QSSGRenderModel *model, quint32 offset)
     ubufData = CuteMixin._memoryOf(ubufData, ctypes.c_char, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGParticleRenderer30updateUniformsForParticleModelER2'
         '1QSSGRhiShaderPipelinePcPK15QSSGRenderModelj',
         CuteMixin._addressOf(shaderPipeline), ubufData[0],
-        CuteMixin._addressOf(model), offset,
-    )
+        CuteMixin._addressOf(model), offset)
 
   @staticmethod
   @overload(
@@ -688,19 +688,18 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderTextureCubeFace cubeFace, QSSGReflectionMapEntry *entry,
     #      bool oit)
     passKey = CuteMixin._memoryOf(passKey, None, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGParticleRenderer20rhiPrepareRenderableER21QSSGRhiSh'
         'aderPipelinePvP14QSSGRhiContextP28QSSGRhiGraphicsPipelineStateR23Q'
         'SSGParticlesRenderableRK19QSSGLayerRenderDataP24QRhiRenderPassDesc'
         'riptoriiP16QSSGRenderCamera25QSSGRenderTextureCubeFaceP22QSSGRefle'
-        'ctionMapEntryb',
-        CuteMixin._addressOf(shaderPipeline), passKey[0],
+        'ctionMapEntryb', CuteMixin._addressOf(shaderPipeline), passKey[0],
         CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(ps),
         CuteMixin._addressOf(renderable), CuteMixin._addressOf(inData),
         CuteMixin._addressOf(renderPassDescriptor), samples, viewCount,
         CuteMixin._addressOf(alteredCamera), cubeFace.value,
-        CuteMixin._addressOf(entry), oit,
-    )
+        CuteMixin._addressOf(entry), oit)
 
   @staticmethod
   @overload(
@@ -755,14 +754,13 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderTextureCubeFace cubeFace, const
     #      QSSGRhiGraphicsPipelineState &state)
     needsSetViewport = ctypes.c_bool()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGParticleRenderer19rhiRenderRenderableEP14QSSGRhiCon'
         'textR23QSSGParticlesRenderablePb25QSSGRenderTextureCubeFaceRK28QSS'
-        'GRhiGraphicsPipelineState',
-        CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(renderable),
-        ctypes.addressof(needsSetViewport), cubeFace.value,
-        CuteMixin._valueOf(state),
-    )
+        'GRhiGraphicsPipelineState', CuteMixin._addressOf(rhiCtx),
+        CuteMixin._addressOf(renderable), ctypes.addressof(needsSetViewport),
+        cubeFace.value, CuteMixin._valueOf(state))
     return needsSetViewport.value
 
   @staticmethod
@@ -820,13 +818,13 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiShaderPipeline &shaderPipeline, QSSGRhiContext *rhiCtx,
     #      QSSGRhiShaderResourceBindingList &bindings, const QSSGRenderModel
     #      *model)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGParticleRenderer24prepareParticlesForModelER21QSSGR'
         'hiShaderPipelineP14QSSGRhiContextR32QSSGRhiShaderResourceBindingLi'
-        'stPK15QSSGRenderModel',
-        CuteMixin._addressOf(shaderPipeline), CuteMixin._addressOf(rhiCtx),
-        CuteMixin._addressOf(bindings), CuteMixin._addressOf(model),
-    )
+        'stPK15QSSGRenderModel', CuteMixin._addressOf(shaderPipeline),
+        CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(bindings),
+        CuteMixin._addressOf(model))
 
   @staticmethod
   @overload(QSSGShaderFeatures)
@@ -857,11 +855,10 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderFeatures QSSGParticleRenderer::particleShaderFeatures(const
     #      QSSGShaderFeatures &features)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGParticleRenderer22particleShaderFeaturesERK18QSSGSh'
-        'aderFeatures',
-        CuteMixin._valueOf(features),
-    )
+        'aderFeatures', CuteMixin._valueOf(features))
     from . import QSSGShaderFeatures
     return QSSGShaderFeatures._cuteOwning(address)
 
@@ -882,9 +879,9 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QSSGParticleRenderer::setShaderCacheEnabled(bool enabled)
-    Rituals.call(
-        'ritual_ZN20QSSGParticleRenderer21setShaderCacheEnabledEb', enabled,
-    )
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN20QSSGParticleRenderer21setShaderCacheEnabledEb', enabled)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -950,9 +947,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgparticlerenderer.html#QSSGParticleRenderer
     """
     #  QSSGParticleRenderer::QSSGParticleRenderer()
-    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.call(
-        'ritual_ZN20QSSGParticleRendererC1Ev',
-    ))
+    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGParticleRendererC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGParticleRenderer) -> None:
@@ -973,9 +969,9 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGParticleRenderer::QSSGParticleRenderer(const QSSGParticleRenderer
     #      &other)
-    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.call(
-        'ritual_ZN20QSSGParticleRendererC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGParticleRendererC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

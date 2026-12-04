@@ -225,10 +225,9 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QueuePage::QueuePage(QRunnable *runnable, int pri)
-    self._noteCreation(QueuePage, lambda: Rituals.call(
-        'ritual_ZN9QueuePageC1EP9QRunnablei',
-        self._addressOf(runnable, 'QRunnable'), pri,
-    ))
+    self._noteCreation(QueuePage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QueuePageC1EP9QRunnablei',
+        self._addressOf(runnable, 'QRunnable'), pri))
 
   @overload(THIS)
   def __init__(self, other: QueuePage) -> None:
@@ -246,9 +245,8 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QueuePage::QueuePage(const QueuePage &other)
-    self._noteCreation(QueuePage, lambda: Rituals.call(
-        'ritual_ZN9QueuePageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QueuePage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QueuePageC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

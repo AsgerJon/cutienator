@@ -119,10 +119,9 @@ class QQuickFontValueType(QFont):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQuickFontValueType::create(const QJSValue &value)
-    address = Rituals.call(
-        'ritual_ZN19QQuickFontValueType6createERK8QJSValue',
-        CuteMixin._valueOf(value),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickFontValueType6createERK8QJSValue',
+        CuteMixin._valueOf(value))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -851,9 +850,8 @@ class QQuickFontValueType(QFont):
     https://doc.qt.io/qt-6/qquickfontvaluetype.html#QQuickFontValueType
     """
     #  QQuickFontValueType::QQuickFontValueType()
-    self._noteCreation(QQuickFontValueType, lambda: Rituals.call(
-        'ritual_ZN19QQuickFontValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuickFontValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickFontValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickFontValueType) -> None:
@@ -874,9 +872,9 @@ class QQuickFontValueType(QFont):
     """
     #  QQuickFontValueType::QQuickFontValueType(const QQuickFontValueType
     #      &other)
-    self._noteCreation(QQuickFontValueType, lambda: Rituals.call(
-        'ritual_ZN19QQuickFontValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickFontValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickFontValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QFont)
   def __init__(self, font: QFont) -> None:
@@ -895,9 +893,9 @@ class QQuickFontValueType(QFont):
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  QQuickFontValueType::QQuickFontValueType(const QFont &font)
-    self._noteCreation(QQuickFontValueType, lambda: Rituals.call(
-        'ritual_ZN19QQuickFontValueTypeC1ERK5QFont', self._valueOf(font),
-    ))
+    self._noteCreation(QQuickFontValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickFontValueTypeC1ERK5QFont',
+        self._valueOf(font)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

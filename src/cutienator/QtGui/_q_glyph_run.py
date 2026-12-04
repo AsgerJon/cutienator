@@ -653,9 +653,8 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#QGlyphRun
     """
     #  QGlyphRun::QGlyphRun()
-    self._noteCreation(QGlyphRun, lambda: Rituals.call(
-        'ritual_ZN9QGlyphRunC1Ev',
-    ))
+    self._noteCreation(QGlyphRun, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QGlyphRunC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGlyphRun) -> None:
@@ -673,9 +672,8 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QGlyphRun::QGlyphRun(const QGlyphRun &other)
-    self._noteCreation(QGlyphRun, lambda: Rituals.call(
-        'ritual_ZN9QGlyphRunC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGlyphRun, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QGlyphRunC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,10 +140,10 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickMessageDialogImpl::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -174,11 +174,10 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickMessageDialogImplAttached
     #      *QQuickMessageDialogImpl::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImpl21qmlAttachedPropertiesEP7QObjec'
-        't',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        't', CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickMessageDialogImplAttached
     return QQuickMessageDialogImplAttached._cuteAt(address)
 
@@ -328,10 +327,10 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMessageDialogImpl::QQuickMessageDialogImpl(QObject *parent)
-    self._noteCreation(QQuickMessageDialogImpl, lambda: Rituals.call(
+    self._noteCreation(QQuickMessageDialogImpl, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImplC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

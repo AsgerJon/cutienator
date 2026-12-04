@@ -202,9 +202,8 @@ class Base(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbinaryjsonprivate-base.html#Base
     """
     #  QBinaryJsonPrivate::Base::Base()
-    self._noteCreation(Base, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate4BaseC1Ev',
-    ))
+    self._noteCreation(Base, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate4BaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Base) -> None:
@@ -222,9 +221,9 @@ class Base(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QBinaryJsonPrivate::Base::Base(const QBinaryJsonPrivate::Base &other)
-    self._noteCreation(Base, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Base, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

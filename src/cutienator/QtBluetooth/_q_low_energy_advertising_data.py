@@ -100,9 +100,9 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlowenergyadvertisingdata.html
     """
     #  quint16 QLowEnergyAdvertisingData::invalidManufacturerId()
-    return Rituals.call(
-        'ritual_ZN25QLowEnergyAdvertisingData21invalidManufacturerIdEv',
-    )
+    return Rituals.callFrom(
+        'QtBluetooth',
+        'ritual_ZN25QLowEnergyAdvertisingData21invalidManufacturerIdEv')
 
   @staticmethod
   @overload(THIS, THIS)
@@ -130,10 +130,9 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLowEnergyAdvertisingData::equals(const QLowEnergyAdvertisingData
     #      &a, const QLowEnergyAdvertisingData &b)
-    return Rituals.call(
-        'ritual_ZN25QLowEnergyAdvertisingData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN25QLowEnergyAdvertisingData6equalsERKS_S1_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,10 +465,9 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLowEnergyAdvertisingData &a, const
     #      QLowEnergyAdvertisingData &b)
-    return Rituals.call(
-        'ritual_ZeqRK25QLowEnergyAdvertisingDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZeqRK25QLowEnergyAdvertisingDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -498,10 +496,9 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLowEnergyAdvertisingData &a, const
     #      QLowEnergyAdvertisingData &b)
-    return Rituals.call(
-        'ritual_ZneRK25QLowEnergyAdvertisingDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZneRK25QLowEnergyAdvertisingDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -527,9 +524,8 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlowenergyadvertisingdata.html
     """
     #  QLowEnergyAdvertisingData::QLowEnergyAdvertisingData()
-    self._noteCreation(QLowEnergyAdvertisingData, lambda: Rituals.call(
-        'ritual_ZN25QLowEnergyAdvertisingDataC1Ev',
-    ))
+    self._noteCreation(QLowEnergyAdvertisingData, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN25QLowEnergyAdvertisingDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyAdvertisingData) -> None:
@@ -550,9 +546,9 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     """
     #  QLowEnergyAdvertisingData::QLowEnergyAdvertisingData(const
     #      QLowEnergyAdvertisingData &other)
-    self._noteCreation(QLowEnergyAdvertisingData, lambda: Rituals.call(
-        'ritual_ZN25QLowEnergyAdvertisingDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLowEnergyAdvertisingData, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN25QLowEnergyAdvertisingDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

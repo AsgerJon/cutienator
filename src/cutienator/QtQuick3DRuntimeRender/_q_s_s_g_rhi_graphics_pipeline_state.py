@@ -342,10 +342,11 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
       #  QSSGRhiGraphicsPipelineState::InputAssemblerState::
       #      InputAssemblerState()
       self._noteCreation(
-          QSSGRhiGraphicsPipelineState.InputAssemblerState, lambda: Rituals.call(
+          QSSGRhiGraphicsPipelineState.InputAssemblerState,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -374,11 +375,11 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
       #      InputAssemblerState(const
       #      QSSGRhiGraphicsPipelineState::InputAssemblerState &other)
       self._noteCreation(
-          QSSGRhiGraphicsPipelineState.InputAssemblerState, lambda: Rituals.call(
+          QSSGRhiGraphicsPipelineState.InputAssemblerState,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,9 +963,10 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhigraphicspipelinestate.html
     """
     #  QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState()
-    self._noteCreation(QSSGRhiGraphicsPipelineState, lambda: Rituals.call(
-        'ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev',
-    ))
+    self._noteCreation(
+        QSSGRhiGraphicsPipelineState, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiGraphicsPipelineState) -> None:
@@ -985,10 +987,11 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState(const
     #      QSSGRhiGraphicsPipelineState &other)
-    self._noteCreation(QSSGRhiGraphicsPipelineState, lambda: Rituals.call(
-        'ritual_ZN28QSSGRhiGraphicsPipelineStateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGRhiGraphicsPipelineState, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGRhiGraphicsPipelineStateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

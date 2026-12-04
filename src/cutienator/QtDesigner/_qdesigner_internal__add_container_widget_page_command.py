@@ -163,11 +163,12 @@ class AddContainerWidgetPageCommand(qdesigner_internal.ContainerWidgetCommand):
     #  qdesigner_internal::AddContainerWidgetPageCommand::
     #      AddContainerWidgetPageCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(AddContainerWidgetPageCommand, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29AddContainerWidgetPageCommandC1EP28'
-        'QDesignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+    self._noteCreation(
+        AddContainerWidgetPageCommand, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29AddContainerWidgetPageCommandC1E'
+            'P28' 'QDesignerFormWindowInterface',
+            self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

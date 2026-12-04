@@ -119,11 +119,10 @@ class QQuickPointerDeviceHandlerPrivate(QQuickPointerHandlerPrivate):
     #  QQuickPointerDeviceHandlerPrivate
     #      *QQuickPointerDeviceHandlerPrivate::get(QQuickPointerDeviceHandler
     #      *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN33QQuickPointerDeviceHandlerPrivate3getEP26QQuickPointerD'
-        'eviceHandler',
-        CuteMixin._addressOf(q),
-    )
+        'eviceHandler', CuteMixin._addressOf(q))
     return QQuickPointerDeviceHandlerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,9 +305,8 @@ class QQuickPointerDeviceHandlerPrivate(QQuickPointerHandlerPrivate):
     """
     #  QQuickPointerDeviceHandlerPrivate::QQuickPointerDeviceHandlerPrivate()
     self._noteCreation(
-        QQuickPointerDeviceHandlerPrivate, lambda: Rituals.call(
-            'ritual_ZN33QQuickPointerDeviceHandlerPrivateC1Ev',
-        ))
+        QQuickPointerDeviceHandlerPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN33QQuickPointerDeviceHandlerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -460,11 +460,10 @@ class PropertySheetTranslatableData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const PropertySheetTranslatableData &lhs, const
     #      PropertySheetTranslatableData &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_29PropertySheetTranslatableDa'
-        'taES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'taES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -494,11 +493,10 @@ class PropertySheetTranslatableData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const PropertySheetTranslatableData &lhs, const
     #      PropertySheetTranslatableData &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_29PropertySheetTranslatableDa'
-        'taES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'taES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -550,11 +548,11 @@ class PropertySheetTranslatableData(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetTranslatableData::
     #      PropertySheetTranslatableData(bool translatable, const QString
     #      &disambiguation, const QString &comment)
-    self._noteCreation(PropertySheetTranslatableData, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1EbRK'
-        '7QStringS3_',
-        translatable, disambiguation, comment,
-    ))
+    self._noteCreation(
+        PropertySheetTranslatableData, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1E'
+            'bRK' '7QStringS3_', translatable, disambiguation, comment))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetTranslatableData) -> None:
@@ -579,11 +577,11 @@ class PropertySheetTranslatableData(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetTranslatableData::
     #      PropertySheetTranslatableData(const
     #      qdesigner_internal::PropertySheetTranslatableData &other)
-    self._noteCreation(PropertySheetTranslatableData, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1ERKS'
-        '0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        PropertySheetTranslatableData, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1E'
+            'RKS' '0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

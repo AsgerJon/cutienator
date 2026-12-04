@@ -215,9 +215,8 @@ class QSpiTextRange(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspitextrange.html#QSpiTextRange
     """
     #  QSpiTextRange::QSpiTextRange()
-    self._noteCreation(QSpiTextRange, lambda: Rituals.call(
-        'ritual_ZN13QSpiTextRangeC1Ev',
-    ))
+    self._noteCreation(QSpiTextRange, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QSpiTextRangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSpiTextRange) -> None:
@@ -235,9 +234,8 @@ class QSpiTextRange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSpiTextRange::QSpiTextRange(const QSpiTextRange &other)
-    self._noteCreation(QSpiTextRange, lambda: Rituals.call(
-        'ritual_ZN13QSpiTextRangeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpiTextRange, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QSpiTextRangeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

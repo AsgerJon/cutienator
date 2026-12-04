@@ -84,9 +84,8 @@ class QSceneImportFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DRender::QSceneImportFactory::keys()
-    address = Rituals.call(
-        'ritual_ZN10Qt3DRender19QSceneImportFactory4keysEv',
-    )
+    address = Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneImportFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -122,11 +121,10 @@ class QSceneImportFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QSceneImporter *Qt3DRender::QSceneImportFactory::create(const QString
     #      &name, const QStringList &args)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QSceneImportFactory6createERK7QStringRK5QLi'
-        'stIS1_E',
-        name, CuteMixin._valueOf(args),
-    )
+        'stIS1_E', name, CuteMixin._valueOf(args))
     return Qt3DRender.QSceneImporter._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,9 +191,8 @@ class QSceneImportFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qsceneimportfactory.html
     """
     #  Qt3DRender::QSceneImportFactory::QSceneImportFactory()
-    self._noteCreation(QSceneImportFactory, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QSceneImportFactoryC1Ev',
-    ))
+    self._noteCreation(QSceneImportFactory, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneImportFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSceneImportFactory) -> None:
@@ -217,10 +214,9 @@ class QSceneImportFactory(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QSceneImportFactory::QSceneImportFactory(const
     #      Qt3DRender::QSceneImportFactory &other)
-    self._noteCreation(QSceneImportFactory, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QSceneImportFactoryC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QSceneImportFactory, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneImportFactoryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

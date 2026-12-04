@@ -132,10 +132,9 @@ class PolarChartLogValueAxisAngular(PolarChartAxisAngular):
     """
     #  QString PolarChartLogValueAxisAngular::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29PolarChartLogValueAxisAngular2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN29PolarChartLogValueAxisAngular2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,11 +252,12 @@ class PolarChartLogValueAxisAngular(PolarChartAxisAngular):
     """
     #  PolarChartLogValueAxisAngular::PolarChartLogValueAxisAngular(
     #      QLogValueAxis *axis, QGraphicsItem *item)
-    self._noteCreation(PolarChartLogValueAxisAngular, lambda: Rituals.call(
-        'ritual_ZN29PolarChartLogValueAxisAngularC1EP13QLogValueAxisP13QGra'
-        'phicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+    self._noteCreation(
+        PolarChartLogValueAxisAngular, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN29PolarChartLogValueAxisAngularC1EP13QLogValueAxisP13Q'
+            'Gra' 'phicsItem', self._addressOf(axis),
+            self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

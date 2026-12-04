@@ -119,10 +119,9 @@ class QStencilTest(Qt3DRender.QRenderState):
     """
     #  QString Qt3DRender::QStencilTest::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender12QStencilTest2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QStencilTest2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,10 +246,10 @@ class QStencilTest(Qt3DRender.QRenderState):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QStencilTest::QStencilTest(Qt3DCore::QNode *parent)
-    self._noteCreation(QStencilTest, lambda: Rituals.call(
+    self._noteCreation(QStencilTest, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender12QStencilTestC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

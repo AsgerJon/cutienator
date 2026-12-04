@@ -147,9 +147,8 @@ class QAbstractStateForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractstateforeign.html#QAbstractStateForeign
     """
     #  QAbstractStateForeign::QAbstractStateForeign()
-    self._noteCreation(QAbstractStateForeign, lambda: Rituals.call(
-        'ritual_ZN21QAbstractStateForeignC1Ev',
-    ))
+    self._noteCreation(QAbstractStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN21QAbstractStateForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractStateForeign) -> None:
@@ -170,9 +169,9 @@ class QAbstractStateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractStateForeign::QAbstractStateForeign(const
     #      QAbstractStateForeign &other)
-    self._noteCreation(QAbstractStateForeign, lambda: Rituals.call(
-        'ritual_ZN21QAbstractStateForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAbstractStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN21QAbstractStateForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

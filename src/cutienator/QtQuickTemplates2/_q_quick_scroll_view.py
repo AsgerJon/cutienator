@@ -137,10 +137,9 @@ class QQuickScrollView(QQuickPane):
       The text Qt gave back.
     """
     #  QString QQuickScrollView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickScrollView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN16QQuickScrollView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,10 +248,9 @@ class QQuickScrollView(QQuickPane):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScrollView::QQuickScrollView(QQuickItem *parent)
-    self._noteCreation(QQuickScrollView, lambda: Rituals.call(
-        'ritual_ZN16QQuickScrollViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickScrollView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN16QQuickScrollViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

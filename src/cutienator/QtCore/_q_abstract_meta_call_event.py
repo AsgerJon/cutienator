@@ -284,10 +284,10 @@ class QAbstractMetaCallEvent(QEvent):
     """
     #  QAbstractMetaCallEvent::QAbstractMetaCallEvent(const QObject *sender,
     #      int signalId, QLatch *latch)
-    self._noteCreation(QAbstractMetaCallEvent, lambda: Rituals.call(
-        'ritual_ZN22QAbstractMetaCallEventC1EPK7QObjectiP6QLatch',
-        self._addressOf(sender, 'QObject'), signalId, self._addressOf(latch),
-    ))
+    self._noteCreation(QAbstractMetaCallEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QAbstractMetaCallEventC1EPK7QObjectiP6QLatch',
+        self._addressOf(sender, 'QObject'), signalId,
+        self._addressOf(latch)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -189,9 +189,8 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgclippingfrustum.html#QSSGClippingFrustum
     """
     #  QSSGClippingFrustum::QSSGClippingFrustum()
-    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.call(
-        'ritual_ZN19QSSGClippingFrustumC1Ev',
-    ))
+    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGClippingFrustumC1Ev'))
 
   @overload(QMatrix4x4, QSSGClipPlane)
   def __init__(
@@ -221,10 +220,10 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGClippingFrustum::QSSGClippingFrustum(const QMatrix4x4
     #      &modelviewprojection, const QSSGClipPlane &nearPlane)
-    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.call(
+    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGClippingFrustumC1ERK10QMatrix4x4RK13QSSGClipPlane',
-        self._valueOf(modelviewprojection), self._valueOf(nearPlane),
-    ))
+        self._valueOf(modelviewprojection), self._valueOf(nearPlane)))
 
   @overload(THIS)
   def __init__(self, other: QSSGClippingFrustum) -> None:
@@ -245,9 +244,9 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGClippingFrustum::QSSGClippingFrustum(const QSSGClippingFrustum
     #      &other)
-    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.call(
-        'ritual_ZN19QSSGClippingFrustumC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGClippingFrustumC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

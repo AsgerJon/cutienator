@@ -153,10 +153,10 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     """
     #  QString QDeclarativeGeoMapCopyrightNotice::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN33QDeclarativeGeoMapCopyrightNotice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,10 +639,10 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     #  QDeclarativeGeoMapCopyrightNotice::
     #      QDeclarativeGeoMapCopyrightNotice(QQuickItem *parent)
     self._noteCreation(
-        QDeclarativeGeoMapCopyrightNotice, lambda: Rituals.call(
+        QDeclarativeGeoMapCopyrightNotice, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN33QDeclarativeGeoMapCopyrightNoticeC1EP10QQuickItem',
-            self._addressOf(parent),
-        ))
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

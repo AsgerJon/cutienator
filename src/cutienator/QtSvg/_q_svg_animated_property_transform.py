@@ -244,10 +244,11 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
       #  QSvgAnimatedPropertyTransform::TransformComponent::
       #      TransformComponent()
       self._noteCreation(
-          QSvgAnimatedPropertyTransform.TransformComponent, lambda: Rituals.call(
+          QSvgAnimatedPropertyTransform.TransformComponent,
+          lambda: Rituals.callFrom(
+              'QtSvg',
               'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -275,11 +276,11 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
       #      TransformComponent(const
       #      QSvgAnimatedPropertyTransform::TransformComponent &other)
       self._noteCreation(
-          QSvgAnimatedPropertyTransform.TransformComponent, lambda: Rituals.call(
+          QSvgAnimatedPropertyTransform.TransformComponent,
+          lambda: Rituals.callFrom(
+              'QtSvg',
               'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,9 +513,10 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     """
     #  QSvgAnimatedPropertyTransform::QSvgAnimatedPropertyTransform(const
     #      QString &name)
-    self._noteCreation(QSvgAnimatedPropertyTransform, lambda: Rituals.call(
-        'ritual_ZN29QSvgAnimatedPropertyTransformC1ERK7QString', name,
-    ))
+    self._noteCreation(
+        QSvgAnimatedPropertyTransform, lambda: Rituals.callFrom(
+            'QtSvg', 'ritual_ZN29QSvgAnimatedPropertyTransformC1ERK7QString',
+            name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

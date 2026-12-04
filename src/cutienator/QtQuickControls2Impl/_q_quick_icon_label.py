@@ -157,10 +157,9 @@ class QQuickIconLabel(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickIconLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickIconLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickIconLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,10 +659,9 @@ class QQuickIconLabel(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickIconLabel::QQuickIconLabel(QQuickItem *parent)
-    self._noteCreation(QQuickIconLabel, lambda: Rituals.call(
-        'ritual_ZN15QQuickIconLabelC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickIconLabel, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickIconLabelC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickIconLabelPrivate, QQuickItem)
   @overload(QQuickIconLabelPrivate, NoneType)
@@ -693,11 +691,10 @@ class QQuickIconLabel(QQuickItem):
     """
     #  QQuickIconLabel::QQuickIconLabel(QQuickIconLabelPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickIconLabel, lambda: Rituals.call(
+    self._noteCreation(QQuickIconLabel, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN15QQuickIconLabelC1ER22QQuickIconLabelPrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

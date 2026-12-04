@@ -150,9 +150,8 @@ class QColorDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcolordialogoptionsforeign.html
     """
     #  QColorDialogOptionsForeign::QColorDialogOptionsForeign()
-    self._noteCreation(QColorDialogOptionsForeign, lambda: Rituals.call(
-        'ritual_ZN26QColorDialogOptionsForeignC1Ev',
-    ))
+    self._noteCreation(QColorDialogOptionsForeign, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN26QColorDialogOptionsForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QColorDialogOptionsForeign) -> None:
@@ -173,9 +172,9 @@ class QColorDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QColorDialogOptionsForeign::QColorDialogOptionsForeign(const
     #      QColorDialogOptionsForeign &other)
-    self._noteCreation(QColorDialogOptionsForeign, lambda: Rituals.call(
-        'ritual_ZN26QColorDialogOptionsForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColorDialogOptionsForeign, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN26QColorDialogOptionsForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

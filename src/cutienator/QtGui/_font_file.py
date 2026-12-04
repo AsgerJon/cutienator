@@ -199,9 +199,8 @@ class FontFile(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/fontfile.html#FontFile
     """
     #  FontFile::FontFile()
-    self._noteCreation(FontFile, lambda: Rituals.call(
-        'ritual_ZN8FontFileC1Ev',
-    ))
+    self._noteCreation(FontFile, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8FontFileC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FontFile) -> None:
@@ -219,9 +218,8 @@ class FontFile(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  FontFile::FontFile(const FontFile &other)
-    self._noteCreation(FontFile, lambda: Rituals.call(
-        'ritual_ZN8FontFileC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(FontFile, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8FontFileC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

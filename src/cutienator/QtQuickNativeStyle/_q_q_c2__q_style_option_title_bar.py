@@ -276,9 +276,8 @@ class QStyleOptionTitleBar(QQC2.QStyleOptionComplex):
     https://doc.qt.io/qt-6/qqc2-qstyleoptiontitlebar.html
     """
     #  QQC2::QStyleOptionTitleBar::QStyleOptionTitleBar()
-    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.call(
-        'ritual_ZN4QQC220QStyleOptionTitleBarC1Ev',
-    ))
+    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionTitleBarC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTitleBar) -> None:
@@ -299,9 +298,9 @@ class QStyleOptionTitleBar(QQC2.QStyleOptionComplex):
     """
     #  QQC2::QStyleOptionTitleBar::QStyleOptionTitleBar(const
     #      QStyleOptionTitleBar &other)
-    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.call(
-        'ritual_ZN4QQC220QStyleOptionTitleBarC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionTitleBarC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -320,9 +319,9 @@ class QStyleOptionTitleBar(QQC2.QStyleOptionComplex):
       Passed on as it is.
     """
     #  QQC2::QStyleOptionTitleBar::QStyleOptionTitleBar(int version)
-    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.call(
-        'ritual_ZN4QQC220QStyleOptionTitleBarC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionTitleBar, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionTitleBarC1Ei',
+        version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

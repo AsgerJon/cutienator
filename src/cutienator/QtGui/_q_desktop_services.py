@@ -86,10 +86,9 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QDesktopServices::openUrl(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN16QDesktopServices7openUrlERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDesktopServices7openUrlERK4QUrl',
+        CuteMixin._valueOf(url))
 
   @staticmethod
   @overload(str, QObject, str)
@@ -123,11 +122,11 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     """
     #  void QDesktopServices::setUrlHandler(const QString &scheme, QObject
     #      *receiver, const char *method)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QDesktopServices13setUrlHandlerERK7QStringP7QObjectPKc',
         scheme, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(method),
-    )
+        CuteMixin._bytesOf(method))
 
   @staticmethod
   @overload(str)
@@ -146,9 +145,9 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDesktopServices::unsetUrlHandler(const QString &scheme)
-    Rituals.call(
-        'ritual_ZN16QDesktopServices15unsetUrlHandlerERK7QString', scheme,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDesktopServices15unsetUrlHandlerERK7QString',
+        scheme)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +212,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesktopservices.html#QDesktopServices
     """
     #  QDesktopServices::QDesktopServices()
-    self._noteCreation(QDesktopServices, lambda: Rituals.call(
-        'ritual_ZN16QDesktopServicesC1Ev',
-    ))
+    self._noteCreation(QDesktopServices, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDesktopServicesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDesktopServices) -> None:
@@ -234,9 +232,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDesktopServices::QDesktopServices(const QDesktopServices &other)
-    self._noteCreation(QDesktopServices, lambda: Rituals.call(
-        'ritual_ZN16QDesktopServicesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDesktopServices, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDesktopServicesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,9 +170,8 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdnsdomainnamerecord.html#QDnsDomainNameRecord
     """
     #  QDnsDomainNameRecord::QDnsDomainNameRecord()
-    self._noteCreation(QDnsDomainNameRecord, lambda: Rituals.call(
-        'ritual_ZN20QDnsDomainNameRecordC1Ev',
-    ))
+    self._noteCreation(QDnsDomainNameRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QDnsDomainNameRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsDomainNameRecord) -> None:
@@ -193,9 +192,9 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsDomainNameRecord::QDnsDomainNameRecord(const QDnsDomainNameRecord
     #      &other)
-    self._noteCreation(QDnsDomainNameRecord, lambda: Rituals.call(
-        'ritual_ZN20QDnsDomainNameRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsDomainNameRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QDnsDomainNameRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,9 +118,8 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgmaterialtype.html#QSGMaterialType
     """
     #  QSGMaterialType::QSGMaterialType()
-    self._noteCreation(QSGMaterialType, lambda: Rituals.call(
-        'ritual_ZN15QSGMaterialTypeC1Ev',
-    ))
+    self._noteCreation(QSGMaterialType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGMaterialType) -> None:
@@ -139,9 +138,9 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGMaterialType::QSGMaterialType(const QSGMaterialType &other)
-    self._noteCreation(QSGMaterialType, lambda: Rituals.call(
-        'ritual_ZN15QSGMaterialTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGMaterialType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

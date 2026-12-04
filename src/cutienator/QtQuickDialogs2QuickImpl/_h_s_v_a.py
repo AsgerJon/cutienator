@@ -187,7 +187,8 @@ class HSVA(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hsva.html#HSVA
     """
     #  HSVA::HSVA()
-    self._noteCreation(HSVA, lambda: Rituals.call('ritual_ZN4HSVAC1Ev'))
+    self._noteCreation(HSVA, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN4HSVAC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: HSVA) -> None:
@@ -204,9 +205,9 @@ class HSVA(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ HSVA, which stays Python's own.
     """
     #  HSVA::HSVA(const HSVA &other)
-    self._noteCreation(HSVA, lambda: Rituals.call(
-        'ritual_ZN4HSVAC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(HSVA, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN4HSVAC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

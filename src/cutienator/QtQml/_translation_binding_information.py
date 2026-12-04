@@ -297,9 +297,9 @@ class TranslationBindingInformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/translationbindinginformation.html
     """
     #  TranslationBindingInformation::TranslationBindingInformation()
-    self._noteCreation(TranslationBindingInformation, lambda: Rituals.call(
-        'ritual_ZN29TranslationBindingInformationC1Ev',
-    ))
+    self._noteCreation(
+        TranslationBindingInformation, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN29TranslationBindingInformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TranslationBindingInformation) -> None:
@@ -320,10 +320,10 @@ class TranslationBindingInformation(CuteMixin, metaclass=MetaCute):
     """
     #  TranslationBindingInformation::TranslationBindingInformation(const
     #      TranslationBindingInformation &other)
-    self._noteCreation(TranslationBindingInformation, lambda: Rituals.call(
-        'ritual_ZN29TranslationBindingInformationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        TranslationBindingInformation, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN29TranslationBindingInformationC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

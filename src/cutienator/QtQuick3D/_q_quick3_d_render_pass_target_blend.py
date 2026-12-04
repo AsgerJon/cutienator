@@ -492,9 +492,9 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3drenderpasstargetblend.html
     """
     #  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend()
-    self._noteCreation(QQuick3DRenderPassTargetBlend, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DRenderPassTargetBlendC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN29QQuick3DRenderPassTargetBlendC1Ev'))
 
   @overload(QRhiGraphicsPipeline.TargetBlend)
   def __init__(self, targetBlend: QRhiGraphicsPipeline.TargetBlend) -> None:
@@ -516,11 +516,11 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend(
     #      QRhiGraphicsPipeline::TargetBlend targetBlend)
-    self._noteCreation(QQuick3DRenderPassTargetBlend, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DRenderPassTargetBlendC1EN20QRhiGraphicsPipeline'
-        '11TargetBlendE',
-        self._valueOf(targetBlend),
-    ))
+    self._noteCreation(
+        QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN29QQuick3DRenderPassTargetBlendC1EN20QRhiGraphicsPipel'
+            'ine' '11TargetBlendE', self._valueOf(targetBlend)))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DRenderPassTargetBlend) -> None:
@@ -541,10 +541,10 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend(const
     #      QQuick3DRenderPassTargetBlend &other)
-    self._noteCreation(QQuick3DRenderPassTargetBlend, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,10 +101,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  bool QResource::registerResource(const QString &rccFilename, const
     #      QString &resourceRoot)
-    return Rituals.call(
-        'ritual_ZN9QResource16registerResourceERK7QStringS2_',
-        rccFilename, resourceRoot,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QResource16registerResourceERK7QStringS2_',
+        rccFilename, resourceRoot)
 
   @staticmethod
   @overload(object)
@@ -133,10 +132,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     #  bool QResource::registerResource(const uchar *rccData, const QString
     #      &resourceRoot)
     rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
-    return Rituals.call(
-        'ritual_ZN9QResource16registerResourceEPKhRK7QString',
-        rccData[0], resourceRoot,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QResource16registerResourceEPKhRK7QString',
+        rccData[0], resourceRoot)
 
   @staticmethod
   @overload(str)
@@ -160,10 +158,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  bool QResource::unregisterResource(const QString &rccFilename, const
     #      QString &resourceRoot)
-    return Rituals.call(
-        'ritual_ZN9QResource18unregisterResourceERK7QStringS2_',
-        rccFilename, resourceRoot,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QResource18unregisterResourceERK7QStringS2_',
+        rccFilename, resourceRoot)
 
   @staticmethod
   @overload(object)
@@ -192,10 +189,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     #  bool QResource::unregisterResource(const uchar *rccData, const QString
     #      &resourceRoot)
     rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
-    return Rituals.call(
-        'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
-        rccData[0], resourceRoot,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
+        rccData[0], resourceRoot)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,10 +477,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     if locale is None:
       from . import QLocale
       locale = QLocale()
-    self._noteCreation(QResource, lambda: Rituals.call(
-        'ritual_ZN9QResourceC1ERK7QStringRK7QLocale',
-        file, self._valueOf(locale),
-    ))
+    self._noteCreation(QResource, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QResourceC1ERK7QStringRK7QLocale', file,
+        self._valueOf(locale)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

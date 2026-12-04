@@ -241,9 +241,8 @@ class QColorSpacePrivate(QSharedData):
       Qt's own words: https://doc.qt.io/qt-6/qcolorspaceprivate-lut.html#LUT
       """
       #  QColorSpacePrivate::LUT::LUT()
-      self._noteCreation(QColorSpacePrivate.LUT, lambda: Rituals.call(
-          'ritual_ZN18QColorSpacePrivate3LUTC1Ev',
-      ))
+      self._noteCreation(QColorSpacePrivate.LUT, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN18QColorSpacePrivate3LUTC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QColorSpacePrivate.LUT) -> None:
@@ -261,9 +260,9 @@ class QColorSpacePrivate(QSharedData):
         stays Python's own.
       """
       #  QColorSpacePrivate::LUT::LUT(const LUT &other)
-      self._noteCreation(QColorSpacePrivate.LUT, lambda: Rituals.call(
-          'ritual_ZN18QColorSpacePrivate3LUTC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QColorSpacePrivate.LUT, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN18QColorSpacePrivate3LUTC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,9 +391,8 @@ class QColorSpacePrivate(QSharedData):
       """
       #  QColorSpacePrivate::TransferElement::TransferElement()
       self._noteCreation(
-          QColorSpacePrivate.TransferElement, lambda: Rituals.call(
-              'ritual_ZN18QColorSpacePrivate15TransferElementC1Ev',
-          ))
+          QColorSpacePrivate.TransferElement, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QColorSpacePrivate15TransferElementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QColorSpacePrivate.TransferElement) -> None:
@@ -417,10 +415,10 @@ class QColorSpacePrivate(QSharedData):
       #  QColorSpacePrivate::TransferElement::TransferElement(const
       #      QColorSpacePrivate::TransferElement &other)
       self._noteCreation(
-          QColorSpacePrivate.TransferElement, lambda: Rituals.call(
+          QColorSpacePrivate.TransferElement, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QColorSpacePrivate15TransferElementC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,10 +469,9 @@ class QColorSpacePrivate(QSharedData):
     """
     #  const QColorSpacePrivate *QColorSpacePrivate::get(const QColorSpace
     #      &colorSpace)
-    address = Rituals.call(
-        'ritual_ZN18QColorSpacePrivate3getERK11QColorSpace',
-        CuteMixin._valueOf(colorSpace),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QColorSpacePrivate3getERK11QColorSpace',
+        CuteMixin._valueOf(colorSpace))
     return QColorSpacePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1095,9 +1092,8 @@ class QColorSpacePrivate(QSharedData):
     https://doc.qt.io/qt-6/qcolorspaceprivate.html#QColorSpacePrivate
     """
     #  QColorSpacePrivate::QColorSpacePrivate()
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
-        'ritual_ZN18QColorSpacePrivateC1Ev',
-    ))
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QColorSpacePrivateC1Ev'))
 
   @overload(QColorSpace.NamedColorSpace)
   def __init__(self, namedColorSpace: QColorSpace.NamedColorSpace) -> None:
@@ -1117,10 +1113,10 @@ class QColorSpacePrivate(QSharedData):
     """
     #  QColorSpacePrivate::QColorSpacePrivate(QColorSpace::NamedColorSpace
     #      namedColorSpace)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1EN11QColorSpace15NamedColorSpaceE',
-        namedColorSpace.value,
-    ))
+        namedColorSpace.value))
 
   @overload(QColorSpace.Primaries, QColorSpace.TransferFunction, float)
   def __init__(
@@ -1153,11 +1149,10 @@ class QColorSpacePrivate(QSharedData):
     #  QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries
     #      primaries, QColorSpace::TransferFunction transferFunction, float
     #      gamma)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1EN11QColorSpace9PrimariesENS0_16Tra'
-        'nsferFunctionEf',
-        primaries.value, transferFunction.value, gamma,
-    ))
+        'nsferFunctionEf', primaries.value, transferFunction.value, gamma))
 
   @overload(QColorSpace.Primaries, QList['quint16'])
   def __init__(
@@ -1187,11 +1182,10 @@ class QColorSpacePrivate(QSharedData):
     """
     #  QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries
     #      primaries, const QList<uint16_t> &transferFunctionTable)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1EN11QColorSpace9PrimariesERK5QListI'
-        'tE',
-        primaries.value, self._valueOf(transferFunctionTable),
-    ))
+        'tE', primaries.value, self._valueOf(transferFunctionTable)))
 
   @overload(QColorSpace.PrimaryPoints, QColorSpace.TransferFunction, float)
   def __init__(
@@ -1225,11 +1219,11 @@ class QColorSpacePrivate(QSharedData):
     #  QColorSpacePrivate::QColorSpacePrivate(const
     #      QColorSpace::PrimaryPoints &primaries,
     #      QColorSpace::TransferFunction transferFunction, float gamma)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsENS'
-        '0_16TransferFunctionEf',
-        self._valueOf(primaries), transferFunction.value, gamma,
-    ))
+        '0_16TransferFunctionEf', self._valueOf(primaries),
+        transferFunction.value, gamma))
 
   @overload(QColorSpace.PrimaryPoints, QList['quint16'])
   def __init__(
@@ -1261,11 +1255,11 @@ class QColorSpacePrivate(QSharedData):
     #  QColorSpacePrivate::QColorSpacePrivate(const
     #      QColorSpace::PrimaryPoints &primaries, const QList<uint16_t>
     #      &transferFunctionTable)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK'
-        '5QListItE',
-        self._valueOf(primaries), self._valueOf(transferFunctionTable),
-    ))
+        '5QListItE', self._valueOf(primaries),
+        self._valueOf(transferFunctionTable)))
 
   @overload(
       QColorSpace.PrimaryPoints, QList['quint16'], QList['quint16'],
@@ -1315,13 +1309,13 @@ class QColorSpacePrivate(QSharedData):
     #      &redTransferFunctionTable, const QList<uint16_t>
     #      &greenTransferFunctionTable, const QList<uint16_t>
     #      &blueRransferFunctionTable)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK'
-        '5QListItES7_S7_',
-        self._valueOf(primaries), self._valueOf(redTransferFunctionTable),
+        '5QListItES7_S7_', self._valueOf(primaries),
+        self._valueOf(redTransferFunctionTable),
         self._valueOf(greenTransferFunctionTable),
-        self._valueOf(blueRransferFunctionTable),
-    ))
+        self._valueOf(blueRransferFunctionTable)))
 
   @overload(QPointF, QColorSpace.TransferFunction, float)
   def __init__(
@@ -1354,11 +1348,11 @@ class QColorSpacePrivate(QSharedData):
     """
     #  QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint,
     #      QColorSpace::TransferFunction transferFunction, float gamma)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QColorSpacePrivateC1E7QPointFN11QColorSpace16TransferFu'
-        'nctionEf',
-        self._valueOf(whitePoint, 'QPointF'), transferFunction.value, gamma,
-    ))
+        'nctionEf', self._valueOf(whitePoint, 'QPointF'),
+        transferFunction.value, gamma))
 
   @overload(QPointF, QList['quint16'])
   def __init__(
@@ -1389,11 +1383,10 @@ class QColorSpacePrivate(QSharedData):
     """
     #  QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint, const
     #      QList<uint16_t> &transferFunctionTable)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
-        'ritual_ZN18QColorSpacePrivateC1E7QPointFRK5QListItE',
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QColorSpacePrivateC1E7QPointFRK5QListItE',
         self._valueOf(whitePoint, 'QPointF'),
-        self._valueOf(transferFunctionTable),
-    ))
+        self._valueOf(transferFunctionTable)))
 
   @overload(THIS)
   def __init__(self, other: QColorSpacePrivate) -> None:
@@ -1414,9 +1407,9 @@ class QColorSpacePrivate(QSharedData):
     """
     #  QColorSpacePrivate::QColorSpacePrivate(const QColorSpacePrivate
     #      &other)
-    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
-        'ritual_ZN18QColorSpacePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QColorSpacePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

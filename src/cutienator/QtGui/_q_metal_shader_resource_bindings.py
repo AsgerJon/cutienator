@@ -191,10 +191,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       """
       #  QMetalShaderResourceBindings::BoundResourceData::BoundResourceData()
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundResourceData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundResourceData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings17BoundResourceDataC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -222,11 +223,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundResourceData(const
       #      QMetalShaderResourceBindings::BoundResourceData &other)
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundResourceData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundResourceData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings17BoundResourceDataC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,10 +407,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #  QMetalShaderResourceBindings::BoundSampledTextureData::
       #      BoundSampledTextureData()
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundSampledTextureData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundSampledTextureData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings23BoundSampledTexture'
-              'DataC1Ev',
-          ))
+              'DataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -438,11 +440,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundSampledTextureData(const
       #      QMetalShaderResourceBindings::BoundSampledTextureData &other)
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundSampledTextureData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundSampledTextureData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings23BoundSampledTexture'
-              'DataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'DataC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,10 +655,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #  QMetalShaderResourceBindings::BoundStorageBufferData::
       #      BoundStorageBufferData()
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundStorageBufferData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundStorageBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings22BoundStorageBufferD'
-              'ataC1Ev',
-          ))
+              'ataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -685,11 +688,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundStorageBufferData(const
       #      QMetalShaderResourceBindings::BoundStorageBufferData &other)
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundStorageBufferData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundStorageBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings22BoundStorageBufferD'
-              'ataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ataC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,10 +901,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #  QMetalShaderResourceBindings::BoundStorageImageData::
       #      BoundStorageImageData()
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundStorageImageData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundStorageImageData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings21BoundStorageImageDa'
-              'taC1Ev',
-          ))
+              'taC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -930,11 +934,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundStorageImageData(const
       #      QMetalShaderResourceBindings::BoundStorageImageData &other)
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundStorageImageData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundStorageImageData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings21BoundStorageImageDa'
-              'taC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'taC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1145,10 +1149,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #  QMetalShaderResourceBindings::BoundUniformBufferData::
       #      BoundUniformBufferData()
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundUniformBufferData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundUniformBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings22BoundUniformBufferD'
-              'ataC1Ev',
-          ))
+              'ataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1177,11 +1182,11 @@ class QMetalShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundUniformBufferData(const
       #      QMetalShaderResourceBindings::BoundUniformBufferData &other)
       self._noteCreation(
-          QMetalShaderResourceBindings.BoundUniformBufferData, lambda: Rituals.call(
+          QMetalShaderResourceBindings.BoundUniformBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN28QMetalShaderResourceBindings22BoundUniformBufferD'
-              'ataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ataC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

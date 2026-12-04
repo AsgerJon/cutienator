@@ -203,9 +203,8 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qeventlooplocker.html#QEventLoopLocker
     """
     #  QEventLoopLocker::QEventLoopLocker()
-    self._noteCreation(QEventLoopLocker, lambda: Rituals.call(
-        'ritual_ZN16QEventLoopLockerC1Ev',
-    ))
+    self._noteCreation(QEventLoopLocker, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QEventLoopLockerC1Ev'))
 
   @overload(QEventLoop)
   @overload(NoneType)
@@ -226,9 +225,9 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QEventLoopLocker::QEventLoopLocker(QEventLoop *loop)
-    self._noteCreation(QEventLoopLocker, lambda: Rituals.call(
-        'ritual_ZN16QEventLoopLockerC1EP10QEventLoop', self._addressOf(loop),
-    ))
+    self._noteCreation(QEventLoopLocker, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QEventLoopLockerC1EP10QEventLoop',
+        self._addressOf(loop)))
 
   @overload(QThread)
   def __init__(self, thread: Optional[QThread]) -> None:
@@ -248,9 +247,9 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QEventLoopLocker::QEventLoopLocker(QThread *thread)
-    self._noteCreation(QEventLoopLocker, lambda: Rituals.call(
-        'ritual_ZN16QEventLoopLockerC1EP7QThread', self._addressOf(thread),
-    ))
+    self._noteCreation(QEventLoopLocker, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QEventLoopLockerC1EP7QThread',
+        self._addressOf(thread)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

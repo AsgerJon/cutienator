@@ -140,10 +140,9 @@ class QQuick3DInstanceList(QQuick3DInstancing):
       The text Qt gave back.
     """
     #  QString QQuick3DInstanceList::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuick3DInstanceList2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN20QQuick3DInstanceList2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuick3DInstanceListEntry)
@@ -177,11 +176,11 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     #  void QQuick3DInstanceList::qmlAppendInstanceListEntry(
     #      QQmlListProperty<QQuick3DInstanceListEntry> *list,
     #      QQuick3DInstanceListEntry *material)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DInstanceList26qmlAppendInstanceListEntryEP16QQm'
-        'lListPropertyI25QQuick3DInstanceListEntryEPS1_',
-        list, CuteMixin._addressOf(material),
-    )
+        'lListPropertyI25QQuick3DInstanceListEntryEPS1_', list,
+        CuteMixin._addressOf(material))
 
   @staticmethod
   @overload(int, int)
@@ -220,11 +219,10 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     #      *QQuick3DInstanceList::qmlInstanceListEntryAt(
     #      QQmlListProperty<QQuick3DInstanceListEntry> *list, qsizetype
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DInstanceList22qmlInstanceListEntryAtEP16QQmlLis'
-        'tPropertyI25QQuick3DInstanceListEntryEx',
-        list, index,
-    )
+        'tPropertyI25QQuick3DInstanceListEntryEx', list, index)
     from . import QQuick3DInstanceListEntry
     return QQuick3DInstanceListEntry._cuteAt(address)
 
@@ -249,11 +247,10 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     """
     #  qsizetype QQuick3DInstanceList::qmlInstanceListEntriesCount(
     #      QQmlListProperty<QQuick3DInstanceListEntry> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DInstanceList27qmlInstanceListEntriesCountEP16QQ'
-        'mlListPropertyI25QQuick3DInstanceListEntryE',
-        list,
-    )
+        'mlListPropertyI25QQuick3DInstanceListEntryE', list)
 
   @staticmethod
   @overload(int)
@@ -276,11 +273,10 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     """
     #  void QQuick3DInstanceList::qmlClearInstanceListEntries(
     #      QQmlListProperty<QQuick3DInstanceListEntry> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DInstanceList27qmlClearInstanceListEntriesEP16QQ'
-        'mlListPropertyI25QQuick3DInstanceListEntryE',
-        list,
-    )
+        'mlListPropertyI25QQuick3DInstanceListEntryE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,10 +469,9 @@ class QQuick3DInstanceList(QQuick3DInstancing):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DInstanceList::QQuick3DInstanceList(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DInstanceList, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DInstanceListC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DInstanceList, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN20QQuick3DInstanceListC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

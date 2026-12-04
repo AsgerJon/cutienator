@@ -132,9 +132,8 @@ class QQmlProtobufInt32Foreign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprotobufint32foreign.html
     """
     #  QQmlProtobufInt32Foreign::QQmlProtobufInt32Foreign()
-    self._noteCreation(QQmlProtobufInt32Foreign, lambda: Rituals.call(
-        'ritual_ZN24QQmlProtobufInt32ForeignC1Ev',
-    ))
+    self._noteCreation(QQmlProtobufInt32Foreign, lambda: Rituals.callFrom(
+        'QtProtobufQuick', 'ritual_ZN24QQmlProtobufInt32ForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlProtobufInt32Foreign) -> None:
@@ -155,9 +154,9 @@ class QQmlProtobufInt32Foreign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProtobufInt32Foreign::QQmlProtobufInt32Foreign(const
     #      QQmlProtobufInt32Foreign &other)
-    self._noteCreation(QQmlProtobufInt32Foreign, lambda: Rituals.call(
-        'ritual_ZN24QQmlProtobufInt32ForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlProtobufInt32Foreign, lambda: Rituals.callFrom(
+        'QtProtobufQuick', 'ritual_ZN24QQmlProtobufInt32ForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -505,11 +505,11 @@ class QHttpServerRequestPrivate(QSharedData):
     #  QHttpServerRequestPrivate::QHttpServerRequestPrivate(const
     #      QHostAddress &remoteAddress, quint16 remotePort, const
     #      QHostAddress &localAddress, quint16 localPort)
-    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN25QHttpServerRequestPrivateC1ERK12QHostAddresstS2_t',
         self._valueOf(remoteAddress), remotePort,
-        self._valueOf(localAddress), localPort,
-    ))
+        self._valueOf(localAddress), localPort))
 
   @overload(QHostAddress, int, QHostAddress, int, QSslConfiguration)
   def __init__(
@@ -555,13 +555,12 @@ class QHttpServerRequestPrivate(QSharedData):
     #      QHostAddress &remoteAddress, quint16 remotePort, const
     #      QHostAddress &localAddress, quint16 localPort, const
     #      QSslConfiguration &sslConfiguration)
-    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN25QHttpServerRequestPrivateC1ERK12QHostAddresstS2_tRK17QS'
-        'slConfiguration',
-        self._valueOf(remoteAddress), remotePort,
+        'slConfiguration', self._valueOf(remoteAddress), remotePort,
         self._valueOf(localAddress), localPort,
-        self._valueOf(sslConfiguration),
-    ))
+        self._valueOf(sslConfiguration)))
 
   @overload()
   def __init__(self) -> None:
@@ -574,9 +573,8 @@ class QHttpServerRequestPrivate(QSharedData):
     https://doc.qt.io/qt-6/qhttpserverrequestprivate.html
     """
     #  QHttpServerRequestPrivate::QHttpServerRequestPrivate()
-    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN25QHttpServerRequestPrivateC1Ev',
-    ))
+    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN25QHttpServerRequestPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerRequestPrivate) -> None:
@@ -597,9 +595,9 @@ class QHttpServerRequestPrivate(QSharedData):
     """
     #  QHttpServerRequestPrivate::QHttpServerRequestPrivate(const
     #      QHttpServerRequestPrivate &other)
-    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN25QHttpServerRequestPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerRequestPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN25QHttpServerRequestPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,10 +99,9 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGeoLocation::equals(const QGeoLocation &lhs, const QGeoLocation
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZN12QGeoLocation6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN12QGeoLocation6equalsERKS_S1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,10 +331,9 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGeoLocation &lhs, const QGeoLocation &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QGeoLocationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZeqRK12QGeoLocationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -362,10 +360,9 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGeoLocation &lhs, const QGeoLocation &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QGeoLocationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZneRK12QGeoLocationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -389,9 +386,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeolocation.html#QGeoLocation
     """
     #  QGeoLocation::QGeoLocation()
-    self._noteCreation(QGeoLocation, lambda: Rituals.call(
-        'ritual_ZN12QGeoLocationC1Ev',
-    ))
+    self._noteCreation(QGeoLocation, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN12QGeoLocationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoLocation) -> None:
@@ -409,9 +405,9 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoLocation::QGeoLocation(const QGeoLocation &other)
-    self._noteCreation(QGeoLocation, lambda: Rituals.call(
-        'ritual_ZN12QGeoLocationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoLocation, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN12QGeoLocationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

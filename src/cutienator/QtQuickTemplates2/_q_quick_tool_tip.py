@@ -146,10 +146,9 @@ class QQuickToolTip(QQuickPopup):
       The text Qt gave back.
     """
     #  QString QQuickToolTip::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickToolTip2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickToolTip2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -180,10 +179,10 @@ class QQuickToolTip(QQuickPopup):
     """
     #  QQuickToolTipAttached *QQuickToolTip::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN13QQuickToolTip21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickToolTipAttached
     return QQuickToolTipAttached._cuteAt(address)
 
@@ -402,9 +401,9 @@ class QQuickToolTip(QQuickPopup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickToolTip::QQuickToolTip(QQuickItem *parent)
-    self._noteCreation(QQuickToolTip, lambda: Rituals.call(
-        'ritual_ZN13QQuickToolTipC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickToolTip, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickToolTipC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

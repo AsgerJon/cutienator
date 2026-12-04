@@ -92,7 +92,7 @@ class Encode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-encode.html#undefined
     """
     #  ReturnedValue QV4::Encode::undefined()
-    return Rituals.call('ritual_ZN3QV46Encode9undefinedEv')
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV46Encode9undefinedEv')
 
   @staticmethod
   def null() -> int:
@@ -102,7 +102,7 @@ class Encode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-encode.html#null
     """
     #  ReturnedValue QV4::Encode::null()
-    return Rituals.call('ritual_ZN3QV46Encode4nullEv')
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV46Encode4nullEv')
 
   @staticmethod
   @overload(float)
@@ -119,7 +119,8 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  ReturnedValue QV4::Encode::smallestNumber(double d)
-    return Rituals.call('ritual_ZN3QV46Encode14smallestNumberEd', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46Encode14smallestNumberEd', d)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,9 +219,8 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QV4::Encode::Encode(bool b)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1Eb', b,
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1Eb', b))
 
   @overload(float)
   def __init__(self, d: float) -> None:
@@ -237,9 +237,8 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QV4::Encode::Encode(double d)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1Ed', d,
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1Ed', d))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -256,9 +255,8 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QV4::Encode::Encode(int i)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1Ei', i,
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1Ei', i))
 
   @overload(WAIT['QV4.StaticValue'])
   def __init__(self, v: QV4.StaticValue) -> None:
@@ -276,9 +274,9 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::Encode::Encode(StaticValue v)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1ENS_11StaticValueE', self._valueOf(v),
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1ENS_11StaticValueE',
+        self._valueOf(v)))
 
   @overload(NoneType)
   def __init__(self, o: Optional[QV4.StaticValue]) -> None:
@@ -296,9 +294,9 @@ class Encode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::Encode::Encode(StaticValue *o)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1EPNS_11StaticValueE', self._addressOf(o),
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1EPNS_11StaticValueE',
+        self._addressOf(o)))
 
   @overload(THIS)
   def __init__(self, other: Encode) -> None:
@@ -316,9 +314,8 @@ class Encode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::Encode::Encode(const QV4::Encode &other)
-    self._noteCreation(Encode, lambda: Rituals.call(
-        'ritual_ZN3QV46EncodeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Encode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46EncodeC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,10 +142,9 @@ class QQuickStateOperation(QObject):
       The text Qt gave back.
     """
     #  QString QQuickStateOperation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickStateOperation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickStateOperation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,10 +280,9 @@ class QQuickStateOperation(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStateOperation::QQuickStateOperation(QObject *parent)
-    self._noteCreation(QQuickStateOperation, lambda: Rituals.call(
-        'ritual_ZN20QQuickStateOperationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickStateOperation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickStateOperationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -315,11 +313,11 @@ class QQuickStateOperation(QObject):
     """
     #  QQuickStateOperation::QQuickStateOperation(QObjectPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QQuickStateOperation, lambda: Rituals.call(
+    self._noteCreation(QQuickStateOperation, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickStateOperationC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(dd, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

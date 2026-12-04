@@ -549,10 +549,10 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       QAccessible.Role.Client.
     """
     #  QAccessibleWidget::QAccessibleWidget(QWidget *o, QAccessible::Role r)
-    self._noteCreation(QAccessibleWidget, lambda: Rituals.call(
+    self._noteCreation(QAccessibleWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QAccessibleWidgetC1EP7QWidgetN11QAccessible4RoleE',
-        self._addressOf(o), r.value,
-    ))
+        self._addressOf(o), r.value))
 
   @overload(QWidget, QAccessible.Role, str)
   @overload(NoneType, QAccessible.Role, str)
@@ -585,11 +585,10 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     """
     #  QAccessibleWidget::QAccessibleWidget(QWidget *o, QAccessible::Role r,
     #      const QString &name)
-    self._noteCreation(QAccessibleWidget, lambda: Rituals.call(
+    self._noteCreation(QAccessibleWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QAccessibleWidgetC1EP7QWidgetN11QAccessible4RoleERK7QSt'
-        'ring',
-        self._addressOf(o), r.value, name,
-    ))
+        'ring', self._addressOf(o), r.value, name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

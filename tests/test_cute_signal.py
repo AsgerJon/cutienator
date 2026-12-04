@@ -454,11 +454,11 @@ class TestCuteSignal(BaseTest):
     counter.changed.emit(5)
     self.assertEqual(self.seen, [(5,)])
     from cutienator.QtCore import QMetaObject
-    real = Rituals.call
+    real = Rituals.callFrom
 
-    def refusing(name: str, *args: Any) -> Any:
+    def refusing(partName: str, name: str, *args: Any) -> Any:
       if name != 'ritual_cute_connect_slot':
-        return real(name, *args)
+        return real(partName, name, *args)
       #  An empty connection, as Qt gives back when it refuses; its new
       #  cute side owns it.
       empty = QMetaObject.Connection()
@@ -466,7 +466,7 @@ class TestCuteSignal(BaseTest):
       empty.uglySide.disown()
       return address
 
-    with mock.patch.object(Rituals, 'call', refusing):
+    with mock.patch.object(Rituals, 'callFrom', refusing):
       with self.assertRaises(RuntimeError):
         counter.changed.connect(self._note)
 
@@ -540,14 +540,14 @@ class TestCuteSignal(BaseTest):
     louder.shouted.connect(self._note)
     louder.shouted.emit('hey')
     self.assertEqual(self.seen, [('hey',)])
-    real = Rituals.call
+    real = Rituals.callFrom
 
-    def refusing(name: str, *args: Any) -> Any:
+    def refusing(partName: str, name: str, *args: Any) -> Any:
       if name == 'ritual_cute_set_class_meta':
         return False
-      return real(name, *args)
+      return real(partName, name, *args)
 
-    with mock.patch.object(Rituals, 'call', refusing):
+    with mock.patch.object(Rituals, 'callFrom', refusing):
       with self.assertRaises(RuntimeError):
         self.Counter().objectName()
 

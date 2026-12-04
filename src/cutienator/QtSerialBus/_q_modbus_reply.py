@@ -139,10 +139,9 @@ class QModbusReply(QObject):
       The text Qt gave back.
     """
     #  QString QModbusReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QModbusReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN12QModbusReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,10 +444,9 @@ class QModbusReply(QObject):
     """
     #  QModbusReply::QModbusReply(ReplyType type, int serverAddress, QObject
     #      *parent)
-    self._noteCreation(QModbusReply, lambda: Rituals.call(
-        'ritual_ZN12QModbusReplyC1ENS_9ReplyTypeEiP7QObject',
-        type.value, serverAddress, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QModbusReply, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN12QModbusReplyC1ENS_9ReplyTypeEiP7QObject',
+        type.value, serverAddress, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

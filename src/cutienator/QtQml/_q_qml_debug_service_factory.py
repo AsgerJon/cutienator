@@ -120,10 +120,9 @@ class QQmlDebugServiceFactory(QObject):
     """
     #  QString QQmlDebugServiceFactory::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQmlDebugServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlDebugServiceFactory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +212,8 @@ class QQmlDebugServiceFactory(QObject):
     https://doc.qt.io/qt-6/qqmldebugservicefactory.html
     """
     #  QQmlDebugServiceFactory::QQmlDebugServiceFactory()
-    self._noteCreation(QQmlDebugServiceFactory, lambda: Rituals.call(
-        'ritual_ZN23QQmlDebugServiceFactoryC1Ev',
-    ))
+    self._noteCreation(QQmlDebugServiceFactory, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlDebugServiceFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

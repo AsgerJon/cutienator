@@ -134,10 +134,9 @@ class QSignalTransition(QAbstractTransition):
       The text Qt gave back.
     """
     #  QString QSignalTransition::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QSignalTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN17QSignalTransition2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,10 +308,9 @@ class QSignalTransition(QAbstractTransition):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSignalTransition::QSignalTransition(QState *sourceState)
-    self._noteCreation(QSignalTransition, lambda: Rituals.call(
-        'ritual_ZN17QSignalTransitionC1EP6QState',
-        self._addressOf(sourceState),
-    ))
+    self._noteCreation(QSignalTransition, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN17QSignalTransitionC1EP6QState',
+        self._addressOf(sourceState)))
 
   @overload(QObject, str)
   @overload(QObject, NoneType)
@@ -356,11 +354,11 @@ class QSignalTransition(QAbstractTransition):
     """
     #  QSignalTransition::QSignalTransition(const QObject *sender, const char
     #      *signal, QState *sourceState)
-    self._noteCreation(QSignalTransition, lambda: Rituals.call(
+    self._noteCreation(QSignalTransition, lambda: Rituals.callFrom(
+        'QtStateMachine',
         'ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState',
         self._addressOf(sender, 'QObject'), self._bytesOf(signal),
-        self._addressOf(sourceState),
-    ))
+        self._addressOf(sourceState)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

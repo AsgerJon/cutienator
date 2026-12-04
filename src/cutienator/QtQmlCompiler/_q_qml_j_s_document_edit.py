@@ -212,10 +212,9 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlJSDocumentEdit &lhs, const
     #      QQmlJSDocumentEdit &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QQmlJSDocumentEditS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZeqRK18QQmlJSDocumentEditS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -243,10 +242,9 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QQmlJSDocumentEdit &lhs, const
     #      QQmlJSDocumentEdit &rhs)
-    return Rituals.call(
-        'ritual_ZneRK18QQmlJSDocumentEditS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZneRK18QQmlJSDocumentEditS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -272,9 +270,8 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsdocumentedit.html#QQmlJSDocumentEdit
     """
     #  QQmlJSDocumentEdit::QQmlJSDocumentEdit()
-    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSDocumentEditC1Ev',
-    ))
+    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSDocumentEditC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSDocumentEdit) -> None:
@@ -295,9 +292,9 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSDocumentEdit::QQmlJSDocumentEdit(const QQmlJSDocumentEdit
     #      &other)
-    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSDocumentEditC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSDocumentEditC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

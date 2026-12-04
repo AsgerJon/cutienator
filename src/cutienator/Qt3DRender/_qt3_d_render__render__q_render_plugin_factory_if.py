@@ -128,10 +128,10 @@ class QRenderPluginFactoryIf(QObject):
     """
     #  QString Qt3DRender::Render::QRenderPluginFactoryIf::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRenderPluginFactoryIf2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,10 +237,10 @@ class QRenderPluginFactoryIf(QObject):
     """
     #  Qt3DRender::Render::QRenderPluginFactoryIf::
     #      QRenderPluginFactoryIf(QObject *parent)
-    self._noteCreation(QRenderPluginFactoryIf, lambda: Rituals.call(
+    self._noteCreation(QRenderPluginFactoryIf, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRenderPluginFactoryIfC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,10 +150,9 @@ class QPlatformInputContext(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformInputContext::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QPlatformInputContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPointF, QPointF)
@@ -181,12 +180,11 @@ class QPlatformInputContext(QObject):
     """
     #  void QPlatformInputContext::setSelectionOnFocusObject(const QPointF
     #      &anchorPos, const QPointF &cursorPos)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformInputContext25setSelectionOnFocusObjectERK7QPo'
-        'intFS2_',
-        CuteMixin._valueOf(anchorPos, 'QPointF'),
-        CuteMixin._valueOf(cursorPos, 'QPointF'),
-    )
+        'intFS2_', CuteMixin._valueOf(anchorPos, 'QPointF'),
+        CuteMixin._valueOf(cursorPos, 'QPointF'))
 
   @staticmethod
   @overload(Qt.InputMethodQuery, QPointF)
@@ -220,11 +218,11 @@ class QPlatformInputContext(QObject):
     """
     #  QVariant QPlatformInputContext::queryFocusObject(Qt::InputMethodQuery
     #      query, QPointF position)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformInputContext16queryFocusObjectEN2Qt16InputMeth'
-        'odQueryE7QPointF',
-        query.value, CuteMixin._valueOf(position, 'QPointF'),
-    )
+        'odQueryE7QPointF', query.value,
+        CuteMixin._valueOf(position, 'QPointF'))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -243,9 +241,8 @@ class QPlatformInputContext(QObject):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QPlatformInputContext::inputItemRectangle()
-    address = Rituals.call(
-        'ritual_ZN21QPlatformInputContext18inputItemRectangleEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContext18inputItemRectangleEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -264,9 +261,9 @@ class QPlatformInputContext(QObject):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QPlatformInputContext::inputItemClipRectangle()
-    address = Rituals.call(
-        'ritual_ZN21QPlatformInputContext22inputItemClipRectangleEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN21QPlatformInputContext22inputItemClipRectangleEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -285,9 +282,8 @@ class QPlatformInputContext(QObject):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QPlatformInputContext::cursorRectangle()
-    address = Rituals.call(
-        'ritual_ZN21QPlatformInputContext15cursorRectangleEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContext15cursorRectangleEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -306,9 +302,8 @@ class QPlatformInputContext(QObject):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QPlatformInputContext::anchorRectangle()
-    address = Rituals.call(
-        'ritual_ZN21QPlatformInputContext15anchorRectangleEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContext15anchorRectangleEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -327,9 +322,8 @@ class QPlatformInputContext(QObject):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QPlatformInputContext::keyboardRectangle()
-    address = Rituals.call(
-        'ritual_ZN21QPlatformInputContext17keyboardRectangleEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContext17keyboardRectangleEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -695,9 +689,8 @@ class QPlatformInputContext(QObject):
     https://doc.qt.io/qt-6/qplatforminputcontext.html#QPlatformInputContext
     """
     #  QPlatformInputContext::QPlatformInputContext()
-    self._noteCreation(QPlatformInputContext, lambda: Rituals.call(
-        'ritual_ZN21QPlatformInputContextC1Ev',
-    ))
+    self._noteCreation(QPlatformInputContext, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformInputContextC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

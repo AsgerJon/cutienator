@@ -145,11 +145,12 @@ class DemoteFromCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowComman
     #  qdesigner_internal::DemoteFromCustomWidgetCommand::
     #      DemoteFromCustomWidgetCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(DemoteFromCustomWidgetCommand, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29DemoteFromCustomWidgetCommandC1EP28'
-        'QDesignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+    self._noteCreation(
+        DemoteFromCustomWidgetCommand, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29DemoteFromCustomWidgetCommandC1E'
+            'P28' 'QDesignerFormWindowInterface',
+            self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

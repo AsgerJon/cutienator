@@ -307,9 +307,8 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/baritemholder.html#BarItemHolder
     """
     #  BarItemHolder::BarItemHolder()
-    self._noteCreation(BarItemHolder, lambda: Rituals.call(
-        'ritual_ZN13BarItemHolderC1Ev',
-    ))
+    self._noteCreation(BarItemHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13BarItemHolderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BarItemHolder) -> None:
@@ -327,9 +326,8 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  BarItemHolder::BarItemHolder(const BarItemHolder &other)
-    self._noteCreation(BarItemHolder, lambda: Rituals.call(
-        'ritual_ZN13BarItemHolderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BarItemHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13BarItemHolderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

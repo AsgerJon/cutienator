@@ -187,9 +187,8 @@ class AliasToRequiredInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/aliastorequiredinfo.html#AliasToRequiredInfo
     """
     #  AliasToRequiredInfo::AliasToRequiredInfo()
-    self._noteCreation(AliasToRequiredInfo, lambda: Rituals.call(
-        'ritual_ZN19AliasToRequiredInfoC1Ev',
-    ))
+    self._noteCreation(AliasToRequiredInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19AliasToRequiredInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AliasToRequiredInfo) -> None:
@@ -210,9 +209,9 @@ class AliasToRequiredInfo(CuteMixin, metaclass=MetaCute):
     """
     #  AliasToRequiredInfo::AliasToRequiredInfo(const AliasToRequiredInfo
     #      &other)
-    self._noteCreation(AliasToRequiredInfo, lambda: Rituals.call(
-        'ritual_ZN19AliasToRequiredInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(AliasToRequiredInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19AliasToRequiredInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

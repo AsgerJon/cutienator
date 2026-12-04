@@ -274,11 +274,12 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSLookupSignaturesRecorder::QQmlJSLookupSignaturesRecorder(const
     #      QString &currentFilePath, const QQmlJSTypeResolver *typeResolver)
-    self._noteCreation(QQmlJSLookupSignaturesRecorder, lambda: Rituals.call(
-        'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERK7QStringPK18QQmlJSTy'
-        'peResolver',
-        currentFilePath, self._addressOf(typeResolver),
-    ))
+    self._noteCreation(
+        QQmlJSLookupSignaturesRecorder, lambda: Rituals.callFrom(
+            'QtQmlCompiler',
+            'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERK7QStringPK18QQmlJ'
+            'STy' 'peResolver', currentFilePath,
+            self._addressOf(typeResolver)))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSLookupSignaturesRecorder) -> None:
@@ -300,10 +301,11 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSLookupSignaturesRecorder::QQmlJSLookupSignaturesRecorder(const
     #      QQmlJSLookupSignaturesRecorder &other)
-    self._noteCreation(QQmlJSLookupSignaturesRecorder, lambda: Rituals.call(
-        'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlJSLookupSignaturesRecorder, lambda: Rituals.callFrom(
+            'QtQmlCompiler',
+            'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

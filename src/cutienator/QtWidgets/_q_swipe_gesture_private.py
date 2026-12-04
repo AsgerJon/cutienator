@@ -334,9 +334,8 @@ class QSwipeGesturePrivate(QGesturePrivate):
     https://doc.qt.io/qt-6/qswipegestureprivate.html#QSwipeGesturePrivate
     """
     #  QSwipeGesturePrivate::QSwipeGesturePrivate()
-    self._noteCreation(QSwipeGesturePrivate, lambda: Rituals.call(
-        'ritual_ZN20QSwipeGesturePrivateC1Ev',
-    ))
+    self._noteCreation(QSwipeGesturePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QSwipeGesturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

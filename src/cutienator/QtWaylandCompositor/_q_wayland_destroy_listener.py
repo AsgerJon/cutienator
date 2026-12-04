@@ -118,10 +118,10 @@ class QWaylandDestroyListener(QObject):
     """
     #  QString QWaylandDestroyListener::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN23QWaylandDestroyListener2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,10 +215,10 @@ class QWaylandDestroyListener(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandDestroyListener::QWaylandDestroyListener(QObject *parent)
-    self._noteCreation(QWaylandDestroyListener, lambda: Rituals.call(
+    self._noteCreation(QWaylandDestroyListener, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN23QWaylandDestroyListenerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

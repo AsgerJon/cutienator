@@ -124,9 +124,9 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::ElseIfItem::ElseIfItem(const ElseIfItem &other)
-    self._noteCreation(ElseIfItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree10ElseIfItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ElseIfItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree10ElseIfItemC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

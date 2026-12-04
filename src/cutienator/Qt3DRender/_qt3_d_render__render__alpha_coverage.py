@@ -128,9 +128,8 @@ class AlphaCoverage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-alphacoverage.html#AlphaCoverage
     """
     #  Qt3DRender::Render::AlphaCoverage::AlphaCoverage()
-    self._noteCreation(AlphaCoverage, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13AlphaCoverageC1Ev',
-    ))
+    self._noteCreation(AlphaCoverage, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13AlphaCoverageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AlphaCoverage) -> None:
@@ -152,10 +151,9 @@ class AlphaCoverage(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::AlphaCoverage::AlphaCoverage(const
     #      Qt3DRender::Render::AlphaCoverage &other)
-    self._noteCreation(AlphaCoverage, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13AlphaCoverageC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(AlphaCoverage, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13AlphaCoverageC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

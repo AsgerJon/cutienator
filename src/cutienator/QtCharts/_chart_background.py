@@ -249,10 +249,9 @@ class ChartBackground(QGraphicsRectItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  ChartBackground::ChartBackground(QGraphicsItem *parent)
-    self._noteCreation(ChartBackground, lambda: Rituals.call(
-        'ritual_ZN15ChartBackgroundC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(ChartBackground, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15ChartBackgroundC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

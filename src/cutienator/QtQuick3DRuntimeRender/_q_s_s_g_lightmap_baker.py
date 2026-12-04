@@ -233,9 +233,9 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         """
         #  QSSGLightmapBaker::Context::Callbacks::Callbacks()
         self._noteCreation(
-            QSSGLightmapBaker.Context.Callbacks, lambda: Rituals.call(
-                'ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1Ev',
-            ))
+            QSSGLightmapBaker.Context.Callbacks, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
+                'ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QSSGLightmapBaker.Context.Callbacks) -> None:
@@ -258,10 +258,10 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         #  QSSGLightmapBaker::Context::Callbacks::Callbacks(const
         #      QSSGLightmapBaker::Context::Callbacks &other)
         self._noteCreation(
-            QSSGLightmapBaker.Context.Callbacks, lambda: Rituals.call(
+            QSSGLightmapBaker.Context.Callbacks, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
                 'ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,9 +502,9 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         """
         #  QSSGLightmapBaker::Context::Environment::Environment()
         self._noteCreation(
-            QSSGLightmapBaker.Context.Environment, lambda: Rituals.call(
-                'ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1Ev',
-            ))
+            QSSGLightmapBaker.Context.Environment, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
+                'ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -530,10 +530,10 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         #  QSSGLightmapBaker::Context::Environment::Environment(const
         #      QSSGLightmapBaker::Context::Environment &other)
         self._noteCreation(
-            QSSGLightmapBaker.Context.Environment, lambda: Rituals.call(
+            QSSGLightmapBaker.Context.Environment, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
                 'ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -765,9 +765,9 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         """
         #  QSSGLightmapBaker::Context::Settings::Settings()
         self._noteCreation(
-            QSSGLightmapBaker.Context.Settings, lambda: Rituals.call(
-                'ritual_ZN17QSSGLightmapBaker7Context8SettingsC1Ev',
-            ))
+            QSSGLightmapBaker.Context.Settings, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
+                'ritual_ZN17QSSGLightmapBaker7Context8SettingsC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QSSGLightmapBaker.Context.Settings) -> None:
@@ -790,10 +790,10 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
         #  QSSGLightmapBaker::Context::Settings::Settings(const
         #      QSSGLightmapBaker::Context::Settings &other)
         self._noteCreation(
-            QSSGLightmapBaker.Context.Settings, lambda: Rituals.call(
+            QSSGLightmapBaker.Context.Settings, lambda: Rituals.callFrom(
+                'QtQuick3DRuntimeRender',
                 'ritual_ZN17QSSGLightmapBaker7Context8SettingsC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -882,9 +882,9 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssglightmapbaker-context.html#Context
       """
       #  QSSGLightmapBaker::Context::Context()
-      self._noteCreation(QSSGLightmapBaker.Context, lambda: Rituals.call(
-          'ritual_ZN17QSSGLightmapBaker7ContextC1Ev',
-      ))
+      self._noteCreation(QSSGLightmapBaker.Context, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN17QSSGLightmapBaker7ContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGLightmapBaker.Context) -> None:
@@ -905,10 +905,10 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLightmapBaker::Context::Context(const QSSGLightmapBaker::Context
       #      &other)
-      self._noteCreation(QSSGLightmapBaker.Context, lambda: Rituals.call(
+      self._noteCreation(QSSGLightmapBaker.Context, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
           'ritual_ZN17QSSGLightmapBaker7ContextC1ERKS0_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -988,9 +988,9 @@ class QSSGLightmapBaker(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGLightmapBaker::QSSGLightmapBaker(const QSSGLightmapBaker &other)
-    self._noteCreation(QSSGLightmapBaker, lambda: Rituals.call(
-        'ritual_ZN17QSSGLightmapBakerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGLightmapBaker, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLightmapBakerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

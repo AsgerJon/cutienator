@@ -181,9 +181,8 @@ class QSGDistanceFieldOutlineTextMaterial(QSGDistanceFieldStyledTextMaterial):
     #  QSGDistanceFieldOutlineTextMaterial::
     #      QSGDistanceFieldOutlineTextMaterial()
     self._noteCreation(
-        QSGDistanceFieldOutlineTextMaterial, lambda: Rituals.call(
-            'ritual_ZN35QSGDistanceFieldOutlineTextMaterialC1Ev',
-        ))
+        QSGDistanceFieldOutlineTextMaterial, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN35QSGDistanceFieldOutlineTextMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

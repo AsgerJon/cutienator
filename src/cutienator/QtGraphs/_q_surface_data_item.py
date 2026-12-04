@@ -279,9 +279,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsurfacedataitem.html#QSurfaceDataItem
     """
     #  QSurfaceDataItem::QSurfaceDataItem()
-    self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
-        'ritual_ZN16QSurfaceDataItemC1Ev',
-    ))
+    self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Ev'))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -301,9 +300,9 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSurfaceDataItem::QSurfaceDataItem(QVector3D position)
-    self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
-        'ritual_ZN16QSurfaceDataItemC1E9QVector3D', self._valueOf(position),
-    ))
+    self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1E9QVector3D',
+        self._valueOf(position)))
 
   @overload(float, float, float)
   def __init__(self, x: float, y: float, z: float) -> None:
@@ -327,9 +326,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSurfaceDataItem::QSurfaceDataItem(float x, float y, float z)
-    self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
-        'ritual_ZN16QSurfaceDataItemC1Efff', x, y, z,
-    ))
+    self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Efff', x, y, z))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceDataItem) -> None:
@@ -348,9 +346,9 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
-    self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
-        'ritual_ZN16QSurfaceDataItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

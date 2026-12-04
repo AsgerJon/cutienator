@@ -139,10 +139,9 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QString QQuick3DQuaternionUtils::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuick3DQuaternionUtils2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN23QQuick3DQuaternionUtils2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QVector3D, float, QVector3D, float, QVector3D, float)
@@ -195,12 +194,11 @@ class QQuick3DQuaternionUtils(QObject):
     #  QQuaternion QQuick3DQuaternionUtils::fromAxesAndAngles(const QVector3D
     #      &axis1, float angle1, const QVector3D &axis2, float angle2, const
     #      QVector3D &axis3, float angle3)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DQuaternionUtils17fromAxesAndAnglesERK9QVector3D'
-        'fS2_fS2_f',
-        CuteMixin._valueOf(axis1), angle1, CuteMixin._valueOf(axis2), angle2,
-        CuteMixin._valueOf(axis3), angle3,
-    )
+        'fS2_fS2_f', CuteMixin._valueOf(axis1), angle1,
+        CuteMixin._valueOf(axis2), angle2, CuteMixin._valueOf(axis3), angle3)
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -244,11 +242,11 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QQuaternion QQuick3DQuaternionUtils::fromAxesAndAngles(const QVector3D
     #      &axis1, float angle1, const QVector3D &axis2, float angle2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DQuaternionUtils17fromAxesAndAnglesERK9QVector3D'
-        'fS2_f',
-        CuteMixin._valueOf(axis1), angle1, CuteMixin._valueOf(axis2), angle2,
-    )
+        'fS2_f', CuteMixin._valueOf(axis1), angle1,
+        CuteMixin._valueOf(axis2), angle2)
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -290,10 +288,10 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QQuaternion QQuick3DQuaternionUtils::fromAxisAndAngle(float x, float
     #      y, float z, float angle)
-    address = Rituals.call(
-        'ritual_ZN23QQuick3DQuaternionUtils16fromAxisAndAngleEffff',
-        x, y, z, angle,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN23QQuick3DQuaternionUtils16fromAxisAndAngleEffff', x, y, z,
+        angle)
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -325,10 +323,10 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QQuaternion QQuick3DQuaternionUtils::fromAxisAndAngle(const QVector3D
     #      &axis, float angle)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DQuaternionUtils16fromAxisAndAngleERK9QVector3Df',
-        CuteMixin._valueOf(axis), angle,
-    )
+        CuteMixin._valueOf(axis), angle)
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -362,9 +360,9 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QQuaternion QQuick3DQuaternionUtils::fromEulerAngles(float x, float y,
     #      float z)
-    address = Rituals.call(
-        'ritual_ZN23QQuick3DQuaternionUtils15fromEulerAnglesEfff', x, y, z,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN23QQuick3DQuaternionUtils15fromEulerAnglesEfff', x, y, z)
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -393,10 +391,10 @@ class QQuick3DQuaternionUtils(QObject):
     """
     #  QQuaternion QQuick3DQuaternionUtils::fromEulerAngles(const QVector3D
     #      &eulerAngles)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DQuaternionUtils15fromEulerAnglesERK9QVector3D',
-        CuteMixin._valueOf(eulerAngles),
-    )
+        CuteMixin._valueOf(eulerAngles))
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -454,13 +452,13 @@ class QQuick3DQuaternionUtils(QObject):
     if upDirection is None:
       from ..QtGui import QVector3D
       upDirection = QVector3D(0, 1, 0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DQuaternionUtils6lookAtERK9QVector3DS2_S2_S2_',
         CuteMixin._valueOf(sourcePosition),
         CuteMixin._valueOf(targetPosition),
         CuteMixin._valueOf(forwardDirection),
-        CuteMixin._valueOf(upDirection),
-    )
+        CuteMixin._valueOf(upDirection))
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -547,10 +545,9 @@ class QQuick3DQuaternionUtils(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DQuaternionUtils::QQuick3DQuaternionUtils(QObject *parent)
-    self._noteCreation(QQuick3DQuaternionUtils, lambda: Rituals.call(
-        'ritual_ZN23QQuick3DQuaternionUtilsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DQuaternionUtils, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN23QQuick3DQuaternionUtilsC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

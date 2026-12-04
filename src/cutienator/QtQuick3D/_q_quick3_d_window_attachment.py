@@ -168,10 +168,9 @@ class QQuick3DWindowAttachment(QObject):
     """
     #  QString QQuick3DWindowAttachment::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuick3DWindowAttachment2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DWindowAttachment2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,10 +539,9 @@ class QQuick3DWindowAttachment(QObject):
     """
     #  QQuick3DWindowAttachment::QQuick3DWindowAttachment(QQuickWindow
     #      *window)
-    self._noteCreation(QQuick3DWindowAttachment, lambda: Rituals.call(
-        'ritual_ZN24QQuick3DWindowAttachmentC1EP12QQuickWindow',
-        self._addressOf(window),
-    ))
+    self._noteCreation(QQuick3DWindowAttachment, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DWindowAttachmentC1EP12QQuickWindow',
+        self._addressOf(window)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

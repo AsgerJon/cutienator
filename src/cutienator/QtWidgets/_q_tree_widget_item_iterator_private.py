@@ -312,11 +312,12 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItemIteratorPrivate::QTreeWidgetItemIteratorPrivate(
     #      QTreeWidgetItemIterator *q, QTreeModel *model)
-    self._noteCreation(QTreeWidgetItemIteratorPrivate, lambda: Rituals.call(
-        'ritual_ZN30QTreeWidgetItemIteratorPrivateC1EP23QTreeWidgetItemIter'
-        'atorP10QTreeModel',
-        self._addressOf(q), self._addressOf(model),
-    ))
+    self._noteCreation(
+        QTreeWidgetItemIteratorPrivate, lambda: Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN30QTreeWidgetItemIteratorPrivateC1EP23QTreeWidgetItemI'
+            'ter' 'atorP10QTreeModel', self._addressOf(q),
+            self._addressOf(model)))
 
   @overload(THIS)
   def __init__(self, other: QTreeWidgetItemIteratorPrivate) -> None:
@@ -338,10 +339,10 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItemIteratorPrivate::QTreeWidgetItemIteratorPrivate(const
     #      QTreeWidgetItemIteratorPrivate &other)
-    self._noteCreation(QTreeWidgetItemIteratorPrivate, lambda: Rituals.call(
-        'ritual_ZN30QTreeWidgetItemIteratorPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QTreeWidgetItemIteratorPrivate, lambda: Rituals.callFrom(
+            'QtWidgets', 'ritual_ZN30QTreeWidgetItemIteratorPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

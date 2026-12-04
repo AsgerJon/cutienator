@@ -133,10 +133,9 @@ class PieAnimation(ChartAnimation):
       The text Qt gave back.
     """
     #  QString PieAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12PieAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,10 +311,10 @@ class PieAnimation(ChartAnimation):
     """
     #  PieAnimation::PieAnimation(PieChartItem *item, int duration,
     #      QEasingCurve &curve)
-    self._noteCreation(PieAnimation, lambda: Rituals.call(
+    self._noteCreation(PieAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN12PieAnimationC1EP12PieChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve),
-    ))
+        self._addressOf(item), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

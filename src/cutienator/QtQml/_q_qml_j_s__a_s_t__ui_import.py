@@ -430,10 +430,9 @@ class UiImport(QQmlJS.AST.Node):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJS::AST::UiImport::UiImport(QStringView fileName)
-    self._noteCreation(UiImport, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST8UiImportC1E11QStringView',
-        self._addressOf(pool), fileName,
-    ))
+    self._noteCreation(UiImport, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST8UiImportC1E11QStringView',
+        self._addressOf(pool), fileName))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiQualifiedId'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -463,10 +462,9 @@ class UiImport(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::UiImport::UiImport(UiQualifiedId *uri)
-    self._noteCreation(UiImport, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST8UiImportC1EPNS0_13UiQualifiedIdE',
-        self._addressOf(pool), self._addressOf(uri),
-    ))
+    self._noteCreation(UiImport, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST8UiImportC1EPNS0_13UiQualifiedIdE',
+        self._addressOf(pool), self._addressOf(uri)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

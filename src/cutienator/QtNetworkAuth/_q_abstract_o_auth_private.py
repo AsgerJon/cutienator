@@ -117,10 +117,10 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     """
     #  QByteArray QAbstractOAuthPrivate::generateRandomBase64String(quint8
     #      length)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN21QAbstractOAuthPrivate26generateRandomBase64StringEh',
-        length,
-    )
+        length)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -421,12 +421,12 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     #  QAbstractOAuthPrivate::QAbstractOAuthPrivate(const char
     #      *loggingCategory, const QUrl &authorizationUrl, const QString
     #      &clientIdentifier, QNetworkAccessManager *manager)
-    self._noteCreation(QAbstractOAuthPrivate, lambda: Rituals.call(
+    self._noteCreation(QAbstractOAuthPrivate, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN21QAbstractOAuthPrivateC1EPKcRK4QUrlRK7QStringP21QNetwork'
-        'AccessManager',
-        self._bytesOf(loggingCategory), self._valueOf(authorizationUrl),
-        clientIdentifier, self._addressOf(manager),
-    ))
+        'AccessManager', self._bytesOf(loggingCategory),
+        self._valueOf(authorizationUrl), clientIdentifier,
+        self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

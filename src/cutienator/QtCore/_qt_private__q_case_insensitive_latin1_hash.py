@@ -95,10 +95,10 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     """
     #  int QtPrivate::QCaseInsensitiveLatin1Hash::difference(char lhs, char
     #      rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1Hash10differenceEcc',
-        lhs.encode('latin-1'), rhs.encode('latin-1'),
-    )
+        lhs.encode('latin-1'), rhs.encode('latin-1'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,9 +187,8 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qcaseinsensitivelatin1hash.html
     """
     #  QtPrivate::QCaseInsensitiveLatin1Hash::QCaseInsensitiveLatin1Hash()
-    self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1Ev',
-    ))
+    self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCaseInsensitiveLatin1Hash) -> None:
@@ -211,10 +210,9 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QCaseInsensitiveLatin1Hash::QCaseInsensitiveLatin1Hash(
     #      const QtPrivate::QCaseInsensitiveLatin1Hash &other)
-    self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

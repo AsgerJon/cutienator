@@ -24,9 +24,9 @@ _FAKE = 0x7eb00000
 
 class TestCuteQSet(BaseTest):
   """
-  Tests 'QSet' on made-up rituals: 'Rituals.call' and 'callFrom' run
-  every ritual 'ritual_qset_ROLE_TAG' on a list of Python per made-up
-  address, in 'self.sets', keeping one of equal elements as Qt does.
+  Tests 'QSet' on made-up rituals: 'Rituals.callFrom' runs every ritual
+  'ritual_qset_ROLE_TAG' on a list of Python per made-up address, in
+  'self.sets', keeping one of equal elements as Qt does.
   'self.Item' is a made-up value class whose set kind 'self._items'
   completes. The table of kinds is fresh for each test.
   """
@@ -46,11 +46,14 @@ class TestCuteQSet(BaseTest):
       __qt_class__ = 'Item'
       __delete_ritual__ = 'item_drop'
 
+    #  A made-up class of Qt lies in the made-up part 'QtFake', so its
+    #  sets run their rituals from it; worktoy keeps a body from binding
+    #  '__module__'.
+    type.__setattr__(Item, '__module__', 'cutienator.QtFake._item')
     self.Item = Item
     self.sets = dict()  # type: Dict[int, List[Any]]
     for patcher in (
         mock.patch.object(QSet, '__set_kinds__', None),
-        mock.patch.object(Rituals, 'call', self._call),
         mock.patch.object(
             Rituals, 'callFrom',
             lambda partName, name, *args: self._call(name, *args)),

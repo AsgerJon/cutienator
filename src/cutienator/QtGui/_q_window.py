@@ -216,10 +216,9 @@ class QWindow(QObject, QSurface):
       The text Qt gave back.
     """
     #  QString QWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QWindow2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -243,7 +242,7 @@ class QWindow(QObject, QSurface):
       no object.
     """
     #  QWindow *QWindow::fromWinId(WId id)
-    address = Rituals.call('ritual_ZN7QWindow9fromWinIdEy', id)
+    address = Rituals.callFrom('QtGui', 'ritual_ZN7QWindow9fromWinIdEy', id)
     return QWindow._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2147,9 +2146,8 @@ class QWindow(QObject, QSurface):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWindow::QWindow(QScreen *screen)
-    self._noteCreation(QWindow, lambda: Rituals.call(
-        'ritual_ZN7QWindowC1EP7QScreen', self._addressOf(screen),
-    ))
+    self._noteCreation(QWindow, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QWindowC1EP7QScreen', self._addressOf(screen)))
 
   @overload(THIS)
   def __init__(self, parent: Optional[QWindow]) -> None:
@@ -2167,9 +2165,8 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  QWindow::QWindow(QWindow *parent)
-    self._noteCreation(QWindow, lambda: Rituals.call(
-        'ritual_ZN7QWindowC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QWindow, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QWindowC1EPS_', self._addressOf(parent)))
 
   @overload(QWindowPrivate, THIS)
   @overload(QWindowPrivate, NoneType)
@@ -2192,10 +2189,9 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  QWindow::QWindow(QWindowPrivate &dd, QWindow *parent)
-    self._noteCreation(QWindow, lambda: Rituals.call(
-        'ritual_ZN7QWindowC1ER14QWindowPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QWindow, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QWindowC1ER14QWindowPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

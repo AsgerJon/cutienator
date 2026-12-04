@@ -123,10 +123,9 @@ class QQuickRadioDelegate(QQuickItemDelegate):
       The text Qt gave back.
     """
     #  QString QQuickRadioDelegate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickRadioDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN19QQuickRadioDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +247,10 @@ class QQuickRadioDelegate(QQuickItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRadioDelegate::QQuickRadioDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickRadioDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickRadioDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN19QQuickRadioDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

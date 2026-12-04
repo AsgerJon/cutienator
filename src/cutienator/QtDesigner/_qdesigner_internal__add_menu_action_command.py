@@ -135,11 +135,10 @@ class AddMenuActionCommand(qdesigner_internal.MenuActionCommand):
     """
     #  qdesigner_internal::AddMenuActionCommand::AddMenuActionCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(AddMenuActionCommand, lambda: Rituals.call(
+    self._noteCreation(AddMenuActionCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20AddMenuActionCommandC1EP28QDesigner'
-        'FormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'FormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

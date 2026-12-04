@@ -538,9 +538,8 @@ class QHttpSocketEnginePrivate(QAbstractSocketEnginePrivate):
     https://doc.qt.io/qt-6/qhttpsocketengineprivate.html
     """
     #  QHttpSocketEnginePrivate::QHttpSocketEnginePrivate()
-    self._noteCreation(QHttpSocketEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN24QHttpSocketEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QHttpSocketEnginePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QHttpSocketEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,10 +140,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGeoSatelliteInfo::equals(const QGeoSatelliteInfo &lhs, const
     #      QGeoSatelliteInfo &rhs)
-    return Rituals.call(
-        'ritual_ZN17QGeoSatelliteInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN17QGeoSatelliteInfo6equalsERKS_S1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   @staticmethod
   @overload(QDebug, THIS)
@@ -174,10 +173,10 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QGeoSatelliteInfo::debugStreaming(QDebug dbg, const
     #      QGeoSatelliteInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN17QGeoSatelliteInfo14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -214,10 +213,10 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream &stream,
     #      const QGeoSatelliteInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN17QGeoSatelliteInfo13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(info),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(info))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -254,10 +253,10 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream,
     #      QGeoSatelliteInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN17QGeoSatelliteInfo12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(info),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(info))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -503,10 +502,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoSatelliteInfo &lhs, const QGeoSatelliteInfo
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK17QGeoSatelliteInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZeqRK17QGeoSatelliteInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -534,10 +532,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoSatelliteInfo &lhs, const QGeoSatelliteInfo
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK17QGeoSatelliteInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZneRK17QGeoSatelliteInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -570,10 +567,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QGeoSatelliteInfo &info)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK17QGeoSatelliteInfo',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_Zls6QDebugRK17QGeoSatelliteInfo',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -601,10 +597,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoSatelliteInfo
     #      &info)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK17QGeoSatelliteInfo',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK17QGeoSatelliteInfo',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -631,9 +626,8 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeosatelliteinfo.html#QGeoSatelliteInfo
     """
     #  QGeoSatelliteInfo::QGeoSatelliteInfo()
-    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.call(
-        'ritual_ZN17QGeoSatelliteInfoC1Ev',
-    ))
+    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN17QGeoSatelliteInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoSatelliteInfo) -> None:
@@ -653,9 +647,9 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoSatelliteInfo::QGeoSatelliteInfo(const QGeoSatelliteInfo &other)
-    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.call(
-        'ritual_ZN17QGeoSatelliteInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN17QGeoSatelliteInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoSatelliteInfoPrivate)
   def __init__(self, dd: QGeoSatelliteInfoPrivate) -> None:
@@ -675,10 +669,10 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfoPrivate &dd)
-    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.call(
+    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN17QGeoSatelliteInfoC1ER24QGeoSatelliteInfoPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

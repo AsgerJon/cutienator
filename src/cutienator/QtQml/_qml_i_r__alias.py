@@ -161,9 +161,8 @@ class Alias(QV4.CompiledData.Alias):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-alias.html#Alias
     """
     #  QmlIR::Alias::Alias()
-    self._noteCreation(Alias, lambda: Rituals.call(
-        'ritual_ZN5QmlIR5AliasC1Ev',
-    ))
+    self._noteCreation(Alias, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR5AliasC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Alias) -> None:
@@ -181,9 +180,8 @@ class Alias(QV4.CompiledData.Alias):
       Python's own.
     """
     #  QmlIR::Alias::Alias(const QmlIR::Alias &other)
-    self._noteCreation(Alias, lambda: Rituals.call(
-        'ritual_ZN5QmlIR5AliasC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Alias, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR5AliasC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

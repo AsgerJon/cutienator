@@ -410,9 +410,8 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-resultstorebase.html#ResultStoreBase
     """
     #  QtPrivate::ResultStoreBase::ResultStoreBase()
-    self._noteCreation(ResultStoreBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15ResultStoreBaseC1Ev',
-    ))
+    self._noteCreation(ResultStoreBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15ResultStoreBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ResultStoreBase) -> None:
@@ -433,9 +432,9 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ResultStoreBase::ResultStoreBase(const
     #      QtPrivate::ResultStoreBase &other)
-    self._noteCreation(ResultStoreBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15ResultStoreBaseC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ResultStoreBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate15ResultStoreBaseC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

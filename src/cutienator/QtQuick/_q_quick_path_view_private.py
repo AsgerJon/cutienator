@@ -155,9 +155,9 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     """
     #  void QQuickPathViewPrivate::fixOffsetCallback(void *a0)
     d = CuteMixin._memoryOf(d, None, True)
-    Rituals.call(
-        'ritual_ZN21QQuickPathViewPrivate17fixOffsetCallbackEPv', d[0],
-    )
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickPathViewPrivate17fixOffsetCallbackEPv',
+        d[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

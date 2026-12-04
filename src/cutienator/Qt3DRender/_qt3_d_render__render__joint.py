@@ -558,9 +558,8 @@ class Joint(Qt3DRender.Render.BackendNode):
     Qt's own words: https://doc.qt.io/qt-6/qt3drender-render-joint.html#Joint
     """
     #  Qt3DRender::Render::Joint::Joint()
-    self._noteCreation(Joint, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render5JointC1Ev',
-    ))
+    self._noteCreation(Joint, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5JointC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

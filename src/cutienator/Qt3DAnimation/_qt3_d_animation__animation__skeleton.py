@@ -427,9 +427,8 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-skeleton.html#Skeleton
     """
     #  Qt3DAnimation::Animation::Skeleton::Skeleton()
-    self._noteCreation(Skeleton, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation8SkeletonC1Ev',
-    ))
+    self._noteCreation(Skeleton, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8SkeletonC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

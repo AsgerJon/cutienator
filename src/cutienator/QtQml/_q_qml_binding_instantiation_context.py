@@ -343,9 +343,9 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlbindinginstantiationcontext.html
     """
     #  QQmlBindingInstantiationContext::QQmlBindingInstantiationContext()
-    self._noteCreation(QQmlBindingInstantiationContext, lambda: Rituals.call(
-        'ritual_ZN31QQmlBindingInstantiationContextC1Ev',
-    ))
+    self._noteCreation(
+        QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN31QQmlBindingInstantiationContextC1Ev'))
 
   @overload(
       int, WAIT['QV4.CompiledData.Binding'], str, QQmlPropertyCache.ConstPtr,
@@ -390,13 +390,14 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     #      referencingObjectIndex, const QV4::CompiledData::Binding
     #      *instantiatingBinding, const QString &instantiatingPropertyName,
     #      const QQmlPropertyCache::ConstPtr &referencingObjectPropertyCache)
-    self._noteCreation(QQmlBindingInstantiationContext, lambda: Rituals.call(
-        'ritual_ZN31QQmlBindingInstantiationContextC1EiPKN3QV412CompiledDat'
-        'a7BindingERK7QStringRKN17QQmlPropertyCache8ConstPtrE',
-        referencingObjectIndex, self._addressOf(instantiatingBinding),
-        instantiatingPropertyName,
-        self._valueOf(referencingObjectPropertyCache),
-    ))
+    self._noteCreation(
+        QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN31QQmlBindingInstantiationContextC1EiPKN3QV412Compiled'
+            'Dat' 'a7BindingERK7QStringRKN17QQmlPropertyCache8ConstPtrE',
+            referencingObjectIndex, self._addressOf(instantiatingBinding),
+            instantiatingPropertyName,
+            self._valueOf(referencingObjectPropertyCache)))
 
   @overload(THIS)
   def __init__(self, other: QQmlBindingInstantiationContext) -> None:
@@ -418,10 +419,10 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlBindingInstantiationContext::QQmlBindingInstantiationContext(const
     #      QQmlBindingInstantiationContext &other)
-    self._noteCreation(QQmlBindingInstantiationContext, lambda: Rituals.call(
-        'ritual_ZN31QQmlBindingInstantiationContextC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN31QQmlBindingInstantiationContextC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,9 +127,10 @@ class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljstyperesolverdependencies.html
     """
     #  QQmlJSTypeResolverDependencies::QQmlJSTypeResolverDependencies()
-    self._noteCreation(QQmlJSTypeResolverDependencies, lambda: Rituals.call(
-        'ritual_ZN30QQmlJSTypeResolverDependenciesC1Ev',
-    ))
+    self._noteCreation(
+        QQmlJSTypeResolverDependencies, lambda: Rituals.callFrom(
+            'QtQmlCompiler',
+            'ritual_ZN30QQmlJSTypeResolverDependenciesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSTypeResolverDependencies) -> None:
@@ -151,10 +152,11 @@ class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSTypeResolverDependencies::QQmlJSTypeResolverDependencies(const
     #      QQmlJSTypeResolverDependencies &other)
-    self._noteCreation(QQmlJSTypeResolverDependencies, lambda: Rituals.call(
-        'ritual_ZN30QQmlJSTypeResolverDependenciesC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlJSTypeResolverDependencies, lambda: Rituals.callFrom(
+            'QtQmlCompiler',
+            'ritual_ZN30QQmlJSTypeResolverDependenciesC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

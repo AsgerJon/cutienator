@@ -127,10 +127,9 @@ class PercentBarChartItem(AbstractBarChartItem):
       The text Qt gave back.
     """
     #  QString PercentBarChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19PercentBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN19PercentBarChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,11 +226,11 @@ class PercentBarChartItem(AbstractBarChartItem):
     """
     #  PercentBarChartItem::PercentBarChartItem(QAbstractBarSeries *series,
     #      QGraphicsItem *item)
-    self._noteCreation(PercentBarChartItem, lambda: Rituals.call(
+    self._noteCreation(PercentBarChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN19PercentBarChartItemC1EP18QAbstractBarSeriesP13QGraphics'
-        'Item',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        'Item', self._addressOf(series),
+        self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -221,9 +221,8 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     https://doc.qt.io/qt-6/qscatterdataproxyprivate.html
     """
     #  QScatterDataProxyPrivate::QScatterDataProxyPrivate()
-    self._noteCreation(QScatterDataProxyPrivate, lambda: Rituals.call(
-        'ritual_ZN24QScatterDataProxyPrivateC1Ev',
-    ))
+    self._noteCreation(QScatterDataProxyPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN24QScatterDataProxyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

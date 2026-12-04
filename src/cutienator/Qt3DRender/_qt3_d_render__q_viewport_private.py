@@ -220,9 +220,8 @@ class QViewportPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qviewportprivate.html#QViewportPrivate
     """
     #  Qt3DRender::QViewportPrivate::QViewportPrivate()
-    self._noteCreation(QViewportPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender16QViewportPrivateC1Ev',
-    ))
+    self._noteCreation(QViewportPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QViewportPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

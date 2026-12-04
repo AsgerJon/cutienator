@@ -480,9 +480,8 @@ class QQmlInfo(QDebug):
       own.
     """
     #  QQmlInfo::QQmlInfo(const QQmlInfo &a0)
-    self._noteCreation(QQmlInfo, lambda: Rituals.call(
-        'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0)))
 
   @overload(int)
   @overload(NoneType)
@@ -501,9 +500,8 @@ class QQmlInfo(QDebug):
       a number: an int, passed on as it is. None is passed on as no address.
     """
     #  QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)
-    self._noteCreation(QQmlInfo, lambda: Rituals.call(
-        'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0,
-    ))
+    self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

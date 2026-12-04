@@ -208,10 +208,9 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QDBusObjectPath &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK15QDBusObjectPath',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_Zls6QDebugRK15QDBusObjectPath',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -238,9 +237,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusobjectpath.html#QDBusObjectPath
     """
     #  QDBusObjectPath::QDBusObjectPath()
-    self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
-        'ritual_ZN15QDBusObjectPathC1Ev',
-    ))
+    self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1Ev'))
 
   @overload(str)
   @overload(NoneType)
@@ -259,9 +257,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QDBusObjectPath::QDBusObjectPath(const char *path)
-    self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
-        'ritual_ZN15QDBusObjectPathC1EPKc', self._bytesOf(path),
-    ))
+    self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1EPKc', self._bytesOf(path)))
 
   @overload(QLatin1String)
   def __init__(self, path: QLatin1String) -> None:
@@ -281,9 +278,9 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusObjectPath::QDBusObjectPath(QLatin1StringView path)
-    self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
-        'ritual_ZN15QDBusObjectPathC1E13QLatin1String', self._valueOf(path),
-    ))
+    self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1E13QLatin1String',
+        self._valueOf(path)))
 
   @overload(THIS)
   def __init__(self, other: QDBusObjectPath) -> None:
@@ -302,9 +299,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath &other)
-    self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
-        'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

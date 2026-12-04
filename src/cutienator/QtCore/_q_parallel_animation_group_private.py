@@ -257,9 +257,9 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
     https://doc.qt.io/qt-6/qparallelanimationgroupprivate.html
     """
     #  QParallelAnimationGroupPrivate::QParallelAnimationGroupPrivate()
-    self._noteCreation(QParallelAnimationGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN30QParallelAnimationGroupPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QParallelAnimationGroupPrivate, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN30QParallelAnimationGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

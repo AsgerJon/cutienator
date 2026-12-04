@@ -133,10 +133,10 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QNetworkInterface::interfaceIndexFromName(const QString &name)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QNetworkInterface22interfaceIndexFromNameERK7QString',
-        name,
-    )
+        name)
 
   @staticmethod
   @overload(str)
@@ -163,9 +163,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkInterface QNetworkInterface::interfaceFromName(const QString
     #      &name)
-    address = Rituals.call(
-        'ritual_ZN17QNetworkInterface17interfaceFromNameERK7QString', name,
-    )
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QNetworkInterface17interfaceFromNameERK7QString', name)
     return QNetworkInterface._cuteOwning(address)
 
   @staticmethod
@@ -192,9 +192,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QNetworkInterface QNetworkInterface::interfaceFromIndex(int index)
-    address = Rituals.call(
-        'ritual_ZN17QNetworkInterface18interfaceFromIndexEi', index,
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkInterface18interfaceFromIndexEi',
+        index)
     return QNetworkInterface._cuteOwning(address)
 
   @staticmethod
@@ -220,9 +220,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QNetworkInterface::interfaceNameFromIndex(int index)
-    return Rituals.call(
-        'ritual_ZN17QNetworkInterface22interfaceNameFromIndexEi', index,
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QNetworkInterface22interfaceNameFromIndexEi', index)
 
   @staticmethod
   def allInterfaces() -> QList[QNetworkInterface]:
@@ -239,7 +239,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QNetworkInterface> QNetworkInterface::allInterfaces()
-    address = Rituals.call('ritual_ZN17QNetworkInterface13allInterfacesEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkInterface13allInterfacesEv')
     return QList[QNetworkInterface]._cuteOwning(address)
 
   @staticmethod
@@ -257,7 +258,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QHostAddress> QNetworkInterface::allAddresses()
-    address = Rituals.call('ritual_ZN17QNetworkInterface12allAddressesEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkInterface12allAddressesEv')
     from . import QHostAddress
     return QList[QHostAddress]._cuteOwning(address)
 
@@ -462,9 +464,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkinterface.html#QNetworkInterface
     """
     #  QNetworkInterface::QNetworkInterface()
-    self._noteCreation(QNetworkInterface, lambda: Rituals.call(
-        'ritual_ZN17QNetworkInterfaceC1Ev',
-    ))
+    self._noteCreation(QNetworkInterface, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkInterfaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkInterface) -> None:
@@ -484,9 +485,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNetworkInterface::QNetworkInterface(const QNetworkInterface &other)
-    self._noteCreation(QNetworkInterface, lambda: Rituals.call(
-        'ritual_ZN17QNetworkInterfaceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkInterface, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkInterfaceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

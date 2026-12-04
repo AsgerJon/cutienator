@@ -205,9 +205,8 @@ class QGles2Texture(QRhiTexture):
       https://doc.qt.io/qt-6/qgles2texture-usagestate.html#UsageState
       """
       #  QGles2Texture::UsageState::UsageState()
-      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.call(
-          'ritual_ZN13QGles2Texture10UsageStateC1Ev',
-      ))
+      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QGles2Texture10UsageStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2Texture.UsageState) -> None:
@@ -228,10 +227,9 @@ class QGles2Texture(QRhiTexture):
       """
       #  QGles2Texture::UsageState::UsageState(const
       #      QGles2Texture::UsageState &other)
-      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.call(
-          'ritual_ZN13QGles2Texture10UsageStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QGles2Texture10UsageStateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

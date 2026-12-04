@@ -337,9 +337,8 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/domgradientstop.html#DomGradientStop
     """
     #  DomGradientStop::DomGradientStop()
-    self._noteCreation(DomGradientStop, lambda: Rituals.call(
-        'ritual_ZN15DomGradientStopC1Ev',
-    ))
+    self._noteCreation(DomGradientStop, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15DomGradientStopC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

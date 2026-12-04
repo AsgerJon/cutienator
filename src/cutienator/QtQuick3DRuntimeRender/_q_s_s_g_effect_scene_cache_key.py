@@ -104,11 +104,10 @@ class QSSGEffectSceneCacheKey(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QSSGEffectSceneCacheKey::generateHashCode(const QByteArray
     #      &shaderPathKey, quintptr cmd, int ubufIndex)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN23QSSGEffectSceneCacheKey16generateHashCodeERK10QByteArra'
-        'yyi',
-        CuteMixin._valueOf(shaderPathKey), cmd, ubufIndex,
-    )
+        'yyi', CuteMixin._valueOf(shaderPathKey), cmd, ubufIndex)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +311,8 @@ class QSSGEffectSceneCacheKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgeffectscenecachekey.html
     """
     #  QSSGEffectSceneCacheKey::QSSGEffectSceneCacheKey()
-    self._noteCreation(QSSGEffectSceneCacheKey, lambda: Rituals.call(
-        'ritual_ZN23QSSGEffectSceneCacheKeyC1Ev',
-    ))
+    self._noteCreation(QSSGEffectSceneCacheKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGEffectSceneCacheKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGEffectSceneCacheKey) -> None:
@@ -335,9 +333,9 @@ class QSSGEffectSceneCacheKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGEffectSceneCacheKey::QSSGEffectSceneCacheKey(const
     #      QSSGEffectSceneCacheKey &other)
-    self._noteCreation(QSSGEffectSceneCacheKey, lambda: Rituals.call(
-        'ritual_ZN23QSSGEffectSceneCacheKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGEffectSceneCacheKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN23QSSGEffectSceneCacheKeyC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

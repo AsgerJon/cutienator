@@ -90,9 +90,9 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
       Qt gave back no address.
     """
     #  Type QtUniqueHandleTraits::FILEHandleTraits::invalidValue()
-    return Rituals.call(
-        'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraits12invalidValueEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraits12invalidValueEv')
 
   @staticmethod
   @overload(int)
@@ -113,10 +113,10 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
       an int, passed on as it is. None is passed on as no address.
     """
     #  bool QtUniqueHandleTraits::FILEHandleTraits::close(Type handle)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraits5closeEP8_IO_FILE',
-        handle,
-    )
+        handle)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,9 +183,8 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtuniquehandletraits-filehandletraits.html
     """
     #  QtUniqueHandleTraits::FILEHandleTraits::FILEHandleTraits()
-    self._noteCreation(FILEHandleTraits, lambda: Rituals.call(
-        'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsC1Ev',
-    ))
+    self._noteCreation(FILEHandleTraits, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FILEHandleTraits) -> None:
@@ -207,10 +206,10 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
     """
     #  QtUniqueHandleTraits::FILEHandleTraits::FILEHandleTraits(const
     #      QtUniqueHandleTraits::FILEHandleTraits &other)
-    self._noteCreation(FILEHandleTraits, lambda: Rituals.call(
+    self._noteCreation(FILEHandleTraits, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

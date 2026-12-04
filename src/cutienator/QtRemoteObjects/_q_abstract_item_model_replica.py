@@ -131,10 +131,9 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     """
     #  QString QAbstractItemModelReplica::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QAbstractItemModelReplica2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN25QAbstractItemModelReplica2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -702,11 +701,11 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     #      QAbstractItemModelReplicaImplementation *rep,
     #      QtRemoteObjects::InitialAction action, const QList<int>
     #      &rolesHint)
-    self._noteCreation(QAbstractItemModelReplica, lambda: Rituals.call(
+    self._noteCreation(QAbstractItemModelReplica, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN25QAbstractItemModelReplicaC1EP39QAbstractItemModelReplic'
         'aImplementationN15QtRemoteObjects13InitialActionERK5QListIiE',
-        self._addressOf(rep), action.value, self._valueOf(rolesHint),
-    ))
+        self._addressOf(rep), action.value, self._valueOf(rolesHint)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

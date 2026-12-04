@@ -548,10 +548,9 @@ class QGraphicsPixmapItem(QGraphicsItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsPixmapItem::QGraphicsPixmapItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsPixmapItem, lambda: Rituals.call(
-        'ritual_ZN19QGraphicsPixmapItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsPixmapItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QGraphicsPixmapItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QPixmap)
   @overload(QPixmap, QGraphicsItem)
@@ -582,10 +581,10 @@ class QGraphicsPixmapItem(QGraphicsItem):
     """
     #  QGraphicsPixmapItem::QGraphicsPixmapItem(const QPixmap &pixmap,
     #      QGraphicsItem *parent)
-    self._noteCreation(QGraphicsPixmapItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsPixmapItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QGraphicsPixmapItemC1ERK7QPixmapP13QGraphicsItem',
-        self._valueOf(pixmap), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._valueOf(pixmap), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

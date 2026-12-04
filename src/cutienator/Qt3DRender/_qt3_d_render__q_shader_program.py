@@ -187,10 +187,9 @@ class QShaderProgram(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QShaderProgram::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QShaderProgram2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QShaderProgram2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QUrl)
@@ -216,10 +215,10 @@ class QShaderProgram(Qt3DCore.QNode):
     """
     #  QByteArray Qt3DRender::QShaderProgram::loadSource(const QUrl
     #      &sourceUrl)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgram10loadSourceERK4QUrl',
-        CuteMixin._valueOf(sourceUrl),
-    )
+        CuteMixin._valueOf(sourceUrl))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -729,10 +728,10 @@ class QShaderProgram(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QShaderProgram::QShaderProgram(Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderProgram, lambda: Rituals.call(
+    self._noteCreation(QShaderProgram, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgramC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QShaderProgramPrivate'])
   @overload(WAIT['Qt3DRender.QShaderProgramPrivate'], Qt3DCore.QNode)
@@ -763,11 +762,11 @@ class QShaderProgram(Qt3DCore.QNode):
     """
     #  Qt3DRender::QShaderProgram::QShaderProgram(QShaderProgramPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderProgram, lambda: Rituals.call(
+    self._noteCreation(QShaderProgram, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgramC1ERNS_21QShaderProgramPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

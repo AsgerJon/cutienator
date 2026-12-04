@@ -282,10 +282,10 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
     """
     #  QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem(QGraphicsItem
     #      *parent)
-    self._noteCreation(QAbstractGraphicsShapeItem, lambda: Rituals.call(
+    self._noteCreation(QAbstractGraphicsShapeItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN26QAbstractGraphicsShapeItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,9 +175,8 @@ class QCoapInternalReplyPrivate(QCoapInternalMessagePrivate):
     https://doc.qt.io/qt-6/qcoapinternalreplyprivate.html
     """
     #  QCoapInternalReplyPrivate::QCoapInternalReplyPrivate()
-    self._noteCreation(QCoapInternalReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN25QCoapInternalReplyPrivateC1Ev',
-    ))
+    self._noteCreation(QCoapInternalReplyPrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN25QCoapInternalReplyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

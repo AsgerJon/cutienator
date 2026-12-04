@@ -146,10 +146,10 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
     """
     #  QString QQuick3DParticleAbstractShape::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN29QQuick3DParticleAbstractShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,10 +335,11 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
     """
     #  QQuick3DParticleAbstractShape::QQuick3DParticleAbstractShape(QObject
     #      *parent)
-    self._noteCreation(QQuick3DParticleAbstractShape, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DParticleAbstractShapeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DParticleAbstractShape, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN29QQuick3DParticleAbstractShapeC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

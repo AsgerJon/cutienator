@@ -109,9 +109,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
       gives.
     """
     #  Qt::TimerId QAbstractEventDispatcherPrivate::allocateTimerId()
-    return Qt.TimerId(Rituals.call(
-        'ritual_ZN31QAbstractEventDispatcherPrivate15allocateTimerIdEv',
-    ))
+    return Qt.TimerId(Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QAbstractEventDispatcherPrivate15allocateTimerIdEv'))
 
   @staticmethod
   @overload(int)
@@ -130,9 +130,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
       Passed on as it is.
     """
     #  void QAbstractEventDispatcherPrivate::releaseTimerId(int id)
-    Rituals.call(
-        'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEi', id,
-    )
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEi', id)
 
   @staticmethod
   @overload(Qt.TimerId)
@@ -151,11 +151,10 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
       Passed on as its number.
     """
     #  void QAbstractEventDispatcherPrivate::releaseTimerId(Qt::TimerId id)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEN2Qt7Ti'
-        'merIdE',
-        id.value,
-    )
+        'merIdE', id.value)
 
   @staticmethod
   @overload(QAbstractEventDispatcher)
@@ -186,11 +185,10 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     """
     #  QAbstractEventDispatcherPrivate
     #      *QAbstractEventDispatcherPrivate::get(QAbstractEventDispatcher *o)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN31QAbstractEventDispatcherPrivate3getEP24QAbstractEventDi'
-        'spatcher',
-        CuteMixin._addressOf(o),
-    )
+        'spatcher', CuteMixin._addressOf(o))
     return QAbstractEventDispatcherPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,9 +313,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstracteventdispatcherprivate.html
     """
     #  QAbstractEventDispatcherPrivate::QAbstractEventDispatcherPrivate()
-    self._noteCreation(QAbstractEventDispatcherPrivate, lambda: Rituals.call(
-        'ritual_ZN31QAbstractEventDispatcherPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractEventDispatcherPrivate, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN31QAbstractEventDispatcherPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

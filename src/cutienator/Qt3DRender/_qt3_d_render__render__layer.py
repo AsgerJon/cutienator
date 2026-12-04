@@ -184,9 +184,8 @@ class Layer(Qt3DRender.Render.BackendNode):
     Qt's own words: https://doc.qt.io/qt-6/qt3drender-render-layer.html#Layer
     """
     #  Qt3DRender::Render::Layer::Layer()
-    self._noteCreation(Layer, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render5LayerC1Ev',
-    ))
+    self._noteCreation(Layer, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LayerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

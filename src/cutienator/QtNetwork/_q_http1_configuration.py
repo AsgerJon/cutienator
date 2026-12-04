@@ -215,9 +215,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qhttp1configuration-shortdata.html#ShortData
       """
       #  QHttp1Configuration::ShortData::ShortData()
-      self._noteCreation(QHttp1Configuration.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QHttp1Configuration9ShortDataC1Ev',
-      ))
+      self._noteCreation(
+          QHttp1Configuration.ShortData, lambda: Rituals.callFrom(
+              'QtNetwork', 'ritual_ZN19QHttp1Configuration9ShortDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHttp1Configuration.ShortData) -> None:
@@ -239,10 +239,11 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
       """
       #  QHttp1Configuration::ShortData::ShortData(const
       #      QHttp1Configuration::ShortData &other)
-      self._noteCreation(QHttp1Configuration.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QHttp1Configuration9ShortDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QHttp1Configuration.ShortData, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN19QHttp1Configuration9ShortDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,9 +400,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QHttp1Configuration::U::U(const QHttp1Configuration::U &other)
-      self._noteCreation(QHttp1Configuration.U, lambda: Rituals.call(
-          'ritual_ZN19QHttp1Configuration1UC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QHttp1Configuration.U, lambda: Rituals.callFrom(
+          'QtNetwork', 'ritual_ZN19QHttp1Configuration1UC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,10 +567,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QHttp1Configuration &lhs, const
     #      QHttp1Configuration &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QHttp1ConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZeqRK19QHttp1ConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -598,10 +598,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QHttp1Configuration &lhs, const
     #      QHttp1Configuration &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QHttp1ConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZneRK19QHttp1ConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -627,9 +626,8 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttp1configuration.html#QHttp1Configuration
     """
     #  QHttp1Configuration::QHttp1Configuration()
-    self._noteCreation(QHttp1Configuration, lambda: Rituals.call(
-        'ritual_ZN19QHttp1ConfigurationC1Ev',
-    ))
+    self._noteCreation(QHttp1Configuration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttp1ConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttp1Configuration) -> None:
@@ -650,9 +648,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  QHttp1Configuration::QHttp1Configuration(const QHttp1Configuration
     #      &other)
-    self._noteCreation(QHttp1Configuration, lambda: Rituals.call(
-        'ritual_ZN19QHttp1ConfigurationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttp1Configuration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttp1ConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

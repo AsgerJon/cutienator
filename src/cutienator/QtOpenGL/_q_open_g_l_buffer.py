@@ -290,9 +290,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#QOpenGLBuffer
     """
     #  QOpenGLBuffer::QOpenGLBuffer()
-    self._noteCreation(QOpenGLBuffer, lambda: Rituals.call(
-        'ritual_ZN13QOpenGLBufferC1Ev',
-    ))
+    self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1Ev'))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -310,9 +309,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QOpenGLBuffer::QOpenGLBuffer(QOpenGLBuffer::Type type)
-    self._noteCreation(QOpenGLBuffer, lambda: Rituals.call(
-        'ritual_ZN13QOpenGLBufferC1ENS_4TypeE', type.value,
-    ))
+    self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ENS_4TypeE', type.value))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLBuffer) -> None:
@@ -330,9 +328,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpenGLBuffer::QOpenGLBuffer(const QOpenGLBuffer &other)
-    self._noteCreation(QOpenGLBuffer, lambda: Rituals.call(
-        'ritual_ZN13QOpenGLBufferC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,7 +422,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QOpenGLBuffer::release(QOpenGLBuffer::Type type)
-    Rituals.call('ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value)
+    Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value)
 
   @overload(int, object, int)
   def read(self, offset: int, data: object, count: int) -> bool:

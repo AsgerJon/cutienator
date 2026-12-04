@@ -130,9 +130,8 @@ class QQmlUcharForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlucharforeign.html#QQmlUcharForeign
     """
     #  QQmlUcharForeign::QQmlUcharForeign()
-    self._noteCreation(QQmlUcharForeign, lambda: Rituals.call(
-        'ritual_ZN16QQmlUcharForeignC1Ev',
-    ))
+    self._noteCreation(QQmlUcharForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlUcharForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlUcharForeign) -> None:
@@ -151,9 +150,8 @@ class QQmlUcharForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlUcharForeign::QQmlUcharForeign(const QQmlUcharForeign &other)
-    self._noteCreation(QQmlUcharForeign, lambda: Rituals.call(
-        'ritual_ZN16QQmlUcharForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlUcharForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlUcharForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

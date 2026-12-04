@@ -428,9 +428,8 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#MetaTypesStackFrame
     """
     #  QV4::MetaTypesStackFrame::MetaTypesStackFrame()
-    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV419MetaTypesStackFrameC1Ev',
-    ))
+    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV419MetaTypesStackFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MetaTypesStackFrame) -> None:
@@ -451,9 +450,9 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     """
     #  QV4::MetaTypesStackFrame::MetaTypesStackFrame(const
     #      QV4::MetaTypesStackFrame &other)
-    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV419MetaTypesStackFrameC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV419MetaTypesStackFrameC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

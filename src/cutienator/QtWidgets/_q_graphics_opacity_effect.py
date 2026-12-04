@@ -128,10 +128,9 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     """
     #  QString QGraphicsOpacityEffect::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QGraphicsOpacityEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QGraphicsOpacityEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +295,9 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsOpacityEffect::QGraphicsOpacityEffect(QObject *parent)
-    self._noteCreation(QGraphicsOpacityEffect, lambda: Rituals.call(
-        'ritual_ZN22QGraphicsOpacityEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsOpacityEffect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QGraphicsOpacityEffectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -270,9 +270,8 @@ class QStyleOptionDockWidget(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiondockwidget.html#QStyleOptionDockWidget
     """
     #  QStyleOptionDockWidget::QStyleOptionDockWidget()
-    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionDockWidgetC1Ev',
-    ))
+    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionDockWidget) -> None:
@@ -293,9 +292,9 @@ class QStyleOptionDockWidget(QStyleOption):
     """
     #  QStyleOptionDockWidget::QStyleOptionDockWidget(const
     #      QStyleOptionDockWidget &other)
-    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionDockWidgetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -314,9 +313,8 @@ class QStyleOptionDockWidget(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionDockWidget::QStyleOptionDockWidget(int version)
-    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionDockWidgetC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

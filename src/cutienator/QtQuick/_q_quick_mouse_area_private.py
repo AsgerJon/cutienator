@@ -741,9 +741,8 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickmouseareaprivate.html#QQuickMouseAreaPrivate
     """
     #  QQuickMouseAreaPrivate::QQuickMouseAreaPrivate()
-    self._noteCreation(QQuickMouseAreaPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickMouseAreaPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickMouseAreaPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickMouseAreaPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

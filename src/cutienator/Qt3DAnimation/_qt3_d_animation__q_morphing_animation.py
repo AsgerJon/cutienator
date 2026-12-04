@@ -169,10 +169,10 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     """
     #  QString Qt3DAnimation::QMorphingAnimation::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,10 +455,10 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QMorphingAnimation::QMorphingAnimation(QObject *parent)
-    self._noteCreation(QMorphingAnimation, lambda: Rituals.call(
+    self._noteCreation(QMorphingAnimation, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QMorphingAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

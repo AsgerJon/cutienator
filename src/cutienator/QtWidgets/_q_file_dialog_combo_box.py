@@ -273,10 +273,9 @@ class QFileDialogComboBox(QComboBox):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileDialogComboBox::QFileDialogComboBox(QWidget *parent)
-    self._noteCreation(QFileDialogComboBox, lambda: Rituals.call(
-        'ritual_ZN19QFileDialogComboBoxC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QFileDialogComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QFileDialogComboBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

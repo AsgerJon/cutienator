@@ -175,9 +175,8 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdnshostaddressrecord.html#QDnsHostAddressRecord
     """
     #  QDnsHostAddressRecord::QDnsHostAddressRecord()
-    self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.call(
-        'ritual_ZN21QDnsHostAddressRecordC1Ev',
-    ))
+    self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QDnsHostAddressRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsHostAddressRecord) -> None:
@@ -198,9 +197,9 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsHostAddressRecord::QDnsHostAddressRecord(const
     #      QDnsHostAddressRecord &other)
-    self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.call(
-        'ritual_ZN21QDnsHostAddressRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QDnsHostAddressRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

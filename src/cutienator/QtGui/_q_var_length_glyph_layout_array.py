@@ -150,9 +150,8 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
     """
     #  QVarLengthGlyphLayoutArray::QVarLengthGlyphLayoutArray(int
     #      totalGlyphs)
-    self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.call(
-        'ritual_ZN26QVarLengthGlyphLayoutArrayC1Ei', totalGlyphs,
-    ))
+    self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QVarLengthGlyphLayoutArrayC1Ei', totalGlyphs))
 
   @overload(THIS)
   def __init__(self, other: QVarLengthGlyphLayoutArray) -> None:
@@ -173,9 +172,9 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
     """
     #  QVarLengthGlyphLayoutArray::QVarLengthGlyphLayoutArray(const
     #      QVarLengthGlyphLayoutArray &other)
-    self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.call(
-        'ritual_ZN26QVarLengthGlyphLayoutArrayC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QVarLengthGlyphLayoutArrayC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

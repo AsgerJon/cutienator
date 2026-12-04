@@ -192,9 +192,10 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       """
       #  QVkShaderResourceBindings::BoundResourceData::BoundResourceData()
       self._noteCreation(
-          QVkShaderResourceBindings.BoundResourceData, lambda: Rituals.call(
-              'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev',
-          ))
+          QVkShaderResourceBindings.BoundResourceData,
+          lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -221,11 +222,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #  QVkShaderResourceBindings::BoundResourceData::BoundResourceData(
       #      const QVkShaderResourceBindings::BoundResourceData &other)
       self._noteCreation(
-          QVkShaderResourceBindings.BoundResourceData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundResourceData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,10 +403,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #  QVkShaderResourceBindings::BoundSampledTextureData::
       #      BoundSampledTextureData()
       self._noteCreation(
-          QVkShaderResourceBindings.BoundSampledTextureData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundSampledTextureData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDat'
-              'aC1Ev',
-          ))
+              'aC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -434,11 +436,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundSampledTextureData(const
       #      QVkShaderResourceBindings::BoundSampledTextureData &other)
       self._noteCreation(
-          QVkShaderResourceBindings.BoundSampledTextureData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundSampledTextureData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDat'
-              'aC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'aC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,10 +648,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #  QVkShaderResourceBindings::BoundStorageBufferData::
       #      BoundStorageBufferData()
       self._noteCreation(
-          QVkShaderResourceBindings.BoundStorageBufferData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundStorageBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundStorageBufferData'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -678,11 +681,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundStorageBufferData(const
       #      QVkShaderResourceBindings::BoundStorageBufferData &other)
       self._noteCreation(
-          QVkShaderResourceBindings.BoundStorageBufferData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundStorageBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundStorageBufferData'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -888,10 +891,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #  QVkShaderResourceBindings::BoundStorageImageData::
       #      BoundStorageImageData()
       self._noteCreation(
-          QVkShaderResourceBindings.BoundStorageImageData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundStorageImageData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings21BoundStorageImageDataC'
-              '1Ev',
-          ))
+              '1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -920,11 +924,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundStorageImageData(const
       #      QVkShaderResourceBindings::BoundStorageImageData &other)
       self._noteCreation(
-          QVkShaderResourceBindings.BoundStorageImageData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundStorageImageData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings21BoundStorageImageDataC'
-              '1ERKS0_',
-              self._valueOf(other),
-          ))
+              '1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1132,10 +1136,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #  QVkShaderResourceBindings::BoundUniformBufferData::
       #      BoundUniformBufferData()
       self._noteCreation(
-          QVkShaderResourceBindings.BoundUniformBufferData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundUniformBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferData'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1164,11 +1169,11 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
       #      BoundUniformBufferData(const
       #      QVkShaderResourceBindings::BoundUniformBufferData &other)
       self._noteCreation(
-          QVkShaderResourceBindings.BoundUniformBufferData, lambda: Rituals.call(
+          QVkShaderResourceBindings.BoundUniformBufferData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferData'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

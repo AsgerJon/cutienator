@@ -149,11 +149,10 @@ class VirtualKeyboardAttachedType(QObject):
     """
     #  QString QtVirtualKeyboard::VirtualKeyboardAttachedType::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard27VirtualKeyboardAttachedType2trEPKcS2'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,11 +333,10 @@ class VirtualKeyboardAttachedType(QObject):
     """
     #  QtVirtualKeyboard::VirtualKeyboardAttachedType::
     #      VirtualKeyboardAttachedType(QObject *parent)
-    self._noteCreation(VirtualKeyboardAttachedType, lambda: Rituals.call(
+    self._noteCreation(VirtualKeyboardAttachedType, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard27VirtualKeyboardAttachedTypeC1EP7QObj'
-        'ect',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

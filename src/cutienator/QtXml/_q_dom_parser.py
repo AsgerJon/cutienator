@@ -132,11 +132,10 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
     """
     #  QString QDomParser::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN10QDomParser2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtXml', 'ritual_ZN10QDomParser2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,11 +295,11 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
     """
     #  QDomParser::QDomParser(QDomDocumentPrivate *d, QXmlStreamReader *r,
     #      QDomDocument::ParseOptions options)
-    self._noteCreation(QDomParser, lambda: Rituals.call(
+    self._noteCreation(QDomParser, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN10QDomParserC1EP19QDomDocumentPrivateP16QXmlStreamReader6'
-        'QFlagsIN12QDomDocument11ParseOptionEE',
-        self._addressOf(d), self._addressOf(r), options.value,
-    ))
+        'QFlagsIN12QDomDocument11ParseOptionEE', self._addressOf(d),
+        self._addressOf(r), options.value))
 
   @overload(THIS)
   def __init__(self, other: QDomParser) -> None:
@@ -318,9 +317,8 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QDomParser::QDomParser(const QDomParser &other)
-    self._noteCreation(QDomParser, lambda: Rituals.call(
-        'ritual_ZN10QDomParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomParser, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN10QDomParserC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

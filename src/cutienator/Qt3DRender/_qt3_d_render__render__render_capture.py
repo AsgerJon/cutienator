@@ -184,9 +184,8 @@ class RenderCapture(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-rendercapture.html#RenderCapture
     """
     #  Qt3DRender::Render::RenderCapture::RenderCapture()
-    self._noteCreation(RenderCapture, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13RenderCaptureC1Ev',
-    ))
+    self._noteCreation(RenderCapture, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13RenderCaptureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

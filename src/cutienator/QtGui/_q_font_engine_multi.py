@@ -111,7 +111,8 @@ class QFontEngineMulti(QFontEngine):
       Passed on as it is.
     """
     #  uchar QFontEngineMulti::highByte(glyph_t glyph)
-    return Rituals.call('ritual_ZN16QFontEngineMulti8highByteEj', glyph)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QFontEngineMulti8highByteEj', glyph)
 
   @staticmethod
   @overload(QFontEngine, int)
@@ -146,10 +147,10 @@ class QFontEngineMulti(QFontEngine):
     """
     #  QFontEngine *QFontEngineMulti::createMultiFontEngine(QFontEngine *fe,
     #      int script)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QFontEngineMulti21createMultiFontEngineEP11QFontEnginei',
-        CuteMixin._addressOf(fe), script,
-    )
+        CuteMixin._addressOf(fe), script)
     return QFontEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -871,10 +872,10 @@ class QFontEngineMulti(QFontEngine):
     #      const QStringList &fallbackFamilies)
     if fallbackFamilies is None:
       fallbackFamilies = QStringList()
-    self._noteCreation(QFontEngineMulti, lambda: Rituals.call(
+    self._noteCreation(QFontEngineMulti, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QFontEngineMultiC1EP11QFontEngineiRK5QListI7QStringE',
-        self._addressOf(engine), script, self._valueOf(fallbackFamilies),
-    ))
+        self._addressOf(engine), script, self._valueOf(fallbackFamilies)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

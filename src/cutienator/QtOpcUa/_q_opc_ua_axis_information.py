@@ -401,9 +401,8 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaaxisinformation.html#QOpcUaAxisInformation
     """
     #  QOpcUaAxisInformation::QOpcUaAxisInformation()
-    self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaAxisInformationC1Ev',
-    ))
+    self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN21QOpcUaAxisInformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaAxisInformation) -> None:
@@ -424,9 +423,9 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaAxisInformation::QOpcUaAxisInformation(const
     #      QOpcUaAxisInformation &a0)
-    self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaAxisInformationC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN21QOpcUaAxisInformationC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

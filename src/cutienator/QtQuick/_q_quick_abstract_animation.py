@@ -192,10 +192,9 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     """
     #  QString QQuickAbstractAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickAbstractAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickAbstractAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -635,10 +634,9 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAbstractAnimation::QQuickAbstractAnimation(QObject *parent)
-    self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickAbstractAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickAbstractAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickAbstractAnimationPrivate, QObject)
   @overload(QQuickAbstractAnimationPrivate, NoneType)
@@ -669,11 +667,11 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     """
     #  QQuickAbstractAnimation::QQuickAbstractAnimation(
     #      QQuickAbstractAnimationPrivate &dd, QObject *parent)
-    self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN23QQuickAbstractAnimationC1ER30QQuickAbstractAnimationPri'
-        'vateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'vateP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

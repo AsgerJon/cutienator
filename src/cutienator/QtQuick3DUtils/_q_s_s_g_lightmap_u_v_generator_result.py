@@ -312,9 +312,10 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssglightmapuvgeneratorresult.html
     """
     #  QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult()
-    self._noteCreation(QSSGLightmapUVGeneratorResult, lambda: Rituals.call(
-        'ritual_ZN29QSSGLightmapUVGeneratorResultC1Ev',
-    ))
+    self._noteCreation(
+        QSSGLightmapUVGeneratorResult, lambda: Rituals.callFrom(
+            'QtQuick3DUtils',
+            'ritual_ZN29QSSGLightmapUVGeneratorResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGLightmapUVGeneratorResult) -> None:
@@ -335,10 +336,11 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult(const
     #      QSSGLightmapUVGeneratorResult &other)
-    self._noteCreation(QSSGLightmapUVGeneratorResult, lambda: Rituals.call(
-        'ritual_ZN29QSSGLightmapUVGeneratorResultC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGLightmapUVGeneratorResult, lambda: Rituals.callFrom(
+            'QtQuick3DUtils',
+            'ritual_ZN29QSSGLightmapUVGeneratorResultC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

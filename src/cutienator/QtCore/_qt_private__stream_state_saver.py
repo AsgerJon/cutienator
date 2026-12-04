@@ -184,10 +184,9 @@ class StreamStateSaver(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QtPrivate::StreamStateSaver::StreamStateSaver(QDataStream *s)
-    self._noteCreation(StreamStateSaver, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate16StreamStateSaverC1EP11QDataStream',
-        self._addressOf(s),
-    ))
+    self._noteCreation(StreamStateSaver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate16StreamStateSaverC1EP11QDataStream',
+        self._addressOf(s)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

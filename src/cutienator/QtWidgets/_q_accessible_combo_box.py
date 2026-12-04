@@ -406,9 +406,9 @@ class QAccessibleComboBox(QAccessibleWidgetV2):
       object.
     """
     #  QAccessibleComboBox::QAccessibleComboBox(QWidget *w)
-    self._noteCreation(QAccessibleComboBox, lambda: Rituals.call(
-        'ritual_ZN19QAccessibleComboBoxC1EP7QWidget', self._addressOf(w),
-    ))
+    self._noteCreation(QAccessibleComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QAccessibleComboBoxC1EP7QWidget',
+        self._addressOf(w)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

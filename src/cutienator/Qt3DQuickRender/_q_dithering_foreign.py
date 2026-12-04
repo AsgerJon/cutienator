@@ -130,9 +130,8 @@ class QDitheringForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qditheringforeign.html#QDitheringForeign
     """
     #  QDitheringForeign::QDitheringForeign()
-    self._noteCreation(QDitheringForeign, lambda: Rituals.call(
-        'ritual_ZN17QDitheringForeignC1Ev',
-    ))
+    self._noteCreation(QDitheringForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QDitheringForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDitheringForeign) -> None:
@@ -152,9 +151,9 @@ class QDitheringForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDitheringForeign::QDitheringForeign(const QDitheringForeign &other)
-    self._noteCreation(QDitheringForeign, lambda: Rituals.call(
-        'ritual_ZN17QDitheringForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDitheringForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QDitheringForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

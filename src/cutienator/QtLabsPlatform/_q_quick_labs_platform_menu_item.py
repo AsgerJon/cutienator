@@ -129,9 +129,9 @@ class QQuickLabsPlatformMenuItem(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QMetaObject *QQuickLabsPlatformMenuItem::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN26QQuickLabsPlatformMenuItem20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
+        'ritual_ZN26QQuickLabsPlatformMenuItem20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

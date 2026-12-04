@@ -677,10 +677,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoRouteRequest &lhs, const QGeoRouteRequest
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QGeoRouteRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK16QGeoRouteRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -708,10 +707,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoRouteRequest &lhs, const QGeoRouteRequest
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QGeoRouteRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK16QGeoRouteRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -753,10 +751,10 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     if waypoints is None:
       from ..QtPositioning import QGeoCoordinate
       waypoints = QList[QGeoCoordinate]()
-    self._noteCreation(QGeoRouteRequest, lambda: Rituals.call(
+    self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN16QGeoRouteRequestC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(waypoints),
-    ))
+        self._valueOf(waypoints)))
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -785,10 +783,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRouteRequest::QGeoRouteRequest(const QGeoCoordinate &origin, const
     #      QGeoCoordinate &destination)
-    self._noteCreation(QGeoRouteRequest, lambda: Rituals.call(
-        'ritual_ZN16QGeoRouteRequestC1ERK14QGeoCoordinateS2_',
-        self._valueOf(origin), self._valueOf(destination),
-    ))
+    self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERK14QGeoCoordinateS2_',
+        self._valueOf(origin), self._valueOf(destination)))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteRequest) -> None:
@@ -807,9 +804,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoRouteRequest::QGeoRouteRequest(const QGeoRouteRequest &other)
-    self._noteCreation(QGeoRouteRequest, lambda: Rituals.call(
-        'ritual_ZN16QGeoRouteRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

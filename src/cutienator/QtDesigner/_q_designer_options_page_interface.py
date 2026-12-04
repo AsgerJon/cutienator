@@ -169,9 +169,9 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html
     """
     #  QDesignerOptionsPageInterface::QDesignerOptionsPageInterface()
-    self._noteCreation(QDesignerOptionsPageInterface, lambda: Rituals.call(
-        'ritual_ZN29QDesignerOptionsPageInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QDesignerOptionsPageInterface, lambda: Rituals.callFrom(
+            'QtDesigner', 'ritual_ZN29QDesignerOptionsPageInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -190,9 +190,8 @@ class QJSListForInIterator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjslistforiniterator.html#QJSListForInIterator
     """
     #  QJSListForInIterator::QJSListForInIterator()
-    self._noteCreation(QJSListForInIterator, lambda: Rituals.call(
-        'ritual_ZN20QJSListForInIteratorC1Ev',
-    ))
+    self._noteCreation(QJSListForInIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QJSListForInIteratorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QJSListForInIterator) -> None:
@@ -213,9 +212,9 @@ class QJSListForInIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QJSListForInIterator::QJSListForInIterator(const QJSListForInIterator
     #      &other)
-    self._noteCreation(QJSListForInIterator, lambda: Rituals.call(
-        'ritual_ZN20QJSListForInIteratorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJSListForInIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QJSListForInIteratorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

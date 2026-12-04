@@ -322,9 +322,8 @@ class QDragPrivate(QObjectPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qdragprivate.html#QDragPrivate
     """
     #  QDragPrivate::QDragPrivate()
-    self._noteCreation(QDragPrivate, lambda: Rituals.call(
-        'ritual_ZN12QDragPrivateC1Ev',
-    ))
+    self._noteCreation(QDragPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDragPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

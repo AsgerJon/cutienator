@@ -270,9 +270,8 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtrosequentialcontainer.html
     """
     #  QtROSequentialContainer::QtROSequentialContainer()
-    self._noteCreation(QtROSequentialContainer, lambda: Rituals.call(
-        'ritual_ZN23QtROSequentialContainerC1Ev',
-    ))
+    self._noteCreation(QtROSequentialContainer, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN23QtROSequentialContainerC1Ev'))
 
   @overload(WAIT['QtMetaContainerPrivate.Sequence'])
   def __init__(self, lst: QtMetaContainerPrivate.Sequence) -> None:
@@ -293,11 +292,10 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
     """
     #  QtROSequentialContainer::QtROSequentialContainer(const
     #      QMetaSequence::Iterable &lst)
-    self._noteCreation(QtROSequentialContainer, lambda: Rituals.call(
+    self._noteCreation(QtROSequentialContainer, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN23QtROSequentialContainerC1ERKN22QtMetaContainerPrivate8S'
-        'equenceE',
-        self._valueOf(lst),
-    ))
+        'equenceE', self._valueOf(lst)))
 
   @overload(THIS)
   def __init__(self, other: QtROSequentialContainer) -> None:
@@ -318,9 +316,9 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
     """
     #  QtROSequentialContainer::QtROSequentialContainer(const
     #      QtROSequentialContainer &other)
-    self._noteCreation(QtROSequentialContainer, lambda: Rituals.call(
-        'ritual_ZN23QtROSequentialContainerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtROSequentialContainer, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN23QtROSequentialContainerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

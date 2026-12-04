@@ -163,9 +163,9 @@ class QQmlTypeLoaderNetworkAccessManagerData(CuteMixin, metaclass=MetaCute):
     #  QQmlTypeLoaderNetworkAccessManagerData::
     #      QQmlTypeLoaderNetworkAccessManagerData()
     self._noteCreation(
-        QQmlTypeLoaderNetworkAccessManagerData, lambda: Rituals.call(
-            'ritual_ZN38QQmlTypeLoaderNetworkAccessManagerDataC1Ev',
-        ))
+        QQmlTypeLoaderNetworkAccessManagerData, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN38QQmlTypeLoaderNetworkAccessManagerDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

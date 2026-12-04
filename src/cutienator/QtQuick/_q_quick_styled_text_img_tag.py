@@ -256,9 +256,8 @@ class QQuickStyledTextImgTag(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstyledtextimgtag.html#QQuickStyledTextImgTag
     """
     #  QQuickStyledTextImgTag::QQuickStyledTextImgTag()
-    self._noteCreation(QQuickStyledTextImgTag, lambda: Rituals.call(
-        'ritual_ZN22QQuickStyledTextImgTagC1Ev',
-    ))
+    self._noteCreation(QQuickStyledTextImgTag, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickStyledTextImgTagC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

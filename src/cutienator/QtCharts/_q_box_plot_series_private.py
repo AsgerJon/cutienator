@@ -148,10 +148,9 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
       The text Qt gave back.
     """
     #  QString QBoxPlotSeriesPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QBoxPlotSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21QBoxPlotSeriesPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -526,10 +525,9 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
       object.
     """
     #  QBoxPlotSeriesPrivate::QBoxPlotSeriesPrivate(QBoxPlotSeries *q)
-    self._noteCreation(QBoxPlotSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN21QBoxPlotSeriesPrivateC1EP14QBoxPlotSeries',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QBoxPlotSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21QBoxPlotSeriesPrivateC1EP14QBoxPlotSeries',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

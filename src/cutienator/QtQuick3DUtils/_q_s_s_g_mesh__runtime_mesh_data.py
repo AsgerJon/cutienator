@@ -313,9 +313,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata-attribute.html
       """
       #  QSSGMesh::RuntimeMeshData::Attribute::Attribute()
-      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh15RuntimeMeshData9AttributeC1Ev',
-      ))
+      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
+          'ritual_ZN8QSSGMesh15RuntimeMeshData9AttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RuntimeMeshData.Attribute) -> None:
@@ -337,10 +337,10 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::RuntimeMeshData::Attribute::Attribute(const
       #      QSSGMesh::RuntimeMeshData::Attribute &other)
-      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.call(
+      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
           'ritual_ZN8QSSGMesh15RuntimeMeshData9AttributeC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,9 +543,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute()
       self._noteCreation(
-          RuntimeMeshData.TargetAttribute, lambda: Rituals.call(
-              'ritual_ZN8QSSGMesh15RuntimeMeshData15TargetAttributeC1Ev',
-          ))
+          RuntimeMeshData.TargetAttribute, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN8QSSGMesh15RuntimeMeshData15TargetAttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RuntimeMeshData.TargetAttribute) -> None:
@@ -568,10 +568,10 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       #  QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute(const
       #      QSSGMesh::RuntimeMeshData::TargetAttribute &other)
       self._noteCreation(
-          RuntimeMeshData.TargetAttribute, lambda: Rituals.call(
+          RuntimeMeshData.TargetAttribute, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
               'ritual_ZN8QSSGMesh15RuntimeMeshData15TargetAttributeC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,9 +875,8 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata.html#RuntimeMeshData
     """
     #  QSSGMesh::RuntimeMeshData::RuntimeMeshData()
-    self._noteCreation(RuntimeMeshData, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh15RuntimeMeshDataC1Ev',
-    ))
+    self._noteCreation(RuntimeMeshData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh15RuntimeMeshDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RuntimeMeshData) -> None:
@@ -898,9 +897,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::RuntimeMeshData::RuntimeMeshData(const
     #      QSSGMesh::RuntimeMeshData &other)
-    self._noteCreation(RuntimeMeshData, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh15RuntimeMeshDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(RuntimeMeshData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh15RuntimeMeshDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

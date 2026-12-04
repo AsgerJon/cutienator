@@ -329,10 +329,11 @@ class QtBluezPeripheralConnectionManager(QObject):
       #  QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
       #      RemoteDeviceDetails()
       self._noteCreation(
-          QtBluezPeripheralConnectionManager.RemoteDeviceDetails, lambda: Rituals.call(
+          QtBluezPeripheralConnectionManager.RemoteDeviceDetails,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceD'
-              'etailsC1Ev',
-          ))
+              'etailsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -361,11 +362,11 @@ class QtBluezPeripheralConnectionManager(QObject):
       #      RemoteDeviceDetails(const
       #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails &other)
       self._noteCreation(
-          QtBluezPeripheralConnectionManager.RemoteDeviceDetails, lambda: Rituals.call(
+          QtBluezPeripheralConnectionManager.RemoteDeviceDetails,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceD'
-              'etailsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'etailsC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

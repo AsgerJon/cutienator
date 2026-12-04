@@ -243,9 +243,8 @@ class QParallelAnimationGroupJob(QAnimationGroupJob):
     https://doc.qt.io/qt-6/qparallelanimationgroupjob.html
     """
     #  QParallelAnimationGroupJob::QParallelAnimationGroupJob()
-    self._noteCreation(QParallelAnimationGroupJob, lambda: Rituals.call(
-        'ritual_ZN26QParallelAnimationGroupJobC1Ev',
-    ))
+    self._noteCreation(QParallelAnimationGroupJob, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QParallelAnimationGroupJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,9 +121,9 @@ class QQuickColorDialogImplAttachedPrivate(QObjectPrivate):
     #  QQuickColorDialogImplAttachedPrivate::
     #      QQuickColorDialogImplAttachedPrivate()
     self._noteCreation(
-        QQuickColorDialogImplAttachedPrivate, lambda: Rituals.call(
-            'ritual_ZN36QQuickColorDialogImplAttachedPrivateC1Ev',
-        ))
+        QQuickColorDialogImplAttachedPrivate, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
+            'ritual_ZN36QQuickColorDialogImplAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

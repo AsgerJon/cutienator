@@ -124,10 +124,9 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
     """
     #  QString QQmlEngineExtensionPlugin::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQmlEngineExtensionPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlEngineExtensionPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,9 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlEngineExtensionPlugin::QQmlEngineExtensionPlugin(QObject *parent)
-    self._noteCreation(QQmlEngineExtensionPlugin, lambda: Rituals.call(
-        'ritual_ZN25QQmlEngineExtensionPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlEngineExtensionPlugin, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlEngineExtensionPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

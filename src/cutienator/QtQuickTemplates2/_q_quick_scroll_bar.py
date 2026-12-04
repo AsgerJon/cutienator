@@ -170,10 +170,9 @@ class QQuickScrollBar(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickScrollBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickScrollBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickScrollBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -204,10 +203,10 @@ class QQuickScrollBar(QQuickControl):
     """
     #  QQuickScrollBarAttached
     #      *QQuickScrollBar::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN15QQuickScrollBar21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickScrollBarAttached
     return QQuickScrollBarAttached._cuteAt(address)
 
@@ -646,10 +645,9 @@ class QQuickScrollBar(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScrollBar::QQuickScrollBar(QQuickItem *parent)
-    self._noteCreation(QQuickScrollBar, lambda: Rituals.call(
-        'ritual_ZN15QQuickScrollBarC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickScrollBar, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickScrollBarC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

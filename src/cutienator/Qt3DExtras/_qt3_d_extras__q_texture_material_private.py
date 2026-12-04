@@ -754,9 +754,8 @@ class QTextureMaterialPrivate(Qt3DRender.QMaterialPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qtexturematerialprivate.html
     """
     #  Qt3DExtras::QTextureMaterialPrivate::QTextureMaterialPrivate()
-    self._noteCreation(QTextureMaterialPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras23QTextureMaterialPrivateC1Ev',
-    ))
+    self._noteCreation(QTextureMaterialPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras23QTextureMaterialPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

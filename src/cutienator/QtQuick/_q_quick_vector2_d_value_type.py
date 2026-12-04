@@ -111,10 +111,9 @@ class QQuickVector2DValueType(QVector2D):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQuickVector2DValueType::create(const QJSValue &params)
-    address = Rituals.call(
-        'ritual_ZN23QQuickVector2DValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector2DValueType6createERK8QJSValue',
+        CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -505,9 +504,8 @@ class QQuickVector2DValueType(QVector2D):
     https://doc.qt.io/qt-6/qquickvector2dvaluetype.html
     """
     #  QQuickVector2DValueType::QQuickVector2DValueType()
-    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.call(
-        'ritual_ZN23QQuickVector2DValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector2DValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickVector2DValueType) -> None:
@@ -528,9 +526,9 @@ class QQuickVector2DValueType(QVector2D):
     """
     #  QQuickVector2DValueType::QQuickVector2DValueType(const
     #      QQuickVector2DValueType &other)
-    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.call(
-        'ritual_ZN23QQuickVector2DValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector2DValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QVector2D)
   def __init__(self, vector2D: QVector2D) -> None:
@@ -551,10 +549,9 @@ class QQuickVector2DValueType(QVector2D):
     """
     #  QQuickVector2DValueType::QQuickVector2DValueType(const QVector2D
     #      &vector2D)
-    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.call(
-        'ritual_ZN23QQuickVector2DValueTypeC1ERK9QVector2D',
-        self._valueOf(vector2D),
-    ))
+    self._noteCreation(QQuickVector2DValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector2DValueTypeC1ERK9QVector2D',
+        self._valueOf(vector2D)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

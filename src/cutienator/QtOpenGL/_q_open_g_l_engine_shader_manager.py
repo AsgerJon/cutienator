@@ -207,10 +207,9 @@ class QOpenGLEngineShaderManager(QObject):
     """
     #  QString QOpenGLEngineShaderManager::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QOpenGLEngineShaderManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN26QOpenGLEngineShaderManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,10 +816,10 @@ class QOpenGLEngineShaderManager(QObject):
     """
     #  QOpenGLEngineShaderManager::QOpenGLEngineShaderManager(QOpenGLContext
     #      *context)
-    self._noteCreation(QOpenGLEngineShaderManager, lambda: Rituals.call(
+    self._noteCreation(QOpenGLEngineShaderManager, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN26QOpenGLEngineShaderManagerC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

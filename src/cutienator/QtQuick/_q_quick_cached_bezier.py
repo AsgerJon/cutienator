@@ -261,9 +261,8 @@ class QQuickCachedBezier(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickcachedbezier.html#QQuickCachedBezier
     """
     #  QQuickCachedBezier::QQuickCachedBezier()
-    self._noteCreation(QQuickCachedBezier, lambda: Rituals.call(
-        'ritual_ZN18QQuickCachedBezierC1Ev',
-    ))
+    self._noteCreation(QQuickCachedBezier, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickCachedBezierC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickCachedBezier) -> None:
@@ -284,9 +283,9 @@ class QQuickCachedBezier(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickCachedBezier::QQuickCachedBezier(const QQuickCachedBezier
     #      &other)
-    self._noteCreation(QQuickCachedBezier, lambda: Rituals.call(
-        'ritual_ZN18QQuickCachedBezierC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickCachedBezier, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickCachedBezierC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

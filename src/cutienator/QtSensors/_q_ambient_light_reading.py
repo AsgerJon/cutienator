@@ -132,10 +132,9 @@ class QAmbientLightReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QAmbientLightReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QAmbientLightReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QAmbientLightReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,10 +259,9 @@ class QAmbientLightReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAmbientLightReading::QAmbientLightReading(QObject *parent)
-    self._noteCreation(QAmbientLightReading, lambda: Rituals.call(
-        'ritual_ZN20QAmbientLightReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAmbientLightReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QAmbientLightReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -154,10 +154,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
       The text Qt gave back.
     """
     #  QString QGraphicsProxyWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QGraphicsProxyWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsProxyWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,11 +443,11 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     """
     #  QGraphicsProxyWidget::QGraphicsProxyWidget(QGraphicsItem *parent,
     #      Qt::WindowFlags wFlags)
-    self._noteCreation(QGraphicsProxyWidget, lambda: Rituals.call(
+    self._noteCreation(QGraphicsProxyWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsProxyWidgetC1EP13QGraphicsItem6QFlagsIN2Qt10Wi'
-        'ndowTypeEE',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        'ndowTypeEE', self._addressOf(parent, 'QGraphicsItem'),
+        wFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

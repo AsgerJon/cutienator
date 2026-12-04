@@ -97,9 +97,9 @@ class AnalogAxisInputManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-input-analogaxisinputmanager.html
     """
     #  Qt3DInput::Input::AnalogAxisInputManager::AnalogAxisInputManager()
-    self._noteCreation(AnalogAxisInputManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input22AnalogAxisInputManagerC1Ev',
-    ))
+    self._noteCreation(AnalogAxisInputManager, lambda: Rituals.callFrom(
+        'Qt3DInput',
+        'ritual_ZN9Qt3DInput5Input22AnalogAxisInputManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

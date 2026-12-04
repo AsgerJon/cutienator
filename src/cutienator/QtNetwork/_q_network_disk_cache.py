@@ -128,10 +128,9 @@ class QNetworkDiskCache(QAbstractNetworkCache):
       The text Qt gave back.
     """
     #  QString QNetworkDiskCache::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QNetworkDiskCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkDiskCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,10 +337,9 @@ class QNetworkDiskCache(QAbstractNetworkCache):
       object. May be left out, as in Qt: it is then None.
     """
     #  QNetworkDiskCache::QNetworkDiskCache(QObject *parent)
-    self._noteCreation(QNetworkDiskCache, lambda: Rituals.call(
-        'ritual_ZN17QNetworkDiskCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QNetworkDiskCache, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QNetworkDiskCacheC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,9 +147,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       A new cute QBitArray around the copy Qt gave back. Python owns it.
     """
     #  QBitArray QBitArray::fromBits(const char *data, qsizetype len)
-    address = Rituals.call(
-        'ritual_ZN9QBitArray8fromBitsEPKcx', data, len(data),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QBitArray8fromBitsEPKcx', data, len(data))
     return QBitArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,10 +424,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       A new cute QBitArray around the copy Qt gave back. Python owns it.
     """
     #  QBitArray operator&(const QBitArray &a1, const QBitArray &a2)
-    address = Rituals.call(
-        'ritual_ZanRK9QBitArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZanRK9QBitArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a2))
     return QBitArray._cuteOwning(address)
 
   @overload.fallback
@@ -462,10 +460,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       A new cute QBitArray around the copy Qt gave back. Python owns it.
     """
     #  QBitArray operator|(const QBitArray &a1, const QBitArray &a2)
-    address = Rituals.call(
-        'ritual_ZorRK9QBitArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZorRK9QBitArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a2))
     return QBitArray._cuteOwning(address)
 
   @overload.fallback
@@ -499,10 +496,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       A new cute QBitArray around the copy Qt gave back. Python owns it.
     """
     #  QBitArray operator^(const QBitArray &a1, const QBitArray &a2)
-    address = Rituals.call(
-        'ritual_ZeoRK9QBitArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZeoRK9QBitArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a2))
     return QBitArray._cuteOwning(address)
 
   @overload.fallback
@@ -537,10 +533,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QBitArray &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK9QBitArray',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QDataStreamRK9QBitArray',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -566,7 +561,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       A new cute QBitArray around the copy Qt gave back. Python owns it.
     """
     #  QBitArray operator~(QBitArray a)
-    address = Rituals.call('ritual_Zco9QBitArray', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zco9QBitArray', CuteMixin._valueOf(self))
     return QBitArray._cuteOwning(address)
 
   @overload(int)
@@ -689,10 +685,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QBitArray &lhs, const QBitArray &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QBitArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QBitArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -718,10 +713,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QBitArray &lhs, const QBitArray &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QBitArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QBitArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -745,9 +739,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#QBitArray
     """
     #  QBitArray::QBitArray()
-    self._noteCreation(QBitArray, lambda: Rituals.call(
-        'ritual_ZN9QBitArrayC1Ev',
-    ))
+    self._noteCreation(QBitArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QBitArrayC1Ev'))
 
   @overload(int)
   @overload(int, bool)
@@ -768,9 +761,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QBitArray::QBitArray(qsizetype size, bool val)
-    self._noteCreation(QBitArray, lambda: Rituals.call(
-        'ritual_ZN9QBitArrayC1Exb', size, val,
-    ))
+    self._noteCreation(QBitArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QBitArrayC1Exb', size, val))
 
   @overload(THIS)
   def __init__(self, other: QBitArray) -> None:
@@ -788,9 +780,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBitArray::QBitArray(const QBitArray &other)
-    self._noteCreation(QBitArray, lambda: Rituals.call(
-        'ritual_ZN9QBitArrayC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBitArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QBitArrayC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

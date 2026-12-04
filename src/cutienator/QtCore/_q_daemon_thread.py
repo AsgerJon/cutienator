@@ -132,10 +132,9 @@ class QDaemonThread(QThread):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDaemonThread::QDaemonThread(QObject *parent)
-    self._noteCreation(QDaemonThread, lambda: Rituals.call(
-        'ritual_ZN13QDaemonThreadC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDaemonThread, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QDaemonThreadC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

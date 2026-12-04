@@ -208,9 +208,8 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-jointnamesandlocalposes.html
     """
     #  Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses()
-    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1Ev',
-    ))
+    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: JointNamesAndLocalPoses) -> None:
@@ -232,10 +231,9 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses(const
     #      Qt3DCore::JointNamesAndLocalPoses &other)
-    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

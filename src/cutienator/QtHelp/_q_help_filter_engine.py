@@ -135,10 +135,9 @@ class QHelpFilterEngine(QObject):
       The text Qt gave back.
     """
     #  QString QHelpFilterEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QHelpFilterEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpFilterEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,10 +515,9 @@ class QHelpFilterEngine(QObject):
       object.
     """
     #  QHelpFilterEngine::QHelpFilterEngine(QHelpEngineCore *helpEngine)
-    self._noteCreation(QHelpFilterEngine, lambda: Rituals.call(
-        'ritual_ZN17QHelpFilterEngineC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine),
-    ))
+    self._noteCreation(QHelpFilterEngine, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpFilterEngineC1EP15QHelpEngineCore',
+        self._addressOf(helpEngine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

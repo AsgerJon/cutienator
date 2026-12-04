@@ -124,10 +124,9 @@ class GridPanel(QWidget):
     """
     #  QString qdesigner_internal::GridPanel::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal9GridPanel2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9GridPanel2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,10 +362,9 @@ class GridPanel(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::GridPanel::GridPanel(QWidget *parent)
-    self._noteCreation(GridPanel, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal9GridPanelC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(GridPanel, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9GridPanelC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

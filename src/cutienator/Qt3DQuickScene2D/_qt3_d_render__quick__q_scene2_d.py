@@ -143,10 +143,10 @@ class QScene2D(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::Quick::QScene2D::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick8QScene2D2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,10 +430,10 @@ class QScene2D(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::Quick::QScene2D::QScene2D(Qt3DCore::QNode *parent)
-    self._noteCreation(QScene2D, lambda: Rituals.call(
+    self._noteCreation(QScene2D, lambda: Rituals.callFrom(
+        'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick8QScene2DC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

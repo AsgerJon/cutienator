@@ -101,7 +101,8 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QImagePixmapCleanupHooks *QImagePixmapCleanupHooks::instance()
-    address = Rituals.call('ritual_ZN24QImagePixmapCleanupHooks8instanceEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QImagePixmapCleanupHooks8instanceEv')
     return QImagePixmapCleanupHooks._cuteAt(address)
 
   @staticmethod
@@ -122,10 +123,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QImagePixmapCleanupHooks::enableCleanupHooks(const QImage &image)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks18enableCleanupHooksERK6QImage',
-        CuteMixin._valueOf(image),
-    )
+        CuteMixin._valueOf(image))
 
   @staticmethod
   @overload(QPixmap)
@@ -146,10 +147,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     """
     #  void QImagePixmapCleanupHooks::enableCleanupHooks(const QPixmap
     #      &pixmap)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks18enableCleanupHooksERK7QPixmap',
-        CuteMixin._valueOf(pixmap),
-    )
+        CuteMixin._valueOf(pixmap))
 
   @staticmethod
   @overload(QPlatformPixmap)
@@ -171,11 +172,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     """
     #  void QImagePixmapCleanupHooks::enableCleanupHooks(QPlatformPixmap
     #      *handle)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks18enableCleanupHooksEP15QPlatfo'
-        'rmPixmap',
-        CuteMixin._addressOf(handle),
-    )
+        'rmPixmap', CuteMixin._addressOf(handle))
 
   @staticmethod
   @overload(QImage)
@@ -195,10 +195,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QImagePixmapCleanupHooks::isImageCached(const QImage &image)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks13isImageCachedERK6QImage',
-        CuteMixin._valueOf(image),
-    )
+        CuteMixin._valueOf(image))
 
   @staticmethod
   @overload(QPixmap)
@@ -218,10 +218,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QImagePixmapCleanupHooks::isPixmapCached(const QPixmap &pixmap)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks14isPixmapCachedERK7QPixmap',
-        CuteMixin._valueOf(pixmap),
-    )
+        CuteMixin._valueOf(pixmap))
 
   @staticmethod
   @overload(QPlatformPixmap)
@@ -246,11 +246,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     """
     #  void QImagePixmapCleanupHooks::executePlatformPixmapModificationHooks(
     #      QPlatformPixmap *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks38executePlatformPixmapModifica'
-        'tionHooksEP15QPlatformPixmap',
-        CuteMixin._addressOf(pmd),
-    )
+        'tionHooksEP15QPlatformPixmap', CuteMixin._addressOf(pmd))
 
   @staticmethod
   @overload(QPlatformPixmap)
@@ -275,11 +274,10 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     """
     #  void QImagePixmapCleanupHooks::executePlatformPixmapDestructionHooks(
     #      QPlatformPixmap *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QImagePixmapCleanupHooks37executePlatformPixmapDestruct'
-        'ionHooksEP15QPlatformPixmap',
-        CuteMixin._addressOf(pmd),
-    )
+        'ionHooksEP15QPlatformPixmap', CuteMixin._addressOf(pmd))
 
   @staticmethod
   @overload(int)
@@ -298,9 +296,9 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QImagePixmapCleanupHooks::executeImageHooks(qint64 key)
-    Rituals.call(
-        'ritual_ZN24QImagePixmapCleanupHooks17executeImageHooksEx', key,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QImagePixmapCleanupHooks17executeImageHooksEx',
+        key)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,9 +364,8 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html
     """
     #  QImagePixmapCleanupHooks::QImagePixmapCleanupHooks()
-    self._noteCreation(QImagePixmapCleanupHooks, lambda: Rituals.call(
-        'ritual_ZN24QImagePixmapCleanupHooksC1Ev',
-    ))
+    self._noteCreation(QImagePixmapCleanupHooks, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QImagePixmapCleanupHooksC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QImagePixmapCleanupHooks) -> None:
@@ -389,9 +386,9 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     """
     #  QImagePixmapCleanupHooks::QImagePixmapCleanupHooks(const
     #      QImagePixmapCleanupHooks &other)
-    self._noteCreation(QImagePixmapCleanupHooks, lambda: Rituals.call(
-        'ritual_ZN24QImagePixmapCleanupHooksC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QImagePixmapCleanupHooks, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QImagePixmapCleanupHooksC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

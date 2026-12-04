@@ -443,10 +443,9 @@ class QSvgPolyline(QSvgNode):
       own.
     """
     #  QSvgPolyline::QSvgPolyline(QSvgNode *parent, const QPolygonF &poly)
-    self._noteCreation(QSvgPolyline, lambda: Rituals.call(
-        'ritual_ZN12QSvgPolylineC1EP8QSvgNodeRK9QPolygonF',
-        self._addressOf(parent), self._valueOf(poly),
-    ))
+    self._noteCreation(QSvgPolyline, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN12QSvgPolylineC1EP8QSvgNodeRK9QPolygonF',
+        self._addressOf(parent), self._valueOf(poly)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

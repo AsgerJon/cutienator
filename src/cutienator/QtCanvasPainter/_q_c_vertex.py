@@ -208,9 +208,8 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcvertex.html#QCVertex
     """
     #  QCVertex::QCVertex()
-    self._noteCreation(QCVertex, lambda: Rituals.call(
-        'ritual_ZN8QCVertexC1Ev',
-    ))
+    self._noteCreation(QCVertex, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN8QCVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCVertex) -> None:
@@ -228,9 +227,9 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCVertex::QCVertex(const QCVertex &other)
-    self._noteCreation(QCVertex, lambda: Rituals.call(
-        'ritual_ZN8QCVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCVertex, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN8QCVertexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

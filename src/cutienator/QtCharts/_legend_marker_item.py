@@ -175,10 +175,9 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
       The text Qt gave back.
     """
     #  QString LegendMarkerItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16LegendMarkerItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16LegendMarkerItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1296,11 +1295,10 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
     """
     #  LegendMarkerItem::LegendMarkerItem(QLegendMarkerPrivate *marker,
     #      QGraphicsObject *parent)
-    self._noteCreation(LegendMarkerItem, lambda: Rituals.call(
+    self._noteCreation(LegendMarkerItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16LegendMarkerItemC1EP20QLegendMarkerPrivateP15QGraphicsO'
-        'bject',
-        self._addressOf(marker), self._addressOf(parent),
-    ))
+        'bject', self._addressOf(marker), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

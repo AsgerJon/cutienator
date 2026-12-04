@@ -237,12 +237,12 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
     #      QQmlJSTypeResolver *typeResolver, const
     #      QV4::CompiledData::Location &objectLocation, const
     #      QV4::CompiledData::Location &scopeLocation, QQmlJSLogger *logger)
-    self._noteCreation(QQmlJSFunctionInitializer, lambda: Rituals.call(
+    self._noteCreation(QQmlJSFunctionInitializer, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN25QQmlJSFunctionInitializerC1EPK18QQmlJSTypeResolverRKN3Q'
         'V412CompiledData8LocationES7_P12QQmlJSLogger',
         self._addressOf(typeResolver), self._valueOf(objectLocation),
-        self._valueOf(scopeLocation), self._addressOf(logger),
-    ))
+        self._valueOf(scopeLocation), self._addressOf(logger)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

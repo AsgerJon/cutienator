@@ -125,10 +125,10 @@ class QVideoOutputOrientationHandler(QObject):
     """
     #  QString QVideoOutputOrientationHandler::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN30QVideoOutputOrientationHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(bool)
@@ -147,10 +147,10 @@ class QVideoOutputOrientationHandler(QObject):
       Passed on as it is.
     """
     #  void QVideoOutputOrientationHandler::setIsRecording(bool isRecording)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN30QVideoOutputOrientationHandler14setIsRecordingEb',
-        isRecording,
-    )
+        isRecording)
 
   @staticmethod
   def isRecording() -> bool:
@@ -161,9 +161,9 @@ class QVideoOutputOrientationHandler(QObject):
     https://doc.qt.io/qt-6/qvideooutputorientationhandler.html#isRecording
     """
     #  bool QVideoOutputOrientationHandler::isRecording()
-    return Rituals.call(
-        'ritual_ZN30QVideoOutputOrientationHandler11isRecordingEv',
-    )
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN30QVideoOutputOrientationHandler11isRecordingEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,10 +294,11 @@ class QVideoOutputOrientationHandler(QObject):
     """
     #  QVideoOutputOrientationHandler::QVideoOutputOrientationHandler(QObject
     #      *parent)
-    self._noteCreation(QVideoOutputOrientationHandler, lambda: Rituals.call(
-        'ritual_ZN30QVideoOutputOrientationHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QVideoOutputOrientationHandler, lambda: Rituals.callFrom(
+            'QtMultimedia',
+            'ritual_ZN30QVideoOutputOrientationHandlerC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

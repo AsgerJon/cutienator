@@ -96,9 +96,8 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QSGTextureReader::supportedFileFormats()
-    address = Rituals.call(
-        'ritual_ZN16QSGTextureReader20supportedFileFormatsEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGTextureReader20supportedFileFormatsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -222,10 +221,9 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
     """
     #  QSGTextureReader::QSGTextureReader(QIODevice *device, const QString
     #      &fileName)
-    self._noteCreation(QSGTextureReader, lambda: Rituals.call(
-        'ritual_ZN16QSGTextureReaderC1EP9QIODeviceRK7QString',
-        self._addressOf(device), fileName,
-    ))
+    self._noteCreation(QSGTextureReader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGTextureReaderC1EP9QIODeviceRK7QString',
+        self._addressOf(device), fileName))
 
   @overload(THIS)
   def __init__(self, other: QSGTextureReader) -> None:
@@ -244,9 +242,9 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGTextureReader::QSGTextureReader(const QSGTextureReader &other)
-    self._noteCreation(QSGTextureReader, lambda: Rituals.call(
-        'ritual_ZN16QSGTextureReaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGTextureReader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGTextureReaderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

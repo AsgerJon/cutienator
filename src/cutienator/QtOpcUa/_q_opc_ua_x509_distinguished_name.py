@@ -102,10 +102,10 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QOpcUaX509DistinguishedName::typeToOid(Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN27QOpcUaX509DistinguishedName9typeToOidENS_4TypeE',
-        type.value,
-    )
+        type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,9 +254,8 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuax509distinguishedname.html
     """
     #  QOpcUaX509DistinguishedName::QOpcUaX509DistinguishedName()
-    self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaX509DistinguishedNameC1Ev',
-    ))
+    self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509DistinguishedName) -> None:
@@ -277,9 +276,9 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaX509DistinguishedName::QOpcUaX509DistinguishedName(const
     #      QOpcUaX509DistinguishedName &a0)
-    self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaX509DistinguishedNameC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

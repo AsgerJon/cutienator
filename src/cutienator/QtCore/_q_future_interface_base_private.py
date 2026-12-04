@@ -519,9 +519,9 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QFutureInterfaceBasePrivate::ProgressData::ProgressData()
       self._noteCreation(
-          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.call(
-              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev',
-          ))
+          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -547,10 +547,10 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       #  QFutureInterfaceBasePrivate::ProgressData::ProgressData(const
       #      QFutureInterfaceBasePrivate::ProgressData &other)
       self._noteCreation(
-          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.call(
+          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -805,9 +805,9 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QFutureInterfaceBasePrivate::RefCount::RefCount(int r, int rt)
       self._noteCreation(
-          QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.call(
-              'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1Eii', r, rt,
-          ))
+          QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1Eii', r, rt))
 
     @overload(THIS)
     def __init__(self, other: QFutureInterfaceBasePrivate.RefCount) -> None:
@@ -830,10 +830,10 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       #  QFutureInterfaceBasePrivate::RefCount::RefCount(const
       #      QFutureInterfaceBasePrivate::RefCount &other)
       self._noteCreation(
-          QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.call(
+          QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1539,11 +1539,10 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFutureInterfaceBasePrivate::QFutureInterfaceBasePrivate(
     #      QFutureInterfaceBase::State initialState)
-    self._noteCreation(QFutureInterfaceBasePrivate, lambda: Rituals.call(
+    self._noteCreation(QFutureInterfaceBasePrivate, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN27QFutureInterfaceBasePrivateC1EN20QFutureInterfaceBase5S'
-        'tateE',
-        initialState.value,
-    ))
+        'tateE', initialState.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

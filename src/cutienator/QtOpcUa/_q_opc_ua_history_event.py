@@ -232,10 +232,9 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaHistoryEvent &lhs, const
     #      QOpcUaHistoryEvent &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QOpcUaHistoryEventS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK18QOpcUaHistoryEventS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -263,10 +262,9 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaHistoryEvent &lhs, const
     #      QOpcUaHistoryEvent &rhs)
-    return Rituals.call(
-        'ritual_ZneRK18QOpcUaHistoryEventS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK18QOpcUaHistoryEventS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -292,9 +290,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuahistoryevent.html#QOpcUaHistoryEvent
     """
     #  QOpcUaHistoryEvent::QOpcUaHistoryEvent()
-    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.call(
-        'ritual_ZN18QOpcUaHistoryEventC1Ev',
-    ))
+    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1Ev'))
 
   @overload(str)
   def __init__(self, nodeId: str) -> None:
@@ -313,9 +310,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QOpcUaHistoryEvent::QOpcUaHistoryEvent(const QString &nodeId)
-    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.call(
-        'ritual_ZN18QOpcUaHistoryEventC1ERK7QString', nodeId,
-    ))
+    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1ERK7QString', nodeId))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryEvent) -> None:
@@ -336,9 +332,9 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryEvent::QOpcUaHistoryEvent(const QOpcUaHistoryEvent
     #      &other)
-    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.call(
-        'ritual_ZN18QOpcUaHistoryEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

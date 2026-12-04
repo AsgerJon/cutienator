@@ -406,9 +406,8 @@ class QSvgOffsetStyle(QSvgStyleProperty):
     https://doc.qt.io/qt-6/qsvgoffsetstyle.html#QSvgOffsetStyle
     """
     #  QSvgOffsetStyle::QSvgOffsetStyle()
-    self._noteCreation(QSvgOffsetStyle, lambda: Rituals.call(
-        'ritual_ZN15QSvgOffsetStyleC1Ev',
-    ))
+    self._noteCreation(QSvgOffsetStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgOffsetStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgOffsetStyle) -> None:
@@ -427,9 +426,8 @@ class QSvgOffsetStyle(QSvgStyleProperty):
       Python's own.
     """
     #  QSvgOffsetStyle::QSvgOffsetStyle(const QSvgOffsetStyle &other)
-    self._noteCreation(QSvgOffsetStyle, lambda: Rituals.call(
-        'ritual_ZN15QSvgOffsetStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgOffsetStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgOffsetStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,9 +118,9 @@ class QQuickImplicitSizeItemPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickimplicitsizeitemprivate.html
     """
     #  QQuickImplicitSizeItemPrivate::QQuickImplicitSizeItemPrivate()
-    self._noteCreation(QQuickImplicitSizeItemPrivate, lambda: Rituals.call(
-        'ritual_ZN29QQuickImplicitSizeItemPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickImplicitSizeItemPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN29QQuickImplicitSizeItemPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -244,11 +244,10 @@ class QSpinBoxValidator(QValidator):
     """
     #  QSpinBoxValidator::QSpinBoxValidator(QAbstractSpinBox *qptr,
     #      QAbstractSpinBoxPrivate *dptr)
-    self._noteCreation(QSpinBoxValidator, lambda: Rituals.call(
+    self._noteCreation(QSpinBoxValidator, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QSpinBoxValidatorC1EP16QAbstractSpinBoxP23QAbstractSpin'
-        'BoxPrivate',
-        self._addressOf(qptr), self._addressOf(dptr),
-    ))
+        'BoxPrivate', self._addressOf(qptr), self._addressOf(dptr)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

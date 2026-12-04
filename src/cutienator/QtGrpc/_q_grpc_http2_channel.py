@@ -155,9 +155,9 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri)
-    self._noteCreation(QGrpcHttp2Channel, lambda: Rituals.call(
-        'ritual_ZN17QGrpcHttp2ChannelC1ERK4QUrl', self._valueOf(hostUri),
-    ))
+    self._noteCreation(QGrpcHttp2Channel, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN17QGrpcHttp2ChannelC1ERK4QUrl',
+        self._valueOf(hostUri)))
 
   @overload(QUrl, QGrpcChannelOptions)
   def __init__(self, hostUri: QUrl, options: QGrpcChannelOptions) -> None:
@@ -181,10 +181,10 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
     """
     #  QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri, const
     #      QGrpcChannelOptions &options)
-    self._noteCreation(QGrpcHttp2Channel, lambda: Rituals.call(
+    self._noteCreation(QGrpcHttp2Channel, lambda: Rituals.callFrom(
+        'QtGrpc',
         'ritual_ZN17QGrpcHttp2ChannelC1ERK4QUrlRK19QGrpcChannelOptions',
-        self._valueOf(hostUri), self._valueOf(options),
-    ))
+        self._valueOf(hostUri), self._valueOf(options)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

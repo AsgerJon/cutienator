@@ -123,10 +123,9 @@ class QDesignerDockWidget(QDockWidget):
       The text Qt gave back.
     """
     #  QString QDesignerDockWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QDesignerDockWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN19QDesignerDockWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,10 +340,9 @@ class QDesignerDockWidget(QDockWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDesignerDockWidget::QDesignerDockWidget(QWidget *parent)
-    self._noteCreation(QDesignerDockWidget, lambda: Rituals.call(
-        'ritual_ZN19QDesignerDockWidgetC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QDesignerDockWidget, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN19QDesignerDockWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

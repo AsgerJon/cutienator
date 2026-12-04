@@ -311,10 +311,10 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyResolver::QQmlPropertyResolver(const
     #      QQmlPropertyCache::ConstPtr &cache)
-    self._noteCreation(QQmlPropertyResolver, lambda: Rituals.call(
+    self._noteCreation(QQmlPropertyResolver, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlPropertyResolverC1ERKN17QQmlPropertyCache8ConstPtrE',
-        self._valueOf(cache),
-    ))
+        self._valueOf(cache)))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyResolver) -> None:
@@ -335,9 +335,9 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyResolver::QQmlPropertyResolver(const QQmlPropertyResolver
     #      &other)
-    self._noteCreation(QQmlPropertyResolver, lambda: Rituals.call(
-        'ritual_ZN20QQmlPropertyResolverC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPropertyResolver, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlPropertyResolverC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

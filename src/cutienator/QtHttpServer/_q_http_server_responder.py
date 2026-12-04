@@ -267,10 +267,10 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QHttpServerResponder::QHttpServerResponder(QHttpServerStream *stream)
-    self._noteCreation(QHttpServerResponder, lambda: Rituals.call(
+    self._noteCreation(QHttpServerResponder, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN20QHttpServerResponderC1EP17QHttpServerStream',
-        self._addressOf(stream),
-    ))
+        self._addressOf(stream)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

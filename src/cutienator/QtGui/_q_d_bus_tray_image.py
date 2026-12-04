@@ -178,9 +178,8 @@ class QDBusTrayImage(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbustrayimage.html#QDBusTrayImage
     """
     #  QDBusTrayImage::QDBusTrayImage()
-    self._noteCreation(QDBusTrayImage, lambda: Rituals.call(
-        'ritual_ZN14QDBusTrayImageC1Ev',
-    ))
+    self._noteCreation(QDBusTrayImage, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDBusTrayImageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusTrayImage) -> None:
@@ -198,9 +197,8 @@ class QDBusTrayImage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusTrayImage::QDBusTrayImage(const QDBusTrayImage &other)
-    self._noteCreation(QDBusTrayImage, lambda: Rituals.call(
-        'ritual_ZN14QDBusTrayImageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusTrayImage, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDBusTrayImageC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

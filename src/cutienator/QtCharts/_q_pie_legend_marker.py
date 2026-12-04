@@ -126,10 +126,9 @@ class QPieLegendMarker(QLegendMarker):
       The text Qt gave back.
     """
     #  QString QPieLegendMarker::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPieLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QPieLegendMarker2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,12 +257,11 @@ class QPieLegendMarker(QLegendMarker):
     """
     #  QPieLegendMarker::QPieLegendMarker(QPieSeries *series, QPieSlice
     #      *slice, QLegend *legend, QObject *parent)
-    self._noteCreation(QPieLegendMarker, lambda: Rituals.call(
+    self._noteCreation(QPieLegendMarker, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16QPieLegendMarkerC1EP10QPieSeriesP9QPieSliceP7QLegendP7Q'
-        'Object',
-        self._addressOf(series), self._addressOf(slice),
-        self._addressOf(legend), self._addressOf(parent, 'QObject'),
-    ))
+        'Object', self._addressOf(series), self._addressOf(slice),
+        self._addressOf(legend), self._addressOf(parent, 'QObject')))
 
   @overload(QPieLegendMarkerPrivate)
   @overload(QPieLegendMarkerPrivate, QObject)
@@ -294,10 +292,10 @@ class QPieLegendMarker(QLegendMarker):
     """
     #  QPieLegendMarker::QPieLegendMarker(QPieLegendMarkerPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QPieLegendMarker, lambda: Rituals.call(
+    self._noteCreation(QPieLegendMarker, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16QPieLegendMarkerC1ER23QPieLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

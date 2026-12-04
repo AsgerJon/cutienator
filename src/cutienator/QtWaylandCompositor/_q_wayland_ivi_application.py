@@ -120,10 +120,10 @@ class QWaylandIviApplication(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandIviApplication::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN22QWaylandIviApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -142,7 +142,9 @@ class QWaylandIviApplication(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandIviApplication::interface()
-    return Rituals.call('ritual_ZN22QWaylandIviApplication9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN22QWaylandIviApplication9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -159,9 +161,9 @@ class QWaylandIviApplication(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandIviApplication::interfaceName()
-    address = Rituals.call(
-        'ritual_ZN22QWaylandIviApplication13interfaceNameEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN22QWaylandIviApplication13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -260,9 +262,8 @@ class QWaylandIviApplication(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandiviapplication.html#QWaylandIviApplication
     """
     #  QWaylandIviApplication::QWaylandIviApplication()
-    self._noteCreation(QWaylandIviApplication, lambda: Rituals.call(
-        'ritual_ZN22QWaylandIviApplicationC1Ev',
-    ))
+    self._noteCreation(QWaylandIviApplication, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN22QWaylandIviApplicationC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -284,10 +285,10 @@ class QWaylandIviApplication(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandIviApplication::QWaylandIviApplication(QWaylandCompositor
     #      *compositor)
-    self._noteCreation(QWaylandIviApplication, lambda: Rituals.call(
+    self._noteCreation(QWaylandIviApplication, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN22QWaylandIviApplicationC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

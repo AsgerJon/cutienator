@@ -139,10 +139,9 @@ class QAbstractAspect(QObject):
     """
     #  QString Qt3DCore::QAbstractAspect::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore15QAbstractAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QAbstractAspect2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +328,9 @@ class QAbstractAspect(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QAbstractAspect::QAbstractAspect(QObject *parent)
-    self._noteCreation(QAbstractAspect, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore15QAbstractAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QAbstractAspectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'])
   @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], QObject)
@@ -363,11 +361,11 @@ class QAbstractAspect(QObject):
     """
     #  Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QAbstractAspect, lambda: Rituals.call(
+    self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivate'
-        'EP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'EP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

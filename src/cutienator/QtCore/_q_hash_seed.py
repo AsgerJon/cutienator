@@ -75,7 +75,7 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
       A new cute QHashSeed around the copy Qt gave back. Python owns it.
     """
     #  QHashSeed QHashSeed::globalSeed()
-    address = Rituals.call('ritual_ZN9QHashSeed10globalSeedEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN9QHashSeed10globalSeedEv')
     return QHashSeed._cuteOwning(address)
 
   @staticmethod
@@ -87,7 +87,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhashseed.html#setDeterministicGlobalSeed
     """
     #  void QHashSeed::setDeterministicGlobalSeed()
-    Rituals.call('ritual_ZN9QHashSeed26setDeterministicGlobalSeedEv')
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QHashSeed26setDeterministicGlobalSeedEv')
 
   @staticmethod
   def resetRandomGlobalSeed() -> None:
@@ -98,7 +99,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhashseed.html#resetRandomGlobalSeed
     """
     #  void QHashSeed::resetRandomGlobalSeed()
-    Rituals.call('ritual_ZN9QHashSeed21resetRandomGlobalSeedEv')
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QHashSeed21resetRandomGlobalSeedEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,9 +200,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QHashSeed::QHashSeed(size_t d)
-    self._noteCreation(QHashSeed, lambda: Rituals.call(
-        'ritual_ZN9QHashSeedC1Em', d,
-    ))
+    self._noteCreation(QHashSeed, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QHashSeedC1Em', d))
 
   @overload(THIS)
   def __init__(self, other: QHashSeed) -> None:
@@ -218,9 +219,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHashSeed::QHashSeed(const QHashSeed &other)
-    self._noteCreation(QHashSeed, lambda: Rituals.call(
-        'ritual_ZN9QHashSeedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHashSeed, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QHashSeedC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

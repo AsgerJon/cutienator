@@ -146,10 +146,9 @@ class CandlestickChartItem(ChartItem):
       The text Qt gave back.
     """
     #  QString CandlestickChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20CandlestickChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20CandlestickChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,11 +500,11 @@ class CandlestickChartItem(ChartItem):
     """
     #  CandlestickChartItem::CandlestickChartItem(QCandlestickSeries *series,
     #      QGraphicsItem *item)
-    self._noteCreation(CandlestickChartItem, lambda: Rituals.call(
+    self._noteCreation(CandlestickChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN20CandlestickChartItemC1EP18QCandlestickSeriesP13QGraphic'
-        'sItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        'sItem', self._addressOf(series),
+        self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -217,11 +217,11 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
     """
     #  QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(QWidget
     #      *widget, QPointingDevice *aDevice, bool autoCommit)
-    self._noteCreation(QTouchEventWidgetSequence, lambda: Rituals.call(
+    self._noteCreation(QTouchEventWidgetSequence, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN5QTest25QTouchEventWidgetSequenceC1EP7QWidgetP15QPointing'
-        'Deviceb',
-        self._addressOf(widget), self._addressOf(aDevice), autoCommit,
-    ))
+        'Deviceb', self._addressOf(widget), self._addressOf(aDevice),
+        autoCommit))
 
   @overload(THIS)
   def __init__(self, other: QTouchEventWidgetSequence) -> None:
@@ -243,10 +243,9 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
     """
     #  QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(const
     #      QTest::QTouchEventWidgetSequence &other)
-    self._noteCreation(QTouchEventWidgetSequence, lambda: Rituals.call(
-        'ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QTouchEventWidgetSequence, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

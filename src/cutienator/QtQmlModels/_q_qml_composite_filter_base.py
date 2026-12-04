@@ -148,10 +148,9 @@ class QQmlCompositeFilterBase(QQmlFilterCompositor):
     """
     #  QString QQmlCompositeFilterBase::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQmlCompositeFilterBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN23QQmlCompositeFilterBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,10 +291,9 @@ class QQmlCompositeFilterBase(QQmlFilterCompositor):
       object.
     """
     #  QQmlCompositeFilterBase::QQmlCompositeFilterBase(QObject *parent)
-    self._noteCreation(QQmlCompositeFilterBase, lambda: Rituals.call(
-        'ritual_ZN23QQmlCompositeFilterBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlCompositeFilterBase, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN23QQmlCompositeFilterBaseC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlFilterCompositorPrivate, QObject)
   @overload(QQmlFilterCompositorPrivate, NoneType)
@@ -328,11 +326,11 @@ class QQmlCompositeFilterBase(QQmlFilterCompositor):
     """
     #  QQmlCompositeFilterBase::QQmlCompositeFilterBase(
     #      QQmlFilterCompositorPrivate *priv, QObject *parent)
-    self._noteCreation(QQmlCompositeFilterBase, lambda: Rituals.call(
+    self._noteCreation(QQmlCompositeFilterBase, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN23QQmlCompositeFilterBaseC1EP27QQmlFilterCompositorPrivat'
-        'eP7QObject',
-        self._addressOf(priv), self._addressOf(parent, 'QObject'),
-    ))
+        'eP7QObject', self._addressOf(priv),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

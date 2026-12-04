@@ -706,9 +706,8 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlottiebase.html#QLottieBase
     """
     #  QLottieBase::QLottieBase()
-    self._noteCreation(QLottieBase, lambda: Rituals.call(
-        'ritual_ZN11QLottieBaseC1Ev',
-    ))
+    self._noteCreation(QLottieBase, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieBase) -> None:
@@ -726,9 +725,8 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLottieBase::QLottieBase(const QLottieBase &other)
-    self._noteCreation(QLottieBase, lambda: Rituals.call(
-        'ritual_ZN11QLottieBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieBase, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieBaseC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -366,11 +366,10 @@ class QLineEditPrivate(QWidgetPrivate):
       #  QLineEditPrivate::SideWidgetEntry::SideWidgetEntry(QWidget *w,
       #      QAction *a, int _flags)
       self._noteCreation(
-          QLineEditPrivate.SideWidgetEntry, lambda: Rituals.call(
+          QLineEditPrivate.SideWidgetEntry, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN16QLineEditPrivate15SideWidgetEntryC1EP7QWidgetP7QA'
-              'ctioni',
-              self._addressOf(w), self._addressOf(a), _flags,
-          ))
+              'ctioni', self._addressOf(w), self._addressOf(a), _flags))
 
     @overload(THIS)
     def __init__(self, other: QLineEditPrivate.SideWidgetEntry) -> None:
@@ -393,10 +392,10 @@ class QLineEditPrivate(QWidgetPrivate):
       #  QLineEditPrivate::SideWidgetEntry::SideWidgetEntry(const
       #      QLineEditPrivate::SideWidgetEntry &other)
       self._noteCreation(
-          QLineEditPrivate.SideWidgetEntry, lambda: Rituals.call(
+          QLineEditPrivate.SideWidgetEntry, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN16QLineEditPrivate15SideWidgetEntryC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,9 +605,9 @@ class QLineEditPrivate(QWidgetPrivate):
       """
       #  QLineEditPrivate::SideWidgetLocation::SideWidgetLocation()
       self._noteCreation(
-          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.call(
-              'ritual_ZN16QLineEditPrivate18SideWidgetLocationC1Ev',
-          ))
+          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN16QLineEditPrivate18SideWidgetLocationC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLineEditPrivate.SideWidgetLocation) -> None:
@@ -631,10 +630,10 @@ class QLineEditPrivate(QWidgetPrivate):
       #  QLineEditPrivate::SideWidgetLocation::SideWidgetLocation(const
       #      QLineEditPrivate::SideWidgetLocation &other)
       self._noteCreation(
-          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.call(
+          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN16QLineEditPrivate18SideWidgetLocationC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -894,9 +893,9 @@ class QLineEditPrivate(QWidgetPrivate):
       """
       #  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters()
       self._noteCreation(
-          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.call(
-              'ritual_ZN16QLineEditPrivate20SideWidgetParametersC1Ev',
-          ))
+          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN16QLineEditPrivate20SideWidgetParametersC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLineEditPrivate.SideWidgetParameters) -> None:
@@ -919,10 +918,10 @@ class QLineEditPrivate(QWidgetPrivate):
       #  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters(const
       #      QLineEditPrivate::SideWidgetParameters &other)
       self._noteCreation(
-          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.call(
+          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN16QLineEditPrivate20SideWidgetParametersC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -973,10 +972,9 @@ class QLineEditPrivate(QWidgetPrivate):
       no object.
     """
     #  QLineEditPrivate *QLineEditPrivate::get(QLineEdit *lineEdit)
-    address = Rituals.call(
-        'ritual_ZN16QLineEditPrivate3getEP9QLineEdit',
-        CuteMixin._addressOf(lineEdit),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QLineEditPrivate3getEP9QLineEdit',
+        CuteMixin._addressOf(lineEdit))
     return QLineEditPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1604,9 +1602,8 @@ class QLineEditPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qlineeditprivate.html#QLineEditPrivate
     """
     #  QLineEditPrivate::QLineEditPrivate()
-    self._noteCreation(QLineEditPrivate, lambda: Rituals.call(
-        'ritual_ZN16QLineEditPrivateC1Ev',
-    ))
+    self._noteCreation(QLineEditPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QLineEditPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

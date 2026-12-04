@@ -116,10 +116,9 @@ class QTexture2DArray(Qt3DRender.QAbstractTexture):
     """
     #  QString Qt3DRender::QTexture2DArray::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender15QTexture2DArray2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QTexture2DArray2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,10 +203,10 @@ class QTexture2DArray(Qt3DRender.QAbstractTexture):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QTexture2DArray::QTexture2DArray(Qt3DCore::QNode *parent)
-    self._noteCreation(QTexture2DArray, lambda: Rituals.call(
+    self._noteCreation(QTexture2DArray, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender15QTexture2DArrayC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

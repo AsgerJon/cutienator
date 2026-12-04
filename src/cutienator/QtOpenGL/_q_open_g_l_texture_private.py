@@ -126,10 +126,9 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QOpenGLTexturePrivate::mipLevelSize(int mipLevel, int
     #      baseLevelSize)
-    return Rituals.call(
-        'ritual_ZN21QOpenGLTexturePrivate12mipLevelSizeEii',
-        mipLevel, baseLevelSize,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN21QOpenGLTexturePrivate12mipLevelSizeEii',
+        mipLevel, baseLevelSize)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1475,10 +1474,10 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTexturePrivate::QOpenGLTexturePrivate(QOpenGLTexture::Target
     #      textureTarget, QOpenGLTexture *qq)
-    self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.call(
+    self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN21QOpenGLTexturePrivateC1EN14QOpenGLTexture6TargetEPS0_',
-        textureTarget.value, self._addressOf(qq),
-    ))
+        textureTarget.value, self._addressOf(qq)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLTexturePrivate) -> None:
@@ -1499,9 +1498,9 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTexturePrivate::QOpenGLTexturePrivate(const
     #      QOpenGLTexturePrivate &other)
-    self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLTexturePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN21QOpenGLTexturePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

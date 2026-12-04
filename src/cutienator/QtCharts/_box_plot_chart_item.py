@@ -144,10 +144,9 @@ class BoxPlotChartItem(ChartItem):
       The text Qt gave back.
     """
     #  QString BoxPlotChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16BoxPlotChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16BoxPlotChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,10 +462,10 @@ class BoxPlotChartItem(ChartItem):
     """
     #  BoxPlotChartItem::BoxPlotChartItem(QBoxPlotSeries *series,
     #      QGraphicsItem *item)
-    self._noteCreation(BoxPlotChartItem, lambda: Rituals.call(
+    self._noteCreation(BoxPlotChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16BoxPlotChartItemC1EP14QBoxPlotSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

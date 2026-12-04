@@ -117,9 +117,8 @@ class LogicalDeviceManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-input-logicaldevicemanager.html
     """
     #  Qt3DInput::Input::LogicalDeviceManager::LogicalDeviceManager()
-    self._noteCreation(LogicalDeviceManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input20LogicalDeviceManagerC1Ev',
-    ))
+    self._noteCreation(LogicalDeviceManager, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input20LogicalDeviceManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

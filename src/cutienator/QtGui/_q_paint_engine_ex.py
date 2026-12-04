@@ -511,9 +511,8 @@ class QPaintEngineEx(QPaintEngine):
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#QPaintEngineEx
     """
     #  QPaintEngineEx::QPaintEngineEx()
-    self._noteCreation(QPaintEngineEx, lambda: Rituals.call(
-        'ritual_ZN14QPaintEngineExC1Ev',
-    ))
+    self._noteCreation(QPaintEngineEx, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPaintEngineExC1Ev'))
 
   @overload(QPaintEngineExPrivate)
   def __init__(self, data: QPaintEngineExPrivate) -> None:
@@ -532,10 +531,9 @@ class QPaintEngineEx(QPaintEngine):
       change: the change is seen in the object.
     """
     #  QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)
-    self._noteCreation(QPaintEngineEx, lambda: Rituals.call(
-        'ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate',
-        self._addressOf(data),
-    ))
+    self._noteCreation(QPaintEngineEx, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate',
+        self._addressOf(data)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

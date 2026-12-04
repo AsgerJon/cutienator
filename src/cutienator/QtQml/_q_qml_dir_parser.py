@@ -348,9 +348,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmldirparser-component.html#Component
       """
       #  QQmlDirParser::Component::Component()
-      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser9ComponentC1Ev',
-      ))
+      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser9ComponentC1Ev'))
 
     @overload(str, str, QTypeRevision)
     def __init__(
@@ -383,11 +382,10 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Component::Component(const QString &typeName, const
       #      QString &fileName, QTypeRevision version)
-      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.call(
+      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN13QQmlDirParser9ComponentC1ERK7QStringS3_13QTypeRevisio'
-          'n',
-          typeName, fileName, self._valueOf(version),
-      ))
+          'n', typeName, fileName, self._valueOf(version)))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Component) -> None:
@@ -408,9 +406,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Component::Component(const QQmlDirParser::Component
       #      &other)
-      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser9ComponentC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser9ComponentC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,10 +642,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(const Import &lhs, const Import &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN13QQmlDirParser6ImportES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZeqRKN13QQmlDirParser6ImportES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -674,10 +671,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator!=(const Import &lhs, const Import &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN13QQmlDirParser6ImportES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZneRKN13QQmlDirParser6ImportES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -701,9 +697,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-import.html#Import
       """
       #  QQmlDirParser::Import::Import()
-      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6ImportC1Ev',
-      ))
+      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6ImportC1Ev'))
 
     @overload(str, QTypeRevision, Flags)
     def __init__(
@@ -734,11 +729,10 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Import::Import(QString module, QTypeRevision version,
       #      Flags flags)
-      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.call(
+      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN13QQmlDirParser6ImportC1E7QString13QTypeRevision6QFlags'
-          'INS0_4FlagEE',
-          module, self._valueOf(version), flags.value,
-      ))
+          'INS0_4FlagEE', module, self._valueOf(version), flags.value))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Import) -> None:
@@ -756,9 +750,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlDirParser::Import::Import(const QQmlDirParser::Import &other)
-      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6ImportC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6ImportC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,9 +956,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-plugin.html#Plugin
       """
       #  QQmlDirParser::Plugin::Plugin()
-      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6PluginC1Ev',
-      ))
+      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1Ev'))
 
     @overload(str, str, bool)
     def __init__(self, name: str, path: str, optional: bool) -> None:
@@ -989,10 +982,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Plugin::Plugin(const QString &name, const QString
       #      &path, bool optional)
-      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6PluginC1ERK7QStringS3_b',
-          name, path, optional,
-      ))
+      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1ERK7QStringS3_b', name,
+          path, optional))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Plugin) -> None:
@@ -1010,9 +1002,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlDirParser::Plugin::Plugin(const QQmlDirParser::Plugin &other)
-      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6PluginC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1236,9 +1228,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-script.html#Script
       """
       #  QQmlDirParser::Script::Script()
-      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6ScriptC1Ev',
-      ))
+      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6ScriptC1Ev'))
 
     @overload(str, str, QTypeRevision)
     def __init__(
@@ -1269,10 +1260,10 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Script::Script(const QString &nameSpace, const
       #      QString &fileName, QTypeRevision version)
-      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.call(
+      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN13QQmlDirParser6ScriptC1ERK7QStringS3_13QTypeRevision',
-          nameSpace, fileName, self._valueOf(version),
-      ))
+          nameSpace, fileName, self._valueOf(version)))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Script) -> None:
@@ -1290,9 +1281,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlDirParser::Script::Script(const QQmlDirParser::Script &other)
-      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.call(
-          'ritual_ZN13QQmlDirParser6ScriptC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN13QQmlDirParser6ScriptC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1361,10 +1352,10 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlDirParser::checkNonRelative(const char *item, const QString
     #      &typeName, const QString &fileName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN13QQmlDirParser16checkNonRelativeEPKcRK7QStringS4_',
-        CuteMixin._bytesOf(item), typeName, fileName,
-    )
+        CuteMixin._bytesOf(item), typeName, fileName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2017,9 +2008,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#QQmlDirParser
     """
     #  QQmlDirParser::QQmlDirParser()
-    self._noteCreation(QQmlDirParser, lambda: Rituals.call(
-        'ritual_ZN13QQmlDirParserC1Ev',
-    ))
+    self._noteCreation(QQmlDirParser, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlDirParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlDirParser) -> None:
@@ -2037,9 +2027,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlDirParser::QQmlDirParser(const QQmlDirParser &other)
-    self._noteCreation(QQmlDirParser, lambda: Rituals.call(
-        'ritual_ZN13QQmlDirParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlDirParser, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlDirParserC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

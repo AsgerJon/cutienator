@@ -463,12 +463,12 @@ class QSGRhiTextureGlyphCache(QImageTextureGlyphCache):
     if color is None:
       from ..QtGui import QColor
       color = QColor()
-    self._noteCreation(QSGRhiTextureGlyphCache, lambda: Rituals.call(
+    self._noteCreation(QSGRhiTextureGlyphCache, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN23QSGRhiTextureGlyphCacheC1EP23QSGDefaultRenderContextN11'
         'QFontEngine11GlyphFormatERK10QTransformRK6QColor',
         self._addressOf(rc), format.value, self._valueOf(matrix),
-        self._valueOf(color),
-    ))
+        self._valueOf(color)))
 
   @overload(THIS)
   def __init__(self, other: QSGRhiTextureGlyphCache) -> None:
@@ -489,9 +489,9 @@ class QSGRhiTextureGlyphCache(QImageTextureGlyphCache):
     """
     #  QSGRhiTextureGlyphCache::QSGRhiTextureGlyphCache(const
     #      QSGRhiTextureGlyphCache &other)
-    self._noteCreation(QSGRhiTextureGlyphCache, lambda: Rituals.call(
-        'ritual_ZN23QSGRhiTextureGlyphCacheC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGRhiTextureGlyphCache, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QSGRhiTextureGlyphCacheC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

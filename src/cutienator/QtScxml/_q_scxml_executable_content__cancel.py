@@ -89,9 +89,8 @@ class Cancel(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Cancel::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent6Cancel4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6Cancel4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,9 +228,8 @@ class Cancel(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-cancel.html#Cancel
     """
     #  QScxmlExecutableContent::Cancel::Cancel()
-    self._noteCreation(Cancel, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent6CancelC1Ev',
-    ))
+    self._noteCreation(Cancel, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6CancelC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Cancel) -> None:
@@ -253,10 +251,9 @@ class Cancel(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Cancel::Cancel(const
     #      QScxmlExecutableContent::Cancel &other)
-    self._noteCreation(Cancel, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent6CancelC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Cancel, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6CancelC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

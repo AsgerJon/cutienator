@@ -123,10 +123,9 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     """
     #  QString Qt3DInput::QButtonAxisInput::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput16QButtonAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput16QButtonAxisInput2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,10 +356,10 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QButtonAxisInput::QButtonAxisInput(Qt3DCore::QNode *parent)
-    self._noteCreation(QButtonAxisInput, lambda: Rituals.call(
+    self._noteCreation(QButtonAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput16QButtonAxisInputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,9 +132,8 @@ class QMaterialForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmaterialforeign.html#QMaterialForeign
     """
     #  QMaterialForeign::QMaterialForeign()
-    self._noteCreation(QMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN16QMaterialForeignC1Ev',
-    ))
+    self._noteCreation(QMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QMaterialForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMaterialForeign) -> None:
@@ -153,9 +152,9 @@ class QMaterialForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMaterialForeign::QMaterialForeign(const QMaterialForeign &other)
-    self._noteCreation(QMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN16QMaterialForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QMaterialForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

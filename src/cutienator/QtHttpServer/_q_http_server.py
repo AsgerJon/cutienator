@@ -138,10 +138,9 @@ class QHttpServer(QAbstractHttpServer):
       The text Qt gave back.
     """
     #  QString QHttpServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QHttpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN11QHttpServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,10 +250,9 @@ class QHttpServer(QAbstractHttpServer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHttpServer::QHttpServer(QObject *parent)
-    self._noteCreation(QHttpServer, lambda: Rituals.call(
-        'ritual_ZN11QHttpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHttpServer, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN11QHttpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

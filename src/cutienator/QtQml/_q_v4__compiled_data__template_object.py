@@ -86,9 +86,9 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QV4::CompiledData::TemplateObject::calculateSize(int size)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData14TemplateObject13calculateSizeEi', size,
-    )
+    return Rituals.callFrom(
+        'QtQml',
+        'ritual_ZN3QV412CompiledData14TemplateObject13calculateSizeEi', size)
 
   @staticmethod
   @overload(int)
@@ -106,9 +106,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  size_t QV4::CompiledData::TemplateObject::align(size_t a)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData14TemplateObject5alignEm', a,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObject5alignEm', a)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,9 +235,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-templateobject.html
     """
     #  QV4::CompiledData::TemplateObject::TemplateObject()
-    self._noteCreation(TemplateObject, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData14TemplateObjectC1Ev',
-    ))
+    self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TemplateObject) -> None:
@@ -260,10 +258,9 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::TemplateObject::TemplateObject(const
     #      QV4::CompiledData::TemplateObject &other)
-    self._noteCreation(TemplateObject, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

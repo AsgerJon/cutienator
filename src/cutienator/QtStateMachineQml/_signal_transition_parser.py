@@ -143,9 +143,8 @@ class SignalTransitionParser(QQmlCustomParser):
     https://doc.qt.io/qt-6/signaltransitionparser.html#SignalTransitionParser
     """
     #  SignalTransitionParser::SignalTransitionParser()
-    self._noteCreation(SignalTransitionParser, lambda: Rituals.call(
-        'ritual_ZN22SignalTransitionParserC1Ev',
-    ))
+    self._noteCreation(SignalTransitionParser, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN22SignalTransitionParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SignalTransitionParser) -> None:
@@ -166,9 +165,9 @@ class SignalTransitionParser(QQmlCustomParser):
     """
     #  SignalTransitionParser::SignalTransitionParser(const
     #      SignalTransitionParser &other)
-    self._noteCreation(SignalTransitionParser, lambda: Rituals.call(
-        'ritual_ZN22SignalTransitionParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SignalTransitionParser, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN22SignalTransitionParserC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

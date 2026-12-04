@@ -152,10 +152,9 @@ class QmlTiltSensorReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlTiltSensorReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QmlTiltSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN20QmlTiltSensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_yRotation_offset() -> int:
@@ -167,9 +166,9 @@ class QmlTiltSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmltiltsensorreading.html
     """
     #  size_t QmlTiltSensorReading::_qt_property_m_yRotation_offset()
-    return Rituals.call(
-        'ritual_ZN20QmlTiltSensorReading31_qt_property_m_yRotation_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN20QmlTiltSensorReading31_qt_property_m_yRotation_offsetEv')
 
   @staticmethod
   def _qt_property_m_xRotation_offset() -> int:
@@ -181,9 +180,9 @@ class QmlTiltSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmltiltsensorreading.html
     """
     #  size_t QmlTiltSensorReading::_qt_property_m_xRotation_offset()
-    return Rituals.call(
-        'ritual_ZN20QmlTiltSensorReading31_qt_property_m_xRotation_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN20QmlTiltSensorReading31_qt_property_m_xRotation_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,10 +341,9 @@ class QmlTiltSensorReading(QmlSensorReading):
       object.
     """
     #  QmlTiltSensorReading::QmlTiltSensorReading(QTiltSensor *sensor)
-    self._noteCreation(QmlTiltSensorReading, lambda: Rituals.call(
-        'ritual_ZN20QmlTiltSensorReadingC1EP11QTiltSensor',
-        self._addressOf(sensor),
-    ))
+    self._noteCreation(QmlTiltSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN20QmlTiltSensorReadingC1EP11QTiltSensor',
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

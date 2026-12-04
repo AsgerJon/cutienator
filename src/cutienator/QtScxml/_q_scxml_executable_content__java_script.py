@@ -90,9 +90,8 @@ class JavaScript(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::JavaScript::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10JavaScript4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10JavaScript4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,9 +202,8 @@ class JavaScript(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-javascript.html#JavaScript
     """
     #  QScxmlExecutableContent::JavaScript::JavaScript()
-    self._noteCreation(JavaScript, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10JavaScriptC1Ev',
-    ))
+    self._noteCreation(JavaScript, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10JavaScriptC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: JavaScript) -> None:
@@ -227,10 +225,9 @@ class JavaScript(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::JavaScript::JavaScript(const
     #      QScxmlExecutableContent::JavaScript &other)
-    self._noteCreation(JavaScript, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10JavaScriptC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(JavaScript, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10JavaScriptC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

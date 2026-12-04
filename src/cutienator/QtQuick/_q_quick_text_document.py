@@ -158,10 +158,9 @@ class QQuickTextDocument(QObject):
       The text Qt gave back.
     """
     #  QString QQuickTextDocument::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickTextDocument2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickTextDocument2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,10 +393,9 @@ class QQuickTextDocument(QObject):
       object.
     """
     #  QQuickTextDocument::QQuickTextDocument(QQuickItem *parent)
-    self._noteCreation(QQuickTextDocument, lambda: Rituals.call(
-        'ritual_ZN18QQuickTextDocumentC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTextDocument, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickTextDocumentC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

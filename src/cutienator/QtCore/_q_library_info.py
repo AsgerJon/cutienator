@@ -109,7 +109,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QLibraryInfo::build()
-    chars = Rituals.call('ritual_ZN12QLibraryInfo5buildEv')
+    chars = Rituals.callFrom('QtCore', 'ritual_ZN12QLibraryInfo5buildEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -120,7 +120,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlibraryinfo.html#isDebugBuild
     """
     #  bool QLibraryInfo::isDebugBuild()
-    return Rituals.call('ritual_ZN12QLibraryInfo12isDebugBuildEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfo12isDebugBuildEv')
 
   @staticmethod
   def isSharedBuild() -> bool:
@@ -130,7 +131,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlibraryinfo.html#isSharedBuild
     """
     #  bool QLibraryInfo::isSharedBuild()
-    return Rituals.call('ritual_ZN12QLibraryInfo13isSharedBuildEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfo13isSharedBuildEv')
 
   @staticmethod
   def version() -> QVersionNumber:
@@ -146,7 +148,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       A new cute QVersionNumber around the copy Qt gave back. Python owns it.
     """
     #  QVersionNumber QLibraryInfo::version()
-    address = Rituals.call('ritual_ZN12QLibraryInfo7versionEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN12QLibraryInfo7versionEv')
     from . import QVersionNumber
     return QVersionNumber._cuteOwning(address)
 
@@ -171,9 +173,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfo::path(LibraryPath p)
-    return Rituals.call(
-        'ritual_ZN12QLibraryInfo4pathENS_11LibraryPathE', p.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfo4pathENS_11LibraryPathE', p.value)
 
   @staticmethod
   @overload(LibraryPath)
@@ -196,9 +197,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QLibraryInfo::paths(LibraryPath p)
-    address = Rituals.call(
-        'ritual_ZN12QLibraryInfo5pathsENS_11LibraryPathE', p.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfo5pathsENS_11LibraryPathE', p.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -222,9 +222,9 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfo::location(LibraryLocation location)
-    return Rituals.call(
-        'ritual_ZN12QLibraryInfo8locationENS_11LibraryPathE', location.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfo8locationENS_11LibraryPathE',
+        location.value)
 
   @staticmethod
   @overload(str)
@@ -250,10 +250,10 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QLibraryInfo::platformPluginArguments(const QString
     #      &platformName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QLibraryInfo23platformPluginArgumentsERK7QString',
-        platformName,
-    )
+        platformName)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +316,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlibraryinfo.html#QLibraryInfo
     """
     #  QLibraryInfo::QLibraryInfo()
-    self._noteCreation(QLibraryInfo, lambda: Rituals.call(
-        'ritual_ZN12QLibraryInfoC1Ev',
-    ))
+    self._noteCreation(QLibraryInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLibraryInfo) -> None:
@@ -336,9 +335,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLibraryInfo::QLibraryInfo(const QLibraryInfo &other)
-    self._noteCreation(QLibraryInfo, lambda: Rituals.call(
-        'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLibraryInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

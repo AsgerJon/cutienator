@@ -243,9 +243,8 @@ class QBindableInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qbindableinterface.html
     """
     #  QtPrivate::QBindableInterface::QBindableInterface()
-    self._noteCreation(QBindableInterface, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18QBindableInterfaceC1Ev',
-    ))
+    self._noteCreation(QBindableInterface, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate18QBindableInterfaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBindableInterface) -> None:
@@ -266,10 +265,9 @@ class QBindableInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QBindableInterface::QBindableInterface(const
     #      QtPrivate::QBindableInterface &other)
-    self._noteCreation(QBindableInterface, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18QBindableInterfaceC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QBindableInterface, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate18QBindableInterfaceC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

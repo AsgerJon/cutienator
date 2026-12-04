@@ -192,9 +192,8 @@ class QSensorFilter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsensorfilter.html#QSensorFilter
     """
     #  QSensorFilter::QSensorFilter()
-    self._noteCreation(QSensorFilter, lambda: Rituals.call(
-        'ritual_ZN13QSensorFilterC1Ev',
-    ))
+    self._noteCreation(QSensorFilter, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN13QSensorFilterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

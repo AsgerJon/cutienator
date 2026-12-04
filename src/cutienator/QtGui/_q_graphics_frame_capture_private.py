@@ -541,9 +541,9 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html
     """
     #  QGraphicsFrameCapturePrivate::QGraphicsFrameCapturePrivate()
-    self._noteCreation(QGraphicsFrameCapturePrivate, lambda: Rituals.call(
-        'ritual_ZN28QGraphicsFrameCapturePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGraphicsFrameCapturePrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QGraphicsFrameCapturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

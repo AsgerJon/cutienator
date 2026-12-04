@@ -159,9 +159,8 @@ class SimpleCascader(QMdi.Rearranger):
     https://doc.qt.io/qt-6/qmdi-simplecascader.html#SimpleCascader
     """
     #  QMdi::SimpleCascader::SimpleCascader()
-    self._noteCreation(SimpleCascader, lambda: Rituals.call(
-        'ritual_ZN4QMdi14SimpleCascaderC1Ev',
-    ))
+    self._noteCreation(SimpleCascader, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi14SimpleCascaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SimpleCascader) -> None:
@@ -182,9 +181,9 @@ class SimpleCascader(QMdi.Rearranger):
     """
     #  QMdi::SimpleCascader::SimpleCascader(const QMdi::SimpleCascader
     #      &other)
-    self._noteCreation(SimpleCascader, lambda: Rituals.call(
-        'ritual_ZN4QMdi14SimpleCascaderC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(SimpleCascader, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi14SimpleCascaderC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

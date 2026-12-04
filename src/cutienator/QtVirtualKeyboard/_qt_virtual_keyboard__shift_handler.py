@@ -152,10 +152,10 @@ class ShiftHandler(QObject):
     """
     #  QString QtVirtualKeyboard::ShiftHandler::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard12ShiftHandler2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,11 +453,10 @@ class ShiftHandler(QObject):
     """
     #  QtVirtualKeyboard::ShiftHandler::ShiftHandler(
     #      QVirtualKeyboardInputContext *parent)
-    self._noteCreation(ShiftHandler, lambda: Rituals.call(
+    self._noteCreation(ShiftHandler, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard12ShiftHandlerC1EP28QVirtualKeyboardIn'
-        'putContext',
-        self._addressOf(parent),
-    ))
+        'putContext', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,9 +132,8 @@ class QLevelOfDetailForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlevelofdetailforeign.html#QLevelOfDetailForeign
     """
     #  QLevelOfDetailForeign::QLevelOfDetailForeign()
-    self._noteCreation(QLevelOfDetailForeign, lambda: Rituals.call(
-        'ritual_ZN21QLevelOfDetailForeignC1Ev',
-    ))
+    self._noteCreation(QLevelOfDetailForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QLevelOfDetailForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailForeign) -> None:
@@ -155,9 +154,9 @@ class QLevelOfDetailForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QLevelOfDetailForeign::QLevelOfDetailForeign(const
     #      QLevelOfDetailForeign &other)
-    self._noteCreation(QLevelOfDetailForeign, lambda: Rituals.call(
-        'ritual_ZN21QLevelOfDetailForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLevelOfDetailForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QLevelOfDetailForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

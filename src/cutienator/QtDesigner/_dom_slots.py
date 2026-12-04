@@ -278,9 +278,8 @@ class DomSlots(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domslots.html#DomSlots
     """
     #  DomSlots::DomSlots()
-    self._noteCreation(DomSlots, lambda: Rituals.call(
-        'ritual_ZN8DomSlotsC1Ev',
-    ))
+    self._noteCreation(DomSlots, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN8DomSlotsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

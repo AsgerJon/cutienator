@@ -133,10 +133,10 @@ class QQuickRectangleShapePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRectangleShapePrivate
     #      *QQuickRectangleShapePrivate::get(QQuickRectangleShape *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
         'ritual_ZN27QQuickRectangleShapePrivate3getEP20QQuickRectangleShape',
-        CuteMixin._addressOf(p),
-    )
+        CuteMixin._addressOf(p))
     return QQuickRectangleShapePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1643,9 +1643,9 @@ class QQuickRectangleShapePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickrectangleshapeprivate.html
     """
     #  QQuickRectangleShapePrivate::QQuickRectangleShapePrivate()
-    self._noteCreation(QQuickRectangleShapePrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickRectangleShapePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickRectangleShapePrivate, lambda: Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
+        'ritual_ZN27QQuickRectangleShapePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -284,9 +284,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qringchunk.html#QRingChunk
     """
     #  QRingChunk::QRingChunk()
-    self._noteCreation(QRingChunk, lambda: Rituals.call(
-        'ritual_ZN10QRingChunkC1Ev',
-    ))
+    self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QRingChunkC1Ev'))
 
   @overload(int)
   def __init__(self, alloc: int) -> None:
@@ -303,9 +302,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QRingChunk::QRingChunk(qsizetype alloc)
-    self._noteCreation(QRingChunk, lambda: Rituals.call(
-        'ritual_ZN10QRingChunkC1Ex', alloc,
-    ))
+    self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QRingChunkC1Ex', alloc))
 
   @overload(QByteArray)
   def __init__(self, qba: QByteArray) -> None:
@@ -323,9 +321,9 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRingChunk::QRingChunk(const QByteArray &qba)
-    self._noteCreation(QRingChunk, lambda: Rituals.call(
-        'ritual_ZN10QRingChunkC1ERK10QByteArray', self._valueOf(qba),
-    ))
+    self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QRingChunkC1ERK10QByteArray',
+        self._valueOf(qba)))
 
   @overload(THIS)
   def __init__(self, other: QRingChunk) -> None:
@@ -343,9 +341,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRingChunk::QRingChunk(const QRingChunk &other)
-    self._noteCreation(QRingChunk, lambda: Rituals.call(
-        'ritual_ZN10QRingChunkC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QRingChunkC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

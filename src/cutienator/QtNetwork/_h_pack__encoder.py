@@ -221,9 +221,9 @@ class Encoder(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  HPack::Encoder::Encoder(quint32 maxTableSize, bool compressStrings)
-    self._noteCreation(Encoder, lambda: Rituals.call(
-        'ritual_ZN5HPack7EncoderC1Ejb', maxTableSize, compressStrings,
-    ))
+    self._noteCreation(Encoder, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack7EncoderC1Ejb', maxTableSize,
+        compressStrings))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

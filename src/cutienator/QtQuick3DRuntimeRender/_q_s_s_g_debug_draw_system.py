@@ -326,9 +326,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGDebugDrawSystem::BoundsData::BoundsData()
       self._noteCreation(
-          QSSGDebugDrawSystem.BoundsData, lambda: Rituals.call(
-              'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1Ev',
-          ))
+          QSSGDebugDrawSystem.BoundsData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.BoundsData) -> None:
@@ -351,10 +351,10 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       #  QSSGDebugDrawSystem::BoundsData::BoundsData(const
       #      QSSGDebugDrawSystem::BoundsData &other)
       self._noteCreation(
-          QSSGDebugDrawSystem.BoundsData, lambda: Rituals.call(
+          QSSGDebugDrawSystem.BoundsData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,9 +590,10 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgdebugdrawsystem-linedata.html#LineData
       """
       #  QSSGDebugDrawSystem::LineData::LineData()
-      self._noteCreation(QSSGDebugDrawSystem.LineData, lambda: Rituals.call(
-          'ritual_ZN19QSSGDebugDrawSystem8LineDataC1Ev',
-      ))
+      self._noteCreation(
+          QSSGDebugDrawSystem.LineData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGDebugDrawSystem8LineDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.LineData) -> None:
@@ -614,10 +615,11 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGDebugDrawSystem::LineData::LineData(const
       #      QSSGDebugDrawSystem::LineData &other)
-      self._noteCreation(QSSGDebugDrawSystem.LineData, lambda: Rituals.call(
-          'ritual_ZN19QSSGDebugDrawSystem8LineDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGDebugDrawSystem.LineData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGDebugDrawSystem8LineDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -824,9 +826,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGDebugDrawSystem::VertexData::VertexData()
       self._noteCreation(
-          QSSGDebugDrawSystem.VertexData, lambda: Rituals.call(
-              'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1Ev',
-          ))
+          QSSGDebugDrawSystem.VertexData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.VertexData) -> None:
@@ -849,10 +851,10 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       #  QSSGDebugDrawSystem::VertexData::VertexData(const
       #      QSSGDebugDrawSystem::VertexData &other)
       self._noteCreation(
-          QSSGDebugDrawSystem.VertexData, lambda: Rituals.call(
+          QSSGDebugDrawSystem.VertexData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -900,9 +902,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QSSGDebugDrawSystem::levelOfDetailColor(quint32 lod)
-    address = Rituals.call(
-        'ritual_ZN19QSSGDebugDrawSystem18levelOfDetailColorEj', lod,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGDebugDrawSystem18levelOfDetailColorEj', lod)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -1085,9 +1087,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgdebugdrawsystem.html#QSSGDebugDrawSystem
     """
     #  QSSGDebugDrawSystem::QSSGDebugDrawSystem()
-    self._noteCreation(QSSGDebugDrawSystem, lambda: Rituals.call(
-        'ritual_ZN19QSSGDebugDrawSystemC1Ev',
-    ))
+    self._noteCreation(QSSGDebugDrawSystem, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGDebugDrawSystemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

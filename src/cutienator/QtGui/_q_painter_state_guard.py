@@ -209,10 +209,10 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterStateGuard::QPainterStateGuard(QPainter *painter, InitialState
     #      state)
-    self._noteCreation(QPainterStateGuard, lambda: Rituals.call(
+    self._noteCreation(QPainterStateGuard, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QPainterStateGuardC1EP8QPainterNS_12InitialStateE',
-        self._addressOf(painter), state.value,
-    ))
+        self._addressOf(painter), state.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

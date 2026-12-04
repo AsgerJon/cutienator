@@ -211,9 +211,8 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuacomplexnumber.html#QOpcUaComplexNumber
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber()
-    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaComplexNumberC1Ev',
-    ))
+    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaComplexNumber) -> None:
@@ -234,9 +233,9 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber(const QOpcUaComplexNumber
     #      &a0)
-    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaComplexNumberC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1ERKS_',
+        self._valueOf(rhs)))
 
   @overload(float, float)
   def __init__(self, real: float, imaginary: float) -> None:
@@ -258,9 +257,8 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber(float real, float imaginary)
-    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaComplexNumberC1Eff', real, imaginary,
-    ))
+    self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Eff', real, imaginary))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

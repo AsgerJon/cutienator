@@ -125,10 +125,9 @@ class QFilterKey(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QFilterKey::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QFilterKey2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QFilterKey2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,10 +290,10 @@ class QFilterKey(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QFilterKey::QFilterKey(Qt3DCore::QNode *parent)
-    self._noteCreation(QFilterKey, lambda: Rituals.call(
+    self._noteCreation(QFilterKey, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QFilterKeyC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

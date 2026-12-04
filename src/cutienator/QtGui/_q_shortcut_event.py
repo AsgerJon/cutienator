@@ -294,9 +294,8 @@ class QShortcutEvent(QEvent):
       Python's own.
     """
     #  QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)
-    self._noteCreation(QShortcutEvent, lambda: Rituals.call(
-        'ritual_ZN14QShortcutEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QShortcutEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShortcutEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QKeySequence, int)
   @overload(QKeySequence, int, bool)
@@ -328,10 +327,9 @@ class QShortcutEvent(QEvent):
     """
     #  QShortcutEvent::QShortcutEvent(const QKeySequence &key, int id, bool
     #      ambiguous)
-    self._noteCreation(QShortcutEvent, lambda: Rituals.call(
-        'ritual_ZN14QShortcutEventC1ERK12QKeySequenceib',
-        self._valueOf(key), id, ambiguous,
-    ))
+    self._noteCreation(QShortcutEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShortcutEventC1ERK12QKeySequenceib',
+        self._valueOf(key), id, ambiguous))
 
   @overload(QKeySequence)
   @overload(QKeySequence, QShortcut)
@@ -367,10 +365,9 @@ class QShortcutEvent(QEvent):
     """
     #  QShortcutEvent::QShortcutEvent(const QKeySequence &key, const
     #      QShortcut *shortcut, bool ambiguous)
-    self._noteCreation(QShortcutEvent, lambda: Rituals.call(
-        'ritual_ZN14QShortcutEventC1ERK12QKeySequencePK9QShortcutb',
-        self._valueOf(key), self._addressOf(shortcut), ambiguous,
-    ))
+    self._noteCreation(QShortcutEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShortcutEventC1ERK12QKeySequencePK9QShortcutb',
+        self._valueOf(key), self._addressOf(shortcut), ambiguous))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

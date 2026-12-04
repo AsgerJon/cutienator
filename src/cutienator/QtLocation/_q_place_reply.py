@@ -157,10 +157,9 @@ class QPlaceReply(QObject):
       The text Qt gave back.
     """
     #  QString QPlaceReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QPlaceReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN11QPlaceReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,10 +389,9 @@ class QPlaceReply(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlaceReply::QPlaceReply(QObject *parent)
-    self._noteCreation(QPlaceReply, lambda: Rituals.call(
-        'ritual_ZN11QPlaceReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN11QPlaceReplyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QPlaceReplyPrivate)
   @overload(QPlaceReplyPrivate, QObject)
@@ -424,10 +422,10 @@ class QPlaceReply(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlaceReply::QPlaceReply(QPlaceReplyPrivate *a0, QObject *parent)
-    self._noteCreation(QPlaceReply, lambda: Rituals.call(
+    self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

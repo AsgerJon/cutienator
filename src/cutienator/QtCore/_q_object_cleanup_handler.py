@@ -118,10 +118,9 @@ class QObjectCleanupHandler(QObject):
       The text Qt gave back.
     """
     #  QString QObjectCleanupHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QObjectCleanupHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QObjectCleanupHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,9 +244,8 @@ class QObjectCleanupHandler(QObject):
     https://doc.qt.io/qt-6/qobjectcleanuphandler.html#QObjectCleanupHandler
     """
     #  QObjectCleanupHandler::QObjectCleanupHandler()
-    self._noteCreation(QObjectCleanupHandler, lambda: Rituals.call(
-        'ritual_ZN21QObjectCleanupHandlerC1Ev',
-    ))
+    self._noteCreation(QObjectCleanupHandler, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QObjectCleanupHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

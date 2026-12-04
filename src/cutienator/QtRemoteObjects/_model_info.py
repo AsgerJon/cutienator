@@ -199,9 +199,8 @@ class ModelInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/modelinfo.html#ModelInfo
     """
     #  ModelInfo::ModelInfo()
-    self._noteCreation(ModelInfo, lambda: Rituals.call(
-        'ritual_ZN9ModelInfoC1Ev',
-    ))
+    self._noteCreation(ModelInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9ModelInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ModelInfo) -> None:
@@ -219,9 +218,9 @@ class ModelInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  ModelInfo::ModelInfo(const ModelInfo &other)
-    self._noteCreation(ModelInfo, lambda: Rituals.call(
-        'ritual_ZN9ModelInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ModelInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9ModelInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

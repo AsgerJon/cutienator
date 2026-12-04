@@ -212,9 +212,9 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qlocationpermission-shortdata.html#ShortData
       """
       #  QLocationPermission::ShortData::ShortData()
-      self._noteCreation(QLocationPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QLocationPermission9ShortDataC1Ev',
-      ))
+      self._noteCreation(
+          QLocationPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QLocationPermission9ShortDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLocationPermission.ShortData) -> None:
@@ -236,10 +236,10 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QLocationPermission::ShortData::ShortData(const
       #      QLocationPermission::ShortData &other)
-      self._noteCreation(QLocationPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QLocationPermission9ShortDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QLocationPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QLocationPermission9ShortDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,9 +389,8 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qlocationpermission-u.html#U
       """
       #  QLocationPermission::U::U()
-      self._noteCreation(QLocationPermission.U, lambda: Rituals.call(
-          'ritual_ZN19QLocationPermission1UC1Ev',
-      ))
+      self._noteCreation(QLocationPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN19QLocationPermission1UC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLocationPermission.U) -> None:
@@ -409,9 +408,9 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QLocationPermission::U::U(const QLocationPermission::U &other)
-      self._noteCreation(QLocationPermission.U, lambda: Rituals.call(
-          'ritual_ZN19QLocationPermission1UC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QLocationPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN19QLocationPermission1UC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(int)
     @overload(NoneType)
@@ -432,10 +431,10 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
         on as no address.
       """
       #  QLocationPermission::U::U(QLocationPermissionPrivate *_d)
-      self._noteCreation(QLocationPermission.U, lambda: Rituals.call(
+      self._noteCreation(QLocationPermission.U, lambda: Rituals.callFrom(
+          'QtCore',
           'ritual_ZN19QLocationPermission1UC1EP26QLocationPermissionPrivate',
-          _d,
-      ))
+          _d))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -604,9 +603,8 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlocationpermission.html#QLocationPermission
     """
     #  QLocationPermission::QLocationPermission()
-    self._noteCreation(QLocationPermission, lambda: Rituals.call(
-        'ritual_ZN19QLocationPermissionC1Ev',
-    ))
+    self._noteCreation(QLocationPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QLocationPermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLocationPermission) -> None:
@@ -627,9 +625,9 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QLocationPermission::QLocationPermission(const QLocationPermission
     #      &other)
-    self._noteCreation(QLocationPermission, lambda: Rituals.call(
-        'ritual_ZN19QLocationPermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLocationPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QLocationPermissionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

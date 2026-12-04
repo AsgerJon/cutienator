@@ -113,10 +113,9 @@ class QStyleHintsPrivate(QObjectPrivate):
       no object.
     """
     #  QStyleHintsPrivate *QStyleHintsPrivate::get(QStyleHints *q)
-    address = Rituals.call(
-        'ritual_ZN18QStyleHintsPrivate3getEP11QStyleHints',
-        CuteMixin._addressOf(q),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QStyleHintsPrivate3getEP11QStyleHints',
+        CuteMixin._addressOf(q))
     return QStyleHintsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,9 +645,8 @@ class QStyleHintsPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qstylehintsprivate.html#QStyleHintsPrivate
     """
     #  QStyleHintsPrivate::QStyleHintsPrivate()
-    self._noteCreation(QStyleHintsPrivate, lambda: Rituals.call(
-        'ritual_ZN18QStyleHintsPrivateC1Ev',
-    ))
+    self._noteCreation(QStyleHintsPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QStyleHintsPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

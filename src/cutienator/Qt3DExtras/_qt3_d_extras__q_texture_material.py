@@ -141,10 +141,9 @@ class QTextureMaterial(Qt3DRender.QMaterial):
     """
     #  QString Qt3DExtras::QTextureMaterial::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras16QTextureMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras16QTextureMaterial2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,10 +366,10 @@ class QTextureMaterial(Qt3DRender.QMaterial):
     """
     #  Qt3DExtras::QTextureMaterial::QTextureMaterial(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QTextureMaterial, lambda: Rituals.call(
+    self._noteCreation(QTextureMaterial, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras16QTextureMaterialC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

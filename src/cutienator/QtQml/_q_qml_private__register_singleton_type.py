@@ -420,9 +420,8 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-registersingletontype.html
     """
     #  QQmlPrivate::RegisterSingletonType::RegisterSingletonType()
-    self._noteCreation(RegisterSingletonType, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1Ev',
-    ))
+    self._noteCreation(RegisterSingletonType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterSingletonType) -> None:
@@ -444,10 +443,9 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterSingletonType::RegisterSingletonType(const
     #      QQmlPrivate::RegisterSingletonType &other)
-    self._noteCreation(RegisterSingletonType, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RegisterSingletonType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

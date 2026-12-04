@@ -333,9 +333,10 @@ class QQuick3DSceneManager(QObject):
       """
       #  QQuick3DSceneManager::LightmapSourceTracker::LightmapSourceTracker()
       self._noteCreation(
-          QQuick3DSceneManager.LightmapSourceTracker, lambda: Rituals.call(
-              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev',
-          ))
+          QQuick3DSceneManager.LightmapSourceTracker,
+          lambda: Rituals.callFrom(
+              'QtQuick3D',
+              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -363,11 +364,11 @@ class QQuick3DSceneManager(QObject):
       #      LightmapSourceTracker(const
       #      QQuick3DSceneManager::LightmapSourceTracker &other)
       self._noteCreation(
-          QQuick3DSceneManager.LightmapSourceTracker, lambda: Rituals.call(
+          QQuick3DSceneManager.LightmapSourceTracker,
+          lambda: Rituals.callFrom(
+              'QtQuick3D',
               'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,10 +432,9 @@ class QQuick3DSceneManager(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DSceneManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuick3DSceneManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN20QQuick3DSceneManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -455,11 +455,10 @@ class QQuick3DSceneManager(QObject):
     """
     #  size_t QQuick3DSceneManager::resourceListIndex(QSSGRenderGraphObject::
     #      Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager17resourceListIndexEN21QSSGRenderGr'
-        'aphObject4TypeE',
-        type.value,
-    )
+        'aphObject4TypeE', type.value)
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -479,11 +478,10 @@ class QQuick3DSceneManager(QObject):
     """
     #  size_t QQuick3DSceneManager::nodeListIndex(QSSGRenderGraphObject::Type
     #      type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager13nodeListIndexEN21QSSGRenderGraphO'
-        'bject4TypeE',
-        type.value,
-    )
+        'bject4TypeE', type.value)
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -505,11 +503,10 @@ class QQuick3DSceneManager(QObject):
     #  size_t
     #      QQuick3DSceneManager::extensionListIndex(QSSGRenderGraphObject::
     #      Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager18extensionListIndexEN21QSSGRenderG'
-        'raphObject4TypeE',
-        type.value,
-    )
+        'raphObject4TypeE', type.value)
 
   @staticmethod
   @overload(QQuickWindow)
@@ -540,11 +537,10 @@ class QQuick3DSceneManager(QObject):
     #  QQuick3DWindowAttachment
     #      *QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow
     #      &window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager24getOrSetWindowAttachmentER12QQuic'
-        'kWindow',
-        CuteMixin._addressOf(window),
-    )
+        'kWindow', CuteMixin._addressOf(window))
     from . import QQuick3DWindowAttachment
     return QQuick3DWindowAttachment._cuteAt(address)
 
@@ -1102,10 +1098,9 @@ class QQuick3DSceneManager(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DSceneManager::QQuick3DSceneManager(QObject *parent)
-    self._noteCreation(QQuick3DSceneManager, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DSceneManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DSceneManager, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN20QQuick3DSceneManagerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,9 +130,8 @@ class QLineWidthForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlinewidthforeign.html#QLineWidthForeign
     """
     #  QLineWidthForeign::QLineWidthForeign()
-    self._noteCreation(QLineWidthForeign, lambda: Rituals.call(
-        'ritual_ZN17QLineWidthForeignC1Ev',
-    ))
+    self._noteCreation(QLineWidthForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QLineWidthForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLineWidthForeign) -> None:
@@ -152,9 +151,9 @@ class QLineWidthForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLineWidthForeign::QLineWidthForeign(const QLineWidthForeign &other)
-    self._noteCreation(QLineWidthForeign, lambda: Rituals.call(
-        'ritual_ZN17QLineWidthForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLineWidthForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QLineWidthForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

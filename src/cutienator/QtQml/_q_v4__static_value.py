@@ -161,7 +161,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-staticvalue.html#valueOffset
     """
     #  int QV4::StaticValue::valueOffset()
-    return Rituals.call('ritual_ZN3QV411StaticValue11valueOffsetEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue11valueOffsetEv')
 
   @staticmethod
   def tagOffset() -> int:
@@ -171,7 +172,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-staticvalue.html#tagOffset
     """
     #  int QV4::StaticValue::tagOffset()
-    return Rituals.call('ritual_ZN3QV411StaticValue9tagOffsetEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue9tagOffsetEv')
 
   @staticmethod
   @overload(int, int)
@@ -192,7 +194,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QV4::StaticValue::tagValue(quint32 tag, quint32 value)
-    return Rituals.call('ritual_ZN3QV411StaticValue8tagValueEjj', tag, value)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue8tagValueEjj', tag, value)
 
   @staticmethod
   @overload(TagBit)
@@ -209,9 +212,9 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  quint64 QV4::StaticValue::tagBitMask(TagBit bit)
-    return Rituals.call(
-        'ritual_ZN3QV411StaticValue10tagBitMaskENS0_6TagBitE', bit.value,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue10tagBitMaskENS0_6TagBitE',
+        bit.value)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -234,10 +237,9 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QV4::StaticValue::bothDouble(StaticValue a, StaticValue b)
-    return Rituals.call(
-        'ritual_ZN3QV411StaticValue10bothDoubleES0_S0_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue10bothDoubleES0_S0_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   @staticmethod
   @overload(int)
@@ -263,9 +265,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::fromReturnedValue(ReturnedValue val)
-    address = Rituals.call(
-        'ritual_ZN3QV411StaticValue17fromReturnedValueEy', val,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue17fromReturnedValueEy', val)
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -283,7 +284,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::emptyValue()
-    address = Rituals.call('ritual_ZN3QV411StaticValue10emptyValueEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue10emptyValueEv')
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -308,7 +310,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::fromBoolean(bool b)
-    address = Rituals.call('ritual_ZN3QV411StaticValue11fromBooleanEb', b)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue11fromBooleanEb', b)
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -333,7 +336,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::fromInt32(int i)
-    address = Rituals.call('ritual_ZN3QV411StaticValue9fromInt32Ei', i)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue9fromInt32Ei', i)
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -352,7 +356,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::undefinedValue()
-    address = Rituals.call('ritual_ZN3QV411StaticValue14undefinedValueEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue14undefinedValueEv')
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -370,7 +375,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::nullValue()
-    address = Rituals.call('ritual_ZN3QV411StaticValue9nullValueEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue9nullValueEv')
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -395,7 +401,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::fromDouble(double d)
-    address = Rituals.call('ritual_ZN3QV411StaticValue10fromDoubleEd', d)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue10fromDoubleEd', d)
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -420,7 +427,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  StaticValue QV4::StaticValue::fromUInt32(uint i)
-    address = Rituals.call('ritual_ZN3QV411StaticValue10fromUInt32Ej', i)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue10fromUInt32Ej', i)
     return StaticValue._cuteOwning(address)
 
   @staticmethod
@@ -438,7 +446,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double QV4::StaticValue::toInteger(double d)
-    return Rituals.call('ritual_ZN3QV411StaticValue9toIntegerEd', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue9toIntegerEd', d)
 
   @staticmethod
   @overload(float)
@@ -455,7 +464,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  unsigned int QV4::StaticValue::toUInt32(double d)
-    return Rituals.call('ritual_ZN3QV411StaticValue8toUInt32Ed', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue8toUInt32Ed', d)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,10 +724,9 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QV4::StaticValue::integerCompatible(StaticValue a, StaticValue b)
-    return Rituals.call(
-        'ritual_ZN3QV411StaticValue17integerCompatibleES0_S0_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue17integerCompatibleES0_S0_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   def isNaN(self) -> bool:
     """
@@ -807,7 +816,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QV4::StaticValue::toInt32(double d)
-    return Rituals.call('ritual_ZN3QV411StaticValue7toInt32Ed', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue7toInt32Ed', d)
 
   def asReturnedValue(self) -> int:
     """
@@ -1001,9 +1011,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-staticvalue.html#StaticValue
     """
     #  QV4::StaticValue::StaticValue()
-    self._noteCreation(StaticValue, lambda: Rituals.call(
-        'ritual_ZN3QV411StaticValueC1Ev',
-    ))
+    self._noteCreation(StaticValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValueC1Ev'))
 
   @overload(int)
   def __init__(self, val: int) -> None:
@@ -1020,9 +1029,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QV4::StaticValue::StaticValue(quint64 val)
-    self._noteCreation(StaticValue, lambda: Rituals.call(
-        'ritual_ZN3QV411StaticValueC1Ey', val,
-    ))
+    self._noteCreation(StaticValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValueC1Ey', val))
 
   @overload(THIS)
   def __init__(self, other: StaticValue) -> None:
@@ -1040,9 +1048,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::StaticValue::StaticValue(const QV4::StaticValue &other)
-    self._noteCreation(StaticValue, lambda: Rituals.call(
-        'ritual_ZN3QV411StaticValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StaticValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValueC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1089,7 +1096,8 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QV4::StaticValue::isInt32(double d)
-    return Rituals.call('ritual_ZN3QV411StaticValue7isInt32Ed', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411StaticValue7isInt32Ed', d)
 
   def tryIntegerConversion(self) -> bool:
     """

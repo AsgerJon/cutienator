@@ -485,9 +485,8 @@ class QMqttConnectionProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttconnectionproperties.html
     """
     #  QMqttConnectionProperties::QMqttConnectionProperties()
-    self._noteCreation(QMqttConnectionProperties, lambda: Rituals.call(
-        'ritual_ZN25QMqttConnectionPropertiesC1Ev',
-    ))
+    self._noteCreation(QMqttConnectionProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN25QMqttConnectionPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QMqttConnectionProperties) -> None:
@@ -508,9 +507,9 @@ class QMqttConnectionProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttConnectionProperties::QMqttConnectionProperties(const
     #      QMqttConnectionProperties &a0)
-    self._noteCreation(QMqttConnectionProperties, lambda: Rituals.call(
-        'ritual_ZN25QMqttConnectionPropertiesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QMqttConnectionProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN25QMqttConnectionPropertiesC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

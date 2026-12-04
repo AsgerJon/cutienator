@@ -255,10 +255,9 @@ class QAbstractSocket(QIODevice):
       The text Qt gave back.
     """
     #  QString QAbstractSocket::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstractSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QAbstractSocket2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,10 +978,10 @@ class QAbstractSocket(QIODevice):
     """
     #  QAbstractSocket::QAbstractSocket(SocketType socketType, QObject
     #      *parent)
-    self._noteCreation(QAbstractSocket, lambda: Rituals.call(
+    self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeEP7QObject',
-        socketType.value, self._addressOf(parent, 'QObject'),
-    ))
+        socketType.value, self._addressOf(parent, 'QObject')))
 
   @overload(SocketType, QAbstractSocketPrivate)
   @overload(SocketType, QAbstractSocketPrivate, QObject)
@@ -1018,12 +1017,11 @@ class QAbstractSocket(QIODevice):
     """
     #  QAbstractSocket::QAbstractSocket(SocketType socketType,
     #      QAbstractSocketPrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractSocket, lambda: Rituals.call(
+    self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeER22QAbstractSocketPri'
-        'vateP7QObject',
-        socketType.value, self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
-    ))
+        'vateP7QObject', socketType.value, self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

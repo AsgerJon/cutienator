@@ -129,9 +129,8 @@ class QQmlUrlForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlurlforeign.html#QQmlUrlForeign
     """
     #  QQmlUrlForeign::QQmlUrlForeign()
-    self._noteCreation(QQmlUrlForeign, lambda: Rituals.call(
-        'ritual_ZN14QQmlUrlForeignC1Ev',
-    ))
+    self._noteCreation(QQmlUrlForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlUrlForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlUrlForeign) -> None:
@@ -149,9 +148,8 @@ class QQmlUrlForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlUrlForeign::QQmlUrlForeign(const QQmlUrlForeign &other)
-    self._noteCreation(QQmlUrlForeign, lambda: Rituals.call(
-        'ritual_ZN14QQmlUrlForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlUrlForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlUrlForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

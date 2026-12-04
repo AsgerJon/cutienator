@@ -194,9 +194,9 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase()
       self._noteCreation(
-          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.call(
-              'ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1Ev',
-          ))
+          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: WriteBarrier.HeapObjectWrapperBase) -> None:
@@ -219,10 +219,10 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
       #  QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase(
       #      const QV4::WriteBarrier::HeapObjectWrapperBase &other)
       self._noteCreation(
-          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.call(
+          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,12 +299,11 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     #  void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
     #      ReturnedValue *slot, ReturnedValue value)
     slot = ctypes.c_ulonglong()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412WriteBarrier5writeEPNS_10EngineBaseEPNS_4Heap4BaseE'
-        'Pyy',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
-        ctypes.addressof(slot), value,
-    )
+        'Pyy', CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
+        ctypes.addressof(slot), value)
     return slot.value
 
   @staticmethod
@@ -356,12 +355,11 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     #  void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
     #      Heap::Base **slot, Heap::Base *value)
     slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412WriteBarrier5writeEPNS_10EngineBaseEPNS_4Heap4BaseE'
-        'PS5_S5_',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base), slot[0],
-        CuteMixin._addressOf(value),
-    )
+        'PS5_S5_', CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
+        slot[0], CuteMixin._addressOf(value))
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], int)
@@ -403,12 +401,11 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     #  void QV4::WriteBarrier::write_slowpath(EngineBase *engine, Heap::Base
     #      *base, ReturnedValue *slot, ReturnedValue value)
     slot = ctypes.c_ulonglong()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412WriteBarrier14write_slowpathEPNS_10EngineBaseEPNS_4'
-        'Heap4BaseEPyy',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
-        ctypes.addressof(slot), value,
-    )
+        'Heap4BaseEPyy', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base), ctypes.addressof(slot), value)
     return slot.value
 
   @staticmethod
@@ -461,12 +458,11 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     #  void QV4::WriteBarrier::write_slowpath(EngineBase *engine, Heap::Base
     #      *base, Heap::Base **slot, Heap::Base *value)
     slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412WriteBarrier14write_slowpathEPNS_10EngineBaseEPNS_4'
-        'Heap4BaseEPS5_S5_',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base), slot[0],
-        CuteMixin._addressOf(value),
-    )
+        'Heap4BaseEPS5_S5_', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base), slot[0], CuteMixin._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,9 +526,8 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-writebarrier.html#WriteBarrier
     """
     #  QV4::WriteBarrier::WriteBarrier()
-    self._noteCreation(WriteBarrier, lambda: Rituals.call(
-        'ritual_ZN3QV412WriteBarrierC1Ev',
-    ))
+    self._noteCreation(WriteBarrier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412WriteBarrierC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: WriteBarrier) -> None:
@@ -550,9 +545,9 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::WriteBarrier::WriteBarrier(const QV4::WriteBarrier &other)
-    self._noteCreation(WriteBarrier, lambda: Rituals.call(
-        'ritual_ZN3QV412WriteBarrierC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(WriteBarrier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412WriteBarrierC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

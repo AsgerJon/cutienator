@@ -130,10 +130,10 @@ class HardwareLayerIntegration(QObject):
     """
     #  QString QtWayland::HardwareLayerIntegration::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN9QtWayland24HardwareLayerIntegration2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,10 +252,10 @@ class HardwareLayerIntegration(QObject):
     """
     #  QtWayland::HardwareLayerIntegration::HardwareLayerIntegration(QObject
     #      *parent)
-    self._noteCreation(HardwareLayerIntegration, lambda: Rituals.call(
+    self._noteCreation(HardwareLayerIntegration, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN9QtWayland24HardwareLayerIntegrationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

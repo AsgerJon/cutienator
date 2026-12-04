@@ -223,9 +223,8 @@ class QKeyBinding(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qkeybinding.html#QKeyBinding
     """
     #  QKeyBinding::QKeyBinding()
-    self._noteCreation(QKeyBinding, lambda: Rituals.call(
-        'ritual_ZN11QKeyBindingC1Ev',
-    ))
+    self._noteCreation(QKeyBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QKeyBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QKeyBinding) -> None:
@@ -243,9 +242,8 @@ class QKeyBinding(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QKeyBinding::QKeyBinding(const QKeyBinding &other)
-    self._noteCreation(QKeyBinding, lambda: Rituals.call(
-        'ritual_ZN11QKeyBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QKeyBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QKeyBindingC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

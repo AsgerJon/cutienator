@@ -129,9 +129,8 @@ class PromiseExecutionStateData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-promiseexecutionstatedata.html
     """
     #  QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData()
-    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1Ev',
-    ))
+    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PromiseExecutionStateData) -> None:
@@ -153,10 +152,9 @@ class PromiseExecutionStateData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData(const
     #      QV4::Heap::PromiseExecutionStateData &other)
-    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::PromiseExecutionStateData'),
-    ))
+    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseExecutionStateData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

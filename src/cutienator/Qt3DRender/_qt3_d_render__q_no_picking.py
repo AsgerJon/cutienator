@@ -116,10 +116,9 @@ class QNoPicking(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QNoPicking::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QNoPicking2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QNoPicking2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,10 +203,10 @@ class QNoPicking(Qt3DRender.QFrameGraphNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QNoPicking::QNoPicking(Qt3DCore::QNode *parent)
-    self._noteCreation(QNoPicking, lambda: Rituals.call(
+    self._noteCreation(QNoPicking, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QNoPickingC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

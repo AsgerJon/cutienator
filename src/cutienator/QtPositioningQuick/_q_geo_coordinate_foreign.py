@@ -132,9 +132,8 @@ class QGeoCoordinateForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeocoordinateforeign.html#QGeoCoordinateForeign
     """
     #  QGeoCoordinateForeign::QGeoCoordinateForeign()
-    self._noteCreation(QGeoCoordinateForeign, lambda: Rituals.call(
-        'ritual_ZN21QGeoCoordinateForeignC1Ev',
-    ))
+    self._noteCreation(QGeoCoordinateForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN21QGeoCoordinateForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoCoordinateForeign) -> None:
@@ -155,9 +154,9 @@ class QGeoCoordinateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCoordinateForeign::QGeoCoordinateForeign(const
     #      QGeoCoordinateForeign &other)
-    self._noteCreation(QGeoCoordinateForeign, lambda: Rituals.call(
-        'ritual_ZN21QGeoCoordinateForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCoordinateForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN21QGeoCoordinateForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

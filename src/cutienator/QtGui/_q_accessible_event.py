@@ -300,10 +300,10 @@ class QAccessibleEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleEvent::QAccessibleEvent(QObject *obj, QAccessible::Event
     #      typ)
-    self._noteCreation(QAccessibleEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QAccessibleEventC1EP7QObjectN11QAccessible5EventE',
-        self._addressOf(obj, 'QObject'), typ.value,
-    ))
+        self._addressOf(obj, 'QObject'), typ.value))
 
   @overload(QAccessibleInterface, QAccessible.Event)
   def __init__(
@@ -331,11 +331,11 @@ class QAccessibleEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleEvent::QAccessibleEvent(QAccessibleInterface *iface,
     #      QAccessible::Event typ)
-    self._noteCreation(QAccessibleEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QAccessibleEventC1EP20QAccessibleInterfaceN11QAccessibl'
-        'e5EventE',
-        self._addressOf(iface, 'QAccessibleInterface'), typ.value,
-    ))
+        'e5EventE', self._addressOf(iface, 'QAccessibleInterface'),
+        typ.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

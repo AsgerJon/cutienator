@@ -173,10 +173,9 @@ class QQmlInstanceModel(QObject):
       The text Qt gave back.
     """
     #  QString QQmlInstanceModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQmlInstanceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN17QQmlInstanceModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

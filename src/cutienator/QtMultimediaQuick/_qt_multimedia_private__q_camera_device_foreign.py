@@ -141,9 +141,9 @@ class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradeviceforeign.html
     """
     #  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign()
-    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1Ev',
-    ))
+    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraDeviceForeign) -> None:
@@ -165,10 +165,10 @@ class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign(const
     #      QtMultimediaPrivate::QCameraDeviceForeign &other)
-    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.call(
+    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

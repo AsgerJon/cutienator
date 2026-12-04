@@ -153,10 +153,10 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
     """
     #  QQuickDragAttachedPrivate
     #      *QQuickDragAttachedPrivate::get(QQuickDragAttached *attached)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QQuickDragAttachedPrivate3getEP18QQuickDragAttached',
-        CuteMixin._addressOf(attached),
-    )
+        CuteMixin._addressOf(attached))
     return QQuickDragAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -806,9 +806,8 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickdragattachedprivate.html
     """
     #  QQuickDragAttachedPrivate::QQuickDragAttachedPrivate()
-    self._noteCreation(QQuickDragAttachedPrivate, lambda: Rituals.call(
-        'ritual_ZN25QQuickDragAttachedPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickDragAttachedPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickDragAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

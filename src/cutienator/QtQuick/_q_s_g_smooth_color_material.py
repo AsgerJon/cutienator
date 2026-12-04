@@ -198,9 +198,8 @@ class QSGSmoothColorMaterial(QSGMaterial):
     https://doc.qt.io/qt-6/qsgsmoothcolormaterial.html#QSGSmoothColorMaterial
     """
     #  QSGSmoothColorMaterial::QSGSmoothColorMaterial()
-    self._noteCreation(QSGSmoothColorMaterial, lambda: Rituals.call(
-        'ritual_ZN22QSGSmoothColorMaterialC1Ev',
-    ))
+    self._noteCreation(QSGSmoothColorMaterial, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QSGSmoothColorMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

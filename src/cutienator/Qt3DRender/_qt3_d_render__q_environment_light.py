@@ -123,10 +123,9 @@ class QEnvironmentLight(Qt3DCore.QComponent):
     """
     #  QString Qt3DRender::QEnvironmentLight::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender17QEnvironmentLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QEnvironmentLight2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,10 +316,10 @@ class QEnvironmentLight(Qt3DCore.QComponent):
     """
     #  Qt3DRender::QEnvironmentLight::QEnvironmentLight(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QEnvironmentLight, lambda: Rituals.call(
+    self._noteCreation(QEnvironmentLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QEnvironmentLightC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QEnvironmentLightPrivate'])
   @overload(WAIT['Qt3DRender.QEnvironmentLightPrivate'], Qt3DCore.QNode)
@@ -352,11 +351,11 @@ class QEnvironmentLight(Qt3DCore.QComponent):
     """
     #  Qt3DRender::QEnvironmentLight::QEnvironmentLight(
     #      QEnvironmentLightPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QEnvironmentLight, lambda: Rituals.call(
+    self._noteCreation(QEnvironmentLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QEnvironmentLightC1ERNS_24QEnvironmentLight'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

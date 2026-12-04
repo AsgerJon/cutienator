@@ -104,9 +104,8 @@ class Send(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Send::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent4Send4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent4Send4kindEv'))
 
   @staticmethod
   @overload(int, int)
@@ -129,10 +128,10 @@ class Send(QScxmlExecutableContent.Instruction):
     """
     #  int QScxmlExecutableContent::Send::calculateExtraSize(int paramCount,
     #      int nameCount)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent4Send18calculateExtraSizeEii',
-        paramCount, nameCount,
-    )
+        paramCount, nameCount)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,9 +574,8 @@ class Send(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-send.html#Send
     """
     #  QScxmlExecutableContent::Send::Send()
-    self._noteCreation(Send, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent4SendC1Ev',
-    ))
+    self._noteCreation(Send, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent4SendC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Send) -> None:
@@ -597,10 +595,9 @@ class Send(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Send::Send(const
     #      QScxmlExecutableContent::Send &other)
-    self._noteCreation(Send, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent4SendC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Send, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent4SendC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

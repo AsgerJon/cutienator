@@ -151,11 +151,10 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     """
     #  bool QOpenGLExtensions::isInitialized(const QOpenGLFunctionsPrivate
     #      *d)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QOpenGLExtensions13isInitializedEPK23QOpenGLFunctionsPr'
-        'ivate',
-        CuteMixin._addressOf(d),
-    )
+        'ivate', CuteMixin._addressOf(d))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,9 +267,8 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     https://doc.qt.io/qt-6/qopenglextensions.html#QOpenGLExtensions
     """
     #  QOpenGLExtensions::QOpenGLExtensions()
-    self._noteCreation(QOpenGLExtensions, lambda: Rituals.call(
-        'ritual_ZN17QOpenGLExtensionsC1Ev',
-    ))
+    self._noteCreation(QOpenGLExtensions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QOpenGLExtensionsC1Ev'))
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -291,10 +289,9 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
       object.
     """
     #  QOpenGLExtensions::QOpenGLExtensions(QOpenGLContext *context)
-    self._noteCreation(QOpenGLExtensions, lambda: Rituals.call(
-        'ritual_ZN17QOpenGLExtensionsC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QOpenGLExtensions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QOpenGLExtensionsC1EP14QOpenGLContext',
+        self._addressOf(context)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLExtensions) -> None:
@@ -314,9 +311,9 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
       Python's own.
     """
     #  QOpenGLExtensions::QOpenGLExtensions(const QOpenGLExtensions &other)
-    self._noteCreation(QOpenGLExtensions, lambda: Rituals.call(
-        'ritual_ZN17QOpenGLExtensionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLExtensions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QOpenGLExtensionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

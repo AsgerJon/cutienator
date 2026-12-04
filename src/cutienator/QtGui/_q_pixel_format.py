@@ -235,10 +235,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar value)
-    return Rituals.call(
-        'ritual_ZN12QPixelFormat3setENS_5FieldENS_10FieldWidthEh',
-        offset.value, width.value, value,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelFormat3setENS_5FieldENS_10FieldWidthEh',
+        offset.value, width.value, value)
 
   @staticmethod
   @overload(ByteOrder)
@@ -262,9 +261,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'ByteOrder(number)' gives.
     """
     #  ByteOrder QPixelFormat::resolveByteOrder(ByteOrder bo)
-    return QPixelFormat.ByteOrder(Rituals.call(
-        'ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderE', bo.value,
-    ))
+    return QPixelFormat.ByteOrder(Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderE',
+        bo.value))
 
   @staticmethod
   @overload(ByteOrder, TypeInterpretation)
@@ -293,11 +292,10 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  ByteOrder QPixelFormat::resolveByteOrder(ByteOrder bo,
     #      TypeInterpretation ti)
-    return QPixelFormat.ByteOrder(Rituals.call(
+    return QPixelFormat.ByteOrder(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderENS_18TypeI'
-        'nterpretationE',
-        bo.value, ti.value,
-    ))
+        'nterpretationE', bo.value, ti.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,10 +674,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(QPixelFormat fmt1, QPixelFormat fmt2)
-    return Rituals.call(
-        'ritual_Zeq12QPixelFormatS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(fmt2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zeq12QPixelFormatS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(fmt2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -705,10 +702,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(QPixelFormat fmt1, QPixelFormat fmt2)
-    return Rituals.call(
-        'ritual_Zne12QPixelFormatS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(fmt2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zne12QPixelFormatS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(fmt2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -740,10 +736,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QPixelFormat &format)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QPixelFormat',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK12QPixelFormat',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -769,9 +764,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpixelformat.html#QPixelFormat
     """
     #  QPixelFormat::QPixelFormat()
-    self._noteCreation(QPixelFormat, lambda: Rituals.call(
-        'ritual_ZN12QPixelFormatC1Ev',
-    ))
+    self._noteCreation(QPixelFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelFormatC1Ev'))
 
   @overload(
       ColorModel, int, int, int, int, int, int, AlphaUsage, AlphaPosition,
@@ -860,15 +854,14 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     #      alphaPosition, AlphaPremultiplied premultiplied,
     #      TypeInterpretation typeInterpretation, ByteOrder byteOrder, uchar
     #      subEnum)
-    self._noteCreation(QPixelFormat, lambda: Rituals.call(
+    self._noteCreation(QPixelFormat, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QPixelFormatC1ENS_10ColorModelEhhhhhhNS_10AlphaUsageENS'
         '_13AlphaPositionENS_18AlphaPremultipliedENS_18TypeInterpretationEN'
-        'S_9ByteOrderEh',
-        colorModel.value, firstSize, secondSize, thirdSize, fourthSize,
-        fifthSize, alphaSize, alphaUsage.value, alphaPosition.value,
-        premultiplied.value, typeInterpretation.value, byteOrder.value,
-        subEnum,
-    ))
+        'S_9ByteOrderEh', colorModel.value, firstSize, secondSize, thirdSize,
+        fourthSize, fifthSize, alphaSize, alphaUsage.value,
+        alphaPosition.value, premultiplied.value, typeInterpretation.value,
+        byteOrder.value, subEnum))
 
   @overload(THIS)
   def __init__(self, other: QPixelFormat) -> None:
@@ -886,9 +879,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPixelFormat::QPixelFormat(const QPixelFormat &other)
-    self._noteCreation(QPixelFormat, lambda: Rituals.call(
-        'ritual_ZN12QPixelFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPixelFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelFormatC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

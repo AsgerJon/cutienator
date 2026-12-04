@@ -135,10 +135,9 @@ class QAudioSource(QObject):
       The text Qt gave back.
     """
     #  QString QAudioSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QAudioSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,10 +472,10 @@ class QAudioSource(QObject):
     if format is None:
       from . import QAudioFormat
       format = QAudioFormat()
-    self._noteCreation(QAudioSource, lambda: Rituals.call(
+    self._noteCreation(QAudioSource, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QAudioSourceC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(format), self._addressOf(parent, 'QObject')))
 
   @overload(QAudioDevice)
   @overload(QAudioDevice, QAudioFormat)
@@ -516,12 +515,11 @@ class QAudioSource(QObject):
     if format is None:
       from . import QAudioFormat
       format = QAudioFormat()
-    self._noteCreation(QAudioSource, lambda: Rituals.call(
+    self._noteCreation(QAudioSource, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QAudioSourceC1ERK12QAudioDeviceRK12QAudioFormatP7QObjec'
-        't',
-        self._valueOf(audioDeviceInfo), self._valueOf(format),
-        self._addressOf(parent, 'QObject'),
-    ))
+        't', self._valueOf(audioDeviceInfo), self._valueOf(format),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

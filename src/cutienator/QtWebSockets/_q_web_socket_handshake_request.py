@@ -616,9 +616,9 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebSocketHandshakeRequest::QWebSocketHandshakeRequest(int port, bool
     #      isSecure)
-    self._noteCreation(QWebSocketHandshakeRequest, lambda: Rituals.call(
-        'ritual_ZN26QWebSocketHandshakeRequestC1Eib', port, isSecure,
-    ))
+    self._noteCreation(QWebSocketHandshakeRequest, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN26QWebSocketHandshakeRequestC1Eib', port,
+        isSecure))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

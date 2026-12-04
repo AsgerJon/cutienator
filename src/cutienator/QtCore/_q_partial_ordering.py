@@ -205,11 +205,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zeq16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload(THIS)
   def __eq__(self, rhs: QPartialOrdering) -> bool:
@@ -226,10 +225,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(QPartialOrdering lhs, QPartialOrdering rhs)
-    return Rituals.call(
-        'ritual_Zeq16QPartialOrderingS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zeq16QPartialOrderingS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.partial_ordering'])
   def __eq__(self, rhs: Qt.partial_ordering) -> bool:
@@ -247,10 +245,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(QPartialOrdering lhs, Qt::partial_ordering rhs)
-    return Rituals.call(
-        'ritual_Zeq16QPartialOrderingN2Qt16partial_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zeq16QPartialOrderingN2Qt16partial_orderingE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -278,11 +275,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zne16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload(THIS)
   def __ne__(self, rhs: QPartialOrdering) -> bool:
@@ -299,10 +295,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(QPartialOrdering lhs, QPartialOrdering rhs)
-    return Rituals.call(
-        'ritual_Zne16QPartialOrderingS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zne16QPartialOrderingS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.partial_ordering'])
   def __ne__(self, rhs: Qt.partial_ordering) -> bool:
@@ -320,10 +315,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(QPartialOrdering lhs, Qt::partial_ordering rhs)
-    return Rituals.call(
-        'ritual_Zne16QPartialOrderingN2Qt16partial_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zne16QPartialOrderingN2Qt16partial_orderingE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -351,11 +345,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zlt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -383,11 +376,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zle16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -415,11 +407,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zgt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -447,11 +438,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(QPartialOrdering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_Zge16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'E', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -484,10 +474,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QPartialOrdering::QPartialOrdering(Qt::partial_ordering order)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
-        'ritual_ZN16QPartialOrderingC1EN2Qt16partial_orderingE',
-        self._valueOf(order),
-    ))
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt16partial_orderingE',
+        self._valueOf(order)))
 
   @overload(WAIT['Qt.weak_ordering'])
   def __init__(self, stdorder: Qt.weak_ordering) -> None:
@@ -507,10 +496,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPartialOrdering::QPartialOrdering(Qt::weak_ordering stdorder)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
-        'ritual_ZN16QPartialOrderingC1EN2Qt13weak_orderingE',
-        self._valueOf(stdorder),
-    ))
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt13weak_orderingE',
+        self._valueOf(stdorder)))
 
   @overload(WAIT['Qt.strong_ordering'])
   def __init__(self, stdorder: Qt.strong_ordering) -> None:
@@ -530,10 +518,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPartialOrdering::QPartialOrdering(Qt::strong_ordering stdorder)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
-        'ritual_ZN16QPartialOrderingC1EN2Qt15strong_orderingE',
-        self._valueOf(stdorder),
-    ))
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt15strong_orderingE',
+        self._valueOf(stdorder)))
 
   @overload(QtPrivate.Ordering)
   def __init__(self, order: QtPrivate.Ordering) -> None:
@@ -552,9 +539,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QPartialOrdering::QPartialOrdering(QtPrivate::Ordering order)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
-        'ritual_ZN16QPartialOrderingC1EN9QtPrivate8OrderingE', order.value,
-    ))
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QPartialOrderingC1EN9QtPrivate8OrderingE',
+        order.value))
 
   @overload(QtPrivate.LegacyUncomparable)
   def __init__(self, order: QtPrivate.LegacyUncomparable) -> None:
@@ -574,10 +561,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     #  QPartialOrdering::QPartialOrdering(QtPrivate::LegacyUncomparable
     #      order)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QPartialOrderingC1EN9QtPrivate18LegacyUncomparableE',
-        order.value,
-    ))
+        order.value))
 
   @overload(THIS)
   def __init__(self, other: QPartialOrdering) -> None:
@@ -596,9 +583,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPartialOrdering::QPartialOrdering(const QPartialOrdering &other)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
-        'ritual_ZN16QPartialOrderingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QPartialOrderingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

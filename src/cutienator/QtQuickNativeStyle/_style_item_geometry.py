@@ -308,9 +308,8 @@ class StyleItemGeometry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/styleitemgeometry.html#StyleItemGeometry
     """
     #  StyleItemGeometry::StyleItemGeometry()
-    self._noteCreation(StyleItemGeometry, lambda: Rituals.call(
-        'ritual_ZN17StyleItemGeometryC1Ev',
-    ))
+    self._noteCreation(StyleItemGeometry, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN17StyleItemGeometryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StyleItemGeometry) -> None:
@@ -330,9 +329,9 @@ class StyleItemGeometry(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  StyleItemGeometry::StyleItemGeometry(const StyleItemGeometry &other)
-    self._noteCreation(StyleItemGeometry, lambda: Rituals.call(
-        'ritual_ZN17StyleItemGeometryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(StyleItemGeometry, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN17StyleItemGeometryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

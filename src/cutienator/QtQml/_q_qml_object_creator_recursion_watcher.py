@@ -173,11 +173,10 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
     #  QQmlObjectCreatorRecursionWatcher::
     #      QQmlObjectCreatorRecursionWatcher(QQmlObjectCreator *creator)
     self._noteCreation(
-        QQmlObjectCreatorRecursionWatcher, lambda: Rituals.call(
+        QQmlObjectCreatorRecursionWatcher, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN33QQmlObjectCreatorRecursionWatcherC1EP17QQmlObjectCr'
-            'eator',
-            self._addressOf(creator),
-        ))
+            'eator', self._addressOf(creator)))
 
   @overload(THIS)
   def __init__(self, other: QQmlObjectCreatorRecursionWatcher) -> None:
@@ -201,10 +200,9 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
     #      QQmlObjectCreatorRecursionWatcher(const
     #      QQmlObjectCreatorRecursionWatcher &other)
     self._noteCreation(
-        QQmlObjectCreatorRecursionWatcher, lambda: Rituals.call(
-            'ritual_ZN33QQmlObjectCreatorRecursionWatcherC1ERKS_',
-            self._valueOf(other),
-        ))
+        QQmlObjectCreatorRecursionWatcher, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN33QQmlObjectCreatorRecursionWatcherC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

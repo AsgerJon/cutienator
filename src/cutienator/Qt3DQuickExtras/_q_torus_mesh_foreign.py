@@ -130,9 +130,8 @@ class QTorusMeshForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtorusmeshforeign.html#QTorusMeshForeign
     """
     #  QTorusMeshForeign::QTorusMeshForeign()
-    self._noteCreation(QTorusMeshForeign, lambda: Rituals.call(
-        'ritual_ZN17QTorusMeshForeignC1Ev',
-    ))
+    self._noteCreation(QTorusMeshForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN17QTorusMeshForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTorusMeshForeign) -> None:
@@ -152,9 +151,9 @@ class QTorusMeshForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTorusMeshForeign::QTorusMeshForeign(const QTorusMeshForeign &other)
-    self._noteCreation(QTorusMeshForeign, lambda: Rituals.call(
-        'ritual_ZN17QTorusMeshForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTorusMeshForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN17QTorusMeshForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

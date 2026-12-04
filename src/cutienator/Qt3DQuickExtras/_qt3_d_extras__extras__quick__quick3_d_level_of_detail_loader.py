@@ -152,11 +152,10 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     #  QString
     #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoader2trE'
-        'PKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'PKcS4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,11 +594,10 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     """
     #  Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::
     #      Quick3DLevelOfDetailLoader(QNode *parent)
-    self._noteCreation(Quick3DLevelOfDetailLoader, lambda: Rituals.call(
+    self._noteCreation(Quick3DLevelOfDetailLoader, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoaderC1EP'
-        'N8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        'N8Qt3DCore5QNodeE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

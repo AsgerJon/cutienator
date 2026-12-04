@@ -531,9 +531,8 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#QMetaContainer
     """
     #  QMetaContainer::QMetaContainer()
-    self._noteCreation(QMetaContainer, lambda: Rituals.call(
-        'ritual_ZN14QMetaContainerC1Ev',
-    ))
+    self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMetaContainerC1Ev'))
 
   @overload(WAIT['QtMetaContainerPrivate.QMetaContainerInterface'])
   @overload(NoneType)
@@ -557,11 +556,10 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaContainer::QMetaContainer(const
     #      QtMetaContainerPrivate::QMetaContainerInterface *d)
-    self._noteCreation(QMetaContainer, lambda: Rituals.call(
+    self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QMetaContainerC1EPKN22QtMetaContainerPrivate23QMetaCont'
-        'ainerInterfaceE',
-        self._addressOf(d),
-    ))
+        'ainerInterfaceE', self._addressOf(d)))
 
   @overload(THIS)
   def __init__(self, other: QMetaContainer) -> None:
@@ -579,9 +577,8 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMetaContainer::QMetaContainer(const QMetaContainer &other)
-    self._noteCreation(QMetaContainer, lambda: Rituals.call(
-        'ritual_ZN14QMetaContainerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMetaContainerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -199,9 +199,10 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginedesktopmediarequest.html
     """
     #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest()
-    self._noteCreation(QWebEngineDesktopMediaRequest, lambda: Rituals.call(
-        'ritual_ZN29QWebEngineDesktopMediaRequestC1Ev',
-    ))
+    self._noteCreation(
+        QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN29QWebEngineDesktopMediaRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineDesktopMediaRequest) -> None:
@@ -222,10 +223,11 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(const
     #      QWebEngineDesktopMediaRequest &other)
-    self._noteCreation(QWebEngineDesktopMediaRequest, lambda: Rituals.call(
-        'ritual_ZN29QWebEngineDesktopMediaRequestC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN29QWebEngineDesktopMediaRequestC1ERKS_',
+            self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -249,11 +251,11 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(
     #      QtWebEngineCore::DesktopMediaController *controller)
-    self._noteCreation(QWebEngineDesktopMediaRequest, lambda: Rituals.call(
-        'ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore22De'
-        'sktopMediaControllerE',
-        controller,
-    ))
+    self._noteCreation(
+        QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore2'
+            '2De' 'sktopMediaControllerE', controller))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

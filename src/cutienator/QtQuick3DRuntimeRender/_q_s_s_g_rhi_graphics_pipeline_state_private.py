@@ -111,11 +111,11 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     #  void QSSGRhiGraphicsPipelineStatePrivate::setShaderPipeline(
     #      QSSGRhiGraphicsPipelineState &ps, const QSSGRhiShaderPipeline
     #      *pipeline)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivate17setShaderPipelineE'
         'R28QSSGRhiGraphicsPipelineStatePK21QSSGRhiShaderPipeline',
-        CuteMixin._addressOf(ps), CuteMixin._addressOf(pipeline),
-    )
+        CuteMixin._addressOf(ps), CuteMixin._addressOf(pipeline))
 
   @staticmethod
   @overload(QSSGRhiGraphicsPipelineState)
@@ -147,11 +147,10 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     #  const QSSGRhiShaderPipeline
     #      *QSSGRhiGraphicsPipelineStatePrivate::getShaderPipeline(const
     #      QSSGRhiGraphicsPipelineState &ps)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivate17getShaderPipelineE'
-        'RK28QSSGRhiGraphicsPipelineState',
-        CuteMixin._valueOf(ps),
-    )
+        'RK28QSSGRhiGraphicsPipelineState', CuteMixin._valueOf(ps))
     from . import QSSGRhiShaderPipeline
     return QSSGRhiShaderPipeline._cuteAt(address)
 
@@ -220,9 +219,9 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     #  QSSGRhiGraphicsPipelineStatePrivate::
     #      QSSGRhiGraphicsPipelineStatePrivate()
     self._noteCreation(
-        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.call(
-            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev',
-        ))
+        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiGraphicsPipelineStatePrivate) -> None:
@@ -246,10 +245,10 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiGraphicsPipelineStatePrivate(const
     #      QSSGRhiGraphicsPipelineStatePrivate &other)
     self._noteCreation(
-        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.call(
+        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

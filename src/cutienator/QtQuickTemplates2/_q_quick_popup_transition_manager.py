@@ -174,10 +174,11 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
     """
     #  QQuickPopupTransitionManager::QQuickPopupTransitionManager(
     #      QQuickPopupPrivate *popup)
-    self._noteCreation(QQuickPopupTransitionManager, lambda: Rituals.call(
-        'ritual_ZN28QQuickPopupTransitionManagerC1EP18QQuickPopupPrivate',
-        self._addressOf(popup),
-    ))
+    self._noteCreation(
+        QQuickPopupTransitionManager, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickPopupTransitionManagerC1EP18QQuickPopupPrivat'
+            'e', self._addressOf(popup)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

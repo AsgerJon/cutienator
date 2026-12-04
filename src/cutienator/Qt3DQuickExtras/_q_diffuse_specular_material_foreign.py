@@ -135,9 +135,10 @@ class QDiffuseSpecularMaterialForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdiffusespecularmaterialforeign.html
     """
     #  QDiffuseSpecularMaterialForeign::QDiffuseSpecularMaterialForeign()
-    self._noteCreation(QDiffuseSpecularMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN31QDiffuseSpecularMaterialForeignC1Ev',
-    ))
+    self._noteCreation(
+        QDiffuseSpecularMaterialForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickExtras',
+            'ritual_ZN31QDiffuseSpecularMaterialForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDiffuseSpecularMaterialForeign) -> None:
@@ -159,10 +160,11 @@ class QDiffuseSpecularMaterialForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDiffuseSpecularMaterialForeign::QDiffuseSpecularMaterialForeign(const
     #      QDiffuseSpecularMaterialForeign &other)
-    self._noteCreation(QDiffuseSpecularMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN31QDiffuseSpecularMaterialForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QDiffuseSpecularMaterialForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickExtras',
+            'ritual_ZN31QDiffuseSpecularMaterialForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,10 +148,9 @@ class QtResourceView(QWidget):
       The text Qt gave back.
     """
     #  QString QtResourceView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QtResourceView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14QtResourceView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(ResourceType, str)
@@ -179,11 +178,10 @@ class QtResourceView(QWidget):
     """
     #  QString QtResourceView::encodeMimeData(ResourceType resourceType,
     #      const QString &path)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN14QtResourceView14encodeMimeDataENS_12ResourceTypeERK7QSt'
-        'ring',
-        resourceType.value, path,
-    )
+        'ring', resourceType.value, path)
 
   @staticmethod
   @overload(QMimeData)
@@ -229,11 +227,11 @@ class QtResourceView(QWidget):
     """
     #  bool QtResourceView::decodeMimeData(const QMimeData *md, ResourceType
     #      *t, QString *file)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN14QtResourceView14decodeMimeDataEPK9QMimeDataPNS_12Resour'
-        'ceTypeEP7QString',
-        CuteMixin._addressOf(md), t, CuteMixin._addressOf(file),
-    )
+        'ceTypeEP7QString', CuteMixin._addressOf(md), t,
+        CuteMixin._addressOf(file))
 
   @staticmethod
   @overload(str)
@@ -271,11 +269,10 @@ class QtResourceView(QWidget):
     """
     #  bool QtResourceView::decodeMimeData(const QString &text, ResourceType
     #      *t, QString *file)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN14QtResourceView14decodeMimeDataERK7QStringPNS_12Resource'
-        'TypeEPS0_',
-        text, t, CuteMixin._addressOf(file),
-    )
+        'TypeEPS0_', text, t, CuteMixin._addressOf(file))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,11 +517,10 @@ class QtResourceView(QWidget):
     """
     #  QtResourceView::QtResourceView(QDesignerFormEditorInterface *core,
     #      QWidget *parent)
-    self._noteCreation(QtResourceView, lambda: Rituals.call(
+    self._noteCreation(QtResourceView, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN14QtResourceViewC1EP28QDesignerFormEditorInterfaceP7QWidg'
-        'et',
-        self._addressOf(core), self._addressOf(parent),
-    ))
+        'et', self._addressOf(core), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

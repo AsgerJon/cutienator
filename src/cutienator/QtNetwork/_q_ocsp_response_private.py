@@ -262,9 +262,8 @@ class QOcspResponsePrivate(QSharedData):
     https://doc.qt.io/qt-6/qocspresponseprivate.html#QOcspResponsePrivate
     """
     #  QOcspResponsePrivate::QOcspResponsePrivate()
-    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.call(
-        'ritual_ZN20QOcspResponsePrivateC1Ev',
-    ))
+    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QOcspResponsePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOcspResponsePrivate) -> None:
@@ -285,9 +284,9 @@ class QOcspResponsePrivate(QSharedData):
     """
     #  QOcspResponsePrivate::QOcspResponsePrivate(const QOcspResponsePrivate
     #      &other)
-    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.call(
-        'ritual_ZN20QOcspResponsePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QOcspResponsePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

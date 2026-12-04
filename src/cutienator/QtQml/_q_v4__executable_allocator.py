@@ -419,9 +419,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::ExecutableAllocator::Allocation::Allocation()
       self._noteCreation(
-          ExecutableAllocator.Allocation, lambda: Rituals.call(
-              'ritual_ZN3QV419ExecutableAllocator10AllocationC1Ev',
-          ))
+          ExecutableAllocator.Allocation, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV419ExecutableAllocator10AllocationC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ExecutableAllocator.Allocation) -> None:
@@ -444,10 +443,10 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       #  QV4::ExecutableAllocator::Allocation::Allocation(const
       #      QV4::ExecutableAllocator::Allocation &other)
       self._noteCreation(
-          ExecutableAllocator.Allocation, lambda: Rituals.call(
+          ExecutableAllocator.Allocation, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV419ExecutableAllocator10AllocationC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -740,9 +739,9 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::ExecutableAllocator::ChunkOfPages::ChunkOfPages()
       self._noteCreation(
-          ExecutableAllocator.ChunkOfPages, lambda: Rituals.call(
-              'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1Ev',
-          ))
+          ExecutableAllocator.ChunkOfPages, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ExecutableAllocator.ChunkOfPages) -> None:
@@ -765,10 +764,10 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       #  QV4::ExecutableAllocator::ChunkOfPages::ChunkOfPages(const
       #      QV4::ExecutableAllocator::ChunkOfPages &other)
       self._noteCreation(
-          ExecutableAllocator.ChunkOfPages, lambda: Rituals.call(
+          ExecutableAllocator.ChunkOfPages, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,9 +917,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-executableallocator.html#ExecutableAllocator
     """
     #  QV4::ExecutableAllocator::ExecutableAllocator()
-    self._noteCreation(ExecutableAllocator, lambda: Rituals.call(
-        'ritual_ZN3QV419ExecutableAllocatorC1Ev',
-    ))
+    self._noteCreation(ExecutableAllocator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV419ExecutableAllocatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

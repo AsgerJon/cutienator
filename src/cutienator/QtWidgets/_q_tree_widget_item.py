@@ -1432,9 +1432,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTreeWidgetItem::QTreeWidgetItem(int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1Ei', type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1Ei', type))
 
   @overload(QStringList)
   @overload(QStringList, int)
@@ -1458,10 +1457,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTreeWidgetItem::QTreeWidgetItem(const QStringList &strings, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1ERK5QListI7QStringEi',
-        self._valueOf(strings), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1ERK5QListI7QStringEi',
+        self._valueOf(strings), type))
 
   @overload(QTreeWidget)
   @overload(NoneType)
@@ -1487,10 +1485,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgeti',
-        self._addressOf(treeview), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgeti',
+        self._addressOf(treeview), type))
 
   @overload(QTreeWidget, QStringList)
   @overload(NoneType, QStringList)
@@ -1527,10 +1524,10 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, const
     #      QStringList &strings, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetRK5QListI7QStringEi',
-        self._addressOf(treeview), self._valueOf(strings), type,
-    ))
+        self._addressOf(treeview), self._valueOf(strings), type))
 
   @overload(QTreeWidget, THIS)
   @overload(QTreeWidget, NoneType)
@@ -1570,10 +1567,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview,
     #      QTreeWidgetItem *after, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetPS_i',
-        self._addressOf(treeview), self._addressOf(after), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetPS_i',
+        self._addressOf(treeview), self._addressOf(after), type))
 
   @overload(THIS)
   @overload(THIS, int)
@@ -1601,9 +1597,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1EPS_i', self._addressOf(parent), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_i',
+        self._addressOf(parent), type))
 
   @overload(THIS, QStringList)
   @overload(THIS, QStringList, int)
@@ -1638,10 +1634,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, const
     #      QStringList &strings, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1EPS_RK5QListI7QStringEi',
-        self._addressOf(parent), self._valueOf(strings), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_RK5QListI7QStringEi',
+        self._addressOf(parent), self._valueOf(strings), type))
 
   @overload(THIS, THIS)
   @overload(THIS, NoneType)
@@ -1677,10 +1672,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent,
     #      QTreeWidgetItem *after, int type)
-    self._noteCreation(QTreeWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QTreeWidgetItemC1EPS_S0_i',
-        self._addressOf(parent), self._addressOf(after), type,
-    ))
+    self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_S0_i',
+        self._addressOf(parent), self._addressOf(after), type))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -263,9 +263,8 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
       Qt's own words: https://doc.qt.io/qt-6/qmetacallevent-data.html#Data
       """
       #  QMetaCallEvent::Data::Data()
-      self._noteCreation(QMetaCallEvent.Data, lambda: Rituals.call(
-          'ritual_ZN14QMetaCallEvent4DataC1Ev',
-      ))
+      self._noteCreation(QMetaCallEvent.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QMetaCallEvent4DataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,12 +404,12 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
     #      callFunction, const QObject *sender, int signalId, void **args,
     #      QLatch *latch)
     args = self._memoryOf(args, ctypes.c_void_p, True)
-    self._noteCreation(QMetaCallEvent, lambda: Rituals.call(
+    self._noteCreation(QMetaCallEvent, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QMetaCallEventC1EttPFvP7QObjectN11QMetaObject4CallEiPPv'
-        'EPKS0_iS5_P6QLatch',
-        method_offset, method_relative, callFunction, self._addressOf(sender,
-        'QObject'), signalId, args[0], self._addressOf(latch),
-    ))
+        'EPKS0_iS5_P6QLatch', method_offset, method_relative, callFunction,
+        self._addressOf(sender, 'QObject'), signalId, args[0],
+        self._addressOf(latch)))
 
   @overload(WAIT['QtPrivate.QSlotObjectBase'], QObject, int, object, QLatch)
   @overload(
@@ -468,13 +467,13 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
     #  QMetaCallEvent::QMetaCallEvent(QtPrivate::QSlotObjectBase *slotObj,
     #      const QObject *sender, int signalId, void **args, QLatch *latch)
     args = self._memoryOf(args, ctypes.c_void_p, True)
-    self._noteCreation(QMetaCallEvent, lambda: Rituals.call(
+    self._noteCreation(QMetaCallEvent, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QMetaCallEventC1EPN9QtPrivate15QSlotObjectBaseEPK7QObje'
         'ctiPPvP6QLatch',
         self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
         self._addressOf(sender, 'QObject'), signalId, args[0],
-        self._addressOf(latch),
-    ))
+        self._addressOf(latch)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

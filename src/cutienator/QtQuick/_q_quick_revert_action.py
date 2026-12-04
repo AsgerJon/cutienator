@@ -214,9 +214,8 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickrevertaction.html#QQuickRevertAction
     """
     #  QQuickRevertAction::QQuickRevertAction()
-    self._noteCreation(QQuickRevertAction, lambda: Rituals.call(
-        'ritual_ZN18QQuickRevertActionC1Ev',
-    ))
+    self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickRevertActionC1Ev'))
 
   @overload(QQmlProperty)
   def __init__(self, prop: QQmlProperty) -> None:
@@ -236,10 +235,9 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickRevertAction::QQuickRevertAction(const QQmlProperty &prop)
-    self._noteCreation(QQuickRevertAction, lambda: Rituals.call(
-        'ritual_ZN18QQuickRevertActionC1ERK12QQmlProperty',
-        self._valueOf(prop),
-    ))
+    self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickRevertActionC1ERK12QQmlProperty',
+        self._valueOf(prop)))
 
   @overload(QQuickStateActionEvent)
   @overload(NoneType)
@@ -260,10 +258,10 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQuickRevertAction::QQuickRevertAction(QQuickStateActionEvent *e)
-    self._noteCreation(QQuickRevertAction, lambda: Rituals.call(
+    self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickRevertActionC1EP22QQuickStateActionEvent',
-        self._addressOf(e, 'QQuickStateActionEvent'),
-    ))
+        self._addressOf(e, 'QQuickStateActionEvent')))
 
   @overload(THIS)
   def __init__(self, other: QQuickRevertAction) -> None:
@@ -284,9 +282,9 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRevertAction::QQuickRevertAction(const QQuickRevertAction
     #      &other)
-    self._noteCreation(QQuickRevertAction, lambda: Rituals.call(
-        'ritual_ZN18QQuickRevertActionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickRevertActionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

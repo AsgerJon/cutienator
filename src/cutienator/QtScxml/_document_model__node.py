@@ -228,10 +228,9 @@ class Node(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  DocumentModel::Node::Node(const XmlLocation &theLocation)
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel4NodeC1ERKNS_11XmlLocationE',
-        self._valueOf(theLocation),
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel4NodeC1ERKNS_11XmlLocationE',
+        self._valueOf(theLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

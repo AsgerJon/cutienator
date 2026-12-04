@@ -107,9 +107,8 @@ class ScopedRTSanDisabler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-scopedrtsandisabler.html
     """
     #  QtPrivate::ScopedRTSanDisabler::ScopedRTSanDisabler()
-    self._noteCreation(ScopedRTSanDisabler, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate19ScopedRTSanDisablerC1Ev',
-    ))
+    self._noteCreation(ScopedRTSanDisabler, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN9QtPrivate19ScopedRTSanDisablerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

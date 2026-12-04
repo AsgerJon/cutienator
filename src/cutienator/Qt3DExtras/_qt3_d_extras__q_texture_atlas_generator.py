@@ -325,11 +325,10 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
     """
     #  Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const
     #      QTextureAtlasPrivate *texAtlas)
-    self._noteCreation(QTextureAtlasGenerator, lambda: Rituals.call(
+    self._noteCreation(QTextureAtlasGenerator, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtl'
-        'asPrivateE',
-        self._addressOf(texAtlas),
-    ))
+        'asPrivateE', self._addressOf(texAtlas)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

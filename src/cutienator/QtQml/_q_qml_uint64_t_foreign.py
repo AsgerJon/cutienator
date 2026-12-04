@@ -131,9 +131,8 @@ class QQmlUint64TForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmluint64tforeign.html#QQmlUint64TForeign
     """
     #  QQmlUint64TForeign::QQmlUint64TForeign()
-    self._noteCreation(QQmlUint64TForeign, lambda: Rituals.call(
-        'ritual_ZN18QQmlUint64TForeignC1Ev',
-    ))
+    self._noteCreation(QQmlUint64TForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlUint64TForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlUint64TForeign) -> None:
@@ -154,9 +153,9 @@ class QQmlUint64TForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlUint64TForeign::QQmlUint64TForeign(const QQmlUint64TForeign
     #      &other)
-    self._noteCreation(QQmlUint64TForeign, lambda: Rituals.call(
-        'ritual_ZN18QQmlUint64TForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlUint64TForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlUint64TForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

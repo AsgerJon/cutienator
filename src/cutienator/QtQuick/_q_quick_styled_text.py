@@ -166,9 +166,9 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickStyledText::QQuickStyledText(const QQuickStyledText &other)
-    self._noteCreation(QQuickStyledText, lambda: Rituals.call(
-        'ritual_ZN16QQuickStyledTextC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStyledText, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickStyledTextC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,10 +128,10 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
     """
     #  QString Qt3DAnimation::QVertexBlendAnimation::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,10 +402,10 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
     """
     #  Qt3DAnimation::QVertexBlendAnimation::QVertexBlendAnimation(QObject
     #      *parent)
-    self._noteCreation(QVertexBlendAnimation, lambda: Rituals.call(
+    self._noteCreation(QVertexBlendAnimation, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation21QVertexBlendAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

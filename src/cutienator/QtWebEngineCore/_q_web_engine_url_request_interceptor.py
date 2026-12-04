@@ -124,10 +124,10 @@ class QWebEngineUrlRequestInterceptor(QObject):
     """
     #  QString QWebEngineUrlRequestInterceptor::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN31QWebEngineUrlRequestInterceptor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,10 +229,11 @@ class QWebEngineUrlRequestInterceptor(QObject):
     """
     #  QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(
     #      QObject *p)
-    self._noteCreation(QWebEngineUrlRequestInterceptor, lambda: Rituals.call(
-        'ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject',
-        self._addressOf(p, 'QObject'),
-    ))
+    self._noteCreation(
+        QWebEngineUrlRequestInterceptor, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject',
+            self._addressOf(p, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -321,10 +321,9 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaStructureDefinition &lhs, const
     #      QOpcUaStructureDefinition &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK25QOpcUaStructureDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK25QOpcUaStructureDefinitionS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -353,10 +352,9 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaStructureDefinition &lhs, const
     #      QOpcUaStructureDefinition &rhs)
-    return Rituals.call(
-        'ritual_ZneRK25QOpcUaStructureDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK25QOpcUaStructureDefinitionS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -382,9 +380,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuastructuredefinition.html
     """
     #  QOpcUaStructureDefinition::QOpcUaStructureDefinition()
-    self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaStructureDefinitionC1Ev',
-    ))
+    self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaStructureDefinitionC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaStructureDefinition) -> None:
@@ -405,9 +402,9 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaStructureDefinition::QOpcUaStructureDefinition(const
     #      QOpcUaStructureDefinition &a0)
-    self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaStructureDefinitionC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaStructureDefinitionC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

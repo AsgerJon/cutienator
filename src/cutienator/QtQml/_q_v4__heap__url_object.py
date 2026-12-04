@@ -114,11 +114,10 @@ class UrlObject(QV4.Heap.Object, QV4.Heap.UrlObjectData):
     """
     #  void QV4::Heap::UrlObject::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap9UrlObject11markObjectsEPNS0_4BaseEPNS_9MarkStac'
-        'kE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'kE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class RasterMode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-rastermode.html#RasterMode
     """
     #  Qt3DRender::Render::RasterMode::RasterMode()
-    self._noteCreation(RasterMode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render10RasterModeC1Ev',
-    ))
+    self._noteCreation(RasterMode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10RasterModeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RasterMode) -> None:
@@ -180,10 +179,9 @@ class RasterMode(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::RasterMode::RasterMode(const
     #      Qt3DRender::Render::RasterMode &other)
-    self._noteCreation(RasterMode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render10RasterModeC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RasterMode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10RasterModeC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

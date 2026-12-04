@@ -313,10 +313,9 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QTextLength &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK11QTextLength',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK11QTextLength',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -342,9 +341,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextlength.html#QTextLength
     """
     #  QTextLength::QTextLength()
-    self._noteCreation(QTextLength, lambda: Rituals.call(
-        'ritual_ZN11QTextLengthC1Ev',
-    ))
+    self._noteCreation(QTextLength, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLengthC1Ev'))
 
   @overload(Type, float)
   def __init__(self, type: Type, value: float) -> None:
@@ -364,9 +362,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTextLength::QTextLength(Type type, qreal value)
-    self._noteCreation(QTextLength, lambda: Rituals.call(
-        'ritual_ZN11QTextLengthC1ENS_4TypeEd', type.value, value,
-    ))
+    self._noteCreation(QTextLength, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLengthC1ENS_4TypeEd', type.value, value))
 
   @overload(THIS)
   def __init__(self, other: QTextLength) -> None:
@@ -384,9 +381,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextLength::QTextLength(const QTextLength &other)
-    self._noteCreation(QTextLength, lambda: Rituals.call(
-        'ritual_ZN11QTextLengthC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextLength, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLengthC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

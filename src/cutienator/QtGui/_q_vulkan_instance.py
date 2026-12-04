@@ -430,9 +430,8 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvulkaninstance.html#QVulkanInstance
     """
     #  QVulkanInstance::QVulkanInstance()
-    self._noteCreation(QVulkanInstance, lambda: Rituals.call(
-        'ritual_ZN15QVulkanInstanceC1Ev',
-    ))
+    self._noteCreation(QVulkanInstance, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QVulkanInstanceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

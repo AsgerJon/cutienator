@@ -461,9 +461,10 @@ class QBackingStoreDefaultCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QBackingStoreDefaultCompositor::PerQuadData::PerQuadData()
       self._noteCreation(
-          QBackingStoreDefaultCompositor.PerQuadData, lambda: Rituals.call(
-              'ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataC1Ev',
-          ))
+          QBackingStoreDefaultCompositor.PerQuadData,
+          lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -490,11 +491,11 @@ class QBackingStoreDefaultCompositor(CuteMixin, metaclass=MetaCute):
       #  QBackingStoreDefaultCompositor::PerQuadData::PerQuadData(const
       #      QBackingStoreDefaultCompositor::PerQuadData &other)
       self._noteCreation(
-          QBackingStoreDefaultCompositor.PerQuadData, lambda: Rituals.call(
+          QBackingStoreDefaultCompositor.PerQuadData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -803,9 +804,9 @@ class QBackingStoreDefaultCompositor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbackingstoredefaultcompositor.html
     """
     #  QBackingStoreDefaultCompositor::QBackingStoreDefaultCompositor()
-    self._noteCreation(QBackingStoreDefaultCompositor, lambda: Rituals.call(
-        'ritual_ZN30QBackingStoreDefaultCompositorC1Ev',
-    ))
+    self._noteCreation(
+        QBackingStoreDefaultCompositor, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN30QBackingStoreDefaultCompositorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

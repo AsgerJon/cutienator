@@ -157,10 +157,10 @@ class Quick3DEntityLoader(Qt3DCore.QEntity):
     """
     #  QString Qt3DCore::Quick::Quick3DEntityLoader::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick19Quick3DEntityLoader2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,10 +383,10 @@ class Quick3DEntityLoader(Qt3DCore.QEntity):
     """
     #  Qt3DCore::Quick::Quick3DEntityLoader::Quick3DEntityLoader(QNode
     #      *parent)
-    self._noteCreation(Quick3DEntityLoader, lambda: Rituals.call(
+    self._noteCreation(Quick3DEntityLoader, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick19Quick3DEntityLoaderC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

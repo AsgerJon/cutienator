@@ -135,9 +135,8 @@ class QTransformForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-quick-qtransformforeign.html
     """
     #  Qt3DCore::Quick::QTransformForeign::QTransformForeign()
-    self._noteCreation(QTransformForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick17QTransformForeignC1Ev',
-    ))
+    self._noteCreation(QTransformForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick17QTransformForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTransformForeign) -> None:
@@ -159,10 +158,9 @@ class QTransformForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QTransformForeign::QTransformForeign(const
     #      Qt3DCore::Quick::QTransformForeign &other)
-    self._noteCreation(QTransformForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick17QTransformForeignC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QTransformForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick17QTransformForeignC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -162,10 +162,9 @@ class Q3DCamera(Q3DObject):
       The text Qt gave back.
     """
     #  QString Q3DCamera::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Q3DCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN9Q3DCamera2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,10 +532,9 @@ class Q3DCamera(Q3DObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DCamera::Q3DCamera(QObject *parent)
-    self._noteCreation(Q3DCamera, lambda: Rituals.call(
-        'ritual_ZN9Q3DCameraC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DCamera, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN9Q3DCameraC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

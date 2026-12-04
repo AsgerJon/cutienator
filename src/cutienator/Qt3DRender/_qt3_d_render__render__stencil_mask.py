@@ -156,9 +156,8 @@ class StencilMask(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-stencilmask.html#StencilMask
     """
     #  Qt3DRender::Render::StencilMask::StencilMask()
-    self._noteCreation(StencilMask, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StencilMaskC1Ev',
-    ))
+    self._noteCreation(StencilMask, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11StencilMaskC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StencilMask) -> None:
@@ -180,10 +179,9 @@ class StencilMask(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::StencilMask::StencilMask(const
     #      Qt3DRender::Render::StencilMask &other)
-    self._noteCreation(StencilMask, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StencilMaskC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StencilMask, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11StencilMaskC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

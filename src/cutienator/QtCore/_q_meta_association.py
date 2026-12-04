@@ -568,10 +568,9 @@ class QMetaAssociation(QMetaContainer):
     """
     #  bool operator==(const QMetaAssociation &lhs, const QMetaAssociation
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK16QMetaAssociationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -599,10 +598,9 @@ class QMetaAssociation(QMetaContainer):
     """
     #  bool operator!=(const QMetaAssociation &lhs, const QMetaAssociation
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK16QMetaAssociationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -627,9 +625,8 @@ class QMetaAssociation(QMetaContainer):
     https://doc.qt.io/qt-6/qmetaassociation.html#QMetaAssociation
     """
     #  QMetaAssociation::QMetaAssociation()
-    self._noteCreation(QMetaAssociation, lambda: Rituals.call(
-        'ritual_ZN16QMetaAssociationC1Ev',
-    ))
+    self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaAssociationC1Ev'))
 
   @overload(WAIT['QtMetaContainerPrivate.QMetaAssociationInterface'])
   @overload(NoneType)
@@ -654,11 +651,10 @@ class QMetaAssociation(QMetaContainer):
     """
     #  QMetaAssociation::QMetaAssociation(const
     #      QtMetaContainerPrivate::QMetaAssociationInterface *d)
-    self._noteCreation(QMetaAssociation, lambda: Rituals.call(
+    self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAs'
-        'sociationInterfaceE',
-        self._addressOf(d),
-    ))
+        'sociationInterfaceE', self._addressOf(d)))
 
   @overload(THIS)
   def __init__(self, other: QMetaAssociation) -> None:
@@ -677,9 +673,9 @@ class QMetaAssociation(QMetaContainer):
       Python's own.
     """
     #  QMetaAssociation::QMetaAssociation(const QMetaAssociation &other)
-    self._noteCreation(QMetaAssociation, lambda: Rituals.call(
-        'ritual_ZN16QMetaAssociationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaAssociationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

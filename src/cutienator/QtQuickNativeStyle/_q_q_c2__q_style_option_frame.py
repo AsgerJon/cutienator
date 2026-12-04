@@ -306,9 +306,8 @@ class QStyleOptionFrame(QQC2.QStyleOption):
     https://doc.qt.io/qt-6/qqc2-qstyleoptionframe.html#QStyleOptionFrame
     """
     #  QQC2::QStyleOptionFrame::QStyleOptionFrame()
-    self._noteCreation(QStyleOptionFrame, lambda: Rituals.call(
-        'ritual_ZN4QQC217QStyleOptionFrameC1Ev',
-    ))
+    self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionFrame) -> None:
@@ -329,9 +328,9 @@ class QStyleOptionFrame(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionFrame::QStyleOptionFrame(const QStyleOptionFrame
     #      &other)
-    self._noteCreation(QStyleOptionFrame, lambda: Rituals.call(
-        'ritual_ZN4QQC217QStyleOptionFrameC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -350,9 +349,9 @@ class QStyleOptionFrame(QQC2.QStyleOption):
       Passed on as it is.
     """
     #  QQC2::QStyleOptionFrame::QStyleOptionFrame(int version)
-    self._noteCreation(QStyleOptionFrame, lambda: Rituals.call(
-        'ritual_ZN4QQC217QStyleOptionFrameC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1Ei',
+        version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

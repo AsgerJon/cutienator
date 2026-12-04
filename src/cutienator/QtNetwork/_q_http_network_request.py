@@ -1060,11 +1060,10 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     if url is None:
       from ..QtCore import QUrl
       url = QUrl()
-    self._noteCreation(QHttpNetworkRequest, lambda: Rituals.call(
+    self._noteCreation(QHttpNetworkRequest, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QHttpNetworkRequestC1ERK4QUrlNS_9OperationENS_8Priority'
-        'E',
-        self._valueOf(url), operation.value, priority.value,
-    ))
+        'E', self._valueOf(url), operation.value, priority.value))
 
   @overload(THIS)
   def __init__(self, other: QHttpNetworkRequest) -> None:
@@ -1085,9 +1084,9 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     """
     #  QHttpNetworkRequest::QHttpNetworkRequest(const QHttpNetworkRequest
     #      &other)
-    self._noteCreation(QHttpNetworkRequest, lambda: Rituals.call(
-        'ritual_ZN19QHttpNetworkRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpNetworkRequest, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttpNetworkRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

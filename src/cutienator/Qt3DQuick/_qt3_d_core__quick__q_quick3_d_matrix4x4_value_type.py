@@ -127,11 +127,10 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::create(const
     #      QJSValue &params)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType6createERK8QJS'
-        'Value',
-        CuteMixin._valueOf(params),
-    )
+        'Value', CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -1152,9 +1151,9 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::
     #      QQuick3DMatrix4x4ValueType()
-    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.callFrom(
+        'Qt3DQuick',
+        'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DMatrix4x4ValueType) -> None:
@@ -1177,10 +1176,10 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::
     #      QQuick3DMatrix4x4ValueType(const
     #      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType &other)
-    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.call(
+    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

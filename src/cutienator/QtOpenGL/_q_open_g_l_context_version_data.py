@@ -115,10 +115,10 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     """
     #  QOpenGLContextVersionData
     #      *QOpenGLContextVersionData::forContext(QOpenGLContext *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN25QOpenGLContextVersionData10forContextEP14QOpenGLContext',
-        CuteMixin._addressOf(context),
-    )
+        CuteMixin._addressOf(context))
     return QOpenGLContextVersionData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,9 +268,8 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     https://doc.qt.io/qt-6/qopenglcontextversiondata.html
     """
     #  QOpenGLContextVersionData::QOpenGLContextVersionData()
-    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.call(
-        'ritual_ZN25QOpenGLContextVersionDataC1Ev',
-    ))
+    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN25QOpenGLContextVersionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLContextVersionData) -> None:
@@ -291,9 +290,9 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     """
     #  QOpenGLContextVersionData::QOpenGLContextVersionData(const
     #      QOpenGLContextVersionData &other)
-    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.call(
-        'ritual_ZN25QOpenGLContextVersionDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN25QOpenGLContextVersionDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

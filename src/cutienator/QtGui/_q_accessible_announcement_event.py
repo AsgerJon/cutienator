@@ -270,10 +270,11 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
     """
     #  QAccessibleAnnouncementEvent::QAccessibleAnnouncementEvent(QObject
     #      *object, const QString &message)
-    self._noteCreation(QAccessibleAnnouncementEvent, lambda: Rituals.call(
-        'ritual_ZN28QAccessibleAnnouncementEventC1EP7QObjectRK7QString',
-        self._addressOf(object, 'QObject'), message,
-    ))
+    self._noteCreation(
+        QAccessibleAnnouncementEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN28QAccessibleAnnouncementEventC1EP7QObjectRK7QString',
+            self._addressOf(object, 'QObject'), message))
 
   @overload(QAccessibleInterface, str)
   def __init__(
@@ -302,11 +303,12 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
     """
     #  QAccessibleAnnouncementEvent::QAccessibleAnnouncementEvent(
     #      QAccessibleInterface *iface, const QString &message)
-    self._noteCreation(QAccessibleAnnouncementEvent, lambda: Rituals.call(
-        'ritual_ZN28QAccessibleAnnouncementEventC1EP20QAccessibleInterfaceR'
-        'K7QString',
-        self._addressOf(iface, 'QAccessibleInterface'), message,
-    ))
+    self._noteCreation(
+        QAccessibleAnnouncementEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN28QAccessibleAnnouncementEventC1EP20QAccessibleInterfa'
+            'ceR' 'K7QString',
+            self._addressOf(iface, 'QAccessibleInterface'), message))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,9 +137,9 @@ class QFirstPersonCameraControllerForeign(CuteMixin, metaclass=MetaCute):
     #  QFirstPersonCameraControllerForeign::
     #      QFirstPersonCameraControllerForeign()
     self._noteCreation(
-        QFirstPersonCameraControllerForeign, lambda: Rituals.call(
-            'ritual_ZN35QFirstPersonCameraControllerForeignC1Ev',
-        ))
+        QFirstPersonCameraControllerForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickExtras',
+            'ritual_ZN35QFirstPersonCameraControllerForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFirstPersonCameraControllerForeign) -> None:
@@ -163,10 +163,10 @@ class QFirstPersonCameraControllerForeign(CuteMixin, metaclass=MetaCute):
     #      QFirstPersonCameraControllerForeign(const
     #      QFirstPersonCameraControllerForeign &other)
     self._noteCreation(
-        QFirstPersonCameraControllerForeign, lambda: Rituals.call(
+        QFirstPersonCameraControllerForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickExtras',
             'ritual_ZN35QFirstPersonCameraControllerForeignC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

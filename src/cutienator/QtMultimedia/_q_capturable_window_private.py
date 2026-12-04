@@ -115,10 +115,10 @@ class QCapturableWindowPrivate(QSharedData):
     """
     #  const QCapturableWindowPrivate *QCapturableWindowPrivate::handle(const
     #      QCapturableWindow &window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN24QCapturableWindowPrivate6handleERK17QCapturableWindow',
-        CuteMixin._valueOf(window),
-    )
+        CuteMixin._valueOf(window))
     return QCapturableWindowPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,9 +244,9 @@ class QCapturableWindowPrivate(QSharedData):
     """
     #  QCapturableWindowPrivate::QCapturableWindowPrivate(const
     #      QCapturableWindowPrivate &other)
-    self._noteCreation(QCapturableWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN24QCapturableWindowPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCapturableWindowPrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN24QCapturableWindowPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

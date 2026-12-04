@@ -150,9 +150,8 @@ class QScxmlStateMachineForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmlstatemachineforeign.html
     """
     #  QScxmlStateMachineForeign::QScxmlStateMachineForeign()
-    self._noteCreation(QScxmlStateMachineForeign, lambda: Rituals.call(
-        'ritual_ZN25QScxmlStateMachineForeignC1Ev',
-    ))
+    self._noteCreation(QScxmlStateMachineForeign, lambda: Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN25QScxmlStateMachineForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScxmlStateMachineForeign) -> None:
@@ -173,9 +172,9 @@ class QScxmlStateMachineForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlStateMachineForeign::QScxmlStateMachineForeign(const
     #      QScxmlStateMachineForeign &other)
-    self._noteCreation(QScxmlStateMachineForeign, lambda: Rituals.call(
-        'ritual_ZN25QScxmlStateMachineForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScxmlStateMachineForeign, lambda: Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN25QScxmlStateMachineForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

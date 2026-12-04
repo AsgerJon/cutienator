@@ -241,9 +241,8 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractopenglfunctions.html
     """
     #  QAbstractOpenGLFunctions::QAbstractOpenGLFunctions()
-    self._noteCreation(QAbstractOpenGLFunctions, lambda: Rituals.call(
-        'ritual_ZN24QAbstractOpenGLFunctionsC1Ev',
-    ))
+    self._noteCreation(QAbstractOpenGLFunctions, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN24QAbstractOpenGLFunctionsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

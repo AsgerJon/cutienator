@@ -135,9 +135,8 @@ class QArmatureForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-quick-qarmatureforeign.html
     """
     #  Qt3DCore::Quick::QArmatureForeign::QArmatureForeign()
-    self._noteCreation(QArmatureForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick16QArmatureForeignC1Ev',
-    ))
+    self._noteCreation(QArmatureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick16QArmatureForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QArmatureForeign) -> None:
@@ -159,10 +158,9 @@ class QArmatureForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QArmatureForeign::QArmatureForeign(const
     #      Qt3DCore::Quick::QArmatureForeign &other)
-    self._noteCreation(QArmatureForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick16QArmatureForeignC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QArmatureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick16QArmatureForeignC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

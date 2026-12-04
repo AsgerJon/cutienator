@@ -129,7 +129,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QRegExp::escape(const QString &str)
-    return Rituals.call('ritual_ZN7QRegExp6escapeERK7QString', str)
+    return Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN7QRegExp6escapeERK7QString', str)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -819,9 +820,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qregexp.html#QRegExp
     """
     #  QRegExp::QRegExp()
-    self._noteCreation(QRegExp, lambda: Rituals.call(
-        'ritual_ZN7QRegExpC1Ev',
-    ))
+    self._noteCreation(QRegExp, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN7QRegExpC1Ev'))
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
@@ -855,11 +855,10 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QRegExp::QRegExp(const QString &pattern, Qt::CaseSensitivity cs,
     #      PatternSyntax syntax)
-    self._noteCreation(QRegExp, lambda: Rituals.call(
+    self._noteCreation(QRegExp, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN7QRegExpC1ERK7QStringN2Qt15CaseSensitivityENS_13PatternSy'
-        'ntaxE',
-        pattern, cs.value, syntax.value,
-    ))
+        'ntaxE', pattern, cs.value, syntax.value))
 
   @overload(THIS)
   def __init__(self, rx: QRegExp) -> None:
@@ -877,9 +876,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRegExp::QRegExp(const QRegExp &rx)
-    self._noteCreation(QRegExp, lambda: Rituals.call(
-        'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx),
-    ))
+    self._noteCreation(QRegExp, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -154,10 +154,9 @@ class QDockWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QDockWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QDockWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QDockWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -526,11 +525,10 @@ class QDockWidget(QWidget):
     """
     #  QDockWidget::QDockWidget(const QString &title, QWidget *parent,
     #      Qt::WindowFlags flags)
-    self._noteCreation(QDockWidget, lambda: Rituals.call(
+    self._noteCreation(QDockWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QDockWidgetC1ERK7QStringP7QWidget6QFlagsIN2Qt10WindowTy'
-        'peEE',
-        title, self._addressOf(parent), flags.value,
-    ))
+        'peEE', title, self._addressOf(parent), flags.value))
 
   @overload()
   @overload(QWidget)
@@ -560,10 +558,10 @@ class QDockWidget(QWidget):
       Qt.WindowFlags().
     """
     #  QDockWidget::QDockWidget(QWidget *parent, Qt::WindowFlags flags)
-    self._noteCreation(QDockWidget, lambda: Rituals.call(
+    self._noteCreation(QDockWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QDockWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value,
-    ))
+        self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

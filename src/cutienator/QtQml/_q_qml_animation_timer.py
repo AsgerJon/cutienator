@@ -137,10 +137,9 @@ class QQmlAnimationTimer(QAbstractAnimationTimer):
       The text Qt gave back.
     """
     #  QString QQmlAnimationTimer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQmlAnimationTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAnimationTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -158,7 +157,8 @@ class QQmlAnimationTimer(QAbstractAnimationTimer):
       no object.
     """
     #  QQmlAnimationTimer *QQmlAnimationTimer::instance()
-    address = Rituals.call('ritual_ZN18QQmlAnimationTimer8instanceEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAnimationTimer8instanceEv')
     return QQmlAnimationTimer._cuteAt(address)
 
   @staticmethod
@@ -184,9 +184,8 @@ class QQmlAnimationTimer(QAbstractAnimationTimer):
       no object.
     """
     #  QQmlAnimationTimer *QQmlAnimationTimer::instance(bool create)
-    address = Rituals.call(
-        'ritual_ZN18QQmlAnimationTimer8instanceEb', create,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAnimationTimer8instanceEb', create)
     return QQmlAnimationTimer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,9 +541,8 @@ class QQmlAnimationTimer(QAbstractAnimationTimer):
     https://doc.qt.io/qt-6/qqmlanimationtimer.html#QQmlAnimationTimer
     """
     #  QQmlAnimationTimer::QQmlAnimationTimer()
-    self._noteCreation(QQmlAnimationTimer, lambda: Rituals.call(
-        'ritual_ZN18QQmlAnimationTimerC1Ev',
-    ))
+    self._noteCreation(QQmlAnimationTimer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAnimationTimerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

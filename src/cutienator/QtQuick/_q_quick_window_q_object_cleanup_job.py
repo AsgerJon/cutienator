@@ -103,12 +103,11 @@ class QQuickWindowQObjectCleanupJob(QRunnable):
     """
     #  void QQuickWindowQObjectCleanupJob::schedule(QQuickWindow *window,
     #      QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN29QQuickWindowQObjectCleanupJob8scheduleEP12QQuickWindowP'
-        '7QObject',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        '7QObject', CuteMixin._addressOf(window),
+        CuteMixin._addressOf(object, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,10 +211,11 @@ class QQuickWindowQObjectCleanupJob(QRunnable):
     """
     #  QQuickWindowQObjectCleanupJob::QQuickWindowQObjectCleanupJob(QObject
     #      *o)
-    self._noteCreation(QQuickWindowQObjectCleanupJob, lambda: Rituals.call(
-        'ritual_ZN29QQuickWindowQObjectCleanupJobC1EP7QObject',
-        self._addressOf(o, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickWindowQObjectCleanupJob, lambda: Rituals.callFrom(
+            'QtQuick',
+            'ritual_ZN29QQuickWindowQObjectCleanupJobC1EP7QObject',
+            self._addressOf(o, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,10 +118,9 @@ class QCylinderMesh(Qt3DRender.QGeometryRenderer):
     """
     #  QString Qt3DExtras::QCylinderMesh::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras13QCylinderMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras13QCylinderMesh2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,10 +334,10 @@ class QCylinderMesh(Qt3DRender.QGeometryRenderer):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::QCylinderMesh::QCylinderMesh(Qt3DCore::QNode *parent)
-    self._noteCreation(QCylinderMesh, lambda: Rituals.call(
+    self._noteCreation(QCylinderMesh, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras13QCylinderMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

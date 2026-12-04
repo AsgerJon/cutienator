@@ -148,10 +148,9 @@ class QGrpcOperation(QObject):
       The text Qt gave back.
     """
     #  QString QGrpcOperation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QGrpcOperation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN14QGrpcOperation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

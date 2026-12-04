@@ -495,9 +495,8 @@ class QTextItemInt(QTextItem):
     Qt's own words: https://doc.qt.io/qt-6/qtextitemint.html#QTextItemInt
     """
     #  QTextItemInt::QTextItemInt()
-    self._noteCreation(QTextItemInt, lambda: Rituals.call(
-        'ritual_ZN12QTextItemIntC1Ev',
-    ))
+    self._noteCreation(QTextItemInt, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QTextItemIntC1Ev'))
 
   @overload(QScriptItem, QFont)
   @overload(QScriptItem, NoneType)
@@ -536,11 +535,11 @@ class QTextItemInt(QTextItem):
     #      QTextCharFormat &format)
     if format is None:
       format = QTextCharFormat()
-    self._noteCreation(QTextItemInt, lambda: Rituals.call(
+    self._noteCreation(QTextItemInt, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QTextItemIntC1ERK11QScriptItemP5QFontRK15QTextCharForma'
-        't',
-        self._valueOf(si), self._addressOf(font), self._valueOf(format),
-    ))
+        't', self._valueOf(si), self._addressOf(font),
+        self._valueOf(format)))
 
   @overload(QGlyphLayout, QFont, QChar, int, QFontEngine)
   @overload(QGlyphLayout, QFont, QChar, int, NoneType)
@@ -609,13 +608,12 @@ class QTextItemInt(QTextItem):
     #      &format)
     if format is None:
       format = QTextCharFormat()
-    self._noteCreation(QTextItemInt, lambda: Rituals.call(
+    self._noteCreation(QTextItemInt, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QTextItemIntC1ERK12QGlyphLayoutP5QFontPK5QChariP11QFont'
-        'EngineRK15QTextCharFormat',
-        self._valueOf(g, 'QGlyphLayout'), self._addressOf(font),
-        self._addressOf(chars), numChars, self._addressOf(fe),
-        self._valueOf(format),
-    ))
+        'EngineRK15QTextCharFormat', self._valueOf(g, 'QGlyphLayout'),
+        self._addressOf(font), self._addressOf(chars), numChars,
+        self._addressOf(fe), self._valueOf(format)))
 
   @overload(THIS)
   def __init__(self, other: QTextItemInt) -> None:
@@ -633,9 +631,8 @@ class QTextItemInt(QTextItem):
       Python's own.
     """
     #  QTextItemInt::QTextItemInt(const QTextItemInt &other)
-    self._noteCreation(QTextItemInt, lambda: Rituals.call(
-        'ritual_ZN12QTextItemIntC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextItemInt, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QTextItemIntC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

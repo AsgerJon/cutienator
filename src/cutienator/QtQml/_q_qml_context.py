@@ -261,9 +261,8 @@ class QQmlContext(QObject):
       https://doc.qt.io/qt-6/qqmlcontext-propertypair.html#PropertyPair
       """
       #  QQmlContext::PropertyPair::PropertyPair()
-      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.call(
-          'ritual_ZN11QQmlContext12PropertyPairC1Ev',
-      ))
+      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlContext.PropertyPair) -> None:
@@ -284,10 +283,9 @@ class QQmlContext(QObject):
       """
       #  QQmlContext::PropertyPair::PropertyPair(const
       #      QQmlContext::PropertyPair &other)
-      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.call(
-          'ritual_ZN11QQmlContext12PropertyPairC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,10 +362,9 @@ class QQmlContext(QObject):
       The text Qt gave back.
     """
     #  QString QQmlContext::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQmlContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlContext2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,10 +860,9 @@ class QQmlContext(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlContext::QQmlContext(QQmlEngine *parent, QObject *objParent)
-    self._noteCreation(QQmlContext, lambda: Rituals.call(
-        'ritual_ZN11QQmlContextC1EP10QQmlEngineP7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
-    ))
+    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineP7QObject',
+        self._addressOf(parent), self._addressOf(objParent, 'QObject')))
 
   @overload(THIS)
   @overload(THIS, QObject)
@@ -894,10 +890,9 @@ class QQmlContext(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlContext::QQmlContext(QQmlContext *parent, QObject *objParent)
-    self._noteCreation(QQmlContext, lambda: Rituals.call(
-        'ritual_ZN11QQmlContextC1EPS_P7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
-    ))
+    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlContextC1EPS_P7QObject',
+        self._addressOf(parent), self._addressOf(objParent, 'QObject')))
 
   @overload(QQmlContextPrivate)
   @overload(QQmlContextPrivate, QObject)
@@ -926,10 +921,9 @@ class QQmlContext(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)
-    self._noteCreation(QQmlContext, lambda: Rituals.call(
-        'ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload(QQmlEngine, bool)
   @overload(NoneType, bool)
@@ -951,10 +945,9 @@ class QQmlContext(QObject):
       Passed on as it is.
     """
     #  QQmlContext::QQmlContext(QQmlEngine *a0, bool a1)
-    self._noteCreation(QQmlContext, lambda: Rituals.call(
-        'ritual_ZN11QQmlContextC1EP10QQmlEngineb',
-        self._addressOf(a0), parent,
-    ))
+    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineb',
+        self._addressOf(a0), parent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

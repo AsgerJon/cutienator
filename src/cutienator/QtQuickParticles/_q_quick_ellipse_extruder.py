@@ -129,10 +129,9 @@ class QQuickEllipseExtruder(QQuickParticleExtruder):
       The text Qt gave back.
     """
     #  QString QQuickEllipseExtruder::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickEllipseExtruder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN21QQuickEllipseExtruder2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,10 +264,9 @@ class QQuickEllipseExtruder(QQuickParticleExtruder):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickEllipseExtruder::QQuickEllipseExtruder(QObject *parent)
-    self._noteCreation(QQuickEllipseExtruder, lambda: Rituals.call(
-        'ritual_ZN21QQuickEllipseExtruderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickEllipseExtruder, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN21QQuickEllipseExtruderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

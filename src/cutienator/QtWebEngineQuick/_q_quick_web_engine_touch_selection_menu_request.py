@@ -165,10 +165,10 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
     """
     #  QString QQuickWebEngineTouchSelectionMenuRequest::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN40QQuickWebEngineTouchSelectionMenuRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,11 +325,11 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
     #      QtWebEngineCore::TouchSelectionMenuController
     #      *touchSelectionMenuController)
     self._noteCreation(
-        QQuickWebEngineTouchSelectionMenuRequest, lambda: Rituals.call(
+        QQuickWebEngineTouchSelectionMenuRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN40QQuickWebEngineTouchSelectionMenuRequestC1E5QRectPN'
             '15QtWebEngineCore28TouchSelectionMenuControllerE',
-            self._valueOf(bounds), touchSelectionMenuController,
-        ))
+            self._valueOf(bounds), touchSelectionMenuController))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

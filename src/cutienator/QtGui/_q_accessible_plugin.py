@@ -114,10 +114,9 @@ class QAccessiblePlugin(QObject):
       The text Qt gave back.
     """
     #  QString QAccessiblePlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QAccessiblePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QAccessiblePlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,10 +214,9 @@ class QAccessiblePlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAccessiblePlugin::QAccessiblePlugin(QObject *parent)
-    self._noteCreation(QAccessiblePlugin, lambda: Rituals.call(
-        'ritual_ZN17QAccessiblePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAccessiblePlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QAccessiblePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

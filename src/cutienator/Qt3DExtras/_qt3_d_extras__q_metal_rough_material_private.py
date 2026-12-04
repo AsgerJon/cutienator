@@ -985,9 +985,9 @@ class QMetalRoughMaterialPrivate(Qt3DRender.QMaterialPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qmetalroughmaterialprivate.html
     """
     #  Qt3DExtras::QMetalRoughMaterialPrivate::QMetalRoughMaterialPrivate()
-    self._noteCreation(QMetalRoughMaterialPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras26QMetalRoughMaterialPrivateC1Ev',
-    ))
+    self._noteCreation(QMetalRoughMaterialPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras',
+        'ritual_ZN10Qt3DExtras26QMetalRoughMaterialPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

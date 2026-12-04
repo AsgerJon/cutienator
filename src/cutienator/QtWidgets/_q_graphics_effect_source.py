@@ -138,10 +138,9 @@ class QGraphicsEffectSource(QObject):
       The text Qt gave back.
     """
     #  QString QGraphicsEffectSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QGraphicsEffectSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QGraphicsEffectSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,11 +403,11 @@ class QGraphicsEffectSource(QObject):
     """
     #  QGraphicsEffectSource::QGraphicsEffectSource(
     #      QGraphicsEffectSourcePrivate &dd, QObject *parent)
-    self._noteCreation(QGraphicsEffectSource, lambda: Rituals.call(
+    self._noteCreation(QGraphicsEffectSource, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QGraphicsEffectSourceC1ER28QGraphicsEffectSourcePrivate'
-        'P7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'P7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

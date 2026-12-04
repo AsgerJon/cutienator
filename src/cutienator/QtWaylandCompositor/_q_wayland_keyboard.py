@@ -130,10 +130,9 @@ class QWaylandKeyboard(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandKeyboard::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QWaylandKeyboard2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandKeyboard2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,10 +448,10 @@ class QWaylandKeyboard(QWaylandObject):
     """
     #  QWaylandKeyboard::QWaylandKeyboard(QWaylandSeat *seat, QObject
     #      *parent)
-    self._noteCreation(QWaylandKeyboard, lambda: Rituals.call(
+    self._noteCreation(QWaylandKeyboard, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN16QWaylandKeyboardC1EP12QWaylandSeatP7QObject',
-        self._addressOf(seat), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(seat), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

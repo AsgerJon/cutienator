@@ -110,10 +110,10 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void **a)
     a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlNotifier10emitNotifyEP20QQmlNotifierEndpointPPv',
-        CuteMixin._addressOf(endpoint, 'QQmlNotifierEndpoint'), a[0],
-    )
+        CuteMixin._addressOf(endpoint, 'QQmlNotifierEndpoint'), a[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,9 +206,8 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlnotifier.html#QQmlNotifier
     """
     #  QQmlNotifier::QQmlNotifier()
-    self._noteCreation(QQmlNotifier, lambda: Rituals.call(
-        'ritual_ZN12QQmlNotifierC1Ev',
-    ))
+    self._noteCreation(QQmlNotifier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlNotifierC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlNotifier) -> None:
@@ -226,9 +225,8 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlNotifier::QQmlNotifier(const QQmlNotifier &other)
-    self._noteCreation(QQmlNotifier, lambda: Rituals.call(
-        'ritual_ZN12QQmlNotifierC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlNotifier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlNotifierC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,10 +279,9 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QQmlNotifier::notify(QQmlData *ddata, int notifierIndex)
-    Rituals.call(
-        'ritual_ZN12QQmlNotifier6notifyEP8QQmlDatai',
-        CuteMixin._addressOf(ddata), notifierIndex,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlNotifier6notifyEP8QQmlDatai',
+        CuteMixin._addressOf(ddata), notifierIndex)
 
   @overload(QQmlNotifierEndpoint)
   @overload(NoneType)

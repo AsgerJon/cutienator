@@ -216,9 +216,9 @@ class QGraphicsColorizeEffectPrivate(QGraphicsEffectPrivate):
     https://doc.qt.io/qt-6/qgraphicscolorizeeffectprivate.html
     """
     #  QGraphicsColorizeEffectPrivate::QGraphicsColorizeEffectPrivate()
-    self._noteCreation(QGraphicsColorizeEffectPrivate, lambda: Rituals.call(
-        'ritual_ZN30QGraphicsColorizeEffectPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGraphicsColorizeEffectPrivate, lambda: Rituals.callFrom(
+            'QtWidgets', 'ritual_ZN30QGraphicsColorizeEffectPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

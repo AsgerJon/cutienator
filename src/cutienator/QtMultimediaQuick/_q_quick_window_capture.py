@@ -119,10 +119,9 @@ class QQuickWindowCapture(QWindowCapture):
       The text Qt gave back.
     """
     #  QString QQuickWindowCapture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickWindowCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimediaQuick', 'ritual_ZN19QQuickWindowCapture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,10 +223,9 @@ class QQuickWindowCapture(QWindowCapture):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWindowCapture::QQuickWindowCapture(QObject *parent)
-    self._noteCreation(QQuickWindowCapture, lambda: Rituals.call(
-        'ritual_ZN19QQuickWindowCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickWindowCapture, lambda: Rituals.callFrom(
+        'QtMultimediaQuick', 'ritual_ZN19QQuickWindowCaptureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -303,9 +303,8 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hpack-bitistream.html#BitIStream
     """
     #  HPack::BitIStream::BitIStream()
-    self._noteCreation(BitIStream, lambda: Rituals.call(
-        'ritual_ZN5HPack10BitIStreamC1Ev',
-    ))
+    self._noteCreation(BitIStream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack10BitIStreamC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BitIStream) -> None:
@@ -323,9 +322,9 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  HPack::BitIStream::BitIStream(const HPack::BitIStream &other)
-    self._noteCreation(BitIStream, lambda: Rituals.call(
-        'ritual_ZN5HPack10BitIStreamC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BitIStream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack10BitIStreamC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(object, object)
   def __init__(self, f: object, l: object) -> None:
@@ -355,9 +354,8 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
     #  HPack::BitIStream::BitIStream(const uchar *f, const uchar *l)
     f = self._memoryOf(f, ctypes.c_ubyte, False)
     l = self._memoryOf(l, ctypes.c_ubyte, False)
-    self._noteCreation(BitIStream, lambda: Rituals.call(
-        'ritual_ZN5HPack10BitIStreamC1EPKhS2_', f[0], l[0],
-    ))
+    self._noteCreation(BitIStream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack10BitIStreamC1EPKhS2_', f[0], l[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

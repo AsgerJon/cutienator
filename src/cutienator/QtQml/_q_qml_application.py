@@ -143,10 +143,9 @@ class QQmlApplication(QObject):
       The text Qt gave back.
     """
     #  QString QQmlApplication::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQmlApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlApplication2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,10 +363,9 @@ class QQmlApplication(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlApplication::QQmlApplication(QObject *parent)
-    self._noteCreation(QQmlApplication, lambda: Rituals.call(
-        'ritual_ZN15QQmlApplicationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlApplication, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlApplicationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlApplicationPrivate)
   @overload(QQmlApplicationPrivate, QObject)
@@ -398,10 +396,10 @@ class QQmlApplication(QObject):
     """
     #  QQmlApplication::QQmlApplication(QQmlApplicationPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QQmlApplication, lambda: Rituals.call(
+    self._noteCreation(QQmlApplication, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlApplicationC1ER22QQmlApplicationPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

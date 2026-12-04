@@ -133,9 +133,8 @@ class Header(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbinaryjsonprivate-header.html#Header
     """
     #  QBinaryJsonPrivate::Header::Header()
-    self._noteCreation(Header, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate6HeaderC1Ev',
-    ))
+    self._noteCreation(Header, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6HeaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Header) -> None:
@@ -155,9 +154,9 @@ class Header(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Header::Header(const QBinaryJsonPrivate::Header
     #      &other)
-    self._noteCreation(Header, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate6HeaderC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Header, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6HeaderC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -266,9 +266,8 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbuscontext.html#QDBusContext
     """
     #  QDBusContext::QDBusContext()
-    self._noteCreation(QDBusContext, lambda: Rituals.call(
-        'ritual_ZN12QDBusContextC1Ev',
-    ))
+    self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusContextC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusContext) -> None:
@@ -286,10 +285,9 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusContext::QDBusContext(const QDBusContext &other)
-    self._noteCreation(QDBusContext, lambda: Rituals.call(
-        'ritual_ZN12QDBusContextC1ERKS_',
-        self._valueOf(other, 'QDBusContext'),
-    ))
+    self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusContextC1ERKS_',
+        self._valueOf(other, 'QDBusContext')))
 
   def _servedCall(self, name: str) -> Any:
     """

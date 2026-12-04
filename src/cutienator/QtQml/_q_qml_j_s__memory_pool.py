@@ -216,9 +216,8 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-memorypool.html#MemoryPool
     """
     #  QQmlJS::MemoryPool::MemoryPool()
-    self._noteCreation(MemoryPool, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS10MemoryPoolC1Ev',
-    ))
+    self._noteCreation(MemoryPool, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS10MemoryPoolC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

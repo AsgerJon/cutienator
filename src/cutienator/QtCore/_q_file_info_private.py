@@ -117,10 +117,9 @@ class QFileInfoPrivate(QSharedData):
       no object.
     """
     #  QFileInfoPrivate *QFileInfoPrivate::get(QFileInfo *fi)
-    address = Rituals.call(
-        'ritual_ZN16QFileInfoPrivate3getEP9QFileInfo',
-        CuteMixin._addressOf(fi),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QFileInfoPrivate3getEP9QFileInfo',
+        CuteMixin._addressOf(fi))
     return QFileInfoPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,9 +416,8 @@ class QFileInfoPrivate(QSharedData):
     https://doc.qt.io/qt-6/qfileinfoprivate.html#QFileInfoPrivate
     """
     #  QFileInfoPrivate::QFileInfoPrivate()
-    self._noteCreation(QFileInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN16QFileInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QFileInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QFileInfoPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

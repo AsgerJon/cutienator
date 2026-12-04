@@ -282,10 +282,11 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
     if center is None:
       from ..QtGui import QVector3D
       center = QVector3D()
-    self._noteCreation(QLevelOfDetailBoundingSphere, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1E9QVector3Df',
-        self._valueOf(center), radius,
-    ))
+    self._noteCreation(
+        QLevelOfDetailBoundingSphere, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1E9QVector3'
+            'Df', self._valueOf(center), radius))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailBoundingSphere) -> None:
@@ -308,10 +309,11 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QLevelOfDetailBoundingSphere::
     #      QLevelOfDetailBoundingSphere(const QLevelOfDetailBoundingSphere
     #      &other)
-    self._noteCreation(QLevelOfDetailBoundingSphere, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QLevelOfDetailBoundingSphere, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1ERKS0_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

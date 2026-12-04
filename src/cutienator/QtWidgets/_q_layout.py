@@ -162,10 +162,9 @@ class QLayout(QObject, QLayoutItem):
       The text Qt gave back.
     """
     #  QString QLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QLayout2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWidget, QSize)
@@ -194,10 +193,10 @@ class QLayout(QObject, QLayoutItem):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QLayout::closestAcceptableSize(const QWidget *w, const QSize &s)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QLayout21closestAcceptableSizeEPK7QWidgetRK5QSize',
-        CuteMixin._addressOf(w), CuteMixin._valueOf(s),
-    )
+        CuteMixin._addressOf(w), CuteMixin._valueOf(s))
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -219,10 +218,10 @@ class QLayout(QObject, QLayoutItem):
       object.
     """
     #  void QLayout::activateRecursiveHelper(QLayoutItem *item)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QLayout23activateRecursiveHelperEP11QLayoutItem',
-        CuteMixin._addressOf(item, 'QLayoutItem'),
-    )
+        CuteMixin._addressOf(item, 'QLayoutItem'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1099,9 +1098,9 @@ class QLayout(QObject, QLayoutItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLayout::QLayout(QWidget *parent)
-    self._noteCreation(QLayout, lambda: Rituals.call(
-        'ritual_ZN7QLayoutC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QLayoutC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QLayoutPrivate, THIS, QWidget)
   @overload(QLayoutPrivate, THIS, NoneType)
@@ -1135,10 +1134,9 @@ class QLayout(QObject, QLayoutItem):
       object.
     """
     #  QLayout::QLayout(QLayoutPrivate &d, QLayout *a1, QWidget *a2)
-    self._noteCreation(QLayout, lambda: Rituals.call(
-        'ritual_ZN7QLayoutC1ER14QLayoutPrivatePS_P7QWidget',
-        self._addressOf(d), self._addressOf(lay), self._addressOf(w),
-    ))
+    self._noteCreation(QLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QLayoutC1ER14QLayoutPrivatePS_P7QWidget',
+        self._addressOf(d), self._addressOf(lay), self._addressOf(w)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

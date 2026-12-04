@@ -180,10 +180,9 @@ class QQuickAnchors(QObject):
       The text Qt gave back.
     """
     #  QString QQuickAnchors::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickAnchors2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickAnchors2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -924,10 +923,9 @@ class QQuickAnchors(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAnchors::QQuickAnchors(QQuickItem *item, QObject *parent)
-    self._noteCreation(QQuickAnchors, lambda: Rituals.call(
-        'ritual_ZN13QQuickAnchorsC1EP10QQuickItemP7QObject',
-        self._addressOf(item), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAnchors, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickAnchorsC1EP10QQuickItemP7QObject',
+        self._addressOf(item), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

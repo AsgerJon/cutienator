@@ -129,10 +129,9 @@ class QQuickShear(QQuickTransform):
       The text Qt gave back.
     """
     #  QString QQuickShear::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickShear2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickShear2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,10 +354,9 @@ class QQuickShear(QQuickTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickShear::QQuickShear(QObject *parent)
-    self._noteCreation(QQuickShear, lambda: Rituals.call(
-        'ritual_ZN11QQuickShearC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickShear, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickShearC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

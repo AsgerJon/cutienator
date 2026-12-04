@@ -118,10 +118,9 @@ class QQuickIntValidator(QIntValidator):
       The text Qt gave back.
     """
     #  QString QQuickIntValidator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickIntValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickIntValidator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,10 +246,9 @@ class QQuickIntValidator(QIntValidator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickIntValidator::QQuickIntValidator(QObject *parent)
-    self._noteCreation(QQuickIntValidator, lambda: Rituals.call(
-        'ritual_ZN18QQuickIntValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickIntValidator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickIntValidatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

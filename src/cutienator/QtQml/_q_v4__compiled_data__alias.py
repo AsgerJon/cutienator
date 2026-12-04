@@ -419,9 +419,8 @@ class Alias(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-alias.html#Alias
     """
     #  QV4::CompiledData::Alias::Alias()
-    self._noteCreation(Alias, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData5AliasC1Ev',
-    ))
+    self._noteCreation(Alias, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5AliasC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Alias) -> None:
@@ -439,9 +438,9 @@ class Alias(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::CompiledData::Alias::Alias(const QV4::CompiledData::Alias &other)
-    self._noteCreation(Alias, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData5AliasC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Alias, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5AliasC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

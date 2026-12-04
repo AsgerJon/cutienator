@@ -133,10 +133,10 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
     """
     #  QString QQuickHeaderViewDelegate::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickHeaderViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,10 +341,10 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickHeaderViewDelegate::QQuickHeaderViewDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickHeaderViewDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickHeaderViewDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickHeaderViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

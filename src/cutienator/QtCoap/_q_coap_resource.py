@@ -379,9 +379,8 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcoapresource.html#QCoapResource
     """
     #  QCoapResource::QCoapResource()
-    self._noteCreation(QCoapResource, lambda: Rituals.call(
-        'ritual_ZN13QCoapResourceC1Ev',
-    ))
+    self._noteCreation(QCoapResource, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN13QCoapResourceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCoapResource) -> None:
@@ -399,9 +398,8 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCoapResource::QCoapResource(const QCoapResource &other)
-    self._noteCreation(QCoapResource, lambda: Rituals.call(
-        'ritual_ZN13QCoapResourceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapResource, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN13QCoapResourceC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

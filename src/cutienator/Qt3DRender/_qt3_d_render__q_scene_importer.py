@@ -149,10 +149,9 @@ class QSceneImporter(QObject):
     """
     #  QString Qt3DRender::QSceneImporter::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QSceneImporter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneImporter2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,9 +465,8 @@ class QSceneImporter(QObject):
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#QSceneImporter
     """
     #  Qt3DRender::QSceneImporter::QSceneImporter()
-    self._noteCreation(QSceneImporter, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender14QSceneImporterC1Ev',
-    ))
+    self._noteCreation(QSceneImporter, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneImporterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

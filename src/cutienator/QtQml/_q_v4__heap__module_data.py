@@ -197,9 +197,8 @@ class ModuleData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-moduledata.html#ModuleData
     """
     #  QV4::Heap::ModuleData::ModuleData()
-    self._noteCreation(ModuleData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap10ModuleDataC1Ev',
-    ))
+    self._noteCreation(ModuleData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap10ModuleDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ModuleData) -> None:
@@ -218,10 +217,9 @@ class ModuleData(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Heap::ModuleData::ModuleData(const QV4::Heap::ModuleData &other)
-    self._noteCreation(ModuleData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap10ModuleDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ModuleData'),
-    ))
+    self._noteCreation(ModuleData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap10ModuleDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ModuleData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

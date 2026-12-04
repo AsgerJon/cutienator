@@ -124,10 +124,9 @@ class QGraphicsAnchor(QObject):
       The text Qt gave back.
     """
     #  QString QGraphicsAnchor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGraphicsAnchor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsAnchor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +276,9 @@ class QGraphicsAnchor(QObject):
       object.
     """
     #  QGraphicsAnchor::QGraphicsAnchor(QGraphicsAnchorLayout *parent)
-    self._noteCreation(QGraphicsAnchor, lambda: Rituals.call(
-        'ritual_ZN15QGraphicsAnchorC1EP21QGraphicsAnchorLayout',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QGraphicsAnchor, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsAnchorC1EP21QGraphicsAnchorLayout',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

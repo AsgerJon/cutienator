@@ -481,9 +481,9 @@ class QQuickItem(QObject, QQmlParserStatus):
         object.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(QQuickItem *v)
-      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN10QQuickItem14ItemChangeDataC1EPS_', self._addressOf(v),
-      ))
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1EPS_',
+          self._addressOf(v)))
 
     @overload(QQuickWindow)
     def __init__(self, v: Optional[QQuickWindow]) -> None:
@@ -503,10 +503,10 @@ class QQuickItem(QObject, QQmlParserStatus):
         object.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(QQuickWindow *v)
-      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN10QQuickItem14ItemChangeDataC1EP12QQuickWindow',
-          self._addressOf(v),
-      ))
+          self._addressOf(v)))
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -525,9 +525,8 @@ class QQuickItem(QObject, QQmlParserStatus):
         Passed on as it is.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(qreal v)
-      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN10QQuickItem14ItemChangeDataC1Ed', v,
-      ))
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Ed', v))
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -546,9 +545,8 @@ class QQuickItem(QObject, QQmlParserStatus):
         Passed on as it is.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(bool v)
-      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v,
-      ))
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v))
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.ItemChangeData) -> None:
@@ -569,10 +567,9 @@ class QQuickItem(QObject, QQmlParserStatus):
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(const
       #      QQuickItem::ItemChangeData &other)
-      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,9 +739,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       """
       #  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()
       self._noteCreation(
-          QQuickItem.UpdatePaintNodeData, lambda: Rituals.call(
-              'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev',
-          ))
+          QQuickItem.UpdatePaintNodeData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.UpdatePaintNodeData) -> None:
@@ -767,10 +763,10 @@ class QQuickItem(QObject, QQmlParserStatus):
       #  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
       #      QQuickItem::UpdatePaintNodeData &other)
       self._noteCreation(
-          QQuickItem.UpdatePaintNodeData, lambda: Rituals.call(
+          QQuickItem.UpdatePaintNodeData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -833,10 +829,9 @@ class QQuickItem(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickItem2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2779,9 +2774,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItem::QQuickItem(QQuickItem *parent)
-    self._noteCreation(QQuickItem, lambda: Rituals.call(
-        'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent)))
 
   @overload(QQuickItemPrivate)
   @overload(QQuickItemPrivate, THIS)
@@ -2809,10 +2803,9 @@ class QQuickItem(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickItem, lambda: Rituals.call(
-        'ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

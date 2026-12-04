@@ -355,9 +355,8 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qquickpathanimationprivate.html
     """
     #  QQuickPathAnimationPrivate::QQuickPathAnimationPrivate()
-    self._noteCreation(QQuickPathAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN26QQuickPathAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickPathAnimationPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickPathAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

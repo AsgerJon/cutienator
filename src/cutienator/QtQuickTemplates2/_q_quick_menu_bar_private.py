@@ -131,10 +131,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     """
     #  QQuickMenuBarPrivate *QQuickMenuBarPrivate::get(QQuickMenuBar
     #      *menuBar)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate3getEP13QQuickMenuBar',
-        CuteMixin._addressOf(menuBar),
-    )
+        CuteMixin._addressOf(menuBar))
     return QQuickMenuBarPrivate._cuteAt(address)
 
   @staticmethod
@@ -169,11 +169,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     #  void
     #      QQuickMenuBarPrivate::contentData_append(QQmlListProperty<QObject>
     #      *prop, QObject *obj)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate18contentData_appendEP16QQmlListPro'
-        'pertyI7QObjectEPS1_',
-        prop, CuteMixin._addressOf(obj, 'QObject'),
-    )
+        'pertyI7QObjectEPS1_', prop, CuteMixin._addressOf(obj, 'QObject'))
 
   @staticmethod
   @overload(int, QQuickMenu)
@@ -203,11 +202,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     """
     #  void QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu>
     #      *prop, QQuickMenu *obj)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate12menus_appendEP16QQmlListPropertyI'
-        '10QQuickMenuEPS1_',
-        prop, CuteMixin._addressOf(obj),
-    )
+        '10QQuickMenuEPS1_', prop, CuteMixin._addressOf(obj))
 
   @staticmethod
   @overload(int)
@@ -231,11 +229,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     #  qsizetype
     #      QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu>
     #      *prop)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate11menus_countEP16QQmlListPropertyI1'
-        '0QQuickMenuE',
-        prop,
-    )
+        '0QQuickMenuE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -269,11 +266,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     #  QQuickMenu
     #      *QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu>
     #      *prop, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate8menus_atEP16QQmlListPropertyI10QQu'
-        'ickMenuEx',
-        prop, index,
-    )
+        'ickMenuEx', prop, index)
     from . import QQuickMenu
     return QQuickMenu._cuteAt(address)
 
@@ -298,11 +294,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     """
     #  void QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu>
     #      *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickMenuBarPrivate11menus_clearEP16QQmlListPropertyI1'
-        '0QQuickMenuE',
-        prop,
-    )
+        '0QQuickMenuE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,9 +594,8 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     https://doc.qt.io/qt-6/qquickmenubarprivate.html#QQuickMenuBarPrivate
     """
     #  QQuickMenuBarPrivate::QQuickMenuBarPrivate()
-    self._noteCreation(QQuickMenuBarPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickMenuBarPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickMenuBarPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickMenuBarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

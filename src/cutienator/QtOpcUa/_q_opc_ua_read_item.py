@@ -238,10 +238,9 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QOpcUaReadItem &lhs, const QOpcUaReadItem &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QOpcUaReadItemS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK14QOpcUaReadItemS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -268,10 +267,9 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QOpcUaReadItem &lhs, const QOpcUaReadItem &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QOpcUaReadItemS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK14QOpcUaReadItemS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -295,9 +293,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qopcuareaditem.html#QOpcUaReadItem
     """
     #  QOpcUaReadItem::QOpcUaReadItem()
-    self._noteCreation(QOpcUaReadItem, lambda: Rituals.call(
-        'ritual_ZN14QOpcUaReadItemC1Ev',
-    ))
+    self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaReadItem) -> None:
@@ -315,9 +312,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaReadItem::QOpcUaReadItem(const QOpcUaReadItem &other)
-    self._noteCreation(QOpcUaReadItem, lambda: Rituals.call(
-        'ritual_ZN14QOpcUaReadItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1ERKS_', self._valueOf(other)))
 
   @overload(str)
   @overload(str, QOpcUa.NodeAttribute)
@@ -351,10 +347,10 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaReadItem::QOpcUaReadItem(const QString &nodeId,
     #      QOpcUa::NodeAttribute attr, const QString &indexRange)
-    self._noteCreation(QOpcUaReadItem, lambda: Rituals.call(
+    self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN14QOpcUaReadItemC1ERK7QStringN6QOpcUa13NodeAttributeES2_',
-        nodeId, attr.value, indexRange,
-    ))
+        nodeId, attr.value, indexRange))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

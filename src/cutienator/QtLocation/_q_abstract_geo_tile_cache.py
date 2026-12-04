@@ -166,10 +166,9 @@ class QAbstractGeoTileCache(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractGeoTileCache::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QAbstractGeoTileCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QAbstractGeoTileCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def baseCacheDirectory() -> str:
@@ -186,9 +185,9 @@ class QAbstractGeoTileCache(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractGeoTileCache::baseCacheDirectory()
-    return Rituals.call(
-        'ritual_ZN21QAbstractGeoTileCache18baseCacheDirectoryEv',
-    )
+    return Rituals.callFrom(
+        'QtLocation',
+        'ritual_ZN21QAbstractGeoTileCache18baseCacheDirectoryEv')
 
   @staticmethod
   def baseLocationCacheDirectory() -> str:
@@ -205,9 +204,9 @@ class QAbstractGeoTileCache(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractGeoTileCache::baseLocationCacheDirectory()
-    return Rituals.call(
-        'ritual_ZN21QAbstractGeoTileCache26baseLocationCacheDirectoryEv',
-    )
+    return Rituals.callFrom(
+        'QtLocation',
+        'ritual_ZN21QAbstractGeoTileCache26baseLocationCacheDirectoryEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -439,11 +439,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSImporter::AvailableTypes::AvailableTypes(QQmlJS::
       #      ContextualTypes builtins)
-      self._noteCreation(QQmlJSImporter.AvailableTypes, lambda: Rituals.call(
-          'ritual_ZN14QQmlJSImporter14AvailableTypesC1EN6QQmlJS15Contextual'
-          'TypesE',
-          self._valueOf(builtins),
-      ))
+      self._noteCreation(
+          QQmlJSImporter.AvailableTypes, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN14QQmlJSImporter14AvailableTypesC1EN6QQmlJS15Context'
+              'ual' 'TypesE', self._valueOf(builtins)))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImporter.AvailableTypes) -> None:
@@ -465,10 +465,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSImporter::AvailableTypes::AvailableTypes(const
       #      QQmlJSImporter::AvailableTypes &other)
-      self._noteCreation(QQmlJSImporter.AvailableTypes, lambda: Rituals.call(
-          'ritual_ZN14QQmlJSImporter14AvailableTypesC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlJSImporter.AvailableTypes, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN14QQmlJSImporter14AvailableTypesC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,9 +812,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmljsimporter-import.html#Import
       """
       #  QQmlJSImporter::Import::Import()
-      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.call(
-          'ritual_ZN14QQmlJSImporter6ImportC1Ev',
-      ))
+      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN14QQmlJSImporter6ImportC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImporter.Import) -> None:
@@ -832,9 +832,9 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlJSImporter::Import::Import(const QQmlJSImporter::Import &other)
-      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.call(
-          'ritual_ZN14QQmlJSImporter6ImportC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN14QQmlJSImporter6ImportC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1096,11 +1096,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       #      ImportVisitorPrerequisites(const
       #      QQmlJSImporter::ImportVisitorPrerequisites &other)
       self._noteCreation(
-          QQmlJSImporter.ImportVisitorPrerequisites, lambda: Rituals.call(
+          QQmlJSImporter.ImportVisitorPrerequisites,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN14QQmlJSImporter26ImportVisitorPrerequisitesC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1499,10 +1499,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSImporter::ImportedTypes::ImportedTypes(const ImportedTypes
       #      &a0)
-      self._noteCreation(QQmlJSImporter.ImportedTypes, lambda: Rituals.call(
-          'ritual_ZN14QQmlJSImporter13ImportedTypesC1ERKS0_',
-          self._valueOf(a0),
-      ))
+      self._noteCreation(
+          QQmlJSImporter.ImportedTypes, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN14QQmlJSImporter13ImportedTypesC1ERKS0_',
+              self._valueOf(a0)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1644,11 +1645,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType &type,
     #      QQmlJSImporter::AvailableTypes *types)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN14QQmlJSImporter13insertAliasesERKN6QQmlJS14ContextualTyp'
-        'eEPNS_14AvailableTypesE',
-        CuteMixin._valueOf(type), CuteMixin._addressOf(types),
-    )
+        'eEPNS_14AvailableTypesE', CuteMixin._valueOf(type),
+        CuteMixin._addressOf(types))
 
   @staticmethod
   @overload(Import)
@@ -1668,10 +1669,10 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  void QQmlJSImporter::setQualifiedNamesOn(const Import &import)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN14QQmlJSImporter19setQualifiedNamesOnERKNS_6ImportE',
-        CuteMixin._valueOf(import_),
-    )
+        CuteMixin._valueOf(import_))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2194,11 +2195,11 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSImporter::QQmlJSImporter(const QStringList &importPaths,
     #      QQmlJSResourceFileMapper *mapper, QQmlJSImporterFlags flags)
-    self._noteCreation(QQmlJSImporter, lambda: Rituals.call(
+    self._noteCreation(QQmlJSImporter, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN14QQmlJSImporterC1ERK5QListI7QStringEP24QQmlJSResourceFil'
-        'eMapper6QFlagsI18QQmlJSImporterFlagE',
-        self._valueOf(importPaths), self._addressOf(mapper), flags.value,
-    ))
+        'eMapper6QFlagsI18QQmlJSImporterFlagE', self._valueOf(importPaths),
+        self._addressOf(mapper), flags.value))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSImporter) -> None:
@@ -2216,9 +2217,9 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSImporter::QQmlJSImporter(const QQmlJSImporter &other)
-    self._noteCreation(QQmlJSImporter, lambda: Rituals.call(
-        'ritual_ZN14QQmlJSImporterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSImporter, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSImporterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

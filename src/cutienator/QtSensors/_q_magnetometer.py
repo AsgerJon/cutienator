@@ -118,10 +118,9 @@ class QMagnetometer(QSensor):
       The text Qt gave back.
     """
     #  QString QMagnetometer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QMagnetometer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN13QMagnetometer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,10 +249,9 @@ class QMagnetometer(QSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMagnetometer::QMagnetometer(QObject *parent)
-    self._noteCreation(QMagnetometer, lambda: Rituals.call(
-        'ritual_ZN13QMagnetometerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMagnetometer, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN13QMagnetometerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -202,9 +202,8 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/requestedheaderdata.html#RequestedHeaderData
     """
     #  RequestedHeaderData::RequestedHeaderData()
-    self._noteCreation(RequestedHeaderData, lambda: Rituals.call(
-        'ritual_ZN19RequestedHeaderDataC1Ev',
-    ))
+    self._noteCreation(RequestedHeaderData, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN19RequestedHeaderDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RequestedHeaderData) -> None:
@@ -225,9 +224,9 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
     """
     #  RequestedHeaderData::RequestedHeaderData(const RequestedHeaderData
     #      &other)
-    self._noteCreation(RequestedHeaderData, lambda: Rituals.call(
-        'ritual_ZN19RequestedHeaderDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(RequestedHeaderData, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN19RequestedHeaderDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

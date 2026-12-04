@@ -453,10 +453,9 @@ class QMetaSequence(QMetaContainer):
       Python's own.
     """
     #  bool operator==(const QMetaSequence &lhs, const QMetaSequence &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QMetaSequenceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QMetaSequenceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -483,10 +482,9 @@ class QMetaSequence(QMetaContainer):
       Python's own.
     """
     #  bool operator!=(const QMetaSequence &lhs, const QMetaSequence &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QMetaSequenceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QMetaSequenceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -510,9 +508,8 @@ class QMetaSequence(QMetaContainer):
     Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#QMetaSequence
     """
     #  QMetaSequence::QMetaSequence()
-    self._noteCreation(QMetaSequence, lambda: Rituals.call(
-        'ritual_ZN13QMetaSequenceC1Ev',
-    ))
+    self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMetaSequenceC1Ev'))
 
   @overload(WAIT['QtMetaContainerPrivate.QMetaSequenceInterface'])
   @overload(NoneType)
@@ -536,11 +533,10 @@ class QMetaSequence(QMetaContainer):
     """
     #  QMetaSequence::QMetaSequence(const
     #      QtMetaContainerPrivate::QMetaSequenceInterface *d)
-    self._noteCreation(QMetaSequence, lambda: Rituals.call(
+    self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QMetaSequenceC1EPKN22QtMetaContainerPrivate22QMetaSeque'
-        'nceInterfaceE',
-        self._addressOf(d),
-    ))
+        'nceInterfaceE', self._addressOf(d)))
 
   @overload(THIS)
   def __init__(self, other: QMetaSequence) -> None:
@@ -558,9 +554,8 @@ class QMetaSequence(QMetaContainer):
       Python's own.
     """
     #  QMetaSequence::QMetaSequence(const QMetaSequence &other)
-    self._noteCreation(QMetaSequence, lambda: Rituals.call(
-        'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

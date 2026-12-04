@@ -103,11 +103,10 @@ class NumberPrototype(QV4.NumberObject):
     """
     #  QV4::Object
     #      *QV4::NumberPrototype::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415NumberPrototype16defaultPrototypeEPNS_15ExecutionEn'
-        'gineE',
-        CuteMixin._addressOf(e),
-    )
+        'gineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -154,12 +153,11 @@ class NumberPrototype(QV4.NumberObject):
     #  ReturnedValue QV4::NumberPrototype::method_isFinite(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415NumberPrototype15method_isFiniteEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -205,12 +203,11 @@ class NumberPrototype(QV4.NumberObject):
     #  ReturnedValue QV4::NumberPrototype::method_isInteger(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415NumberPrototype16method_isIntegerEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -256,12 +253,11 @@ class NumberPrototype(QV4.NumberObject):
     #  ReturnedValue QV4::NumberPrototype::method_isSafeInteger(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415NumberPrototype20method_isSafeIntegerEPKNS_14Functi'
-        'onObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'onObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -306,12 +302,11 @@ class NumberPrototype(QV4.NumberObject):
     """
     #  ReturnedValue QV4::NumberPrototype::method_isNaN(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415NumberPrototype12method_isNaNEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'EPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

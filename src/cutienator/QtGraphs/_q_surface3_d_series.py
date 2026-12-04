@@ -192,10 +192,9 @@ class QSurface3DSeries(QAbstract3DSeries):
       The text Qt gave back.
     """
     #  QString QSurface3DSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QSurface3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurface3DSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -212,9 +211,9 @@ class QSurface3DSeries(QAbstract3DSeries):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QSurface3DSeries::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN16QSurface3DSeries24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtGraphs',
+        'ritual_ZN16QSurface3DSeries24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -731,10 +730,10 @@ class QSurface3DSeries(QAbstract3DSeries):
     """
     #  QSurface3DSeries::QSurface3DSeries(QSurfaceDataProxy *dataProxy,
     #      QObject *parent)
-    self._noteCreation(QSurface3DSeries, lambda: Rituals.call(
+    self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QSurface3DSeriesC1EP17QSurfaceDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -756,10 +755,9 @@ class QSurface3DSeries(QAbstract3DSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
-    self._noteCreation(QSurface3DSeries, lambda: Rituals.call(
-        'ritual_ZN16QSurface3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QSurface3DSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSurface3DSeriesPrivate)
   @overload(QSurface3DSeriesPrivate, QObject)
@@ -790,10 +788,10 @@ class QSurface3DSeries(QAbstract3DSeries):
     """
     #  QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QSurface3DSeries, lambda: Rituals.call(
+    self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QSurface3DSeriesC1ER23QSurface3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

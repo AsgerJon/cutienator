@@ -469,9 +469,8 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbluetoothdeviceinfoprivate.html
     """
     #  QBluetoothDeviceInfoPrivate::QBluetoothDeviceInfoPrivate()
-    self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN27QBluetoothDeviceInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN27QBluetoothDeviceInfoPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothDeviceInfoPrivate) -> None:
@@ -492,10 +491,9 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfoPrivate::QBluetoothDeviceInfoPrivate(const
     #      QBluetoothDeviceInfoPrivate &other)
-    self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN27QBluetoothDeviceInfoPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN27QBluetoothDeviceInfoPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

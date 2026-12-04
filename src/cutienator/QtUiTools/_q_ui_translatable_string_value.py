@@ -328,9 +328,8 @@ class QUiTranslatableStringValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/quitranslatablestringvalue.html
     """
     #  QUiTranslatableStringValue::QUiTranslatableStringValue()
-    self._noteCreation(QUiTranslatableStringValue, lambda: Rituals.call(
-        'ritual_ZN26QUiTranslatableStringValueC1Ev',
-    ))
+    self._noteCreation(QUiTranslatableStringValue, lambda: Rituals.callFrom(
+        'QtUiTools', 'ritual_ZN26QUiTranslatableStringValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUiTranslatableStringValue) -> None:
@@ -351,9 +350,9 @@ class QUiTranslatableStringValue(CuteMixin, metaclass=MetaCute):
     """
     #  QUiTranslatableStringValue::QUiTranslatableStringValue(const
     #      QUiTranslatableStringValue &other)
-    self._noteCreation(QUiTranslatableStringValue, lambda: Rituals.call(
-        'ritual_ZN26QUiTranslatableStringValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUiTranslatableStringValue, lambda: Rituals.callFrom(
+        'QtUiTools', 'ritual_ZN26QUiTranslatableStringValueC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,9 +101,8 @@ class QScopedPropertyUpdateGroup(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscopedpropertyupdategroup.html
     """
     #  QScopedPropertyUpdateGroup::QScopedPropertyUpdateGroup()
-    self._noteCreation(QScopedPropertyUpdateGroup, lambda: Rituals.call(
-        'ritual_ZN26QScopedPropertyUpdateGroupC1Ev',
-    ))
+    self._noteCreation(QScopedPropertyUpdateGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QScopedPropertyUpdateGroupC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

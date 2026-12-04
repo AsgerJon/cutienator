@@ -401,9 +401,8 @@ class DomButtonGroup(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dombuttongroup.html#DomButtonGroup
     """
     #  DomButtonGroup::DomButtonGroup()
-    self._noteCreation(DomButtonGroup, lambda: Rituals.call(
-        'ritual_ZN14DomButtonGroupC1Ev',
-    ))
+    self._noteCreation(DomButtonGroup, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14DomButtonGroupC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

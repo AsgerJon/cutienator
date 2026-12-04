@@ -138,10 +138,9 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QScxmlEventConnection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QScxmlEventConnection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN21QScxmlEventConnection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_stateMachine_offset() -> int:
@@ -153,10 +152,10 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qscxmleventconnection.html
     """
     #  size_t QScxmlEventConnection::_qt_property_m_stateMachine_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxmlQml',
         'ritual_ZN21QScxmlEventConnection34_qt_property_m_stateMachine_offs'
-        'etEv',
-    )
+        'etEv')
 
   @staticmethod
   def _qt_property_m_events_offset() -> int:
@@ -168,9 +167,9 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qscxmleventconnection.html
     """
     #  size_t QScxmlEventConnection::_qt_property_m_events_offset()
-    return Rituals.call(
-        'ritual_ZN21QScxmlEventConnection28_qt_property_m_events_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtScxmlQml',
+        'ritual_ZN21QScxmlEventConnection28_qt_property_m_events_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,10 +364,9 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScxmlEventConnection::QScxmlEventConnection(QObject *parent)
-    self._noteCreation(QScxmlEventConnection, lambda: Rituals.call(
-        'ritual_ZN21QScxmlEventConnectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScxmlEventConnection, lambda: Rituals.callFrom(
+        'QtScxmlQml', 'ritual_ZN21QScxmlEventConnectionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

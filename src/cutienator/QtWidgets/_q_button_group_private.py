@@ -179,9 +179,8 @@ class QButtonGroupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qbuttongroupprivate.html#QButtonGroupPrivate
     """
     #  QButtonGroupPrivate::QButtonGroupPrivate()
-    self._noteCreation(QButtonGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN19QButtonGroupPrivateC1Ev',
-    ))
+    self._noteCreation(QButtonGroupPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QButtonGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

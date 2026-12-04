@@ -145,10 +145,10 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
     """
     #  QString QObjectRegistryAttachedType::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN27QObjectRegistryAttachedType2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,10 +349,10 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
     """
     #  QObjectRegistryAttachedType::QObjectRegistryAttachedType(QObject
     #      *parent)
-    self._noteCreation(QObjectRegistryAttachedType, lambda: Rituals.call(
+    self._noteCreation(QObjectRegistryAttachedType, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN27QObjectRegistryAttachedTypeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

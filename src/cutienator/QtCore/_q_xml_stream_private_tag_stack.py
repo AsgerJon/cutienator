@@ -258,10 +258,11 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       #  QXmlStreamPrivateTagStack::NamespaceDeclaration::
       #      NamespaceDeclaration()
       self._noteCreation(
-          QXmlStreamPrivateTagStack.NamespaceDeclaration, lambda: Rituals.call(
+          QXmlStreamPrivateTagStack.NamespaceDeclaration,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -289,11 +290,11 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       #      NamespaceDeclaration(const
       #      QXmlStreamPrivateTagStack::NamespaceDeclaration &other)
       self._noteCreation(
-          QXmlStreamPrivateTagStack.NamespaceDeclaration, lambda: Rituals.call(
+          QXmlStreamPrivateTagStack.NamespaceDeclaration,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,9 +563,9 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qxmlstreamprivatetagstack-tag.html#Tag
       """
       #  QXmlStreamPrivateTagStack::Tag::Tag()
-      self._noteCreation(QXmlStreamPrivateTagStack.Tag, lambda: Rituals.call(
-          'ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev',
-      ))
+      self._noteCreation(
+          QXmlStreamPrivateTagStack.Tag, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamPrivateTagStack.Tag) -> None:
@@ -586,10 +587,10 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlStreamPrivateTagStack::Tag::Tag(const
       #      QXmlStreamPrivateTagStack::Tag &other)
-      self._noteCreation(QXmlStreamPrivateTagStack.Tag, lambda: Rituals.call(
-          'ritual_ZN25QXmlStreamPrivateTagStack3TagC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QXmlStreamPrivateTagStack.Tag, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStack3TagC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -789,9 +790,8 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamprivatetagstack.html
     """
     #  QXmlStreamPrivateTagStack::QXmlStreamPrivateTagStack()
-    self._noteCreation(QXmlStreamPrivateTagStack, lambda: Rituals.call(
-        'ritual_ZN25QXmlStreamPrivateTagStackC1Ev',
-    ))
+    self._noteCreation(QXmlStreamPrivateTagStack, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStackC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

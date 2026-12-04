@@ -152,10 +152,9 @@ class QQuickLoader(QQuickImplicitSizeItem):
       The text Qt gave back.
     """
     #  QString QQuickLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,9 +515,9 @@ class QQuickLoader(QQuickImplicitSizeItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickLoader::QQuickLoader(QQuickItem *parent)
-    self._noteCreation(QQuickLoader, lambda: Rituals.call(
-        'ritual_ZN12QQuickLoaderC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickLoader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickLoaderC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

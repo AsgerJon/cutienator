@@ -225,9 +225,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-enum.html#Enum
     """
     #  QmlIR::Enum::Enum()
-    self._noteCreation(Enum, lambda: Rituals.call(
-        'ritual_ZN5QmlIR4EnumC1Ev',
-    ))
+    self._noteCreation(Enum, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR4EnumC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Enum) -> None:
@@ -245,9 +244,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QmlIR::Enum::Enum(const QmlIR::Enum &other)
-    self._noteCreation(Enum, lambda: Rituals.call(
-        'ritual_ZN5QmlIR4EnumC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Enum, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR4EnumC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

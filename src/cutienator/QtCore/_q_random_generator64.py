@@ -81,7 +81,7 @@ class QRandomGenerator64(QRandomGenerator):
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator64.html#min
     """
     #  result_type QRandomGenerator64::min()
-    return Rituals.call('ritual_ZN18QRandomGenerator643minEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN18QRandomGenerator643minEv')
 
   @staticmethod
   def max() -> int:
@@ -91,7 +91,7 @@ class QRandomGenerator64(QRandomGenerator):
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator64.html#max
     """
     #  result_type QRandomGenerator64::max()
-    return Rituals.call('ritual_ZN18QRandomGenerator643maxEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN18QRandomGenerator643maxEv')
 
   @staticmethod
   def system() -> Optional[QRandomGenerator64]:
@@ -108,7 +108,8 @@ class QRandomGenerator64(QRandomGenerator):
       no object.
     """
     #  QRandomGenerator64 *QRandomGenerator64::system()
-    address = Rituals.call('ritual_ZN18QRandomGenerator646systemEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator646systemEv')
     return QRandomGenerator64._cuteAt(address)
 
   @staticmethod
@@ -126,7 +127,8 @@ class QRandomGenerator64(QRandomGenerator):
       no object.
     """
     #  QRandomGenerator64 *QRandomGenerator64::global()
-    address = Rituals.call('ritual_ZN18QRandomGenerator646globalEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator646globalEv')
     return QRandomGenerator64._cuteAt(address)
 
   @staticmethod
@@ -145,7 +147,8 @@ class QRandomGenerator64(QRandomGenerator):
       it.
     """
     #  QRandomGenerator64 QRandomGenerator64::securelySeeded()
-    address = Rituals.call('ritual_ZN18QRandomGenerator6414securelySeededEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator6414securelySeededEv')
     return QRandomGenerator64._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,9 +237,8 @@ class QRandomGenerator64(QRandomGenerator):
       Passed on as it is. May be left out, as in Qt: it is then 1.
     """
     #  QRandomGenerator64::QRandomGenerator64(quint32 seedValue)
-    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
-        'ritual_ZN18QRandomGenerator64C1Ej', seedValue,
-    ))
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator64C1Ej', seedValue))
 
   @overload(THIS)
   def __init__(self, other: QRandomGenerator64) -> None:
@@ -257,9 +259,9 @@ class QRandomGenerator64(QRandomGenerator):
     """
     #  QRandomGenerator64::QRandomGenerator64(const QRandomGenerator64
     #      &other)
-    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
-        'ritual_ZN18QRandomGenerator64C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator64C1ERKS_',
+        self._valueOf(other)))
 
   @overload(QRandomGenerator)
   def __init__(self, other: QRandomGenerator) -> None:
@@ -279,10 +281,9 @@ class QRandomGenerator64(QRandomGenerator):
       Python's own.
     """
     #  QRandomGenerator64::QRandomGenerator64(const QRandomGenerator &other)
-    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
-        'ritual_ZN18QRandomGenerator64C1ERK16QRandomGenerator',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator64C1ERK16QRandomGenerator',
+        self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, seedBuffer: object, len: int) -> None:
@@ -310,9 +311,9 @@ class QRandomGenerator64(QRandomGenerator):
     #  QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
     #      qsizetype len)
     seedBuffer = self._memoryOf(seedBuffer, ctypes.c_uint, False)
-    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
-        'ritual_ZN18QRandomGenerator64C1EPKjx', seedBuffer[0], len,
-    ))
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator64C1EPKjx', seedBuffer[0],
+        len))
 
   @overload(object, object)
   def __init__(self, begin: object, end: object) -> None:
@@ -345,9 +346,9 @@ class QRandomGenerator64(QRandomGenerator):
     #      quint32 *end)
     begin = self._memoryOf(begin, ctypes.c_uint, False)
     end = self._memoryOf(end, ctypes.c_uint, False)
-    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
-        'ritual_ZN18QRandomGenerator64C1EPKjS1_', begin[0], end[0],
-    ))
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRandomGenerator64C1EPKjS1_', begin[0],
+        end[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

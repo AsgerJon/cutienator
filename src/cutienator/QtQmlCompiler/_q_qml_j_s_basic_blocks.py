@@ -295,10 +295,11 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
       #  QQmlJSBasicBlocks::BasicBlocksValidationResult::
       #      BasicBlocksValidationResult()
       self._noteCreation(
-          QQmlJSBasicBlocks.BasicBlocksValidationResult, lambda: Rituals.call(
+          QQmlJSBasicBlocks.BasicBlocksValidationResult,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
-              'v',
-          ))
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -327,11 +328,11 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
       #      BasicBlocksValidationResult(const
       #      QQmlJSBasicBlocks::BasicBlocksValidationResult &other)
       self._noteCreation(
-          QQmlJSBasicBlocks.BasicBlocksValidationResult, lambda: Rituals.call(
+          QQmlJSBasicBlocks.BasicBlocksValidationResult,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
-              'RKS0_',
-              self._valueOf(other),
-          ))
+              'RKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,12 +625,12 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     #  QQmlJSBasicBlocks::QQmlJSBasicBlocks(const QV4::Compiler::Context
     #      *context, const QV4::Compiler::JSUnitGenerator *unitGenerator,
     #      const QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger)
-    self._noteCreation(QQmlJSBasicBlocks, lambda: Rituals.call(
+    self._noteCreation(QQmlJSBasicBlocks, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN17QQmlJSBasicBlocksC1EPKN3QV48Compiler7ContextEPKNS1_15JS'
         'UnitGeneratorEPK18QQmlJSTypeResolverP12QQmlJSLogger',
         self._addressOf(context), self._addressOf(unitGenerator),
-        self._addressOf(typeResolver), self._addressOf(logger),
-    ))
+        self._addressOf(typeResolver), self._addressOf(logger)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

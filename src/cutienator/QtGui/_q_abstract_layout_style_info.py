@@ -401,9 +401,8 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractlayoutstyleinfo.html
     """
     #  QAbstractLayoutStyleInfo::QAbstractLayoutStyleInfo()
-    self._noteCreation(QAbstractLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN24QAbstractLayoutStyleInfoC1Ev',
-    ))
+    self._noteCreation(QAbstractLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QAbstractLayoutStyleInfoC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

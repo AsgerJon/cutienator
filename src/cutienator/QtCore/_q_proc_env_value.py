@@ -247,9 +247,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qprocenvvalue.html#QProcEnvValue
     """
     #  QProcEnvValue::QProcEnvValue()
-    self._noteCreation(QProcEnvValue, lambda: Rituals.call(
-        'ritual_ZN13QProcEnvValueC1Ev',
-    ))
+    self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QProcEnvValueC1Ev'))
 
   @overload(str)
   def __init__(self, value: str) -> None:
@@ -266,9 +265,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QProcEnvValue::QProcEnvValue(const QString &value)
-    self._noteCreation(QProcEnvValue, lambda: Rituals.call(
-        'ritual_ZN13QProcEnvValueC1ERK7QString', value,
-    ))
+    self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QProcEnvValueC1ERK7QString', value))
 
   @overload(QByteArray)
   def __init__(self, value: QByteArray) -> None:
@@ -286,9 +284,9 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QProcEnvValue::QProcEnvValue(const QByteArray &value)
-    self._noteCreation(QProcEnvValue, lambda: Rituals.call(
-        'ritual_ZN13QProcEnvValueC1ERK10QByteArray', self._valueOf(value),
-    ))
+    self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QProcEnvValueC1ERK10QByteArray',
+        self._valueOf(value)))
 
   @overload(THIS)
   def __init__(self, other: QProcEnvValue) -> None:
@@ -306,9 +304,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QProcEnvValue::QProcEnvValue(const QProcEnvValue &other)
-    self._noteCreation(QProcEnvValue, lambda: Rituals.call(
-        'ritual_ZN13QProcEnvValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QProcEnvValueC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

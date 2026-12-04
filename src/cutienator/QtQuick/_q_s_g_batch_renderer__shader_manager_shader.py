@@ -243,9 +243,8 @@ class ShaderManagerShader(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-shadermanagershader.html
     """
     #  QSGBatchRenderer::ShaderManagerShader::ShaderManagerShader()
-    self._noteCreation(ShaderManagerShader, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev',
-    ))
+    self._noteCreation(ShaderManagerShader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ShaderManagerShader) -> None:
@@ -267,10 +266,10 @@ class ShaderManagerShader(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::ShaderManagerShader::ShaderManagerShader(const
     #      QSGBatchRenderer::ShaderManagerShader &other)
-    self._noteCreation(ShaderManagerShader, lambda: Rituals.call(
+    self._noteCreation(ShaderManagerShader, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

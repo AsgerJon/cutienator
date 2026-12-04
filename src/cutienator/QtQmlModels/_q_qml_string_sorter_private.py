@@ -157,9 +157,8 @@ class QQmlStringSorterPrivate(QQmlRoleSorterPrivate):
     https://doc.qt.io/qt-6/qqmlstringsorterprivate.html
     """
     #  QQmlStringSorterPrivate::QQmlStringSorterPrivate()
-    self._noteCreation(QQmlStringSorterPrivate, lambda: Rituals.call(
-        'ritual_ZN23QQmlStringSorterPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlStringSorterPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN23QQmlStringSorterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

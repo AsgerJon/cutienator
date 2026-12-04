@@ -127,9 +127,8 @@ class RejectWrapperData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-rejectwrapperdata.html#RejectWrapperData
     """
     #  QV4::Heap::RejectWrapperData::RejectWrapperData()
-    self._noteCreation(RejectWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap17RejectWrapperDataC1Ev',
-    ))
+    self._noteCreation(RejectWrapperData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap17RejectWrapperDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RejectWrapperData) -> None:
@@ -150,10 +149,9 @@ class RejectWrapperData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::RejectWrapperData::RejectWrapperData(const
     #      QV4::Heap::RejectWrapperData &other)
-    self._noteCreation(RejectWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap17RejectWrapperDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::RejectWrapperData'),
-    ))
+    self._noteCreation(RejectWrapperData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap17RejectWrapperDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::RejectWrapperData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

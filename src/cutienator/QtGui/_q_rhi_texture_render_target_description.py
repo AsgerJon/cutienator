@@ -671,9 +671,8 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     #  QRhiTextureRenderTargetDescription::
     #      QRhiTextureRenderTargetDescription()
     self._noteCreation(
-        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
-            'ritual_ZN34QRhiTextureRenderTargetDescriptionC1Ev',
-        ))
+        QRhiTextureRenderTargetDescription, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN34QRhiTextureRenderTargetDescriptionC1Ev'))
 
   @overload(QRhiColorAttachment)
   def __init__(self, colorAttachment: QRhiColorAttachment) -> None:
@@ -697,11 +696,10 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureRenderTargetDescription(const QRhiColorAttachment
     #      &colorAttachment)
     self._noteCreation(
-        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
+        QRhiTextureRenderTargetDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERK19QRhiColorA'
-            'ttachment',
-            self._valueOf(colorAttachment),
-        ))
+            'ttachment', self._valueOf(colorAttachment)))
 
   @overload(QRhiColorAttachment, QRhiRenderBuffer)
   @overload(QRhiColorAttachment, NoneType)
@@ -734,12 +732,11 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureRenderTargetDescription(const QRhiColorAttachment
     #      &colorAttachment, QRhiRenderBuffer *depthStencilBuffer)
     self._noteCreation(
-        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
+        QRhiTextureRenderTargetDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERK19QRhiColorA'
-            'ttachmentP16QRhiRenderBuffer',
-            self._valueOf(colorAttachment),
-            self._addressOf(depthStencilBuffer),
-        ))
+            'ttachmentP16QRhiRenderBuffer', self._valueOf(colorAttachment),
+            self._addressOf(depthStencilBuffer)))
 
   @overload(QRhiColorAttachment, QRhiTexture)
   def __init__(
@@ -771,11 +768,11 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureRenderTargetDescription(const QRhiColorAttachment
     #      &colorAttachment, QRhiTexture *depthTexture)
     self._noteCreation(
-        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
+        QRhiTextureRenderTargetDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERK19QRhiColorA'
-            'ttachmentP11QRhiTexture',
-            self._valueOf(colorAttachment), self._addressOf(depthTexture),
-        ))
+            'ttachmentP11QRhiTexture', self._valueOf(colorAttachment),
+            self._addressOf(depthTexture)))
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureRenderTargetDescription) -> None:
@@ -799,10 +796,9 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureRenderTargetDescription(const
     #      QRhiTextureRenderTargetDescription &other)
     self._noteCreation(
-        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
-            'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERKS_',
-            self._valueOf(other),
-        ))
+        QRhiTextureRenderTargetDescription, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

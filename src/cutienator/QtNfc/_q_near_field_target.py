@@ -378,9 +378,9 @@ class QNearFieldTarget(QObject):
       https://doc.qt.io/qt-6/qnearfieldtarget-requestid.html#RequestId
       """
       #  QNearFieldTarget::RequestId::RequestId()
-      self._noteCreation(QNearFieldTarget.RequestId, lambda: Rituals.call(
-          'ritual_ZN16QNearFieldTarget9RequestIdC1Ev',
-      ))
+      self._noteCreation(
+          QNearFieldTarget.RequestId, lambda: Rituals.callFrom(
+              'QtNfc', 'ritual_ZN16QNearFieldTarget9RequestIdC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QNearFieldTarget.RequestId) -> None:
@@ -400,10 +400,10 @@ class QNearFieldTarget(QObject):
         which stays Python's own.
       """
       #  QNearFieldTarget::RequestId::RequestId(const RequestId &other)
-      self._noteCreation(QNearFieldTarget.RequestId, lambda: Rituals.call(
-          'ritual_ZN16QNearFieldTarget9RequestIdC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QNearFieldTarget.RequestId, lambda: Rituals.callFrom(
+              'QtNfc', 'ritual_ZN16QNearFieldTarget9RequestIdC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,9 +536,8 @@ class QNearFieldTarget(QObject):
       """
       #  QNearFieldTarget::RequestIdPrivate::RequestIdPrivate()
       self._noteCreation(
-          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.call(
-              'ritual_ZN16QNearFieldTarget16RequestIdPrivateC1Ev',
-          ))
+          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.callFrom(
+              'QtNfc', 'ritual_ZN16QNearFieldTarget16RequestIdPrivateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QNearFieldTarget.RequestIdPrivate) -> None:
@@ -561,10 +560,10 @@ class QNearFieldTarget(QObject):
       #  QNearFieldTarget::RequestIdPrivate::RequestIdPrivate(const
       #      QNearFieldTarget::RequestIdPrivate &other)
       self._noteCreation(
-          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.call(
+          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.callFrom(
+              'QtNfc',
               'ritual_ZN16QNearFieldTarget16RequestIdPrivateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,10 +627,9 @@ class QNearFieldTarget(QObject):
       The text Qt gave back.
     """
     #  QString QNearFieldTarget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QNearFieldTarget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNfc', 'ritual_ZN16QNearFieldTarget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,10 +863,10 @@ class QNearFieldTarget(QObject):
     """
     #  QNearFieldTarget::QNearFieldTarget(QNearFieldTargetPrivate *backend,
     #      QObject *parent)
-    self._noteCreation(QNearFieldTarget, lambda: Rituals.call(
+    self._noteCreation(QNearFieldTarget, lambda: Rituals.callFrom(
+        'QtNfc',
         'ritual_ZN16QNearFieldTargetC1EP23QNearFieldTargetPrivateP7QObject',
-        self._addressOf(backend), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(backend), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -890,10 +888,9 @@ class QNearFieldTarget(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QNearFieldTarget::QNearFieldTarget(QObject *parent)
-    self._noteCreation(QNearFieldTarget, lambda: Rituals.call(
-        'ritual_ZN16QNearFieldTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QNearFieldTarget, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN16QNearFieldTargetC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

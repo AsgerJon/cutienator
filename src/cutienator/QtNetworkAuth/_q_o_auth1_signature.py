@@ -367,10 +367,10 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QOAuth1Signature::plainText(const QString
     #      &clientSharedSecret, const QString &tokenSecret)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN16QOAuth1Signature9plainTextERK7QStringS2_',
-        clientSharedSecret, tokenSecret,
-    )
+        clientSharedSecret, tokenSecret)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -521,9 +521,9 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOAuth1Signature::QOAuth1Signature(const QOAuth1Signature &other)
-    self._noteCreation(QOAuth1Signature, lambda: Rituals.call(
-        'ritual_ZN16QOAuth1SignatureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOAuth1Signature, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN16QOAuth1SignatureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

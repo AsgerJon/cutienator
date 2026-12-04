@@ -291,9 +291,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqsbcollection-entry.html#Entry
       """
       #  QQsbCollection::Entry::Entry()
-      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.call(
-          'ritual_ZN14QQsbCollection5EntryC1Ev',
-      ))
+      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection5EntryC1Ev'))
 
     @overload(QByteArray)
     def __init__(self, key: QByteArray) -> None:
@@ -311,10 +310,10 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QQsbCollection::Entry::Entry(const QByteArray &key)
-      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.call(
+      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
           'ritual_ZN14QQsbCollection5EntryC1ERK10QByteArray',
-          self._valueOf(key),
-      ))
+          self._valueOf(key)))
 
     @overload(QByteArray, int)
     def __init__(self, key: QByteArray, value: int) -> None:
@@ -335,10 +334,10 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QQsbCollection::Entry::Entry(const QByteArray &key, qint64 value)
-      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.call(
+      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
           'ritual_ZN14QQsbCollection5EntryC1ERK10QByteArrayx',
-          self._valueOf(key), value,
-      ))
+          self._valueOf(key), value))
 
     @overload(THIS)
     def __init__(self, other: QQsbCollection.Entry) -> None:
@@ -356,9 +355,9 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQsbCollection::Entry::Entry(const QQsbCollection::Entry &other)
-      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.call(
-          'ritual_ZN14QQsbCollection5EntryC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection5EntryC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -627,9 +626,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqsbcollection-entrydesc.html#EntryDesc
       """
       #  QQsbCollection::EntryDesc::EntryDesc()
-      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.call(
-          'ritual_ZN14QQsbCollection9EntryDescC1Ev',
-      ))
+      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection9EntryDescC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQsbCollection.EntryDesc) -> None:
@@ -650,10 +648,9 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       """
       #  QQsbCollection::EntryDesc::EntryDesc(const QQsbCollection::EntryDesc
       #      &other)
-      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.call(
-          'ritual_ZN14QQsbCollection9EntryDescC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection9EntryDescC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -777,9 +774,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#QQsbCollection
     """
     #  QQsbCollection::QQsbCollection()
-    self._noteCreation(QQsbCollection, lambda: Rituals.call(
-        'ritual_ZN14QQsbCollectionC1Ev',
-    ))
+    self._noteCreation(QQsbCollection, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN14QQsbCollectionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

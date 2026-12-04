@@ -157,11 +157,10 @@ class QSSGRenderReflectionMap(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderReflectionMap::QSSGRenderReflectionMap(const
     #      QSSGRenderContextInterface &inContext)
-    self._noteCreation(QSSGRenderReflectionMap, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderReflectionMap, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN23QSSGRenderReflectionMapC1ERK26QSSGRenderContextInterfac'
-        'e',
-        self._addressOf(inContext),
-    ))
+        'e', self._addressOf(inContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

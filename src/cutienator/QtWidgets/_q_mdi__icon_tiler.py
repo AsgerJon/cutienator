@@ -158,9 +158,8 @@ class IconTiler(QMdi.Rearranger):
     Qt's own words: https://doc.qt.io/qt-6/qmdi-icontiler.html#IconTiler
     """
     #  QMdi::IconTiler::IconTiler()
-    self._noteCreation(IconTiler, lambda: Rituals.call(
-        'ritual_ZN4QMdi9IconTilerC1Ev',
-    ))
+    self._noteCreation(IconTiler, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi9IconTilerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: IconTiler) -> None:
@@ -178,9 +177,9 @@ class IconTiler(QMdi.Rearranger):
       Python's own.
     """
     #  QMdi::IconTiler::IconTiler(const QMdi::IconTiler &other)
-    self._noteCreation(IconTiler, lambda: Rituals.call(
-        'ritual_ZN4QMdi9IconTilerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(IconTiler, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi9IconTilerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

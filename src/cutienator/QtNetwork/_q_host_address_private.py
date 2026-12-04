@@ -184,10 +184,10 @@ class QHostAddressPrivate(QSharedData):
     """
     #  AddressClassification QHostAddressPrivate::classify(const QHostAddress
     #      &address)
-    return AddressClassification(Rituals.call(
+    return AddressClassification(Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QHostAddressPrivate8classifyERK12QHostAddress',
-        CuteMixin._valueOf(address),
-    ))
+        CuteMixin._valueOf(address)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,9 +324,8 @@ class QHostAddressPrivate(QSharedData):
     https://doc.qt.io/qt-6/qhostaddressprivate.html#QHostAddressPrivate
     """
     #  QHostAddressPrivate::QHostAddressPrivate()
-    self._noteCreation(QHostAddressPrivate, lambda: Rituals.call(
-        'ritual_ZN19QHostAddressPrivateC1Ev',
-    ))
+    self._noteCreation(QHostAddressPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHostAddressPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHostAddressPrivate) -> None:
@@ -347,9 +346,9 @@ class QHostAddressPrivate(QSharedData):
     """
     #  QHostAddressPrivate::QHostAddressPrivate(const QHostAddressPrivate
     #      &other)
-    self._noteCreation(QHostAddressPrivate, lambda: Rituals.call(
-        'ritual_ZN19QHostAddressPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHostAddressPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHostAddressPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

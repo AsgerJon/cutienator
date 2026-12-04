@@ -162,11 +162,10 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlTypeCompiler::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlTypeCompiler2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlTypeCompiler2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

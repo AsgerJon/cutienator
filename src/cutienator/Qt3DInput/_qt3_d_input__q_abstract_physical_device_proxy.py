@@ -145,10 +145,10 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
     """
     #  QString Qt3DInput::QAbstractPhysicalDeviceProxy::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxy2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,11 +427,12 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
     #  Qt3DInput::QAbstractPhysicalDeviceProxy::
     #      QAbstractPhysicalDeviceProxy(QAbstractPhysicalDeviceProxyPrivate
     #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractPhysicalDeviceProxy, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxyC1ERNS_35QAbstrac'
-        'tPhysicalDeviceProxyPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QAbstractPhysicalDeviceProxy, lambda: Rituals.callFrom(
+            'Qt3DInput',
+            'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxyC1ERNS_35QAbst'
+            'rac' 'tPhysicalDeviceProxyPrivateEPN8Qt3DCore5QNodeE',
+            self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

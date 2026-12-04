@@ -166,12 +166,11 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
       #  Gpu QOpenGLConfig::Gpu::fromDevice(uint vendorId, uint deviceId,
       #      QVersionNumber driverVersion, const QByteArray
       #      &driverDescription)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtGui',
           'ritual_ZN13QOpenGLConfig3Gpu10fromDeviceEjj14QVersionNumberRK10Q'
-          'ByteArray',
-          vendorId, deviceId, CuteMixin._valueOf(driverVersion),
-          CuteMixin._valueOf(driverDescription),
-      )
+          'ByteArray', vendorId, deviceId, CuteMixin._valueOf(driverVersion),
+          CuteMixin._valueOf(driverDescription))
       return QOpenGLConfig.Gpu._cuteOwning(address)
 
     @staticmethod
@@ -199,10 +198,10 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  Gpu QOpenGLConfig::Gpu::fromGLVendor(const QByteArray &glVendor)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtGui',
           'ritual_ZN13QOpenGLConfig3Gpu12fromGLVendorERK10QByteArray',
-          CuteMixin._valueOf(glVendor),
-      )
+          CuteMixin._valueOf(glVendor))
       return QOpenGLConfig.Gpu._cuteOwning(address)
 
     @staticmethod
@@ -221,7 +220,8 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  Gpu QOpenGLConfig::Gpu::fromContext()
-      address = Rituals.call('ritual_ZN13QOpenGLConfig3Gpu11fromContextEv')
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QOpenGLConfig3Gpu11fromContextEv')
       return QOpenGLConfig.Gpu._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,9 +455,8 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qopenglconfig-gpu.html#Gpu
       """
       #  QOpenGLConfig::Gpu::Gpu()
-      self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.call(
-          'ritual_ZN13QOpenGLConfig3GpuC1Ev',
-      ))
+      self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QOpenGLConfig3GpuC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QOpenGLConfig.Gpu) -> None:
@@ -475,9 +474,9 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QOpenGLConfig::Gpu::Gpu(const QOpenGLConfig::Gpu &other)
-      self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.call(
-          'ritual_ZN13QOpenGLConfig3GpuC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QOpenGLConfig3GpuC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,12 +548,12 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
     #      &osName, const QVersionNumber &kernelVersion, const QString
     #      &osVersion, const QJsonDocument &doc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QStringRK14QVer'
-        'sionNumberS5_RK13QJsonDocument',
-        CuteMixin._valueOf(gpu), osName, CuteMixin._valueOf(kernelVersion),
-        osVersion, CuteMixin._valueOf(doc),
-    )
+        'sionNumberS5_RK13QJsonDocument', CuteMixin._valueOf(gpu), osName,
+        CuteMixin._valueOf(kernelVersion), osVersion,
+        CuteMixin._valueOf(doc))
     return QSet[str]._cuteOwning(address)
 
   @staticmethod
@@ -602,12 +601,11 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
     #      &osName, const QVersionNumber &kernelVersion, const QString
     #      &osVersion, const QString &fileName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QStringRK14QVer'
-        'sionNumberS5_S5_',
-        CuteMixin._valueOf(gpu), osName, CuteMixin._valueOf(kernelVersion),
-        osVersion, fileName,
-    )
+        'sionNumberS5_S5_', CuteMixin._valueOf(gpu), osName,
+        CuteMixin._valueOf(kernelVersion), osVersion, fileName)
     return QSet[str]._cuteOwning(address)
 
   @staticmethod
@@ -638,10 +636,10 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     """
     #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
     #      QJsonDocument &doc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK13QJsonDocument',
-        CuteMixin._valueOf(gpu), CuteMixin._valueOf(doc),
-    )
+        CuteMixin._valueOf(gpu), CuteMixin._valueOf(doc))
     return QSet[str]._cuteOwning(address)
 
   @staticmethod
@@ -671,10 +669,10 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     """
     #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
     #      &fileName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QString',
-        CuteMixin._valueOf(gpu), fileName,
-    )
+        CuteMixin._valueOf(gpu), fileName)
     return QSet[str]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,9 +736,8 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#QOpenGLConfig
     """
     #  QOpenGLConfig::QOpenGLConfig()
-    self._noteCreation(QOpenGLConfig, lambda: Rituals.call(
-        'ritual_ZN13QOpenGLConfigC1Ev',
-    ))
+    self._noteCreation(QOpenGLConfig, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QOpenGLConfigC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLConfig) -> None:
@@ -758,9 +755,8 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpenGLConfig::QOpenGLConfig(const QOpenGLConfig &other)
-    self._noteCreation(QOpenGLConfig, lambda: Rituals.call(
-        'ritual_ZN13QOpenGLConfigC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLConfig, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QOpenGLConfigC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

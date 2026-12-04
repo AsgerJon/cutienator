@@ -198,9 +198,9 @@ class QPlatformVideoDevices(QObject):
       """
       #  QPlatformVideoDevices::PrivateTag::PrivateTag()
       self._noteCreation(
-          QPlatformVideoDevices.PrivateTag, lambda: Rituals.call(
-              'ritual_ZN21QPlatformVideoDevices10PrivateTagC1Ev',
-          ))
+          QPlatformVideoDevices.PrivateTag, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN21QPlatformVideoDevices10PrivateTagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPlatformVideoDevices.PrivateTag) -> None:
@@ -223,10 +223,10 @@ class QPlatformVideoDevices(QObject):
       #  QPlatformVideoDevices::PrivateTag::PrivateTag(const
       #      QPlatformVideoDevices::PrivateTag &other)
       self._noteCreation(
-          QPlatformVideoDevices.PrivateTag, lambda: Rituals.call(
+          QPlatformVideoDevices.PrivateTag, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN21QPlatformVideoDevices10PrivateTagC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,10 +290,9 @@ class QPlatformVideoDevices(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformVideoDevices::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QPlatformVideoDevices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QPlatformVideoDevices2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,10 +478,10 @@ class QPlatformVideoDevices(QObject):
     """
     #  QPlatformVideoDevices::QPlatformVideoDevices(QPlatformMediaIntegration
     #      *integration)
-    self._noteCreation(QPlatformVideoDevices, lambda: Rituals.call(
+    self._noteCreation(QPlatformVideoDevices, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN21QPlatformVideoDevicesC1EP25QPlatformMediaIntegration',
-        self._addressOf(integration),
-    ))
+        self._addressOf(integration)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

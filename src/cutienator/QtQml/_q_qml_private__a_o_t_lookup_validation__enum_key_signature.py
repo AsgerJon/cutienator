@@ -207,9 +207,9 @@ class EnumKeySignature(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-enumkeysignature.html
     """
     #  QQmlPrivate::AOTLookupValidation::EnumKeySignature::EnumKeySignature()
-    self._noteCreation(EnumKeySignature, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1Ev',
-    ))
+    self._noteCreation(EnumKeySignature, lambda: Rituals.callFrom(
+        'QtQml',
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumKeySignature) -> None:
@@ -233,11 +233,10 @@ class EnumKeySignature(CuteMixin, metaclass=MetaCute):
     #  QQmlPrivate::AOTLookupValidation::EnumKeySignature::
     #      EnumKeySignature(const
     #      QQmlPrivate::AOTLookupValidation::EnumKeySignature &other)
-    self._noteCreation(EnumKeySignature, lambda: Rituals.call(
+    self._noteCreation(EnumKeySignature, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1ERK'
-        'S1_',
-        self._valueOf(other),
-    ))
+        'S1_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

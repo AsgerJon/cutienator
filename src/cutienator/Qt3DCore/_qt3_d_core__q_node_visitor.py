@@ -235,9 +235,8 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qnodevisitor.html#QNodeVisitor
     """
     #  Qt3DCore::QNodeVisitor::QNodeVisitor()
-    self._noteCreation(QNodeVisitor, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore12QNodeVisitorC1Ev',
-    ))
+    self._noteCreation(QNodeVisitor, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore12QNodeVisitorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

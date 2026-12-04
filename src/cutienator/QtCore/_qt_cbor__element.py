@@ -247,11 +247,10 @@ class Element(CuteMixin, metaclass=MetaCute):
       ValueFlags().
     """
     #  QtCbor::Element::Element(qint64 v, QCborValue::Type t, ValueFlags f)
-    self._noteCreation(Element, lambda: Rituals.call(
+    self._noteCreation(Element, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QtCbor7ElementC1ExN10QCborValue4TypeE6QFlagsINS0_9ValueF'
-        'lagEE',
-        v, t.value, f.value,
-    ))
+        'lagEE', v, t.value, f.value))
 
   @overload(QCborContainerPrivate, QCborValue.Type)
   @overload(NoneType, QCborValue.Type)
@@ -286,11 +285,11 @@ class Element(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::Element::Element(QCborContainerPrivate *d, QCborValue::Type t,
     #      ValueFlags f)
-    self._noteCreation(Element, lambda: Rituals.call(
+    self._noteCreation(Element, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QtCbor7ElementC1EP21QCborContainerPrivateN10QCborValue4T'
-        'ypeE6QFlagsINS0_9ValueFlagEE',
-        self._addressOf(d), t.value, f.value,
-    ))
+        'ypeE6QFlagsINS0_9ValueFlagEE', self._addressOf(d), t.value,
+        f.value))
 
   @overload(THIS)
   def __init__(self, other: Element) -> None:
@@ -308,9 +307,8 @@ class Element(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtCbor::Element::Element(const QtCbor::Element &other)
-    self._noteCreation(Element, lambda: Rituals.call(
-        'ritual_ZN6QtCbor7ElementC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Element, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QtCbor7ElementC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -548,10 +548,9 @@ class QQuickWebEngineView(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickWebEngineView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickWebEngineView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN19QQuickWebEngineView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1286,10 +1285,9 @@ class QQuickWebEngineView(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWebEngineView::QQuickWebEngineView(QQuickItem *parent)
-    self._noteCreation(QQuickWebEngineView, lambda: Rituals.call(
-        'ritual_ZN19QQuickWebEngineViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWebEngineView, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN19QQuickWebEngineViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -270,10 +270,9 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
       The text Qt gave back.
     """
     #  QString QQuickTextInput::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickTextInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTextInput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1805,10 +1804,9 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTextInput::QQuickTextInput(QQuickItem *parent)
-    self._noteCreation(QQuickTextInput, lambda: Rituals.call(
-        'ritual_ZN15QQuickTextInputC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTextInput, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTextInputC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickTextInputPrivate)
   @overload(QQuickTextInputPrivate, QQuickItem)
@@ -1839,11 +1837,10 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     """
     #  QQuickTextInput::QQuickTextInput(QQuickTextInputPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickTextInput, lambda: Rituals.call(
+    self._noteCreation(QQuickTextInput, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickTextInputC1ER22QQuickTextInputPrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

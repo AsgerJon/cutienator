@@ -167,10 +167,9 @@ class QThread(QObject):
       The text Qt gave back.
     """
     #  QString QThread::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QThread2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThread2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def currentThreadId() -> Optional[int]:
@@ -187,7 +186,7 @@ class QThread(QObject):
       gave back no address.
     """
     #  Qt::HANDLE QThread::currentThreadId()
-    return Rituals.call('ritual_ZN7QThread15currentThreadIdEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN7QThread15currentThreadIdEv')
 
   @staticmethod
   def currentThread() -> Optional[QThread]:
@@ -204,7 +203,8 @@ class QThread(QObject):
       no object.
     """
     #  QThread *QThread::currentThread()
-    address = Rituals.call('ritual_ZN7QThread13currentThreadEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThread13currentThreadEv')
     return QThread._cuteAt(address)
 
   @staticmethod
@@ -215,7 +215,7 @@ class QThread(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#isMainThread
     """
     #  bool QThread::isMainThread()
-    return Rituals.call('ritual_ZN7QThread12isMainThreadEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN7QThread12isMainThreadEv')
 
   @staticmethod
   def idealThreadCount() -> int:
@@ -225,7 +225,8 @@ class QThread(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#idealThreadCount
     """
     #  int QThread::idealThreadCount()
-    return Rituals.call('ritual_ZN7QThread16idealThreadCountEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThread16idealThreadCountEv')
 
   @staticmethod
   def yieldCurrentThread() -> None:
@@ -235,7 +236,7 @@ class QThread(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#yieldCurrentThread
     """
     #  void QThread::yieldCurrentThread()
-    Rituals.call('ritual_ZN7QThread18yieldCurrentThreadEv')
+    Rituals.callFrom('QtCore', 'ritual_ZN7QThread18yieldCurrentThreadEv')
 
   @staticmethod
   @overload(int)
@@ -252,7 +253,7 @@ class QThread(QObject):
       Passed on as it is.
     """
     #  void QThread::sleep(unsigned long a0)
-    Rituals.call('ritual_ZN7QThread5sleepEm', a0)
+    Rituals.callFrom('QtCore', 'ritual_ZN7QThread5sleepEm', a0)
 
   @staticmethod
   @overload(int)
@@ -269,7 +270,7 @@ class QThread(QObject):
       Passed on as it is.
     """
     #  void QThread::msleep(unsigned long a0)
-    Rituals.call('ritual_ZN7QThread6msleepEm', msecs)
+    Rituals.callFrom('QtCore', 'ritual_ZN7QThread6msleepEm', msecs)
 
   @staticmethod
   @overload(int)
@@ -286,7 +287,7 @@ class QThread(QObject):
       Passed on as it is.
     """
     #  void QThread::usleep(unsigned long a0)
-    Rituals.call('ritual_ZN7QThread6usleepEm', usecs)
+    Rituals.callFrom('QtCore', 'ritual_ZN7QThread6usleepEm', usecs)
 
   @staticmethod
   @overload()
@@ -304,7 +305,8 @@ class QThread(QObject):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QThread::setTerminationEnabled(bool enabled)
-    Rituals.call('ritual_ZN7QThread21setTerminationEnabledEb', enabled)
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThread21setTerminationEnabledEb', enabled)
 
   @staticmethod
   def currentThreadIdImpl() -> Optional[int]:
@@ -321,7 +323,8 @@ class QThread(QObject):
       gave back no address.
     """
     #  Qt::HANDLE QThread::currentThreadIdImpl()
-    return Rituals.call('ritual_ZN7QThread19currentThreadIdImplEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThread19currentThreadIdImplEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,9 +616,9 @@ class QThread(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QThread::QThread(QObject *parent)
-    self._noteCreation(QThread, lambda: Rituals.call(
-        'ritual_ZN7QThreadC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QThread, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThreadC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QThreadPrivate)
   @overload(QThreadPrivate, QObject)
@@ -643,10 +646,9 @@ class QThread(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QThread::QThread(QThreadPrivate &dd, QObject *parent)
-    self._noteCreation(QThread, lambda: Rituals.call(
-        'ritual_ZN7QThreadC1ER14QThreadPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QThread, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QThreadC1ER14QThreadPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

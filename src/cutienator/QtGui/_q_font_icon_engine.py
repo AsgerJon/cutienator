@@ -111,11 +111,10 @@ class QFontIconEngine(QIconEngine):
     """
     #  quint64 QFontIconEngine::calculateCacheKey(QIcon::Mode mode,
     #      QIcon::State state)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QFontIconEngine17calculateCacheKeyEN5QIcon4ModeENS0_5St'
-        'ateE',
-        mode.value, state.value,
-    )
+        'ateE', mode.value, state.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,10 +376,9 @@ class QFontIconEngine(QIconEngine):
     """
     #  QFontIconEngine::QFontIconEngine(const QString &iconName, const QFont
     #      &font)
-    self._noteCreation(QFontIconEngine, lambda: Rituals.call(
-        'ritual_ZN15QFontIconEngineC1ERK7QStringRK5QFont',
-        iconName, self._valueOf(font),
-    ))
+    self._noteCreation(QFontIconEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QFontIconEngineC1ERK7QStringRK5QFont', iconName,
+        self._valueOf(font)))
 
   @overload(THIS)
   def __init__(self, other: QFontIconEngine) -> None:
@@ -399,9 +397,8 @@ class QFontIconEngine(QIconEngine):
       Python's own.
     """
     #  QFontIconEngine::QFontIconEngine(const QFontIconEngine &other)
-    self._noteCreation(QFontIconEngine, lambda: Rituals.call(
-        'ritual_ZN15QFontIconEngineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFontIconEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QFontIconEngineC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,10 +218,11 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
         object.
       """
       #  QScreenPrivate::UpdateEmitter::UpdateEmitter(QScreen *screen)
-      self._noteCreation(QScreenPrivate.UpdateEmitter, lambda: Rituals.call(
-          'ritual_ZN14QScreenPrivate13UpdateEmitterC1EP7QScreen',
-          self._addressOf(screen),
-      ))
+      self._noteCreation(
+          QScreenPrivate.UpdateEmitter, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN14QScreenPrivate13UpdateEmitterC1EP7QScreen',
+              self._addressOf(screen)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,9 +306,8 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
     Qt's own words: https://doc.qt.io/qt-6/qscreenprivate.html#QScreenPrivate
     """
     #  QScreenPrivate::QScreenPrivate()
-    self._noteCreation(QScreenPrivate, lambda: Rituals.call(
-        'ritual_ZN14QScreenPrivateC1Ev',
-    ))
+    self._noteCreation(QScreenPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QScreenPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -240,12 +240,12 @@ class QNullRenderBuffer(QRhiRenderBuffer):
     #      type, const QSize &pixelSize, int sampleCount,
     #      QRhiRenderBuffer::Flags flags, QRhiTexture::Format
     #      backingFormatHint)
-    self._noteCreation(QNullRenderBuffer, lambda: Rituals.call(
+    self._noteCreation(QNullRenderBuffer, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QNullRenderBufferC1EP18QRhiImplementationN16QRhiRenderB'
         'uffer4TypeERK5QSizei6QFlagsINS2_4FlagEEN11QRhiTexture6FormatE',
         self._addressOf(rhi), type.value, self._valueOf(pixelSize),
-        sampleCount, flags.value, backingFormatHint.value,
-    ))
+        sampleCount, flags.value, backingFormatHint.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

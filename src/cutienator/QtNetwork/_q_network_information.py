@@ -172,10 +172,9 @@ class QNetworkInformation(QObject):
       The text Qt gave back.
     """
     #  QString QNetworkInformation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QNetworkInformation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QNetworkInformation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def loadDefaultBackend() -> bool:
@@ -186,9 +185,8 @@ class QNetworkInformation(QObject):
     https://doc.qt.io/qt-6/qnetworkinformation.html#loadDefaultBackend
     """
     #  bool QNetworkInformation::loadDefaultBackend()
-    return Rituals.call(
-        'ritual_ZN19QNetworkInformation18loadDefaultBackendEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QNetworkInformation18loadDefaultBackendEv')
 
   @staticmethod
   @overload(str)
@@ -207,10 +205,10 @@ class QNetworkInformation(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QNetworkInformation::loadBackendByName(QStringView backend)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QNetworkInformation17loadBackendByNameE11QStringView',
-        backend,
-    )
+        backend)
 
   @staticmethod
   @overload(Features)
@@ -229,11 +227,10 @@ class QNetworkInformation(QObject):
       Passed on as its number.
     """
     #  bool QNetworkInformation::loadBackendByFeatures(Features features)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QNetworkInformation21loadBackendByFeaturesE6QFlagsINS_7'
-        'FeatureEE',
-        features.value,
-    )
+        'FeatureEE', features.value)
 
   @staticmethod
   @overload(str)
@@ -250,9 +247,9 @@ class QNetworkInformation(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QNetworkInformation::load(QStringView backend)
-    return Rituals.call(
-        'ritual_ZN19QNetworkInformation4loadE11QStringView', backend,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QNetworkInformation4loadE11QStringView',
+        backend)
 
   @staticmethod
   @overload(Features)
@@ -269,10 +266,10 @@ class QNetworkInformation(QObject):
       Passed on as its number.
     """
     #  bool QNetworkInformation::load(Features features)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QNetworkInformation4loadE6QFlagsINS_7FeatureEE',
-        features.value,
-    )
+        features.value)
 
   @staticmethod
   def availableBackends() -> QStringList:
@@ -289,9 +286,8 @@ class QNetworkInformation(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QNetworkInformation::availableBackends()
-    address = Rituals.call(
-        'ritual_ZN19QNetworkInformation17availableBackendsEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QNetworkInformation17availableBackendsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -309,7 +305,8 @@ class QNetworkInformation(QObject):
       no object.
     """
     #  QNetworkInformation *QNetworkInformation::instance()
-    address = Rituals.call('ritual_ZN19QNetworkInformation8instanceEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QNetworkInformation8instanceEv')
     return QNetworkInformation._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,10 +515,10 @@ class QNetworkInformation(QObject):
     """
     #  QNetworkInformation::QNetworkInformation(QNetworkInformationBackend
     #      *backend)
-    self._noteCreation(QNetworkInformation, lambda: Rituals.call(
+    self._noteCreation(QNetworkInformation, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QNetworkInformationC1EP26QNetworkInformationBackend',
-        self._addressOf(backend),
-    ))
+        self._addressOf(backend)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

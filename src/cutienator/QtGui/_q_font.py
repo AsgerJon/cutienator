@@ -324,7 +324,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
         None where Qt gave back none.
       """
       #  std::optional<Tag> QFont::Tag::fromValue(quint32 value)
-      address = Rituals.call('ritual_ZN5QFont3Tag9fromValueEj', value)
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_ZN5QFont3Tag9fromValueEj', value)
       if address is None:
         return None
       return QFont.Tag._cuteOwning(address)
@@ -352,9 +353,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
         None where Qt gave back none.
       """
       #  std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)
-      address = Rituals.call(
-          'ritual_ZN5QFont3Tag10fromStringE14QAnyStringView', view,
-      )
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_ZN5QFont3Tag10fromStringE14QAnyStringView', view)
       if address is None:
         return None
       return QFont.Tag._cuteOwning(address)
@@ -488,10 +488,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         None when Qt gave back no object.
       """
       #  QDataStream &operator<<(QDataStream &a0, Tag a1)
-      address = Rituals.call(
-          'ritual_ZlsR11QDataStreamN5QFont3TagE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-      )
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_ZlsR11QDataStreamN5QFont3TagE',
+          CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
       from ..QtCore import QDataStream
       return QDataStream._cuteAt(address)
 
@@ -516,10 +515,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         A new cute QDebug around the copy Qt gave back. Python owns it.
       """
       #  QDebug operator<<(QDebug debug, Tag tag)
-      address = Rituals.call(
-          'ritual_Zls6QDebugN5QFont3TagE',
-          CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-      )
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_Zls6QDebugN5QFont3TagE',
+          CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -548,10 +546,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator==(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZeqRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -578,10 +575,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator!=(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZneRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -608,10 +604,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator<(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZltRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZltRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -638,10 +633,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator>(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZgtRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZgtRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -668,10 +662,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator<=(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZleRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZleRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -698,10 +691,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator>=(const QFont::Tag &lhs, const QFont::Tag &rhs)
-      return Rituals.call(
-          'ritual_ZgeRKN5QFont3TagES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZgeRKN5QFont3TagES2_', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -725,9 +717,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#Tag
       """
       #  QFont::Tag::Tag()
-      self._noteCreation(QFont.Tag, lambda: Rituals.call(
-          'ritual_ZN5QFont3TagC1Ev',
-      ))
+      self._noteCreation(QFont.Tag, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN5QFont3TagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFont.Tag) -> None:
@@ -745,9 +736,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QFont::Tag::Tag(const QFont::Tag &other)
-      self._noteCreation(QFont.Tag, lambda: Rituals.call(
-          'ritual_ZN5QFont3TagC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFont.Tag, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN5QFont3TagC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -806,7 +796,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFont::substitute(const QString &a0)
-    return Rituals.call('ritual_ZN5QFont10substituteERK7QString', familyName)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFont10substituteERK7QString', familyName)
 
   @staticmethod
   @overload(str)
@@ -829,9 +820,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFont::substitutes(const QString &a0)
-    address = Rituals.call(
-        'ritual_ZN5QFont11substitutesERK7QString', familyName,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFont11substitutesERK7QString', familyName)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -848,7 +838,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFont::substitutions()
-    address = Rituals.call('ritual_ZN5QFont13substitutionsEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN5QFont13substitutionsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -870,10 +860,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::insertSubstitution(const QString &a0, const QString &a1)
-    Rituals.call(
-        'ritual_ZN5QFont18insertSubstitutionERK7QStringS2_',
-        familyName, substituteName,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFont18insertSubstitutionERK7QStringS2_',
+        familyName, substituteName)
 
   @staticmethod
   @overload(str, QStringList)
@@ -900,10 +889,10 @@ class QFont(CuteMixin, metaclass=MetaCute):
     """
     #  void QFont::insertSubstitutions(const QString &a0, const QStringList
     #      &a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN5QFont19insertSubstitutionsERK7QStringRK5QListIS0_E',
-        familyName, CuteMixin._valueOf(substituteNames),
-    )
+        familyName, CuteMixin._valueOf(substituteNames))
 
   @staticmethod
   @overload(str)
@@ -920,9 +909,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::removeSubstitutions(const QString &a0)
-    Rituals.call(
-        'ritual_ZN5QFont19removeSubstitutionsERK7QString', familyName,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFont19removeSubstitutionsERK7QString',
+        familyName)
 
   @staticmethod
   def initialize() -> None:
@@ -932,7 +921,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#initialize
     """
     #  void QFont::initialize()
-    Rituals.call('ritual_ZN5QFont10initializeEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN5QFont10initializeEv')
 
   @staticmethod
   def cleanup() -> None:
@@ -942,7 +931,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#cleanup
     """
     #  void QFont::cleanup()
-    Rituals.call('ritual_ZN5QFont7cleanupEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN5QFont7cleanupEv')
 
   @staticmethod
   def cacheStatistics() -> None:
@@ -952,7 +941,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#cacheStatistics
     """
     #  void QFont::cacheStatistics()
-    Rituals.call('ritual_ZN5QFont15cacheStatisticsEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN5QFont15cacheStatisticsEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2106,10 +2095,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QFont &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK5QFont',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK5QFont',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -2134,10 +2122,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QFont &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK5QFont',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK5QFont', CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -2163,7 +2150,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#QFont
     """
     #  QFont::QFont()
-    self._noteCreation(QFont, lambda: Rituals.call('ritual_ZN5QFontC1Ev'))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1Ev'))
 
   @overload(str)
   @overload(str, int)
@@ -2199,9 +2187,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
     """
     #  QFont::QFont(const QString &family, int pointSize, int weight, bool
     #      italic)
-    self._noteCreation(QFont, lambda: Rituals.call(
-        'ritual_ZN5QFontC1ERK7QStringiib', family, pointSize, weight, italic,
-    ))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1ERK7QStringiib', family, pointSize,
+        weight, italic))
 
   @overload(QStringList)
   @overload(QStringList, int)
@@ -2240,10 +2228,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
     """
     #  QFont::QFont(const QStringList &families, int pointSize, int weight,
     #      bool italic)
-    self._noteCreation(QFont, lambda: Rituals.call(
-        'ritual_ZN5QFontC1ERK5QListI7QStringEiib',
-        self._valueOf(families), pointSize, weight, italic,
-    ))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1ERK5QListI7QStringEiib',
+        self._valueOf(families), pointSize, weight, italic))
 
   @overload(THIS, QPaintDevice)
   @overload(THIS, NoneType)
@@ -2265,10 +2252,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QFont::QFont(const QFont &font, const QPaintDevice *pd)
-    self._noteCreation(QFont, lambda: Rituals.call(
-        'ritual_ZN5QFontC1ERKS_PK12QPaintDevice',
-        self._valueOf(font), self._addressOf(pd, 'QPaintDevice'),
-    ))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1ERKS_PK12QPaintDevice',
+        self._valueOf(font), self._addressOf(pd, 'QPaintDevice')))
 
   @overload(THIS)
   def __init__(self, font: QFont) -> None:
@@ -2285,9 +2271,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  QFont::QFont(const QFont &font)
-    self._noteCreation(QFont, lambda: Rituals.call(
-        'ritual_ZN5QFontC1ERKS_', self._valueOf(font),
-    ))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1ERKS_', self._valueOf(font)))
 
   @overload(QFontPrivate)
   @overload(NoneType)
@@ -2306,9 +2291,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QFont::QFont(QFontPrivate *a0)
-    self._noteCreation(QFont, lambda: Rituals.call(
-        'ritual_ZN5QFontC1EP12QFontPrivate', self._addressOf(a0),
-    ))
+    self._noteCreation(QFont, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QFontC1EP12QFontPrivate', self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

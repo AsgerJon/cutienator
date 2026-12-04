@@ -804,9 +804,8 @@ class QGraphsThemeDirtyBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgraphsthemedirtybitfield.html
     """
     #  QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField()
-    self._noteCreation(QGraphsThemeDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN25QGraphsThemeDirtyBitFieldC1Ev',
-    ))
+    self._noteCreation(QGraphsThemeDirtyBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN25QGraphsThemeDirtyBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphsThemeDirtyBitField) -> None:
@@ -827,9 +826,9 @@ class QGraphsThemeDirtyBitField(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField(const
     #      QGraphsThemeDirtyBitField &other)
-    self._noteCreation(QGraphsThemeDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN25QGraphsThemeDirtyBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphsThemeDirtyBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN25QGraphsThemeDirtyBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -282,9 +282,8 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
       """
       #  QQuickMultiPointHandler::PointData::PointData()
       self._noteCreation(
-          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
-              'ritual_ZN23QQuickMultiPointHandler9PointDataC1Ev',
-          ))
+          QQuickMultiPointHandler.PointData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN23QQuickMultiPointHandler9PointDataC1Ev'))
 
     @overload(int, float)
     def __init__(self, id: int, angle: float) -> None:
@@ -308,9 +307,9 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
       #  QQuickMultiPointHandler::PointData::PointData(quint64 id, qreal
       #      angle)
       self._noteCreation(
-          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
-              'ritual_ZN23QQuickMultiPointHandler9PointDataC1Eyd', id, angle,
-          ))
+          QQuickMultiPointHandler.PointData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN23QQuickMultiPointHandler9PointDataC1Eyd',
+              id, angle))
 
     @overload(THIS)
     def __init__(self, other: QQuickMultiPointHandler.PointData) -> None:
@@ -333,10 +332,10 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
       #  QQuickMultiPointHandler::PointData::PointData(const
       #      QQuickMultiPointHandler::PointData &other)
       self._noteCreation(
-          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
+          QQuickMultiPointHandler.PointData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN23QQuickMultiPointHandler9PointDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,10 +413,9 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     """
     #  QString QQuickMultiPointHandler::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickMultiPointHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickMultiPointHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QList[PointData], QList[PointData])
@@ -447,11 +445,11 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     """
     #  qreal QQuickMultiPointHandler::averageAngleDelta(const
     #      QList<PointData> &old, const QList<PointData> &newAngles)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN23QQuickMultiPointHandler17averageAngleDeltaERK5QListINS_'
-        '9PointDataEES4_',
-        CuteMixin._valueOf(old), CuteMixin._valueOf(newAngles),
-    )
+        '9PointDataEES4_', CuteMixin._valueOf(old),
+        CuteMixin._valueOf(newAngles))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,10 +674,9 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     """
     #  QQuickMultiPointHandler::QQuickMultiPointHandler(QQuickItem *parent,
     #      int minimumPointCount, int maximumPointCount)
-    self._noteCreation(QQuickMultiPointHandler, lambda: Rituals.call(
-        'ritual_ZN23QQuickMultiPointHandlerC1EP10QQuickItemii',
-        self._addressOf(parent), minimumPointCount, maximumPointCount,
-    ))
+    self._noteCreation(QQuickMultiPointHandler, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickMultiPointHandlerC1EP10QQuickItemii',
+        self._addressOf(parent), minimumPointCount, maximumPointCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

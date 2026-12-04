@@ -132,9 +132,8 @@ class QFrustumCullingForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfrustumcullingforeign.html#QFrustumCullingForeign
     """
     #  QFrustumCullingForeign::QFrustumCullingForeign()
-    self._noteCreation(QFrustumCullingForeign, lambda: Rituals.call(
-        'ritual_ZN22QFrustumCullingForeignC1Ev',
-    ))
+    self._noteCreation(QFrustumCullingForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN22QFrustumCullingForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFrustumCullingForeign) -> None:
@@ -155,9 +154,9 @@ class QFrustumCullingForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFrustumCullingForeign::QFrustumCullingForeign(const
     #      QFrustumCullingForeign &other)
-    self._noteCreation(QFrustumCullingForeign, lambda: Rituals.call(
-        'ritual_ZN22QFrustumCullingForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFrustumCullingForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN22QFrustumCullingForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

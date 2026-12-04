@@ -310,9 +310,9 @@ class QSSGAssetImporterPluginInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgassetimporterplugininfo.html
     """
     #  QSSGAssetImporterPluginInfo::QSSGAssetImporterPluginInfo()
-    self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.call(
-        'ritual_ZN27QSSGAssetImporterPluginInfoC1Ev',
-    ))
+    self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport',
+        'ritual_ZN27QSSGAssetImporterPluginInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGAssetImporterPluginInfo) -> None:
@@ -333,10 +333,10 @@ class QSSGAssetImporterPluginInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAssetImporterPluginInfo::QSSGAssetImporterPluginInfo(const
     #      QSSGAssetImporterPluginInfo &other)
-    self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.call(
+    self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport',
         'ritual_ZN27QSSGAssetImporterPluginInfoC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

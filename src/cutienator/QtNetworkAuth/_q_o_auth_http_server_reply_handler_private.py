@@ -366,10 +366,11 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::QHttpRequest()
       self._noteCreation(
-          QOAuthHttpServerReplyHandlerPrivate.QHttpRequest, lambda: Rituals.call(
+          QOAuthHttpServerReplyHandlerPrivate.QHttpRequest,
+          lambda: Rituals.callFrom(
+              'QtNetworkAuth',
               'ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -396,11 +397,11 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
       #  QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::QHttpRequest(
       #      const QOAuthHttpServerReplyHandlerPrivate::QHttpRequest &other)
       self._noteCreation(
-          QOAuthHttpServerReplyHandlerPrivate.QHttpRequest, lambda: Rituals.call(
+          QOAuthHttpServerReplyHandlerPrivate.QHttpRequest,
+          lambda: Rituals.callFrom(
+              'QtNetworkAuth',
               'ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,11 +863,10 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
     #      QOAuthHttpServerReplyHandlerPrivate(QOAuthHttpServerReplyHandler
     #      *p)
     self._noteCreation(
-        QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.call(
+        QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
             'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1EP28QOAuthHttp'
-            'ServerReplyHandler',
-            self._addressOf(p),
-        ))
+            'ServerReplyHandler', self._addressOf(p)))
 
   @overload(THIS)
   def __init__(self, other: QOAuthHttpServerReplyHandlerPrivate) -> None:
@@ -890,10 +890,10 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
     #      QOAuthHttpServerReplyHandlerPrivate(const
     #      QOAuthHttpServerReplyHandlerPrivate &other)
     self._noteCreation(
-        QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.call(
+        QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
             'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

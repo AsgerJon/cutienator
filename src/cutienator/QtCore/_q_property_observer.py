@@ -168,9 +168,8 @@ class QPropertyObserver(QPropertyObserverBase):
     https://doc.qt.io/qt-6/qpropertyobserver.html#QPropertyObserver
     """
     #  QPropertyObserver::QPropertyObserver()
-    self._noteCreation(QPropertyObserver, lambda: Rituals.call(
-        'ritual_ZN17QPropertyObserverC1Ev',
-    ))
+    self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QPropertyObserverC1Ev'))
 
   @overload(QUntypedPropertyData)
   @overload(NoneType)
@@ -195,10 +194,9 @@ class QPropertyObserver(QPropertyObserverBase):
     """
     #  QPropertyObserver::QPropertyObserver(QUntypedPropertyData
     #      *aliasedPropertyPtr)
-    self._noteCreation(QPropertyObserver, lambda: Rituals.call(
-        'ritual_ZN17QPropertyObserverC1EP20QUntypedPropertyData',
-        self._addressOf(aliasedPropertyPtr),
-    ))
+    self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QPropertyObserverC1EP20QUntypedPropertyData',
+        self._addressOf(aliasedPropertyPtr)))
 
   @overload(int)
   def __init__(self, changeHandler: Optional[int]) -> None:
@@ -219,10 +217,10 @@ class QPropertyObserver(QPropertyObserverBase):
       it is. None is passed on as no address.
     """
     #  QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)
-    self._noteCreation(QPropertyObserver, lambda: Rituals.call(
+    self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QPropertyObserverC1EPFvPS_P20QUntypedPropertyDataE',
-        changeHandler,
-    ))
+        changeHandler))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

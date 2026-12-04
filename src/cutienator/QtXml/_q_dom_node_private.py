@@ -889,10 +889,9 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate *a0,
     #      QDomNodePrivate *parent)
-    self._noteCreation(QDomNodePrivate, lambda: Rituals.call(
-        'ritual_ZN15QDomNodePrivateC1EP19QDomDocumentPrivatePS_',
-        self._addressOf(a0), self._addressOf(parent),
-    ))
+    self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN15QDomNodePrivateC1EP19QDomDocumentPrivatePS_',
+        self._addressOf(a0), self._addressOf(parent)))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -916,9 +915,9 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QDomNodePrivate::QDomNodePrivate(QDomNodePrivate *n, bool deep)
-    self._noteCreation(QDomNodePrivate, lambda: Rituals.call(
-        'ritual_ZN15QDomNodePrivateC1EPS_b', self._addressOf(n), deep,
-    ))
+    self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN15QDomNodePrivateC1EPS_b', self._addressOf(n),
+        deep))
 
   @overload(THIS)
   def __init__(self, other: QDomNodePrivate) -> None:
@@ -937,9 +936,8 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDomNodePrivate::QDomNodePrivate(const QDomNodePrivate &other)
-    self._noteCreation(QDomNodePrivate, lambda: Rituals.call(
-        'ritual_ZN15QDomNodePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN15QDomNodePrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

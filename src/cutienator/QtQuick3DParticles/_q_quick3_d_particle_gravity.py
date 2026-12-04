@@ -134,10 +134,10 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
     """
     #  QString QQuick3DParticleGravity::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleGravity2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,10 +393,10 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleGravity::QQuick3DParticleGravity(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleGravity, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleGravity, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleGravityC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

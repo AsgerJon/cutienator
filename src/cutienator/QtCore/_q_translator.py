@@ -122,10 +122,9 @@ class QTranslator(QObject):
       The text Qt gave back.
     """
     #  QString QTranslator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QTranslator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QTranslator2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,10 +331,9 @@ class QTranslator(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTranslator::QTranslator(QObject *parent)
-    self._noteCreation(QTranslator, lambda: Rituals.call(
-        'ritual_ZN11QTranslatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTranslator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QTranslatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

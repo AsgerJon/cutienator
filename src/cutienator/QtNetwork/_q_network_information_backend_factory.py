@@ -128,10 +128,10 @@ class QNetworkInformationBackendFactory(QObject):
     """
     #  QString QNetworkInformationBackendFactory::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN33QNetworkInformationBackendFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,9 +302,8 @@ class QNetworkInformationBackendFactory(QObject):
     """
     #  QNetworkInformationBackendFactory::QNetworkInformationBackendFactory()
     self._noteCreation(
-        QNetworkInformationBackendFactory, lambda: Rituals.call(
-            'ritual_ZN33QNetworkInformationBackendFactoryC1Ev',
-        ))
+        QNetworkInformationBackendFactory, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN33QNetworkInformationBackendFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -398,9 +398,8 @@ class QFileDevicePrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qfiledeviceprivate.html#QFileDevicePrivate
     """
     #  QFileDevicePrivate::QFileDevicePrivate()
-    self._noteCreation(QFileDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN18QFileDevicePrivateC1Ev',
-    ))
+    self._noteCreation(QFileDevicePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QFileDevicePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

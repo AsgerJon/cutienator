@@ -244,9 +244,8 @@ class QWindowsLocalCodec(QTextCodec):
     https://doc.qt.io/qt-6/qwindowslocalcodec.html#QWindowsLocalCodec
     """
     #  QWindowsLocalCodec::QWindowsLocalCodec()
-    self._noteCreation(QWindowsLocalCodec, lambda: Rituals.call(
-        'ritual_ZN18QWindowsLocalCodecC1Ev',
-    ))
+    self._noteCreation(QWindowsLocalCodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QWindowsLocalCodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

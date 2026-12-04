@@ -230,10 +230,10 @@ class Lookup(CuteMixin, metaclass=MetaCute):
       QQmlPrivate::AOTLookupValidation::Lookup, which stays Python's own.
     """
     #  bool operator==(const Lookup &lhs, const Lookup &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationeqERKNS0_6LookupES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -260,10 +260,10 @@ class Lookup(CuteMixin, metaclass=MetaCute):
       QQmlPrivate::AOTLookupValidation::Lookup, which stays Python's own.
     """
     #  bool operator!=(const Lookup &lhs, const Lookup &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationneERKNS0_6LookupES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -289,9 +289,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-lookup.html#Lookup
     """
     #  QQmlPrivate::AOTLookupValidation::Lookup::Lookup()
-    self._noteCreation(Lookup, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev',
-    ))
+    self._noteCreation(Lookup, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Lookup) -> None:
@@ -313,10 +312,10 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTLookupValidation::Lookup::Lookup(const
     #      QQmlPrivate::AOTLookupValidation::Lookup &other)
-    self._noteCreation(Lookup, lambda: Rituals.call(
+    self._noteCreation(Lookup, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

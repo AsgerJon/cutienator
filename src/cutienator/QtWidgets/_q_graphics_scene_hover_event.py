@@ -431,9 +431,9 @@ class QGraphicsSceneHoverEvent(QGraphicsSceneEvent):
       QEvent.Type.NULL.
     """
     #  QGraphicsSceneHoverEvent::QGraphicsSceneHoverEvent(Type type)
-    self._noteCreation(QGraphicsSceneHoverEvent, lambda: Rituals.call(
-        'ritual_ZN24QGraphicsSceneHoverEventC1EN6QEvent4TypeE', type.value,
-    ))
+    self._noteCreation(QGraphicsSceneHoverEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QGraphicsSceneHoverEventC1EN6QEvent4TypeE',
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -228,10 +228,10 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
     """
     #  Qt3DRender::TextureDownloadRequest::TextureDownloadRequest(const
     #      Qt3DRender::TextureDownloadRequest &other)
-    self._noteCreation(TextureDownloadRequest, lambda: Rituals.call(
+    self._noteCreation(TextureDownloadRequest, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22TextureDownloadRequestC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

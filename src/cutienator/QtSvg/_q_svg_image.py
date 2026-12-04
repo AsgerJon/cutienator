@@ -348,11 +348,11 @@ class QSvgImage(QSvgNode):
     """
     #  QSvgImage::QSvgImage(QSvgNode *parent, const QImage &image, const
     #      QString &filename, const QRectF &bounds)
-    self._noteCreation(QSvgImage, lambda: Rituals.call(
+    self._noteCreation(QSvgImage, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN9QSvgImageC1EP8QSvgNodeRK6QImageRK7QStringRK6QRectF',
         self._addressOf(parent), self._valueOf(image), filename,
-        self._valueOf(bounds),
-    ))
+        self._valueOf(bounds)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

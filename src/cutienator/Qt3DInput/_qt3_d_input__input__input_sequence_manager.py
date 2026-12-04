@@ -97,9 +97,8 @@ class InputSequenceManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-input-inputsequencemanager.html
     """
     #  Qt3DInput::Input::InputSequenceManager::InputSequenceManager()
-    self._noteCreation(InputSequenceManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input20InputSequenceManagerC1Ev',
-    ))
+    self._noteCreation(InputSequenceManager, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input20InputSequenceManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

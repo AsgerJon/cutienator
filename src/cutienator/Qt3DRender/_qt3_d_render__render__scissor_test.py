@@ -156,9 +156,8 @@ class ScissorTest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-scissortest.html#ScissorTest
     """
     #  Qt3DRender::Render::ScissorTest::ScissorTest()
-    self._noteCreation(ScissorTest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11ScissorTestC1Ev',
-    ))
+    self._noteCreation(ScissorTest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11ScissorTestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ScissorTest) -> None:
@@ -180,10 +179,9 @@ class ScissorTest(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ScissorTest::ScissorTest(const
     #      Qt3DRender::Render::ScissorTest &other)
-    self._noteCreation(ScissorTest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11ScissorTestC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ScissorTest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11ScissorTestC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

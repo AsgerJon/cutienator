@@ -173,9 +173,9 @@ class QBlendedClipAnimatorPrivate(Qt3DAnimation.QAbstractClipAnimatorPrivate):
     """
     #  Qt3DAnimation::QBlendedClipAnimatorPrivate::
     #      QBlendedClipAnimatorPrivate()
-    self._noteCreation(QBlendedClipAnimatorPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation27QBlendedClipAnimatorPrivateC1Ev',
-    ))
+    self._noteCreation(QBlendedClipAnimatorPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation27QBlendedClipAnimatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,10 +155,9 @@ class QOpcUaNodeImpl(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaNodeImpl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QOpcUaNodeImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaNodeImpl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,9 +464,8 @@ class QOpcUaNodeImpl(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#QOpcUaNodeImpl
     """
     #  QOpcUaNodeImpl::QOpcUaNodeImpl()
-    self._noteCreation(QOpcUaNodeImpl, lambda: Rituals.call(
-        'ritual_ZN14QOpcUaNodeImplC1Ev',
-    ))
+    self._noteCreation(QOpcUaNodeImpl, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaNodeImplC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,10 +176,10 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSGRendererInterface::isApiRhiBased(GraphicsApi api)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QSGRendererInterface13isApiRhiBasedENS_11GraphicsApiE',
-        api.value,
-    )
+        api.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,9 +437,8 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgrendererinterface.html#QSGRendererInterface
     """
     #  QSGRendererInterface::QSGRendererInterface()
-    self._noteCreation(QSGRendererInterface, lambda: Rituals.call(
-        'ritual_ZN20QSGRendererInterfaceC1Ev',
-    ))
+    self._noteCreation(QSGRendererInterface, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QSGRendererInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

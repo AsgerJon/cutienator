@@ -291,9 +291,8 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       """
       #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet()
       self._noteCreation(
-          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
-              'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1Ev',
-          ))
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1Ev'))
 
     @overload(str, WAIT['QCss.StyleSheet'])
     def __init__(self, _url: str, _sheet: QCss.StyleSheet) -> None:
@@ -319,11 +318,10 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const
       #      QString &_url, const QCss::StyleSheet &_sheet)
       self._noteCreation(
-          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1ERK7QStringR'
-              'KN4QCss10StyleSheetE',
-              _url, self._valueOf(_sheet),
-          ))
+              'KN4QCss10StyleSheetE', _url, self._valueOf(_sheet)))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlParser.ExternalStyleSheet) -> None:
@@ -346,10 +344,10 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const
       #      QTextHtmlParser::ExternalStyleSheet &other)
       self._noteCreation(
-          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,10 +401,10 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QTextHtmlParser::lookupElement(QAnyStringView element)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QTextHtmlParser13lookupElementE14QAnyStringView',
-        element,
-    )
+        element)
 
   @staticmethod
   @overload(str)
@@ -429,9 +427,9 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QTextHtmlParser::parseEntity(QStringView entity)
-    return Rituals.call(
-        'ritual_ZN15QTextHtmlParser11parseEntityE11QStringView', entity,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextHtmlParser11parseEntityE11QStringView',
+        entity)
 
   @overload()
   def parseEntity(self) -> str:
@@ -1142,9 +1140,8 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtexthtmlparser.html#QTextHtmlParser
     """
     #  QTextHtmlParser::QTextHtmlParser()
-    self._noteCreation(QTextHtmlParser, lambda: Rituals.call(
-        'ritual_ZN15QTextHtmlParserC1Ev',
-    ))
+    self._noteCreation(QTextHtmlParser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextHtmlParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextHtmlParser) -> None:
@@ -1163,9 +1160,8 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextHtmlParser::QTextHtmlParser(const QTextHtmlParser &other)
-    self._noteCreation(QTextHtmlParser, lambda: Rituals.call(
-        'ritual_ZN15QTextHtmlParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextHtmlParser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextHtmlParserC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

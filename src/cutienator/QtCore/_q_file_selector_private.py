@@ -83,7 +83,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qfileselectorprivate.html#updateSelectors
     """
     #  void QFileSelectorPrivate::updateSelectors()
-    Rituals.call('ritual_ZN20QFileSelectorPrivate15updateSelectorsEv')
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFileSelectorPrivate15updateSelectorsEv')
 
   @staticmethod
   def platformSelectors() -> QStringList:
@@ -100,9 +101,8 @@ class QFileSelectorPrivate(QObjectPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFileSelectorPrivate::platformSelectors()
-    address = Rituals.call(
-        'ritual_ZN20QFileSelectorPrivate17platformSelectorsEv',
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFileSelectorPrivate17platformSelectorsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -124,10 +124,10 @@ class QFileSelectorPrivate(QObjectPrivate):
       an element does not fit.
     """
     #  void QFileSelectorPrivate::addStatics(const QStringList &a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QFileSelectorPrivate10addStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(statics),
-    )
+        CuteMixin._valueOf(statics))
 
   @staticmethod
   @overload(QStringList)
@@ -148,10 +148,10 @@ class QFileSelectorPrivate(QObjectPrivate):
       an element does not fit.
     """
     #  qsizetype QFileSelectorPrivate::removeStatics(const QStringList &a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QFileSelectorPrivate13removeStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(statics),
-    )
+        CuteMixin._valueOf(statics))
 
   @staticmethod
   @overload(str, str, QStringList, QChar)
@@ -195,12 +195,11 @@ class QFileSelectorPrivate(QObjectPrivate):
     #  QString QFileSelectorPrivate::selectionHelper(const QString &path,
     #      const QString &fileName, const QStringList &selectors, QChar
     #      indicator)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QFileSelectorPrivate15selectionHelperERK7QStringS2_RK5Q'
-        'ListIS0_E5QChar',
-        path, fileName, CuteMixin._valueOf(selectors),
-        CuteMixin._valueOf(indicator),
-    )
+        'ListIS0_E5QChar', path, fileName, CuteMixin._valueOf(selectors),
+        CuteMixin._valueOf(indicator))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +311,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qfileselectorprivate.html#QFileSelectorPrivate
     """
     #  QFileSelectorPrivate::QFileSelectorPrivate()
-    self._noteCreation(QFileSelectorPrivate, lambda: Rituals.call(
-        'ritual_ZN20QFileSelectorPrivateC1Ev',
-    ))
+    self._noteCreation(QFileSelectorPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFileSelectorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

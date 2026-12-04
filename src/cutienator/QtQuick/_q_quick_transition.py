@@ -141,10 +141,9 @@ class QQuickTransition(QObject):
       The text Qt gave back.
     """
     #  QString QQuickTransition::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickTransition2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,10 +380,9 @@ class QQuickTransition(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTransition::QQuickTransition(QObject *parent)
-    self._noteCreation(QQuickTransition, lambda: Rituals.call(
-        'ritual_ZN16QQuickTransitionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTransition, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickTransitionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,10 +142,10 @@ class ElementPass(QQmlSA.GenericPass):
       object.
     """
     #  QQmlSA::ElementPass::ElementPass(PassManager *manager)
-    self._noteCreation(ElementPass, lambda: Rituals.call(
+    self._noteCreation(ElementPass, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA11ElementPassC1EPNS_11PassManagerE',
-        self._addressOf(manager),
-    ))
+        self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

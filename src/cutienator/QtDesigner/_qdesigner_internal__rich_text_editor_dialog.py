@@ -166,10 +166,10 @@ class RichTextEditorDialog(QDialog):
     """
     #  QString qdesigner_internal::RichTextEditorDialog::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20RichTextEditorDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,11 +512,11 @@ class RichTextEditorDialog(QDialog):
     """
     #  qdesigner_internal::RichTextEditorDialog::RichTextEditorDialog(
     #      QDesignerFormEditorInterface *core, QWidget *parent)
-    self._noteCreation(RichTextEditorDialog, lambda: Rituals.call(
+    self._noteCreation(RichTextEditorDialog, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20RichTextEditorDialogC1EP28QDesigner'
-        'FormEditorInterfaceP7QWidget',
-        self._addressOf(core), self._addressOf(parent),
-    ))
+        'FormEditorInterfaceP7QWidget', self._addressOf(core),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

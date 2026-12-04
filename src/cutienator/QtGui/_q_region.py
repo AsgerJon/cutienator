@@ -221,9 +221,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qregion-qregiondata.html#QRegionData
       """
       #  QRegion::QRegionData::QRegionData()
-      self._noteCreation(QRegion.QRegionData, lambda: Rituals.call(
-          'ritual_ZN7QRegion11QRegionDataC1Ev',
-      ))
+      self._noteCreation(QRegion.QRegionData, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN7QRegion11QRegionDataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,10 +265,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QRegion::cleanUp(QRegionData *x)
-    Rituals.call(
-        'ritual_ZN7QRegion7cleanUpEPNS_11QRegionDataE',
-        CuteMixin._addressOf(x),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegion7cleanUpEPNS_11QRegionDataE',
+        CuteMixin._addressOf(x))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1241,10 +1239,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QRegion &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK7QRegion',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK7QRegion',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     return QDataStream._cuteAt(address)
 
   @overload.fallback
@@ -1269,9 +1266,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qregion.html#QRegion
     """
     #  QRegion::QRegion()
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1Ev',
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1Ev'))
 
   @overload(int, int, int, int)
   @overload(int, int, int, int, RegionType)
@@ -1309,9 +1305,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       RegionType.Rectangle.
     """
     #  QRegion::QRegion(int x, int y, int w, int h, RegionType t)
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1EiiiiNS_10RegionTypeE', x, y, w, h, t.value,
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1EiiiiNS_10RegionTypeE', x, y, w, h,
+        t.value))
 
   @overload(QRect)
   @overload(QRect, RegionType)
@@ -1333,10 +1329,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       RegionType.Rectangle.
     """
     #  QRegion::QRegion(const QRect &r, RegionType t)
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1ERK5QRectNS_10RegionTypeE',
-        self._valueOf(r), t.value,
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1ERK5QRectNS_10RegionTypeE',
+        self._valueOf(r), t.value))
 
   @overload(QPolygon)
   @overload(QPolygon, Qt.FillRule)
@@ -1363,10 +1358,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       Qt.FillRule.OddEvenFill.
     """
     #  QRegion::QRegion(const QPolygon &pa, Qt::FillRule fillRule)
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1ERK8QPolygonN2Qt8FillRuleE',
-        self._valueOf(pa), fillRule.value,
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1ERK8QPolygonN2Qt8FillRuleE',
+        self._valueOf(pa), fillRule.value))
 
   @overload(THIS)
   def __init__(self, region: QRegion) -> None:
@@ -1384,9 +1378,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRegion::QRegion(const QRegion &region)
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1ERKS_', self._valueOf(region),
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1ERKS_', self._valueOf(region)))
 
   @overload(QBitmap)
   def __init__(self, bitmap: QBitmap) -> None:
@@ -1404,9 +1397,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRegion::QRegion(const QBitmap &bitmap)
-    self._noteCreation(QRegion, lambda: Rituals.call(
-        'ritual_ZN7QRegionC1ERK7QBitmap', self._valueOf(bitmap),
-    ))
+    self._noteCreation(QRegion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QRegionC1ERK7QBitmap', self._valueOf(bitmap)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

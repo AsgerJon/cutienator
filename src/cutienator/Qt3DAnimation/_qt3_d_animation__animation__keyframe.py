@@ -301,9 +301,8 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-keyframe.html#Keyframe
     """
     #  Qt3DAnimation::Animation::Keyframe::Keyframe()
-    self._noteCreation(Keyframe, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev',
-    ))
+    self._noteCreation(Keyframe, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Keyframe) -> None:
@@ -325,10 +324,10 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::Keyframe::Keyframe(const
     #      Qt3DAnimation::Animation::Keyframe &other)
-    self._noteCreation(Keyframe, lambda: Rituals.call(
+    self._noteCreation(Keyframe, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

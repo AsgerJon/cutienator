@@ -138,9 +138,9 @@ class QGenericReturnArgument(QGenericArgument):
     """
     #  QGenericReturnArgument::QGenericReturnArgument(const
     #      QGenericReturnArgument &other)
-    self._noteCreation(QGenericReturnArgument, lambda: Rituals.call(
-        'ritual_ZN22QGenericReturnArgumentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGenericReturnArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QGenericReturnArgumentC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(str)
@@ -177,10 +177,9 @@ class QGenericReturnArgument(QGenericArgument):
     #  QGenericReturnArgument::QGenericReturnArgument(const char *aName, void
     #      *aData)
     aData = self._memoryOf(aData, None, True)
-    self._noteCreation(QGenericReturnArgument, lambda: Rituals.call(
-        'ritual_ZN22QGenericReturnArgumentC1EPKcPv',
-        self._bytesOf(aName), aData[0],
-    ))
+    self._noteCreation(QGenericReturnArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QGenericReturnArgumentC1EPKcPv',
+        self._bytesOf(aName), aData[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

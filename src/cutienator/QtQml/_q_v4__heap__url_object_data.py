@@ -125,9 +125,8 @@ class UrlObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-urlobjectdata.html#UrlObjectData
     """
     #  QV4::Heap::UrlObjectData::UrlObjectData()
-    self._noteCreation(UrlObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap13UrlObjectDataC1Ev',
-    ))
+    self._noteCreation(UrlObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap13UrlObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: UrlObjectData) -> None:
@@ -148,10 +147,9 @@ class UrlObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::UrlObjectData::UrlObjectData(const QV4::Heap::UrlObjectData
     #      &other)
-    self._noteCreation(UrlObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap13UrlObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::UrlObjectData'),
-    ))
+    self._noteCreation(UrlObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap13UrlObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::UrlObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

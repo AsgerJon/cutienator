@@ -167,9 +167,9 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingservice.html
     """
     #  Qt3DRender::RayCasting::QRayCastingService::QRayCastingService()
-    self._noteCreation(QRayCastingService, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1Ev',
-    ))
+    self._noteCreation(QRayCastingService, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1Ev'))
 
   @overload(WAIT['Qt3DRender.RayCasting.QRayCastingServicePrivate'])
   def __init__(
@@ -193,11 +193,10 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     """
     #  Qt3DRender::RayCasting::QRayCastingService::QRayCastingService(
     #      QRayCastingServicePrivate &dd)
-    self._noteCreation(QRayCastingService, lambda: Rituals.call(
+    self._noteCreation(QRayCastingService, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1ERNS0_25QRa'
-        'yCastingServicePrivateE',
-        self._addressOf(dd),
-    ))
+        'yCastingServicePrivateE', self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

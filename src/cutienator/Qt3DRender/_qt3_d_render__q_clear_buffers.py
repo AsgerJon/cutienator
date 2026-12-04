@@ -152,10 +152,9 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QClearBuffers::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender13QClearBuffers2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QClearBuffers2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,10 +445,10 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QClearBuffers::QClearBuffers(Qt3DCore::QNode *parent)
-    self._noteCreation(QClearBuffers, lambda: Rituals.call(
+    self._noteCreation(QClearBuffers, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender13QClearBuffersC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QClearBuffersPrivate'])
   @overload(WAIT['Qt3DRender.QClearBuffersPrivate'], Qt3DCore.QNode)
@@ -480,11 +479,10 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QClearBuffers::QClearBuffers(QClearBuffersPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QClearBuffers, lambda: Rituals.call(
+    self._noteCreation(QClearBuffers, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender13QClearBuffersC1ERNS_20QClearBuffersPrivateE'
-        'PN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PN8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

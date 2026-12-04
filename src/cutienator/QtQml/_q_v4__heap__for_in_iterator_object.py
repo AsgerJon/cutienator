@@ -100,11 +100,11 @@ class ForInIteratorObject(QV4.Heap.Object, QV4.Heap.ForInIteratorObjectData):
     """
     #  void QV4::Heap::ForInIteratorObject::markObjects(Heap::Base *that,
     #      MarkStack *markStack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap19ForInIteratorObject11markObjectsEPNS0_4BaseEPN'
-        'S_9MarkStackE',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
-    )
+        'S_9MarkStackE', CuteMixin._addressOf(that),
+        CuteMixin._addressOf(markStack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

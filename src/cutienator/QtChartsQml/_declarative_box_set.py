@@ -145,10 +145,9 @@ class DeclarativeBoxSet(QBoxSet):
       The text Qt gave back.
     """
     #  QString DeclarativeBoxSet::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17DeclarativeBoxSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN17DeclarativeBoxSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,10 +378,9 @@ class DeclarativeBoxSet(QBoxSet):
     """
     #  DeclarativeBoxSet::DeclarativeBoxSet(const QString label, QObject
     #      *parent)
-    self._noteCreation(DeclarativeBoxSet, lambda: Rituals.call(
-        'ritual_ZN17DeclarativeBoxSetC1E7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeBoxSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN17DeclarativeBoxSetC1E7QStringP7QObject',
+        label, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

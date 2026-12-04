@@ -154,10 +154,9 @@ class QPlatformSystemTrayIcon(QObject):
     """
     #  QString QPlatformSystemTrayIcon::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QPlatformSystemTrayIcon2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPlatformSystemTrayIcon2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,9 +369,8 @@ class QPlatformSystemTrayIcon(QObject):
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html
     """
     #  QPlatformSystemTrayIcon::QPlatformSystemTrayIcon()
-    self._noteCreation(QPlatformSystemTrayIcon, lambda: Rituals.call(
-        'ritual_ZN23QPlatformSystemTrayIconC1Ev',
-    ))
+    self._noteCreation(QPlatformSystemTrayIcon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPlatformSystemTrayIconC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -158,9 +158,8 @@ class LessHostAddress(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/lesshostaddress.html#LessHostAddress
     """
     #  LessHostAddress::LessHostAddress()
-    self._noteCreation(LessHostAddress, lambda: Rituals.call(
-        'ritual_ZN15LessHostAddressC1Ev',
-    ))
+    self._noteCreation(LessHostAddress, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN15LessHostAddressC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: LessHostAddress) -> None:
@@ -179,9 +178,9 @@ class LessHostAddress(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  LessHostAddress::LessHostAddress(const LessHostAddress &other)
-    self._noteCreation(LessHostAddress, lambda: Rituals.call(
-        'ritual_ZN15LessHostAddressC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(LessHostAddress, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN15LessHostAddressC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

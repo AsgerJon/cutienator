@@ -77,7 +77,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGenericPluginFactory::keys()
-    address = Rituals.call('ritual_ZN21QGenericPluginFactory4keysEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QGenericPluginFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -107,10 +108,9 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QGenericPluginFactory::create(const QString &a0, const
     #      QString &a1)
-    address = Rituals.call(
-        'ritual_ZN21QGenericPluginFactory6createERK7QStringS2_',
-        key, specification,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QGenericPluginFactory6createERK7QStringS2_',
+        key, specification)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -178,9 +178,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgenericpluginfactory.html#QGenericPluginFactory
     """
     #  QGenericPluginFactory::QGenericPluginFactory()
-    self._noteCreation(QGenericPluginFactory, lambda: Rituals.call(
-        'ritual_ZN21QGenericPluginFactoryC1Ev',
-    ))
+    self._noteCreation(QGenericPluginFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QGenericPluginFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGenericPluginFactory) -> None:
@@ -201,9 +200,9 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QGenericPluginFactory::QGenericPluginFactory(const
     #      QGenericPluginFactory &other)
-    self._noteCreation(QGenericPluginFactory, lambda: Rituals.call(
-        'ritual_ZN21QGenericPluginFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGenericPluginFactory, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QGenericPluginFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

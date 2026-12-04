@@ -151,10 +151,9 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QSortPolicy::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender11QSortPolicy2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QSortPolicy2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +328,10 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QSortPolicy::QSortPolicy(Qt3DCore::QNode *parent)
-    self._noteCreation(QSortPolicy, lambda: Rituals.call(
+    self._noteCreation(QSortPolicy, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QSortPolicyC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QSortPolicyPrivate'])
   @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], Qt3DCore.QNode)
@@ -363,11 +362,10 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSortPolicy, lambda: Rituals.call(
+    self._noteCreation(QSortPolicy, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

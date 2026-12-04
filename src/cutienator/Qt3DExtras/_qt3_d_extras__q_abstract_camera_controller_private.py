@@ -1388,9 +1388,9 @@ class QAbstractCameraControllerPrivate(Qt3DCore.QEntityPrivate):
     #  Qt3DExtras::QAbstractCameraControllerPrivate::
     #      QAbstractCameraControllerPrivate()
     self._noteCreation(
-        QAbstractCameraControllerPrivate, lambda: Rituals.call(
-            'ritual_ZN10Qt3DExtras32QAbstractCameraControllerPrivateC1Ev',
-        ))
+        QAbstractCameraControllerPrivate, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras32QAbstractCameraControllerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

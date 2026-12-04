@@ -160,10 +160,9 @@ class QFrame(QWidget):
       The text Qt gave back.
     """
     #  QString QFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QFrame2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,10 +479,10 @@ class QFrame(QWidget):
       Qt.WindowFlags().
     """
     #  QFrame::QFrame(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QFrame, lambda: Rituals.call(
+    self._noteCreation(QFrame, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QFrameC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   @overload(QFramePrivate)
   @overload(QFramePrivate, QWidget)
@@ -518,11 +517,10 @@ class QFrame(QWidget):
       Qt.WindowFlags().
     """
     #  QFrame::QFrame(QFramePrivate &dd, QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QFrame, lambda: Rituals.call(
+    self._noteCreation(QFrame, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QFrameC1ER13QFramePrivateP7QWidget6QFlagsIN2Qt10WindowTy'
-        'peEE',
-        self._addressOf(dd), self._addressOf(parent), f.value,
-    ))
+        'peEE', self._addressOf(dd), self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

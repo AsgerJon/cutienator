@@ -120,10 +120,9 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(QHashDummyValue a0, QHashDummyValue a1)
-    return Rituals.call(
-        'ritual_Zeq15QHashDummyValueS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zeq15QHashDummyValueS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -149,10 +148,9 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(QHashDummyValue a0, QHashDummyValue a1)
-    return Rituals.call(
-        'ritual_Zne15QHashDummyValueS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zne15QHashDummyValueS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -177,9 +175,8 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhashdummyvalue.html#QHashDummyValue
     """
     #  QHashDummyValue::QHashDummyValue()
-    self._noteCreation(QHashDummyValue, lambda: Rituals.call(
-        'ritual_ZN15QHashDummyValueC1Ev',
-    ))
+    self._noteCreation(QHashDummyValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QHashDummyValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHashDummyValue) -> None:
@@ -198,9 +195,8 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHashDummyValue::QHashDummyValue(const QHashDummyValue &other)
-    self._noteCreation(QHashDummyValue, lambda: Rituals.call(
-        'ritual_ZN15QHashDummyValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHashDummyValue, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QHashDummyValueC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

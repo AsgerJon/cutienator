@@ -37,9 +37,9 @@ class TestOccultUgly(BaseTest):
   What to know before adding a test
   ---------------------------------
 
-  - Most tests replace 'Rituals.call' and 'Rituals.callFrom' for their
-    own length, and use made-up addresses ('_address'), so each sees
-    the ritual an 'Ugly' would run, and nothing is run.
+  - Most tests replace 'Rituals.callFrom' for their own length, and use
+    made-up addresses ('_address'), so each sees the ritual an 'Ugly'
+    would run, and the part it is run from, and nothing is run.
   - One test watches a real QObject made and removed by the rituals of
     QtCore, so it needs the target file of QtCore built, as every test
     of a cute class does.
@@ -60,12 +60,11 @@ class TestOccultUgly(BaseTest):
     return _FAKE + 16 * cls.__count__
 
   def _calls(self) -> Any:
-    """Replaces 'Rituals.call' and 'Rituals.callFrom' for the test, and
-    gives both stand-ins."""
-    call = mock.patch.object(Rituals, 'call').start()
+    """Replaces 'Rituals.callFrom' for the test, and gives the
+    stand-in."""
     callFrom = mock.patch.object(Rituals, 'callFrom').start()
     self.addCleanup(mock.patch.stopall)
-    return call, callFrom
+    return callFrom
 
   def _ugly(self) -> Ugly:
     """An 'Ugly' of a made-up address."""
@@ -189,16 +188,18 @@ class TestOccultUgly(BaseTest):
       self._ugly().setPartName(7)
     with self.assertRaises(RuntimeError) as caught:
       ugly.setPartName('QtCharts')
-    self.assertIn("the part 'QtGraphs'", str(caught.exception))
+    self.assertIn("given after 'QtGraphs'", str(caught.exception))
 
-  def test_the_part_comes_before_the_delete_ritual(self) -> None:
-    """A part set after the delete ritual is refused, saying so."""
+  def test_the_part_is_set_once(self) -> None:
+    """A second part is refused, saying so."""
     self._calls()
     ugly = self._ugly()
+    ugly.setPartName('QtCore')
     ugly.setDeleteRitual('ritual_drop')
     with self.assertRaises(RuntimeError) as caught:
       ugly.setPartName('QtGraphs')
-    self.assertIn('the delete ritual', str(caught.exception))
+    self.assertIn("is set once: 'QtGraphs' was given after 'QtCore'",
+                  str(caught.exception))
 
   def test_the_cute_side(self) -> None:
     """The cute side is kept without keeping it alive; once it is gone,
@@ -227,40 +228,29 @@ class TestOccultUgly(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_an_object_owned_is_removed_when_collected(self) -> None:
-    """An object Python owns is removed by its delete ritual once its
-    'Ugly' is collected, and not before."""
-    call, callFrom = self._calls()
-    ugly = self._ugly()
-    address = ugly.getAddress()
-    self.assertIs(ugly.isOwned(), False)
-    self.assertIsNone(ugly.getDeleteRitual())
-    ugly.setDeleteRitual('ritual_ZN6QCutieD1Ev')
-    self.assertIs(ugly.isOwned(), True)
-    self.assertEqual(ugly.getDeleteRitual(), 'ritual_ZN6QCutieD1Ev')
-    call.assert_not_called()
-    del ugly
-    gc.collect()
-    call.assert_called_once_with('ritual_ZN6QCutieD1Ev', address)
-    callFrom.assert_not_called()
-
-  def test_an_object_of_a_part_is_removed_from_it(self) -> None:
-    """An object of a part set is removed by the ritual of that part."""
-    call, callFrom = self._calls()
+    """An object Python owns is removed by its delete ritual, run from
+    its part, once its 'Ugly' is collected, and not before."""
+    callFrom = self._calls()
     ugly = self._ugly()
     address = ugly.getAddress()
     ugly.setPartName('QtGraphs')
+    self.assertIs(ugly.isOwned(), False)
+    self.assertIsNone(ugly.getDeleteRitual())
     ugly.setDeleteRitual('ritual_drop_QBarSeries')
+    self.assertIs(ugly.isOwned(), True)
+    self.assertEqual(ugly.getDeleteRitual(), 'ritual_drop_QBarSeries')
+    callFrom.assert_not_called()
     del ugly
     gc.collect()
     callFrom.assert_called_once_with(
         'QtGraphs', 'ritual_drop_QBarSeries', address)
-    call.assert_not_called()
 
   def test_an_object_disowned_is_not_removed(self) -> None:
     """An object disowned is left to Qt; disowning one never owned is
     nothing."""
-    call, _ = self._calls()
+    call = self._calls()
     ugly = self._ugly()
+    ugly.setPartName('QtCore')
     ugly.disown()
     ugly.setDeleteRitual('ritual_ZN6QCutieD1Ev')
     ugly.disown()
@@ -270,14 +260,18 @@ class TestOccultUgly(BaseTest):
     call.assert_not_called()
 
   def test_the_delete_ritual_refused(self) -> None:
-    """A delete ritual that is no 'str', one with no address, and a
-    second one, are refused."""
+    """A delete ritual that is no 'str', one with no address or no part,
+    and a second one, are refused."""
     self._calls()
     with self.assertRaises(TypeException):
       self._ugly().setDeleteRitual(None)
     with self.assertRaises(MissingVariable):
       Ugly().setDeleteRitual('ritual_drop')
+    with self.assertRaises(MissingVariable) as caught:
+      self._ugly().setDeleteRitual('ritual_drop')
+    self.assertIn('__part_name__', str(caught.exception))
     ugly = self._ugly()
+    ugly.setPartName('QtCore')
     ugly.setDeleteRitual('ritual_drop')
     ugly.disown()
     with self.assertRaises(RuntimeError) as caught:
@@ -291,7 +285,7 @@ class TestOccultUgly(BaseTest):
   def test_an_object_not_watched_is_never_gone(self) -> None:
     """An object not watched is never said to be gone, and Qt is not
     asked."""
-    call, _ = self._calls()
+    call = self._calls()
     ugly = self._ugly()
     self.assertIs(ugly.isWatched(), False)
     self.assertIs(ugly.isGone(), False)
@@ -301,13 +295,14 @@ class TestOccultUgly(BaseTest):
     """Qt is asked to watch the object, once; whether it is gone is
     asked of the watcher; the watcher is removed when the 'Ugly' is
     collected."""
-    call, _ = self._calls()
+    call = self._calls()
     watcher = self._address()
     call.return_value = watcher
     ugly = self._ugly()
     address = ugly.getAddress()
     ugly.watch()
-    call.assert_called_once_with(Ugly.__watch_make_ritual__, address)
+    call.assert_called_once_with(
+        'QtCore', Ugly.__watch_make_ritual__, address)
     self.assertIs(ugly.isWatched(), True)
     call.return_value = False
     with self.assertRaises(RuntimeError) as caught:
@@ -315,16 +310,18 @@ class TestOccultUgly(BaseTest):
     self.assertIn('already watches', str(caught.exception))
     call.reset_mock()
     self.assertIs(ugly.isGone(), False)
-    call.assert_called_once_with(Ugly.__watch_ask_ritual__, watcher)
+    call.assert_called_once_with(
+        'QtCore', Ugly.__watch_ask_ritual__, watcher)
     call.reset_mock()
     del ugly
     gc.collect()
-    call.assert_called_once_with(Ugly.__watch_drop_ritual__, watcher)
+    call.assert_called_once_with(
+        'QtCore', Ugly.__watch_drop_ritual__, watcher)
 
   def test_an_object_qt_removed(self) -> None:
     """Once Qt has removed it, its address is refused, and so is a
     lookup by it."""
-    call, _ = self._calls()
+    call = self._calls()
     call.return_value = self._address()
     ugly = self._ugly()
     address = ugly.getAddress()
@@ -341,10 +338,10 @@ class TestOccultUgly(BaseTest):
     """Handed to Qt, a watched object keeps its cute side alive until Qt
     removes it, and a second keeping does nothing; one not watched is
     not kept."""
-    call, _ = self._calls()
+    call = self._calls()
     answers = {Ugly.__watch_make_ritual__: self._address(),
                Ugly.__watch_ask_ritual__: False}
-    call.side_effect = lambda name, *args: answers.get(name)
+    call.side_effect = lambda partName, name, *args: answers.get(name)
     with mock.patch.object(Ugly, '__kept_uglies__', dict()) as kept:
       plain, side = self._ugly(), _CuteSide()
       plain.setCuteSide(side)
@@ -371,28 +368,29 @@ class TestOccultUgly(BaseTest):
 
   def test_whether_an_object_has_a_parent(self) -> None:
     """Qt is asked for the parent of the object at its address."""
-    call, _ = self._calls()
+    call = self._calls()
     ugly = self._ugly()
     call.return_value = 0
     self.assertIs(ugly.hasParent(), False)
-    call.assert_called_with(Ugly.__parent_ritual__, ugly.getAddress())
+    call.assert_called_with(
+        'QtCore', Ugly.__parent_ritual__, ugly.getAddress())
     call.return_value = self._address()
     self.assertIs(ugly.hasParent(), True)
 
   def test_letting_go_of_an_object_python_alone_held(self) -> None:
     """Python's letting go removes the object by 'deleteLater', unless
     Python ends, Qt removed it already, or it has a parent."""
-    call, _ = self._calls()
+    call = self._calls()
     answers = {Ugly.__watch_make_ritual__: self._address(),
                Ugly.__watch_ask_ritual__: False,
                Ugly.__parent_ritual__: 0}
-    call.side_effect = lambda name, *args: answers.get(name)
+    call.side_effect = lambda partName, name, *args: answers.get(name)
     ugly = self._ugly()
     ugly.watch()
     address = ugly.getAddress()
 
     def removed() -> bool:
-      return any(one.args[0] == Ugly.__remove_ritual__
+      return any(one.args[1] == Ugly.__remove_ritual__
                  for one in call.call_args_list)
 
     with mock.patch.object(sys, 'is_finalizing', return_value=True):
@@ -403,7 +401,7 @@ class TestOccultUgly(BaseTest):
     self.assertIs(removed(), False)
     answers[Ugly.__parent_ritual__] = 0
     ugly.letGo()
-    call.assert_called_with(Ugly.__remove_ritual__, address)
+    call.assert_called_with('QtCore', Ugly.__remove_ritual__, address)
     call.reset_mock()
     answers[Ugly.__watch_ask_ritual__] = True
     ugly.letGo()
@@ -420,15 +418,16 @@ class TestOccultUgly(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_calling_a_ritual_on_the_object(self) -> None:
-    """A ritual is run on the address, with what is handed after it, in
-    the part set, or found by its name."""
-    call, callFrom = self._calls()
-    call.return_value = 'from call'
+    """A ritual is run on the address, with what is handed after it,
+    from the part set; with no part set, no ritual is run."""
+    callFrom = self._calls()
     callFrom.return_value = 'from callFrom'
     ugly = self._ugly()
     address = ugly.getAddress()
-    self.assertEqual(ugly.call('ritual_size', 3), 'from call')
-    call.assert_called_once_with('ritual_size', address, 3)
+    with self.assertRaises(MissingVariable) as caught:
+      ugly.call('ritual_size', 3)
+    self.assertIn('__part_name__', str(caught.exception))
+    callFrom.assert_not_called()
     ugly.setPartName('QtGraphs')
     self.assertEqual(ugly.call('ritual_size', 4), 'from callFrom')
     callFrom.assert_called_once_with('QtGraphs', 'ritual_size', address, 4)
@@ -436,13 +435,13 @@ class TestOccultUgly(BaseTest):
   def test_a_real_qobject_watched_and_removed(self) -> None:
     """A QObject made by its ritual, watched, then removed by its
     destructor: the 'Ugly' sees it is gone."""
-    address = Rituals.call('ritual_ZN7QObjectC1EPS_', None)
+    address = Rituals.callFrom('QtCore', 'ritual_ZN7QObjectC1EPS_', None)
     ugly = Ugly()
     ugly.setAddress(address)
     ugly.watch()
     self.assertIs(ugly.isGone(), False)
     self.assertEqual(ugly.getAddress(), address)
-    Rituals.call('ritual_ZN7QObjectD1Ev', address)
+    Rituals.callFrom('QtCore', 'ritual_ZN7QObjectD1Ev', address)
     self.assertIs(ugly.isGone(), True)
     with self.assertRaises(RuntimeError):
       ugly.getAddress()

@@ -348,10 +348,11 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
       #  Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
       #      JobRunStats()
       self._noteCreation(
-          QSystemInformationServicePrivate.JobRunStats, lambda: Rituals.call(
+          QSystemInformationServicePrivate.JobRunStats,
+          lambda: Rituals.callFrom(
+              'Qt3DCore',
               'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
-              'StatsC1Ev',
-          ))
+              'StatsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -379,11 +380,11 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
       #      JobRunStats(const
       #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats &other)
       self._noteCreation(
-          QSystemInformationServicePrivate.JobRunStats, lambda: Rituals.call(
+          QSystemInformationServicePrivate.JobRunStats,
+          lambda: Rituals.callFrom(
+              'Qt3DCore',
               'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
-              'StatsC1ERKS1_',
-              self._valueOf(other),
-          ))
+              'StatsC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,11 +441,10 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     #  QSystemInformationServicePrivate
     #      *Qt3DCore::QSystemInformationServicePrivate::get(
     #      QSystemInformationService *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate3getEPNS_25QSy'
-        'stemInformationServiceE',
-        CuteMixin._addressOf(q),
-    )
+        'stemInformationServiceE', CuteMixin._addressOf(q))
     return QSystemInformationServicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,11 +738,11 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     #      QSystemInformationServicePrivate(QAspectEngine *aspectEngine,
     #      const QString &description)
     self._noteCreation(
-        QSystemInformationServicePrivate, lambda: Rituals.call(
+        QSystemInformationServicePrivate, lambda: Rituals.callFrom(
+            'Qt3DCore',
             'ritual_ZN8Qt3DCore32QSystemInformationServicePrivateC1EPNS_13Q'
-            'AspectEngineERK7QString',
-            self._addressOf(aspectEngine), description,
-        ))
+            'AspectEngineERK7QString', self._addressOf(aspectEngine),
+            description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

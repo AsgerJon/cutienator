@@ -148,10 +148,9 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     """
     #  QString QQuickPropertyAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickPropertyAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickPropertyAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,10 +531,9 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPropertyAnimation::QQuickPropertyAnimation(QObject *parent)
-    self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickPropertyAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickPropertyAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickPropertyAnimationPrivate, QObject)
   @overload(QQuickPropertyAnimationPrivate, NoneType)
@@ -566,11 +564,11 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     """
     #  QQuickPropertyAnimation::QQuickPropertyAnimation(
     #      QQuickPropertyAnimationPrivate &dd, QObject *parent)
-    self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.call(
+    self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN23QQuickPropertyAnimationC1ER30QQuickPropertyAnimationPri'
-        'vateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'vateP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

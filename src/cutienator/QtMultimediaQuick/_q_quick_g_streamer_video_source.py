@@ -240,9 +240,11 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
       """
       #  QQuickGStreamerVideoSource::PendingProperties::PendingProperties()
       self._noteCreation(
-          QQuickGStreamerVideoSource.PendingProperties, lambda: Rituals.call(
-              'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1Ev',
-          ))
+          QQuickGStreamerVideoSource.PendingProperties,
+          lambda: Rituals.callFrom(
+              'QtMultimediaQuick',
+              'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -270,11 +272,11 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
       #      PendingProperties(const
       #      QQuickGStreamerVideoSource::PendingProperties &other)
       self._noteCreation(
-          QQuickGStreamerVideoSource.PendingProperties, lambda: Rituals.call(
+          QQuickGStreamerVideoSource.PendingProperties,
+          lambda: Rituals.callFrom(
+              'QtMultimediaQuick',
               'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +341,10 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
     """
     #  QString QQuickGStreamerVideoSource::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN26QQuickGStreamerVideoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,10 +483,10 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
     """
     #  QQuickGStreamerVideoSource::QQuickGStreamerVideoSource(QObject
     #      *parent)
-    self._noteCreation(QQuickGStreamerVideoSource, lambda: Rituals.call(
+    self._noteCreation(QQuickGStreamerVideoSource, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN26QQuickGStreamerVideoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

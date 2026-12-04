@@ -251,10 +251,9 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QMqttTopicFilter &lhs, const QMqttTopicFilter
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QMqttTopicFilterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZeqRK16QMqttTopicFilterS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -282,10 +281,9 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QMqttTopicFilter &lhs, const QMqttTopicFilter
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QMqttTopicFilterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZneRK16QMqttTopicFilterS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -313,10 +311,9 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QMqttTopicFilter &lhs, const QMqttTopicFilter
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZltRK16QMqttTopicFilterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZltRK16QMqttTopicFilterS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -349,9 +346,8 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QMqttTopicFilter::QMqttTopicFilter(const QString &filter)
-    self._noteCreation(QMqttTopicFilter, lambda: Rituals.call(
-        'ritual_ZN16QMqttTopicFilterC1ERK7QString', filter,
-    ))
+    self._noteCreation(QMqttTopicFilter, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN16QMqttTopicFilterC1ERK7QString', filter))
 
   @overload(QLatin1String)
   def __init__(self, filter: QLatin1String) -> None:
@@ -370,10 +366,9 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMqttTopicFilter::QMqttTopicFilter(const QLatin1String &filter)
-    self._noteCreation(QMqttTopicFilter, lambda: Rituals.call(
-        'ritual_ZN16QMqttTopicFilterC1ERK13QLatin1String',
-        self._valueOf(filter),
-    ))
+    self._noteCreation(QMqttTopicFilter, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN16QMqttTopicFilterC1ERK13QLatin1String',
+        self._valueOf(filter)))
 
   @overload(THIS)
   def __init__(self, filter: QMqttTopicFilter) -> None:
@@ -392,9 +387,9 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMqttTopicFilter::QMqttTopicFilter(const QMqttTopicFilter &filter)
-    self._noteCreation(QMqttTopicFilter, lambda: Rituals.call(
-        'ritual_ZN16QMqttTopicFilterC1ERKS_', self._valueOf(filter),
-    ))
+    self._noteCreation(QMqttTopicFilter, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN16QMqttTopicFilterC1ERKS_',
+        self._valueOf(filter)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

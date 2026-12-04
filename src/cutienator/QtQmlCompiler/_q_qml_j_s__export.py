@@ -308,9 +308,8 @@ class Export(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-export.html#Export
     """
     #  QQmlJS::Export::Export()
-    self._noteCreation(Export, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS6ExportC1Ev',
-    ))
+    self._noteCreation(Export, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ExportC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Export) -> None:
@@ -328,9 +327,9 @@ class Export(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJS::Export::Export(const QQmlJS::Export &other)
-    self._noteCreation(Export, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS6ExportC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Export, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ExportC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

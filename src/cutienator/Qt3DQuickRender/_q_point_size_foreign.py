@@ -130,9 +130,8 @@ class QPointSizeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpointsizeforeign.html#QPointSizeForeign
     """
     #  QPointSizeForeign::QPointSizeForeign()
-    self._noteCreation(QPointSizeForeign, lambda: Rituals.call(
-        'ritual_ZN17QPointSizeForeignC1Ev',
-    ))
+    self._noteCreation(QPointSizeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QPointSizeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPointSizeForeign) -> None:
@@ -152,9 +151,9 @@ class QPointSizeForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPointSizeForeign::QPointSizeForeign(const QPointSizeForeign &other)
-    self._noteCreation(QPointSizeForeign, lambda: Rituals.call(
-        'ritual_ZN17QPointSizeForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPointSizeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QPointSizeForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,10 +172,10 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     """
     #  QString QBluetoothDeviceDiscoveryAgent::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN30QBluetoothDeviceDiscoveryAgent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportedDiscoveryMethods() -> DiscoveryMethods:
@@ -194,10 +194,10 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     """
     #  DiscoveryMethods
     #      QBluetoothDeviceDiscoveryAgent::supportedDiscoveryMethods()
-    return QBluetoothDeviceDiscoveryAgent.DiscoveryMethods(Rituals.call(
+    return QBluetoothDeviceDiscoveryAgent.DiscoveryMethods(Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN30QBluetoothDeviceDiscoveryAgent25supportedDiscoveryMetho'
-        'dsEv',
-    ))
+        'dsEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,10 +415,11 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     """
     #  QBluetoothDeviceDiscoveryAgent::QBluetoothDeviceDiscoveryAgent(QObject
     #      *parent)
-    self._noteCreation(QBluetoothDeviceDiscoveryAgent, lambda: Rituals.call(
-        'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QBluetoothDeviceDiscoveryAgent, lambda: Rituals.callFrom(
+            'QtBluetooth',
+            'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   @overload(QBluetoothAddress)
   @overload(QBluetoothAddress, QObject)
@@ -450,11 +451,12 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     """
     #  QBluetoothDeviceDiscoveryAgent::QBluetoothDeviceDiscoveryAgent(const
     #      QBluetoothAddress &deviceAdapter, QObject *parent)
-    self._noteCreation(QBluetoothDeviceDiscoveryAgent, lambda: Rituals.call(
-        'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1ERK17QBluetoothAddressP'
-        '7QObject',
-        self._valueOf(deviceAdapter), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QBluetoothDeviceDiscoveryAgent, lambda: Rituals.callFrom(
+            'QtBluetooth',
+            'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1ERK17QBluetoothAddre'
+            'ssP' '7QObject', self._valueOf(deviceAdapter),
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,7 +19,7 @@ class QStringList(QList):
 
   This file is written by hand, as the file of 'QList' is. Text is a
   plain 'str' in cutienator and no cute class, so no class file ends
-  with the making of this kind, as the file of QUrl ends with the
+  with the making of this specialization, as the file of QUrl ends with the
   making of 'QList[QUrl]'. Its rituals are written by hand as well, in
   'q_string_list.cpp' among the ritual files of QtCore.
 
@@ -37,7 +37,7 @@ class QStringList(QList):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringList'
-  #  A list of this kind holds text, which crosses as text does.
+  #  A list of this specialization holds text, which crosses as text does.
   __element_name__ = 'str'
   __element_class__ = str
   __element_crossing__ = 'text'
@@ -54,3 +54,16 @@ class QStringList(QList):
 
 
 QList.collect(QStringList)
+
+
+#  Qt's 'QList<QStringList>': the list of lists of text, which
+#  'QList[QStringList]' gives. Its rituals are QtCore's, written by hand
+#  ('q_list_of_lists.cpp').
+QList.createKind(
+    QStringList, 'list',
+    make='ritual_list_make_QList_QString',
+    add='ritual_list_add_QList_QString',
+    size='ritual_list_size_QList_QString',
+    at='ritual_list_at_QList_QString',
+    drop='ritual_list_drop_QList_QString',
+)

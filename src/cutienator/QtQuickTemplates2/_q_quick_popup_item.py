@@ -155,10 +155,9 @@ class QQuickPopupItem(QQuickPage):
       The text Qt gave back.
     """
     #  QString QQuickPopupItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickPopupItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickPopupItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,10 +273,9 @@ class QQuickPopupItem(QQuickPage):
       object.
     """
     #  QQuickPopupItem::QQuickPopupItem(QQuickPopup *popup)
-    self._noteCreation(QQuickPopupItem, lambda: Rituals.call(
-        'ritual_ZN15QQuickPopupItemC1EP11QQuickPopup',
-        self._addressOf(popup),
-    ))
+    self._noteCreation(QQuickPopupItem, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickPopupItemC1EP11QQuickPopup',
+        self._addressOf(popup)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

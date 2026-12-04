@@ -170,10 +170,9 @@ class QBarSeries(QAbstractSeries):
       The text Qt gave back.
     """
     #  QString QBarSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN10QBarSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,10 +820,9 @@ class QBarSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarSeries::QBarSeries(QBarSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QBarSeries, lambda: Rituals.call(
-        'ritual_ZN10QBarSeriesC1ER17QBarSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN10QBarSeriesC1ER17QBarSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -844,10 +842,9 @@ class QBarSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarSeries::QBarSeries(QObject *parent)
-    self._noteCreation(QBarSeries, lambda: Rituals.call(
-        'ritual_ZN10QBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN10QBarSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

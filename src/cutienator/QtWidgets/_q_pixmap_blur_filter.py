@@ -132,10 +132,9 @@ class QPixmapBlurFilter(QPixmapFilter):
       The text Qt gave back.
     """
     #  QString QPixmapBlurFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QPixmapBlurFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QPixmapBlurFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,10 +319,9 @@ class QPixmapBlurFilter(QPixmapFilter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPixmapBlurFilter::QPixmapBlurFilter(QObject *parent)
-    self._noteCreation(QPixmapBlurFilter, lambda: Rituals.call(
-        'ritual_ZN17QPixmapBlurFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPixmapBlurFilter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QPixmapBlurFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

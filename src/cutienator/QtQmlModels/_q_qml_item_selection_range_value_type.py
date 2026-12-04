@@ -533,9 +533,9 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlitemselectionrangevaluetype.html
     """
     #  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType()
-    self._noteCreation(QQmlItemSelectionRangeValueType, lambda: Rituals.call(
-        'ritual_ZN31QQmlItemSelectionRangeValueTypeC1Ev',
-    ))
+    self._noteCreation(
+        QQmlItemSelectionRangeValueType, lambda: Rituals.callFrom(
+            'QtQmlModels', 'ritual_ZN31QQmlItemSelectionRangeValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlItemSelectionRangeValueType) -> None:
@@ -557,10 +557,11 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType(const
     #      QQmlItemSelectionRangeValueType &other)
-    self._noteCreation(QQmlItemSelectionRangeValueType, lambda: Rituals.call(
-        'ritual_ZN31QQmlItemSelectionRangeValueTypeC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlItemSelectionRangeValueType, lambda: Rituals.callFrom(
+            'QtQmlModels',
+            'ritual_ZN31QQmlItemSelectionRangeValueTypeC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

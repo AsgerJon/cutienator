@@ -240,9 +240,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compiler-templateobject.html#TemplateObject
     """
     #  QV4::Compiler::TemplateObject::TemplateObject()
-    self._noteCreation(TemplateObject, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler14TemplateObjectC1Ev',
-    ))
+    self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler14TemplateObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TemplateObject) -> None:
@@ -263,10 +262,9 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::TemplateObject::TemplateObject(const
     #      QV4::Compiler::TemplateObject &other)
-    self._noteCreation(TemplateObject, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler14TemplateObjectC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler14TemplateObjectC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -383,9 +383,9 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       https://doc.qt.io/qt-6/qssgrendereffect-property.html#Property
       """
       #  QSSGRenderEffect::Property::Property()
-      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.call(
-          'ritual_ZN16QSSGRenderEffect8PropertyC1Ev',
-      ))
+      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN16QSSGRenderEffect8PropertyC1Ev'))
 
     @overload(QByteArray, QByteArray, QVariant, QSSGRenderShaderValue.Type)
     @overload(
@@ -433,12 +433,12 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       #  QSSGRenderEffect::Property::Property(const QByteArray &name, const
       #      QByteArray &typeName, const QVariant &value,
       #      QSSGRenderShaderValue::Type shaderDataType, int pid)
-      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.call(
+      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
           'ritual_ZN16QSSGRenderEffect8PropertyC1ERK10QByteArrayS3_RK8QVari'
-          'antN21QSSGRenderShaderValue4TypeEi',
-          self._valueOf(name), self._valueOf(typeName), self._valueOf(value),
-          shaderDataType.value, pid,
-      ))
+          'antN21QSSGRenderShaderValue4TypeEi', self._valueOf(name),
+          self._valueOf(typeName), self._valueOf(value),
+          shaderDataType.value, pid))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderEffect.Property) -> None:
@@ -459,10 +459,10 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       """
       #  QSSGRenderEffect::Property::Property(const
       #      QSSGRenderEffect::Property &other)
-      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.call(
+      self._noteCreation(QSSGRenderEffect.Property, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
           'ritual_ZN16QSSGRenderEffect8PropertyC1ERKS0_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -670,9 +670,9 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       """
       #  QSSGRenderEffect::ShaderPrepPassData::ShaderPrepPassData()
       self._noteCreation(
-          QSSGRenderEffect.ShaderPrepPassData, lambda: Rituals.call(
-              'ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1Ev',
-          ))
+          QSSGRenderEffect.ShaderPrepPassData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderEffect.ShaderPrepPassData) -> None:
@@ -695,10 +695,10 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       #  QSSGRenderEffect::ShaderPrepPassData::ShaderPrepPassData(const
       #      QSSGRenderEffect::ShaderPrepPassData &other)
       self._noteCreation(
-          QSSGRenderEffect.ShaderPrepPassData, lambda: Rituals.call(
+          QSSGRenderEffect.ShaderPrepPassData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1150,9 +1150,9 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       """
       #  QSSGRenderEffect::TextureProperty::TextureProperty()
       self._noteCreation(
-          QSSGRenderEffect.TextureProperty, lambda: Rituals.call(
-              'ritual_ZN16QSSGRenderEffect15TexturePropertyC1Ev',
-          ))
+          QSSGRenderEffect.TextureProperty, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN16QSSGRenderEffect15TexturePropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderEffect.TextureProperty) -> None:
@@ -1175,10 +1175,10 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       #  QSSGRenderEffect::TextureProperty::TextureProperty(const
       #      QSSGRenderEffect::TextureProperty &other)
       self._noteCreation(
-          QSSGRenderEffect.TextureProperty, lambda: Rituals.call(
+          QSSGRenderEffect.TextureProperty, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN16QSSGRenderEffect15TexturePropertyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1462,9 +1462,8 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrendereffect.html#QSSGRenderEffect
     """
     #  QSSGRenderEffect::QSSGRenderEffect()
-    self._noteCreation(QSSGRenderEffect, lambda: Rituals.call(
-        'ritual_ZN16QSSGRenderEffectC1Ev',
-    ))
+    self._noteCreation(QSSGRenderEffect, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderEffectC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

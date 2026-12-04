@@ -314,9 +314,8 @@ class SatelliteInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/satelliteinfo.html#SatelliteInfo
     """
     #  SatelliteInfo::SatelliteInfo()
-    self._noteCreation(SatelliteInfo, lambda: Rituals.call(
-        'ritual_ZN13SatelliteInfoC1Ev',
-    ))
+    self._noteCreation(SatelliteInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13SatelliteInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SatelliteInfo) -> None:
@@ -334,9 +333,9 @@ class SatelliteInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  SatelliteInfo::SatelliteInfo(const SatelliteInfo &other)
-    self._noteCreation(SatelliteInfo, lambda: Rituals.call(
-        'ritual_ZN13SatelliteInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SatelliteInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13SatelliteInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

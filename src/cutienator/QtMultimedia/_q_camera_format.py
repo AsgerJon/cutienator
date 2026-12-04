@@ -279,10 +279,9 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCameraFormat &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK13QCameraFormat',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_Zls6QDebugRK13QCameraFormat',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -308,9 +307,8 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcameraformat.html#QCameraFormat
     """
     #  QCameraFormat::QCameraFormat()
-    self._noteCreation(QCameraFormat, lambda: Rituals.call(
-        'ritual_ZN13QCameraFormatC1Ev',
-    ))
+    self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraFormat) -> None:
@@ -328,9 +326,9 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCameraFormat::QCameraFormat(const QCameraFormat &other)
-    self._noteCreation(QCameraFormat, lambda: Rituals.call(
-        'ritual_ZN13QCameraFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraFormatC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QCameraFormatPrivate)
   @overload(NoneType)
@@ -350,10 +348,9 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCameraFormat::QCameraFormat(QCameraFormatPrivate *p)
-    self._noteCreation(QCameraFormat, lambda: Rituals.call(
-        'ritual_ZN13QCameraFormatC1EP20QCameraFormatPrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraFormatC1EP20QCameraFormatPrivate',
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

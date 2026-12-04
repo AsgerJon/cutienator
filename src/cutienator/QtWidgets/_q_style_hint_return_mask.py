@@ -181,9 +181,8 @@ class QStyleHintReturnMask(QStyleHintReturn):
     https://doc.qt.io/qt-6/qstylehintreturnmask.html#QStyleHintReturnMask
     """
     #  QStyleHintReturnMask::QStyleHintReturnMask()
-    self._noteCreation(QStyleHintReturnMask, lambda: Rituals.call(
-        'ritual_ZN20QStyleHintReturnMaskC1Ev',
-    ))
+    self._noteCreation(QStyleHintReturnMask, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleHintReturnMaskC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleHintReturnMask) -> None:
@@ -204,9 +203,9 @@ class QStyleHintReturnMask(QStyleHintReturn):
     """
     #  QStyleHintReturnMask::QStyleHintReturnMask(const QStyleHintReturnMask
     #      &other)
-    self._noteCreation(QStyleHintReturnMask, lambda: Rituals.call(
-        'ritual_ZN20QStyleHintReturnMaskC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleHintReturnMask, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleHintReturnMaskC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

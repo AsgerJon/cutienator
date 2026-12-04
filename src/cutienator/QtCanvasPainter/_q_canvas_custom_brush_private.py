@@ -576,9 +576,9 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
       """
       #  QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms()
       self._noteCreation(
-          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.call(
-              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev',
-          ))
+          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -604,10 +604,10 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
       #  QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms(const
       #      QCanvasCustomBrushPrivate::CommonUniforms &other)
       self._noteCreation(
-          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.call(
+          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,10 +661,10 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasCustomBrushPrivate
     #      *QCanvasCustomBrushPrivate::get(QCanvasCustomBrush *brush)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN25QCanvasCustomBrushPrivate3getEP18QCanvasCustomBrush',
-        CuteMixin._addressOf(brush),
-    )
+        CuteMixin._addressOf(brush))
     return QCanvasCustomBrushPrivate._cuteAt(address)
 
   @staticmethod
@@ -694,10 +694,9 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasCustomBrush
     #      QCanvasCustomBrushPrivate::create(QCanvasCustomBrushPrivate *p)
-    address = Rituals.call(
-        'ritual_ZN25QCanvasCustomBrushPrivate6createEPS_',
-        CuteMixin._addressOf(p),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivate6createEPS_',
+        CuteMixin._addressOf(p))
     from . import QCanvasCustomBrush
     return QCanvasCustomBrush._cuteOwning(address)
 
@@ -728,11 +727,10 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasCustomBrush QCanvasCustomBrushPrivate::getFromCanvasBrush(const
     #      QCanvasBrush &brush)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN25QCanvasCustomBrushPrivate18getFromCanvasBrushERK12QCanv'
-        'asBrush',
-        CuteMixin._valueOf(brush),
-    )
+        'asBrush', CuteMixin._valueOf(brush))
     from . import QCanvasCustomBrush
     return QCanvasCustomBrush._cuteOwning(address)
 
@@ -983,9 +981,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     https://doc.qt.io/qt-6/qcanvascustombrushprivate.html
     """
     #  QCanvasCustomBrushPrivate::QCanvasCustomBrushPrivate()
-    self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.call(
-        'ritual_ZN25QCanvasCustomBrushPrivateC1Ev',
-    ))
+    self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasCustomBrushPrivate) -> None:
@@ -1006,9 +1003,9 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasCustomBrushPrivate::QCanvasCustomBrushPrivate(const
     #      QCanvasCustomBrushPrivate &a0)
-    self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.call(
-        'ritual_ZN25QCanvasCustomBrushPrivateC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivateC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

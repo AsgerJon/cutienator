@@ -103,7 +103,8 @@ class StarMarker(CuteMixin, metaclass=MetaCute):
       A new cute QPolygonF around the copy Qt gave back. Python owns it.
     """
     #  QPolygonF StarMarker::polygon(qreal x, qreal y, qreal w, qreal h)
-    address = Rituals.call('ritual_ZN10StarMarker7polygonEdddd', x, y, w, h)
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10StarMarker7polygonEdddd', x, y, w, h)
     from ..QtGui import QPolygonF
     return QPolygonF._cuteOwning(address)
 
@@ -181,10 +182,9 @@ class StarMarker(CuteMixin, metaclass=MetaCute):
     """
     #  StarMarker::StarMarker(qreal x, qreal y, qreal w, qreal h,
     #      ScatterChartItem *parent)
-    self._noteCreation(StarMarker, lambda: Rituals.call(
-        'ritual_ZN10StarMarkerC1EddddP16ScatterChartItem',
-        x, y, w, h, self._addressOf(parent),
-    ))
+    self._noteCreation(StarMarker, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10StarMarkerC1EddddP16ScatterChartItem', x, y,
+        w, h, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,9 @@ class QQuickState(QObject):
       The text Qt gave back.
     """
     #  QString QQuickState::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickState2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -580,10 +579,9 @@ class QQuickState(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickState::QQuickState(QObject *parent)
-    self._noteCreation(QQuickState, lambda: Rituals.call(
-        'ritual_ZN11QQuickStateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickStateC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

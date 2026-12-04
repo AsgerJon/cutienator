@@ -274,9 +274,8 @@ class QAS_(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectpackets-qas_.html#QAS_
     """
     #  QRemoteObjectPackets::QAS_::QAS_()
-    self._noteCreation(QAS_, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets4QAS_C1Ev',
-    ))
+    self._noteCreation(QAS_, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QAS_C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAS_) -> None:
@@ -296,9 +295,9 @@ class QAS_(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::QAS_::QAS_(const QRemoteObjectPackets::QAS_
     #      &other)
-    self._noteCreation(QAS_, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets4QAS_C1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QAS_, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QAS_C1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

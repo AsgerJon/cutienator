@@ -163,10 +163,9 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     """
     #  QString QOpcUaHistoryReadResponseImpl::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadResponseImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN29QOpcUaHistoryReadResponseImpl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,11 +737,11 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     """
     #  QOpcUaHistoryReadResponseImpl::QOpcUaHistoryReadResponseImpl(const
     #      QOpcUaHistoryReadRawRequest &request)
-    self._noteCreation(QOpcUaHistoryReadResponseImpl, lambda: Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadResponseImplC1ERK27QOpcUaHistoryReadRa'
-        'wRequest',
-        self._valueOf(request),
-    ))
+    self._noteCreation(
+        QOpcUaHistoryReadResponseImpl, lambda: Rituals.callFrom(
+            'QtOpcUa',
+            'ritual_ZN29QOpcUaHistoryReadResponseImplC1ERK27QOpcUaHistoryRea'
+            'dRa' 'wRequest', self._valueOf(request)))
 
   @overload(QOpcUaHistoryReadEventRequest)
   def __init__(self, request: QOpcUaHistoryReadEventRequest) -> None:
@@ -764,11 +763,11 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     """
     #  QOpcUaHistoryReadResponseImpl::QOpcUaHistoryReadResponseImpl(const
     #      QOpcUaHistoryReadEventRequest &request)
-    self._noteCreation(QOpcUaHistoryReadResponseImpl, lambda: Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadResponseImplC1ERK29QOpcUaHistoryReadEv'
-        'entRequest',
-        self._valueOf(request),
-    ))
+    self._noteCreation(
+        QOpcUaHistoryReadResponseImpl, lambda: Rituals.callFrom(
+            'QtOpcUa',
+            'ritual_ZN29QOpcUaHistoryReadResponseImplC1ERK29QOpcUaHistoryRea'
+            'dEv' 'entRequest', self._valueOf(request)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

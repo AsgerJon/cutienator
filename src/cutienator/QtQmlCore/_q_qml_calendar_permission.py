@@ -102,9 +102,9 @@ class QQmlCalendarPermission(QObject):
       no object.
     """
     #  const QMetaObject *QQmlCalendarPermission::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN22QQmlCalendarPermission20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQmlCore',
+        'ritual_ZN22QQmlCalendarPermission20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

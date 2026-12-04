@@ -97,9 +97,8 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGenericUnixTheme::xdgIconThemePaths()
-    address = Rituals.call(
-        'ritual_ZN17QGenericUnixTheme17xdgIconThemePathsEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17xdgIconThemePathsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -127,9 +126,9 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QPlatformTheme *QGenericUnixTheme::createUnixTheme(const QString
     #      &name)
-    address = Rituals.call(
-        'ritual_ZN17QGenericUnixTheme15createUnixThemeERK7QString', name,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme15createUnixThemeERK7QString',
+        name)
     return QPlatformTheme._cuteAt(address)
 
   @staticmethod
@@ -146,7 +145,8 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGenericUnixTheme::themeNames()
-    address = Rituals.call('ritual_ZN17QGenericUnixTheme10themeNamesEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme10themeNamesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -164,9 +164,8 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGenericUnixTheme::iconFallbackPaths()
-    address = Rituals.call(
-        'ritual_ZN17QGenericUnixTheme17iconFallbackPathsEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17iconFallbackPathsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -178,9 +177,8 @@ class QGenericUnixTheme(QPlatformTheme):
     https://doc.qt.io/qt-6/qgenericunixtheme.html#isDBusGlobalMenuAvailable
     """
     #  bool QGenericUnixTheme::isDBusGlobalMenuAvailable()
-    return Rituals.call(
-        'ritual_ZN17QGenericUnixTheme25isDBusGlobalMenuAvailableEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme25isDBusGlobalMenuAvailableEv')
 
   @staticmethod
   def mouseCursorTheme() -> str:
@@ -197,7 +195,8 @@ class QGenericUnixTheme(QPlatformTheme):
       The text Qt gave back.
     """
     #  QString QGenericUnixTheme::mouseCursorTheme()
-    return Rituals.call('ritual_ZN17QGenericUnixTheme16mouseCursorThemeEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme16mouseCursorThemeEv')
 
   @staticmethod
   def mouseCursorSize() -> QSize:
@@ -214,7 +213,8 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QGenericUnixTheme::mouseCursorSize()
-    address = Rituals.call('ritual_ZN17QGenericUnixTheme15mouseCursorSizeEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme15mouseCursorSizeEv')
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -233,9 +233,8 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSize> QGenericUnixTheme::availableXdgFileIconSizes()
-    address = Rituals.call(
-        'ritual_ZN17QGenericUnixTheme25availableXdgFileIconSizesEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme25availableXdgFileIconSizesEv')
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 
@@ -248,7 +247,8 @@ class QGenericUnixTheme(QPlatformTheme):
     https://doc.qt.io/qt-6/qgenericunixtheme.html#shouldUseDBusTray
     """
     #  bool QGenericUnixTheme::shouldUseDBusTray()
-    return Rituals.call('ritual_ZN17QGenericUnixTheme17shouldUseDBusTrayEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17shouldUseDBusTrayEv')
 
   @staticmethod
   @overload(QFileInfo)
@@ -273,10 +273,9 @@ class QGenericUnixTheme(QPlatformTheme):
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
     #  QIcon QGenericUnixTheme::xdgFileIcon(const QFileInfo &fileInfo)
-    address = Rituals.call(
-        'ritual_ZN17QGenericUnixTheme11xdgFileIconERK9QFileInfo',
-        CuteMixin._valueOf(fileInfo),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixTheme11xdgFileIconERK9QFileInfo',
+        CuteMixin._valueOf(fileInfo))
     from . import QIcon
     return QIcon._cuteOwning(address)
 
@@ -457,10 +456,10 @@ class QGenericUnixTheme(QPlatformTheme):
       object.
     """
     #  QGenericUnixTheme::QGenericUnixTheme(QGenericUnixThemePrivate *p)
-    self._noteCreation(QGenericUnixTheme, lambda: Rituals.call(
+    self._noteCreation(QGenericUnixTheme, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QGenericUnixThemeC1EP24QGenericUnixThemePrivate',
-        self._addressOf(p),
-    ))
+        self._addressOf(p)))
 
   @overload()
   def __init__(self) -> None:
@@ -472,9 +471,8 @@ class QGenericUnixTheme(QPlatformTheme):
     https://doc.qt.io/qt-6/qgenericunixtheme.html#QGenericUnixTheme
     """
     #  QGenericUnixTheme::QGenericUnixTheme()
-    self._noteCreation(QGenericUnixTheme, lambda: Rituals.call(
-        'ritual_ZN17QGenericUnixThemeC1Ev',
-    ))
+    self._noteCreation(QGenericUnixTheme, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGenericUnixThemeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -387,9 +387,8 @@ class DomPalette(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dompalette.html#DomPalette
     """
     #  DomPalette::DomPalette()
-    self._noteCreation(DomPalette, lambda: Rituals.call(
-        'ritual_ZN10DomPaletteC1Ev',
-    ))
+    self._noteCreation(DomPalette, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN10DomPaletteC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

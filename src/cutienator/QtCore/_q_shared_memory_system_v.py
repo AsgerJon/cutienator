@@ -109,10 +109,10 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSharedMemorySystemV::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QSharedMemorySystemV8supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -123,9 +123,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemorysystemv.html#runtimeSupportCheck
     """
     #  bool QSharedMemorySystemV::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN20QSharedMemorySystemV19runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QSharedMemorySystemV19runtimeSupportCheckEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,9 +246,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemorysystemv.html#QSharedMemorySystemV
     """
     #  QSharedMemorySystemV::QSharedMemorySystemV()
-    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.call(
-        'ritual_ZN20QSharedMemorySystemVC1Ev',
-    ))
+    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QSharedMemorySystemVC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSharedMemorySystemV) -> None:
@@ -270,9 +268,9 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedMemorySystemV::QSharedMemorySystemV(const QSharedMemorySystemV
     #      &other)
-    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.call(
-        'ritual_ZN20QSharedMemorySystemVC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QSharedMemorySystemVC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

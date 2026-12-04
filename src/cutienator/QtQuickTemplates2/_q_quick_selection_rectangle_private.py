@@ -572,9 +572,10 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
     https://doc.qt.io/qt-6/qquickselectionrectangleprivate.html
     """
     #  QQuickSelectionRectanglePrivate::QQuickSelectionRectanglePrivate()
-    self._noteCreation(QQuickSelectionRectanglePrivate, lambda: Rituals.call(
-        'ritual_ZN31QQuickSelectionRectanglePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickSelectionRectanglePrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN31QQuickSelectionRectanglePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -149,12 +149,12 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
     #      QSSGFrameData &frameData, const QSSGRenderExtension &ext,
     #      QSSGCameraId cameraId, quint32 slot)
-    return QSSGPrepContextId(Rituals.call(
+    return QSSGPrepContextId(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers16prepareForRenderERK13QSSGFrameDataRK'
         '19QSSGRenderExtension12QSSGCameraIdj',
         CuteMixin._valueOf(frameData), CuteMixin._addressOf(ext),
-        cameraId.value, slot,
-    ))
+        cameraId.value, slot))
 
   @staticmethod
   @overload(QSSGFrameData, QSSGPrepContextId, QSSGRenderablesId)
@@ -199,12 +199,11 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
     #      &frameData, QSSGPrepContextId prepId, QSSGRenderablesId
     #      renderablesId, float lodThreshold)
-    return QSSGPrepResultId(Rituals.call(
+    return QSSGPrepResultId(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers6commitERK13QSSGFrameData17QSSGPrepCon'
-        'textId17QSSGRenderablesIdf',
-        CuteMixin._valueOf(frameData), prepId.value, renderablesId.value,
-        lodThreshold,
-    ))
+        'textId17QSSGRenderablesIdf', CuteMixin._valueOf(frameData),
+        prepId.value, renderablesId.value, lodThreshold))
 
   @staticmethod
   @overload(
@@ -265,14 +264,14 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     #      &frameData, QSSGPrepResultId prepId, QRhiRenderPassDescriptor
     #      *renderPassDescriptor, QSSGRhiGraphicsPipelineState &ps,
     #      QSSGRenderablesFilters filter)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers18prepareRenderablesERK13QSSGFrameData'
         '16QSSGPrepResultIdP24QRhiRenderPassDescriptorR28QSSGRhiGraphicsPip'
         'elineState6QFlagsI21QSSGRenderablesFilterE',
         CuteMixin._valueOf(frameData), prepId.value,
         CuteMixin._addressOf(renderPassDescriptor), CuteMixin._addressOf(ps),
-        filter.value,
-    )
+        filter.value)
 
   @staticmethod
   @overload(QSSGFrameData, QSSGPrepResultId)
@@ -299,11 +298,10 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRenderHelpers::renderRenderables(const QSSGFrameData
     #      &frameData, QSSGPrepResultId prepId)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers17renderRenderablesERK13QSSGFrameData1'
-        '6QSSGPrepResultId',
-        CuteMixin._valueOf(frameData), prepId.value,
-    )
+        '6QSSGPrepResultId', CuteMixin._valueOf(frameData), prepId.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,9 +366,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderhelpers.html#QSSGRenderHelpers
     """
     #  QSSGRenderHelpers::QSSGRenderHelpers()
-    self._noteCreation(QSSGRenderHelpers, lambda: Rituals.call(
-        'ritual_ZN17QSSGRenderHelpersC1Ev',
-    ))
+    self._noteCreation(QSSGRenderHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGRenderHelpersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderHelpers) -> None:
@@ -390,9 +387,9 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRenderHelpers::QSSGRenderHelpers(const QSSGRenderHelpers &other)
-    self._noteCreation(QSSGRenderHelpers, lambda: Rituals.call(
-        'ritual_ZN17QSSGRenderHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGRenderHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

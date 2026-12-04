@@ -123,9 +123,8 @@ class ObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-objectdata.html#ObjectData
     """
     #  QV4::Heap::ObjectData::ObjectData()
-    self._noteCreation(ObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap10ObjectDataC1Ev',
-    ))
+    self._noteCreation(ObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap10ObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ObjectData) -> None:
@@ -144,10 +143,9 @@ class ObjectData(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Heap::ObjectData::ObjectData(const QV4::Heap::ObjectData &other)
-    self._noteCreation(ObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap10ObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ObjectData'),
-    ))
+    self._noteCreation(ObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap10ObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

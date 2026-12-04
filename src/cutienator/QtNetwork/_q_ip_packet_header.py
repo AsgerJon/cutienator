@@ -358,10 +358,9 @@ class QIpPacketHeader(CuteMixin, metaclass=MetaCute):
     if dstAddr is None:
       from . import QHostAddress
       dstAddr = QHostAddress()
-    self._noteCreation(QIpPacketHeader, lambda: Rituals.call(
-        'ritual_ZN15QIpPacketHeaderC1ERK12QHostAddresst',
-        self._valueOf(dstAddr), port,
-    ))
+    self._noteCreation(QIpPacketHeader, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QIpPacketHeaderC1ERK12QHostAddresst',
+        self._valueOf(dstAddr), port))
 
   @overload(THIS)
   def __init__(self, other: QIpPacketHeader) -> None:
@@ -380,9 +379,9 @@ class QIpPacketHeader(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIpPacketHeader::QIpPacketHeader(const QIpPacketHeader &other)
-    self._noteCreation(QIpPacketHeader, lambda: Rituals.call(
-        'ritual_ZN15QIpPacketHeaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIpPacketHeader, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QIpPacketHeaderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

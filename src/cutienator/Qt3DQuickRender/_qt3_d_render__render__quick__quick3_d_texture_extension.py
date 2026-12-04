@@ -136,11 +136,10 @@ class Quick3DTextureExtension(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DTextureExtension::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick23Quick3DTextureExtension2trEPKc'
-        'S4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'S4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,11 +253,10 @@ class Quick3DTextureExtension(QObject):
     """
     #  Qt3DRender::Render::Quick::Quick3DTextureExtension::
     #      Quick3DTextureExtension(QObject *parent)
-    self._noteCreation(Quick3DTextureExtension, lambda: Rituals.call(
+    self._noteCreation(Quick3DTextureExtension, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick23Quick3DTextureExtensionC1EP7QO'
-        'bject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'bject', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

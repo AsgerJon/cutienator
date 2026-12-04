@@ -331,9 +331,8 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuadeletereferenceitem.html
     """
     #  QOpcUaDeleteReferenceItem::QOpcUaDeleteReferenceItem()
-    self._noteCreation(QOpcUaDeleteReferenceItem, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaDeleteReferenceItemC1Ev',
-    ))
+    self._noteCreation(QOpcUaDeleteReferenceItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaDeleteReferenceItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaDeleteReferenceItem) -> None:
@@ -354,9 +353,9 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaDeleteReferenceItem::QOpcUaDeleteReferenceItem(const
     #      QOpcUaDeleteReferenceItem &other)
-    self._noteCreation(QOpcUaDeleteReferenceItem, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaDeleteReferenceItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaDeleteReferenceItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaDeleteReferenceItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

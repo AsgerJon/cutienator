@@ -628,9 +628,8 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     https://doc.qt.io/qt-6/qsocks5socketengineprivate.html
     """
     #  QSocks5SocketEnginePrivate::QSocks5SocketEnginePrivate()
-    self._noteCreation(QSocks5SocketEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN26QSocks5SocketEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QSocks5SocketEnginePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN26QSocks5SocketEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

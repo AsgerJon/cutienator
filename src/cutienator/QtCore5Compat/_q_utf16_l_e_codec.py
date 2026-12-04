@@ -158,9 +158,8 @@ class QUtf16LECodec(QUtf16Codec):
     Qt's own words: https://doc.qt.io/qt-6/qutf16lecodec.html#QUtf16LECodec
     """
     #  QUtf16LECodec::QUtf16LECodec()
-    self._noteCreation(QUtf16LECodec, lambda: Rituals.call(
-        'ritual_ZN13QUtf16LECodecC1Ev',
-    ))
+    self._noteCreation(QUtf16LECodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QUtf16LECodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

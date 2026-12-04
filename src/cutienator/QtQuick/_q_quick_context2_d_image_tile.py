@@ -201,9 +201,8 @@ class QQuickContext2DImageTile(QQuickContext2DTile):
     https://doc.qt.io/qt-6/qquickcontext2dimagetile.html
     """
     #  QQuickContext2DImageTile::QQuickContext2DImageTile()
-    self._noteCreation(QQuickContext2DImageTile, lambda: Rituals.call(
-        'ritual_ZN24QQuickContext2DImageTileC1Ev',
-    ))
+    self._noteCreation(QQuickContext2DImageTile, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickContext2DImageTileC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

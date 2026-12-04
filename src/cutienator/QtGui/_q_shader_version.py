@@ -249,9 +249,8 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshaderversion.html#QShaderVersion
     """
     #  QShaderVersion::QShaderVersion()
-    self._noteCreation(QShaderVersion, lambda: Rituals.call(
-        'ritual_ZN14QShaderVersionC1Ev',
-    ))
+    self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderVersionC1Ev'))
 
   @overload(int)
   @overload(int, Flags)
@@ -272,9 +271,9 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
       Passed on as its number. May be left out, as in Qt: it is then Flags().
     """
     #  QShaderVersion::QShaderVersion(int v, Flags f)
-    self._noteCreation(QShaderVersion, lambda: Rituals.call(
-        'ritual_ZN14QShaderVersionC1Ei6QFlagsINS_4FlagEE', v, f.value,
-    ))
+    self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderVersionC1Ei6QFlagsINS_4FlagEE', v,
+        f.value))
 
   @overload(THIS)
   def __init__(self, other: QShaderVersion) -> None:
@@ -292,9 +291,8 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QShaderVersion::QShaderVersion(const QShaderVersion &other)
-    self._noteCreation(QShaderVersion, lambda: Rituals.call(
-        'ritual_ZN14QShaderVersionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderVersionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

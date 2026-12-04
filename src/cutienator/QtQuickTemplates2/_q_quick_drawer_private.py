@@ -117,10 +117,10 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
       no object.
     """
     #  QQuickDrawerPrivate *QQuickDrawerPrivate::get(QQuickDrawer *drawer)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN19QQuickDrawerPrivate3getEP12QQuickDrawer',
-        CuteMixin._addressOf(drawer),
-    )
+        CuteMixin._addressOf(drawer))
     return QQuickDrawerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,9 +483,8 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
     https://doc.qt.io/qt-6/qquickdrawerprivate.html#QQuickDrawerPrivate
     """
     #  QQuickDrawerPrivate::QQuickDrawerPrivate()
-    self._noteCreation(QQuickDrawerPrivate, lambda: Rituals.call(
-        'ritual_ZN19QQuickDrawerPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickDrawerPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN19QQuickDrawerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

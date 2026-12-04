@@ -264,9 +264,8 @@ class QLatin15Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qlatin15codec.html#QLatin15Codec
     """
     #  QLatin15Codec::QLatin15Codec()
-    self._noteCreation(QLatin15Codec, lambda: Rituals.call(
-        'ritual_ZN13QLatin15CodecC1Ev',
-    ))
+    self._noteCreation(QLatin15Codec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QLatin15CodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

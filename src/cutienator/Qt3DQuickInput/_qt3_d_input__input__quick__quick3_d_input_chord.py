@@ -130,10 +130,10 @@ class Quick3DInputChord(QObject):
     """
     #  QString Qt3DInput::Input::Quick::Quick3DInputChord::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick17Quick3DInputChord2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +242,10 @@ class Quick3DInputChord(QObject):
     """
     #  Qt3DInput::Input::Quick::Quick3DInputChord::Quick3DInputChord(QObject
     #      *parent)
-    self._noteCreation(Quick3DInputChord, lambda: Rituals.call(
+    self._noteCreation(Quick3DInputChord, lambda: Rituals.callFrom(
+        'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick17Quick3DInputChordC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

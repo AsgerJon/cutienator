@@ -197,10 +197,9 @@ class QmlSensor(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QmlSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QmlSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN9QmlSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_reading_offset() -> int:
@@ -211,9 +210,9 @@ class QmlSensor(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qmlsensor.html#_qt_property_m_reading_offset
     """
     #  size_t QmlSensor::_qt_property_m_reading_offset()
-    return Rituals.call(
-        'ritual_ZN9QmlSensor29_qt_property_m_reading_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN9QmlSensor29_qt_property_m_reading_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -794,10 +793,9 @@ class QmlSensor(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QmlSensor::QmlSensor(QObject *parent)
-    self._noteCreation(QmlSensor, lambda: Rituals.call(
-        'ritual_ZN9QmlSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QmlSensor, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN9QmlSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

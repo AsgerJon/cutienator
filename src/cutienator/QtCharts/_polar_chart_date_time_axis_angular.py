@@ -132,10 +132,9 @@ class PolarChartDateTimeAxisAngular(PolarChartAxisAngular):
     """
     #  QString PolarChartDateTimeAxisAngular::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29PolarChartDateTimeAxisAngular2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN29PolarChartDateTimeAxisAngular2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,11 +252,12 @@ class PolarChartDateTimeAxisAngular(PolarChartAxisAngular):
     """
     #  PolarChartDateTimeAxisAngular::PolarChartDateTimeAxisAngular(
     #      QDateTimeAxis *axis, QGraphicsItem *item)
-    self._noteCreation(PolarChartDateTimeAxisAngular, lambda: Rituals.call(
-        'ritual_ZN29PolarChartDateTimeAxisAngularC1EP13QDateTimeAxisP13QGra'
-        'phicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+    self._noteCreation(
+        PolarChartDateTimeAxisAngular, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN29PolarChartDateTimeAxisAngularC1EP13QDateTimeAxisP13Q'
+            'Gra' 'phicsItem', self._addressOf(axis),
+            self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

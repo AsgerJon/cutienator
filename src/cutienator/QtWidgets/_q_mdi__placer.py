@@ -163,9 +163,8 @@ class Placer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmdi-placer.html#Placer
     """
     #  QMdi::Placer::Placer()
-    self._noteCreation(Placer, lambda: Rituals.call(
-        'ritual_ZN4QMdi6PlacerC1Ev',
-    ))
+    self._noteCreation(Placer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi6PlacerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

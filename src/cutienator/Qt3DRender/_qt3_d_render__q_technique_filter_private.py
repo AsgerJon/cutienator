@@ -199,9 +199,8 @@ class QTechniqueFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qtechniquefilterprivate.html
     """
     #  Qt3DRender::QTechniqueFilterPrivate::QTechniqueFilterPrivate()
-    self._noteCreation(QTechniqueFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender23QTechniqueFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QTechniqueFilterPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QTechniqueFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

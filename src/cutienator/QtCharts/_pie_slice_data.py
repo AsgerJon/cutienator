@@ -447,9 +447,8 @@ class PieSliceData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/pieslicedata.html#PieSliceData
     """
     #  PieSliceData::PieSliceData()
-    self._noteCreation(PieSliceData, lambda: Rituals.call(
-        'ritual_ZN12PieSliceDataC1Ev',
-    ))
+    self._noteCreation(PieSliceData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieSliceDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PieSliceData) -> None:
@@ -467,9 +466,8 @@ class PieSliceData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  PieSliceData::PieSliceData(const PieSliceData &other)
-    self._noteCreation(PieSliceData, lambda: Rituals.call(
-        'ritual_ZN12PieSliceDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(PieSliceData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieSliceDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

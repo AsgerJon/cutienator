@@ -139,10 +139,9 @@ class QNullComputePipeline(QRhiComputePipeline):
       object.
     """
     #  QNullComputePipeline::QNullComputePipeline(QRhiImplementation *rhi)
-    self._noteCreation(QNullComputePipeline, lambda: Rituals.call(
-        'ritual_ZN20QNullComputePipelineC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QNullComputePipeline, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QNullComputePipelineC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

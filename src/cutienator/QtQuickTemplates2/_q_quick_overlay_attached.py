@@ -128,10 +128,9 @@ class QQuickOverlayAttached(QObject):
       The text Qt gave back.
     """
     #  QString QQuickOverlayAttached::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickOverlayAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickOverlayAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,10 +320,9 @@ class QQuickOverlayAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickOverlayAttached::QQuickOverlayAttached(QObject *parent)
-    self._noteCreation(QQuickOverlayAttached, lambda: Rituals.call(
-        'ritual_ZN21QQuickOverlayAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickOverlayAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickOverlayAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

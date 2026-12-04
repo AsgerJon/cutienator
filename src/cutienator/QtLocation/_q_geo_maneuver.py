@@ -459,10 +459,9 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGeoManeuver &lhs, const QGeoManeuver &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QGeoManeuverS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK12QGeoManeuverS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -489,10 +488,9 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGeoManeuver &lhs, const QGeoManeuver &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QGeoManeuverS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK12QGeoManeuverS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -516,9 +514,8 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeomaneuver.html#QGeoManeuver
     """
     #  QGeoManeuver::QGeoManeuver()
-    self._noteCreation(QGeoManeuver, lambda: Rituals.call(
-        'ritual_ZN12QGeoManeuverC1Ev',
-    ))
+    self._noteCreation(QGeoManeuver, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoManeuverC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoManeuver) -> None:
@@ -536,9 +533,9 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoManeuver::QGeoManeuver(const QGeoManeuver &other)
-    self._noteCreation(QGeoManeuver, lambda: Rituals.call(
-        'ritual_ZN12QGeoManeuverC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoManeuver, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoManeuverC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

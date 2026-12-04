@@ -271,9 +271,8 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandoutputmode.html#QWaylandOutputMode
     """
     #  QWaylandOutputMode::QWaylandOutputMode()
-    self._noteCreation(QWaylandOutputMode, lambda: Rituals.call(
-        'ritual_ZN18QWaylandOutputModeC1Ev',
-    ))
+    self._noteCreation(QWaylandOutputMode, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandOutputModeC1Ev'))
 
   @overload(QSize, int)
   def __init__(self, size: QSize, refreshRate: int) -> None:
@@ -296,10 +295,9 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandOutputMode::QWaylandOutputMode(const QSize &size, int
     #      refreshRate)
-    self._noteCreation(QWaylandOutputMode, lambda: Rituals.call(
-        'ritual_ZN18QWaylandOutputModeC1ERK5QSizei',
-        self._valueOf(size), refreshRate,
-    ))
+    self._noteCreation(QWaylandOutputMode, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandOutputModeC1ERK5QSizei',
+        self._valueOf(size), refreshRate))
 
   @overload(THIS)
   def __init__(self, other: QWaylandOutputMode) -> None:
@@ -320,9 +318,9 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandOutputMode::QWaylandOutputMode(const QWaylandOutputMode
     #      &other)
-    self._noteCreation(QWaylandOutputMode, lambda: Rituals.call(
-        'ritual_ZN18QWaylandOutputModeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWaylandOutputMode, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandOutputModeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -291,9 +291,8 @@ class QUtf32Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qutf32codec.html#QUtf32Codec
     """
     #  QUtf32Codec::QUtf32Codec()
-    self._noteCreation(QUtf32Codec, lambda: Rituals.call(
-        'ritual_ZN11QUtf32CodecC1Ev',
-    ))
+    self._noteCreation(QUtf32Codec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QUtf32CodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

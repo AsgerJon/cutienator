@@ -126,10 +126,10 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
     """
     #  QString Qt3DExtras::QNormalDiffuseMapAlphaMaterial::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,11 +218,11 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
     """
     #  Qt3DExtras::QNormalDiffuseMapAlphaMaterial::
     #      QNormalDiffuseMapAlphaMaterial(Qt3DCore::QNode *parent)
-    self._noteCreation(QNormalDiffuseMapAlphaMaterial, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterialC1EPN8Qt3DCor'
-        'e5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QNormalDiffuseMapAlphaMaterial, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterialC1EPN8Qt3D'
+            'Cor' 'e5QNodeE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

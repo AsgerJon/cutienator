@@ -202,9 +202,8 @@ class AbstractAxisInput(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-abstractaxisinput.html
     """
     #  Qt3DInput::Input::AbstractAxisInput::AbstractAxisInput()
-    self._noteCreation(AbstractAxisInput, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input17AbstractAxisInputC1Ev',
-    ))
+    self._noteCreation(AbstractAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input17AbstractAxisInputC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,10 +121,9 @@ class QInputSettings(Qt3DCore.QComponent):
     """
     #  QString Qt3DInput::QInputSettings::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput14QInputSettings2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput14QInputSettings2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,10 +254,10 @@ class QInputSettings(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QInputSettings::QInputSettings(Qt3DCore::QNode *parent)
-    self._noteCreation(QInputSettings, lambda: Rituals.call(
+    self._noteCreation(QInputSettings, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput14QInputSettingsC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

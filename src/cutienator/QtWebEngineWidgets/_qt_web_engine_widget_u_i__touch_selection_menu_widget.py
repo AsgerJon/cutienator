@@ -214,11 +214,11 @@ class TouchSelectionMenuWidget(QWidget):
       #  QtWebEngineWidgetUI::TouchSelectionMenuWidget::TouchButton::
       #      TouchButton(QString name, QWidget *parent)
       self._noteCreation(
-          TouchSelectionMenuWidget.TouchButton, lambda: Rituals.call(
+          TouchSelectionMenuWidget.TouchButton, lambda: Rituals.callFrom(
+              'QtWebEngineWidgets',
               'ritual_ZN19QtWebEngineWidgetUI24TouchSelectionMenuWidget11To'
-              'uchButtonC1E7QStringP7QWidget',
-              name, self._addressOf(parent),
-          ))
+              'uchButtonC1E7QStringP7QWidget', name,
+              self._addressOf(parent)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

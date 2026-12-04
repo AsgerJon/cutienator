@@ -173,10 +173,10 @@ class Mesh(QSSGSceneDesc.Node):
       Passed on as it is.
     """
     #  QSSGSceneDesc::Mesh::Mesh(QByteArray name, qsizetype index)
-    self._noteCreation(Mesh, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc4MeshC1E10QByteArrayx',
-        self._valueOf(name), index,
-    ))
+    self._noteCreation(Mesh, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
+        'ritual_ZN13QSSGSceneDesc4MeshC1E10QByteArrayx', self._valueOf(name),
+        index))
 
   @overload(THIS)
   def __init__(self, other: Mesh) -> None:
@@ -194,9 +194,9 @@ class Mesh(QSSGSceneDesc.Node):
       Python's own.
     """
     #  QSSGSceneDesc::Mesh::Mesh(const QSSGSceneDesc::Mesh &other)
-    self._noteCreation(Mesh, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc4MeshC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Mesh, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4MeshC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

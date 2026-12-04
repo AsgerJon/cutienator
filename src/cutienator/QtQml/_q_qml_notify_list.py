@@ -229,9 +229,8 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlnotifylist.html#QQmlNotifyList
     """
     #  QQmlNotifyList::QQmlNotifyList()
-    self._noteCreation(QQmlNotifyList, lambda: Rituals.call(
-        'ritual_ZN14QQmlNotifyListC1Ev',
-    ))
+    self._noteCreation(QQmlNotifyList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlNotifyListC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlNotifyList) -> None:
@@ -249,9 +248,8 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlNotifyList::QQmlNotifyList(const QQmlNotifyList &other)
-    self._noteCreation(QQmlNotifyList, lambda: Rituals.call(
-        'ritual_ZN14QQmlNotifyListC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlNotifyList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlNotifyListC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

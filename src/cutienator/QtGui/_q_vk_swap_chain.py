@@ -378,9 +378,9 @@ class QVkSwapChain(QRhiSwapChain):
       https://doc.qt.io/qt-6/qvkswapchain-frameresources.html#FrameResources
       """
       #  QVkSwapChain::FrameResources::FrameResources()
-      self._noteCreation(QVkSwapChain.FrameResources, lambda: Rituals.call(
-          'ritual_ZN12QVkSwapChain14FrameResourcesC1Ev',
-      ))
+      self._noteCreation(
+          QVkSwapChain.FrameResources, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN12QVkSwapChain14FrameResourcesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkSwapChain.FrameResources) -> None:
@@ -402,10 +402,10 @@ class QVkSwapChain(QRhiSwapChain):
       """
       #  QVkSwapChain::FrameResources::FrameResources(const
       #      QVkSwapChain::FrameResources &other)
-      self._noteCreation(QVkSwapChain.FrameResources, lambda: Rituals.call(
-          'ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QVkSwapChain.FrameResources, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,9 +675,9 @@ class QVkSwapChain(QRhiSwapChain):
       https://doc.qt.io/qt-6/qvkswapchain-imageresources.html#ImageResources
       """
       #  QVkSwapChain::ImageResources::ImageResources()
-      self._noteCreation(QVkSwapChain.ImageResources, lambda: Rituals.call(
-          'ritual_ZN12QVkSwapChain14ImageResourcesC1Ev',
-      ))
+      self._noteCreation(
+          QVkSwapChain.ImageResources, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN12QVkSwapChain14ImageResourcesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkSwapChain.ImageResources) -> None:
@@ -699,10 +699,10 @@ class QVkSwapChain(QRhiSwapChain):
       """
       #  QVkSwapChain::ImageResources::ImageResources(const
       #      QVkSwapChain::ImageResources &other)
-      self._noteCreation(QVkSwapChain.ImageResources, lambda: Rituals.call(
-          'ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QVkSwapChain.ImageResources, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,9 +175,8 @@ class CacheEntry(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/cacheentry.html#CacheEntry
     """
     #  CacheEntry::CacheEntry()
-    self._noteCreation(CacheEntry, lambda: Rituals.call(
-        'ritual_ZN10CacheEntryC1Ev',
-    ))
+    self._noteCreation(CacheEntry, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN10CacheEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CacheEntry) -> None:
@@ -195,9 +194,9 @@ class CacheEntry(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  CacheEntry::CacheEntry(const CacheEntry &other)
-    self._noteCreation(CacheEntry, lambda: Rituals.call(
-        'ritual_ZN10CacheEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CacheEntry, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN10CacheEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

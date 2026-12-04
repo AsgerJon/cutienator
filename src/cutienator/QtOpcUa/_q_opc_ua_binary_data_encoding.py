@@ -253,10 +253,9 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QByteArray *buffer)
-    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaBinaryDataEncodingC1EP10QByteArray',
-        self._addressOf(buffer),
-    ))
+    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaBinaryDataEncodingC1EP10QByteArray',
+        self._addressOf(buffer)))
 
   @overload(QOpcUaExtensionObject)
   def __init__(self, object: QOpcUaExtensionObject) -> None:
@@ -277,10 +276,10 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(
     #      QOpcUaExtensionObject &object)
-    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
+    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN24QOpcUaBinaryDataEncodingC1ER21QOpcUaExtensionObject',
-        self._addressOf(object),
-    ))
+        self._addressOf(object)))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaBinaryDataEncoding) -> None:
@@ -301,9 +300,9 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
     #      QOpcUaBinaryDataEncoding &other)
-    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

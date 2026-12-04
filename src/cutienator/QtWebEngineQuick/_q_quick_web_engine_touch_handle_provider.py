@@ -103,9 +103,9 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
       The text Qt gave back.
     """
     #  QString QQuickWebEngineTouchHandleProvider::identifier()
-    return Rituals.call(
-        'ritual_ZN34QQuickWebEngineTouchHandleProvider10identifierEv',
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
+        'ritual_ZN34QQuickWebEngineTouchHandleProvider10identifierEv')
 
   @staticmethod
   @overload(int)
@@ -130,9 +130,9 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QQuickWebEngineTouchHandleProvider::url(int orientation)
-    address = Rituals.call(
-        'ritual_ZN34QQuickWebEngineTouchHandleProvider3urlEi', orientation,
-    )
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
+        'ritual_ZN34QQuickWebEngineTouchHandleProvider3urlEi', orientation)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -232,9 +232,9 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
     #  QQuickWebEngineTouchHandleProvider::
     #      QQuickWebEngineTouchHandleProvider()
     self._noteCreation(
-        QQuickWebEngineTouchHandleProvider, lambda: Rituals.call(
-            'ritual_ZN34QQuickWebEngineTouchHandleProviderC1Ev',
-        ))
+        QQuickWebEngineTouchHandleProvider, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN34QQuickWebEngineTouchHandleProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

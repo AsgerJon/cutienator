@@ -219,9 +219,8 @@ class QAxisSettingData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qaxissettingdata.html#QAxisSettingData
     """
     #  Qt3DInput::QAxisSettingData::QAxisSettingData()
-    self._noteCreation(QAxisSettingData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput16QAxisSettingDataC1Ev',
-    ))
+    self._noteCreation(QAxisSettingData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput16QAxisSettingDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAxisSettingData) -> None:
@@ -242,10 +241,9 @@ class QAxisSettingData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QAxisSettingData::QAxisSettingData(const
     #      Qt3DInput::QAxisSettingData &other)
-    self._noteCreation(QAxisSettingData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput16QAxisSettingDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAxisSettingData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput16QAxisSettingDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

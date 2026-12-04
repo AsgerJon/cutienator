@@ -118,11 +118,10 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     #  Quick3DEntityLoaderPrivate
     #      *Qt3DCore::Quick::Quick3DEntityLoaderPrivate::get(
     #      Quick3DEntityLoader *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate3getEPNS0_19Qu'
-        'ick3DEntityLoaderE',
-        CuteMixin._addressOf(q),
-    )
+        'ick3DEntityLoaderE', CuteMixin._addressOf(q))
     return Quick3DEntityLoaderPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,9 +404,9 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     """
     #  Qt3DCore::Quick::Quick3DEntityLoaderPrivate::
     #      Quick3DEntityLoaderPrivate()
-    self._noteCreation(Quick3DEntityLoaderPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivateC1Ev',
-    ))
+    self._noteCreation(Quick3DEntityLoaderPrivate, lambda: Rituals.callFrom(
+        'Qt3DQuick',
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -239,9 +239,8 @@ class QHolder(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QHolder::QHolder(const QString &hldr, qsizetype index)
-    self._noteCreation(QHolder, lambda: Rituals.call(
-        'ritual_ZN7QHolderC1ERK7QStringx', hldr, index,
-    ))
+    self._noteCreation(QHolder, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN7QHolderC1ERK7QStringx', hldr, index))
 
   @overload(THIS)
   def __init__(self, other: QHolder) -> None:
@@ -259,9 +258,8 @@ class QHolder(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHolder::QHolder(const QHolder &other)
-    self._noteCreation(QHolder, lambda: Rituals.call(
-        'ritual_ZN7QHolderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHolder, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN7QHolderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

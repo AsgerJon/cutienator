@@ -125,9 +125,8 @@ class ChartThemeDark(ChartTheme):
     Qt's own words: https://doc.qt.io/qt-6/chartthemedark.html#ChartThemeDark
     """
     #  ChartThemeDark::ChartThemeDark()
-    self._noteCreation(ChartThemeDark, lambda: Rituals.call(
-        'ritual_ZN14ChartThemeDarkC1Ev',
-    ))
+    self._noteCreation(ChartThemeDark, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ChartThemeDarkC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeDark) -> None:
@@ -145,9 +144,9 @@ class ChartThemeDark(ChartTheme):
       Python's own.
     """
     #  ChartThemeDark::ChartThemeDark(const ChartThemeDark &other)
-    self._noteCreation(ChartThemeDark, lambda: Rituals.call(
-        'ritual_ZN14ChartThemeDarkC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeDark, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ChartThemeDarkC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

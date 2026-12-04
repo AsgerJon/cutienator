@@ -253,9 +253,8 @@ class ComponentRelationshipChange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-componentrelationshipchange.html
     """
     #  Qt3DCore::ComponentRelationshipChange::ComponentRelationshipChange()
-    self._noteCreation(ComponentRelationshipChange, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1Ev',
-    ))
+    self._noteCreation(ComponentRelationshipChange, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ComponentRelationshipChange) -> None:
@@ -278,10 +277,10 @@ class ComponentRelationshipChange(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::ComponentRelationshipChange::
     #      ComponentRelationshipChange(const
     #      Qt3DCore::ComponentRelationshipChange &other)
-    self._noteCreation(ComponentRelationshipChange, lambda: Rituals.call(
+    self._noteCreation(ComponentRelationshipChange, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

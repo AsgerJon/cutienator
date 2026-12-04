@@ -115,9 +115,9 @@ class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QDebugStateSaver::QDebugStateSaver(QDebug &dbg)
-    self._noteCreation(QDebugStateSaver, lambda: Rituals.call(
-        'ritual_ZN16QDebugStateSaverC1ER6QDebug', self._addressOf(dbg),
-    ))
+    self._noteCreation(QDebugStateSaver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QDebugStateSaverC1ER6QDebug',
+        self._addressOf(dbg)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -673,9 +673,8 @@ class QSplitterPrivate(QFramePrivate):
     https://doc.qt.io/qt-6/qsplitterprivate.html#QSplitterPrivate
     """
     #  QSplitterPrivate::QSplitterPrivate()
-    self._noteCreation(QSplitterPrivate, lambda: Rituals.call(
-        'ritual_ZN16QSplitterPrivateC1Ev',
-    ))
+    self._noteCreation(QSplitterPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QSplitterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

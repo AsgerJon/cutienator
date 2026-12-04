@@ -311,9 +311,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
         Passed on as it is: a QString is made of it for the call.
       """
       #  QtFontStyle::Key::Key(const QString &styleString)
-      self._noteCreation(QtFontStyle.Key, lambda: Rituals.call(
-          'ritual_ZN11QtFontStyle3KeyC1ERK7QString', styleString,
-      ))
+      self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERK7QString', styleString))
 
     @overload()
     def __init__(self) -> None:
@@ -324,9 +323,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qtfontstyle-key.html#Key
       """
       #  QtFontStyle::Key::Key()
-      self._noteCreation(QtFontStyle.Key, lambda: Rituals.call(
-          'ritual_ZN11QtFontStyle3KeyC1Ev',
-      ))
+      self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, o: QtFontStyle.Key) -> None:
@@ -344,9 +342,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QtFontStyle::Key::Key(const Key &o)
-      self._noteCreation(QtFontStyle.Key, lambda: Rituals.call(
-          'ritual_ZN11QtFontStyle3KeyC1ERKS0_', self._valueOf(o),
-      ))
+      self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERKS0_', self._valueOf(o)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,9 +595,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtFontStyle::QtFontStyle(const Key &k)
-    self._noteCreation(QtFontStyle, lambda: Rituals.call(
-        'ritual_ZN11QtFontStyleC1ERKNS_3KeyE', self._valueOf(k),
-    ))
+    self._noteCreation(QtFontStyle, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QtFontStyleC1ERKNS_3KeyE', self._valueOf(k)))
 
   @overload(THIS)
   def __init__(self, other: QtFontStyle) -> None:
@@ -618,9 +614,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtFontStyle::QtFontStyle(const QtFontStyle &other)
-    self._noteCreation(QtFontStyle, lambda: Rituals.call(
-        'ritual_ZN11QtFontStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtFontStyle, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QtFontStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,9 +143,8 @@ class QStateForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qstateforeign.html#QStateForeign
     """
     #  QStateForeign::QStateForeign()
-    self._noteCreation(QStateForeign, lambda: Rituals.call(
-        'ritual_ZN13QStateForeignC1Ev',
-    ))
+    self._noteCreation(QStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN13QStateForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStateForeign) -> None:
@@ -163,9 +162,9 @@ class QStateForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStateForeign::QStateForeign(const QStateForeign &other)
-    self._noteCreation(QStateForeign, lambda: Rituals.call(
-        'ritual_ZN13QStateForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN13QStateForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

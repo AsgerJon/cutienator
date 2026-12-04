@@ -489,9 +489,8 @@ class QCylinderGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qcylindergeometryprivate.html
     """
     #  Qt3DExtras::QCylinderGeometryPrivate::QCylinderGeometryPrivate()
-    self._noteCreation(QCylinderGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras24QCylinderGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QCylinderGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras24QCylinderGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

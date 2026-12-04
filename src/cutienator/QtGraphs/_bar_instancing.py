@@ -129,10 +129,9 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString BarInstancing::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13BarInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13BarInstancing2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,9 +397,8 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/barinstancing.html#BarInstancing
     """
     #  BarInstancing::BarInstancing()
-    self._noteCreation(BarInstancing, lambda: Rituals.call(
-        'ritual_ZN13BarInstancingC1Ev',
-    ))
+    self._noteCreation(BarInstancing, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13BarInstancingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

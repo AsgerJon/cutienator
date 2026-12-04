@@ -244,9 +244,8 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpixmapstyledescriptor.html#QPixmapStyleDescriptor
     """
     #  QPixmapStyleDescriptor::QPixmapStyleDescriptor()
-    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.call(
-        'ritual_ZN22QPixmapStyleDescriptorC1Ev',
-    ))
+    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QPixmapStyleDescriptorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPixmapStyleDescriptor) -> None:
@@ -267,9 +266,9 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapStyleDescriptor::QPixmapStyleDescriptor(const
     #      QPixmapStyleDescriptor &other)
-    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.call(
-        'ritual_ZN22QPixmapStyleDescriptorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QPixmapStyleDescriptorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -177,9 +177,8 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-registerautoparent.html
     """
     #  QQmlPrivate::RegisterAutoParent::RegisterAutoParent()
-    self._noteCreation(RegisterAutoParent, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate18RegisterAutoParentC1Ev',
-    ))
+    self._noteCreation(RegisterAutoParent, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate18RegisterAutoParentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterAutoParent) -> None:
@@ -201,10 +200,9 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterAutoParent::RegisterAutoParent(const
     #      QQmlPrivate::RegisterAutoParent &other)
-    self._noteCreation(RegisterAutoParent, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate18RegisterAutoParentC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RegisterAutoParent, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate18RegisterAutoParentC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

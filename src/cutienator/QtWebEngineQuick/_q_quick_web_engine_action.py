@@ -143,10 +143,9 @@ class QQuickWebEngineAction(QObject):
       The text Qt gave back.
     """
     #  QString QQuickWebEngineAction::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickWebEngineAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN21QQuickWebEngineAction2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,12 +304,11 @@ class QQuickWebEngineAction(QObject):
     #  QQuickWebEngineAction::QQuickWebEngineAction(const QVariant &data,
     #      const QString &text, const QString &iconName, bool enabled,
     #      QObject *parent)
-    self._noteCreation(QQuickWebEngineAction, lambda: Rituals.call(
+    self._noteCreation(QQuickWebEngineAction, lambda: Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN21QQuickWebEngineActionC1ERK8QVariantRK7QStringS5_bP7QObj'
-        'ect',
-        self._valueOf(data), text, iconName, enabled, self._addressOf(parent,
-        'QObject'),
-    ))
+        'ect', self._valueOf(data), text, iconName, enabled,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObject)
   @overload(NoneType)
@@ -331,10 +329,9 @@ class QQuickWebEngineAction(QObject):
       object.
     """
     #  QQuickWebEngineAction::QQuickWebEngineAction(QObject *parent)
-    self._noteCreation(QQuickWebEngineAction, lambda: Rituals.call(
-        'ritual_ZN21QQuickWebEngineActionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickWebEngineAction, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN21QQuickWebEngineActionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

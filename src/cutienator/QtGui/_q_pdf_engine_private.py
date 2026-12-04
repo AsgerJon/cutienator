@@ -382,11 +382,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       #  QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const QString
       #      &fileName, const QByteArray &data, const QString &mimeType)
       self._noteCreation(
-          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.call(
+          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERK7QStringRK1'
-              '0QByteArrayS3_',
-              fileName, self._valueOf(data), mimeType,
-          ))
+              '0QByteArrayS3_', fileName, self._valueOf(data), mimeType))
 
     @overload(THIS)
     def __init__(self, other: QPdfEnginePrivate.AttachmentInfo) -> None:
@@ -409,10 +408,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       #  QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const
       #      QPdfEnginePrivate::AttachmentInfo &other)
       self._noteCreation(
-          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.call(
+          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,9 +638,9 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       https://doc.qt.io/qt-6/qpdfengineprivate-destinfo.html#DestInfo
       """
       #  QPdfEnginePrivate::DestInfo::DestInfo()
-      self._noteCreation(QPdfEnginePrivate.DestInfo, lambda: Rituals.call(
-          'ritual_ZN17QPdfEnginePrivate8DestInfoC1Ev',
-      ))
+      self._noteCreation(
+          QPdfEnginePrivate.DestInfo, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN17QPdfEnginePrivate8DestInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPdfEnginePrivate.DestInfo) -> None:
@@ -662,10 +661,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       """
       #  QPdfEnginePrivate::DestInfo::DestInfo(const
       #      QPdfEnginePrivate::DestInfo &other)
-      self._noteCreation(QPdfEnginePrivate.DestInfo, lambda: Rituals.call(
-          'ritual_ZN17QPdfEnginePrivate8DestInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QPdfEnginePrivate.DestInfo, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN17QPdfEnginePrivate8DestInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -889,9 +888,9 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       """
       #  QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult()
       self._noteCreation(
-          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.call(
-              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev',
-          ))
+          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -917,10 +916,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       #  QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult(
       #      const QPdfEnginePrivate::ShadingFunctionResult &other)
       self._noteCreation(
-          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.call(
+          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2161,9 +2160,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     https://doc.qt.io/qt-6/qpdfengineprivate.html#QPdfEnginePrivate
     """
     #  QPdfEnginePrivate::QPdfEnginePrivate()
-    self._noteCreation(QPdfEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN17QPdfEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QPdfEnginePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QPdfEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

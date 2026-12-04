@@ -364,9 +364,8 @@ class QObjectPickerPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qobjectpickerprivate.html
     """
     #  Qt3DRender::QObjectPickerPrivate::QObjectPickerPrivate()
-    self._noteCreation(QObjectPickerPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender20QObjectPickerPrivateC1Ev',
-    ))
+    self._noteCreation(QObjectPickerPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20QObjectPickerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

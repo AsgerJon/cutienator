@@ -365,9 +365,9 @@ class QAbstract3DSeriesThemeOverrideBitField(CuteMixin, metaclass=MetaCute):
     #  QAbstract3DSeriesThemeOverrideBitField::
     #      QAbstract3DSeriesThemeOverrideBitField()
     self._noteCreation(
-        QAbstract3DSeriesThemeOverrideBitField, lambda: Rituals.call(
-            'ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldC1Ev',
-        ))
+        QAbstract3DSeriesThemeOverrideBitField, lambda: Rituals.callFrom(
+            'QtDataVisualization',
+            'ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstract3DSeriesThemeOverrideBitField) -> None:
@@ -391,10 +391,10 @@ class QAbstract3DSeriesThemeOverrideBitField(CuteMixin, metaclass=MetaCute):
     #      QAbstract3DSeriesThemeOverrideBitField(const
     #      QAbstract3DSeriesThemeOverrideBitField &other)
     self._noteCreation(
-        QAbstract3DSeriesThemeOverrideBitField, lambda: Rituals.call(
+        QAbstract3DSeriesThemeOverrideBitField, lambda: Rituals.callFrom(
+            'QtDataVisualization',
             'ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

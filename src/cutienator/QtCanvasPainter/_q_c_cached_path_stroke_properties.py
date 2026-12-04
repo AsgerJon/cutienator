@@ -267,9 +267,10 @@ class QCCachedPathStrokeProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qccachedpathstrokeproperties.html
     """
     #  QCCachedPathStrokeProperties::QCCachedPathStrokeProperties()
-    self._noteCreation(QCCachedPathStrokeProperties, lambda: Rituals.call(
-        'ritual_ZN28QCCachedPathStrokePropertiesC1Ev',
-    ))
+    self._noteCreation(
+        QCCachedPathStrokeProperties, lambda: Rituals.callFrom(
+            'QtCanvasPainter',
+            'ritual_ZN28QCCachedPathStrokePropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCCachedPathStrokeProperties) -> None:
@@ -290,10 +291,11 @@ class QCCachedPathStrokeProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QCCachedPathStrokeProperties::QCCachedPathStrokeProperties(const
     #      QCCachedPathStrokeProperties &other)
-    self._noteCreation(QCCachedPathStrokeProperties, lambda: Rituals.call(
-        'ritual_ZN28QCCachedPathStrokePropertiesC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QCCachedPathStrokeProperties, lambda: Rituals.callFrom(
+            'QtCanvasPainter',
+            'ritual_ZN28QCCachedPathStrokePropertiesC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

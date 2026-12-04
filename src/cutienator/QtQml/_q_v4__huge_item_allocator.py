@@ -253,9 +253,9 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-hugeitemallocator-hugechunk.html#HugeChunk
       """
       #  QV4::HugeItemAllocator::HugeChunk::HugeChunk()
-      self._noteCreation(HugeItemAllocator.HugeChunk, lambda: Rituals.call(
-          'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1Ev',
-      ))
+      self._noteCreation(
+          HugeItemAllocator.HugeChunk, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: HugeItemAllocator.HugeChunk) -> None:
@@ -277,10 +277,10 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::HugeItemAllocator::HugeChunk::HugeChunk(const
       #      QV4::HugeItemAllocator::HugeChunk &other)
-      self._noteCreation(HugeItemAllocator.HugeChunk, lambda: Rituals.call(
-          'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          HugeItemAllocator.HugeChunk, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,9 +418,9 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::HugeItemAllocator::HugeItemAllocator(const QV4::HugeItemAllocator
     #      &other)
-    self._noteCreation(HugeItemAllocator, lambda: Rituals.call(
-        'ritual_ZN3QV417HugeItemAllocatorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(HugeItemAllocator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV417HugeItemAllocatorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

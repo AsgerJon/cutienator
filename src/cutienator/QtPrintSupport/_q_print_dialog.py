@@ -125,10 +125,9 @@ class QPrintDialog(QAbstractPrintDialog):
       The text Qt gave back.
     """
     #  QString QPrintDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QPrintDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrintDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,10 +332,9 @@ class QPrintDialog(QAbstractPrintDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPrintDialog::QPrintDialog(QPrinter *printer, QWidget *parent)
-    self._noteCreation(QPrintDialog, lambda: Rituals.call(
-        'ritual_ZN12QPrintDialogC1EP8QPrinterP7QWidget',
-        self._addressOf(printer), self._addressOf(parent),
-    ))
+    self._noteCreation(QPrintDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrintDialogC1EP8QPrinterP7QWidget',
+        self._addressOf(printer), self._addressOf(parent)))
 
   @overload()
   @overload(QWidget)
@@ -355,9 +353,9 @@ class QPrintDialog(QAbstractPrintDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPrintDialog::QPrintDialog(QWidget *parent)
-    self._noteCreation(QPrintDialog, lambda: Rituals.call(
-        'ritual_ZN12QPrintDialogC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QPrintDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrintDialogC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

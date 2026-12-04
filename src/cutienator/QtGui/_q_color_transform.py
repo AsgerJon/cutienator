@@ -240,10 +240,9 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QColorTransform &ct1, const QColorTransform
     #      &ct2)
-    return Rituals.call(
-        'ritual_ZeqRK15QColorTransformS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK15QColorTransformS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -271,10 +270,9 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QColorTransform &ct1, const QColorTransform
     #      &ct2)
-    return Rituals.call(
-        'ritual_ZneRK15QColorTransformS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK15QColorTransformS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -299,9 +297,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcolortransform.html#QColorTransform
     """
     #  QColorTransform::QColorTransform()
-    self._noteCreation(QColorTransform, lambda: Rituals.call(
-        'ritual_ZN15QColorTransformC1Ev',
-    ))
+    self._noteCreation(QColorTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QColorTransformC1Ev'))
 
   @overload(THIS)
   def __init__(self, colorTransform: QColorTransform) -> None:
@@ -321,9 +318,9 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransform::QColorTransform(const QColorTransform
     #      &colorTransform)
-    self._noteCreation(QColorTransform, lambda: Rituals.call(
-        'ritual_ZN15QColorTransformC1ERKS_', self._valueOf(colorTransform),
-    ))
+    self._noteCreation(QColorTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QColorTransformC1ERKS_',
+        self._valueOf(colorTransform)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

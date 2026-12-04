@@ -398,9 +398,9 @@ class QSGDefaultRenderContext(QSGRenderContext):
       """
       #  QSGDefaultRenderContext::InitParams::InitParams()
       self._noteCreation(
-          QSGDefaultRenderContext.InitParams, lambda: Rituals.call(
-              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev',
-          ))
+          QSGDefaultRenderContext.InitParams, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGDefaultRenderContext.InitParams) -> None:
@@ -423,10 +423,10 @@ class QSGDefaultRenderContext(QSGRenderContext):
       #  QSGDefaultRenderContext::InitParams::InitParams(const
       #      QSGDefaultRenderContext::InitParams &other)
       self._noteCreation(
-          QSGDefaultRenderContext.InitParams, lambda: Rituals.call(
+          QSGDefaultRenderContext.InitParams, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN23QSGDefaultRenderContext10InitParamsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,10 +491,9 @@ class QSGDefaultRenderContext(QSGRenderContext):
     """
     #  QString QSGDefaultRenderContext::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QSGDefaultRenderContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QSGDefaultRenderContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1137,10 +1136,9 @@ class QSGDefaultRenderContext(QSGRenderContext):
       object.
     """
     #  QSGDefaultRenderContext::QSGDefaultRenderContext(QSGContext *context)
-    self._noteCreation(QSGDefaultRenderContext, lambda: Rituals.call(
-        'ritual_ZN23QSGDefaultRenderContextC1EP10QSGContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QSGDefaultRenderContext, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QSGDefaultRenderContextC1EP10QSGContext',
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

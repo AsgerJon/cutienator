@@ -182,10 +182,9 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QV4::ScopedProperty::ScopedProperty(Scope &scope)
-    self._noteCreation(ScopedProperty, lambda: Rituals.call(
-        'ritual_ZN3QV414ScopedPropertyC1ERNS_5ScopeE',
-        self._addressOf(scope),
-    ))
+    self._noteCreation(ScopedProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414ScopedPropertyC1ERNS_5ScopeE',
+        self._addressOf(scope)))
 
   @overload(THIS)
   def __init__(self, other: ScopedProperty) -> None:
@@ -204,9 +203,9 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::ScopedProperty::ScopedProperty(const QV4::ScopedProperty &other)
-    self._noteCreation(ScopedProperty, lambda: Rituals.call(
-        'ritual_ZN3QV414ScopedPropertyC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ScopedProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414ScopedPropertyC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

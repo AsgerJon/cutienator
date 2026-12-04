@@ -168,9 +168,8 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hci_filter.html#hci_filter
     """
     #  hci_filter::hci_filter()
-    self._noteCreation(hci_filter, lambda: Rituals.call(
-        'ritual_ZN10hci_filterC1Ev',
-    ))
+    self._noteCreation(hci_filter, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN10hci_filterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: hci_filter) -> None:
@@ -188,9 +187,8 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  hci_filter::hci_filter(const hci_filter &other)
-    self._noteCreation(hci_filter, lambda: Rituals.call(
-        'ritual_ZN10hci_filterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(hci_filter, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN10hci_filterC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

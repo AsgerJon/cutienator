@@ -811,10 +811,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       PaintEngineFeatures().
     """
     #  QPaintEngine::QPaintEngine(PaintEngineFeatures features)
-    self._noteCreation(QPaintEngine, lambda: Rituals.call(
+    self._noteCreation(QPaintEngine, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QPaintEngineC1E6QFlagsINS_18PaintEngineFeatureEE',
-        features.value,
-    ))
+        features.value))
 
   @overload(QPaintEnginePrivate)
   @overload(QPaintEnginePrivate, PaintEngineFeatures)
@@ -843,11 +843,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
     #      PaintEngineFeatures devcaps)
-    self._noteCreation(QPaintEngine, lambda: Rituals.call(
+    self._noteCreation(QPaintEngine, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QPaintEngineC1ER19QPaintEnginePrivate6QFlagsINS_18Paint'
-        'EngineFeatureEE',
-        self._addressOf(data), devcaps.value,
-    ))
+        'EngineFeatureEE', self._addressOf(data), devcaps.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

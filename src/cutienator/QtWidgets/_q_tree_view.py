@@ -166,10 +166,9 @@ class QTreeView(QAbstractItemView):
       The text Qt gave back.
     """
     #  QString QTreeView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QTreeView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTreeView2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1343,9 +1342,9 @@ class QTreeView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTreeView::QTreeView(QWidget *parent)
-    self._noteCreation(QTreeView, lambda: Rituals.call(
-        'ritual_ZN9QTreeViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTreeView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTreeViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QTreeViewPrivate)
   @overload(QTreeViewPrivate, QWidget)
@@ -1373,10 +1372,9 @@ class QTreeView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTreeView::QTreeView(QTreeViewPrivate &dd, QWidget *parent)
-    self._noteCreation(QTreeView, lambda: Rituals.call(
-        'ritual_ZN9QTreeViewC1ER16QTreeViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QTreeView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTreeViewC1ER16QTreeViewPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

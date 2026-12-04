@@ -139,10 +139,9 @@ class DeclarativeAreaSeries(QAreaSeries):
       The text Qt gave back.
     """
     #  QString DeclarativeAreaSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21DeclarativeAreaSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN21DeclarativeAreaSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -655,10 +654,9 @@ class DeclarativeAreaSeries(QAreaSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeAreaSeries::DeclarativeAreaSeries(QObject *parent)
-    self._noteCreation(DeclarativeAreaSeries, lambda: Rituals.call(
-        'ritual_ZN21DeclarativeAreaSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeAreaSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN21DeclarativeAreaSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -191,9 +191,8 @@ class QQuickRotationAnimatorJob(QQuickTransformAnimatorJob):
     https://doc.qt.io/qt-6/qquickrotationanimatorjob.html
     """
     #  QQuickRotationAnimatorJob::QQuickRotationAnimatorJob()
-    self._noteCreation(QQuickRotationAnimatorJob, lambda: Rituals.call(
-        'ritual_ZN25QQuickRotationAnimatorJobC1Ev',
-    ))
+    self._noteCreation(QQuickRotationAnimatorJob, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickRotationAnimatorJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -228,9 +228,8 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-dataentries.html#DataEntries
     """
     #  QtPrivate::DataEntries::DataEntries()
-    self._noteCreation(DataEntries, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate11DataEntriesC1Ev',
-    ))
+    self._noteCreation(DataEntries, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate11DataEntriesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DataEntries) -> None:
@@ -250,9 +249,9 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::DataEntries::DataEntries(const QtPrivate::DataEntries
     #      &other)
-    self._noteCreation(DataEntries, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate11DataEntriesC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(DataEntries, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate11DataEntriesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

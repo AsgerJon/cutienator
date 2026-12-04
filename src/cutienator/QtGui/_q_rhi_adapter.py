@@ -133,9 +133,8 @@ class QRhiAdapter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhiadapter.html#QRhiAdapter
     """
     #  QRhiAdapter::QRhiAdapter()
-    self._noteCreation(QRhiAdapter, lambda: Rituals.call(
-        'ritual_ZN11QRhiAdapterC1Ev',
-    ))
+    self._noteCreation(QRhiAdapter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRhiAdapterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

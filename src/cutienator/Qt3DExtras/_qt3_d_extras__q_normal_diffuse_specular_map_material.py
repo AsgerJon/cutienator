@@ -141,11 +141,10 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     """
     #  QString Qt3DExtras::QNormalDiffuseSpecularMapMaterial::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterial2trEPKcS2_'
-        'i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,11 +527,10 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
     #      QNormalDiffuseSpecularMapMaterial(Qt3DCore::QNode *parent)
     self._noteCreation(
-        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.call(
+        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.callFrom(
+            'Qt3DExtras',
             'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1EPN8'
-            'Qt3DCore5QNodeE',
-            self._addressOf(parent),
-        ))
+            'Qt3DCore5QNodeE', self._addressOf(parent)))
 
   @overload(WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'])
   @overload(
@@ -573,11 +571,11 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     #      QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode
     #      *parent)
     self._noteCreation(
-        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.call(
+        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.callFrom(
+            'Qt3DExtras',
             'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1ERNS'
             '_40QNormalDiffuseSpecularMapMaterialPrivateEPN8Qt3DCore5QNodeE',
-            self._addressOf(dd), self._addressOf(parent),
-        ))
+            self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

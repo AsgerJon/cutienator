@@ -124,9 +124,8 @@ class IntermediateBuffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/intermediatebuffer.html#IntermediateBuffer
     """
     #  IntermediateBuffer::IntermediateBuffer()
-    self._noteCreation(IntermediateBuffer, lambda: Rituals.call(
-        'ritual_ZN18IntermediateBufferC1Ev',
-    ))
+    self._noteCreation(IntermediateBuffer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18IntermediateBufferC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: IntermediateBuffer) -> None:
@@ -147,9 +146,9 @@ class IntermediateBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  IntermediateBuffer::IntermediateBuffer(const IntermediateBuffer
     #      &other)
-    self._noteCreation(IntermediateBuffer, lambda: Rituals.call(
-        'ritual_ZN18IntermediateBufferC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(IntermediateBuffer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18IntermediateBufferC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

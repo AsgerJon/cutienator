@@ -146,10 +146,10 @@ class QDesignerMimeData(QMimeData):
     """
     #  QString qdesigner_internal::QDesignerMimeData::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QList[QDesignerDnDItemInterface], QWidget)
@@ -188,11 +188,11 @@ class QDesignerMimeData(QMimeData):
     """
     #  Qt::DropAction qdesigner_internal::QDesignerMimeData::execDrag(const
     #      QDesignerDnDItems &items, QWidget *dragSource)
-    return Qt.DropAction(Rituals.call(
+    return Qt.DropAction(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData8execDragERK5QList'
-        'IP25QDesignerDnDItemInterfaceEP7QWidget',
-        CuteMixin._valueOf(items), CuteMixin._addressOf(dragSource),
-    ))
+        'IP25QDesignerDnDItemInterfaceEP7QWidget', CuteMixin._valueOf(items),
+        CuteMixin._addressOf(dragSource)))
 
   @staticmethod
   @overload(QList[QDesignerDnDItemInterface])
@@ -217,11 +217,11 @@ class QDesignerMimeData(QMimeData):
     """
     #  void qdesigner_internal::QDesignerMimeData::
     #      removeMovedWidgetsFromSourceForm(const QDesignerDnDItems &items)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData32removeMovedWidge'
         'tsFromSourceFormERK5QListIP25QDesignerDnDItemInterfaceE',
-        CuteMixin._valueOf(items),
-    )
+        CuteMixin._valueOf(items))
 
   @staticmethod
   @overload(Qt.DropAction, QDropEvent)
@@ -250,11 +250,11 @@ class QDesignerMimeData(QMimeData):
     """
     #  void qdesigner_internal::QDesignerMimeData::acceptEventWithAction(Qt::
     #      DropAction desiredAction, QDropEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData21acceptEventWithA'
-        'ctionEN2Qt10DropActionEP10QDropEvent',
-        desiredAction.value, CuteMixin._addressOf(e),
-    )
+        'ctionEN2Qt10DropActionEP10QDropEvent', desiredAction.value,
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QImage, int)
@@ -280,11 +280,10 @@ class QDesignerMimeData(QMimeData):
     #  void
     #      qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage
     #      &image, int alpha)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData20setImageTranspar'
-        'encyER6QImagei',
-        CuteMixin._addressOf(image), alpha,
-    )
+        'encyER6QImagei', CuteMixin._addressOf(image), alpha)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,11 +539,11 @@ class QDesignerMimeData(QMimeData):
     """
     #  qdesigner_internal::QDesignerMimeData::QDesignerMimeData(const
     #      QDesignerDnDItems &items, QDrag *drag)
-    self._noteCreation(QDesignerMimeData, lambda: Rituals.call(
+    self._noteCreation(QDesignerMimeData, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeDataC1ERK5QListIP25QDe'
-        'signerDnDItemInterfaceEP5QDrag',
-        self._valueOf(items), self._addressOf(drag),
-    ))
+        'signerDnDItemInterfaceEP5QDrag', self._valueOf(items),
+        self._addressOf(drag)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

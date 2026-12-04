@@ -152,10 +152,9 @@ class QGraphicsApiFilter(QObject):
     """
     #  QString Qt3DRender::QGraphicsApiFilter::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender18QGraphicsApiFilter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QGraphicsApiFilter2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,10 +478,10 @@ class QGraphicsApiFilter(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QGraphicsApiFilter::QGraphicsApiFilter(QObject *parent)
-    self._noteCreation(QGraphicsApiFilter, lambda: Rituals.call(
+    self._noteCreation(QGraphicsApiFilter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender18QGraphicsApiFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

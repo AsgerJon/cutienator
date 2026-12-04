@@ -119,10 +119,9 @@ class QQuick3DCubeMapTexture(QQuick3DTexture):
     """
     #  QString QQuick3DCubeMapTexture::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuick3DCubeMapTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DCubeMapTexture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,10 +206,9 @@ class QQuick3DCubeMapTexture(QQuick3DTexture):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DCubeMapTexture::QQuick3DCubeMapTexture(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DCubeMapTexture, lambda: Rituals.call(
-        'ritual_ZN22QQuick3DCubeMapTextureC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DCubeMapTexture, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DCubeMapTextureC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

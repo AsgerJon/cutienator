@@ -169,9 +169,9 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QTextEncoder::QTextEncoder(const QTextCodec *codec)
-    self._noteCreation(QTextEncoder, lambda: Rituals.call(
-        'ritual_ZN12QTextEncoderC1EPK10QTextCodec', self._addressOf(codec),
-    ))
+    self._noteCreation(QTextEncoder, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN12QTextEncoderC1EPK10QTextCodec',
+        self._addressOf(codec)))
 
   @overload(QTextCodec, QStringConverterBase.Flags)
   @overload(NoneType, QStringConverterBase.Flags)
@@ -199,11 +199,10 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
     """
     #  QTextEncoder::QTextEncoder(const QTextCodec *codec,
     #      QTextCodec::ConversionFlags flags)
-    self._noteCreation(QTextEncoder, lambda: Rituals.call(
+    self._noteCreation(QTextEncoder, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN12QTextEncoderC1EPK10QTextCodec6QFlagsIN20QStringConverte'
-        'rBase4FlagEE',
-        self._addressOf(codec), flags.value,
-    ))
+        'rBase4FlagEE', self._addressOf(codec), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

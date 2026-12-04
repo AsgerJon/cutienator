@@ -342,9 +342,9 @@ class SelectSignalDialog(QDialog):
       https://doc.qt.io/qt-6/qdesigner_internal-selectsignaldialog-method.html
       """
       #  qdesigner_internal::SelectSignalDialog::Method::Method()
-      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.call(
-          'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1Ev',
-      ))
+      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.callFrom(
+          'QtDesigner',
+          'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1Ev'))
 
     @overload(str, str)
     @overload(str, str, QStringList)
@@ -382,11 +382,10 @@ class SelectSignalDialog(QDialog):
       #      &c, const QString &s, const QStringList &p)
       if p is None:
         p = QStringList()
-      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.call(
+      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.callFrom(
+          'QtDesigner',
           'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERK7QS'
-          'tringS4_RK5QListIS2_E',
-          c, s, self._valueOf(p),
-      ))
+          'tringS4_RK5QListIS2_E', c, s, self._valueOf(p)))
 
     @overload(THIS)
     def __init__(self, other: SelectSignalDialog.Method) -> None:
@@ -409,10 +408,10 @@ class SelectSignalDialog(QDialog):
       """
       #  qdesigner_internal::SelectSignalDialog::Method::Method(const
       #      qdesigner_internal::SelectSignalDialog::Method &other)
-      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.call(
+      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.callFrom(
+          'QtDesigner',
           'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

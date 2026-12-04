@@ -118,10 +118,9 @@ class QOpenGLContextGroup(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLContextGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QOpenGLContextGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QOpenGLContextGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def currentContextGroup() -> Optional[QOpenGLContextGroup]:
@@ -140,9 +139,8 @@ class QOpenGLContextGroup(QObject):
       no object.
     """
     #  QOpenGLContextGroup *QOpenGLContextGroup::currentContextGroup()
-    address = Rituals.call(
-        'ritual_ZN19QOpenGLContextGroup19currentContextGroupEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QOpenGLContextGroup19currentContextGroupEv')
     return QOpenGLContextGroup._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,9 +233,8 @@ class QOpenGLContextGroup(QObject):
     https://doc.qt.io/qt-6/qopenglcontextgroup.html#QOpenGLContextGroup
     """
     #  QOpenGLContextGroup::QOpenGLContextGroup()
-    self._noteCreation(QOpenGLContextGroup, lambda: Rituals.call(
-        'ritual_ZN19QOpenGLContextGroupC1Ev',
-    ))
+    self._noteCreation(QOpenGLContextGroup, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QOpenGLContextGroupC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

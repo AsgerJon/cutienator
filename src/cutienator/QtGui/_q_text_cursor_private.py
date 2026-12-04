@@ -133,10 +133,9 @@ class QTextCursorPrivate(QSharedData):
       no object.
     """
     #  QTextCursorPrivate *QTextCursorPrivate::getPrivate(QTextCursor *c)
-    address = Rituals.call(
-        'ritual_ZN18QTextCursorPrivate10getPrivateEP11QTextCursor',
-        CuteMixin._addressOf(c),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QTextCursorPrivate10getPrivateEP11QTextCursor',
+        CuteMixin._addressOf(c))
     return QTextCursorPrivate._cuteAt(address)
 
   @staticmethod
@@ -171,11 +170,10 @@ class QTextCursorPrivate(QSharedData):
     """
     #  QTextCursor QTextCursorPrivate::fromPosition(QTextDocumentPrivate *d,
     #      int pos)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QTextCursorPrivate12fromPositionEP20QTextDocumentPrivat'
-        'ei',
-        CuteMixin._addressOf(d), pos,
-    )
+        'ei', CuteMixin._addressOf(d), pos)
     return QTextCursor._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,10 +691,9 @@ class QTextCursorPrivate(QSharedData):
       object.
     """
     #  QTextCursorPrivate::QTextCursorPrivate(QTextDocumentPrivate *p)
-    self._noteCreation(QTextCursorPrivate, lambda: Rituals.call(
-        'ritual_ZN18QTextCursorPrivateC1EP20QTextDocumentPrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QTextCursorPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QTextCursorPrivateC1EP20QTextDocumentPrivate',
+        self._addressOf(p)))
 
   @overload(THIS)
   def __init__(self, rhs: QTextCursorPrivate) -> None:
@@ -716,9 +713,8 @@ class QTextCursorPrivate(QSharedData):
       Python's own.
     """
     #  QTextCursorPrivate::QTextCursorPrivate(const QTextCursorPrivate &rhs)
-    self._noteCreation(QTextCursorPrivate, lambda: Rituals.call(
-        'ritual_ZN18QTextCursorPrivateC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QTextCursorPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QTextCursorPrivateC1ERKS_', self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -178,9 +178,8 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhelpsearchresult.html#QHelpSearchResult
     """
     #  QHelpSearchResult::QHelpSearchResult()
-    self._noteCreation(QHelpSearchResult, lambda: Rituals.call(
-        'ritual_ZN17QHelpSearchResultC1Ev',
-    ))
+    self._noteCreation(QHelpSearchResult, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpSearchResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHelpSearchResult) -> None:
@@ -200,9 +199,9 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHelpSearchResult::QHelpSearchResult(const QHelpSearchResult &other)
-    self._noteCreation(QHelpSearchResult, lambda: Rituals.call(
-        'ritual_ZN17QHelpSearchResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHelpSearchResult, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpSearchResultC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QUrl, str, str)
   def __init__(self, url: QUrl, title: str, snippet: str) -> None:
@@ -228,10 +227,9 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpSearchResult::QHelpSearchResult(const QUrl &url, const QString
     #      &title, const QString &snippet)
-    self._noteCreation(QHelpSearchResult, lambda: Rituals.call(
-        'ritual_ZN17QHelpSearchResultC1ERK4QUrlRK7QStringS5_',
-        self._valueOf(url), title, snippet,
-    ))
+    self._noteCreation(QHelpSearchResult, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpSearchResultC1ERK4QUrlRK7QStringS5_',
+        self._valueOf(url), title, snippet))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

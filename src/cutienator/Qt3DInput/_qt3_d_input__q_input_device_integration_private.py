@@ -166,9 +166,10 @@ class QInputDeviceIntegrationPrivate(QObjectPrivate):
     """
     #  Qt3DInput::QInputDeviceIntegrationPrivate::
     #      QInputDeviceIntegrationPrivate()
-    self._noteCreation(QInputDeviceIntegrationPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput30QInputDeviceIntegrationPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QInputDeviceIntegrationPrivate, lambda: Rituals.callFrom(
+            'Qt3DInput',
+            'ritual_ZN9Qt3DInput30QInputDeviceIntegrationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

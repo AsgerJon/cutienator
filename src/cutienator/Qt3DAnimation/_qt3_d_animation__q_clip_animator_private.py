@@ -176,9 +176,9 @@ class QClipAnimatorPrivate(Qt3DAnimation.QAbstractClipAnimatorPrivate):
     https://doc.qt.io/qt-6/qt3danimation-qclipanimatorprivate.html
     """
     #  Qt3DAnimation::QClipAnimatorPrivate::QClipAnimatorPrivate()
-    self._noteCreation(QClipAnimatorPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation20QClipAnimatorPrivateC1Ev',
-    ))
+    self._noteCreation(QClipAnimatorPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation20QClipAnimatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

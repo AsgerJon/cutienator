@@ -127,10 +127,9 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
       The text Qt gave back.
     """
     #  QString QExtensionManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QExtensionManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QExtensionManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,10 +262,9 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
       object. May be left out, as in Qt: it is then None.
     """
     #  QExtensionManager::QExtensionManager(QObject *parent)
-    self._noteCreation(QExtensionManager, lambda: Rituals.call(
-        'ritual_ZN17QExtensionManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QExtensionManager, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QExtensionManagerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

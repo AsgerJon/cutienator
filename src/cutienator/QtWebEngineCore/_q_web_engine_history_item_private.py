@@ -203,10 +203,11 @@ class QWebEngineHistoryItemPrivate(QSharedData):
     """
     #  QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(const
     #      QWebEngineHistoryItemPrivate &other)
-    self._noteCreation(QWebEngineHistoryItemPrivate, lambda: Rituals.call(
-        'ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWebEngineHistoryItemPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_',
+            self._valueOf(other)))
 
   @overload()
   @overload(int)
@@ -236,11 +237,11 @@ class QWebEngineHistoryItemPrivate(QSharedData):
     """
     #  QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(
     #      QtWebEngineCore::WebContentsAdapterClient *client, int index)
-    self._noteCreation(QWebEngineHistoryItemPrivate, lambda: Rituals.call(
-        'ritual_ZN28QWebEngineHistoryItemPrivateC1EPN15QtWebEngineCore24Web'
-        'ContentsAdapterClientEi',
-        client, index,
-    ))
+    self._noteCreation(
+        QWebEngineHistoryItemPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN28QWebEngineHistoryItemPrivateC1EPN15QtWebEngineCore24'
+            'Web' 'ContentsAdapterClientEi', client, index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

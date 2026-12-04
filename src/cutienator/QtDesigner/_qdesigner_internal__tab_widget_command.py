@@ -246,11 +246,10 @@ class TabWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::TabWidgetCommand::TabWidgetCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(TabWidgetCommand, lambda: Rituals.call(
+    self._noteCreation(TabWidgetCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16TabWidgetCommandC1EP28QDesignerForm'
-        'WindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'WindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

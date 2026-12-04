@@ -121,10 +121,9 @@ class QQuickPathPercent(QQuickPathElement):
       The text Qt gave back.
     """
     #  QString QQuickPathPercent::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickPathPercent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathPercent2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,10 +260,9 @@ class QQuickPathPercent(QQuickPathElement):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPathPercent::QQuickPathPercent(QObject *parent)
-    self._noteCreation(QQuickPathPercent, lambda: Rituals.call(
-        'ritual_ZN17QQuickPathPercentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPathPercent, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathPercentC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

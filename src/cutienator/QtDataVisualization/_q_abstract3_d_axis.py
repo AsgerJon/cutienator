@@ -152,10 +152,9 @@ class QAbstract3DAxis(QObject):
       The text Qt gave back.
     """
     #  QString QAbstract3DAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstract3DAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15QAbstract3DAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,10 +551,10 @@ class QAbstract3DAxis(QObject):
     """
     #  QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate *d, QObject
     #      *parent)
-    self._noteCreation(QAbstract3DAxis, lambda: Rituals.call(
+    self._noteCreation(QAbstract3DAxis, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN15QAbstract3DAxisC1EP22QAbstract3DAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

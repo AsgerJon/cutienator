@@ -240,10 +240,10 @@ class LineArrowItem(QGraphicsLineItem):
     """
     #  LineArrowItem::LineArrowItem(ChartAxisElement *axis, QGraphicsItem
     #      *parent)
-    self._noteCreation(LineArrowItem, lambda: Rituals.call(
+    self._noteCreation(LineArrowItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13LineArrowItemC1EP16ChartAxisElementP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._addressOf(axis), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

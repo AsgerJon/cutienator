@@ -139,9 +139,8 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qiodevicebase.html#QIODeviceBase
     """
     #  QIODeviceBase::QIODeviceBase()
-    self._noteCreation(QIODeviceBase, lambda: Rituals.call(
-        'ritual_ZN13QIODeviceBaseC1Ev',
-    ))
+    self._noteCreation(QIODeviceBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QIODeviceBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIODeviceBase) -> None:
@@ -159,10 +158,9 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIODeviceBase::QIODeviceBase(const QIODeviceBase &other)
-    self._noteCreation(QIODeviceBase, lambda: Rituals.call(
-        'ritual_ZN13QIODeviceBaseC1ERKS_',
-        self._valueOf(other, 'QIODeviceBase'),
-    ))
+    self._noteCreation(QIODeviceBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QIODeviceBaseC1ERKS_',
+        self._valueOf(other, 'QIODeviceBase')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

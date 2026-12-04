@@ -126,10 +126,9 @@ class QAbstractNetworkCache(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractNetworkCache::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QAbstractNetworkCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QAbstractNetworkCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,10 +285,9 @@ class QAbstractNetworkCache(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractNetworkCache::QAbstractNetworkCache(QObject *parent)
-    self._noteCreation(QAbstractNetworkCache, lambda: Rituals.call(
-        'ritual_ZN21QAbstractNetworkCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QAbstractNetworkCacheC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractNetworkCachePrivate, QObject)
   @overload(QAbstractNetworkCachePrivate, NoneType)
@@ -320,11 +318,11 @@ class QAbstractNetworkCache(QObject):
     """
     #  QAbstractNetworkCache::QAbstractNetworkCache(
     #      QAbstractNetworkCachePrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractNetworkCache, lambda: Rituals.call(
+    self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QAbstractNetworkCacheC1ER28QAbstractNetworkCachePrivate'
-        'P7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'P7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,9 +127,8 @@ class ErrorObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-errorobjectdata.html#ErrorObjectData
     """
     #  QV4::Heap::ErrorObjectData::ErrorObjectData()
-    self._noteCreation(ErrorObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap15ErrorObjectDataC1Ev',
-    ))
+    self._noteCreation(ErrorObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap15ErrorObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ErrorObjectData) -> None:
@@ -150,10 +149,9 @@ class ErrorObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ErrorObjectData::ErrorObjectData(const
     #      QV4::Heap::ErrorObjectData &other)
-    self._noteCreation(ErrorObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap15ErrorObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ErrorObjectData'),
-    ))
+    self._noteCreation(ErrorObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap15ErrorObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ErrorObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

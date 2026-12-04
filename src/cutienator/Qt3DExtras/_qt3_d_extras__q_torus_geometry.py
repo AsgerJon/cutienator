@@ -123,10 +123,9 @@ class QTorusGeometry(Qt3DCore.QGeometry):
     """
     #  QString Qt3DExtras::QTorusGeometry::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras14QTorusGeometry2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras14QTorusGeometry2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,10 +436,10 @@ class QTorusGeometry(Qt3DCore.QGeometry):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::QTorusGeometry::QTorusGeometry(QNode *parent)
-    self._noteCreation(QTorusGeometry, lambda: Rituals.call(
+    self._noteCreation(QTorusGeometry, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras14QTorusGeometryC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DExtras.QTorusGeometryPrivate'])
   @overload(WAIT['Qt3DExtras.QTorusGeometryPrivate'], Qt3DCore.QNode)
@@ -471,11 +470,11 @@ class QTorusGeometry(Qt3DCore.QGeometry):
     """
     #  Qt3DExtras::QTorusGeometry::QTorusGeometry(QTorusGeometryPrivate &dd,
     #      QNode *parent)
-    self._noteCreation(QTorusGeometry, lambda: Rituals.call(
+    self._noteCreation(QTorusGeometry, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras14QTorusGeometryC1ERNS_21QTorusGeometryPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

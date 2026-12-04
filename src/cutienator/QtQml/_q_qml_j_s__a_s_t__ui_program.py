@@ -261,12 +261,11 @@ class UiProgram(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiProgram::UiProgram(UiHeaderItemList *headers,
     #      UiObjectMemberList *members)
-    self._noteCreation(UiProgram, lambda: Rituals.call(
+    self._noteCreation(UiProgram, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST9UiProgramC1EPNS0_16UiHeaderItemListEPNS0_18Ui'
-        'ObjectMemberListE',
-        self._addressOf(pool), self._addressOf(headers),
-        self._addressOf(members),
-    ))
+        'ObjectMemberListE', self._addressOf(pool), self._addressOf(headers),
+        self._addressOf(members)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

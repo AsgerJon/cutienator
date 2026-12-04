@@ -479,10 +479,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCanvasBoxShadow &lhs, const QCanvasBoxShadow
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QCanvasBoxShadowS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK16QCanvasBoxShadowS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -510,10 +509,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCanvasBoxShadow &lhs, const QCanvasBoxShadow
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QCanvasBoxShadowS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK16QCanvasBoxShadowS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -547,10 +545,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasBoxShadow &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK16QCanvasBoxShadow',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK16QCanvasBoxShadow',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -575,10 +572,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCanvasBoxShadow &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK16QCanvasBoxShadow',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK16QCanvasBoxShadow',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -605,9 +601,8 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasboxshadow.html#QCanvasBoxShadow
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow()
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
-        'ritual_ZN16QCanvasBoxShadowC1Ev',
-    ))
+    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1Ev'))
 
   @overload(float, float, float, float)
   def __init__(
@@ -642,9 +637,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow(qreal x, qreal y, qreal width,
     #      qreal height)
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
-        'ritual_ZN16QCanvasBoxShadowC1Edddd', x, y, width, height,
-    ))
+    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1Edddd', x, y, width,
+        height))
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
@@ -663,9 +658,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow(const QRectF &rect)
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
-        'ritual_ZN16QCanvasBoxShadowC1ERK6QRectF', self._valueOf(rect),
-    ))
+    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1ERK6QRectF',
+        self._valueOf(rect)))
 
   @overload(THIS)
   def __init__(self, p: QCanvasBoxShadow) -> None:
@@ -684,9 +679,9 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow(const QCanvasBoxShadow &a0)
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
-        'ritual_ZN16QCanvasBoxShadowC1ERKS_', self._valueOf(p),
-    ))
+    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1ERKS_',
+        self._valueOf(p)))
 
   @overload(QCanvasBoxShadowPrivate)
   @overload(NoneType)
@@ -707,10 +702,10 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow(QCanvasBoxShadowPrivate *p)
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
+    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN16QCanvasBoxShadowC1EP23QCanvasBoxShadowPrivate',
-        self._addressOf(p),
-    ))
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -384,11 +384,10 @@ class StateTable(CuteMixin, metaclass=MetaCute):
         #      QScxmlExecutableContent::StateTable::Array::const_iterator
         #      &other)
         self._noteCreation(
-            StateTable.Array.const_iterator, lambda: Rituals.call(
+            StateTable.Array.const_iterator, lambda: Rituals.callFrom(
+                'QtScxml',
                 'ritual_ZN23QScxmlExecutableContent10StateTable5Array14cons'
-                't_iteratorC1ERKS2_',
-                self._valueOf(other),
-            ))
+                't_iteratorC1ERKS2_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,10 +598,10 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       """
       #  QScxmlExecutableContent::StateTable::Array::Array(const
       #      QScxmlExecutableContent::StateTable::Array &other)
-      self._noteCreation(StateTable.Array, lambda: Rituals.call(
+      self._noteCreation(StateTable.Array, lambda: Rituals.callFrom(
+          'QtScxml',
           'ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     @overload(object)
     def __init__(self, start: object) -> None:
@@ -626,10 +625,10 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       """
       #  QScxmlExecutableContent::StateTable::Array::Array(const int *start)
       start = self._memoryOf(start, ctypes.c_int, False)
-      self._noteCreation(StateTable.Array, lambda: Rituals.call(
+      self._noteCreation(StateTable.Array, lambda: Rituals.callFrom(
+          'QtScxml',
           'ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1EPKi',
-          start[0],
-      ))
+          start[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1150,9 +1149,9 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qscxmlexecutablecontent-statetable-state.html
       """
       #  QScxmlExecutableContent::StateTable::State::State()
-      self._noteCreation(StateTable.State, lambda: Rituals.call(
-          'ritual_ZN23QScxmlExecutableContent10StateTable5StateC1Ev',
-      ))
+      self._noteCreation(StateTable.State, lambda: Rituals.callFrom(
+          'QtScxml',
+          'ritual_ZN23QScxmlExecutableContent10StateTable5StateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: StateTable.State) -> None:
@@ -1174,10 +1173,10 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       """
       #  QScxmlExecutableContent::StateTable::State::State(const
       #      QScxmlExecutableContent::StateTable::State &other)
-      self._noteCreation(StateTable.State, lambda: Rituals.call(
+      self._noteCreation(StateTable.State, lambda: Rituals.callFrom(
+          'QtScxml',
           'ritual_ZN23QScxmlExecutableContent10StateTable5StateC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1477,9 +1476,9 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qscxmlexecutablecontent-statetable-transition.html
       """
       #  QScxmlExecutableContent::StateTable::Transition::Transition()
-      self._noteCreation(StateTable.Transition, lambda: Rituals.call(
-          'ritual_ZN23QScxmlExecutableContent10StateTable10TransitionC1Ev',
-      ))
+      self._noteCreation(StateTable.Transition, lambda: Rituals.callFrom(
+          'QtScxml',
+          'ritual_ZN23QScxmlExecutableContent10StateTable10TransitionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: StateTable.Transition) -> None:
@@ -1502,11 +1501,10 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       """
       #  QScxmlExecutableContent::StateTable::Transition::Transition(const
       #      QScxmlExecutableContent::StateTable::Transition &other)
-      self._noteCreation(StateTable.Transition, lambda: Rituals.call(
+      self._noteCreation(StateTable.Transition, lambda: Rituals.callFrom(
+          'QtScxml',
           'ritual_ZN23QScxmlExecutableContent10StateTable10TransitionC1ERKS'
-          '1_',
-          self._valueOf(other),
-      ))
+          '1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2028,9 +2026,8 @@ class StateTable(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-statetable.html#StateTable
     """
     #  QScxmlExecutableContent::StateTable::StateTable()
-    self._noteCreation(StateTable, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10StateTableC1Ev',
-    ))
+    self._noteCreation(StateTable, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10StateTableC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StateTable) -> None:
@@ -2052,10 +2049,9 @@ class StateTable(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::StateTable::StateTable(const
     #      QScxmlExecutableContent::StateTable &other)
-    self._noteCreation(StateTable, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent10StateTableC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StateTable, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10StateTableC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

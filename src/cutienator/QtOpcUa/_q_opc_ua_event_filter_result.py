@@ -214,9 +214,8 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaeventfilterresult.html
     """
     #  QOpcUaEventFilterResult::QOpcUaEventFilterResult()
-    self._noteCreation(QOpcUaEventFilterResult, lambda: Rituals.call(
-        'ritual_ZN23QOpcUaEventFilterResultC1Ev',
-    ))
+    self._noteCreation(QOpcUaEventFilterResult, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN23QOpcUaEventFilterResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaEventFilterResult) -> None:
@@ -237,9 +236,9 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEventFilterResult::QOpcUaEventFilterResult(const
     #      QOpcUaEventFilterResult &a0)
-    self._noteCreation(QOpcUaEventFilterResult, lambda: Rituals.call(
-        'ritual_ZN23QOpcUaEventFilterResultC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaEventFilterResult, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN23QOpcUaEventFilterResultC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

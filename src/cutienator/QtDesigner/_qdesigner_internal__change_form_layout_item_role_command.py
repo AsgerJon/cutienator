@@ -129,11 +129,11 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     """
     #  unsigned int qdesigner_internal::ChangeFormLayoutItemRoleCommand::
     #      possibleOperations(QDesignerFormEditorInterface *core, QWidget *w)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand18po'
         'ssibleOperationsEP28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-    )
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -173,11 +173,11 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     #  QFormLayout *qdesigner_internal::ChangeFormLayoutItemRoleCommand::
     #      managedFormLayoutOf(QDesignerFormEditorInterface *core, QWidget
     #      *w)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand19ma'
         'nagedFormLayoutOfEP28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-    )
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
     from ..QtWidgets import QFormLayout
     return QFormLayout._cuteAt(address)
 
@@ -207,11 +207,10 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     """
     #  Operation qdesigner_internal::ChangeFormLayoutItemRoleCommand::
     #      reverseOperation(Operation op)
-    return ChangeFormLayoutItemRoleCommand.Operation(Rituals.call(
+    return ChangeFormLayoutItemRoleCommand.Operation(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand16re'
-        'verseOperationENS0_9OperationE',
-        op.value,
-    ))
+        'verseOperationENS0_9OperationE', op.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,11 +313,12 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     #  qdesigner_internal::ChangeFormLayoutItemRoleCommand::
     #      ChangeFormLayoutItemRoleCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(ChangeFormLayoutItemRoleCommand, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommandC1EP'
-        '28QDesignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+    self._noteCreation(
+        ChangeFormLayoutItemRoleCommand, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommandC'
+            '1EP' '28QDesignerFormWindowInterface',
+            self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

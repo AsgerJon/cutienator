@@ -497,9 +497,8 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
       """
       #  QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex()
       self._noteCreation(
-          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.call(
-              'ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1Ev',
-          ))
+          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGCurveFillNode.CurveNodeVertex) -> None:
@@ -522,10 +521,10 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
       #  QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex(const
       #      QSGCurveFillNode::CurveNodeVertex &other)
       self._noteCreation(
-          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.call(
+          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,10 +601,9 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
       The text Qt gave back.
     """
     #  QString QSGCurveFillNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QSGCurveFillNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGCurveFillNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def attributes() -> QSGGeometry.AttributeSet:
@@ -623,7 +621,8 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
       Python owns it.
     """
     #  const QSGGeometry::AttributeSet &QSGCurveFillNode::attributes()
-    address = Rituals.call('ritual_ZN16QSGCurveFillNode10attributesEv')
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGCurveFillNode10attributesEv')
     return QSGGeometry.AttributeSet._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1339,9 +1338,8 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
     https://doc.qt.io/qt-6/qsgcurvefillnode.html#QSGCurveFillNode
     """
     #  QSGCurveFillNode::QSGCurveFillNode()
-    self._noteCreation(QSGCurveFillNode, lambda: Rituals.call(
-        'ritual_ZN16QSGCurveFillNodeC1Ev',
-    ))
+    self._noteCreation(QSGCurveFillNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGCurveFillNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

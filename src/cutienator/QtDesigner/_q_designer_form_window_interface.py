@@ -183,10 +183,9 @@ class QDesignerFormWindowInterface(QWidget):
     """
     #  QString QDesignerFormWindowInterface::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QDesignerFormWindowInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN28QDesignerFormWindowInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWidget)
@@ -217,10 +216,10 @@ class QDesignerFormWindowInterface(QWidget):
     """
     #  QDesignerFormWindowInterface
     #      *QDesignerFormWindowInterface::findFormWindow(QWidget *w)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QWidget',
-        CuteMixin._addressOf(w),
-    )
+        CuteMixin._addressOf(w))
     return QDesignerFormWindowInterface._cuteAt(address)
 
   @staticmethod
@@ -251,10 +250,10 @@ class QDesignerFormWindowInterface(QWidget):
     """
     #  QDesignerFormWindowInterface
     #      *QDesignerFormWindowInterface::findFormWindow(QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     return QDesignerFormWindowInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

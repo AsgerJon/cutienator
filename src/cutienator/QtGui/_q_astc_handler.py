@@ -108,10 +108,9 @@ class QAstcHandler(QTextureFileHandler):
     """
     #  bool QAstcHandler::canRead(const QByteArray &suffix, const QByteArray
     #      &block)
-    return Rituals.call(
-        'ritual_ZN12QAstcHandler7canReadERK10QByteArrayS2_',
-        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QAstcHandler7canReadERK10QByteArrayS2_',
+        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

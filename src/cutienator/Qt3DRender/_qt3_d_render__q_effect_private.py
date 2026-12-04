@@ -197,9 +197,8 @@ class QEffectPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qeffectprivate.html#QEffectPrivate
     """
     #  Qt3DRender::QEffectPrivate::QEffectPrivate()
-    self._noteCreation(QEffectPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender14QEffectPrivateC1Ev',
-    ))
+    self._noteCreation(QEffectPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QEffectPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

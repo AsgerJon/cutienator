@@ -129,10 +129,9 @@ class QSplashScreen(QWidget):
       The text Qt gave back.
     """
     #  QString QSplashScreen::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QSplashScreen2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QSplashScreen2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +296,10 @@ class QSplashScreen(QWidget):
     if pixmap is None:
       from ..QtGui import QPixmap
       pixmap = QPixmap()
-    self._noteCreation(QSplashScreen, lambda: Rituals.call(
+    self._noteCreation(QSplashScreen, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QSplashScreenC1ERK7QPixmap6QFlagsIN2Qt10WindowTypeEE',
-        self._valueOf(pixmap), f.value,
-    ))
+        self._valueOf(pixmap), f.value))
 
   @overload(QScreen)
   @overload(NoneType)
@@ -341,11 +340,10 @@ class QSplashScreen(QWidget):
     if pixmap is None:
       from ..QtGui import QPixmap
       pixmap = QPixmap()
-    self._noteCreation(QSplashScreen, lambda: Rituals.call(
+    self._noteCreation(QSplashScreen, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QSplashScreenC1EP7QScreenRK7QPixmap6QFlagsIN2Qt10Window'
-        'TypeEE',
-        self._addressOf(screen), self._valueOf(pixmap), f.value,
-    ))
+        'TypeEE', self._addressOf(screen), self._valueOf(pixmap), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -347,9 +347,8 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qfactoryloader-private.html#Private
       """
       #  QFactoryLoader::Private::Private()
-      self._noteCreation(QFactoryLoader.Private, lambda: Rituals.call(
-          'ritual_ZN14QFactoryLoader7PrivateC1Ev',
-      ))
+      self._noteCreation(QFactoryLoader.Private, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QFactoryLoader7PrivateC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,11 +433,10 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFactoryLoader::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN14QFactoryLoader2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QFactoryLoader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   def refreshAll() -> None:
@@ -448,7 +446,7 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfactoryloader.html#refreshAll
     """
     #  void QFactoryLoader::refreshAll()
-    Rituals.call('ritual_ZN14QFactoryLoader10refreshAllEv')
+    Rituals.callFrom('QtCore', 'ritual_ZN14QFactoryLoader10refreshAllEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,10 +652,10 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QFactoryLoader::QFactoryLoader(const char *iid, const QString &suffix,
     #      Qt::CaseSensitivity a2)
-    self._noteCreation(QFactoryLoader, lambda: Rituals.call(
+    self._noteCreation(QFactoryLoader, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QFactoryLoaderC1EPKcRK7QStringN2Qt15CaseSensitivityE',
-        self._bytesOf(iid), suffix, cs.value,
-    ))
+        self._bytesOf(iid), suffix, cs.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

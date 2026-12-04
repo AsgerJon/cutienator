@@ -134,10 +134,9 @@ class QQuickSwipeView(QQuickContainer):
       The text Qt gave back.
     """
     #  QString QQuickSwipeView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickSwipeView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickSwipeView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -168,10 +167,10 @@ class QQuickSwipeView(QQuickContainer):
     """
     #  QQuickSwipeViewAttached
     #      *QQuickSwipeView::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN15QQuickSwipeView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickSwipeViewAttached
     return QQuickSwipeViewAttached._cuteAt(address)
 
@@ -359,10 +358,9 @@ class QQuickSwipeView(QQuickContainer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSwipeView::QQuickSwipeView(QQuickItem *parent)
-    self._noteCreation(QQuickSwipeView, lambda: Rituals.call(
-        'ritual_ZN15QQuickSwipeViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickSwipeView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickSwipeViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

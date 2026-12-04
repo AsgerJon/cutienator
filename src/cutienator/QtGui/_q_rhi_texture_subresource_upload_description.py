@@ -630,9 +630,9 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
     #  QRhiTextureSubresourceUploadDescription::
     #      QRhiTextureSubresourceUploadDescription()
     self._noteCreation(
-        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
-            'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1Ev',
-        ))
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1Ev'))
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
@@ -654,10 +654,10 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
     #  QRhiTextureSubresourceUploadDescription::
     #      QRhiTextureSubresourceUploadDescription(const QImage &image)
     self._noteCreation(
-        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERK6QImage',
-            self._valueOf(image),
-        ))
+            self._valueOf(image)))
 
   @overload(QByteArray)
   def __init__(self, data: QByteArray) -> None:
@@ -679,11 +679,10 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
     #  QRhiTextureSubresourceUploadDescription::
     #      QRhiTextureSubresourceUploadDescription(const QByteArray &data)
     self._noteCreation(
-        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERK10QByte'
-            'Array',
-            self._valueOf(data),
-        ))
+            'Array', self._valueOf(data)))
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureSubresourceUploadDescription) -> None:
@@ -707,10 +706,10 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureSubresourceUploadDescription(const
     #      QRhiTextureSubresourceUploadDescription &other)
     self._noteCreation(
-        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, data: object, size: int) -> None:
@@ -739,10 +738,10 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
     #      size)
     data = self._memoryOf(data, None, False)
     self._noteCreation(
-        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1EPKvj',
-            data[0], size,
-        ))
+            data[0], size))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

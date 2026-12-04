@@ -155,11 +155,10 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     """
     #  QString QCommandLineParser::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN18QCommandLineParser2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineParser2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   @overload(MessageType, str)
@@ -190,11 +189,10 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     """
     #  void QCommandLineParser::showMessageAndExit(MessageType type, const
     #      QString &message, int exitCode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QCommandLineParser18showMessageAndExitENS_11MessageType'
-        'ERK7QStringi',
-        type.value, message, exitCode,
-    )
+        'ERK7QStringi', type.value, message, exitCode)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,9 +586,8 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcommandlineparser.html#QCommandLineParser
     """
     #  QCommandLineParser::QCommandLineParser()
-    self._noteCreation(QCommandLineParser, lambda: Rituals.call(
-        'ritual_ZN18QCommandLineParserC1Ev',
-    ))
+    self._noteCreation(QCommandLineParser, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineParserC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

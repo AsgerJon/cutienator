@@ -143,9 +143,9 @@ class ExpressionNode(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::ExpressionNode::ExpressionNode()
-    self._noteCreation(ExpressionNode, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14ExpressionNodeC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(ExpressionNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14ExpressionNodeC1Ev',
+        self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -873,10 +873,9 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QEventPoint::QEventPoint(int id, const QPointingDevice *device)
-    self._noteCreation(QEventPoint, lambda: Rituals.call(
-        'ritual_ZN11QEventPointC1EiPK15QPointingDevice',
-        id, self._addressOf(device),
-    ))
+    self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEventPointC1EiPK15QPointingDevice', id,
+        self._addressOf(device)))
 
   @overload(int, State, QPointF, QPointF)
   def __init__(
@@ -912,11 +911,10 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QEventPoint::QEventPoint(int pointId, State state, const QPointF
     #      &scenePosition, const QPointF &globalPosition)
-    self._noteCreation(QEventPoint, lambda: Rituals.call(
-        'ritual_ZN11QEventPointC1EiNS_5StateERK7QPointFS3_',
+    self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEventPointC1EiNS_5StateERK7QPointFS3_',
         pointId, state.value, self._valueOf(scenePosition, 'QPointF'),
-        self._valueOf(globalPosition, 'QPointF'),
-    ))
+        self._valueOf(globalPosition, 'QPointF')))
 
   @overload(THIS)
   def __init__(self, other: QEventPoint) -> None:
@@ -934,9 +932,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QEventPoint::QEventPoint(const QEventPoint &other)
-    self._noteCreation(QEventPoint, lambda: Rituals.call(
-        'ritual_ZN11QEventPointC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEventPointC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

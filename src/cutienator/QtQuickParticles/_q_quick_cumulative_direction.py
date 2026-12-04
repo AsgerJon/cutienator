@@ -134,10 +134,10 @@ class QQuickCumulativeDirection(QQuickDirection):
     """
     #  QString QQuickCumulativeDirection::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN25QQuickCumulativeDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,10 +256,10 @@ class QQuickCumulativeDirection(QQuickDirection):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickCumulativeDirection::QQuickCumulativeDirection(QObject *parent)
-    self._noteCreation(QQuickCumulativeDirection, lambda: Rituals.call(
+    self._noteCreation(QQuickCumulativeDirection, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN25QQuickCumulativeDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

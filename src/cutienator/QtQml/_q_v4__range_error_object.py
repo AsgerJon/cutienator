@@ -101,11 +101,10 @@ class RangeErrorObject(QV4.ErrorObject):
     """
     #  QV4::Object
     #      *QV4::RangeErrorObject::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416RangeErrorObject16defaultPrototypeEPNS_15ExecutionE'
-        'ngineE',
-        CuteMixin._addressOf(e),
-    )
+        'ngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

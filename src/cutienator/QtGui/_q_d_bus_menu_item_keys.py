@@ -183,9 +183,8 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusmenuitemkeys.html#QDBusMenuItemKeys
     """
     #  QDBusMenuItemKeys::QDBusMenuItemKeys()
-    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.call(
-        'ritual_ZN17QDBusMenuItemKeysC1Ev',
-    ))
+    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuItemKeys) -> None:
@@ -205,9 +204,9 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusMenuItemKeys::QDBusMenuItemKeys(const QDBusMenuItemKeys &other)
-    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.call(
-        'ritual_ZN17QDBusMenuItemKeysC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

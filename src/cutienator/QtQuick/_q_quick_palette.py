@@ -147,10 +147,9 @@ class QQuickPalette(QQuickColorGroup):
       The text Qt gave back.
     """
     #  QString QQuickPalette::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickPalette2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickPalette2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultCurrentGroup() -> QPalette.ColorGroup:
@@ -169,9 +168,8 @@ class QQuickPalette(QQuickColorGroup):
       'QPalette.ColorGroup(number)' gives.
     """
     #  QPalette::ColorGroup QQuickPalette::defaultCurrentGroup()
-    return QPalette.ColorGroup(Rituals.call(
-        'ritual_ZN13QQuickPalette19defaultCurrentGroupEv',
-    ))
+    return QPalette.ColorGroup(Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickPalette19defaultCurrentGroupEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,10 +501,9 @@ class QQuickPalette(QQuickColorGroup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPalette::QQuickPalette(QObject *parent)
-    self._noteCreation(QQuickPalette, lambda: Rituals.call(
-        'ritual_ZN13QQuickPaletteC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPalette, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickPaletteC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,10 +136,9 @@ class FaviconProviderHelper(QObject):
       The text Qt gave back.
     """
     #  QString FaviconProviderHelper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21FaviconProviderHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[FaviconProviderHelper]:
@@ -157,7 +156,8 @@ class FaviconProviderHelper(QObject):
       no object.
     """
     #  FaviconProviderHelper *FaviconProviderHelper::instance()
-    address = Rituals.call('ritual_ZN21FaviconProviderHelper8instanceEv')
+    address = Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelper8instanceEv')
     return FaviconProviderHelper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,9 +229,8 @@ class FaviconProviderHelper(QObject):
     https://doc.qt.io/qt-6/faviconproviderhelper.html#FaviconProviderHelper
     """
     #  FaviconProviderHelper::FaviconProviderHelper()
-    self._noteCreation(FaviconProviderHelper, lambda: Rituals.call(
-        'ritual_ZN21FaviconProviderHelperC1Ev',
-    ))
+    self._noteCreation(FaviconProviderHelper, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -483,9 +483,8 @@ class QGrpcCommonOptions(QSharedData):
     https://doc.qt.io/qt-6/qgrpccommonoptions.html#QGrpcCommonOptions
     """
     #  QGrpcCommonOptions::QGrpcCommonOptions()
-    self._noteCreation(QGrpcCommonOptions, lambda: Rituals.call(
-        'ritual_ZN18QGrpcCommonOptionsC1Ev',
-    ))
+    self._noteCreation(QGrpcCommonOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN18QGrpcCommonOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGrpcCommonOptions) -> None:
@@ -506,9 +505,9 @@ class QGrpcCommonOptions(QSharedData):
     """
     #  QGrpcCommonOptions::QGrpcCommonOptions(const QGrpcCommonOptions
     #      &other)
-    self._noteCreation(QGrpcCommonOptions, lambda: Rituals.call(
-        'ritual_ZN18QGrpcCommonOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGrpcCommonOptions, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN18QGrpcCommonOptionsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

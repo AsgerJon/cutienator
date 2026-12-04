@@ -357,11 +357,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ApplicationStateChangedEvent(Qt::ApplicationState newState, bool
       #      forcePropagate)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ApplicationStateChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ApplicationStateChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate28ApplicationStateCh'
-              'angedEventC1EN2Qt16ApplicationStateEb',
-              newState.value, forcePropagate,
-          ))
+              'angedEventC1EN2Qt16ApplicationStateEb', newState.value,
+              forcePropagate))
 
     @overload(THIS)
     def __init__(
@@ -391,11 +392,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent
       #      &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ApplicationStateChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ApplicationStateChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate28ApplicationStateCh'
-              'angedEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'angedEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,11 +543,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QWindowSystemInterfacePrivate::CloseEvent::CloseEvent(QWindow *w)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.CloseEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.CloseEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10CloseEventC1EP7QWi'
-              'ndow',
-              self._addressOf(w),
-          ))
+              'ndow', self._addressOf(w)))
 
     @overload(THIS)
     def __init__(
@@ -572,10 +572,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::CloseEvent::CloseEvent(const
       #      QWindowSystemInterfacePrivate::CloseEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.CloseEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.CloseEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10CloseEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -894,12 +894,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ContextMenuEvent(QWindow *w, bool mouseTriggered, const QPoint
       #      &pos, const QPoint &globalPos, Qt::KeyboardModifiers modifiers)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ContextMenuEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ContextMenuEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventC1'
               'EP7QWindowbRK6QPointS5_6QFlagsIN2Qt16KeyboardModifierEE',
               self._addressOf(w), mouseTriggered, self._valueOf(pos),
-              self._valueOf(globalPos), modifiers.value,
-          ))
+              self._valueOf(globalPos), modifiers.value))
 
     @overload(THIS)
     def __init__(
@@ -927,11 +928,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ContextMenuEvent(const
       #      QWindowSystemInterfacePrivate::ContextMenuEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ContextMenuEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ContextMenuEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,12 +1134,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::EnterEvent::EnterEvent(QWindow
       #      *enter, const QPointF &local, const QPointF &global)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.EnterEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.EnterEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10EnterEventC1EP7QWi'
-              'ndowRK7QPointFS5_',
-              self._addressOf(enter), self._valueOf(local, 'QPointF'),
-              self._valueOf(global_, 'QPointF'),
-          ))
+              'ndowRK7QPointFS5_', self._addressOf(enter),
+              self._valueOf(local, 'QPointF'),
+              self._valueOf(global_, 'QPointF')))
 
     @overload(THIS)
     def __init__(
@@ -1164,10 +1165,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::EnterEvent::EnterEvent(const
       #      QWindowSystemInterfacePrivate::EnterEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.EnterEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.EnterEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10EnterEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1394,11 +1395,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ExposeEvent::ExposeEvent(QWindow
       #      *window, const QRegion &region)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ExposeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ExposeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1EP7QW'
-              'indowRK7QRegion',
-              self._addressOf(window), self._valueOf(region),
-          ))
+              'indowRK7QRegion', self._addressOf(window),
+              self._valueOf(region)))
 
     @overload(THIS)
     def __init__(
@@ -1424,11 +1426,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ExposeEvent::ExposeEvent(const
       #      QWindowSystemInterfacePrivate::ExposeEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ExposeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ExposeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1625,11 +1627,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
       #      QString &fileName)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FileOpenEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FileOpenEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventC1ERK'
-              '7QString',
-              fileName,
-          ))
+              '7QString', fileName))
 
     @overload(QUrl)
     def __init__(self, url: QUrl) -> None:
@@ -1651,11 +1653,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
       #      QUrl &url)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FileOpenEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FileOpenEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventC1ERK'
-              '4QUrl',
-              self._valueOf(url),
-          ))
+              '4QUrl', self._valueOf(url)))
 
     @overload(THIS)
     def __init__(
@@ -1682,11 +1684,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
       #      QWindowSystemInterfacePrivate::FileOpenEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FileOpenEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FileOpenEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1882,11 +1884,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::FlushEventsEvent::
       #      FlushEventsEvent(QEventLoop::ProcessEventsFlags f)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FlushEventsEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FlushEventsEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventC1'
-              'E6QFlagsIN10QEventLoop17ProcessEventsFlagEE',
-              f.value,
-          ))
+              'E6QFlagsIN10QEventLoop17ProcessEventsFlagEE', f.value))
 
     @overload(THIS)
     def __init__(
@@ -1914,11 +1916,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      FlushEventsEvent(const
       #      QWindowSystemInterfacePrivate::FlushEventsEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FlushEventsEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FlushEventsEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2116,11 +2118,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::FocusWindowEvent::
       #      FocusWindowEvent(QWindow *focusedWindow, Qt::FocusReason r)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FocusWindowEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FocusWindowEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16FocusWindowEventC1'
-              'EP7QWindowN2Qt11FocusReasonE',
-              self._addressOf(focusedWindow), r.value,
-          ))
+              'EP7QWindowN2Qt11FocusReasonE', self._addressOf(focusedWindow),
+              r.value))
 
     @overload(THIS)
     def __init__(
@@ -2148,11 +2151,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      FocusWindowEvent(const
       #      QWindowSystemInterfacePrivate::FocusWindowEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.FocusWindowEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.FocusWindowEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16FocusWindowEventC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2406,12 +2409,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      GeometryChangeEvent(QWindow *window, QRect requestedGeometry,
       #      QRect newGeometry)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.GeometryChangeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.GeometryChangeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate19GeometryChangeEven'
-              'tC1EP7QWindow5QRectS3_',
-              self._addressOf(window), self._valueOf(requestedGeometry),
-              self._valueOf(newGeometry),
-          ))
+              'tC1EP7QWindow5QRectS3_', self._addressOf(window),
+              self._valueOf(requestedGeometry), self._valueOf(newGeometry)))
 
     @overload(THIS)
     def __init__(
@@ -2440,11 +2443,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      GeometryChangeEvent(const
       #      QWindowSystemInterfacePrivate::GeometryChangeEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.GeometryChangeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.GeometryChangeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate19GeometryChangeEven'
-              'tC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'tC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2920,15 +2923,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      QPointingDevice *dev, int fingerCount, QPointF pos, QPointF
       #      globalPos, qreal realValue, QPointF delta)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.GestureEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.GestureEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate12GestureEventC1EP7Q'
               'WindowmN2Qt17NativeGestureTypeEPK15QPointingDevicei7QPointFS'
-              '8_dS8_',
-              self._addressOf(window), time, type.value,
-              self._addressOf(dev), fingerCount, self._valueOf(pos,
-              'QPointF'), self._valueOf(globalPos, 'QPointF'), realValue,
-              self._valueOf(delta, 'QPointF'),
-          ))
+              '8_dS8_', self._addressOf(window), time, type.value,
+              self._addressOf(dev), fingerCount,
+              self._valueOf(pos, 'QPointF'),
+              self._valueOf(globalPos, 'QPointF'), realValue,
+              self._valueOf(delta, 'QPointF')))
 
     @overload(THIS)
     def __init__(
@@ -2955,11 +2959,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::GestureEvent::GestureEvent(const
       #      QWindowSystemInterfacePrivate::GestureEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.GestureEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.GestureEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate12GestureEventC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3177,10 +3181,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::InputEvent::InputEvent(const
       #      QWindowSystemInterfacePrivate::InputEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.InputEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.InputEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10InputEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3684,13 +3688,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
         from . import QInputDevice
         device = QInputDevice.primaryKeyboard()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate8KeyEventC1EP7QWindo'
               'wmN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEERK7QStringb'
-              'tPK12QInputDevice',
-              self._addressOf(w), time, t.value, k, mods.value, text,
-              autorep, count, self._addressOf(device),
-          ))
+              'tPK12QInputDevice', self._addressOf(w), time, t.value, k,
+              mods.value, text, autorep, count, self._addressOf(device)))
 
     @overload(
         QWindow, int, QEvent.Type, int, Qt.KeyboardModifiers, int, int, int,
@@ -3815,14 +3818,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
         from . import QInputDevice
         device = QInputDevice.primaryKeyboard()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate8KeyEventC1EP7QWindo'
               'wmN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStri'
-              'ngbtPK12QInputDevice',
-              self._addressOf(w), time, t.value, k, mods.value, nativeSC,
-              nativeVK, nativeMods, text, autorep, count,
-              self._addressOf(device),
-          ))
+              'ngbtPK12QInputDevice', self._addressOf(w), time, t.value, k,
+              mods.value, nativeSC, nativeVK, nativeMods, text, autorep,
+              count, self._addressOf(device)))
 
     @overload(THIS)
     def __init__(
@@ -3848,10 +3850,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::KeyEvent::KeyEvent(const
       #      QWindowSystemInterfacePrivate::KeyEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate8KeyEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3999,11 +4001,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::LeaveEvent::LeaveEvent(QWindow
       #      *leave)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.LeaveEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.LeaveEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1EP7QWi'
-              'ndow',
-              self._addressOf(leave),
-          ))
+              'ndow', self._addressOf(leave)))
 
     @overload(THIS)
     def __init__(
@@ -4029,10 +4030,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::LeaveEvent::LeaveEvent(const
       #      QWindowSystemInterfacePrivate::LeaveEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.LeaveEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.LeaveEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4571,16 +4572,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
         from . import QPointingDevice
         device = QPointingDevice.primaryPointingDevice()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.MouseEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.MouseEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10MouseEventC1EP7QWi'
               'ndowmRK7QPointFS5_6QFlagsIN2Qt11MouseButtonEES6_INS7_16Keybo'
               'ardModifierEES8_N6QEvent4TypeENS7_16MouseEventSourceEbPK15QP'
-              'ointingDevicei',
-              self._addressOf(w), time, self._valueOf(local, 'QPointF'),
+              'ointingDevicei', self._addressOf(w), time,
+              self._valueOf(local, 'QPointF'),
               self._valueOf(global_, 'QPointF'), state.value, mods.value,
               b.value, type.value, src.value, frame, self._addressOf(device),
-              evPtId,
-          ))
+              evPtId))
 
     @overload(THIS)
     def __init__(
@@ -4606,10 +4607,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::MouseEvent::MouseEvent(const
       #      QWindowSystemInterfacePrivate::MouseEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.MouseEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.MouseEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10MouseEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4805,11 +4806,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::PaintEvent::PaintEvent(QWindow
       #      *window, const QRegion &region)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.PaintEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.PaintEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10PaintEventC1EP7QWi'
-              'ndowRK7QRegion',
-              self._addressOf(window), self._valueOf(region),
-          ))
+              'ndowRK7QRegion', self._addressOf(window),
+              self._valueOf(region)))
 
     @overload(THIS)
     def __init__(
@@ -4835,10 +4836,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::PaintEvent::PaintEvent(const
       #      QWindowSystemInterfacePrivate::PaintEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.PaintEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.PaintEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10PaintEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4988,11 +4989,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::PlatformPanelEvent::
       #      PlatformPanelEvent(QWindow *w)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.PlatformPanelEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.PlatformPanelEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEvent'
-              'C1EP7QWindow',
-              self._addressOf(w),
-          ))
+              'C1EP7QWindow', self._addressOf(w)))
 
     @overload(THIS)
     def __init__(
@@ -5020,11 +5021,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      PlatformPanelEvent(const
       #      QWindowSystemInterfacePrivate::PlatformPanelEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.PlatformPanelEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.PlatformPanelEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEvent'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5175,11 +5176,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(const
       #      QWindowSystemInterfacePrivate::PointerEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.PointerEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.PointerEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate12PointerEventC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5344,11 +5345,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::
       #      SafeAreaMarginsChangedEvent(QWindow *w)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsCha'
-              'ngedEventC1EP7QWindow',
-              self._addressOf(w),
-          ))
+              'ngedEventC1EP7QWindow', self._addressOf(w)))
 
     @overload(THIS)
     def __init__(
@@ -5378,11 +5379,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent
       #      &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsCha'
-              'ngedEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ngedEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5629,11 +5630,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ScreenGeometryEvent::
       #      ScreenGeometryEvent(QScreen *s, const QRect &g, const QRect &ag)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenGeometryEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenGeometryEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate19ScreenGeometryEven'
-              'tC1EP7QScreenRK5QRectS5_',
-              self._addressOf(s), self._valueOf(g), self._valueOf(ag),
-          ))
+              'tC1EP7QScreenRK5QRectS5_', self._addressOf(s),
+              self._valueOf(g), self._valueOf(ag)))
 
     @overload(THIS)
     def __init__(
@@ -5662,11 +5664,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ScreenGeometryEvent(const
       #      QWindowSystemInterfacePrivate::ScreenGeometryEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenGeometryEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenGeometryEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate19ScreenGeometryEven'
-              'tC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'tC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5905,11 +5907,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
       #      ScreenLogicalDotsPerInchEvent(QScreen *s, qreal dx, qreal dy)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsP'
-              'erInchEventC1EP7QScreendd',
-              self._addressOf(s), dx, dy,
-          ))
+              'erInchEventC1EP7QScreendd', self._addressOf(s), dx, dy))
 
     @overload(THIS)
     def __init__(
@@ -5939,11 +5941,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent
       #      &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsP'
-              'erInchEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'erInchEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6147,11 +6149,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ScreenOrientationEvent::
       #      ScreenOrientationEvent(QScreen *s, Qt::ScreenOrientation o)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenOrientationEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenOrientationEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate22ScreenOrientationE'
-              'ventC1EP7QScreenN2Qt17ScreenOrientationE',
-              self._addressOf(s), o.value,
-          ))
+              'ventC1EP7QScreenN2Qt17ScreenOrientationE', self._addressOf(s),
+              o.value))
 
     @overload(THIS)
     def __init__(
@@ -6180,11 +6183,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ScreenOrientationEvent(const
       #      QWindowSystemInterfacePrivate::ScreenOrientationEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenOrientationEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenOrientationEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate22ScreenOrientationE'
-              'ventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6382,11 +6385,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::
       #      ScreenRefreshRateEvent(QScreen *s, qreal r)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenRefreshRateEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenRefreshRateEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateE'
-              'ventC1EP7QScreend',
-              self._addressOf(s), r,
-          ))
+              'ventC1EP7QScreend', self._addressOf(s), r))
 
     @overload(THIS)
     def __init__(
@@ -6415,11 +6418,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ScreenRefreshRateEvent(const
       #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ScreenRefreshRateEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ScreenRefreshRateEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateE'
-              'ventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6645,14 +6648,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      Qt::MouseButtons b, qreal xTilt, qreal yTilt, qreal tpressure,
       #      qreal rotation, qreal z, Qt::KeyboardModifiers mods)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletEnterProximityEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletEnterProximityEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate25TabletEnterProximi'
               'tyEventC1EP7QWindowmRK7QPointFS5_PK15QPointingDevice6QFlagsI'
               'N2Qt11MouseButtonEEdddddS9_INSA_16KeyboardModifierEE',
               self._addressOf(w), time, self._valueOf(local, 'QPointF'),
               self._valueOf(global_, 'QPointF'), self._addressOf(device),
-              b.value, xTilt, yTilt, tpressure, rotation, z, mods.value,
-          ))
+              b.value, xTilt, yTilt, tpressure, rotation, z, mods.value))
 
     @overload(THIS)
     def __init__(
@@ -6681,11 +6685,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      TabletEnterProximityEvent(const
       #      QWindowSystemInterfacePrivate::TabletEnterProximityEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletEnterProximityEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletEnterProximityEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate25TabletEnterProximi'
-              'tyEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'tyEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6792,11 +6796,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  void QWindowSystemInterfacePrivate::TabletEvent::
       #      setPlatformSynthesizesMouse(bool v)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtGui',
           'ritual_ZN29QWindowSystemInterfacePrivate11TabletEvent27setPlatfo'
-          'rmSynthesizesMouseEb',
-          v,
-      )
+          'rmSynthesizesMouseEb', v)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7228,15 +7231,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      qreal xTilt, qreal yTilt, qreal tpressure, qreal rotation, qreal
       #      z, Qt::KeyboardModifiers mods)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate11TabletEventC1EP7QW'
               'indowmRK7QPointFS5_PK15QPointingDevice6QFlagsIN2Qt11MouseBut'
-              'tonEEddddddS9_INSA_16KeyboardModifierEE',
-              self._addressOf(w), time, self._valueOf(local, 'QPointF'),
+              'tonEEddddddS9_INSA_16KeyboardModifierEE', self._addressOf(w),
+              time, self._valueOf(local, 'QPointF'),
               self._valueOf(global_, 'QPointF'), self._addressOf(device),
               b.value, pressure, xTilt, yTilt, tpressure, rotation, z,
-              mods.value,
-          ))
+              mods.value))
 
     @overload(THIS)
     def __init__(
@@ -7262,11 +7266,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::TabletEvent::TabletEvent(const
       #      QWindowSystemInterfacePrivate::TabletEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate11TabletEventC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7523,14 +7527,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      Qt::MouseButtons b, qreal xTilt, qreal yTilt, qreal tpressure,
       #      qreal rotation, qreal z, Qt::KeyboardModifiers mods)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletLeaveProximityEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletLeaveProximityEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate25TabletLeaveProximi'
               'tyEventC1EP7QWindowmRK7QPointFS5_PK15QPointingDevice6QFlagsI'
               'N2Qt11MouseButtonEEdddddS9_INSA_16KeyboardModifierEE',
               self._addressOf(w), time, self._valueOf(local, 'QPointF'),
               self._valueOf(global_, 'QPointF'), self._addressOf(device),
-              b.value, xTilt, yTilt, tpressure, rotation, z, mods.value,
-          ))
+              b.value, xTilt, yTilt, tpressure, rotation, z, mods.value))
 
     @overload(THIS)
     def __init__(
@@ -7559,11 +7564,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      TabletLeaveProximityEvent(const
       #      QWindowSystemInterfacePrivate::TabletLeaveProximityEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TabletLeaveProximityEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TabletLeaveProximityEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate25TabletLeaveProximi'
-              'tyEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'tyEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7699,10 +7704,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QWindowSystemInterfacePrivate::ThemeChangeEvent::ThemeChangeEvent()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ThemeChangeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ThemeChangeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16ThemeChangeEventC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -7730,11 +7736,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ThemeChangeEvent(const
       #      QWindowSystemInterfacePrivate::ThemeChangeEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.ThemeChangeEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.ThemeChangeEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate16ThemeChangeEventC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8001,13 +8007,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      ulong time, QEvent::Type t, const QPointingDevice *device, const
       #      QList<QEventPoint> &p, Qt::KeyboardModifiers mods)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TouchEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TouchEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10TouchEventC1EP7QWi'
               'ndowmN6QEvent4TypeEPK15QPointingDeviceRK5QListI11QEventPoint'
-              'E6QFlagsIN2Qt16KeyboardModifierEE',
-              self._addressOf(w), time, t.value, self._addressOf(device),
-              self._valueOf(p), mods.value,
-          ))
+              'E6QFlagsIN2Qt16KeyboardModifierEE', self._addressOf(w), time,
+              t.value, self._addressOf(device), self._valueOf(p),
+              mods.value))
 
     @overload(THIS)
     def __init__(
@@ -8033,10 +8039,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::TouchEvent::TouchEvent(const
       #      QWindowSystemInterfacePrivate::TouchEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.TouchEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.TouchEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10TouchEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8222,10 +8228,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::UserEvent::UserEvent(const
       #      QWindowSystemInterfacePrivate::UserEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.UserEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.UserEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate9UserEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8797,16 +8803,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
         from . import QPointingDevice
         device = QPointingDevice.primaryPointingDevice()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WheelEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WheelEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10WheelEventC1EP7QWi'
               'ndowmRK7QPointFS5_6QPointS6_iN2Qt11OrientationE6QFlagsINS7_1'
               '6KeyboardModifierEENS7_11ScrollPhaseENS7_16MouseEventSourceE'
-              'bPK15QPointingDevice',
-              self._addressOf(w), time, self._valueOf(local, 'QPointF'),
+              'bPK15QPointingDevice', self._addressOf(w), time,
+              self._valueOf(local, 'QPointF'),
               self._valueOf(global_, 'QPointF'), self._valueOf(pixelD),
               self._valueOf(angleD), qt4D, qt4O.value, mods.value,
-              phase.value, src.value, inverted, self._addressOf(device),
-          ))
+              phase.value, src.value, inverted, self._addressOf(device)))
 
     @overload(THIS)
     def __init__(
@@ -8832,10 +8838,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::WheelEvent::WheelEvent(const
       #      QWindowSystemInterfacePrivate::WheelEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WheelEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WheelEvent, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate10WheelEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9007,11 +9013,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::
       #      WindowDevicePixelRatioChangedEvent(QWindow *w)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelR'
-              'atioChangedEventC1EP7QWindow',
-              self._addressOf(w),
-          ))
+              'atioChangedEventC1EP7QWindow', self._addressOf(w)))
 
     @overload(THIS)
     def __init__(
@@ -9041,11 +9047,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      QWindowSystemInterfacePrivate::
       #      WindowDevicePixelRatioChangedEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelR'
-              'atioChangedEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'atioChangedEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9207,11 +9213,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::WindowScreenChangedEvent::
       #      WindowScreenChangedEvent(QWindow *w, QScreen *s)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowScreenChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowScreenChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChange'
-              'dEventC1EP7QWindowP7QScreen',
-              self._addressOf(w), self._addressOf(s),
-          ))
+              'dEventC1EP7QWindowP7QScreen', self._addressOf(w),
+              self._addressOf(s)))
 
     @overload(THIS)
     def __init__(
@@ -9240,11 +9247,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      WindowScreenChangedEvent(const
       #      QWindowSystemInterfacePrivate::WindowScreenChangedEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowScreenChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowScreenChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChange'
-              'dEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'dEventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9483,11 +9490,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      WindowStateChangedEvent(QWindow *_window, Qt::WindowStates
       #      _newState, Qt::WindowStates _oldState)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowStateChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowStateChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChanged'
               'EventC1EP7QWindow6QFlagsIN2Qt11WindowStateEES6_',
-              self._addressOf(_window), _newState.value, _oldState.value,
-          ))
+              self._addressOf(_window), _newState.value, _oldState.value))
 
     @overload(THIS)
     def __init__(
@@ -9516,11 +9524,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      WindowStateChangedEvent(const
       #      QWindowSystemInterfacePrivate::WindowStateChangedEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowStateChangedEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowStateChangedEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChanged'
-              'EventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'EventC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9783,11 +9791,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #      WindowSystemEvent(const
       #      QWindowSystemInterfacePrivate::WindowSystemEvent &other)
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowSystemEvent, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowSystemEvent,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate17WindowSystemEventC'
-              '1ERKS0_',
-              self._valueOf(other),
-          ))
+              '1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9981,10 +9989,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterfacePrivate::WindowSystemEventList::
       #      WindowSystemEventList()
       self._noteCreation(
-          QWindowSystemInterfacePrivate.WindowSystemEventList, lambda: Rituals.call(
+          QWindowSystemInterfacePrivate.WindowSystemEventList,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN29QWindowSystemInterfacePrivate21WindowSystemEventL'
-              'istC1Ev',
-          ))
+              'istC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10162,10 +10171,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
     """
     #  qsizetype QWindowSystemInterfacePrivate::windowSystemEventsQueued()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate24windowSystemEventsQueued'
-        'Ev',
-    )
+        'Ev')
 
   @staticmethod
   def nonUserInputEventsQueued() -> bool:
@@ -10177,10 +10186,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
     """
     #  bool QWindowSystemInterfacePrivate::nonUserInputEventsQueued()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate24nonUserInputEventsQueued'
-        'Ev',
-    )
+        'Ev')
 
   @staticmethod
   def getWindowSystemEvent() -> Optional[WindowSystemEvent]:
@@ -10200,9 +10209,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  WindowSystemEvent
     #      *QWindowSystemInterfacePrivate::getWindowSystemEvent()
-    address = Rituals.call(
-        'ritual_ZN29QWindowSystemInterfacePrivate20getWindowSystemEventEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN29QWindowSystemInterfacePrivate20getWindowSystemEventEv')
     return QWindowSystemInterfacePrivate.WindowSystemEvent._cuteAt(address)
 
   @staticmethod
@@ -10223,10 +10232,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  WindowSystemEvent
     #      *QWindowSystemInterfacePrivate::getNonUserInputWindowSystemEvent()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate32getNonUserInputWindowSys'
-        'temEventEv',
-    )
+        'temEventEv')
     return QWindowSystemInterfacePrivate.WindowSystemEvent._cuteAt(address)
 
   @staticmethod
@@ -10254,11 +10263,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  WindowSystemEvent
     #      *QWindowSystemInterfacePrivate::peekWindowSystemEvent(EventType t)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate21peekWindowSystemEventENS'
-        '_9EventTypeE',
-        t.value,
-    )
+        '_9EventTypeE', t.value)
     return QWindowSystemInterfacePrivate.WindowSystemEvent._cuteAt(address)
 
   @staticmethod
@@ -10282,11 +10290,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QWindowSystemInterfacePrivate::removeWindowSystemEvent(
     #      WindowSystemEvent *event)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate23removeWindowSystemEventE'
-        'PNS_17WindowSystemEventE',
-        CuteMixin._addressOf(event),
-    )
+        'PNS_17WindowSystemEventE', CuteMixin._addressOf(event))
 
   @staticmethod
   @overload(QList[QWindowSystemInterface.TouchPoint], QWindow)
@@ -10336,12 +10343,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #      QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
     #      QList<QWindowSystemInterface::TouchPoint> &points, const QWindow
     #      *window, QEvent::Type *type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate21fromNativeTouchPointsERK'
         '5QListIN22QWindowSystemInterface10TouchPointEEPK7QWindowPN6QEvent4'
-        'TypeE',
-        CuteMixin._valueOf(points), CuteMixin._addressOf(window), type,
-    )
+        'TypeE', CuteMixin._valueOf(points), CuteMixin._addressOf(window),
+        type)
     from . import QEventPoint
     return QList[QEventPoint]._cuteOwning(address)
 
@@ -10381,11 +10388,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  QWindowSystemInterface::TouchPoint
     #      QWindowSystemInterfacePrivate::toNativeTouchPoint(const
     #      QEventPoint &point, const QWindow *window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate18toNativeTouchPointERK11Q'
-        'EventPointPK7QWindow',
-        CuteMixin._valueOf(point), CuteMixin._addressOf(window),
-    )
+        'EventPointPK7QWindow', CuteMixin._valueOf(point),
+        CuteMixin._addressOf(window))
     return QWindowSystemInterface.TouchPoint._cuteOwning(address)
 
   @staticmethod
@@ -10411,11 +10418,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QWindowSystemInterfacePrivate::installWindowSystemEventHandler(
     #      QWindowSystemEventHandler *handler)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate31installWindowSystemEvent'
         'HandlerEP25QWindowSystemEventHandler',
-        CuteMixin._addressOf(handler),
-    )
+        CuteMixin._addressOf(handler))
 
   @staticmethod
   @overload(QWindowSystemEventHandler)
@@ -10440,11 +10447,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QWindowSystemInterfacePrivate::removeWindowSystemEventhandler(
     #      QWindowSystemEventHandler *handler)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN29QWindowSystemInterfacePrivate30removeWindowSystemEventh'
-        'andlerEP25QWindowSystemEventHandler',
-        CuteMixin._addressOf(handler),
-    )
+        'andlerEP25QWindowSystemEventHandler', CuteMixin._addressOf(handler))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10510,9 +10516,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
     """
     #  QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate()
-    self._noteCreation(QWindowSystemInterfacePrivate, lambda: Rituals.call(
-        'ritual_ZN29QWindowSystemInterfacePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QWindowSystemInterfacePrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QWindowSystemInterfacePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWindowSystemInterfacePrivate) -> None:
@@ -10533,10 +10539,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate(const
     #      QWindowSystemInterfacePrivate &other)
-    self._noteCreation(QWindowSystemInterfacePrivate, lambda: Rituals.call(
-        'ritual_ZN29QWindowSystemInterfacePrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWindowSystemInterfacePrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QWindowSystemInterfacePrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

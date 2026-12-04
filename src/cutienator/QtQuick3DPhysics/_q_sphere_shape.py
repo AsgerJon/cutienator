@@ -127,10 +127,9 @@ class QSphereShape(QAbstractCollisionShape):
       The text Qt gave back.
     """
     #  QString QSphereShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QSphereShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN12QSphereShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,9 +275,8 @@ class QSphereShape(QAbstractCollisionShape):
     Qt's own words: https://doc.qt.io/qt-6/qsphereshape.html#QSphereShape
     """
     #  QSphereShape::QSphereShape()
-    self._noteCreation(QSphereShape, lambda: Rituals.call(
-        'ritual_ZN12QSphereShapeC1Ev',
-    ))
+    self._noteCreation(QSphereShape, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN12QSphereShapeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

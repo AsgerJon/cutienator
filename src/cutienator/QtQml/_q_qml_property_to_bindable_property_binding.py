@@ -234,12 +234,12 @@ class QQmlPropertyToBindablePropertyBinding(QQmlPropertyBindingBase):
     #      QQmlProperty &source, const QQmlProperty &target, const
     #      QtPrivate::BindingFunctionVTable *vtable)
     self._noteCreation(
-        QQmlPropertyToBindablePropertyBinding, lambda: Rituals.call(
+        QQmlPropertyToBindablePropertyBinding, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN37QQmlPropertyToBindablePropertyBindingC1EP10QQmlEngi'
             'neRK12QQmlPropertyS4_PKN9QtPrivate21BindingFunctionVTableE',
             self._addressOf(engine), self._valueOf(source),
-            self._valueOf(target), self._addressOf(vtable),
-        ))
+            self._valueOf(target), self._addressOf(vtable)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,10 +134,10 @@ class Quick3DStateSet(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DStateSet::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick15Quick3DStateSet2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +248,10 @@ class Quick3DStateSet(QObject):
     """
     #  Qt3DRender::Render::Quick::Quick3DStateSet::Quick3DStateSet(QObject
     #      *parent)
-    self._noteCreation(Quick3DStateSet, lambda: Rituals.call(
+    self._noteCreation(Quick3DStateSet, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick15Quick3DStateSetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

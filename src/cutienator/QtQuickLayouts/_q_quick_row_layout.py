@@ -117,10 +117,9 @@ class QQuickRowLayout(QQuickLinearLayout):
       The text Qt gave back.
     """
     #  QString QQuickRowLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickRowLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN15QQuickRowLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,10 +200,9 @@ class QQuickRowLayout(QQuickLinearLayout):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRowLayout::QQuickRowLayout(QQuickItem *parent)
-    self._noteCreation(QQuickRowLayout, lambda: Rituals.call(
-        'ritual_ZN15QQuickRowLayoutC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRowLayout, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN15QQuickRowLayoutC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

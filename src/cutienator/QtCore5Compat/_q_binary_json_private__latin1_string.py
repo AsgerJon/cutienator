@@ -188,9 +188,9 @@ class Latin1String(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbinaryjsonprivate-latin1string-data.html#Data
       """
       #  QBinaryJsonPrivate::Latin1String::Data::Data()
-      self._noteCreation(Latin1String.Data, lambda: Rituals.call(
-          'ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1Ev',
-      ))
+      self._noteCreation(Latin1String.Data, lambda: Rituals.callFrom(
+          'QtCore5Compat',
+          'ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Latin1String.Data) -> None:
@@ -212,10 +212,10 @@ class Latin1String(CuteMixin, metaclass=MetaCute):
       """
       #  QBinaryJsonPrivate::Latin1String::Data::Data(const
       #      QBinaryJsonPrivate::Latin1String::Data &other)
-      self._noteCreation(Latin1String.Data, lambda: Rituals.call(
+      self._noteCreation(Latin1String.Data, lambda: Rituals.callFrom(
+          'QtCore5Compat',
           'ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,10 +267,10 @@ class Latin1String(CuteMixin, metaclass=MetaCute):
     #  void QBinaryJsonPrivate::Latin1String::copy(char *dest, QStringView
     #      src)
     dest = CuteMixin._memoryOf(dest, ctypes.c_char, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate12Latin1String4copyEPc11QStringView',
-        dest[0], src,
-    )
+        dest[0], src)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,10 +450,9 @@ class Latin1String(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QBinaryJsonPrivate::Latin1String::Latin1String(const char *data)
-    self._noteCreation(Latin1String, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate12Latin1StringC1EPKc',
-        self._bytesOf(data),
-    ))
+    self._noteCreation(Latin1String, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate12Latin1StringC1EPKc',
+        self._bytesOf(data)))
 
   @overload(THIS)
   def __init__(self, other: Latin1String) -> None:
@@ -475,10 +474,10 @@ class Latin1String(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Latin1String::Latin1String(const
     #      QBinaryJsonPrivate::Latin1String &other)
-    self._noteCreation(Latin1String, lambda: Rituals.call(
+    self._noteCreation(Latin1String, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate12Latin1StringC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

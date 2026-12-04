@@ -131,10 +131,9 @@ class QQmlRoleSorter(QQmlSorterBase):
       The text Qt gave back.
     """
     #  QString QQmlRoleSorter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlRoleSorter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlRoleSorter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,10 +309,9 @@ class QQmlRoleSorter(QQmlSorterBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlRoleSorter::QQmlRoleSorter(QObject *parent)
-    self._noteCreation(QQmlRoleSorter, lambda: Rituals.call(
-        'ritual_ZN14QQmlRoleSorterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlRoleSorter, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlRoleSorterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlSorterBasePrivate)
   @overload(QQmlSorterBasePrivate, QObject)
@@ -345,10 +343,10 @@ class QQmlRoleSorter(QQmlSorterBase):
     """
     #  QQmlRoleSorter::QQmlRoleSorter(QQmlSorterBasePrivate *priv, QObject
     #      *parent)
-    self._noteCreation(QQmlRoleSorter, lambda: Rituals.call(
+    self._noteCreation(QQmlRoleSorter, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN14QQmlRoleSorterC1EP21QQmlSorterBasePrivateP7QObject',
-        self._addressOf(priv), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(priv), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

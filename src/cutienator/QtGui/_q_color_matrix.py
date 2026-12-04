@@ -90,7 +90,7 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::identity()
-    address = Rituals.call('ritual_ZN12QColorMatrix8identityEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN12QColorMatrix8identityEv')
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -115,10 +115,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::fromScale(QColorVector v)
-    address = Rituals.call(
-        'ritual_ZN12QColorMatrix9fromScaleE12QColorVector',
-        CuteMixin._valueOf(v),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix9fromScaleE12QColorVector',
+        CuteMixin._valueOf(v))
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -146,10 +145,10 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::chromaticAdaptation(const QColorVector
     #      &whitePoint)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QColorMatrix19chromaticAdaptationERK12QColorVector',
-        CuteMixin._valueOf(whitePoint),
-    )
+        CuteMixin._valueOf(whitePoint))
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -166,7 +165,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::toXyzFromSRgb()
-    address = Rituals.call('ritual_ZN12QColorMatrix13toXyzFromSRgbEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix13toXyzFromSRgbEv')
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -184,7 +184,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::toXyzFromAdobeRgb()
-    address = Rituals.call('ritual_ZN12QColorMatrix17toXyzFromAdobeRgbEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromAdobeRgbEv')
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -202,7 +203,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::toXyzFromDciP3D65()
-    address = Rituals.call('ritual_ZN12QColorMatrix17toXyzFromDciP3D65Ev')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromDciP3D65Ev')
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -220,7 +222,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::toXyzFromProPhotoRgb()
-    address = Rituals.call('ritual_ZN12QColorMatrix20toXyzFromProPhotoRgbEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix20toXyzFromProPhotoRgbEv')
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -237,7 +240,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix QColorMatrix::toXyzFromBt2020()
-    address = Rituals.call('ritual_ZN12QColorMatrix15toXyzFromBt2020Ev')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrix15toXyzFromBt2020Ev')
     return QColorMatrix._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,10 +488,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       A new cute QColorMatrix around the copy Qt gave back. Python owns it.
     """
     #  QColorMatrix operator*(const QColorMatrix &a, const QColorMatrix &o)
-    address = Rituals.call(
-        'ritual_ZmlRK12QColorMatrixS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(o),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK12QColorMatrixS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(o))
     return QColorMatrix._cuteOwning(address)
 
   @overload.fallback
@@ -515,10 +518,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QColorMatrix &lhs, const QColorMatrix &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QColorMatrixS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK12QColorMatrixS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -545,10 +547,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QColorMatrix &lhs, const QColorMatrix &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QColorMatrixS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK12QColorMatrixS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -572,9 +573,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolormatrix.html#QColorMatrix
     """
     #  QColorMatrix::QColorMatrix()
-    self._noteCreation(QColorMatrix, lambda: Rituals.call(
-        'ritual_ZN12QColorMatrixC1Ev',
-    ))
+    self._noteCreation(QColorMatrix, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrixC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QColorMatrix) -> None:
@@ -592,9 +592,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QColorMatrix::QColorMatrix(const QColorMatrix &other)
-    self._noteCreation(QColorMatrix, lambda: Rituals.call(
-        'ritual_ZN12QColorMatrixC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColorMatrix, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorMatrixC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

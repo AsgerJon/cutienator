@@ -247,9 +247,9 @@ class ClassSlot(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectinternaltypes-classslot.html
     """
     #  QRemoteObjectInternalTypes::ClassSlot::ClassSlot()
-    self._noteCreation(ClassSlot, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes9ClassSlotC1Ev',
-    ))
+    self._noteCreation(ClassSlot, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes9ClassSlotC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClassSlot) -> None:
@@ -271,10 +271,10 @@ class ClassSlot(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::ClassSlot::ClassSlot(const
     #      QRemoteObjectInternalTypes::ClassSlot &other)
-    self._noteCreation(ClassSlot, lambda: Rituals.call(
+    self._noteCreation(ClassSlot, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes9ClassSlotC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,10 +147,9 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     """
     #  QString QNmeaPositionInfoSource::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QNmeaPositionInfoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN23QNmeaPositionInfoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,10 +527,10 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     """
     #  QNmeaPositionInfoSource::QNmeaPositionInfoSource(UpdateMode
     #      updateMode, QObject *parent)
-    self._noteCreation(QNmeaPositionInfoSource, lambda: Rituals.call(
+    self._noteCreation(QNmeaPositionInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QNmeaPositionInfoSourceC1ENS_10UpdateModeEP7QObject',
-        updateMode.value, self._addressOf(parent, 'QObject'),
-    ))
+        updateMode.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

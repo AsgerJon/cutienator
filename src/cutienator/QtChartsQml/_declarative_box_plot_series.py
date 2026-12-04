@@ -152,10 +152,9 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     """
     #  QString DeclarativeBoxPlotSeries::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24DeclarativeBoxPlotSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN24DeclarativeBoxPlotSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -188,11 +187,11 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     """
     #  void DeclarativeBoxPlotSeries::appendSeriesChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN24DeclarativeBoxPlotSeries20appendSeriesChildrenEP16QQmlL'
-        'istPropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'istPropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,10 +516,9 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeBoxPlotSeries::DeclarativeBoxPlotSeries(QQuickItem *parent)
-    self._noteCreation(DeclarativeBoxPlotSeries, lambda: Rituals.call(
-        'ritual_ZN24DeclarativeBoxPlotSeriesC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(DeclarativeBoxPlotSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN24DeclarativeBoxPlotSeriesC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

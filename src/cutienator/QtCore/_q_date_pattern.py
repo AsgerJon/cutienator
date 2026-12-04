@@ -115,9 +115,9 @@ class QDatePattern(CuteMixin, metaclass=MetaCute):
       A new cute QDatePattern around the copy Qt gave back. Python owns it.
     """
     #  QDatePattern QDatePattern::fromQtFormat(QStringView format)
-    address = Rituals.call(
-        'ritual_ZN12QDatePattern12fromQtFormatE11QStringView', format,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QDatePattern12fromQtFormatE11QStringView',
+        format)
     return QDatePattern._cuteOwning(address)
 
   @staticmethod
@@ -152,10 +152,10 @@ class QDatePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QDatePattern QDatePattern::forLocale(const QLocale &locale,
     #      QLocale::FormatType format)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QDatePattern9forLocaleERK7QLocaleNS0_10FormatTypeE',
-        CuteMixin._valueOf(locale), format.value,
-    )
+        CuteMixin._valueOf(locale), format.value)
     return QDatePattern._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,9 +490,8 @@ class QDatePattern(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDatePattern::QDatePattern(const QDatePattern &other)
-    self._noteCreation(QDatePattern, lambda: Rituals.call(
-        'ritual_ZN12QDatePatternC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDatePattern, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QDatePatternC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

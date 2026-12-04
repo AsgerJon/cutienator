@@ -387,9 +387,9 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       """
       #  QFormBuilderExtra::CustomWidgetData::CustomWidgetData()
       self._noteCreation(
-          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.call(
-              'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1Ev',
-          ))
+          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.callFrom(
+              'QtDesigner',
+              'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1Ev'))
 
     @overload(DomCustomWidget)
     @overload(NoneType)
@@ -412,11 +412,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       #  QFormBuilderExtra::CustomWidgetData::CustomWidgetData(const
       #      DomCustomWidget *dc)
       self._noteCreation(
-          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.call(
+          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1EPK15DomCust'
-              'omWidget',
-              self._addressOf(dc),
-          ))
+              'omWidget', self._addressOf(dc)))
 
     @overload(THIS)
     def __init__(self, other: QFormBuilderExtra.CustomWidgetData) -> None:
@@ -439,10 +438,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       #  QFormBuilderExtra::CustomWidgetData::CustomWidgetData(const
       #      QFormBuilderExtra::CustomWidgetData &other)
       self._noteCreation(
-          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.call(
+          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,7 +482,8 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFormBuilderExtra::msgInvalidUiFile()
-    return Rituals.call('ritual_ZN17QFormBuilderExtra16msgInvalidUiFileEv')
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QFormBuilderExtra16msgInvalidUiFileEv')
 
   @staticmethod
   @overload(str, BuddyMode, QLabel)
@@ -514,11 +514,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::applyBuddy(const QString &buddyName, BuddyMode
     #      applyMode, QLabel *label)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra10applyBuddyERK7QStringNS_9BuddyModeEP'
-        '6QLabel',
-        buddyName, applyMode.value, CuteMixin._addressOf(label),
-    )
+        '6QLabel', buddyName, applyMode.value, CuteMixin._addressOf(label))
 
   @staticmethod
   @overload(QList[DomProperty])
@@ -553,13 +552,12 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     top = ctypes.c_int()
     right = ctypes.c_int()
     bottom = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra16getLayoutMarginsERK5QListIP11DomProp'
-        'ertyEPiS6_S6_S6_',
-        CuteMixin._valueOf(properties), ctypes.addressof(left),
-        ctypes.addressof(top), ctypes.addressof(right),
-        ctypes.addressof(bottom),
-    )
+        'ertyEPiS6_S6_S6_', CuteMixin._valueOf(properties),
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom))
     return left.value, top.value, right.value, bottom.value
 
   @staticmethod
@@ -587,10 +585,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFormBuilderExtra::boxLayoutStretch(const QBoxLayout *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra16boxLayoutStretchEPK10QBoxLayout',
-        CuteMixin._addressOf(box),
-    )
+        CuteMixin._addressOf(box))
 
   @staticmethod
   @overload(str, QBoxLayout)
@@ -615,11 +613,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::setBoxLayoutStretch(const QString &a0,
     #      QBoxLayout *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra19setBoxLayoutStretchERK7QStringP10QBo'
-        'xLayout',
-        s, CuteMixin._addressOf(box),
-    )
+        'xLayout', s, CuteMixin._addressOf(box))
 
   @staticmethod
   @overload(QBoxLayout)
@@ -640,10 +637,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QFormBuilderExtra::clearBoxLayoutStretch(QBoxLayout *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra21clearBoxLayoutStretchEP10QBoxLayout',
-        CuteMixin._addressOf(box),
-    )
+        CuteMixin._addressOf(box))
 
   @staticmethod
   @overload(QGridLayout)
@@ -670,10 +667,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFormBuilderExtra::gridLayoutRowStretch(const QGridLayout *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra20gridLayoutRowStretchEPK11QGridLayout',
-        CuteMixin._addressOf(grid),
-    )
+        CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(str, QGridLayout)
@@ -698,11 +695,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::setGridLayoutRowStretch(const QString &a0,
     #      QGridLayout *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra23setGridLayoutRowStretchERK7QStringP1'
-        '1QGridLayout',
-        s, CuteMixin._addressOf(grid),
-    )
+        '1QGridLayout', s, CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -723,11 +719,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QFormBuilderExtra::clearGridLayoutRowStretch(QGridLayout *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra25clearGridLayoutRowStretchEP11QGridLa'
-        'yout',
-        CuteMixin._addressOf(grid),
-    )
+        'yout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -755,11 +750,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFormBuilderExtra::gridLayoutColumnStretch(const QGridLayout
     #      *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra23gridLayoutColumnStretchEPK11QGridLay'
-        'out',
-        CuteMixin._addressOf(grid),
-    )
+        'out', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(str, QGridLayout)
@@ -787,11 +781,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::setGridLayoutColumnStretch(const QString &a0,
     #      QGridLayout *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra26setGridLayoutColumnStretchERK7QStrin'
-        'gP11QGridLayout',
-        s, CuteMixin._addressOf(grid),
-    )
+        'gP11QGridLayout', s, CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -812,11 +805,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QFormBuilderExtra::clearGridLayoutColumnStretch(QGridLayout *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra28clearGridLayoutColumnStretchEP11QGri'
-        'dLayout',
-        CuteMixin._addressOf(grid),
-    )
+        'dLayout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -844,11 +836,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFormBuilderExtra::gridLayoutRowMinimumHeight(const
     #      QGridLayout *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra26gridLayoutRowMinimumHeightEPK11QGrid'
-        'Layout',
-        CuteMixin._addressOf(grid),
-    )
+        'Layout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(str, QGridLayout)
@@ -876,11 +867,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::setGridLayoutRowMinimumHeight(const QString
     #      &a0, QGridLayout *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra29setGridLayoutRowMinimumHeightERK7QSt'
-        'ringP11QGridLayout',
-        s, CuteMixin._addressOf(grid),
-    )
+        'ringP11QGridLayout', s, CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -902,11 +892,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  void QFormBuilderExtra::clearGridLayoutRowMinimumHeight(QGridLayout
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra31clearGridLayoutRowMinimumHeightEP11Q'
-        'GridLayout',
-        CuteMixin._addressOf(grid),
-    )
+        'GridLayout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -934,11 +923,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFormBuilderExtra::gridLayoutColumnMinimumWidth(const
     #      QGridLayout *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra28gridLayoutColumnMinimumWidthEPK11QGr'
-        'idLayout',
-        CuteMixin._addressOf(grid),
-    )
+        'idLayout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(str, QGridLayout)
@@ -966,11 +954,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFormBuilderExtra::setGridLayoutColumnMinimumWidth(const QString
     #      &a0, QGridLayout *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra31setGridLayoutColumnMinimumWidthERK7Q'
-        'StringP11QGridLayout',
-        s, CuteMixin._addressOf(grid),
-    )
+        'StringP11QGridLayout', s, CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(QGridLayout)
@@ -992,11 +979,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  void QFormBuilderExtra::clearGridLayoutColumnMinimumWidth(QGridLayout
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra33clearGridLayoutColumnMinimumWidthEP1'
-        '1QGridLayout',
-        CuteMixin._addressOf(grid),
-    )
+        '1QGridLayout', CuteMixin._addressOf(grid))
 
   @staticmethod
   @overload(DomPalette)
@@ -1022,10 +1008,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       A new cute QPalette around the copy Qt gave back. Python owns it.
     """
     #  QPalette QFormBuilderExtra::loadPalette(const DomPalette *dom)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra11loadPaletteEPK10DomPalette',
-        CuteMixin._addressOf(dom),
-    )
+        CuteMixin._addressOf(dom))
     return QPalette._cuteOwning(address)
 
   @staticmethod
@@ -1061,12 +1047,11 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  void QFormBuilderExtra::setupColorGroup(QPalette *palette,
     #      QPalette::ColorGroup colorGroup, const DomColorGroup *group)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra15setupColorGroupEP8QPaletteNS0_10Colo'
-        'rGroupEPK13DomColorGroup',
-        CuteMixin._addressOf(palette), colorGroup.value,
-        CuteMixin._addressOf(group),
-    )
+        'rGroupEPK13DomColorGroup', CuteMixin._addressOf(palette),
+        colorGroup.value, CuteMixin._addressOf(group))
 
   @staticmethod
   @overload(QPalette, QPalette.ColorGroup)
@@ -1100,11 +1085,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  DomColorGroup *QFormBuilderExtra::saveColorGroup(const QPalette
     #      &palette, QPalette::ColorGroup colorGroup)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra14saveColorGroupERK8QPaletteNS0_10Colo'
-        'rGroupE',
-        CuteMixin._valueOf(palette), colorGroup.value,
-    )
+        'rGroupE', CuteMixin._valueOf(palette), colorGroup.value)
     from . import DomColorGroup
     return DomColorGroup._cuteAt(address)
 
@@ -1132,10 +1116,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  DomPalette *QFormBuilderExtra::savePalette(const QPalette &palette)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra11savePaletteERK8QPalette',
-        CuteMixin._valueOf(palette),
-    )
+        CuteMixin._valueOf(palette))
     from . import DomPalette
     return DomPalette._cuteAt(address)
 
@@ -1162,10 +1146,9 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       A new cute QBrush around the copy Qt gave back. Python owns it.
     """
     #  QBrush QFormBuilderExtra::setupBrush(const DomBrush *brush)
-    address = Rituals.call(
-        'ritual_ZN17QFormBuilderExtra10setupBrushEPK8DomBrush',
-        CuteMixin._addressOf(brush),
-    )
+    address = Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QFormBuilderExtra10setupBrushEPK8DomBrush',
+        CuteMixin._addressOf(brush))
     from ..QtGui import QBrush
     return QBrush._cuteOwning(address)
 
@@ -1192,10 +1175,9 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  DomBrush *QFormBuilderExtra::saveBrush(const QBrush &br)
-    address = Rituals.call(
-        'ritual_ZN17QFormBuilderExtra9saveBrushERK6QBrush',
-        CuteMixin._valueOf(br),
-    )
+    address = Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QFormBuilderExtra9saveBrushERK6QBrush',
+        CuteMixin._valueOf(br))
     from . import DomBrush
     return DomBrush._cuteAt(address)
 
@@ -1232,11 +1214,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     """
     #  DomProperty *QFormBuilderExtra::propertyByName(const QList<DomProperty
     #      *> &properties, QAnyStringView needle)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra14propertyByNameERK5QListIP11DomProper'
-        'tyE14QAnyStringView',
-        CuteMixin._valueOf(properties), needle,
-    )
+        'tyE14QAnyStringView', CuteMixin._valueOf(properties), needle)
     from . import DomProperty
     return DomProperty._cuteAt(address)
 
@@ -1258,10 +1239,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QFormBuilderExtra::isQFontComboBox(const QWidget *w)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN17QFormBuilderExtra15isQFontComboBoxEPK7QWidget',
-        CuteMixin._addressOf(w),
-    )
+        CuteMixin._addressOf(w))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1956,9 +1937,8 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qformbuilderextra.html#QFormBuilderExtra
     """
     #  QFormBuilderExtra::QFormBuilderExtra()
-    self._noteCreation(QFormBuilderExtra, lambda: Rituals.call(
-        'ritual_ZN17QFormBuilderExtraC1Ev',
-    ))
+    self._noteCreation(QFormBuilderExtra, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN17QFormBuilderExtraC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

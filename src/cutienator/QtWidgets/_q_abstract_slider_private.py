@@ -665,9 +665,8 @@ class QAbstractSliderPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qabstractsliderprivate.html#QAbstractSliderPrivate
     """
     #  QAbstractSliderPrivate::QAbstractSliderPrivate()
-    self._noteCreation(QAbstractSliderPrivate, lambda: Rituals.call(
-        'ritual_ZN22QAbstractSliderPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractSliderPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QAbstractSliderPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -314,9 +314,8 @@ class DomResources(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domresources.html#DomResources
     """
     #  DomResources::DomResources()
-    self._noteCreation(DomResources, lambda: Rituals.call(
-        'ritual_ZN12DomResourcesC1Ev',
-    ))
+    self._noteCreation(DomResources, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12DomResourcesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

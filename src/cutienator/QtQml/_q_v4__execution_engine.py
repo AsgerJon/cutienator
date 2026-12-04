@@ -504,9 +504,8 @@ class ExecutionEngine(QV4.EngineBase):
       https://doc.qt.io/qt-6/qv4-executionengine-deletable.html#Deletable
       """
       #  QV4::ExecutionEngine::Deletable::Deletable()
-      self._noteCreation(ExecutionEngine.Deletable, lambda: Rituals.call(
-          'ritual_ZN3QV415ExecutionEngine9DeletableC1Ev',
-      ))
+      self._noteCreation(ExecutionEngine.Deletable, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV415ExecutionEngine9DeletableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ExecutionEngine.Deletable) -> None:
@@ -528,10 +527,9 @@ class ExecutionEngine(QV4.EngineBase):
       """
       #  QV4::ExecutionEngine::Deletable::Deletable(const
       #      QV4::ExecutionEngine::Deletable &other)
-      self._noteCreation(ExecutionEngine.Deletable, lambda: Rituals.call(
-          'ritual_ZN3QV415ExecutionEngine9DeletableC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(ExecutionEngine.Deletable, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV415ExecutionEngine9DeletableC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,9 +759,9 @@ class ExecutionEngine(QV4.EngineBase):
       """
       #  QV4::ExecutionEngine::ScarceResourceData::ScarceResourceData()
       self._noteCreation(
-          ExecutionEngine.ScarceResourceData, lambda: Rituals.call(
-              'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1Ev',
-          ))
+          ExecutionEngine.ScarceResourceData, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ExecutionEngine.ScarceResourceData) -> None:
@@ -786,10 +784,10 @@ class ExecutionEngine(QV4.EngineBase):
       #  QV4::ExecutionEngine::ScarceResourceData::ScarceResourceData(const
       #      QV4::ExecutionEngine::ScarceResourceData &other)
       self._noteCreation(
-          ExecutionEngine.ScarceResourceData, lambda: Rituals.call(
+          ExecutionEngine.ScarceResourceData, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     @overload(QMetaType, object)
     def __init__(self, type: QMetaType, data: object) -> None:
@@ -818,11 +816,10 @@ class ExecutionEngine(QV4.EngineBase):
       #      QMetaType type, const void *data)
       data = self._memoryOf(data, None, False)
       self._noteCreation(
-          ExecutionEngine.ScarceResourceData, lambda: Rituals.call(
+          ExecutionEngine.ScarceResourceData, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1E9QMetaT'
-              'ypePKv',
-              self._valueOf(type), data[0],
-          ))
+              'ypePKv', self._valueOf(type), data[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -864,7 +861,8 @@ class ExecutionEngine(QV4.EngineBase):
       Passed on as it is.
     """
     #  void QV4::ExecutionEngine::setPreviewing(bool enabled)
-    Rituals.call('ritual_ZN3QV415ExecutionEngine13setPreviewingEb', enabled)
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine13setPreviewingEb', enabled)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ExecutionContext'])
@@ -895,11 +893,10 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  Heap::ExecutionContext
     #      *QV4::ExecutionEngine::qmlContext(Heap::ExecutionContext *ctx)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine10qmlContextEPNS_4Heap16ExecutionCon'
-        'textE',
-        CuteMixin._addressOf(ctx),
-    )
+        'textE', CuteMixin._addressOf(ctx))
     return QV4.Heap.ExecutionContext._cuteAt(address)
 
   @overload()
@@ -959,11 +956,11 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  QVariant QV4::ExecutionEngine::toVariant(const QV4::Value &value,
     #      QMetaType typeHint, bool createJSValueForObjectsAndSymbols)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine9toVariantERKNS_5ValueE9QMetaTypeb',
         CuteMixin._valueOf(value), CuteMixin._valueOf(typeHint),
-        createJSValueForObjectsAndSymbols,
-    )
+        createJSValueForObjectsAndSymbols)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -991,10 +988,10 @@ class ExecutionEngine(QV4.EngineBase):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QV4::ExecutionEngine::toVariantLossy(const QV4::Value &value)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine14toVariantLossyERKNS_5ValueE',
-        CuteMixin._valueOf(value),
-    )
+        CuteMixin._valueOf(value))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -1024,10 +1021,10 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  QVariantMap QV4::ExecutionEngine::variantMapFromJS(const QV4::Object
     #      *o)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine16variantMapFromJSEPKNS_6ObjectE',
-        CuteMixin._addressOf(o),
-    )
+        CuteMixin._addressOf(o))
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)
 
@@ -1057,10 +1054,10 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  QVariantHash QV4::ExecutionEngine::variantHashFromJS(const QV4::Object
     #      *o)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine17variantHashFromJSEPKNS_6ObjectE',
-        CuteMixin._addressOf(o),
-    )
+        CuteMixin._addressOf(o))
     from ..QtCore import QVariant
     return QHash[str, QVariant]._cuteOwning(address)
 
@@ -1099,11 +1096,11 @@ class ExecutionEngine(QV4.EngineBase):
     #  bool QV4::ExecutionEngine::metaTypeFromJS(const Value &value,
     #      QMetaType type, void *data)
     data = CuteMixin._memoryOf(data, None, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ExecutionEngine14metaTypeFromJSERKNS_5ValueE9QMetaT'
-        'ypePv',
-        CuteMixin._valueOf(value), CuteMixin._valueOf(type), data[0],
-    )
+        'ypePv', CuteMixin._valueOf(value), CuteMixin._valueOf(type),
+        data[0])
 
   @staticmethod
   def registrationMutex() -> Optional[QMutex]:
@@ -1121,9 +1118,8 @@ class ExecutionEngine(QV4.EngineBase):
       no object.
     """
     #  QMutex *QV4::ExecutionEngine::registrationMutex()
-    address = Rituals.call(
-        'ritual_ZN3QV415ExecutionEngine17registrationMutexEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine17registrationMutexEv')
     from ..QtCore import QMutex
     return QMutex._cuteAt(address)
 
@@ -1136,9 +1132,8 @@ class ExecutionEngine(QV4.EngineBase):
     https://doc.qt.io/qt-6/qv4-executionengine.html#registerExtension
     """
     #  int QV4::ExecutionEngine::registerExtension()
-    return Rituals.call(
-        'ritual_ZN3QV415ExecutionEngine17registerExtensionEv',
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine17registerExtensionEv')
 
   @staticmethod
   @overload(int)
@@ -1157,9 +1152,9 @@ class ExecutionEngine(QV4.EngineBase):
       Passed on as it is.
     """
     #  void QV4::ExecutionEngine::setMaxCallDepth(int maxCallDepth)
-    Rituals.call(
-        'ritual_ZN3QV415ExecutionEngine15setMaxCallDepthEi', maxCallDepth,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine15setMaxCallDepthEi',
+        maxCallDepth)
 
   @staticmethod
   def maxCallDepth() -> int:
@@ -1170,7 +1165,8 @@ class ExecutionEngine(QV4.EngineBase):
     https://doc.qt.io/qt-6/qv4-executionengine.html#maxCallDepth
     """
     #  int QV4::ExecutionEngine::maxCallDepth()
-    return Rituals.call('ritual_ZN3QV415ExecutionEngine12maxCallDepthEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine12maxCallDepthEv')
 
   @staticmethod
   def initializeStaticMembers() -> None:
@@ -1181,7 +1177,8 @@ class ExecutionEngine(QV4.EngineBase):
     https://doc.qt.io/qt-6/qv4-executionengine.html#initializeStaticMembers
     """
     #  void QV4::ExecutionEngine::initializeStaticMembers()
-    Rituals.call('ritual_ZN3QV415ExecutionEngine23initializeStaticMembersEv')
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngine23initializeStaticMembersEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4852,10 +4849,9 @@ class ExecutionEngine(QV4.EngineBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QV4::ExecutionEngine::ExecutionEngine(QJSEngine *jsEngine)
-    self._noteCreation(ExecutionEngine, lambda: Rituals.call(
-        'ritual_ZN3QV415ExecutionEngineC1EP9QJSEngine',
-        self._addressOf(jsEngine),
-    ))
+    self._noteCreation(ExecutionEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415ExecutionEngineC1EP9QJSEngine',
+        self._addressOf(jsEngine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

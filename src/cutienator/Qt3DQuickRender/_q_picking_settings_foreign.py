@@ -132,9 +132,8 @@ class QPickingSettingsForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpickingsettingsforeign.html
     """
     #  QPickingSettingsForeign::QPickingSettingsForeign()
-    self._noteCreation(QPickingSettingsForeign, lambda: Rituals.call(
-        'ritual_ZN23QPickingSettingsForeignC1Ev',
-    ))
+    self._noteCreation(QPickingSettingsForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QPickingSettingsForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPickingSettingsForeign) -> None:
@@ -155,9 +154,9 @@ class QPickingSettingsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPickingSettingsForeign::QPickingSettingsForeign(const
     #      QPickingSettingsForeign &other)
-    self._noteCreation(QPickingSettingsForeign, lambda: Rituals.call(
-        'ritual_ZN23QPickingSettingsForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPickingSettingsForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QPickingSettingsForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -226,10 +226,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QMediaFormat::fileFormatName(FileFormat fileFormat)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat14fileFormatNameENS_10FileFormatE',
-        fileFormat.value,
-    )
+        fileFormat.value)
 
   @staticmethod
   @overload(AudioCodec)
@@ -252,10 +252,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QMediaFormat::audioCodecName(AudioCodec codec)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat14audioCodecNameENS_10AudioCodecE',
-        codec.value,
-    )
+        codec.value)
 
   @staticmethod
   @overload(VideoCodec)
@@ -278,10 +278,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QMediaFormat::videoCodecName(VideoCodec codec)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat14videoCodecNameENS_10VideoCodecE',
-        codec.value,
-    )
+        codec.value)
 
   @staticmethod
   @overload(FileFormat)
@@ -308,10 +308,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QString QMediaFormat::fileFormatDescription(QMediaFormat::FileFormat
     #      fileFormat)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat21fileFormatDescriptionENS_10FileFormatE',
-        fileFormat.value,
-    )
+        fileFormat.value)
 
   @staticmethod
   @overload(AudioCodec)
@@ -337,10 +337,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QString QMediaFormat::audioCodecDescription(QMediaFormat::AudioCodec
     #      codec)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat21audioCodecDescriptionENS_10AudioCodecE',
-        codec.value,
-    )
+        codec.value)
 
   @staticmethod
   @overload(VideoCodec)
@@ -366,10 +366,10 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QString QMediaFormat::videoCodecDescription(QMediaFormat::VideoCodec
     #      codec)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QMediaFormat21videoCodecDescriptionENS_10VideoCodecE',
-        codec.value,
-    )
+        codec.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -726,9 +726,9 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
       FileFormat.UnspecifiedFormat.
     """
     #  QMediaFormat::QMediaFormat(FileFormat format)
-    self._noteCreation(QMediaFormat, lambda: Rituals.call(
-        'ritual_ZN12QMediaFormatC1ENS_10FileFormatE', format.value,
-    ))
+    self._noteCreation(QMediaFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QMediaFormatC1ENS_10FileFormatE',
+        format.value))
 
   @overload(THIS)
   def __init__(self, other: QMediaFormat) -> None:
@@ -746,9 +746,9 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMediaFormat::QMediaFormat(const QMediaFormat &other)
-    self._noteCreation(QMediaFormat, lambda: Rituals.call(
-        'ritual_ZN12QMediaFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMediaFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QMediaFormatC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

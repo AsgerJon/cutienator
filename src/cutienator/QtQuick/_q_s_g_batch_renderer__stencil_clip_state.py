@@ -408,10 +408,10 @@ class StencilClipState(CuteMixin, metaclass=MetaCute):
       #  QSGBatchRenderer::StencilClipState::StencilDrawCall::
       #      StencilDrawCall()
       self._noteCreation(
-          StencilClipState.StencilDrawCall, lambda: Rituals.call(
+          StencilClipState.StencilDrawCall, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCa'
-              'llC1Ev',
-          ))
+              'llC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: StencilClipState.StencilDrawCall) -> None:
@@ -436,11 +436,10 @@ class StencilClipState(CuteMixin, metaclass=MetaCute):
       #      StencilDrawCall(const
       #      QSGBatchRenderer::StencilClipState::StencilDrawCall &other)
       self._noteCreation(
-          StencilClipState.StencilDrawCall, lambda: Rituals.call(
+          StencilClipState.StencilDrawCall, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCa'
-              'llC1ERKS1_',
-              self._valueOf(other),
-          ))
+              'llC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,9 +676,8 @@ class StencilClipState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-stencilclipstate.html
     """
     #  QSGBatchRenderer::StencilClipState::StencilClipState()
-    self._noteCreation(StencilClipState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer16StencilClipStateC1Ev',
-    ))
+    self._noteCreation(StencilClipState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer16StencilClipStateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -246,10 +246,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QOpcUaLocalizedText &lt)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QOpcUaLocalizedText',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtOpcUa', 'ritual_Zls6QDebugRK19QOpcUaLocalizedText',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -277,9 +276,8 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcualocalizedtext.html#QOpcUaLocalizedText
     """
     #  QOpcUaLocalizedText::QOpcUaLocalizedText()
-    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaLocalizedTextC1Ev',
-    ))
+    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaLocalizedText) -> None:
@@ -300,9 +298,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaLocalizedText::QOpcUaLocalizedText(const QOpcUaLocalizedText
     #      &a0)
-    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaLocalizedTextC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERKS_',
+        self._valueOf(rhs)))
 
   @overload(str, str)
   def __init__(self, locale: str, text: str) -> None:
@@ -325,9 +323,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaLocalizedText::QOpcUaLocalizedText(const QString &locale, const
     #      QString &text)
-    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaLocalizedTextC1ERK7QStringS2_', locale, text,
-    ))
+    self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERK7QStringS2_', locale,
+        text))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

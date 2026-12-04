@@ -106,11 +106,10 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
     """
     #  QFrameGraphNodePrivate
     #      *Qt3DRender::QFrameGraphNodePrivate::get(QFrameGraphNode *node)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QFrameGraphNodePrivate3getEPNS_15QFrameGrap'
-        'hNodeE',
-        CuteMixin._addressOf(node),
-    )
+        'hNodeE', CuteMixin._addressOf(node))
     return QFrameGraphNodePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +250,8 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qframegraphnodeprivate.html
     """
     #  Qt3DRender::QFrameGraphNodePrivate::QFrameGraphNodePrivate()
-    self._noteCreation(QFrameGraphNodePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender22QFrameGraphNodePrivateC1Ev',
-    ))
+    self._noteCreation(QFrameGraphNodePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QFrameGraphNodePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

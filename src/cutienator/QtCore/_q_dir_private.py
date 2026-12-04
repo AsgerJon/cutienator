@@ -336,9 +336,8 @@ class QDirPrivate(QSharedData):
       https://doc.qt.io/qt-6/qdirprivate-filecache.html#FileCache
       """
       #  QDirPrivate::FileCache::FileCache()
-      self._noteCreation(QDirPrivate.FileCache, lambda: Rituals.call(
-          'ritual_ZN11QDirPrivate9FileCacheC1Ev',
-      ))
+      self._noteCreation(QDirPrivate.FileCache, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QDirPrivate9FileCacheC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,10 +386,10 @@ class QDirPrivate(QSharedData):
     """
     #  QDirListing::IteratorFlags
     #      QDirPrivate::toDirListingFlags(QDir::Filters filters)
-    return QDirListing.IteratorFlags(Rituals.call(
+    return QDirListing.IteratorFlags(Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QDirPrivate17toDirListingFlagsE6QFlagsIN4QDir6FilterEE',
-        filters.value,
-    ))
+        filters.value))
 
   @staticmethod
   @overload(QDirListing.DirEntry, QDir.Filters)
@@ -417,11 +416,11 @@ class QDirPrivate(QSharedData):
     """
     #  bool QDirPrivate::checkNonDirListingFlags(const QDirListing::DirEntry
     #      &dirEntry, QDir::Filters filters)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QDirPrivate23checkNonDirListingFlagsERKN11QDirListing8D'
-        'irEntryE6QFlagsIN4QDir6FilterEE',
-        CuteMixin._valueOf(dirEntry), filters.value,
-    )
+        'irEntryE6QFlagsIN4QDir6FilterEE', CuteMixin._valueOf(dirEntry),
+        filters.value)
 
   @staticmethod
   @overload(QDir.SortFlags, QList[QFileInfo], int, int)
@@ -461,11 +460,11 @@ class QDirPrivate(QSharedData):
     """
     #  void QDirPrivate::sortFileList(QDir::SortFlags a0, const QFileInfoList
     #      &a1, QStringList *a2, QFileInfoList *a3)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5Q'
-        'ListI9QFileInfoEPS4_I7QStringEPS6_',
-        sort.value, CuteMixin._valueOf(l), names, infos,
-    )
+        'ListI9QFileInfoEPS4_I7QStringEPS6_', sort.value,
+        CuteMixin._valueOf(l), names, infos)
 
   @staticmethod
   @overload(str)
@@ -489,9 +488,9 @@ class QDirPrivate(QSharedData):
       A new cute QChar around the copy Qt gave back. Python owns it.
     """
     #  QChar QDirPrivate::getFilterSepChar(const QString &nameFilter)
-    address = Rituals.call(
-        'ritual_ZN11QDirPrivate16getFilterSepCharERK7QString', nameFilter,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QDirPrivate16getFilterSepCharERK7QString',
+        nameFilter)
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -529,10 +528,9 @@ class QDirPrivate(QSharedData):
     if sep is None:
       from . import QChar
       sep = QChar()
-    address = Rituals.call(
-        'ritual_ZN11QDirPrivate12splitFiltersERK7QString5QChar',
-        nameFilter, CuteMixin._valueOf(sep),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QDirPrivate12splitFiltersERK7QString5QChar',
+        nameFilter, CuteMixin._valueOf(sep))
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,9 +703,8 @@ class QDirPrivate(QSharedData):
       Python's own.
     """
     #  QDirPrivate::QDirPrivate(const QDirPrivate &copy)
-    self._noteCreation(QDirPrivate, lambda: Rituals.call(
-        'ritual_ZN11QDirPrivateC1ERKS_', self._valueOf(copy),
-    ))
+    self._noteCreation(QDirPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QDirPrivateC1ERKS_', self._valueOf(copy)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

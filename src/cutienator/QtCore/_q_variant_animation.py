@@ -141,10 +141,9 @@ class QVariantAnimation(QAbstractAnimation):
       The text Qt gave back.
     """
     #  QString QVariantAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QVariantAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QVariantAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, int)
@@ -173,11 +172,10 @@ class QVariantAnimation(QAbstractAnimation):
     """
     #  void QVariantAnimation::registerInterpolator(Interpolator func, int
     #      interpolationType)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS'
-        '2_dEi',
-        func, interpolationType,
-    )
+        '2_dEi', func, interpolationType)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,10 +555,9 @@ class QVariantAnimation(QAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVariantAnimation::QVariantAnimation(QObject *parent)
-    self._noteCreation(QVariantAnimation, lambda: Rituals.call(
-        'ritual_ZN17QVariantAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QVariantAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QVariantAnimationPrivate)
   @overload(QVariantAnimationPrivate, QObject)
@@ -591,11 +588,10 @@ class QVariantAnimation(QAbstractAnimation):
     """
     #  QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QVariantAnimation, lambda: Rituals.call(
+    self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObjec'
-        't',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1062,9 +1062,8 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     https://doc.qt.io/qt-6/qmdiareaprivate.html#QMdiAreaPrivate
     """
     #  QMdiAreaPrivate::QMdiAreaPrivate()
-    self._noteCreation(QMdiAreaPrivate, lambda: Rituals.call(
-        'ritual_ZN15QMdiAreaPrivateC1Ev',
-    ))
+    self._noteCreation(QMdiAreaPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QMdiAreaPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

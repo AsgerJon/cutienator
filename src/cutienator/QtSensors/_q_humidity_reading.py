@@ -116,10 +116,9 @@ class QHumidityReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QHumidityReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QHumidityReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN16QHumidityReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,10 +263,9 @@ class QHumidityReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHumidityReading::QHumidityReading(QObject *parent)
-    self._noteCreation(QHumidityReading, lambda: Rituals.call(
-        'ritual_ZN16QHumidityReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHumidityReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN16QHumidityReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,10 +131,9 @@ class CodeDialog(QDialog):
     """
     #  QString qdesigner_internal::CodeDialog::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal10CodeDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10CodeDialog2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(
@@ -192,12 +191,12 @@ class CodeDialog(QDialog):
     #  bool qdesigner_internal::CodeDialog::generateCode(const
     #      QDesignerFormWindowInterface *fw, UicLanguage language, QString
     #      *code, QString *errorMessage)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10CodeDialog12generateCodeEPK28QDesig'
         'nerFormWindowInterfaceNS_11UicLanguageEP7QStringS6_',
         CuteMixin._addressOf(fw), language.value, CuteMixin._addressOf(code),
-        CuteMixin._addressOf(errorMessage),
-    )
+        CuteMixin._addressOf(errorMessage))
 
   @staticmethod
   @overload(
@@ -255,12 +254,12 @@ class CodeDialog(QDialog):
     #  bool qdesigner_internal::CodeDialog::showCodeDialog(const
     #      QDesignerFormWindowInterface *fw, UicLanguage language, QWidget
     #      *parent, QString *errorMessage)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10CodeDialog14showCodeDialogEPK28QDes'
         'ignerFormWindowInterfaceNS_11UicLanguageEP7QWidgetP7QString',
         CuteMixin._addressOf(fw), language.value,
-        CuteMixin._addressOf(parent), CuteMixin._addressOf(errorMessage),
-    )
+        CuteMixin._addressOf(parent), CuteMixin._addressOf(errorMessage))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,10 +444,10 @@ class CodeDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::CodeDialog::CodeDialog(QWidget *parent)
-    self._noteCreation(CodeDialog, lambda: Rituals.call(
+    self._noteCreation(CodeDialog, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10CodeDialogC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

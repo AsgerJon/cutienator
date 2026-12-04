@@ -189,9 +189,8 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbasictimer.html#QBasicTimer
     """
     #  QBasicTimer::QBasicTimer()
-    self._noteCreation(QBasicTimer, lambda: Rituals.call(
-        'ritual_ZN11QBasicTimerC1Ev',
-    ))
+    self._noteCreation(QBasicTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QBasicTimerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

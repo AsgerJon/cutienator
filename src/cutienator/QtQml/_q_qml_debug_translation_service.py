@@ -130,10 +130,9 @@ class QQmlDebugTranslationService(QQmlDebugService):
     """
     #  QString QQmlDebugTranslationService::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QQmlDebugTranslationService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN27QQmlDebugTranslationService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,10 +240,9 @@ class QQmlDebugTranslationService(QQmlDebugService):
     """
     #  QQmlDebugTranslationService::QQmlDebugTranslationService(float
     #      version, QObject *parent)
-    self._noteCreation(QQmlDebugTranslationService, lambda: Rituals.call(
-        'ritual_ZN27QQmlDebugTranslationServiceC1EfP7QObject',
-        version, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlDebugTranslationService, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN27QQmlDebugTranslationServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

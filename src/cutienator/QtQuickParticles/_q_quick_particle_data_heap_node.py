@@ -192,9 +192,8 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickparticledataheapnode.html
     """
     #  QQuickParticleDataHeapNode::QQuickParticleDataHeapNode()
-    self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.call(
-        'ritual_ZN26QQuickParticleDataHeapNodeC1Ev',
-    ))
+    self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN26QQuickParticleDataHeapNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleDataHeapNode) -> None:
@@ -215,9 +214,9 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickParticleDataHeapNode::QQuickParticleDataHeapNode(const
     #      QQuickParticleDataHeapNode &other)
-    self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.call(
-        'ritual_ZN26QQuickParticleDataHeapNodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN26QQuickParticleDataHeapNodeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

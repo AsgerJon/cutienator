@@ -98,9 +98,9 @@ class ChannelMapperManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-channelmappermanager.html
     """
     #  Qt3DAnimation::Animation::ChannelMapperManager::ChannelMapperManager()
-    self._noteCreation(ChannelMapperManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation20ChannelMapperManagerC1Ev',
-    ))
+    self._noteCreation(ChannelMapperManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation20ChannelMapperManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

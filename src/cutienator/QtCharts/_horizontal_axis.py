@@ -211,11 +211,11 @@ class HorizontalAxis(CartesianChartAxis):
     """
     #  HorizontalAxis::HorizontalAxis(QAbstractAxis *axis, QGraphicsItem
     #      *item, bool intervalAxis)
-    self._noteCreation(HorizontalAxis, lambda: Rituals.call(
+    self._noteCreation(HorizontalAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14HorizontalAxisC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis,
-    ))
+        intervalAxis))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

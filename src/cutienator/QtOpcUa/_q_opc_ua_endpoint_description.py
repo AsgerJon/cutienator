@@ -544,9 +544,8 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaendpointdescription.html
     """
     #  QOpcUaEndpointDescription::QOpcUaEndpointDescription()
-    self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaEndpointDescriptionC1Ev',
-    ))
+    self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaEndpointDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaEndpointDescription) -> None:
@@ -567,9 +566,9 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEndpointDescription::QOpcUaEndpointDescription(const
     #      QOpcUaEndpointDescription &a0)
-    self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaEndpointDescriptionC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaEndpointDescriptionC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

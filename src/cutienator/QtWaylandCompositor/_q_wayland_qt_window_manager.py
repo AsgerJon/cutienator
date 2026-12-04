@@ -120,10 +120,10 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandQtWindowManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN23QWaylandQtWindowManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -142,7 +142,9 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandQtWindowManager::interface()
-    return Rituals.call('ritual_ZN23QWaylandQtWindowManager9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN23QWaylandQtWindowManager9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -159,9 +161,9 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandQtWindowManager::interfaceName()
-    address = Rituals.call(
-        'ritual_ZN23QWaylandQtWindowManager13interfaceNameEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN23QWaylandQtWindowManager13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -286,9 +288,8 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandqtwindowmanager.html
     """
     #  QWaylandQtWindowManager::QWaylandQtWindowManager()
-    self._noteCreation(QWaylandQtWindowManager, lambda: Rituals.call(
-        'ritual_ZN23QWaylandQtWindowManagerC1Ev',
-    ))
+    self._noteCreation(QWaylandQtWindowManager, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN23QWaylandQtWindowManagerC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -310,10 +311,10 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandQtWindowManager::QWaylandQtWindowManager(QWaylandCompositor
     #      *compositor)
-    self._noteCreation(QWaylandQtWindowManager, lambda: Rituals.call(
+    self._noteCreation(QWaylandQtWindowManager, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN23QWaylandQtWindowManagerC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

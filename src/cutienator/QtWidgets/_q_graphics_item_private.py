@@ -338,9 +338,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QGraphicsItemPrivate::ExtraStruct::ExtraStruct()
       self._noteCreation(
-          QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.call(
-              'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1Ev',
-          ))
+          QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsItemPrivate.ExtraStruct) -> None:
@@ -363,10 +363,10 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       #  QGraphicsItemPrivate::ExtraStruct::ExtraStruct(const
       #      QGraphicsItemPrivate::ExtraStruct &other)
       self._noteCreation(
-          QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.call(
+          QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -783,9 +783,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QGraphicsItemPrivate::TransformData::TransformData()
       self._noteCreation(
-          QGraphicsItemPrivate.TransformData, lambda: Rituals.call(
-              'ritual_ZN20QGraphicsItemPrivate13TransformDataC1Ev',
-          ))
+          QGraphicsItemPrivate.TransformData, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN20QGraphicsItemPrivate13TransformDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsItemPrivate.TransformData) -> None:
@@ -808,10 +808,10 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       #  QGraphicsItemPrivate::TransformData::TransformData(const
       #      QGraphicsItemPrivate::TransformData &other)
       self._noteCreation(
-          QGraphicsItemPrivate.TransformData, lambda: Rituals.call(
+          QGraphicsItemPrivate.TransformData, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN20QGraphicsItemPrivate13TransformDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,10 +863,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  const QGraphicsItemPrivate *QGraphicsItemPrivate::get(const
     #      QGraphicsItem *item)
-    address = Rituals.call(
-        'ritual_ZN20QGraphicsItemPrivate3getEPK13QGraphicsItem',
-        CuteMixin._addressOf(item, 'QGraphicsItem'),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivate3getEPK13QGraphicsItem',
+        CuteMixin._addressOf(item, 'QGraphicsItem'))
     return QGraphicsItemPrivate._cuteAt(address)
 
   @staticmethod
@@ -889,11 +888,10 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGraphicsItemPrivate::movableAncestorIsSelected(const
     #      QGraphicsItem *item)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsItemPrivate25movableAncestorIsSelectedEPK13QGr'
-        'aphicsItem',
-        CuteMixin._addressOf(item, 'QGraphicsItem'),
-    )
+        'aphicsItem', CuteMixin._addressOf(item, 'QGraphicsItem'))
 
   @staticmethod
   @overload(QGraphicsItem, QGraphicsItem)
@@ -924,12 +922,11 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGraphicsItemPrivate::insertionOrder(QGraphicsItem *a,
     #      QGraphicsItem *b)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsItemPrivate14insertionOrderEP13QGraphicsItemS1'
-        '_',
-        CuteMixin._addressOf(a, 'QGraphicsItem'), CuteMixin._addressOf(b,
-        'QGraphicsItem'),
-    )
+        '_', CuteMixin._addressOf(a, 'QGraphicsItem'),
+        CuteMixin._addressOf(b, 'QGraphicsItem'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2239,9 +2236,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QGraphicsItemPrivate::isOpacityNull(qreal opacity)
-    return Rituals.call(
-        'ritual_ZN20QGraphicsItemPrivate13isOpacityNullEd', opacity,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivate13isOpacityNullEd',
+        opacity)
 
   def isFullyTransparent(self) -> bool:
     """
@@ -3714,9 +3711,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgraphicsitemprivate.html#QGraphicsItemPrivate
     """
     #  QGraphicsItemPrivate::QGraphicsItemPrivate()
-    self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsItemPrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsItemPrivate) -> None:
@@ -3737,9 +3733,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsItemPrivate::QGraphicsItemPrivate(const QGraphicsItemPrivate
     #      &other)
-    self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsItemPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

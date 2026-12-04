@@ -156,9 +156,9 @@ class RenderTargetManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-rendertargetmanager.html
     """
     #  Qt3DRender::Render::RenderTargetManager::RenderTargetManager()
-    self._noteCreation(RenderTargetManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render19RenderTargetManagerC1Ev',
-    ))
+    self._noteCreation(RenderTargetManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render19RenderTargetManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

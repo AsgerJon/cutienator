@@ -305,9 +305,10 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
       https://doc.qt.io/qt-6/qt3drender-quickrendernodefactory-type.html#Type
       """
       #  Qt3DRender::QuickRenderNodeFactory::Type::Type()
-      self._noteCreation(QuickRenderNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1Ev',
-      ))
+      self._noteCreation(
+          QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickRender',
+              'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1Ev'))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -339,10 +340,11 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
       """
       #  Qt3DRender::QuickRenderNodeFactory::Type::Type(const char
       #      *quickName, int major, int minor)
-      self._noteCreation(QuickRenderNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1EPKcii',
-          self._bytesOf(quickName), major, minor,
-      ))
+      self._noteCreation(
+          QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickRender',
+              'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1EPKcii',
+              self._bytesOf(quickName), major, minor))
 
     @overload(THIS)
     def __init__(self, other: QuickRenderNodeFactory.Type) -> None:
@@ -364,10 +366,11 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
       """
       #  Qt3DRender::QuickRenderNodeFactory::Type::Type(const
       #      Qt3DRender::QuickRenderNodeFactory::Type &other)
-      self._noteCreation(QuickRenderNodeFactory.Type, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
+              'Qt3DQuickRender',
+              'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,9 +460,9 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
     https://doc.qt.io/qt-6/qt3drender-quickrendernodefactory.html
     """
     #  Qt3DRender::QuickRenderNodeFactory::QuickRenderNodeFactory()
-    self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev',
-    ))
+    self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
+        'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QuickRenderNodeFactory) -> None:
@@ -481,10 +484,10 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DRender::QuickRenderNodeFactory::QuickRenderNodeFactory(const
     #      Qt3DRender::QuickRenderNodeFactory &other)
-    self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.call(
+    self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

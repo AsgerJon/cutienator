@@ -101,10 +101,10 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QNativeIpcKeyPrivate::legacyKey(const QNativeIpcKey &key)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate9legacyKeyERK13QNativeIpcKey',
-        CuteMixin._valueOf(key),
-    )
+        CuteMixin._valueOf(key))
 
   @staticmethod
   @overload(QNativeIpcKey, str)
@@ -128,11 +128,10 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key, const
     #      QString &legacyKey)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate12setLegacyKeyER13QNativeIpcKeyRK7Q'
-        'String',
-        CuteMixin._addressOf(key), legacyKey,
-    )
+        'String', CuteMixin._addressOf(key), legacyKey)
 
   @staticmethod
   @overload(QNativeIpcKey, str, str)
@@ -164,11 +163,11 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey &key,
     #      const QString &nativeKey, const QString &legacyKey)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate22setNativeAndLegacyKeysER13QNative'
-        'IpcKeyRK7QStringS4_',
-        CuteMixin._addressOf(key), nativeKey, legacyKey,
-    )
+        'IpcKeyRK7QStringS4_', CuteMixin._addressOf(key), nativeKey,
+        legacyKey)
 
   @staticmethod
   @overload(QNativeIpcKey)
@@ -196,10 +195,10 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKeyPrivate *QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey
     #      &key)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate12makeExtendedER13QNativeIpcKey',
-        CuteMixin._addressOf(key),
-    )
+        CuteMixin._addressOf(key))
     return QNativeIpcKeyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,9 +294,8 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeipckeyprivate.html#QNativeIpcKeyPrivate
     """
     #  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate()
-    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.call(
-        'ritual_ZN20QNativeIpcKeyPrivateC1Ev',
-    ))
+    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QNativeIpcKeyPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNativeIpcKeyPrivate) -> None:
@@ -318,9 +316,9 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate(const QNativeIpcKeyPrivate
     #      &other)
-    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.call(
-        'ritual_ZN20QNativeIpcKeyPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QNativeIpcKeyPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

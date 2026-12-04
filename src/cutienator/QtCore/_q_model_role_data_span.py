@@ -333,9 +333,8 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmodelroledataspan.html#QModelRoleDataSpan
     """
     #  QModelRoleDataSpan::QModelRoleDataSpan()
-    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
-        'ritual_ZN18QModelRoleDataSpanC1Ev',
-    ))
+    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1Ev'))
 
   @overload(QModelRoleData)
   def __init__(self, modelRoleData: QModelRoleData) -> None:
@@ -355,10 +354,9 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData &modelRoleData)
-    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
-        'ritual_ZN18QModelRoleDataSpanC1ER14QModelRoleData',
-        self._addressOf(modelRoleData),
-    ))
+    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ER14QModelRoleData',
+        self._addressOf(modelRoleData)))
 
   @overload(QModelRoleData, int)
   @overload(NoneType, int)
@@ -387,10 +385,9 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     """
     #  QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData *modelRoleData,
     #      qsizetype len)
-    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
-        'ritual_ZN18QModelRoleDataSpanC1EP14QModelRoleDatax',
-        self._addressOf(modelRoleData), len,
-    ))
+    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1EP14QModelRoleDatax',
+        self._addressOf(modelRoleData), len))
 
   @overload(THIS)
   def __init__(self, other: QModelRoleDataSpan) -> None:
@@ -411,9 +408,9 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     """
     #  QModelRoleDataSpan::QModelRoleDataSpan(const QModelRoleDataSpan
     #      &other)
-    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
-        'ritual_ZN18QModelRoleDataSpanC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

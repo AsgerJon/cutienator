@@ -78,7 +78,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QJSNumberCoercion::isInteger(double d)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion9isIntegerEd', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion9isIntegerEd', d)
 
   @staticmethod
   @overload(float)
@@ -96,7 +97,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QJSNumberCoercion::isArrayIndex(double d)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion12isArrayIndexEd', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion12isArrayIndexEd', d)
 
   @staticmethod
   @overload(int)
@@ -114,7 +116,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QJSNumberCoercion::isArrayIndex(qint64 i)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion12isArrayIndexEx', i)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion12isArrayIndexEx', i)
 
   @staticmethod
   @overload(float)
@@ -131,7 +134,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QJSNumberCoercion::toInteger(double d)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion9toIntegerEd', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion9toIntegerEd', d)
 
   @overload()
   def toInteger(self) -> int:
@@ -161,7 +165,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QJSNumberCoercion::equals(double lhs, double rhs)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion6equalsEdd', lhs, rhs)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion6equalsEdd', lhs, rhs)
 
   @staticmethod
   @overload(float)
@@ -179,7 +184,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double QJSNumberCoercion::roundTowards0(double d)
-    return Rituals.call('ritual_ZN17QJSNumberCoercion13roundTowards0Ed', d)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercion13roundTowards0Ed', d)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,9 +324,8 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QJSNumberCoercion::QJSNumberCoercion(double dbl)
-    self._noteCreation(QJSNumberCoercion, lambda: Rituals.call(
-        'ritual_ZN17QJSNumberCoercionC1Ed', dbl,
-    ))
+    self._noteCreation(QJSNumberCoercion, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercionC1Ed', dbl))
 
   @overload(THIS)
   def __init__(self, other: QJSNumberCoercion) -> None:
@@ -340,9 +345,9 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QJSNumberCoercion::QJSNumberCoercion(const QJSNumberCoercion &other)
-    self._noteCreation(QJSNumberCoercion, lambda: Rituals.call(
-        'ritual_ZN17QJSNumberCoercionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJSNumberCoercion, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QJSNumberCoercionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

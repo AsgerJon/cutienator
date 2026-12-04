@@ -126,10 +126,9 @@ class QKeyMapper(QObject):
       The text Qt gave back.
     """
     #  QString QKeyMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QKeyMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QKeyMapper2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QKeyMapper]:
@@ -146,7 +145,7 @@ class QKeyMapper(QObject):
       no object.
     """
     #  QKeyMapper *QKeyMapper::instance()
-    address = Rituals.call('ritual_ZN10QKeyMapper8instanceEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN10QKeyMapper8instanceEv')
     return QKeyMapper._cuteAt(address)
 
   @staticmethod
@@ -173,10 +172,9 @@ class QKeyMapper(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QKeyCombination> QKeyMapper::possibleKeys(const QKeyEvent *e)
-    address = Rituals.call(
-        'ritual_ZN10QKeyMapper12possibleKeysEPK9QKeyEvent',
-        CuteMixin._addressOf(e),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QKeyMapper12possibleKeysEPK9QKeyEvent',
+        CuteMixin._addressOf(e))
     from ..QtCore import QKeyCombination
     return QList[QKeyCombination]._cuteOwning(address)
 
@@ -284,9 +282,8 @@ class QKeyMapper(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qkeymapper.html#QKeyMapper
     """
     #  QKeyMapper::QKeyMapper()
-    self._noteCreation(QKeyMapper, lambda: Rituals.call(
-        'ritual_ZN10QKeyMapperC1Ev',
-    ))
+    self._noteCreation(QKeyMapper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QKeyMapperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

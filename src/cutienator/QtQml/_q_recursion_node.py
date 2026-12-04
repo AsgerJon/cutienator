@@ -122,9 +122,8 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrecursionnode.html#QRecursionNode
     """
     #  QRecursionNode::QRecursionNode()
-    self._noteCreation(QRecursionNode, lambda: Rituals.call(
-        'ritual_ZN14QRecursionNodeC1Ev',
-    ))
+    self._noteCreation(QRecursionNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QRecursionNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRecursionNode) -> None:
@@ -142,9 +141,8 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRecursionNode::QRecursionNode(const QRecursionNode &other)
-    self._noteCreation(QRecursionNode, lambda: Rituals.call(
-        'ritual_ZN14QRecursionNodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRecursionNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QRecursionNodeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

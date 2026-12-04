@@ -202,10 +202,10 @@ class QNullRenderPassDescriptor(QRhiRenderPassDescriptor):
     """
     #  QNullRenderPassDescriptor::QNullRenderPassDescriptor(
     #      QRhiImplementation *rhi)
-    self._noteCreation(QNullRenderPassDescriptor, lambda: Rituals.call(
+    self._noteCreation(QNullRenderPassDescriptor, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QNullRenderPassDescriptorC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

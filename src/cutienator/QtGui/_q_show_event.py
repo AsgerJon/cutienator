@@ -160,9 +160,8 @@ class QShowEvent(QEvent):
       own.
     """
     #  QShowEvent::QShowEvent(const QShowEvent &a0)
-    self._noteCreation(QShowEvent, lambda: Rituals.call(
-        'ritual_ZN10QShowEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QShowEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QShowEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -173,9 +172,8 @@ class QShowEvent(QEvent):
     Qt's own words: https://doc.qt.io/qt-6/qshowevent.html#QShowEvent
     """
     #  QShowEvent::QShowEvent()
-    self._noteCreation(QShowEvent, lambda: Rituals.call(
-        'ritual_ZN10QShowEventC1Ev',
-    ))
+    self._noteCreation(QShowEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QShowEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -100,10 +100,9 @@ class QSGNodeDumper(QSGNodeVisitor):
       object.
     """
     #  void QSGNodeDumper::dump(QSGNode *n)
-    Rituals.call(
-        'ritual_ZN13QSGNodeDumper4dumpEP7QSGNode',
-        CuteMixin._addressOf(n, 'QSGNode'),
-    )
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGNodeDumper4dumpEP7QSGNode',
+        CuteMixin._addressOf(n, 'QSGNode'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,9 +190,8 @@ class QSGNodeDumper(QSGNodeVisitor):
     Qt's own words: https://doc.qt.io/qt-6/qsgnodedumper.html#QSGNodeDumper
     """
     #  QSGNodeDumper::QSGNodeDumper()
-    self._noteCreation(QSGNodeDumper, lambda: Rituals.call(
-        'ritual_ZN13QSGNodeDumperC1Ev',
-    ))
+    self._noteCreation(QSGNodeDumper, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGNodeDumperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGNodeDumper) -> None:
@@ -211,9 +209,8 @@ class QSGNodeDumper(QSGNodeVisitor):
       Python's own.
     """
     #  QSGNodeDumper::QSGNodeDumper(const QSGNodeDumper &other)
-    self._noteCreation(QSGNodeDumper, lambda: Rituals.call(
-        'ritual_ZN13QSGNodeDumperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGNodeDumper, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGNodeDumperC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

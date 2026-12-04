@@ -183,9 +183,8 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#QItemEditorCreatorBase
     """
     #  QItemEditorCreatorBase::QItemEditorCreatorBase()
-    self._noteCreation(QItemEditorCreatorBase, lambda: Rituals.call(
-        'ritual_ZN22QItemEditorCreatorBaseC1Ev',
-    ))
+    self._noteCreation(QItemEditorCreatorBase, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QItemEditorCreatorBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

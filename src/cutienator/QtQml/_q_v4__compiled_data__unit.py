@@ -721,9 +721,8 @@ class Unit(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-unit.html#Unit
     """
     #  QV4::CompiledData::Unit::Unit()
-    self._noteCreation(Unit, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData4UnitC1Ev',
-    ))
+    self._noteCreation(Unit, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData4UnitC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Unit) -> None:
@@ -741,9 +740,9 @@ class Unit(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::CompiledData::Unit::Unit(const QV4::CompiledData::Unit &other)
-    self._noteCreation(Unit, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData4UnitC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Unit, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData4UnitC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

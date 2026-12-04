@@ -169,9 +169,8 @@ class sockaddr_rc(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/sockaddr_rc.html#sockaddr_rc
     """
     #  sockaddr_rc::sockaddr_rc()
-    self._noteCreation(sockaddr_rc, lambda: Rituals.call(
-        'ritual_ZN11sockaddr_rcC1Ev',
-    ))
+    self._noteCreation(sockaddr_rc, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11sockaddr_rcC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: sockaddr_rc) -> None:
@@ -189,9 +188,9 @@ class sockaddr_rc(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  sockaddr_rc::sockaddr_rc(const sockaddr_rc &other)
-    self._noteCreation(sockaddr_rc, lambda: Rituals.call(
-        'ritual_ZN11sockaddr_rcC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(sockaddr_rc, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11sockaddr_rcC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

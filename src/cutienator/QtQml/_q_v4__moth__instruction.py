@@ -137,9 +137,9 @@ class Instruction(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::Instruction::Instruction(const QV4::Moth::Instruction
     #      &other)
-    self._noteCreation(Instruction, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth11InstructionC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Instruction, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth11InstructionC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

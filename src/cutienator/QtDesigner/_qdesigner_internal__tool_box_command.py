@@ -242,11 +242,10 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::ToolBoxCommand::ToolBoxCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(ToolBoxCommand, lambda: Rituals.call(
+    self._noteCreation(ToolBoxCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14ToolBoxCommandC1EP28QDesignerFormWi'
-        'ndowInterface',
-        self._addressOf(formWindow),
-    ))
+        'ndowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,14 +170,14 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     #      &writingSystems, const QByteArray &fileName, const QByteArray
     #      &fontData)
     face = CuteMixin._memoryOf(face, None, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QFreeTypeFontDatabase24addNamedInstancesForFaceEPviRK7Q'
         'StringS3_N5QFont6WeightENS4_7StretchENS4_5StyleEbbRK24QSupportedWr'
-        'itingSystemsRK10QByteArraySD_',
-        face[0], faceIndex, family, styleName, weight.value, stretch.value,
-        style.value, fixedPitch, isColor, CuteMixin._valueOf(writingSystems),
-        CuteMixin._valueOf(fileName), CuteMixin._valueOf(fontData),
-    )
+        'itingSystemsRK10QByteArraySD_', face[0], faceIndex, family,
+        styleName, weight.value, stretch.value, style.value, fixedPitch,
+        isColor, CuteMixin._valueOf(writingSystems),
+        CuteMixin._valueOf(fileName), CuteMixin._valueOf(fontData))
 
   @staticmethod
   @overload(QByteArray, QByteArray)
@@ -220,12 +220,11 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     #  QStringList QFreeTypeFontDatabase::addTTFile(const QByteArray
     #      &fontData, const QByteArray &file,
     #      QFontDatabasePrivate::ApplicationFont *applicationFont)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QFreeTypeFontDatabase9addTTFileERK10QByteArrayS2_PN20QF'
-        'ontDatabasePrivate15ApplicationFontE',
-        CuteMixin._valueOf(fontData), CuteMixin._valueOf(file),
-        CuteMixin._addressOf(applicationFont),
-    )
+        'ontDatabasePrivate15ApplicationFontE', CuteMixin._valueOf(fontData),
+        CuteMixin._valueOf(file), CuteMixin._addressOf(applicationFont))
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,9 +327,8 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     https://doc.qt.io/qt-6/qfreetypefontdatabase.html#QFreeTypeFontDatabase
     """
     #  QFreeTypeFontDatabase::QFreeTypeFontDatabase()
-    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.call(
-        'ritual_ZN21QFreeTypeFontDatabaseC1Ev',
-    ))
+    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QFreeTypeFontDatabaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFreeTypeFontDatabase) -> None:
@@ -351,9 +349,9 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     """
     #  QFreeTypeFontDatabase::QFreeTypeFontDatabase(const
     #      QFreeTypeFontDatabase &other)
-    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.call(
-        'ritual_ZN21QFreeTypeFontDatabaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QFreeTypeFontDatabaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

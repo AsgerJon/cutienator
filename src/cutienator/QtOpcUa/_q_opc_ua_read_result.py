@@ -406,9 +406,8 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuareadresult.html#QOpcUaReadResult
     """
     #  QOpcUaReadResult::QOpcUaReadResult()
-    self._noteCreation(QOpcUaReadResult, lambda: Rituals.call(
-        'ritual_ZN16QOpcUaReadResultC1Ev',
-    ))
+    self._noteCreation(QOpcUaReadResult, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaReadResult) -> None:
@@ -427,9 +426,9 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaReadResult::QOpcUaReadResult(const QOpcUaReadResult &other)
-    self._noteCreation(QOpcUaReadResult, lambda: Rituals.call(
-        'ritual_ZN16QOpcUaReadResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaReadResult, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

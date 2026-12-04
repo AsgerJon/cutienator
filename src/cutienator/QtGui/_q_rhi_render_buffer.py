@@ -238,9 +238,9 @@ class QRhiRenderBuffer(QRhiResource):
       """
       #  QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer()
       self._noteCreation(
-          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.call(
-              'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev',
-          ))
+          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiRenderBuffer.NativeRenderBuffer) -> None:
@@ -263,10 +263,10 @@ class QRhiRenderBuffer(QRhiResource):
       #  QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer(const
       #      QRhiRenderBuffer::NativeRenderBuffer &other)
       self._noteCreation(
-          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.call(
+          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -707,12 +707,12 @@ class QRhiRenderBuffer(QRhiResource):
     #  QRhiRenderBuffer::QRhiRenderBuffer(QRhiImplementation *rhi, Type
     #      type_, const QSize &pixelSize_, int sampleCount_, Flags flags_,
     #      QRhiTexture::Format backingFormatHint_)
-    self._noteCreation(QRhiRenderBuffer, lambda: Rituals.call(
+    self._noteCreation(QRhiRenderBuffer, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QRhiRenderBufferC1EP18QRhiImplementationNS_4TypeERK5QSi'
-        'zei6QFlagsINS_4FlagEEN11QRhiTexture6FormatE',
-        self._addressOf(rhi), type_.value, self._valueOf(pixelSize_),
-        sampleCount_, flags_.value, backingFormatHint_.value,
-    ))
+        'zei6QFlagsINS_4FlagEEN11QRhiTexture6FormatE', self._addressOf(rhi),
+        type_.value, self._valueOf(pixelSize_), sampleCount_, flags_.value,
+        backingFormatHint_.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

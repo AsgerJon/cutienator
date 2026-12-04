@@ -193,9 +193,8 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsmetasignalhandler.html
     """
     #  QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler()
-    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.call(
-        'ritual_ZN23QQmlJSMetaSignalHandlerC1Ev',
-    ))
+    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN23QQmlJSMetaSignalHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaSignalHandler) -> None:
@@ -216,9 +215,9 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler(const
     #      QQmlJSMetaSignalHandler &other)
-    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.call(
-        'ritual_ZN23QQmlJSMetaSignalHandlerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN23QQmlJSMetaSignalHandlerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -109,10 +109,10 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
     """
     #  QQmlExtensionPluginPrivate
     #      *QQmlExtensionPluginPrivate::get(QQmlExtensionPlugin *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN26QQmlExtensionPluginPrivate3getEP19QQmlExtensionPlugin',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QQmlExtensionPluginPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,9 +203,8 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqmlextensionpluginprivate.html
     """
     #  QQmlExtensionPluginPrivate::QQmlExtensionPluginPrivate()
-    self._noteCreation(QQmlExtensionPluginPrivate, lambda: Rituals.call(
-        'ritual_ZN26QQmlExtensionPluginPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlExtensionPluginPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmlExtensionPluginPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

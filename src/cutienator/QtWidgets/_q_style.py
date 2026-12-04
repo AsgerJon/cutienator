@@ -794,10 +794,9 @@ class QStyle(QObject):
       The text Qt gave back.
     """
     #  QString QStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QStyle2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(Qt.LayoutDirection, QRect, QRect)
@@ -832,11 +831,11 @@ class QStyle(QObject):
     """
     #  QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect
     #      &boundingRect, const QRect &logicalRect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS4_',
         direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalRect),
-    )
+        CuteMixin._valueOf(logicalRect))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -874,11 +873,11 @@ class QStyle(QObject):
     """
     #  QPoint QStyle::visualPos(Qt::LayoutDirection direction, const QRect
     #      &boundingRect, const QPoint &logicalPos)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QStyle9visualPosEN2Qt15LayoutDirectionERK5QRectRK6QPoint',
         direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalPos),
-    )
+        CuteMixin._valueOf(logicalPos))
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -919,10 +918,9 @@ class QStyle(QObject):
     """
     #  int QStyle::sliderPositionFromValue(int min, int max, int val, int
     #      space, bool upsideDown)
-    return Rituals.call(
-        'ritual_ZN6QStyle23sliderPositionFromValueEiiiib',
-        min, max, val, space, upsideDown,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QStyle23sliderPositionFromValueEiiiib', min,
+        max, val, space, upsideDown)
 
   @staticmethod
   @overload(int, int, int, int)
@@ -961,10 +959,9 @@ class QStyle(QObject):
     """
     #  int QStyle::sliderValueFromPosition(int min, int max, int pos, int
     #      space, bool upsideDown)
-    return Rituals.call(
-        'ritual_ZN6QStyle23sliderValueFromPositionEiiiib',
-        min, max, pos, space, upsideDown,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QStyle23sliderValueFromPositionEiiiib', min,
+        max, pos, space, upsideDown)
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment)
@@ -995,11 +992,10 @@ class QStyle(QObject):
     """
     #  Qt::Alignment QStyle::visualAlignment(Qt::LayoutDirection direction,
     #      Qt::Alignment alignment)
-    return Qt.Alignment(Rituals.call(
+    return Qt.Alignment(Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS'
-        '0_13AlignmentFlagEE',
-        direction.value, alignment.value,
-    ))
+        '0_13AlignmentFlagEE', direction.value, alignment.value))
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment, QSize, QRect)
@@ -1038,12 +1034,11 @@ class QStyle(QObject):
     """
     #  QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment
     #      alignment, const QSize &size, const QRect &rectangle)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS0_13'
-        'AlignmentFlagEERK5QSizeRK5QRect',
-        direction.value, alignment.value, CuteMixin._valueOf(size),
-        CuteMixin._valueOf(rectangle),
-    )
+        'AlignmentFlagEERK5QSizeRK5QRect', direction.value, alignment.value,
+        CuteMixin._valueOf(size), CuteMixin._valueOf(rectangle))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -2032,9 +2027,9 @@ class QStyle(QObject):
       change: the change is seen in the object.
     """
     #  QStyle::QStyle(QStylePrivate &dd)
-    self._noteCreation(QStyle, lambda: Rituals.call(
-        'ritual_ZN6QStyleC1ER13QStylePrivate', self._addressOf(dd),
-    ))
+    self._noteCreation(QStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QStyleC1ER13QStylePrivate',
+        self._addressOf(dd)))
 
   @overload()
   def __init__(self) -> None:
@@ -2045,7 +2040,8 @@ class QStyle(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#QStyle
     """
     #  QStyle::QStyle()
-    self._noteCreation(QStyle, lambda: Rituals.call('ritual_ZN6QStyleC1Ev'))
+    self._noteCreation(QStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QStyleC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

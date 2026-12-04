@@ -439,9 +439,8 @@ class ClearBuffers(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-clearbuffers.html#ClearBuffers
     """
     #  Qt3DRender::Render::ClearBuffers::ClearBuffers()
-    self._noteCreation(ClearBuffers, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12ClearBuffersC1Ev',
-    ))
+    self._noteCreation(ClearBuffers, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ClearBuffersC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

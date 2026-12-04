@@ -172,11 +172,10 @@ class QOpenGLFunctions_3_1(QAbstractOpenGLFunctions):
     """
     #  bool QOpenGLFunctions_3_1::isContextCompatible(QOpenGLContext
     #      *context)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN20QOpenGLFunctions_3_119isContextCompatibleEP14QOpenGLCon'
-        'text',
-        CuteMixin._addressOf(context),
-    )
+        'text', CuteMixin._addressOf(context))
 
   @staticmethod
   def versionProfile() -> QOpenGLVersionProfile:
@@ -195,9 +194,8 @@ class QOpenGLFunctions_3_1(QAbstractOpenGLFunctions):
       owns it.
     """
     #  QOpenGLVersionProfile QOpenGLFunctions_3_1::versionProfile()
-    address = Rituals.call(
-        'ritual_ZN20QOpenGLFunctions_3_114versionProfileEv',
-    )
+    address = Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_3_114versionProfileEv')
     from . import QOpenGLVersionProfile
     return QOpenGLVersionProfile._cuteOwning(address)
 
@@ -588,9 +586,8 @@ class QOpenGLFunctions_3_1(QAbstractOpenGLFunctions):
     https://doc.qt.io/qt-6/qopenglfunctions_3_1.html#QOpenGLFunctions_3_1
     """
     #  QOpenGLFunctions_3_1::QOpenGLFunctions_3_1()
-    self._noteCreation(QOpenGLFunctions_3_1, lambda: Rituals.call(
-        'ritual_ZN20QOpenGLFunctions_3_1C1Ev',
-    ))
+    self._noteCreation(QOpenGLFunctions_3_1, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_3_1C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -163,10 +163,9 @@ class QMeshShape(QAbstractCollisionShape):
       The text Qt gave back.
     """
     #  QString QMeshShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QMeshShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN10QMeshShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,9 +466,8 @@ class QMeshShape(QAbstractCollisionShape):
     Qt's own words: https://doc.qt.io/qt-6/qmeshshape.html#QMeshShape
     """
     #  QMeshShape::QMeshShape()
-    self._noteCreation(QMeshShape, lambda: Rituals.call(
-        'ritual_ZN10QMeshShapeC1Ev',
-    ))
+    self._noteCreation(QMeshShape, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN10QMeshShapeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

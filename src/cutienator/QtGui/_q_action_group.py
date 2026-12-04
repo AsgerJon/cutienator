@@ -142,10 +142,9 @@ class QActionGroup(QObject):
       The text Qt gave back.
     """
     #  QString QActionGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QActionGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QActionGroup2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,10 +391,9 @@ class QActionGroup(QObject):
       object.
     """
     #  QActionGroup::QActionGroup(QObject *parent)
-    self._noteCreation(QActionGroup, lambda: Rituals.call(
-        'ritual_ZN12QActionGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QActionGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QActionGroupPrivate, QObject)
   @overload(QActionGroupPrivate, NoneType)
@@ -423,10 +421,9 @@ class QActionGroup(QObject):
       object.
     """
     #  QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)
-    self._noteCreation(QActionGroup, lambda: Rituals.call(
-        'ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

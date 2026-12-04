@@ -143,10 +143,9 @@ class QScreenCapture(QObject):
       The text Qt gave back.
     """
     #  QString QScreenCapture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QScreenCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QScreenCapture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,10 +446,9 @@ class QScreenCapture(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScreenCapture::QScreenCapture(QObject *parent)
-    self._noteCreation(QScreenCapture, lambda: Rituals.call(
-        'ritual_ZN14QScreenCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScreenCapture, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QScreenCaptureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

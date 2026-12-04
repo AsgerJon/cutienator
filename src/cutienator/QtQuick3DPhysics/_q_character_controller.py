@@ -160,10 +160,9 @@ class QCharacterController(QAbstractPhysicsBody):
       The text Qt gave back.
     """
     #  QString QCharacterController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QCharacterController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN20QCharacterController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,9 +627,8 @@ class QCharacterController(QAbstractPhysicsBody):
     https://doc.qt.io/qt-6/qcharactercontroller.html#QCharacterController
     """
     #  QCharacterController::QCharacterController()
-    self._noteCreation(QCharacterController, lambda: Rituals.call(
-        'ritual_ZN20QCharacterControllerC1Ev',
-    ))
+    self._noteCreation(QCharacterController, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN20QCharacterControllerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

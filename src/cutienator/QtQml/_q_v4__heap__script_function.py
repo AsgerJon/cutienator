@@ -99,11 +99,10 @@ class ScriptFunction(QV4.Heap.ArrowFunction, QV4.Heap.ScriptFunctionData):
     """
     #  void QV4::Heap::ScriptFunction::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap14ScriptFunction11markObjectsEPNS0_4BaseEPNS_9Ma'
-        'rkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'rkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

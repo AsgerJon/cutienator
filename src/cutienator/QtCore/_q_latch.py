@@ -63,7 +63,7 @@ class QLatch(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlatch.html#max
     """
     #  int QLatch::max()
-    return Rituals.call('ritual_ZN6QLatch3maxEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN6QLatch3maxEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,9 +143,8 @@ class QLatch(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QLatch::QLatch(int expected)
-    self._noteCreation(QLatch, lambda: Rituals.call(
-        'ritual_ZN6QLatchC1Ei', expected,
-    ))
+    self._noteCreation(QLatch, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QLatchC1Ei', expected))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

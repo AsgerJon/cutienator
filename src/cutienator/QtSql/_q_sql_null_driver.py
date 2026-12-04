@@ -219,9 +219,8 @@ class QSqlNullDriver(QSqlDriver):
     Qt's own words: https://doc.qt.io/qt-6/qsqlnulldriver.html#QSqlNullDriver
     """
     #  QSqlNullDriver::QSqlNullDriver()
-    self._noteCreation(QSqlNullDriver, lambda: Rituals.call(
-        'ritual_ZN14QSqlNullDriverC1Ev',
-    ))
+    self._noteCreation(QSqlNullDriver, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN14QSqlNullDriverC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

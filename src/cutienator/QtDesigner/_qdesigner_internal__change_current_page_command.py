@@ -247,11 +247,10 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::ChangeCurrentPageCommand::
     #      ChangeCurrentPageCommand(QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(ChangeCurrentPageCommand, lambda: Rituals.call(
+    self._noteCreation(ChangeCurrentPageCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24ChangeCurrentPageCommandC1EP28QDesi'
-        'gnerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'gnerFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

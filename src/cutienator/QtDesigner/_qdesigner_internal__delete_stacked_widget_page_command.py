@@ -148,11 +148,12 @@ class DeleteStackedWidgetPageCommand(qdesigner_internal.StackedWidgetCommand):
     #  qdesigner_internal::DeleteStackedWidgetPageCommand::
     #      DeleteStackedWidgetPageCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(DeleteStackedWidgetPageCommand, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal30DeleteStackedWidgetPageCommandC1EP2'
-        '8QDesignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+    self._noteCreation(
+        DeleteStackedWidgetPageCommand, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal30DeleteStackedWidgetPageCommandC1'
+            'EP2' '8QDesignerFormWindowInterface',
+            self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

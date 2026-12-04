@@ -123,11 +123,10 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  void QAbstractObjectRegistryRefPrivate::dataAppend(
     #      QQmlListProperty<QObject> *l, QObject *o)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate10dataAppendEP16QQmlLi'
-        'stPropertyI7QObjectEPS1_',
-        l, CuteMixin._addressOf(o, 'QObject'),
-    )
+        'stPropertyI7QObjectEPS1_', l, CuteMixin._addressOf(o, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -151,11 +150,10 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  qsizetype QAbstractObjectRegistryRefPrivate::dataCount(
     #      QQmlListProperty<QObject> *l)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate9dataCountEP16QQmlList'
-        'PropertyI7QObjectE',
-        l,
-    )
+        'PropertyI7QObjectE', l)
 
   @staticmethod
   @overload(int, int)
@@ -189,11 +187,10 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  QObject *QAbstractObjectRegistryRefPrivate::dataAt(
     #      QQmlListProperty<QObject> *l, qsizetype i)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate6dataAtEP16QQmlListPro'
-        'pertyI7QObjectEx',
-        l, i,
-    )
+        'pertyI7QObjectEx', l, i)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -219,11 +216,10 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  void QAbstractObjectRegistryRefPrivate::dataClear(
     #      QQmlListProperty<QObject> *l)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate9dataClearEP16QQmlList'
-        'PropertyI7QObjectE',
-        l,
-    )
+        'PropertyI7QObjectE', l)
 
   @staticmethod
   @overload(int, int, QObject)
@@ -256,11 +252,11 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  void QAbstractObjectRegistryRefPrivate::dataReplace(
     #      QQmlListProperty<QObject> *l, qsizetype i, QObject *o)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate11dataReplaceEP16QQmlL'
-        'istPropertyI7QObjectExPS1_',
-        l, i, CuteMixin._addressOf(o, 'QObject'),
-    )
+        'istPropertyI7QObjectExPS1_', l, i,
+        CuteMixin._addressOf(o, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -283,11 +279,10 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     """
     #  void QAbstractObjectRegistryRefPrivate::dataRemoveLast(
     #      QQmlListProperty<QObject> *l)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN33QAbstractObjectRegistryRefPrivate14dataRemoveLastEP16QQ'
-        'mlListPropertyI7QObjectE',
-        l,
-    )
+        'mlListPropertyI7QObjectE', l)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

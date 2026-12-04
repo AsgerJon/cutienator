@@ -144,9 +144,8 @@ class DataPtrContainer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/dataptrcontainer.html#DataPtrContainer
     """
     #  DataPtrContainer::DataPtrContainer()
-    self._noteCreation(DataPtrContainer, lambda: Rituals.call(
-        'ritual_ZN16DataPtrContainerC1Ev',
-    ))
+    self._noteCreation(DataPtrContainer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16DataPtrContainerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DataPtrContainer) -> None:
@@ -165,9 +164,8 @@ class DataPtrContainer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  DataPtrContainer::DataPtrContainer(const DataPtrContainer &other)
-    self._noteCreation(DataPtrContainer, lambda: Rituals.call(
-        'ritual_ZN16DataPtrContainerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DataPtrContainer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16DataPtrContainerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

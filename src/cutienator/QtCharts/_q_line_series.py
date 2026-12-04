@@ -122,10 +122,9 @@ class QLineSeries(QXYSeries):
       The text Qt gave back.
     """
     #  QString QLineSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QLineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11QLineSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,10 +240,10 @@ class QLineSeries(QXYSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLineSeries::QLineSeries(QLineSeriesPrivate &d, QObject *parent)
-    self._noteCreation(QLineSeries, lambda: Rituals.call(
+    self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -264,10 +263,9 @@ class QLineSeries(QXYSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLineSeries::QLineSeries(QObject *parent)
-    self._noteCreation(QLineSeries, lambda: Rituals.call(
-        'ritual_ZN11QLineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11QLineSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

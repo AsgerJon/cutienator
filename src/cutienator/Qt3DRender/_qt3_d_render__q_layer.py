@@ -118,10 +118,9 @@ class QLayer(Qt3DCore.QComponent):
       The text Qt gave back.
     """
     #  QString Qt3DRender::QLayer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender6QLayer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6QLayer2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,10 +233,9 @@ class QLayer(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QLayer::QLayer(Qt3DCore::QNode *parent)
-    self._noteCreation(QLayer, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6QLayerC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLayer, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6QLayerC1EPN8Qt3DCore5QNodeE',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QLayerPrivate'])
   @overload(WAIT['Qt3DRender.QLayerPrivate'], Qt3DCore.QNode)
@@ -265,11 +263,10 @@ class QLayer(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QLayer::QLayer(QLayerPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QLayer, lambda: Rituals.call(
+    self._noteCreation(QLayer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6QLayerC1ERNS_13QLayerPrivateEPN8Qt3DCore5QNo'
-        'deE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'deE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

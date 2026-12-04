@@ -252,9 +252,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgclipplane-boxedge.html#BoxEdge
       """
       #  QSSGClipPlane::BoxEdge::BoxEdge()
-      self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.call(
-          'ritual_ZN13QSSGClipPlane7BoxEdgeC1Ev',
-      ))
+      self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlane7BoxEdgeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGClipPlane.BoxEdge) -> None:
@@ -273,9 +272,9 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGClipPlane::BoxEdge::BoxEdge(const QSSGClipPlane::BoxEdge &other)
-      self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.call(
-          'ritual_ZN13QSSGClipPlane7BoxEdgeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN13QSSGClipPlane7BoxEdgeC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,10 +327,10 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D QSSGClipPlane::corner(const QSSGBounds3 &bounds, BoxEdgeFlag
     #      edge)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGClipPlane6cornerERK11QSSGBounds3h',
-        CuteMixin._valueOf(bounds), edge,
-    )
+        CuteMixin._valueOf(bounds), edge)
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -570,9 +569,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgclipplane.html#QSSGClipPlane
     """
     #  QSSGClipPlane::QSSGClipPlane()
-    self._noteCreation(QSSGClipPlane, lambda: Rituals.call(
-        'ritual_ZN13QSSGClipPlaneC1Ev',
-    ))
+    self._noteCreation(QSSGClipPlane, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlaneC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGClipPlane) -> None:
@@ -590,9 +588,9 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGClipPlane::QSSGClipPlane(const QSSGClipPlane &other)
-    self._noteCreation(QSSGClipPlane, lambda: Rituals.call(
-        'ritual_ZN13QSSGClipPlaneC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGClipPlane, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlaneC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

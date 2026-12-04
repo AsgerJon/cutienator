@@ -118,12 +118,12 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
     #  const QQmlPropertyData
     #      *QV4::Heap::QMetaObjectWrapper::createConstructors(const
     #      QMetaObject *metaObject, QMetaType metaType)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap18QMetaObjectWrapper18createConstructorsEPK11QMe'
         'taObject9QMetaType',
         CuteMixin._addressOf(metaObject, 'QMetaObject'),
-        CuteMixin._valueOf(metaType),
-    )
+        CuteMixin._valueOf(metaType))
     from . import QQmlPropertyData
     return QQmlPropertyData._cuteAt(address)
 

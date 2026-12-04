@@ -112,9 +112,8 @@ class QCompletionModelPrivate(QAbstractProxyModelPrivate):
     https://doc.qt.io/qt-6/qcompletionmodelprivate.html
     """
     #  QCompletionModelPrivate::QCompletionModelPrivate()
-    self._noteCreation(QCompletionModelPrivate, lambda: Rituals.call(
-        'ritual_ZN23QCompletionModelPrivateC1Ev',
-    ))
+    self._noteCreation(QCompletionModelPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QCompletionModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

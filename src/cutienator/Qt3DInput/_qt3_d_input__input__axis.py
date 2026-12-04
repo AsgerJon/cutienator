@@ -219,9 +219,8 @@ class Axis(Qt3DInput.Input.BackendNode):
     Qt's own words: https://doc.qt.io/qt-6/qt3dinput-input-axis.html#Axis
     """
     #  Qt3DInput::Input::Axis::Axis()
-    self._noteCreation(Axis, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input4AxisC1Ev',
-    ))
+    self._noteCreation(Axis, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input4AxisC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

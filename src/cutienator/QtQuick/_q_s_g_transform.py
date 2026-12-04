@@ -312,9 +312,8 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgtransform.html#QSGTransform
     """
     #  QSGTransform::QSGTransform()
-    self._noteCreation(QSGTransform, lambda: Rituals.call(
-        'ritual_ZN12QSGTransformC1Ev',
-    ))
+    self._noteCreation(QSGTransform, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QSGTransformC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGTransform) -> None:
@@ -332,9 +331,8 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGTransform::QSGTransform(const QSGTransform &other)
-    self._noteCreation(QSGTransform, lambda: Rituals.call(
-        'ritual_ZN12QSGTransformC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGTransform, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QSGTransformC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

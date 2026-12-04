@@ -128,11 +128,10 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     #  QAbstractRayCasterPrivate
     #      *Qt3DRender::QAbstractRayCasterPrivate::get(QAbstractRayCaster
     #      *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivate3getEPNS_18QAbstra'
-        'ctRayCasterE',
-        CuteMixin._addressOf(obj),
-    )
+        'ctRayCasterE', CuteMixin._addressOf(obj))
     return QAbstractRayCasterPrivate._cuteAt(address)
 
   @staticmethod
@@ -168,11 +167,11 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     """
     #  void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
     #      QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)
-    Rituals.call(
+    Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivate16updateHitEntites'
         'ER5QListINS_13QRayCasterHitEEPN8Qt3DCore6QSceneE',
-        CuteMixin._valueOf(hits), CuteMixin._addressOf(scene),
-    )
+        CuteMixin._valueOf(hits), CuteMixin._addressOf(scene))
     return hits
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,9 +551,9 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qabstractraycasterprivate.html
     """
     #  Qt3DRender::QAbstractRayCasterPrivate::QAbstractRayCasterPrivate()
-    self._noteCreation(QAbstractRayCasterPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractRayCasterPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

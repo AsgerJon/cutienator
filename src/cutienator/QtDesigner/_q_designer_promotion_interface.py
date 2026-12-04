@@ -280,9 +280,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       """
       #  QDesignerPromotionInterface::PromotedClass::PromotedClass()
       self._noteCreation(
-          QDesignerPromotionInterface.PromotedClass, lambda: Rituals.call(
-              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev',
-          ))
+          QDesignerPromotionInterface.PromotedClass,
+          lambda: Rituals.callFrom(
+              'QtDesigner',
+              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -308,11 +309,11 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       #  QDesignerPromotionInterface::PromotedClass::PromotedClass(const
       #      QDesignerPromotionInterface::PromotedClass &other)
       self._noteCreation(
-          QDesignerPromotionInterface.PromotedClass, lambda: Rituals.call(
+          QDesignerPromotionInterface.PromotedClass,
+          lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,9 +535,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
     """
     #  QDesignerPromotionInterface::QDesignerPromotionInterface()
-    self._noteCreation(QDesignerPromotionInterface, lambda: Rituals.call(
-        'ritual_ZN27QDesignerPromotionInterfaceC1Ev',
-    ))
+    self._noteCreation(QDesignerPromotionInterface, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN27QDesignerPromotionInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

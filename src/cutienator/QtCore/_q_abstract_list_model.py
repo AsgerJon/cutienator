@@ -125,10 +125,9 @@ class QAbstractListModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QAbstractListModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QAbstractListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractListModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,10 +396,9 @@ class QAbstractListModel(QAbstractItemModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractListModel::QAbstractListModel(QObject *parent)
-    self._noteCreation(QAbstractListModel, lambda: Rituals.call(
-        'ritual_ZN18QAbstractListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractListModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractListModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModelPrivate, QObject)
   @overload(QAbstractItemModelPrivate, NoneType)
@@ -430,11 +428,10 @@ class QAbstractListModel(QAbstractItemModel):
     """
     #  QAbstractListModel::QAbstractListModel(QAbstractItemModelPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QAbstractListModel, lambda: Rituals.call(
+    self._noteCreation(QAbstractListModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractListModelC1ER25QAbstractItemModelPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

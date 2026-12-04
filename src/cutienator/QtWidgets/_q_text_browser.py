@@ -137,10 +137,9 @@ class QTextBrowser(QTextEdit):
       The text Qt gave back.
     """
     #  QString QTextBrowser::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QTextBrowser2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QTextBrowser2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,9 +516,9 @@ class QTextBrowser(QTextEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTextBrowser::QTextBrowser(QWidget *parent)
-    self._noteCreation(QTextBrowser, lambda: Rituals.call(
-        'ritual_ZN12QTextBrowserC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTextBrowser, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QTextBrowserC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

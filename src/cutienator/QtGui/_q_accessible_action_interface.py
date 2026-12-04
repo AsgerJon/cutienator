@@ -111,11 +111,10 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAccessibleActionInterface::tr(const char *sourceText, const
     #      char *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   def pressAction() -> str:
@@ -132,9 +131,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::pressAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface11pressActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface11pressActionEv')
 
   @staticmethod
   def increaseAction() -> str:
@@ -151,9 +149,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::increaseAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14increaseActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14increaseActionEv')
 
   @staticmethod
   def decreaseAction() -> str:
@@ -170,9 +167,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::decreaseAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14decreaseActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14decreaseActionEv')
 
   @staticmethod
   def showMenuAction() -> str:
@@ -189,9 +185,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::showMenuAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14showMenuActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14showMenuActionEv')
 
   @staticmethod
   def setFocusAction() -> str:
@@ -208,9 +203,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::setFocusAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14setFocusActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14setFocusActionEv')
 
   @staticmethod
   def showOnScreenAction() -> str:
@@ -228,9 +222,9 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::showOnScreenAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface18showOnScreenActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN26QAccessibleActionInterface18showOnScreenActionEv')
 
   @staticmethod
   def toggleAction() -> str:
@@ -247,9 +241,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QAccessibleActionInterface::toggleAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface12toggleActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface12toggleActionEv')
 
   @staticmethod
   def scrollLeftAction() -> str:
@@ -266,9 +259,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::scrollLeftAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface16scrollLeftActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollLeftActionEv')
 
   @staticmethod
   def scrollRightAction() -> str:
@@ -285,9 +277,9 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::scrollRightAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface17scrollRightActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN26QAccessibleActionInterface17scrollRightActionEv')
 
   @staticmethod
   def scrollUpAction() -> str:
@@ -304,9 +296,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::scrollUpAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14scrollUpActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14scrollUpActionEv')
 
   @staticmethod
   def scrollDownAction() -> str:
@@ -323,9 +314,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::scrollDownAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface16scrollDownActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollDownActionEv')
 
   @staticmethod
   def nextPageAction() -> str:
@@ -342,9 +332,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::nextPageAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface14nextPageActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14nextPageActionEv')
 
   @staticmethod
   def previousPageAction() -> str:
@@ -361,9 +350,9 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAccessibleActionInterface::previousPageAction()
-    return Rituals.call(
-        'ritual_ZN26QAccessibleActionInterface18previousPageActionEv',
-    )
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN26QAccessibleActionInterface18previousPageActionEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,9 +558,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html
     """
     #  QAccessibleActionInterface::QAccessibleActionInterface()
-    self._noteCreation(QAccessibleActionInterface, lambda: Rituals.call(
-        'ritual_ZN26QAccessibleActionInterfaceC1Ev',
-    ))
+    self._noteCreation(QAccessibleActionInterface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QAccessibleActionInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

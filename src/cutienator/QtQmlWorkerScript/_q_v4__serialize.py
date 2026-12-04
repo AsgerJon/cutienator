@@ -112,11 +112,10 @@ class Serialize(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::Serialize::deserialize(const QByteArray &a0,
     #      ExecutionEngine *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlWorkerScript',
         'ritual_ZN3QV49Serialize11deserializeERK10QByteArrayPNS_15Execution'
-        'EngineE',
-        CuteMixin._valueOf(data), CuteMixin._addressOf(engine),
-    )
+        'EngineE', CuteMixin._valueOf(data), CuteMixin._addressOf(engine))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,9 +179,8 @@ class Serialize(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-serialize.html#Serialize
     """
     #  QV4::Serialize::Serialize()
-    self._noteCreation(Serialize, lambda: Rituals.call(
-        'ritual_ZN3QV49SerializeC1Ev',
-    ))
+    self._noteCreation(Serialize, lambda: Rituals.callFrom(
+        'QtQmlWorkerScript', 'ritual_ZN3QV49SerializeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Serialize) -> None:
@@ -200,9 +198,9 @@ class Serialize(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::Serialize::Serialize(const QV4::Serialize &other)
-    self._noteCreation(Serialize, lambda: Rituals.call(
-        'ritual_ZN3QV49SerializeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Serialize, lambda: Rituals.callFrom(
+        'QtQmlWorkerScript', 'ritual_ZN3QV49SerializeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -362,9 +362,8 @@ class DepthMapPass(QSSGRenderPass):
     Qt's own words: https://doc.qt.io/qt-6/depthmappass.html#DepthMapPass
     """
     #  DepthMapPass::DepthMapPass()
-    self._noteCreation(DepthMapPass, lambda: Rituals.call(
-        'ritual_ZN12DepthMapPassC1Ev',
-    ))
+    self._noteCreation(DepthMapPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN12DepthMapPassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DepthMapPass) -> None:
@@ -382,9 +381,9 @@ class DepthMapPass(QSSGRenderPass):
       Python's own.
     """
     #  DepthMapPass::DepthMapPass(const DepthMapPass &other)
-    self._noteCreation(DepthMapPass, lambda: Rituals.call(
-        'ritual_ZN12DepthMapPassC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DepthMapPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN12DepthMapPassC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

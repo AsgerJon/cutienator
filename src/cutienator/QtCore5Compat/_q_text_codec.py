@@ -113,10 +113,10 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForName(const QByteArray &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForNameERK10QByteArray',
-        CuteMixin._valueOf(name),
-    )
+        CuteMixin._valueOf(name))
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -142,9 +142,9 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForName(const char *name)
-    address = Rituals.call(
-        'ritual_ZN10QTextCodec12codecForNameEPKc', CuteMixin._bytesOf(name),
-    )
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec12codecForNameEPKc',
+        CuteMixin._bytesOf(name))
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -169,7 +169,8 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForMib(int mib)
-    address = Rituals.call('ritual_ZN10QTextCodec11codecForMibEi', mib)
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec11codecForMibEi', mib)
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -186,7 +187,8 @@ class QTextCodec(QStringConverterBase):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QTextCodec::availableCodecs()
-    address = Rituals.call('ritual_ZN10QTextCodec15availableCodecsEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec15availableCodecsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -204,7 +206,8 @@ class QTextCodec(QStringConverterBase):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QTextCodec::availableMibs()
-    address = Rituals.call('ritual_ZN10QTextCodec13availableMibsEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec13availableMibsEv')
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -222,7 +225,8 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForLocale()
-    address = Rituals.call('ritual_ZN10QTextCodec14codecForLocaleEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec14codecForLocaleEv')
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -242,10 +246,9 @@ class QTextCodec(QStringConverterBase):
       object.
     """
     #  void QTextCodec::setCodecForLocale(QTextCodec *c)
-    Rituals.call(
-        'ritual_ZN10QTextCodec17setCodecForLocaleEPS_',
-        CuteMixin._addressOf(c),
-    )
+    Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec17setCodecForLocaleEPS_',
+        CuteMixin._addressOf(c))
 
   @staticmethod
   def codecForTr() -> Optional[QTextCodec]:
@@ -262,7 +265,8 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForTr()
-    address = Rituals.call('ritual_ZN10QTextCodec10codecForTrEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodec10codecForTrEv')
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -288,10 +292,10 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForHtml(const QByteArray &ba)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForHtmlERK10QByteArray',
-        CuteMixin._valueOf(ba),
-    )
+        CuteMixin._valueOf(ba))
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -327,10 +331,10 @@ class QTextCodec(QStringConverterBase):
     """
     #  QTextCodec *QTextCodec::codecForHtml(const QByteArray &ba, QTextCodec
     #      *defaultCodec)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForHtmlERK10QByteArrayPS_',
-        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec),
-    )
+        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec))
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -357,10 +361,10 @@ class QTextCodec(QStringConverterBase):
       no object.
     """
     #  QTextCodec *QTextCodec::codecForUtfText(const QByteArray &ba)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN10QTextCodec15codecForUtfTextERK10QByteArray',
-        CuteMixin._valueOf(ba),
-    )
+        CuteMixin._valueOf(ba))
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -396,10 +400,10 @@ class QTextCodec(QStringConverterBase):
     """
     #  QTextCodec *QTextCodec::codecForUtfText(const QByteArray &ba,
     #      QTextCodec *defaultCodec)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN10QTextCodec15codecForUtfTextERK10QByteArrayPS_',
-        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec),
-    )
+        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec))
     return QTextCodec._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

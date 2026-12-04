@@ -140,10 +140,9 @@ class ZoomView(QGraphicsView):
     """
     #  QString qdesigner_internal::ZoomView::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal8ZoomView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomView2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,10 +512,9 @@ class ZoomView(QGraphicsView):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::ZoomView::ZoomView(QWidget *parent)
-    self._noteCreation(ZoomView, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal8ZoomViewC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(ZoomView, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

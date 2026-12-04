@@ -290,9 +290,9 @@ class QFutureCallOutEvent(QEvent):
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent(const QFutureCallOutEvent
     #      &a0)
-    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
-        'ritual_ZN19QFutureCallOutEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QFutureCallOutEventC1ERKS_',
+        self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -305,9 +305,8 @@ class QFutureCallOutEvent(QEvent):
     https://doc.qt.io/qt-6/qfuturecalloutevent.html#QFutureCallOutEvent
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent()
-    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
-        'ritual_ZN19QFutureCallOutEventC1Ev',
-    ))
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QFutureCallOutEventC1Ev'))
 
   @overload(CallOutType)
   @overload(CallOutType, int)
@@ -331,10 +330,9 @@ class QFutureCallOutEvent(QEvent):
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent(CallOutType callOutType, int
     #      index1)
-    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
-        'ritual_ZN19QFutureCallOutEventC1ENS_11CallOutTypeEi',
-        callOutType.value, index1,
-    ))
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QFutureCallOutEventC1ENS_11CallOutTypeEi',
+        callOutType.value, index1))
 
   @overload(CallOutType, int, int)
   def __init__(
@@ -365,10 +363,9 @@ class QFutureCallOutEvent(QEvent):
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent(CallOutType callOutType, int
     #      index1, int index2)
-    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
-        'ritual_ZN19QFutureCallOutEventC1ENS_11CallOutTypeEii',
-        callOutType.value, index1, index2,
-    ))
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QFutureCallOutEventC1ENS_11CallOutTypeEii',
+        callOutType.value, index1, index2))
 
   @overload(CallOutType, int, str)
   def __init__(
@@ -399,10 +396,10 @@ class QFutureCallOutEvent(QEvent):
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent(CallOutType callOutType, int
     #      index1, const QString &text)
-    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QFutureCallOutEventC1ENS_11CallOutTypeEiRK7QString',
-        callOutType.value, index1, text,
-    ))
+        callOutType.value, index1, text))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

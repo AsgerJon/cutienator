@@ -427,11 +427,10 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       #      FunctionIterator(const
       #      QV4::CompiledData::CompilationUnit::FunctionIterator &other)
       self._noteCreation(
-          CompilationUnit.FunctionIterator, lambda: Rituals.call(
+          CompilationUnit.FunctionIterator, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIterat'
-              'orC1ERKS2_',
-              self._valueOf(other),
-          ))
+              'orC1ERKS2_', self._valueOf(other)))
 
     @overload(WAIT['QV4.CompiledData.Unit'], int, int)
     @overload(WAIT['QV4.CompiledData.Unit'], NoneType, int)
@@ -472,11 +471,11 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       #      FunctionIterator(const CompiledData::Unit *unit, const
       #      CompiledObject *object, int index)
       self._noteCreation(
-          CompilationUnit.FunctionIterator, lambda: Rituals.call(
+          CompilationUnit.FunctionIterator, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIterat'
-              'orC1EPKNS0_4UnitEPKNS0_6ObjectEi',
-              self._addressOf(unit), object, index,
-          ))
+              'orC1EPKNS0_4UnitEPKNS0_6ObjectEi', self._addressOf(unit),
+              object, index))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,9 +612,11 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compileddata-compilationunit-idtoobjectmap.html
       """
       #  QV4::CompiledData::CompilationUnit::IdToObjectMap::IdToObjectMap()
-      self._noteCreation(CompilationUnit.IdToObjectMap, lambda: Rituals.call(
-          'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1Ev',
-      ))
+      self._noteCreation(
+          CompilationUnit.IdToObjectMap, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1'
+              'Ev'))
 
     @overload(THIS)
     def __init__(self, other: CompilationUnit.IdToObjectMap) -> None:
@@ -639,11 +640,11 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       #  QV4::CompiledData::CompilationUnit::IdToObjectMap::
       #      IdToObjectMap(const
       #      QV4::CompiledData::CompilationUnit::IdToObjectMap &other)
-      self._noteCreation(CompilationUnit.IdToObjectMap, lambda: Rituals.call(
-          'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1ERK'
-          'S2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          CompilationUnit.IdToObjectMap, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1'
+              'ERK' 'S2_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -757,11 +758,10 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QString QV4::CompiledData::CompilationUnit::localCacheFilePath(const
     #      QUrl &url)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412CompiledData15CompilationUnit18localCacheFilePathER'
-        'K4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        'K4QUrl', CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1961,11 +1961,10 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::CompilationUnit::CompilationUnit(const Unit
     #      *unitData, const QString &fileName, const QString &finalUrlString)
-    self._noteCreation(CompilationUnit, lambda: Rituals.call(
+    self._noteCreation(CompilationUnit, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412CompiledData15CompilationUnitC1EPKNS0_4UnitERK7QStr'
-        'ingS7_',
-        self._addressOf(unitData), fileName, finalUrlString,
-    ))
+        'ingS7_', self._addressOf(unitData), fileName, finalUrlString))
 
   @overload(
       WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
@@ -2059,12 +2058,12 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #      *aotCompiledFunctions, LookupValidationFn
     #      validateLookupSignatures, const QString &fileName, const QString
     #      &finalUrlString)
-    self._noteCreation(CompilationUnit, lambda: Rituals.call(
+    self._noteCreation(CompilationUnit, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412CompiledData15CompilationUnitC1EPKNS0_4UnitEPKN11QQ'
         'mlPrivate19AOTCompiledFunctionEPFbP10QQmlEnginePS1_ERK7QStringSG_',
         self._addressOf(unitData), self._addressOf(aotCompiledFunctions),
-        validateLookupSignatures, fileName, finalUrlString,
-    ))
+        validateLookupSignatures, fileName, finalUrlString))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

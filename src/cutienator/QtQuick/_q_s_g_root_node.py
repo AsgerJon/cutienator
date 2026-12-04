@@ -156,9 +156,8 @@ class QSGRootNode(QSGNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgrootnode.html#QSGRootNode
     """
     #  QSGRootNode::QSGRootNode()
-    self._noteCreation(QSGRootNode, lambda: Rituals.call(
-        'ritual_ZN11QSGRootNodeC1Ev',
-    ))
+    self._noteCreation(QSGRootNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGRootNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

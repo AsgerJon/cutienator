@@ -584,9 +584,8 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcolrpaintgraphrenderer.html
     """
     #  QColrPaintGraphRenderer::QColrPaintGraphRenderer()
-    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.call(
-        'ritual_ZN23QColrPaintGraphRendererC1Ev',
-    ))
+    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QColrPaintGraphRendererC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QColrPaintGraphRenderer) -> None:
@@ -607,9 +606,9 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QColrPaintGraphRenderer::QColrPaintGraphRenderer(const
     #      QColrPaintGraphRenderer &other)
-    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.call(
-        'ritual_ZN23QColrPaintGraphRendererC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QColrPaintGraphRendererC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

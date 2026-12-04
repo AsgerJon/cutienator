@@ -182,9 +182,8 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandresource.html#QWaylandResource
     """
     #  QWaylandResource::QWaylandResource()
-    self._noteCreation(QWaylandResource, lambda: Rituals.call(
-        'ritual_ZN16QWaylandResourceC1Ev',
-    ))
+    self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWaylandResource) -> None:
@@ -203,9 +202,9 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWaylandResource::QWaylandResource(const QWaylandResource &other)
-    self._noteCreation(QWaylandResource, lambda: Rituals.call(
-        'ritual_ZN16QWaylandResourceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -226,9 +225,9 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
       number: an int, passed on as it is. None is passed on as no address.
     """
     #  QWaylandResource::QWaylandResource(wl_resource *resource)
-    self._noteCreation(QWaylandResource, lambda: Rituals.call(
-        'ritual_ZN16QWaylandResourceC1EP11wl_resource', resource,
-    ))
+    self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN16QWaylandResourceC1EP11wl_resource', resource))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class QCRhiCanvasGrab(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcrhicanvasgrab.html#QCRhiCanvasGrab
     """
     #  QCRhiCanvasGrab::QCRhiCanvasGrab()
-    self._noteCreation(QCRhiCanvasGrab, lambda: Rituals.call(
-        'ritual_ZN15QCRhiCanvasGrabC1Ev',
-    ))
+    self._noteCreation(QCRhiCanvasGrab, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN15QCRhiCanvasGrabC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

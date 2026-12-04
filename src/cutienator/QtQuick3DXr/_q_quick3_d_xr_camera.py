@@ -130,10 +130,9 @@ class QQuick3DXrCamera(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DXrCamera::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuick3DXrCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN16QQuick3DXrCamera2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +315,9 @@ class QQuick3DXrCamera(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DXrCamera::QQuick3DXrCamera(QQuick3DXrOrigin *parent)
-    self._noteCreation(QQuick3DXrCamera, lambda: Rituals.call(
-        'ritual_ZN16QQuick3DXrCameraC1EP16QQuick3DXrOrigin',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DXrCamera, lambda: Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN16QQuick3DXrCameraC1EP16QQuick3DXrOrigin',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -305,12 +305,11 @@ class UiScriptBinding(QQmlJS.AST.UiObjectMember):
     """
     #  QQmlJS::AST::UiScriptBinding::UiScriptBinding(UiQualifiedId
     #      *qualifiedId, Statement *statement)
-    self._noteCreation(UiScriptBinding, lambda: Rituals.call(
+    self._noteCreation(UiScriptBinding, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST15UiScriptBindingC1EPNS0_13UiQualifiedIdEPNS0_'
-        '9StatementE',
-        self._addressOf(pool), self._addressOf(qualifiedId),
-        self._addressOf(statement),
-    ))
+        '9StatementE', self._addressOf(pool), self._addressOf(qualifiedId),
+        self._addressOf(statement)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

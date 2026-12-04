@@ -144,9 +144,8 @@ class QScreenForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscreenforeign.html#QScreenForeign
     """
     #  QScreenForeign::QScreenForeign()
-    self._noteCreation(QScreenForeign, lambda: Rituals.call(
-        'ritual_ZN14QScreenForeignC1Ev',
-    ))
+    self._noteCreation(QScreenForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QScreenForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScreenForeign) -> None:
@@ -164,9 +163,8 @@ class QScreenForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScreenForeign::QScreenForeign(const QScreenForeign &other)
-    self._noteCreation(QScreenForeign, lambda: Rituals.call(
-        'ritual_ZN14QScreenForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScreenForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QScreenForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

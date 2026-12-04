@@ -155,10 +155,9 @@ class QSystemTrayIcon(QObject):
       The text Qt gave back.
     """
     #  QString QSystemTrayIcon::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QSystemTrayIcon2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QSystemTrayIcon2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def isSystemTrayAvailable() -> bool:
@@ -169,9 +168,8 @@ class QSystemTrayIcon(QObject):
     https://doc.qt.io/qt-6/qsystemtrayicon.html#isSystemTrayAvailable
     """
     #  bool QSystemTrayIcon::isSystemTrayAvailable()
-    return Rituals.call(
-        'ritual_ZN15QSystemTrayIcon21isSystemTrayAvailableEv',
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QSystemTrayIcon21isSystemTrayAvailableEv')
 
   @staticmethod
   def supportsMessages() -> bool:
@@ -182,7 +180,8 @@ class QSystemTrayIcon(QObject):
     https://doc.qt.io/qt-6/qsystemtrayicon.html#supportsMessages
     """
     #  bool QSystemTrayIcon::supportsMessages()
-    return Rituals.call('ritual_ZN15QSystemTrayIcon16supportsMessagesEv')
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QSystemTrayIcon16supportsMessagesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,10 +422,9 @@ class QSystemTrayIcon(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSystemTrayIcon::QSystemTrayIcon(QObject *parent)
-    self._noteCreation(QSystemTrayIcon, lambda: Rituals.call(
-        'ritual_ZN15QSystemTrayIconC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QSystemTrayIconC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QIcon)
   @overload(QIcon, QObject)
@@ -450,10 +448,9 @@ class QSystemTrayIcon(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSystemTrayIcon::QSystemTrayIcon(const QIcon &icon, QObject *parent)
-    self._noteCreation(QSystemTrayIcon, lambda: Rituals.call(
-        'ritual_ZN15QSystemTrayIconC1ERK5QIconP7QObject',
-        self._valueOf(icon), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QSystemTrayIconC1ERK5QIconP7QObject',
+        self._valueOf(icon), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

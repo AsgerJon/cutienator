@@ -131,9 +131,8 @@ class QDepthRangeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdepthrangeforeign.html#QDepthRangeForeign
     """
     #  QDepthRangeForeign::QDepthRangeForeign()
-    self._noteCreation(QDepthRangeForeign, lambda: Rituals.call(
-        'ritual_ZN18QDepthRangeForeignC1Ev',
-    ))
+    self._noteCreation(QDepthRangeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QDepthRangeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDepthRangeForeign) -> None:
@@ -154,9 +153,9 @@ class QDepthRangeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDepthRangeForeign::QDepthRangeForeign(const QDepthRangeForeign
     #      &other)
-    self._noteCreation(QDepthRangeForeign, lambda: Rituals.call(
-        'ritual_ZN18QDepthRangeForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDepthRangeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QDepthRangeForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

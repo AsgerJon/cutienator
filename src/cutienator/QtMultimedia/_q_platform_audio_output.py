@@ -335,10 +335,9 @@ class QPlatformAudioOutput(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPlatformAudioOutput::QPlatformAudioOutput(QAudioOutput *qq)
-    self._noteCreation(QPlatformAudioOutput, lambda: Rituals.call(
-        'ritual_ZN20QPlatformAudioOutputC1EP12QAudioOutput',
-        self._addressOf(qq),
-    ))
+    self._noteCreation(QPlatformAudioOutput, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QPlatformAudioOutputC1EP12QAudioOutput',
+        self._addressOf(qq)))
 
   @overload(THIS)
   def __init__(self, other: QPlatformAudioOutput) -> None:
@@ -359,9 +358,9 @@ class QPlatformAudioOutput(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformAudioOutput::QPlatformAudioOutput(const QPlatformAudioOutput
     #      &other)
-    self._noteCreation(QPlatformAudioOutput, lambda: Rituals.call(
-        'ritual_ZN20QPlatformAudioOutputC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformAudioOutput, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QPlatformAudioOutputC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -178,9 +178,9 @@ class QSSGDepthStencilAttachment(QSSGCommand):
     https://doc.qt.io/qt-6/qssgdepthstencilattachment.html
     """
     #  QSSGDepthStencilAttachment::QSSGDepthStencilAttachment()
-    self._noteCreation(QSSGDepthStencilAttachment, lambda: Rituals.call(
-        'ritual_ZN26QSSGDepthStencilAttachmentC1Ev',
-    ))
+    self._noteCreation(QSSGDepthStencilAttachment, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGDepthStencilAttachmentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGDepthStencilAttachment) -> None:
@@ -201,9 +201,10 @@ class QSSGDepthStencilAttachment(QSSGCommand):
     """
     #  QSSGDepthStencilAttachment::QSSGDepthStencilAttachment(const
     #      QSSGDepthStencilAttachment &other)
-    self._noteCreation(QSSGDepthStencilAttachment, lambda: Rituals.call(
-        'ritual_ZN26QSSGDepthStencilAttachmentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGDepthStencilAttachment, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGDepthStencilAttachmentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

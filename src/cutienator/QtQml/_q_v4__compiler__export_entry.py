@@ -93,10 +93,9 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     """
     #  bool QV4::Compiler::ExportEntry::lessThan(const ExportEntry &lhs,
     #      const ExportEntry &rhs)
-    return Rituals.call(
-        'ritual_ZN3QV48Compiler11ExportEntry8lessThanERKS1_S3_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler11ExportEntry8lessThanERKS1_S3_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,9 +298,8 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compiler-exportentry.html#ExportEntry
     """
     #  QV4::Compiler::ExportEntry::ExportEntry()
-    self._noteCreation(ExportEntry, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler11ExportEntryC1Ev',
-    ))
+    self._noteCreation(ExportEntry, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler11ExportEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ExportEntry) -> None:
@@ -322,9 +320,9 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::ExportEntry::ExportEntry(const
     #      QV4::Compiler::ExportEntry &other)
-    self._noteCreation(ExportEntry, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler11ExportEntryC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(ExportEntry, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler11ExportEntryC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

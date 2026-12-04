@@ -737,9 +737,8 @@ class QCContext(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qccontext.html#QCContext
     """
     #  QCContext::QCContext()
-    self._noteCreation(QCContext, lambda: Rituals.call(
-        'ritual_ZN9QCContextC1Ev',
-    ))
+    self._noteCreation(QCContext, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN9QCContextC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCContext) -> None:
@@ -757,9 +756,9 @@ class QCContext(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCContext::QCContext(const QCContext &other)
-    self._noteCreation(QCContext, lambda: Rituals.call(
-        'ritual_ZN9QCContextC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCContext, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN9QCContextC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

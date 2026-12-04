@@ -211,11 +211,10 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope,
     #      ExecutionContext *context)
-    self._noteCreation(ScopedStackFrame, lambda: Rituals.call(
+    self._noteCreation(ScopedStackFrame, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416ScopedStackFrameC1ERKNS_5ScopeEPNS_16ExecutionConte'
-        'xtE',
-        self._addressOf(scope), self._addressOf(context),
-    ))
+        'xtE', self._addressOf(scope), self._addressOf(context)))
 
   @overload(THIS)
   def __init__(self, other: ScopedStackFrame) -> None:
@@ -236,9 +235,9 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ScopedStackFrame::ScopedStackFrame(const QV4::ScopedStackFrame
     #      &other)
-    self._noteCreation(ScopedStackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV416ScopedStackFrameC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ScopedStackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV416ScopedStackFrameC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

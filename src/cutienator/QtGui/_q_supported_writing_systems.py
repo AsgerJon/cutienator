@@ -218,10 +218,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QSupportedWritingSystems &a0, const
     #      QSupportedWritingSystems &a1)
-    return Rituals.call(
-        'ritual_ZeqRK24QSupportedWritingSystemsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK24QSupportedWritingSystemsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -250,10 +249,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QSupportedWritingSystems &a0, const
     #      QSupportedWritingSystems &a1)
-    return Rituals.call(
-        'ritual_ZneRK24QSupportedWritingSystemsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK24QSupportedWritingSystemsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -287,10 +285,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QSupportedWritingSystems &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK24QSupportedWritingSystems',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK24QSupportedWritingSystems',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -318,9 +315,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsupportedwritingsystems.html
     """
     #  QSupportedWritingSystems::QSupportedWritingSystems()
-    self._noteCreation(QSupportedWritingSystems, lambda: Rituals.call(
-        'ritual_ZN24QSupportedWritingSystemsC1Ev',
-    ))
+    self._noteCreation(QSupportedWritingSystems, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QSupportedWritingSystemsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSupportedWritingSystems) -> None:
@@ -341,9 +337,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     """
     #  QSupportedWritingSystems::QSupportedWritingSystems(const
     #      QSupportedWritingSystems &other)
-    self._noteCreation(QSupportedWritingSystems, lambda: Rituals.call(
-        'ritual_ZN24QSupportedWritingSystemsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSupportedWritingSystems, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QSupportedWritingSystemsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

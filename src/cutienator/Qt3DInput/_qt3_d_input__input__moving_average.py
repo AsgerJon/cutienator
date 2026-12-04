@@ -273,9 +273,9 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 3.
     """
     #  Qt3DInput::Input::MovingAverage::MovingAverage(unsigned int samples)
-    self._noteCreation(MovingAverage, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input13MovingAverageC1Ej', samples,
-    ))
+    self._noteCreation(MovingAverage, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13MovingAverageC1Ej',
+        samples))
 
   @overload(THIS)
   def __init__(self, other: MovingAverage) -> None:
@@ -297,10 +297,9 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::MovingAverage::MovingAverage(const
     #      Qt3DInput::Input::MovingAverage &other)
-    self._noteCreation(MovingAverage, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input13MovingAverageC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(MovingAverage, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13MovingAverageC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

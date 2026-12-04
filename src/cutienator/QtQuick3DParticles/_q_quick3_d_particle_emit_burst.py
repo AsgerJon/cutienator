@@ -129,10 +129,10 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
     """
     #  QString QQuick3DParticleEmitBurst::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleEmitBurst2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,10 +436,10 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleEmitBurst::QQuick3DParticleEmitBurst(QObject *parent)
-    self._noteCreation(QQuick3DParticleEmitBurst, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleEmitBurst, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleEmitBurstC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

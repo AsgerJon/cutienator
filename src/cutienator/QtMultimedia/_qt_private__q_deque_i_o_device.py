@@ -131,10 +131,9 @@ class QDequeIODevice(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtPrivate::QDequeIODevice::QDequeIODevice(QObject *parent)
-    self._noteCreation(QDequeIODevice, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14QDequeIODeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDequeIODevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN9QtPrivate14QDequeIODeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

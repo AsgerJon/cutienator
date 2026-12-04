@@ -120,9 +120,9 @@ class QNetworkReplyDataImplPrivate(QNetworkReplyPrivate):
     https://doc.qt.io/qt-6/qnetworkreplydataimplprivate.html
     """
     #  QNetworkReplyDataImplPrivate::QNetworkReplyDataImplPrivate()
-    self._noteCreation(QNetworkReplyDataImplPrivate, lambda: Rituals.call(
-        'ritual_ZN28QNetworkReplyDataImplPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QNetworkReplyDataImplPrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN28QNetworkReplyDataImplPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -360,9 +360,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument()
       self._noteCreation(
-          QIconEngine.ScaledPixmapArgument, lambda: Rituals.call(
-              'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev',
-          ))
+          QIconEngine.ScaledPixmapArgument, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QIconEngine.ScaledPixmapArgument) -> None:
@@ -385,10 +384,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       #  QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument(const
       #      QIconEngine::ScaledPixmapArgument &other)
       self._noteCreation(
-          QIconEngine.ScaledPixmapArgument, lambda: Rituals.call(
+          QIconEngine.ScaledPixmapArgument, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,9 +638,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#QIconEngine
     """
     #  QIconEngine::QIconEngine()
-    self._noteCreation(QIconEngine, lambda: Rituals.call(
-        'ritual_ZN11QIconEngineC1Ev',
-    ))
+    self._noteCreation(QIconEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QIconEngineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIconEngine) -> None:
@@ -659,9 +657,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QIconEngine::QIconEngine(const QIconEngine &other)
-    self._noteCreation(QIconEngine, lambda: Rituals.call(
-        'ritual_ZN11QIconEngineC1ERKS_', self._addressOf(other),
-    ))
+    self._noteCreation(QIconEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QIconEngineC1ERKS_', self._addressOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

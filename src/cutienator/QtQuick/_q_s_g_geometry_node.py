@@ -419,9 +419,8 @@ class QSGGeometryNode(QSGBasicGeometryNode):
     https://doc.qt.io/qt-6/qsggeometrynode.html#QSGGeometryNode
     """
     #  QSGGeometryNode::QSGGeometryNode()
-    self._noteCreation(QSGGeometryNode, lambda: Rituals.call(
-        'ritual_ZN15QSGGeometryNodeC1Ev',
-    ))
+    self._noteCreation(QSGGeometryNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGGeometryNodeC1Ev'))
 
   @overload(QSGGeometryNodePrivate)
   def __init__(self, dd: QSGGeometryNodePrivate) -> None:
@@ -441,10 +440,9 @@ class QSGGeometryNode(QSGBasicGeometryNode):
       change: the change is seen in the object.
     """
     #  QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)
-    self._noteCreation(QSGGeometryNode, lambda: Rituals.call(
-        'ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QSGGeometryNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -194,9 +194,8 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcacheitem.html#QCacheItem
     """
     #  QCacheItem::QCacheItem()
-    self._noteCreation(QCacheItem, lambda: Rituals.call(
-        'ritual_ZN10QCacheItemC1Ev',
-    ))
+    self._noteCreation(QCacheItem, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QCacheItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

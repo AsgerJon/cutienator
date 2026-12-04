@@ -103,11 +103,11 @@ class CapabilitiesExecutorWrapper(QV4.Heap.FunctionObject, QV4.Heap.Capabilities
     """
     #  void QV4::Heap::CapabilitiesExecutorWrapper::markObjects(Heap::Base
     #      *b, MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap27CapabilitiesExecutorWrapper11markObjectsEPNS0_'
-        '4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        '4BaseEPNS_9MarkStackE', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

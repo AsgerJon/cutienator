@@ -228,9 +228,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QTransform::Affine::Affine(const QTransform::Affine &other)
-      self._noteCreation(QTransform.Affine, lambda: Rituals.call(
-          'ritual_ZN10QTransform6AffineC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTransform.Affine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QTransform6AffineC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,10 +278,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  bool QTransform::squareToQuad(const QPolygonF &square, QTransform
     #      &result)
-    return Rituals.call(
-        'ritual_ZN10QTransform12squareToQuadERK9QPolygonFRS_',
-        CuteMixin._valueOf(square), CuteMixin._addressOf(result),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransform12squareToQuadERK9QPolygonFRS_',
+        CuteMixin._valueOf(square), CuteMixin._addressOf(result))
 
   @staticmethod
   @overload(QPolygonF, THIS)
@@ -305,10 +304,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  bool QTransform::quadToSquare(const QPolygonF &quad, QTransform
     #      &result)
-    return Rituals.call(
-        'ritual_ZN10QTransform12quadToSquareERK9QPolygonFRS_',
-        CuteMixin._valueOf(quad), CuteMixin._addressOf(result),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransform12quadToSquareERK9QPolygonFRS_',
+        CuteMixin._valueOf(quad), CuteMixin._addressOf(result))
 
   @staticmethod
   @overload(QPolygonF, QPolygonF, THIS)
@@ -336,11 +334,10 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  bool QTransform::quadToQuad(const QPolygonF &one, const QPolygonF
     #      &two, QTransform &result)
-    return Rituals.call(
-        'ritual_ZN10QTransform10quadToQuadERK9QPolygonFS2_RS_',
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransform10quadToQuadERK9QPolygonFS2_RS_',
         CuteMixin._valueOf(one), CuteMixin._valueOf(two),
-        CuteMixin._addressOf(result),
-    )
+        CuteMixin._addressOf(result))
 
   @staticmethod
   @overload(float, float)
@@ -366,7 +363,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
       A new cute QTransform around the copy Qt gave back. Python owns it.
     """
     #  QTransform QTransform::fromTranslate(qreal dx, qreal dy)
-    address = Rituals.call('ritual_ZN10QTransform13fromTranslateEdd', dx, dy)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransform13fromTranslateEdd', dx, dy)
     return QTransform._cuteOwning(address)
 
   @staticmethod
@@ -393,7 +391,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
       A new cute QTransform around the copy Qt gave back. Python owns it.
     """
     #  QTransform QTransform::fromScale(qreal dx, qreal dy)
-    address = Rituals.call('ritual_ZN10QTransform9fromScaleEdd', dx, dy)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransform9fromScaleEdd', dx, dy)
     return QTransform._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1386,9 +1385,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QTransform::QTransform(Qt::Initialization a0)
-    self._noteCreation(QTransform, lambda: Rituals.call(
-        'ritual_ZN10QTransformC1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(QTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransformC1EN2Qt14InitializationE', a0.value))
 
   @overload()
   def __init__(self) -> None:
@@ -1399,9 +1397,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtransform.html#QTransform
     """
     #  QTransform::QTransform()
-    self._noteCreation(QTransform, lambda: Rituals.call(
-        'ritual_ZN10QTransformC1Ev',
-    ))
+    self._noteCreation(QTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransformC1Ev'))
 
   @overload(float, float, float, float, float, float, float, float, float)
   def __init__(
@@ -1455,10 +1452,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QTransform::QTransform(qreal h11, qreal h12, qreal h13, qreal h21,
     #      qreal h22, qreal h23, qreal h31, qreal h32, qreal h33)
-    self._noteCreation(QTransform, lambda: Rituals.call(
-        'ritual_ZN10QTransformC1Eddddddddd',
-        h11, h12, h13, h21, h22, h23, h31, h32, h33,
-    ))
+    self._noteCreation(QTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransformC1Eddddddddd', h11, h12, h13, h21,
+        h22, h23, h31, h32, h33))
 
   @overload(float, float, float, float, float, float)
   def __init__(
@@ -1500,9 +1496,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QTransform::QTransform(qreal h11, qreal h12, qreal h21, qreal h22,
     #      qreal dx, qreal dy)
-    self._noteCreation(QTransform, lambda: Rituals.call(
-        'ritual_ZN10QTransformC1Edddddd', h11, h12, h21, h22, dx, dy,
-    ))
+    self._noteCreation(QTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransformC1Edddddd', h11, h12, h21, h22, dx,
+        dy))
 
   @overload(THIS)
   def __init__(self, other: QTransform) -> None:
@@ -1520,9 +1516,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTransform::QTransform(const QTransform &other)
-    self._noteCreation(QTransform, lambda: Rituals.call(
-        'ritual_ZN10QTransformC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTransform, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTransformC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

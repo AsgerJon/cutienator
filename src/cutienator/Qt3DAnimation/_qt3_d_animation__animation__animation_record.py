@@ -345,11 +345,12 @@ class AnimationRecord(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DAnimation::Animation::AnimationRecord::TargetChange::
       #      TargetChange(Qt3DCore::QNodeId id, const char *name, QVariant v)
-      self._noteCreation(AnimationRecord.TargetChange, lambda: Rituals.call(
-          'ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetChang'
-          'eC1EN8Qt3DCore7QNodeIdEPKc8QVariant',
-          self._valueOf(id), self._bytesOf(name), self._valueOf(v),
-      ))
+      self._noteCreation(
+          AnimationRecord.TargetChange, lambda: Rituals.callFrom(
+              'Qt3DAnimation',
+              'ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetCh'
+              'ang' 'eC1EN8Qt3DCore7QNodeIdEPKc8QVariant', self._valueOf(id),
+              self._bytesOf(name), self._valueOf(v)))
 
     @overload(THIS)
     def __init__(self, other: AnimationRecord.TargetChange) -> None:
@@ -373,11 +374,11 @@ class AnimationRecord(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::AnimationRecord::TargetChange::
       #      TargetChange(const
       #      Qt3DAnimation::Animation::AnimationRecord::TargetChange &other)
-      self._noteCreation(AnimationRecord.TargetChange, lambda: Rituals.call(
-          'ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetChang'
-          'eC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          AnimationRecord.TargetChange, lambda: Rituals.callFrom(
+              'Qt3DAnimation',
+              'ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetCh'
+              'ang' 'eC1ERKS2_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -622,9 +623,9 @@ class AnimationRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-animationrecord.html
     """
     #  Qt3DAnimation::Animation::AnimationRecord::AnimationRecord()
-    self._noteCreation(AnimationRecord, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation15AnimationRecordC1Ev',
-    ))
+    self._noteCreation(AnimationRecord, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation15AnimationRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AnimationRecord) -> None:
@@ -646,10 +647,10 @@ class AnimationRecord(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::AnimationRecord::AnimationRecord(const
     #      Qt3DAnimation::Animation::AnimationRecord &other)
-    self._noteCreation(AnimationRecord, lambda: Rituals.call(
+    self._noteCreation(AnimationRecord, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation15AnimationRecordC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

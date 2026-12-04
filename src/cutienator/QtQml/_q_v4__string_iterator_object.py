@@ -101,11 +101,10 @@ class StringIteratorObject(QV4.Object):
     #  QV4::Object
     #      *QV4::StringIteratorObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV420StringIteratorObject16defaultPrototypeEPNS_15Execut'
-        'ionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'ionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

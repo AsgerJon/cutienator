@@ -110,9 +110,8 @@ class QProxyStylePrivate(QCommonStylePrivate):
     https://doc.qt.io/qt-6/qproxystyleprivate.html#QProxyStylePrivate
     """
     #  QProxyStylePrivate::QProxyStylePrivate()
-    self._noteCreation(QProxyStylePrivate, lambda: Rituals.call(
-        'ritual_ZN18QProxyStylePrivateC1Ev',
-    ))
+    self._noteCreation(QProxyStylePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QProxyStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

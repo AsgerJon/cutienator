@@ -555,9 +555,9 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QQmlNotifierEndpoint::QQmlNotifierEndpoint(Callback callback)
-    self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.call(
-        'ritual_ZN20QQmlNotifierEndpointC1ENS_8CallbackE', callback.value,
-    ))
+    self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlNotifierEndpointC1ENS_8CallbackE',
+        callback.value))
 
   @overload(THIS)
   def __init__(self, other: QQmlNotifierEndpoint) -> None:
@@ -578,10 +578,9 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNotifierEndpoint::QQmlNotifierEndpoint(const QQmlNotifierEndpoint
     #      &other)
-    self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.call(
-        'ritual_ZN20QQmlNotifierEndpointC1ERKS_',
-        self._valueOf(other, 'QQmlNotifierEndpoint'),
-    ))
+    self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlNotifierEndpointC1ERKS_',
+        self._valueOf(other, 'QQmlNotifierEndpoint')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

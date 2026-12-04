@@ -125,10 +125,9 @@ class QQuickSwipeViewAttached(QObject):
     """
     #  QString QQuickSwipeViewAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickSwipeViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickSwipeViewAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,10 +278,10 @@ class QQuickSwipeViewAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSwipeViewAttached::QQuickSwipeViewAttached(QObject *parent)
-    self._noteCreation(QQuickSwipeViewAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickSwipeViewAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickSwipeViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

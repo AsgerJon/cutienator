@@ -155,9 +155,8 @@ class CppQListBoxSet(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/cppqlistboxset.html#CppQListBoxSet
     """
     #  CppQListBoxSet::CppQListBoxSet()
-    self._noteCreation(CppQListBoxSet, lambda: Rituals.call(
-        'ritual_ZN14CppQListBoxSetC1Ev',
-    ))
+    self._noteCreation(CppQListBoxSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN14CppQListBoxSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQListBoxSet) -> None:
@@ -175,9 +174,9 @@ class CppQListBoxSet(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CppQListBoxSet::CppQListBoxSet(const CppQListBoxSet &other)
-    self._noteCreation(CppQListBoxSet, lambda: Rituals.call(
-        'ritual_ZN14CppQListBoxSetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQListBoxSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN14CppQListBoxSetC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

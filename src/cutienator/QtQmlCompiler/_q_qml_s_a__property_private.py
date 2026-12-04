@@ -113,10 +113,10 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaProperty QQmlSA::PropertyPrivate::property(const
     #      QQmlSA::Property &property)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivate8propertyERKNS_8PropertyE',
-        CuteMixin._valueOf(property),
-    )
+        CuteMixin._valueOf(property))
     from . import QQmlJSMetaProperty
     return QQmlJSMetaProperty._cuteOwning(address)
 
@@ -146,11 +146,10 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::Property QQmlSA::PropertyPrivate::createProperty(const
     #      QQmlJSMetaProperty &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivate14createPropertyERK18QQmlJSMetaPr'
-        'operty',
-        CuteMixin._valueOf(property),
-    )
+        'operty', CuteMixin._valueOf(property))
     return QQmlSA.Property._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +347,10 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlSA::PropertyPrivate::PropertyPrivate(Property *a0)
-    self._noteCreation(PropertyPrivate, lambda: Rituals.call(
+    self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyE',
-        self._addressOf(iface),
-    ))
+        self._addressOf(iface)))
 
   @overload(WAIT['QQmlSA.Property'], THIS)
   @overload(NoneType, THIS)
@@ -381,10 +380,10 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PropertyPrivate::PropertyPrivate(Property *a0, const
     #      PropertyPrivate &a1)
-    self._noteCreation(PropertyPrivate, lambda: Rituals.call(
+    self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyERKS0_',
-        self._addressOf(iface), self._valueOf(other),
-    ))
+        self._addressOf(iface), self._valueOf(other)))
 
   @overload(THIS)
   def __init__(self, other: PropertyPrivate) -> None:
@@ -405,9 +404,9 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PropertyPrivate::PropertyPrivate(const QQmlSA::PropertyPrivate
     #      &other)
-    self._noteCreation(PropertyPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA15PropertyPrivateC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA15PropertyPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

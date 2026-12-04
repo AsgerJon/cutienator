@@ -11,8 +11,8 @@ from ..cute import CuteMap
 class QMap(CuteMap):
   """
   Qt's QMap: a value at each of its keys, kept in the order of the keys. Qt
-  has one class of QMap for each kind of key and value, and
-  'QMap[int, QVariant]' is the class of one such kind, which C++
+  has one class of QMap for each type of key and value, and
+  'QMap[int, QVariant]' is one such specialization, which C++
   writes 'QMap<int, QVariant>'.
 
     found = QMap[int, QVariant]({1: QVariant('a')})
@@ -23,14 +23,16 @@ class QMap(CuteMap):
   'cutienator.cute.CuteMap', which it shares with 'QHash'. The two
   are apart, as in Qt: a QMap is no QHash.
 
-  Where the kinds come from
-  -------------------------
+  Where the specializations come from
+  ------------------------------------
 
-  The class of a kind is completed at the end of the file of the class
+  A specialization is completed at the end of the file of the class
   of its values, by 'QMap.createKind': the file of QVariant ends with
   the making of 'QMap[int, QVariant]'.
-  Qt has a name of its own for one kind: 'QVariantMap' is
+  Qt has a name of its own for one specialization: 'QVariantMap' is
   'QMap[str, QVariant]'.
+  The specialization of text alone, 'QMap[str, str]', is completed here, its
+  rituals being QtCore's by hand ('q_map_of_numbers_and_text.cpp').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -41,3 +43,18 @@ class QMap(CuteMap):
   #  The class of Qt this class stands for, which makes it a root; see
   #  'CuteMap'.
   __map_pattern__ = 'QMap'
+
+
+#  Qt's 'QMap<QString, QString>', whose rituals QtCore has by hand
+#  ('q_map_of_numbers_and_text.cpp'): neither side is a class.
+QMap.createKind(
+    str, str, 'text',
+    make='ritual_map_make_QMap_QString_QString',
+    put='ritual_map_put_QMap_QString_QString',
+    size='ritual_map_size_QMap_QString_QString',
+    key='ritual_map_key_QMap_QString_QString',
+    value='ritual_map_value_QMap_QString_QString',
+    has='ritual_map_has_QMap_QString_QString',
+    get='ritual_map_get_QMap_QString_QString',
+    drop='ritual_map_drop_QMap_QString_QString',
+)

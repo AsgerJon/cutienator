@@ -313,10 +313,10 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       if url is None:
         from ..QtCore import QUrl
         url = QUrl()
-      self._noteCreation(QQmlProfiler.Location, lambda: Rituals.call(
+      self._noteCreation(QQmlProfiler.Location, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN12QQmlProfiler8LocationC1ERK18QQmlSourceLocationRK4QUrl',
-          self._valueOf(location), self._valueOf(url),
-      ))
+          self._valueOf(location), self._valueOf(url)))
 
     @overload(THIS)
     def __init__(self, other: QQmlProfiler.Location) -> None:
@@ -336,9 +336,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       """
       #  QQmlProfiler::Location::Location(const QQmlProfiler::Location
       #      &other)
-      self._noteCreation(QQmlProfiler.Location, lambda: Rituals.call(
-          'ritual_ZN12QQmlProfiler8LocationC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlProfiler.Location, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlProfiler8LocationC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,9 +543,8 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       https://doc.qt.io/qt-6/qqmlprofiler-reflocation.html#RefLocation
       """
       #  QQmlProfiler::RefLocation::RefLocation()
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
-          'ritual_ZN12QQmlProfiler11RefLocationC1Ev',
-      ))
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlProfiler11RefLocationC1Ev'))
 
     @overload(WAIT['QV4.Function'])
     @overload(NoneType)
@@ -566,10 +565,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
         object.
       """
       #  QQmlProfiler::RefLocation::RefLocation(QV4::Function *ref)
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
-          'ritual_ZN12QQmlProfiler11RefLocationC1EPN3QV48FunctionE',
-          self._addressOf(ref),
-      ))
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlProfiler11RefLocationC1EPN3QV48FunctionE',
+          self._addressOf(ref)))
 
     @overload(
         WAIT['QV4.ExecutableCompilationUnit'], QUrl,
@@ -615,12 +613,12 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       #  QQmlProfiler::RefLocation::RefLocation(QV4::
       #      ExecutableCompilationUnit *ref, const QUrl &url, const
       #      QV4::CompiledData::Object *obj, const QString &type)
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN12QQmlProfiler11RefLocationC1EPN3QV425ExecutableCompila'
           'tionUnitERK4QUrlPKNS1_12CompiledData6ObjectERK7QString',
           self._addressOf(ref), self._valueOf(url), self._addressOf(obj),
-          type,
-      ))
+          type))
 
     @overload(QQmlBoundSignalExpression)
     def __init__(self, ref: Optional[QQmlBoundSignalExpression]) -> None:
@@ -641,11 +639,10 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       """
       #  QQmlProfiler::RefLocation::RefLocation(QQmlBoundSignalExpression
       #      *ref)
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN12QQmlProfiler11RefLocationC1EP25QQmlBoundSignalExpress'
-          'ion',
-          self._addressOf(ref),
-      ))
+          'ion', self._addressOf(ref)))
 
     @overload(QQmlDataBlob)
     def __init__(self, ref: Optional[QQmlDataBlob]) -> None:
@@ -665,10 +662,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
         object.
       """
       #  QQmlProfiler::RefLocation::RefLocation(QQmlDataBlob *ref)
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
-          'ritual_ZN12QQmlProfiler11RefLocationC1EP12QQmlDataBlob',
-          self._addressOf(ref),
-      ))
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlProfiler11RefLocationC1EP12QQmlDataBlob',
+          self._addressOf(ref)))
 
     @overload(THIS)
     def __init__(self, other: QQmlProfiler.RefLocation) -> None:
@@ -688,10 +684,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
         which stays Python's own.
       """
       #  QQmlProfiler::RefLocation::RefLocation(const RefLocation &other)
-      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.call(
-          'ritual_ZN12QQmlProfiler11RefLocationC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlProfiler.RefLocation, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlProfiler11RefLocationC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,10 +770,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
       The text Qt gave back.
     """
     #  QString QQmlProfiler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQmlProfiler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlProfiler2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,9 +956,8 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     Qt's own words: https://doc.qt.io/qt-6/qqmlprofiler.html#QQmlProfiler
     """
     #  QQmlProfiler::QQmlProfiler()
-    self._noteCreation(QQmlProfiler, lambda: Rituals.call(
-        'ritual_ZN12QQmlProfilerC1Ev',
-    ))
+    self._noteCreation(QQmlProfiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlProfilerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

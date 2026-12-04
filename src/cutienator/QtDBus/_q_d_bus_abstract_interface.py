@@ -139,10 +139,9 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     """
     #  QString QDBusAbstractInterface::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QDBusAbstractInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN22QDBusAbstractInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,12 +497,11 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     #  QDBusAbstractInterface::QDBusAbstractInterface(const QString &service,
     #      const QString &path, const char *interface, const QDBusConnection
     #      &connection, QObject *parent)
-    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.call(
+    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN22QDBusAbstractInterfaceC1ERK7QStringS2_PKcRK15QDBusConne'
-        'ctionP7QObject',
-        service, path, self._bytesOf(interface), self._valueOf(connection),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ctionP7QObject', service, path, self._bytesOf(interface),
+        self._valueOf(connection), self._addressOf(parent, 'QObject')))
 
   @overload(QDBusAbstractInterfacePrivate, QObject)
   @overload(QDBusAbstractInterfacePrivate, NoneType)
@@ -534,11 +532,11 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     """
     #  QDBusAbstractInterface::QDBusAbstractInterface(
     #      QDBusAbstractInterfacePrivate &a0, QObject *parent)
-    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.call(
+    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN22QDBusAbstractInterfaceC1ER29QDBusAbstractInterfacePriva'
-        'teP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        'teP7QObject', self._addressOf(d),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

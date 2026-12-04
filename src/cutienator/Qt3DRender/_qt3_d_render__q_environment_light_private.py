@@ -229,9 +229,8 @@ class QEnvironmentLightPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qenvironmentlightprivate.html
     """
     #  Qt3DRender::QEnvironmentLightPrivate::QEnvironmentLightPrivate()
-    self._noteCreation(QEnvironmentLightPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender24QEnvironmentLightPrivateC1Ev',
-    ))
+    self._noteCreation(QEnvironmentLightPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QEnvironmentLightPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

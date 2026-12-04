@@ -97,11 +97,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderTextureCubeFace
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE25QSSGRenderTextureCubeFac'
-        'e',
-        value.value,
-    )
+        'e', value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -127,11 +126,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderTextureTypeValue
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE26QSSGRenderTextureTypeVal'
-        'ue',
-        value.value,
-    )
+        'ue', value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -156,10 +154,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGDepthDrawMode value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE17QSSGDepthDrawMode',
-        value.value,
-    )
+        value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -184,10 +182,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderWinding value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE17QSSGRenderWinding',
-        value.value,
-    )
+        value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -212,10 +210,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGCullFaceMode value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE16QSSGCullFaceMode',
-        value.value,
-    )
+        value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -241,10 +239,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderComponentType
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE23QSSGRenderComponentType',
-        value.value,
-    )
+        value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -271,11 +269,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     #  const char
     #      *QSSGBaseTypeHelpers::toString(QSSGRenderTextureFormat::Format
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringEN23QSSGRenderTextureFormat'
-        '6FormatE',
-        value.value,
-    )
+        '6FormatE', value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -301,10 +298,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderTextureCoordOp
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE24QSSGRenderTextureCoordOp',
-        value.value,
-    )
+        value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -330,11 +327,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::toString(QSSGRenderTextureFilterOp
     #      value)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE25QSSGRenderTextureFilterO'
-        'p',
-        value.value,
-    )
+        'p', value.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -359,10 +355,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSSGBaseTypeHelpers::toString(QSSGRenderSamplerType value)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE21QSSGRenderSamplerType',
-        value.value,
-    )
+        value.value)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -390,11 +386,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGBaseTypeHelpers::displayName(QSSGRenderTextureCubeFace
     #      face)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers11displayNameE25QSSGRenderTextureCub'
-        'eFace',
-        face.value,
-    )
+        'eFace', face.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -415,11 +410,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QSSGBaseTypeHelpers::getSizeOfType(QSSGRenderComponentType
     #      type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers13getSizeOfTypeE23QSSGRenderComponen'
-        'tType',
-        type.value,
-    )
+        'tType', type.value)
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -446,10 +440,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderTextureCubeFace
     #      QSSGBaseTypeHelpers::next(QSSGRenderTextureCubeFace face)
-    return QSSGRenderTextureCubeFace(Rituals.call(
+    return QSSGRenderTextureCubeFace(Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers4nextE25QSSGRenderTextureCubeFace',
-        face.value,
-    ))
+        face.value))
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -476,10 +470,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderTextureCubeFace
     #      QSSGBaseTypeHelpers::prev(QSSGRenderTextureCubeFace face)
-    return QSSGRenderTextureCubeFace(Rituals.call(
+    return QSSGRenderTextureCubeFace(Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers4prevE25QSSGRenderTextureCubeFace',
-        face.value,
-    ))
+        face.value))
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -500,11 +494,10 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderTextureCubeFaceT
     #      QSSGBaseTypeHelpers::indexOfCubeFace(QSSGRenderTextureCubeFace
     #      face)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers15indexOfCubeFaceE25QSSGRenderTextur'
-        'eCubeFace',
-        face.value,
-    )
+        'eCubeFace', face.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,9 +563,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgbasetypehelpers.html#QSSGBaseTypeHelpers
     """
     #  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers()
-    self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.call(
-        'ritual_ZN19QSSGBaseTypeHelpersC1Ev',
-    ))
+    self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN19QSSGBaseTypeHelpersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGBaseTypeHelpers) -> None:
@@ -593,9 +585,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers(const QSSGBaseTypeHelpers
     #      &other)
-    self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.call(
-        'ritual_ZN19QSSGBaseTypeHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN19QSSGBaseTypeHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

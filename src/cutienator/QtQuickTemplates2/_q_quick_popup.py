@@ -272,10 +272,9 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
       The text Qt gave back.
     """
     #  QString QQuickPopup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickPopup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickPopup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2268,10 +2267,9 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPopup::QQuickPopup(QObject *parent)
-    self._noteCreation(QQuickPopup, lambda: Rituals.call(
-        'ritual_ZN11QQuickPopupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPopup, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickPopupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickPopupPrivate, QObject)
   @overload(QQuickPopupPrivate, NoneType)
@@ -2299,10 +2297,10 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
       object.
     """
     #  QQuickPopup::QQuickPopup(QQuickPopupPrivate &dd, QObject *parent)
-    self._noteCreation(QQuickPopup, lambda: Rituals.call(
+    self._noteCreation(QQuickPopup, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN11QQuickPopupC1ER18QQuickPopupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

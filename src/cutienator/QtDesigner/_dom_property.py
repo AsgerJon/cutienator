@@ -2369,9 +2369,8 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domproperty.html#DomProperty
     """
     #  DomProperty::DomProperty()
-    self._noteCreation(DomProperty, lambda: Rituals.call(
-        'ritual_ZN11DomPropertyC1Ev',
-    ))
+    self._noteCreation(DomProperty, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN11DomPropertyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

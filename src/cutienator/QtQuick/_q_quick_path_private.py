@@ -134,10 +134,9 @@ class QQuickPathPrivate(QObjectPrivate):
       no object.
     """
     #  QQuickPathPrivate *QQuickPathPrivate::get(QQuickPath *path)
-    address = Rituals.call(
-        'ritual_ZN17QQuickPathPrivate3getEP10QQuickPath',
-        CuteMixin._addressOf(path),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathPrivate3getEP10QQuickPath',
+        CuteMixin._addressOf(path))
     return QQuickPathPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,9 +652,8 @@ class QQuickPathPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickpathprivate.html#QQuickPathPrivate
     """
     #  QQuickPathPrivate::QQuickPathPrivate()
-    self._noteCreation(QQuickPathPrivate, lambda: Rituals.call(
-        'ritual_ZN17QQuickPathPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickPathPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

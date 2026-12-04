@@ -217,9 +217,8 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeotilefetcherprivate.html#QGeoTileFetcherPrivate
     """
     #  QGeoTileFetcherPrivate::QGeoTileFetcherPrivate()
-    self._noteCreation(QGeoTileFetcherPrivate, lambda: Rituals.call(
-        'ritual_ZN22QGeoTileFetcherPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoTileFetcherPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QGeoTileFetcherPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

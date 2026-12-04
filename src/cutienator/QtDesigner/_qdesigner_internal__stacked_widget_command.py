@@ -185,11 +185,10 @@ class StackedWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::StackedWidgetCommand::StackedWidgetCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(StackedWidgetCommand, lambda: Rituals.call(
+    self._noteCreation(StackedWidgetCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20StackedWidgetCommandC1EP28QDesigner'
-        'FormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'FormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

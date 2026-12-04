@@ -189,12 +189,12 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     """
     #  QMatrix4x4 QSSGRenderNode::calculateTransformMatrix(QVector3D
     #      position, QVector3D scale, QVector3D pivot, QQuaternion rotation)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNode24calculateTransformMatrixE9QVector3DS0_S'
-        '0_11QQuaternion',
-        CuteMixin._valueOf(position), CuteMixin._valueOf(scale),
-        CuteMixin._valueOf(pivot), CuteMixin._valueOf(rotation),
-    )
+        '0_11QQuaternion', CuteMixin._valueOf(position),
+        CuteMixin._valueOf(scale), CuteMixin._valueOf(pivot),
+        CuteMixin._valueOf(rotation))
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -222,10 +222,10 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     """
     #  QVector3D QSSGRenderNode::getGlobalPos(const QMatrix4x4
     #      &globalTransform)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNode12getGlobalPosERK10QMatrix4x4',
-        CuteMixin._valueOf(globalTransform),
-    )
+        CuteMixin._valueOf(globalTransform))
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -253,10 +253,10 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     """
     #  QVector3D QSSGRenderNode::getDirection(const QMatrix4x4
     #      &globalTransform)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNode12getDirectionERK10QMatrix4x4',
-        CuteMixin._valueOf(globalTransform),
-    )
+        CuteMixin._valueOf(globalTransform))
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -285,11 +285,10 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     """
     #  QVector3D QSSGRenderNode::getScalingCorrectDirection(const QMatrix4x4
     #      &globalTransform)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNode26getScalingCorrectDirectionERK10QMatrix4'
-        'x4',
-        CuteMixin._valueOf(globalTransform),
-    )
+        'x4', CuteMixin._valueOf(globalTransform))
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -324,11 +323,11 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     """
     #  void QSSGRenderNode::calculateMVP(const QMatrix4x4 &globalTransform,
     #      const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNode12calculateMVPERK10QMatrix4x4S2_RS0_',
         CuteMixin._valueOf(globalTransform),
-        CuteMixin._valueOf(inViewProjection), CuteMixin._addressOf(outMVP),
-    )
+        CuteMixin._valueOf(inViewProjection), CuteMixin._addressOf(outMVP))
 
   @staticmethod
   @overload(float)
@@ -345,7 +344,9 @@ class QSSGRenderNode(QSSGRenderGraphObject):
       Passed on as it is.
     """
     #  float QSSGRenderNode::signedSquared(float val)
-    return Rituals.call('ritual_ZN14QSSGRenderNode13signedSquaredEf', val)
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN14QSSGRenderNode13signedSquaredEf', val)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -825,9 +826,8 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#QSSGRenderNode
     """
     #  QSSGRenderNode::QSSGRenderNode()
-    self._noteCreation(QSSGRenderNode, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderNodeC1Ev',
-    ))
+    self._noteCreation(QSSGRenderNode, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderNodeC1Ev'))
 
   @overload(QSSGRenderGraphObject.Type)
   @overload(QSSGRenderGraphObject.Type, int)
@@ -852,10 +852,10 @@ class QSSGRenderNode(QSSGRenderGraphObject):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QSSGRenderNode::QSSGRenderNode(Type type, FlagT flags)
-    self._noteCreation(QSSGRenderNode, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderNode, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderNodeC1EN21QSSGRenderGraphObject4TypeEj',
-        type.value, flags,
-    ))
+        type.value, flags))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,10 +145,9 @@ class QNearFieldManager(QObject):
       The text Qt gave back.
     """
     #  QString QNearFieldManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QNearFieldManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNfc', 'ritual_ZN17QNearFieldManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,11 +340,10 @@ class QNearFieldManager(QObject):
     """
     #  QNearFieldManager::QNearFieldManager(QNearFieldManagerPrivate
     #      *backend, QObject *parent)
-    self._noteCreation(QNearFieldManager, lambda: Rituals.call(
+    self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
+        'QtNfc',
         'ritual_ZN17QNearFieldManagerC1EP24QNearFieldManagerPrivateP7QObjec'
-        't',
-        self._addressOf(backend), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(backend), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -367,10 +365,9 @@ class QNearFieldManager(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QNearFieldManager::QNearFieldManager(QObject *parent)
-    self._noteCreation(QNearFieldManager, lambda: Rituals.call(
-        'ritual_ZN17QNearFieldManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN17QNearFieldManagerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

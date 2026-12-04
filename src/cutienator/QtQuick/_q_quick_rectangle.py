@@ -137,10 +137,9 @@ class QQuickRectangle(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickRectangle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickRectangle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickRectangle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,10 +447,9 @@ class QQuickRectangle(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRectangle::QQuickRectangle(QQuickItem *parent)
-    self._noteCreation(QQuickRectangle, lambda: Rituals.call(
-        'ritual_ZN15QQuickRectangleC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRectangle, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickRectangleC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

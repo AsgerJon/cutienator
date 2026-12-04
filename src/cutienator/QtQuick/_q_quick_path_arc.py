@@ -146,10 +146,9 @@ class QQuickPathArc(QQuickCurve):
       The text Qt gave back.
     """
     #  QString QQuickPathArc::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickPathArc2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickPathArc2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,10 +486,9 @@ class QQuickPathArc(QQuickCurve):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPathArc::QQuickPathArc(QObject *parent)
-    self._noteCreation(QQuickPathArc, lambda: Rituals.call(
-        'ritual_ZN13QQuickPathArcC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPathArc, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickPathArcC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

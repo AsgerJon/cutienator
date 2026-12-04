@@ -210,9 +210,8 @@ class Rect(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-rect.html#Rect
     """
     #  QSGBatchRenderer::Rect::Rect()
-    self._noteCreation(Rect, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer4RectC1Ev',
-    ))
+    self._noteCreation(Rect, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer4RectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Rect) -> None:
@@ -230,9 +229,9 @@ class Rect(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QSGBatchRenderer::Rect::Rect(const QSGBatchRenderer::Rect &other)
-    self._noteCreation(Rect, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer4RectC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Rect, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer4RectC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

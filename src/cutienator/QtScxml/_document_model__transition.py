@@ -285,10 +285,10 @@ class Transition(DocumentModel.StateOrTransition):
       which stays Python's own.
     """
     #  DocumentModel::Transition::Transition(const XmlLocation &xmlLocation)
-    self._noteCreation(Transition, lambda: Rituals.call(
+    self._noteCreation(Transition, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN13DocumentModel10TransitionC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

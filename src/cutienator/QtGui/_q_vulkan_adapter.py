@@ -204,9 +204,8 @@ class QVulkanAdapter(QRhiAdapter):
     Qt's own words: https://doc.qt.io/qt-6/qvulkanadapter.html#QVulkanAdapter
     """
     #  QVulkanAdapter::QVulkanAdapter()
-    self._noteCreation(QVulkanAdapter, lambda: Rituals.call(
-        'ritual_ZN14QVulkanAdapterC1Ev',
-    ))
+    self._noteCreation(QVulkanAdapter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QVulkanAdapterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVulkanAdapter) -> None:
@@ -224,9 +223,8 @@ class QVulkanAdapter(QRhiAdapter):
       Python's own.
     """
     #  QVulkanAdapter::QVulkanAdapter(const QVulkanAdapter &other)
-    self._noteCreation(QVulkanAdapter, lambda: Rituals.call(
-        'ritual_ZN14QVulkanAdapterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVulkanAdapter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QVulkanAdapterC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

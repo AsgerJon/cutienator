@@ -161,9 +161,8 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qnetworkcookiejarprivate.html
     """
     #  QNetworkCookieJarPrivate::QNetworkCookieJarPrivate()
-    self._noteCreation(QNetworkCookieJarPrivate, lambda: Rituals.call(
-        'ritual_ZN24QNetworkCookieJarPrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkCookieJarPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QNetworkCookieJarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

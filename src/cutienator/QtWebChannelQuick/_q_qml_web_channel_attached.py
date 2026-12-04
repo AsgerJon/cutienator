@@ -139,10 +139,9 @@ class QQmlWebChannelAttached(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlWebChannelAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQmlWebChannelAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebChannelQuick', 'ritual_ZN22QQmlWebChannelAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,10 +287,9 @@ class QQmlWebChannelAttached(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlWebChannelAttached::QQmlWebChannelAttached(QObject *parent)
-    self._noteCreation(QQmlWebChannelAttached, lambda: Rituals.call(
-        'ritual_ZN22QQmlWebChannelAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlWebChannelAttached, lambda: Rituals.callFrom(
+        'QtWebChannelQuick', 'ritual_ZN22QQmlWebChannelAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

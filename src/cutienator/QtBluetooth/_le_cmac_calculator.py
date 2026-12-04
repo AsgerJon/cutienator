@@ -171,9 +171,9 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  LeCmacCalculator::LeCmacCalculator(const LeCmacCalculator &other)
-    self._noteCreation(LeCmacCalculator, lambda: Rituals.call(
-        'ritual_ZN16LeCmacCalculatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(LeCmacCalculator, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN16LeCmacCalculatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

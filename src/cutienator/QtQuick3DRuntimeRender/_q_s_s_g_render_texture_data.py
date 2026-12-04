@@ -516,9 +516,8 @@ class QSSGRenderTextureData(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrendertexturedata.html#QSSGRenderTextureData
     """
     #  QSSGRenderTextureData::QSSGRenderTextureData()
-    self._noteCreation(QSSGRenderTextureData, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderTextureDataC1Ev',
-    ))
+    self._noteCreation(QSSGRenderTextureData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRenderTextureDataC1Ev'))
 
   @overload(QSSGRenderGraphObject.Type)
   def __init__(self, inType: QSSGRenderGraphObject.Type) -> None:
@@ -538,10 +537,10 @@ class QSSGRenderTextureData(QSSGRenderGraphObject):
     """
     #  QSSGRenderTextureData::QSSGRenderTextureData(
     #      QSSGRenderGraphObject::Type inType)
-    self._noteCreation(QSSGRenderTextureData, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderTextureData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRenderTextureDataC1EN21QSSGRenderGraphObject4TypeE',
-        inType.value,
-    ))
+        inType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

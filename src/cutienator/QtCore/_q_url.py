@@ -221,10 +221,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QUrl::fromEncoded(QByteArrayView input, ParsingMode mode)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl11fromEncodedE14QByteArrayViewNS_11ParsingModeE',
-        CuteMixin._valueOf(input), mode.value,
-    )
+        CuteMixin._valueOf(input), mode.value)
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -265,11 +265,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl QUrl::fromUserInput(const QString &userInput, const QString
     #      &workingDirectory, UserInputResolutionOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl13fromUserInputERK7QStringS2_6QFlagsINS_25UserInputR'
-        'esolutionOptionEE',
-        userInput, workingDirectory, options.value,
-    )
+        'esolutionOptionEE', userInput, workingDirectory, options.value)
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -293,9 +292,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QUrl::fromLocalFile(const QString &localfile)
-    address = Rituals.call(
-        'ritual_ZN4QUrl13fromLocalFileERK7QString', localfile,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrl13fromLocalFileERK7QString', localfile)
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -320,10 +318,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QUrl::fromPercentEncoding(const QByteArray &a0)
-    return Rituals.call(
-        'ritual_ZN4QUrl19fromPercentEncodingERK10QByteArray',
-        CuteMixin._valueOf(input),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrl19fromPercentEncodingERK10QByteArray',
+        CuteMixin._valueOf(input))
 
   @staticmethod
   @overload(str)
@@ -368,10 +365,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     if include is None:
       from . import QByteArray
       include = QByteArray()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl17toPercentEncodingERK7QStringRK10QByteArrayS5_',
-        input, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include),
-    )
+        input, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -407,11 +404,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QString QUrl::fromAce(const QByteArray &domain, AceProcessingOptions
     #      options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl7fromAceERK10QByteArray6QFlagsINS_19AceProcessingOpt'
-        'ionEE',
-        CuteMixin._valueOf(domain), options.value,
-    )
+        'ionEE', CuteMixin._valueOf(domain), options.value)
 
   @staticmethod
   @overload(str)
@@ -444,10 +440,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QUrl::toAce(const QString &domain, AceProcessingOptions
     #      options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl5toAceERK7QString6QFlagsINS_19AceProcessingOptionEE',
-        domain, options.value,
-    )
+        domain, options.value)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -465,7 +461,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QUrl::idnWhitelist()
-    address = Rituals.call('ritual_ZN4QUrl12idnWhitelistEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QUrl12idnWhitelistEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -501,10 +497,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QUrl> QUrl::fromStringList(const QStringList &uris, ParsingMode
     #      mode)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl14fromStringListERK5QListI7QStringENS_11ParsingModeE',
-        CuteMixin._valueOf(uris), mode.value,
-    )
+        CuteMixin._valueOf(uris), mode.value)
     return QList[QUrl]._cuteOwning(address)
 
   @staticmethod
@@ -524,10 +520,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QUrl::setIdnWhitelist(const QStringList &a0)
-    Rituals.call(
-        'ritual_ZN4QUrl15setIdnWhitelistERK5QListI7QStringE',
-        CuteMixin._valueOf(list),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrl15setIdnWhitelistERK5QListI7QStringE',
+        CuteMixin._valueOf(list))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1398,10 +1393,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator==(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1426,10 +1420,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator!=(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZneRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1454,10 +1447,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator<(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZltRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1482,10 +1474,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator>(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1510,10 +1501,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator<=(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZleRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1538,10 +1528,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool operator>=(const QUrl &lhs, const QUrl &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK4QUrlS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK4QUrlS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1565,7 +1554,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qurl.html#QUrl
     """
     #  QUrl::QUrl()
-    self._noteCreation(QUrl, lambda: Rituals.call('ritual_ZN4QUrlC1Ev'))
+    self._noteCreation(QUrl, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrlC1Ev'))
 
   @overload(THIS)
   def __init__(self, copy: QUrl) -> None:
@@ -1582,9 +1572,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QUrl::QUrl(const QUrl &copy)
-    self._noteCreation(QUrl, lambda: Rituals.call(
-        'ritual_ZN4QUrlC1ERKS_', self._valueOf(copy),
-    ))
+    self._noteCreation(QUrl, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrlC1ERKS_', self._valueOf(copy)))
 
   @overload(str)
   @overload(str, ParsingMode)
@@ -1610,9 +1599,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       ParsingMode.TolerantMode.
     """
     #  QUrl::QUrl(const QString &url, ParsingMode mode)
-    self._noteCreation(QUrl, lambda: Rituals.call(
-        'ritual_ZN4QUrlC1ERK7QStringNS_11ParsingModeE', url, mode.value,
-    ))
+    self._noteCreation(QUrl, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QUrlC1ERK7QStringNS_11ParsingModeE', url,
+        mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1872,11 +1861,11 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       raise TypeError('QUrl.toStringList takes a list of QUrl, not %r.' % (
           uris,))
     formatting = QUrl._formattingOf(options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QUrl12toStringListERK5QListIS_E12QUrlTwoFlagsINS_19UrlFor'
         'mattingOptionENS_25ComponentFormattingOptionEE',
-        CuteMixin._valueOf(uris), ctypes.addressof(formatting),
-    )
+        CuteMixin._valueOf(uris), ctypes.addressof(formatting))
     return QStringList._cuteOwning(address)
 
   def url(self, options: Any = None) -> str:

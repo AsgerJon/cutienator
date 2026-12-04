@@ -161,9 +161,10 @@ class QQmlProtobufUInt32ListForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprotobufuint32listforeign.html
     """
     #  QQmlProtobufUInt32ListForeign::QQmlProtobufUInt32ListForeign()
-    self._noteCreation(QQmlProtobufUInt32ListForeign, lambda: Rituals.call(
-        'ritual_ZN29QQmlProtobufUInt32ListForeignC1Ev',
-    ))
+    self._noteCreation(
+        QQmlProtobufUInt32ListForeign, lambda: Rituals.callFrom(
+            'QtProtobufQuick',
+            'ritual_ZN29QQmlProtobufUInt32ListForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlProtobufUInt32ListForeign) -> None:
@@ -184,10 +185,11 @@ class QQmlProtobufUInt32ListForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProtobufUInt32ListForeign::QQmlProtobufUInt32ListForeign(const
     #      QQmlProtobufUInt32ListForeign &other)
-    self._noteCreation(QQmlProtobufUInt32ListForeign, lambda: Rituals.call(
-        'ritual_ZN29QQmlProtobufUInt32ListForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlProtobufUInt32ListForeign, lambda: Rituals.callFrom(
+            'QtProtobufQuick',
+            'ritual_ZN29QQmlProtobufUInt32ListForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

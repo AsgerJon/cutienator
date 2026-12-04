@@ -412,10 +412,9 @@ class UiEnumMemberList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiEnumMemberList::UiEnumMemberList(QStringView member,
     #      double v)
-    self._noteCreation(UiEnumMemberList, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST16UiEnumMemberListC1E11QStringViewd',
-        self._addressOf(pool), member, v,
-    ))
+    self._noteCreation(UiEnumMemberList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST16UiEnumMemberListC1E11QStringViewd',
+        self._addressOf(pool), member, v))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, str)
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str)
@@ -451,10 +450,10 @@ class UiEnumMemberList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiEnumMemberList::UiEnumMemberList(UiEnumMemberList
     #      *previous, QStringView member)
-    self._noteCreation(UiEnumMemberList, lambda: Rituals.call(
+    self._noteCreation(UiEnumMemberList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiEnumMemberListC1EPS1_11QStringView',
-        self._addressOf(pool), self._addressOf(previous), member,
-    ))
+        self._addressOf(pool), self._addressOf(previous), member))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, str, float)
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str, float)
@@ -495,10 +494,10 @@ class UiEnumMemberList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiEnumMemberList::UiEnumMemberList(UiEnumMemberList
     #      *previous, QStringView member, double v)
-    self._noteCreation(UiEnumMemberList, lambda: Rituals.call(
+    self._noteCreation(UiEnumMemberList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiEnumMemberListC1EPS1_11QStringViewd',
-        self._addressOf(pool), self._addressOf(previous), member, v,
-    ))
+        self._addressOf(pool), self._addressOf(previous), member, v))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

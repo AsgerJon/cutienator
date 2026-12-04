@@ -107,10 +107,10 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayList
     #      QQuickGraphicsConfiguration::preferredInstanceExtensions()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QQuickGraphicsConfiguration27preferredInstanceExtension'
-        'sEv',
-    )
+        'sEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -561,10 +561,9 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug dbg, const QQuickGraphicsConfiguration
     #      &config)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK27QQuickGraphicsConfiguration',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_Zls6QDebugRK27QQuickGraphicsConfiguration',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -592,9 +591,8 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickgraphicsconfiguration.html
     """
     #  QQuickGraphicsConfiguration::QQuickGraphicsConfiguration()
-    self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.call(
-        'ritual_ZN27QQuickGraphicsConfigurationC1Ev',
-    ))
+    self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsConfiguration) -> None:
@@ -615,10 +613,9 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsConfiguration::QQuickGraphicsConfiguration(const
     #      QQuickGraphicsConfiguration &other)
-    self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.call(
-        'ritual_ZN27QQuickGraphicsConfigurationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

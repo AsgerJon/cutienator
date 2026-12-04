@@ -227,9 +227,8 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qiooperationdatastorage.html
     """
     #  QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage()
-    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate23QIOOperationDataStorageC1Ev',
-    ))
+    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate23QIOOperationDataStorageC1Ev'))
 
   @overload(QByteArray)
   def __init__(self, a: QByteArray) -> None:
@@ -250,10 +249,10 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(const
     #      QByteArray &a)
-    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.call(
+    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERK10QByteArray',
-        self._valueOf(a),
-    ))
+        self._valueOf(a)))
 
   @overload(THIS)
   def __init__(self, other: QIOOperationDataStorage) -> None:
@@ -275,10 +274,9 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(const
     #      QtPrivate::QIOOperationDataStorage &other)
-    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

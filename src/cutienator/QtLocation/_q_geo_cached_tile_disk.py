@@ -233,9 +233,8 @@ class QGeoCachedTileDisk(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeocachedtiledisk.html#QGeoCachedTileDisk
     """
     #  QGeoCachedTileDisk::QGeoCachedTileDisk()
-    self._noteCreation(QGeoCachedTileDisk, lambda: Rituals.call(
-        'ritual_ZN18QGeoCachedTileDiskC1Ev',
-    ))
+    self._noteCreation(QGeoCachedTileDisk, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QGeoCachedTileDiskC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoCachedTileDisk) -> None:
@@ -256,9 +255,9 @@ class QGeoCachedTileDisk(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCachedTileDisk::QGeoCachedTileDisk(const QGeoCachedTileDisk
     #      &other)
-    self._noteCreation(QGeoCachedTileDisk, lambda: Rituals.call(
-        'ritual_ZN18QGeoCachedTileDiskC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCachedTileDisk, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QGeoCachedTileDiskC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -366,9 +366,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscatterdataitem.html#QScatterDataItem
     """
     #  QScatterDataItem::QScatterDataItem()
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1Ev',
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QScatterDataItemC1Ev'))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -388,9 +387,9 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QScatterDataItem::QScatterDataItem(QVector3D position)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1E9QVector3D', self._valueOf(position),
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QScatterDataItemC1E9QVector3D',
+        self._valueOf(position)))
 
   @overload(float, float, float)
   def __init__(self, x: float, y: float, z: float) -> None:
@@ -414,9 +413,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QScatterDataItem::QScatterDataItem(float x, float y, float z)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1Efff', x, y, z,
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QScatterDataItemC1Efff', x, y, z))
 
   @overload(QVector3D, QQuaternion)
   def __init__(self, position: QVector3D, rotation: QQuaternion) -> None:
@@ -441,10 +439,10 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScatterDataItem::QScatterDataItem(QVector3D position, const
     #      QQuaternion &rotation)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QScatterDataItemC1E9QVector3DRK11QQuaternion',
-        self._valueOf(position), self._valueOf(rotation),
-    ))
+        self._valueOf(position), self._valueOf(rotation)))
 
   @overload(THIS)
   def __init__(self, other: QScatterDataItem) -> None:
@@ -463,9 +461,9 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QScatterDataItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

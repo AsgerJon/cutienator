@@ -143,10 +143,9 @@ class QSlider(QAbstractSlider):
       The text Qt gave back.
     """
     #  QString QSlider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QSlider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QSlider2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +341,9 @@ class QSlider(QAbstractSlider):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSlider::QSlider(QWidget *parent)
-    self._noteCreation(QSlider, lambda: Rituals.call(
-        'ritual_ZN7QSliderC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QSlider, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QSliderC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -371,10 +370,9 @@ class QSlider(QAbstractSlider):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSlider::QSlider(Qt::Orientation orientation, QWidget *parent)
-    self._noteCreation(QSlider, lambda: Rituals.call(
-        'ritual_ZN7QSliderC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QSlider, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QSliderC1EN2Qt11OrientationEP7QWidget',
+        orientation.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

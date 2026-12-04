@@ -290,9 +290,9 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qpathsegments-intersection.html#Intersection
       """
       #  QPathSegments::Intersection::Intersection()
-      self._noteCreation(QPathSegments.Intersection, lambda: Rituals.call(
-          'ritual_ZN13QPathSegments12IntersectionC1Ev',
-      ))
+      self._noteCreation(
+          QPathSegments.Intersection, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN13QPathSegments12IntersectionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPathSegments.Intersection) -> None:
@@ -313,10 +313,10 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
       """
       #  QPathSegments::Intersection::Intersection(const
       #      QPathSegments::Intersection &other)
-      self._noteCreation(QPathSegments.Intersection, lambda: Rituals.call(
-          'ritual_ZN13QPathSegments12IntersectionC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QPathSegments.Intersection, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN13QPathSegments12IntersectionC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,9 +576,9 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
       """
       #  QPathSegments::Segment::Segment(int pathId, int vertexA, int
       #      vertexB)
-      self._noteCreation(QPathSegments.Segment, lambda: Rituals.call(
-          'ritual_ZN13QPathSegments7SegmentC1Eiii', pathId, vertexA, vertexB,
-      ))
+      self._noteCreation(QPathSegments.Segment, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QPathSegments7SegmentC1Eiii', pathId, vertexA,
+          vertexB))
 
     @overload(THIS)
     def __init__(self, other: QPathSegments.Segment) -> None:
@@ -597,9 +597,9 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QPathSegments::Segment::Segment(const QPathSegments::Segment &other)
-      self._noteCreation(QPathSegments.Segment, lambda: Rituals.call(
-          'ritual_ZN13QPathSegments7SegmentC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QPathSegments.Segment, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QPathSegments7SegmentC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,9 +899,8 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QPathSegments::QPathSegments(int reserve)
-    self._noteCreation(QPathSegments, lambda: Rituals.call(
-        'ritual_ZN13QPathSegmentsC1Ei', reserve,
-    ))
+    self._noteCreation(QPathSegments, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QPathSegmentsC1Ei', reserve))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

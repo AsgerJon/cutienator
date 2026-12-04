@@ -313,9 +313,8 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectpackets-qro_.html#QRO_
     """
     #  QRemoteObjectPackets::QRO_::QRO_()
-    self._noteCreation(QRO_, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets4QRO_C1Ev',
-    ))
+    self._noteCreation(QRO_, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QRO_C1Ev'))
 
   @overload(QVariant)
   def __init__(self, value: QVariant) -> None:
@@ -334,10 +333,10 @@ class QRO_(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRemoteObjectPackets::QRO_::QRO_(const QVariant &value)
-    self._noteCreation(QRO_, lambda: Rituals.call(
+    self._noteCreation(QRO_, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets4QRO_C1ERK8QVariant',
-        self._valueOf(value),
-    ))
+        self._valueOf(value)))
 
   @overload(THIS)
   def __init__(self, other: QRO_) -> None:
@@ -357,9 +356,9 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::QRO_::QRO_(const QRemoteObjectPackets::QRO_
     #      &other)
-    self._noteCreation(QRO_, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QRO_, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_',
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -381,10 +380,10 @@ class QRO_(CuteMixin, metaclass=MetaCute):
       address.
     """
     #  QRemoteObjectPackets::QRO_::QRO_(QRemoteObjectSourceBase *source)
-    self._noteCreation(QRO_, lambda: Rituals.call(
+    self._noteCreation(QRO_, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets4QRO_C1EP23QRemoteObjectSourceBase',
-        source,
-    ))
+        source))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

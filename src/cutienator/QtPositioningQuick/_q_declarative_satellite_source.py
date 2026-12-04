@@ -177,10 +177,10 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     """
     #  QString QDeclarativeSatelliteSource::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativeSatelliteSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QDeclarativePluginParameter)
@@ -215,11 +215,11 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     #  void QDeclarativeSatelliteSource::parameter_append(
     #      PluginParameterProperty *prop, QDeclarativePluginParameter
     #      *parameter)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativeSatelliteSource16parameter_appendEP16QQmlLi'
-        'stPropertyI27QDeclarativePluginParameterEPS1_',
-        prop, CuteMixin._addressOf(parameter),
-    )
+        'stPropertyI27QDeclarativePluginParameterEPS1_', prop,
+        CuteMixin._addressOf(parameter))
 
   @staticmethod
   @overload(int)
@@ -244,11 +244,10 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     """
     #  qsizetype QDeclarativeSatelliteSource::parameter_count(
     #      PluginParameterProperty *prop)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativeSatelliteSource15parameter_countEP16QQmlLis'
-        'tPropertyI27QDeclarativePluginParameterE',
-        prop,
-    )
+        'tPropertyI27QDeclarativePluginParameterE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -287,11 +286,10 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     #  QDeclarativePluginParameter
     #      *QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty
     #      *prop, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativeSatelliteSource12parameter_atEP16QQmlListPr'
-        'opertyI27QDeclarativePluginParameterEx',
-        prop, index,
-    )
+        'opertyI27QDeclarativePluginParameterEx', prop, index)
     from . import QDeclarativePluginParameter
     return QDeclarativePluginParameter._cuteAt(address)
 
@@ -318,11 +316,10 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     """
     #  void QDeclarativeSatelliteSource::parameter_clear(
     #      PluginParameterProperty *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativeSatelliteSource15parameter_clearEP16QQmlLis'
-        'tPropertyI27QDeclarativePluginParameterE',
-        prop,
-    )
+        'tPropertyI27QDeclarativePluginParameterE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1127,9 +1124,8 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qdeclarativesatellitesource.html
     """
     #  QDeclarativeSatelliteSource::QDeclarativeSatelliteSource()
-    self._noteCreation(QDeclarativeSatelliteSource, lambda: Rituals.call(
-        'ritual_ZN27QDeclarativeSatelliteSourceC1Ev',
-    ))
+    self._noteCreation(QDeclarativeSatelliteSource, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN27QDeclarativeSatelliteSourceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

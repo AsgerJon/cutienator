@@ -159,10 +159,9 @@ class QPngHandler(QImageIOHandler):
       object.
     """
     #  bool QPngHandler::canRead(QIODevice *device)
-    return Rituals.call(
-        'ritual_ZN11QPngHandler7canReadEP9QIODevice',
-        CuteMixin._addressOf(device),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPngHandler7canReadEP9QIODevice',
+        CuteMixin._addressOf(device))
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:

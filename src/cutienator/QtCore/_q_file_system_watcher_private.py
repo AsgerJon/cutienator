@@ -118,10 +118,10 @@ class QFileSystemWatcherPrivate(QObjectPrivate):
     """
     #  QFileSystemWatcherEngine
     #      *QFileSystemWatcherPrivate::createNativeEngine(QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QFileSystemWatcherPrivate18createNativeEngineEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     from . import QFileSystemWatcherEngine
     return QFileSystemWatcherEngine._cuteAt(address)
 
@@ -312,9 +312,8 @@ class QFileSystemWatcherPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qfilesystemwatcherprivate.html
     """
     #  QFileSystemWatcherPrivate::QFileSystemWatcherPrivate()
-    self._noteCreation(QFileSystemWatcherPrivate, lambda: Rituals.call(
-        'ritual_ZN25QFileSystemWatcherPrivateC1Ev',
-    ))
+    self._noteCreation(QFileSystemWatcherPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QFileSystemWatcherPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

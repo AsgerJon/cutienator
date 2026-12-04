@@ -277,9 +277,8 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopengl2pexvertexarray.html#QOpenGL2PEXVertexArray
     """
     #  QOpenGL2PEXVertexArray::QOpenGL2PEXVertexArray()
-    self._noteCreation(QOpenGL2PEXVertexArray, lambda: Rituals.call(
-        'ritual_ZN22QOpenGL2PEXVertexArrayC1Ev',
-    ))
+    self._noteCreation(QOpenGL2PEXVertexArray, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN22QOpenGL2PEXVertexArrayC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

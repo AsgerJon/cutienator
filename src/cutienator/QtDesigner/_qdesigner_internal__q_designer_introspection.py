@@ -206,9 +206,9 @@ class QDesignerIntrospection(QDesignerIntrospectionInterface):
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerintrospection.html
     """
     #  qdesigner_internal::QDesignerIntrospection::QDesignerIntrospection()
-    self._noteCreation(QDesignerIntrospection, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal22QDesignerIntrospectionC1Ev',
-    ))
+    self._noteCreation(QDesignerIntrospection, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal22QDesignerIntrospectionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

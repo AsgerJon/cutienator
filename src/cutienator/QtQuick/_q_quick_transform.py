@@ -141,10 +141,9 @@ class QQuickTransform(QObject):
       The text Qt gave back.
     """
     #  QString QQuickTransform::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickTransform2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTransform2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,10 +237,9 @@ class QQuickTransform(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTransform::QQuickTransform(QObject *parent)
-    self._noteCreation(QQuickTransform, lambda: Rituals.call(
-        'ritual_ZN15QQuickTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTransformC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickTransformPrivate, QObject)
   @overload(QQuickTransformPrivate, NoneType)
@@ -271,10 +269,10 @@ class QQuickTransform(QObject):
     """
     #  QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QQuickTransform, lambda: Rituals.call(
+    self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickTransformC1ER22QQuickTransformPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

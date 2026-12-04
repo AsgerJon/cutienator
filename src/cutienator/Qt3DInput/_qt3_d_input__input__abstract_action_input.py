@@ -80,10 +80,10 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
     """
     #  qint64 Qt3DInput::Input::AbstractActionInput::milliToNano(qint64
     #      milli)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input19AbstractActionInput11milliToNanoEx',
-        milli,
-    )
+        milli)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,9 +154,8 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-abstractactioninput.html
     """
     #  Qt3DInput::Input::AbstractActionInput::AbstractActionInput()
-    self._noteCreation(AbstractActionInput, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input19AbstractActionInputC1Ev',
-    ))
+    self._noteCreation(AbstractActionInput, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19AbstractActionInputC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

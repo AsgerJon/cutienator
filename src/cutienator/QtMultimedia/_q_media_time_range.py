@@ -327,10 +327,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator==(Interval lhs, Interval rhs)
-      return Rituals.call(
-          'ritual_ZeqN15QMediaTimeRange8IntervalES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZeqN15QMediaTimeRange8IntervalES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -357,10 +356,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator!=(Interval lhs, Interval rhs)
-      return Rituals.call(
-          'ritual_ZneN15QMediaTimeRange8IntervalES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZneN15QMediaTimeRange8IntervalES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -385,9 +383,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qmediatimerange-interval.html#Interval
       """
       #  QMediaTimeRange::Interval::Interval()
-      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.call(
-          'ritual_ZN15QMediaTimeRange8IntervalC1Ev',
-      ))
+      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Ev'))
 
     @overload(int, int)
     def __init__(self, start: int, end: int) -> None:
@@ -409,9 +406,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QMediaTimeRange::Interval::Interval(qint64 start, qint64 end)
-      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.call(
-          'ritual_ZN15QMediaTimeRange8IntervalC1Exx', start, end,
-      ))
+      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Exx', start,
+          end))
 
     @overload(THIS)
     def __init__(self, other: QMediaTimeRange.Interval) -> None:
@@ -432,10 +429,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       """
       #  QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
       #      &other)
-      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.call(
-          'ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -719,10 +715,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QMediaTimeRange &lhs, const QMediaTimeRange
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK15QMediaTimeRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZeqRK15QMediaTimeRangeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -750,10 +745,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QMediaTimeRange &lhs, const QMediaTimeRange
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK15QMediaTimeRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZneRK15QMediaTimeRangeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -778,9 +772,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmediatimerange.html#QMediaTimeRange
     """
     #  QMediaTimeRange::QMediaTimeRange()
-    self._noteCreation(QMediaTimeRange, lambda: Rituals.call(
-        'ritual_ZN15QMediaTimeRangeC1Ev',
-    ))
+    self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Ev'))
 
   @overload(int, int)
   def __init__(self, start: int, end: int) -> None:
@@ -801,9 +794,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMediaTimeRange::QMediaTimeRange(qint64 start, qint64 end)
-    self._noteCreation(QMediaTimeRange, lambda: Rituals.call(
-        'ritual_ZN15QMediaTimeRangeC1Exx', start, end,
-    ))
+    self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Exx', start, end))
 
   @overload(Interval)
   def __init__(self, a0: Interval) -> None:
@@ -822,9 +814,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QMediaTimeRange::QMediaTimeRange(const Interval &a0)
-    self._noteCreation(QMediaTimeRange, lambda: Rituals.call(
-        'ritual_ZN15QMediaTimeRangeC1ERKNS_8IntervalE', self._valueOf(a0),
-    ))
+    self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKNS_8IntervalE',
+        self._valueOf(a0)))
 
   @overload(THIS)
   def __init__(self, range: QMediaTimeRange) -> None:
@@ -843,9 +835,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMediaTimeRange::QMediaTimeRange(const QMediaTimeRange &range)
-    self._noteCreation(QMediaTimeRange, lambda: Rituals.call(
-        'ritual_ZN15QMediaTimeRangeC1ERKS_', self._valueOf(range),
-    ))
+    self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKS_',
+        self._valueOf(range)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

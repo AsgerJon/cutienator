@@ -127,10 +127,9 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QCanvasPainterItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QCanvasPainterItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasPainterItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,10 +288,9 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCanvasPainterItem::QCanvasPainterItem(QQuickItem *parent)
-    self._noteCreation(QCanvasPainterItem, lambda: Rituals.call(
-        'ritual_ZN18QCanvasPainterItemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QCanvasPainterItem, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasPainterItemC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QCanvasPainterItemPrivate)
   @overload(QCanvasPainterItemPrivate, QQuickItem)
@@ -323,11 +321,10 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QCanvasPainterItem, lambda: Rituals.call(
+    self._noteCreation(QCanvasPainterItem, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN18QCanvasPainterItemC1ER25QCanvasPainterItemPrivateP10QQu'
-        'ickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

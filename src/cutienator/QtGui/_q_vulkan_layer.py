@@ -226,9 +226,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvulkanlayer.html#QVulkanLayer
     """
     #  QVulkanLayer::QVulkanLayer()
-    self._noteCreation(QVulkanLayer, lambda: Rituals.call(
-        'ritual_ZN12QVulkanLayerC1Ev',
-    ))
+    self._noteCreation(QVulkanLayer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QVulkanLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVulkanLayer) -> None:
@@ -246,9 +245,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVulkanLayer::QVulkanLayer(const QVulkanLayer &other)
-    self._noteCreation(QVulkanLayer, lambda: Rituals.call(
-        'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVulkanLayer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

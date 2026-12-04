@@ -471,10 +471,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QBrush &lhs, const QColor &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QBrushRK6QColor',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK6QBrushRK6QColor', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -517,10 +516,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QBrush &lhs, const QColor &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QBrushRK6QColor',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK6QBrushRK6QColor', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -544,7 +542,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
     """
     #  QBrush::QBrush()
-    self._noteCreation(QBrush, lambda: Rituals.call('ritual_ZN6QBrushC1Ev'))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1Ev'))
 
   @overload(Qt.BrushStyle)
   def __init__(self, bs: Qt.BrushStyle) -> None:
@@ -561,9 +560,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QBrush::QBrush(Qt::BrushStyle bs)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1EN2Qt10BrushStyleE', bs.value,
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1EN2Qt10BrushStyleE', bs.value))
 
   @overload(QColor)
   @overload(QColor, Qt.BrushStyle)
@@ -590,10 +588,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Qt.BrushStyle.SolidPattern.
     """
     #  QBrush::QBrush(const QColor &color, Qt::BrushStyle bs)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERK6QColorN2Qt10BrushStyleE',
-        self._valueOf(color), bs.value,
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERK6QColorN2Qt10BrushStyleE',
+        self._valueOf(color), bs.value))
 
   @overload(Qt.GlobalColor)
   @overload(Qt.GlobalColor, Qt.BrushStyle)
@@ -619,10 +616,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Qt.BrushStyle.SolidPattern.
     """
     #  QBrush::QBrush(Qt::GlobalColor color, Qt::BrushStyle bs)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1EN2Qt11GlobalColorENS0_10BrushStyleE',
-        color.value, bs.value,
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1EN2Qt11GlobalColorENS0_10BrushStyleE',
+        color.value, bs.value))
 
   @overload(QColor, QPixmap)
   def __init__(self, color: QColor, pixmap: QPixmap) -> None:
@@ -644,10 +640,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(const QColor &color, const QPixmap &pixmap)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERK6QColorRK7QPixmap',
-        self._valueOf(color), self._valueOf(pixmap),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERK6QColorRK7QPixmap',
+        self._valueOf(color), self._valueOf(pixmap)))
 
   @overload(Qt.GlobalColor, QPixmap)
   def __init__(self, color: Qt.GlobalColor, pixmap: QPixmap) -> None:
@@ -668,10 +663,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(Qt::GlobalColor color, const QPixmap &pixmap)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1EN2Qt11GlobalColorERK7QPixmap',
-        color.value, self._valueOf(pixmap),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1EN2Qt11GlobalColorERK7QPixmap',
+        color.value, self._valueOf(pixmap)))
 
   @overload(QPixmap)
   def __init__(self, pixmap: QPixmap) -> None:
@@ -689,9 +683,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(const QPixmap &pixmap)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERK7QPixmap', self._valueOf(pixmap),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERK7QPixmap', self._valueOf(pixmap)))
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
@@ -709,9 +702,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(const QImage &image)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERK6QImage', self._valueOf(image),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERK6QImage', self._valueOf(image)))
 
   @overload(THIS)
   def __init__(self, brush: QBrush) -> None:
@@ -729,9 +721,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(const QBrush &brush)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERKS_', self._valueOf(brush),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERKS_', self._valueOf(brush)))
 
   @overload(QGradient)
   def __init__(self, gradient: QGradient) -> None:
@@ -749,9 +740,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBrush::QBrush(const QGradient &gradient)
-    self._noteCreation(QBrush, lambda: Rituals.call(
-        'ritual_ZN6QBrushC1ERK9QGradient', self._valueOf(gradient),
-    ))
+    self._noteCreation(QBrush, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN6QBrushC1ERK9QGradient', self._valueOf(gradient)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

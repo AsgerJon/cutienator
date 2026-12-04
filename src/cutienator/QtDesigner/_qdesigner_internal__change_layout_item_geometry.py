@@ -222,11 +222,10 @@ class ChangeLayoutItemGeometry(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::ChangeLayoutItemGeometry::
     #      ChangeLayoutItemGeometry(QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(ChangeLayoutItemGeometry, lambda: Rituals.call(
+    self._noteCreation(ChangeLayoutItemGeometry, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24ChangeLayoutItemGeometryC1EP28QDesi'
-        'gnerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'gnerFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

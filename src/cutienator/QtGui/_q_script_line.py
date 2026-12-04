@@ -556,9 +556,8 @@ class QScriptLine(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscriptline.html#QScriptLine
     """
     #  QScriptLine::QScriptLine()
-    self._noteCreation(QScriptLine, lambda: Rituals.call(
-        'ritual_ZN11QScriptLineC1Ev',
-    ))
+    self._noteCreation(QScriptLine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScriptLineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScriptLine) -> None:
@@ -576,9 +575,8 @@ class QScriptLine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScriptLine::QScriptLine(const QScriptLine &other)
-    self._noteCreation(QScriptLine, lambda: Rituals.call(
-        'ritual_ZN11QScriptLineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScriptLine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScriptLineC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

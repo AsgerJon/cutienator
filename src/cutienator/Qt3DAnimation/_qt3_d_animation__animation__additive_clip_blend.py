@@ -452,9 +452,9 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-additiveclipblend.html
     """
     #  Qt3DAnimation::Animation::AdditiveClipBlend::AdditiveClipBlend()
-    self._noteCreation(AdditiveClipBlend, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation17AdditiveClipBlendC1Ev',
-    ))
+    self._noteCreation(AdditiveClipBlend, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation17AdditiveClipBlendC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

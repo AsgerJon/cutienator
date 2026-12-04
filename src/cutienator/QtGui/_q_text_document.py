@@ -239,10 +239,9 @@ class QTextDocument(QObject):
       The text Qt gave back.
     """
     #  QString QTextDocument::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QTextDocument2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextDocument2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1798,10 +1797,9 @@ class QTextDocument(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTextDocument::QTextDocument(QObject *parent)
-    self._noteCreation(QTextDocument, lambda: Rituals.call(
-        'ritual_ZN13QTextDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextDocumentC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -1824,10 +1822,9 @@ class QTextDocument(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTextDocument::QTextDocument(const QString &text, QObject *parent)
-    self._noteCreation(QTextDocument, lambda: Rituals.call(
-        'ritual_ZN13QTextDocumentC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextDocumentC1ERK7QStringP7QObject', text,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QTextDocumentPrivate, QObject)
   @overload(QTextDocumentPrivate, NoneType)
@@ -1856,10 +1853,10 @@ class QTextDocument(QObject):
     """
     #  QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QTextDocument, lambda: Rituals.call(
+    self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QTextDocumentC1ER20QTextDocumentPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

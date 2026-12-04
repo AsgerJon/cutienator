@@ -175,10 +175,10 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QAbstractFormBuilder::toString(const DomString *str)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN20QAbstractFormBuilder8toStringEPK9DomString',
-        CuteMixin._addressOf(str),
-    )
+        CuteMixin._addressOf(str))
 
   @staticmethod
   def toolBarAreaMetaEnum() -> QMetaEnum:
@@ -195,9 +195,9 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       A new cute QMetaEnum around the copy Qt gave back. Python owns it.
     """
     #  QMetaEnum QAbstractFormBuilder::toolBarAreaMetaEnum()
-    address = Rituals.call(
-        'ritual_ZN20QAbstractFormBuilder19toolBarAreaMetaEnumEv',
-    )
+    address = Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN20QAbstractFormBuilder19toolBarAreaMetaEnumEv')
     from ..QtCore import QMetaEnum
     return QMetaEnum._cuteOwning(address)
 
@@ -228,10 +228,10 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  const DomResourcePixmap *QAbstractFormBuilder::domPixmap(const
     #      DomProperty *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN20QAbstractFormBuilder9domPixmapEPK11DomProperty',
-        CuteMixin._addressOf(p),
-    )
+        CuteMixin._addressOf(p))
     from . import DomResourcePixmap
     return DomResourcePixmap._cuteAt(address)
 
@@ -837,9 +837,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractformbuilder.html#QAbstractFormBuilder
     """
     #  QAbstractFormBuilder::QAbstractFormBuilder()
-    self._noteCreation(QAbstractFormBuilder, lambda: Rituals.call(
-        'ritual_ZN20QAbstractFormBuilderC1Ev',
-    ))
+    self._noteCreation(QAbstractFormBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN20QAbstractFormBuilderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

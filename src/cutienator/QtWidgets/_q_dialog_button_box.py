@@ -195,10 +195,9 @@ class QDialogButtonBox(QWidget):
       The text Qt gave back.
     """
     #  QString QDialogButtonBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QDialogButtonBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QDialogButtonBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(StandardButton)
@@ -223,11 +222,10 @@ class QDialogButtonBox(QWidget):
       The text Qt gave back.
     """
     #  QString QDialogButtonBox::standardButtonText(StandardButton button)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QDialogButtonBox18standardButtonTextENS_14StandardButto'
-        'nE',
-        button.value,
-    )
+        'nE', button.value)
 
   @staticmethod
   @overload(StandardButton)
@@ -253,11 +251,10 @@ class QDialogButtonBox(QWidget):
     """
     #  QKeySequence QDialogButtonBox::standardButtonShortcut(StandardButton
     #      button)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QDialogButtonBox22standardButtonShortcutENS_14StandardB'
-        'uttonE',
-        button.value,
-    )
+        'uttonE', button.value)
     from ..QtGui import QKeySequence
     return QKeySequence._cuteOwning(address)
 
@@ -573,9 +570,9 @@ class QDialogButtonBox(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDialogButtonBox::QDialogButtonBox(QWidget *parent)
-    self._noteCreation(QDialogButtonBox, lambda: Rituals.call(
-        'ritual_ZN16QDialogButtonBoxC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QDialogButtonBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -605,10 +602,10 @@ class QDialogButtonBox(QWidget):
     """
     #  QDialogButtonBox::QDialogButtonBox(Qt::Orientation orientation,
     #      QWidget *parent)
-    self._noteCreation(QDialogButtonBox, lambda: Rituals.call(
+    self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent),
-    ))
+        orientation.value, self._addressOf(parent)))
 
   @overload(StandardButtons)
   @overload(StandardButtons, QWidget)
@@ -638,11 +635,10 @@ class QDialogButtonBox(QWidget):
     """
     #  QDialogButtonBox::QDialogButtonBox(StandardButtons buttons, QWidget
     #      *parent)
-    self._noteCreation(QDialogButtonBox, lambda: Rituals.call(
+    self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1E6QFlagsINS_14StandardButtonEEP7QWidg'
-        'et',
-        buttons.value, self._addressOf(parent),
-    ))
+        'et', buttons.value, self._addressOf(parent)))
 
   @overload(StandardButtons, Qt.Orientation)
   @overload(StandardButtons, Qt.Orientation, QWidget)
@@ -677,11 +673,11 @@ class QDialogButtonBox(QWidget):
     """
     #  QDialogButtonBox::QDialogButtonBox(StandardButtons buttons,
     #      Qt::Orientation orientation, QWidget *parent)
-    self._noteCreation(QDialogButtonBox, lambda: Rituals.call(
+    self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1E6QFlagsINS_14StandardButtonEEN2Qt11O'
-        'rientationEP7QWidget',
-        buttons.value, orientation.value, self._addressOf(parent),
-    ))
+        'rientationEP7QWidget', buttons.value, orientation.value,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

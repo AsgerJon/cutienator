@@ -142,10 +142,9 @@ class QLegendPrivate(QObject):
       The text Qt gave back.
     """
     #  QString QLegendPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QLegendPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14QLegendPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QLegendMarker)
@@ -172,10 +171,10 @@ class QLegendPrivate(QObject):
       no object.
     """
     #  QObject *QLegendPrivate::relatedObject(const QLegendMarker *l)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14QLegendPrivate13relatedObjectEPK13QLegendMarker',
-        CuteMixin._addressOf(l),
-    )
+        CuteMixin._addressOf(l))
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -836,11 +835,11 @@ class QLegendPrivate(QObject):
     """
     #  QLegendPrivate::QLegendPrivate(ChartPresenter *presenter, QChart
     #      *chart, QLegend *q)
-    self._noteCreation(QLegendPrivate, lambda: Rituals.call(
+    self._noteCreation(QLegendPrivate, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14QLegendPrivateC1EP14ChartPresenterP6QChartP7QLegend',
         self._addressOf(presenter), self._addressOf(chart),
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

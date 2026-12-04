@@ -122,10 +122,9 @@ class QMediaDevices(QObject):
       The text Qt gave back.
     """
     #  QString QMediaDevices::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QMediaDevices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def audioInputs() -> QList[QAudioDevice]:
@@ -141,7 +140,8 @@ class QMediaDevices(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QMediaDevices::audioInputs()
-    address = Rituals.call('ritual_ZN13QMediaDevices11audioInputsEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices11audioInputsEv')
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -159,7 +159,8 @@ class QMediaDevices(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QMediaDevices::audioOutputs()
-    address = Rituals.call('ritual_ZN13QMediaDevices12audioOutputsEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices12audioOutputsEv')
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -177,7 +178,8 @@ class QMediaDevices(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QCameraDevice> QMediaDevices::videoInputs()
-    address = Rituals.call('ritual_ZN13QMediaDevices11videoInputsEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices11videoInputsEv')
     from . import QCameraDevice
     return QList[QCameraDevice]._cuteOwning(address)
 
@@ -196,7 +198,8 @@ class QMediaDevices(QObject):
       A new cute QAudioDevice around the copy Qt gave back. Python owns it.
     """
     #  QAudioDevice QMediaDevices::defaultAudioInput()
-    address = Rituals.call('ritual_ZN13QMediaDevices17defaultAudioInputEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultAudioInputEv')
     from . import QAudioDevice
     return QAudioDevice._cuteOwning(address)
 
@@ -215,7 +218,8 @@ class QMediaDevices(QObject):
       A new cute QAudioDevice around the copy Qt gave back. Python owns it.
     """
     #  QAudioDevice QMediaDevices::defaultAudioOutput()
-    address = Rituals.call('ritual_ZN13QMediaDevices18defaultAudioOutputEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices18defaultAudioOutputEv')
     from . import QAudioDevice
     return QAudioDevice._cuteOwning(address)
 
@@ -234,7 +238,8 @@ class QMediaDevices(QObject):
       A new cute QCameraDevice around the copy Qt gave back. Python owns it.
     """
     #  QCameraDevice QMediaDevices::defaultVideoInput()
-    address = Rituals.call('ritual_ZN13QMediaDevices17defaultVideoInputEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultVideoInputEv')
     from . import QCameraDevice
     return QCameraDevice._cuteOwning(address)
 
@@ -326,10 +331,9 @@ class QMediaDevices(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMediaDevices::QMediaDevices(QObject *parent)
-    self._noteCreation(QMediaDevices, lambda: Rituals.call(
-        'ritual_ZN13QMediaDevicesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMediaDevices, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QMediaDevicesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -308,9 +308,9 @@ class QDownloadRequest(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  Qt3DCore::QDownloadRequest::QDownloadRequest(const QUrl &url)
-    self._noteCreation(QDownloadRequest, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore16QDownloadRequestC1ERK4QUrl', self._valueOf(url),
-    ))
+    self._noteCreation(QDownloadRequest, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16QDownloadRequestC1ERK4QUrl',
+        self._valueOf(url)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,9 +121,8 @@ class SpanConstants(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhashprivate-spanconstants.html#SpanConstants
     """
     #  QHashPrivate::SpanConstants::SpanConstants()
-    self._noteCreation(SpanConstants, lambda: Rituals.call(
-        'ritual_ZN12QHashPrivate13SpanConstantsC1Ev',
-    ))
+    self._noteCreation(SpanConstants, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QHashPrivate13SpanConstantsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SpanConstants) -> None:
@@ -144,10 +143,9 @@ class SpanConstants(CuteMixin, metaclass=MetaCute):
     """
     #  QHashPrivate::SpanConstants::SpanConstants(const
     #      QHashPrivate::SpanConstants &other)
-    self._noteCreation(SpanConstants, lambda: Rituals.call(
-        'ritual_ZN12QHashPrivate13SpanConstantsC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SpanConstants, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QHashPrivate13SpanConstantsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

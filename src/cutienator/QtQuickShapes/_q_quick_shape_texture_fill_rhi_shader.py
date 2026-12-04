@@ -242,9 +242,10 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapeTextureFillRhiShader::QQuickShapeTextureFillRhiShader(int
     #      viewCount)
-    self._noteCreation(QQuickShapeTextureFillRhiShader, lambda: Rituals.call(
-        'ritual_ZN31QQuickShapeTextureFillRhiShaderC1Ei', viewCount,
-    ))
+    self._noteCreation(
+        QQuickShapeTextureFillRhiShader, lambda: Rituals.callFrom(
+            'QtQuickShapes',
+            'ritual_ZN31QQuickShapeTextureFillRhiShaderC1Ei', viewCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -309,11 +309,11 @@ class MouseDeviceFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DInput::Input::MouseDeviceFunctor::MouseDeviceFunctor(
     #      Qt3DInput::QInputAspect *inputAspect, InputHandler *handler)
-    self._noteCreation(MouseDeviceFunctor, lambda: Rituals.call(
+    self._noteCreation(MouseDeviceFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input18MouseDeviceFunctorC1EPNS_12QInputAspect'
-        'EPNS0_12InputHandlerE',
-        self._addressOf(inputAspect), self._addressOf(handler),
-    ))
+        'EPNS0_12InputHandlerE', self._addressOf(inputAspect),
+        self._addressOf(handler)))
 
   @overload(THIS)
   def __init__(self, other: MouseDeviceFunctor) -> None:
@@ -335,10 +335,9 @@ class MouseDeviceFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DInput::Input::MouseDeviceFunctor::MouseDeviceFunctor(const
     #      Qt3DInput::Input::MouseDeviceFunctor &other)
-    self._noteCreation(MouseDeviceFunctor, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input18MouseDeviceFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(MouseDeviceFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18MouseDeviceFunctorC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

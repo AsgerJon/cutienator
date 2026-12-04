@@ -195,9 +195,8 @@ class QStylePainter(QPainter):
     Qt's own words: https://doc.qt.io/qt-6/qstylepainter.html#QStylePainter
     """
     #  QStylePainter::QStylePainter()
-    self._noteCreation(QStylePainter, lambda: Rituals.call(
-        'ritual_ZN13QStylePainterC1Ev',
-    ))
+    self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QStylePainterC1Ev'))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -216,9 +215,9 @@ class QStylePainter(QPainter):
       object.
     """
     #  QStylePainter::QStylePainter(QWidget *w)
-    self._noteCreation(QStylePainter, lambda: Rituals.call(
-        'ritual_ZN13QStylePainterC1EP7QWidget', self._addressOf(w),
-    ))
+    self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QStylePainterC1EP7QWidget',
+        self._addressOf(w)))
 
   @overload(QPaintDevice, QWidget)
   @overload(QPaintDevice, NoneType)
@@ -247,10 +246,9 @@ class QStylePainter(QPainter):
       object.
     """
     #  QStylePainter::QStylePainter(QPaintDevice *pd, QWidget *w)
-    self._noteCreation(QStylePainter, lambda: Rituals.call(
-        'ritual_ZN13QStylePainterC1EP12QPaintDeviceP7QWidget',
-        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w),
-    ))
+    self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QStylePainterC1EP12QPaintDeviceP7QWidget',
+        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

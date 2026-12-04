@@ -450,10 +450,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCanvasGridPattern &lhs, const
     #      QCanvasGridPattern &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QCanvasGridPatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK18QCanvasGridPatternS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -481,10 +480,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCanvasGridPattern &lhs, const
     #      QCanvasGridPattern &rhs)
-    return Rituals.call(
-        'ritual_ZneRK18QCanvasGridPatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK18QCanvasGridPatternS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -518,10 +516,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK18QCanvasGridPattern',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK18QCanvasGridPattern',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -546,10 +543,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCanvasGridPattern &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK18QCanvasGridPattern',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK18QCanvasGridPattern',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -577,9 +573,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasgridpattern.html#QCanvasGridPattern
     """
     #  QCanvasGridPattern::QCanvasGridPattern()
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
-        'ritual_ZN18QCanvasGridPatternC1Ev',
-    ))
+    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Ev'))
 
   @overload(QPointF, QSizeF)
   def __init__(self, startPosition: QPointF, cellSize: QSizeF) -> None:
@@ -604,10 +599,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasGridPattern::QCanvasGridPattern(QPointF startPosition, QSizeF
     #      cellSize)
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
-        'ritual_ZN18QCanvasGridPatternC1E7QPointF6QSizeF',
-        self._valueOf(startPosition, 'QPointF'), self._valueOf(cellSize),
-    ))
+    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1E7QPointF6QSizeF',
+        self._valueOf(startPosition, 'QPointF'), self._valueOf(cellSize)))
 
   @overload(float, float, float, float)
   def __init__(
@@ -642,10 +636,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasGridPattern::QCanvasGridPattern(qreal startX, qreal startY,
     #      qreal cellWidth, qreal cellHeight)
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
-        'ritual_ZN18QCanvasGridPatternC1Edddd',
-        startX, startY, cellWidth, cellHeight,
-    ))
+    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Edddd', startX,
+        startY, cellWidth, cellHeight))
 
   @overload(THIS)
   def __init__(self, p: QCanvasGridPattern) -> None:
@@ -665,9 +658,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasGridPattern::QCanvasGridPattern(const QCanvasGridPattern &a0)
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
-        'ritual_ZN18QCanvasGridPatternC1ERKS_', self._valueOf(p),
-    ))
+    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1ERKS_',
+        self._valueOf(p)))
 
   @overload(QCanvasGridPatternPrivate)
   @overload(NoneType)
@@ -688,10 +681,10 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCanvasGridPattern::QCanvasGridPattern(QCanvasGridPatternPrivate *p)
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
+    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN18QCanvasGridPatternC1EP25QCanvasGridPatternPrivate',
-        self._addressOf(p),
-    ))
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

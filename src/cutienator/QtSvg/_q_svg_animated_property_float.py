@@ -209,9 +209,8 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
     """
     #  QSvgAnimatedPropertyFloat::QSvgAnimatedPropertyFloat(const QString
     #      &name)
-    self._noteCreation(QSvgAnimatedPropertyFloat, lambda: Rituals.call(
-        'ritual_ZN25QSvgAnimatedPropertyFloatC1ERK7QString', name,
-    ))
+    self._noteCreation(QSvgAnimatedPropertyFloat, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN25QSvgAnimatedPropertyFloatC1ERK7QString', name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,11 +123,10 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSvgCssHandler::parseDecltoString(const QCss::Declaration
     #      &decl)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN14QSvgCssHandler17parseDecltoStringERKN4QCss11Declaration'
-        'E',
-        CuteMixin._valueOf(decl),
-    )
+        'E', CuteMixin._valueOf(decl))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +220,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsvgcsshandler.html#QSvgCssHandler
     """
     #  QSvgCssHandler::QSvgCssHandler()
-    self._noteCreation(QSvgCssHandler, lambda: Rituals.call(
-        'ritual_ZN14QSvgCssHandlerC1Ev',
-    ))
+    self._noteCreation(QSvgCssHandler, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgCssHandler) -> None:
@@ -241,9 +239,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSvgCssHandler::QSvgCssHandler(const QSvgCssHandler &other)
-    self._noteCreation(QSvgCssHandler, lambda: Rituals.call(
-        'ritual_ZN14QSvgCssHandlerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgCssHandler, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

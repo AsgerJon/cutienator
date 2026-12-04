@@ -201,9 +201,8 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-statesetnode.html#StateSetNode
     """
     #  Qt3DRender::Render::StateSetNode::StateSetNode()
-    self._noteCreation(StateSetNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12StateSetNodeC1Ev',
-    ))
+    self._noteCreation(StateSetNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12StateSetNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,10 +157,9 @@ class QState(QAbstractState):
       The text Qt gave back.
     """
     #  QString QState::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN6QState2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,9 +378,8 @@ class QState(QAbstractState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QState::QState(QState *parent)
-    self._noteCreation(QState, lambda: Rituals.call(
-        'ritual_ZN6QStateC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QState, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN6QStateC1EPS_', self._addressOf(parent)))
 
   @overload(ChildMode)
   @overload(ChildMode, THIS)
@@ -408,10 +406,9 @@ class QState(QAbstractState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QState::QState(ChildMode childMode, QState *parent)
-    self._noteCreation(QState, lambda: Rituals.call(
-        'ritual_ZN6QStateC1ENS_9ChildModeEPS_',
-        childMode.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QState, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN6QStateC1ENS_9ChildModeEPS_',
+        childMode.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -203,9 +203,8 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxdgdbusimagestruct.html#QXdgDBusImageStruct
     """
     #  QXdgDBusImageStruct::QXdgDBusImageStruct()
-    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.call(
-        'ritual_ZN19QXdgDBusImageStructC1Ev',
-    ))
+    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Ev'))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -227,9 +226,8 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QXdgDBusImageStruct::QXdgDBusImageStruct(int w, int h)
-    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.call(
-        'ritual_ZN19QXdgDBusImageStructC1Eii', w, h,
-    ))
+    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Eii', w, h))
 
   @overload(THIS)
   def __init__(self, other: QXdgDBusImageStruct) -> None:
@@ -250,9 +248,9 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QXdgDBusImageStruct::QXdgDBusImageStruct(const QXdgDBusImageStruct
     #      &other)
-    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.call(
-        'ritual_ZN19QXdgDBusImageStructC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

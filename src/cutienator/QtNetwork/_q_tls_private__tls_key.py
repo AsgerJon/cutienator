@@ -515,9 +515,8 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#TlsKey
     """
     #  QTlsPrivate::TlsKey::TlsKey()
-    self._noteCreation(TlsKey, lambda: Rituals.call(
-        'ritual_ZN11QTlsPrivate6TlsKeyC1Ev',
-    ))
+    self._noteCreation(TlsKey, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsPrivate6TlsKeyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

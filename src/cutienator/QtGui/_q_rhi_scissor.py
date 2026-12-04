@@ -151,10 +151,9 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QRhiScissor &a, const QRhiScissor &b)
-    return Rituals.call(
-        'ritual_ZeqRK11QRhiScissorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK11QRhiScissorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -180,10 +179,9 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QRhiScissor &a, const QRhiScissor &b)
-    return Rituals.call(
-        'ritual_ZneRK11QRhiScissorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK11QRhiScissorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -207,9 +205,8 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhiscissor.html#QRhiScissor
     """
     #  QRhiScissor::QRhiScissor()
-    self._noteCreation(QRhiScissor, lambda: Rituals.call(
-        'ritual_ZN11QRhiScissorC1Ev',
-    ))
+    self._noteCreation(QRhiScissor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRhiScissorC1Ev'))
 
   @overload(int, int, int, int)
   def __init__(self, x: int, y: int, w: int, h: int) -> None:
@@ -235,9 +232,8 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QRhiScissor::QRhiScissor(int x, int y, int w, int h)
-    self._noteCreation(QRhiScissor, lambda: Rituals.call(
-        'ritual_ZN11QRhiScissorC1Eiiii', x, y, w, h,
-    ))
+    self._noteCreation(QRhiScissor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRhiScissorC1Eiiii', x, y, w, h))
 
   @overload(THIS)
   def __init__(self, other: QRhiScissor) -> None:
@@ -255,9 +251,8 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRhiScissor::QRhiScissor(const QRhiScissor &other)
-    self._noteCreation(QRhiScissor, lambda: Rituals.call(
-        'ritual_ZN11QRhiScissorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiScissor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRhiScissorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

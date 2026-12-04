@@ -174,10 +174,9 @@ class QWaylandSurface(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandSurface::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QWaylandSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandSurface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -205,9 +204,9 @@ class QWaylandSurface(QWaylandObject):
     """
     #  QWaylandSurface *QWaylandSurface::fromResource(::wl_resource
     #      *resource)
-    address = Rituals.call(
-        'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource', resource,
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource', resource)
     return QWaylandSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -703,9 +702,8 @@ class QWaylandSurface(QWaylandObject):
     https://doc.qt.io/qt-6/qwaylandsurface.html#QWaylandSurface
     """
     #  QWaylandSurface::QWaylandSurface()
-    self._noteCreation(QWaylandSurface, lambda: Rituals.call(
-        'ritual_ZN15QWaylandSurfaceC1Ev',
-    ))
+    self._noteCreation(QWaylandSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandSurfaceC1Ev'))
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
   @overload(QWaylandCompositor, NoneType, int, int)
@@ -746,11 +744,11 @@ class QWaylandSurface(QWaylandObject):
     """
     #  QWaylandSurface::QWaylandSurface(QWaylandCompositor *compositor,
     #      QWaylandClient *client, uint id, int version)
-    self._noteCreation(QWaylandSurface, lambda: Rituals.call(
+    self._noteCreation(QWaylandSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN15QWaylandSurfaceC1EP18QWaylandCompositorP14QWaylandClien'
-        'tji',
-        self._addressOf(compositor), self._addressOf(client), id, version,
-    ))
+        'tji', self._addressOf(compositor), self._addressOf(client), id,
+        version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

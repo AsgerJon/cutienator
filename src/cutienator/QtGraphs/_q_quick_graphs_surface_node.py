@@ -148,10 +148,9 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     """
     #  QString QQuickGraphsSurfaceNode::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickGraphsSurfaceNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN23QQuickGraphsSurfaceNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QSurface3DSeries)
@@ -184,11 +183,10 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     #  void QQuickGraphsSurfaceNode::appendSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries
     #      *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsSurfaceNode16appendSeriesFuncEP16QQmlListPr'
-        'opertyI16QSurface3DSeriesEPS1_',
-        list, CuteMixin._addressOf(series),
-    )
+        'opertyI16QSurface3DSeriesEPS1_', list, CuteMixin._addressOf(series))
 
   @staticmethod
   @overload(int)
@@ -211,11 +209,10 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     """
     #  qsizetype QQuickGraphsSurfaceNode::countSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsSurfaceNode15countSeriesFuncEP16QQmlListPro'
-        'pertyI16QSurface3DSeriesE',
-        list,
-    )
+        'pertyI16QSurface3DSeriesE', list)
 
   @staticmethod
   @overload(int, int)
@@ -252,11 +249,10 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     """
     #  QSurface3DSeries *QQuickGraphsSurfaceNode::atSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsSurfaceNode12atSeriesFuncEP16QQmlListProper'
-        'tyI16QSurface3DSeriesEx',
-        list, index,
-    )
+        'tyI16QSurface3DSeriesEx', list, index)
     from . import QSurface3DSeries
     return QSurface3DSeries._cuteAt(address)
 
@@ -281,11 +277,10 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     """
     #  void QQuickGraphsSurfaceNode::clearSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsSurfaceNode15clearSeriesFuncEP16QQmlListPro'
-        'pertyI16QSurface3DSeriesE',
-        list,
-    )
+        'pertyI16QSurface3DSeriesE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,10 +611,9 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsSurfaceNode::QQuickGraphsSurfaceNode(QQuick3DNode *parent)
-    self._noteCreation(QQuickGraphsSurfaceNode, lambda: Rituals.call(
-        'ritual_ZN23QQuickGraphsSurfaceNodeC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsSurfaceNode, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN23QQuickGraphsSurfaceNodeC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

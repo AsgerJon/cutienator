@@ -162,10 +162,10 @@ class QWidgetWindow(QWindow):
       Passed on as it is.
     """
     #  void QWidgetWindow::focusNextPrevChild(QWidget *widget, bool next)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QWidgetWindow18focusNextPrevChildEP7QWidgetb',
-        CuteMixin._addressOf(widget), next,
-    )
+        CuteMixin._addressOf(widget), next)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,10 +123,9 @@ class QQmlDebugServer(QQmlDebugConnector):
       The text Qt gave back.
     """
     #  QString QQmlDebugServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQmlDebugServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlDebugServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,9 +230,8 @@ class QQmlDebugServer(QQmlDebugConnector):
     https://doc.qt.io/qt-6/qqmldebugserver.html#QQmlDebugServer
     """
     #  QQmlDebugServer::QQmlDebugServer()
-    self._noteCreation(QQmlDebugServer, lambda: Rituals.call(
-        'ritual_ZN15QQmlDebugServerC1Ev',
-    ))
+    self._noteCreation(QQmlDebugServer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlDebugServerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

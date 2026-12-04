@@ -226,9 +226,8 @@ class QSGOpacityNode(QSGNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgopacitynode.html#QSGOpacityNode
     """
     #  QSGOpacityNode::QSGOpacityNode()
-    self._noteCreation(QSGOpacityNode, lambda: Rituals.call(
-        'ritual_ZN14QSGOpacityNodeC1Ev',
-    ))
+    self._noteCreation(QSGOpacityNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGOpacityNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

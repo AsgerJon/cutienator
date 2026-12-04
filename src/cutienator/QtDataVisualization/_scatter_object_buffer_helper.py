@@ -215,9 +215,8 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
     https://doc.qt.io/qt-6/scatterobjectbufferhelper.html
     """
     #  ScatterObjectBufferHelper::ScatterObjectBufferHelper()
-    self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.call(
-        'ritual_ZN25ScatterObjectBufferHelperC1Ev',
-    ))
+    self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN25ScatterObjectBufferHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ScatterObjectBufferHelper) -> None:
@@ -238,9 +237,9 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
     """
     #  ScatterObjectBufferHelper::ScatterObjectBufferHelper(const
     #      ScatterObjectBufferHelper &other)
-    self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.call(
-        'ritual_ZN25ScatterObjectBufferHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN25ScatterObjectBufferHelperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

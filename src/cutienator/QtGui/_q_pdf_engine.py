@@ -455,9 +455,8 @@ class QPdfEngine(QPaintEngine):
     Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#QPdfEngine
     """
     #  QPdfEngine::QPdfEngine()
-    self._noteCreation(QPdfEngine, lambda: Rituals.call(
-        'ritual_ZN10QPdfEngineC1Ev',
-    ))
+    self._noteCreation(QPdfEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QPdfEngineC1Ev'))
 
   @overload(QPdfEnginePrivate)
   def __init__(self, d: QPdfEnginePrivate) -> None:
@@ -475,9 +474,9 @@ class QPdfEngine(QPaintEngine):
       change: the change is seen in the object.
     """
     #  QPdfEngine::QPdfEngine(QPdfEnginePrivate &d)
-    self._noteCreation(QPdfEngine, lambda: Rituals.call(
-        'ritual_ZN10QPdfEngineC1ER17QPdfEnginePrivate', self._addressOf(d),
-    ))
+    self._noteCreation(QPdfEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QPdfEngineC1ER17QPdfEnginePrivate',
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

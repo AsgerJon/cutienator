@@ -140,10 +140,10 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
     """
     #  QString QQuick3DShaderUtilsRenderPassColorAttachment::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachment2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,9 +311,10 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
     #  QQuick3DShaderUtilsRenderPassColorAttachment::
     #      QQuick3DShaderUtilsRenderPassColorAttachment()
     self._noteCreation(
-        QQuick3DShaderUtilsRenderPassColorAttachment, lambda: Rituals.call(
-            'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachmentC1Ev',
-        ))
+        QQuick3DShaderUtilsRenderPassColorAttachment,
+        lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachmentC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

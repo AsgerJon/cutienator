@@ -183,10 +183,9 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     """
     #  QString QQuick3DShaderUtilsBuffer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuick3DShaderUtilsBuffer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsBuffer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(TextureFormat)
@@ -216,11 +215,10 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     #  QSSGRenderTextureFormat::Format
     #      QQuick3DShaderUtilsBuffer::mapTextureFormat(
     #      QQuick3DShaderUtilsBuffer::TextureFormat fmt)
-    return QSSGRenderTextureFormat.Format(Rituals.call(
+    return QSSGRenderTextureFormat.Format(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN25QQuick3DShaderUtilsBuffer16mapTextureFormatENS_13Textur'
-        'eFormatE',
-        fmt.value,
-    ))
+        'eFormatE', fmt.value))
 
   @staticmethod
   @overload(QSSGRenderTextureFormat.Format)
@@ -252,11 +250,10 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     #  QQuick3DShaderUtilsBuffer::TextureFormat
     #      QQuick3DShaderUtilsBuffer::mapRenderTextureFormat(
     #      QSSGRenderTextureFormat::Format fmt)
-    return QQuick3DShaderUtilsBuffer.TextureFormat(Rituals.call(
+    return QQuick3DShaderUtilsBuffer.TextureFormat(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN25QQuick3DShaderUtilsBuffer22mapRenderTextureFormatEN23QS'
-        'SGRenderTextureFormat6FormatE',
-        fmt.value,
-    ))
+        'SGRenderTextureFormat6FormatE', fmt.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,9 +570,8 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     https://doc.qt.io/qt-6/qquick3dshaderutilsbuffer.html
     """
     #  QQuick3DShaderUtilsBuffer::QQuick3DShaderUtilsBuffer()
-    self._noteCreation(QQuick3DShaderUtilsBuffer, lambda: Rituals.call(
-        'ritual_ZN25QQuick3DShaderUtilsBufferC1Ev',
-    ))
+    self._noteCreation(QQuick3DShaderUtilsBuffer, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsBufferC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

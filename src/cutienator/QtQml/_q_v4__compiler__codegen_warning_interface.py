@@ -178,9 +178,8 @@ class CodegenWarningInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compiler-codegenwarninginterface.html
     """
     #  QV4::Compiler::CodegenWarningInterface::CodegenWarningInterface()
-    self._noteCreation(CodegenWarningInterface, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1Ev',
-    ))
+    self._noteCreation(CodegenWarningInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CodegenWarningInterface) -> None:
@@ -202,10 +201,9 @@ class CodegenWarningInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::CodegenWarningInterface::CodegenWarningInterface(const
     #      QV4::Compiler::CodegenWarningInterface &other)
-    self._noteCreation(CodegenWarningInterface, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(CodegenWarningInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

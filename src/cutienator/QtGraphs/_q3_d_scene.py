@@ -145,10 +145,9 @@ class Q3DScene(QObject):
       The text Qt gave back.
     """
     #  QString Q3DScene::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Q3DScene2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN8Q3DScene2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,9 +515,9 @@ class Q3DScene(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DScene::Q3DScene(QObject *parent)
-    self._noteCreation(Q3DScene, lambda: Rituals.call(
-        'ritual_ZN8Q3DSceneC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DScene, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN8Q3DSceneC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -778,13 +778,12 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     #      QSSGProgramGenerator &inProgram, const
     #      QSSGShaderDefaultMaterialKeyProperties &materialProperties,
     #      QSSGShaderMaterialAdapter *materialAdapter)
-    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.call(
+    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGMaterialVertexPipelineC1ER20QSSGProgramGeneratorRK3'
         '8QSSGShaderDefaultMaterialKeyPropertiesP25QSSGShaderMaterialAdapte'
-        'r',
-        self._addressOf(inProgram), self._valueOf(materialProperties),
-        self._addressOf(materialAdapter),
-    ))
+        'r', self._addressOf(inProgram), self._valueOf(materialProperties),
+        self._addressOf(materialAdapter)))
 
   @overload(THIS)
   def __init__(self, other: QSSGMaterialVertexPipeline) -> None:
@@ -805,9 +804,10 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(const
     #      QSSGMaterialVertexPipeline &other)
-    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.call(
-        'ritual_ZN26QSSGMaterialVertexPipelineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGMaterialVertexPipelineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -232,11 +232,10 @@ class QVkSwapChainRenderTarget(QRhiSwapChainRenderTarget):
     """
     #  QVkSwapChainRenderTarget::QVkSwapChainRenderTarget(QRhiImplementation
     #      *rhi, QRhiSwapChain *swapchain)
-    self._noteCreation(QVkSwapChainRenderTarget, lambda: Rituals.call(
+    self._noteCreation(QVkSwapChainRenderTarget, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QVkSwapChainRenderTargetC1EP18QRhiImplementationP13QRhi'
-        'SwapChain',
-        self._addressOf(rhi), self._addressOf(swapchain),
-    ))
+        'SwapChain', self._addressOf(rhi), self._addressOf(swapchain)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

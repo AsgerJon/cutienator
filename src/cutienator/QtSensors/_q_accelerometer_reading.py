@@ -115,10 +115,9 @@ class QAccelerometerReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QAccelerometerReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QAccelerometerReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN21QAccelerometerReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,10 +277,9 @@ class QAccelerometerReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAccelerometerReading::QAccelerometerReading(QObject *parent)
-    self._noteCreation(QAccelerometerReading, lambda: Rituals.call(
-        'ritual_ZN21QAccelerometerReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAccelerometerReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN21QAccelerometerReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

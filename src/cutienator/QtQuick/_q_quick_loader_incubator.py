@@ -193,11 +193,10 @@ class QQuickLoaderIncubator(QQmlIncubator):
     """
     #  QQuickLoaderIncubator::QQuickLoaderIncubator(QQuickLoaderPrivate *l,
     #      IncubationMode mode)
-    self._noteCreation(QQuickLoaderIncubator, lambda: Rituals.call(
+    self._noteCreation(QQuickLoaderIncubator, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN21QQuickLoaderIncubatorC1EP19QQuickLoaderPrivateN13QQmlIn'
-        'cubator14IncubationModeE',
-        self._addressOf(l), mode.value,
-    ))
+        'cubator14IncubationModeE', self._addressOf(l), mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

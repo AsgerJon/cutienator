@@ -118,11 +118,10 @@ class QAccessibleButton(QAccessibleWidgetV2):
     """
     #  QString QAccessibleButton::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN17QAccessibleButton2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QAccessibleButton2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

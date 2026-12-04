@@ -154,11 +154,10 @@ class IRBuilder(QQmlJS.AST.Visitor):
     """
     #  QString QmlIR::IRBuilder::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN5QmlIR9IRBuilder2trEPKcS2_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilder2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'])
@@ -184,10 +183,10 @@ class IRBuilder(QQmlJS.AST.Visitor):
       The text Qt gave back.
     """
     #  QString QmlIR::IRBuilder::asString(QQmlJS::AST::UiQualifiedId *node)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN5QmlIR9IRBuilder8asStringEPN6QQmlJS3AST13UiQualifiedIdE',
-        CuteMixin._addressOf(node),
-    )
+        CuteMixin._addressOf(node))
 
   @staticmethod
   @overload(str)
@@ -212,9 +211,9 @@ class IRBuilder(QQmlJS.AST.Visitor):
       A new cute QTypeRevision around the copy Qt gave back. Python owns it.
     """
     #  QTypeRevision QmlIR::IRBuilder::extractVersion(QStringView string)
-    address = Rituals.call(
-        'ritual_ZN5QmlIR9IRBuilder14extractVersionE11QStringView', string,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilder14extractVersionE11QStringView',
+        string)
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
@@ -241,11 +240,10 @@ class IRBuilder(QQmlJS.AST.Visitor):
     """
     #  bool QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement
     #      *statement)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN5QmlIR9IRBuilder21isStatementNodeScriptEPN6QQmlJS3AST9Sta'
-        'tementE',
-        CuteMixin._addressOf(statement),
-    )
+        'tementE', CuteMixin._addressOf(statement))
 
   @staticmethod
   @overload(WAIT['QmlIR.Property'], WAIT['QQmlJS.AST.Statement'])
@@ -278,11 +276,11 @@ class IRBuilder(QQmlJS.AST.Visitor):
     #  bool QmlIR::IRBuilder::
     #      isRedundantNullInitializerForPropertyDeclaration(Property
     #      *property, QQmlJS::AST::Statement *statement)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN5QmlIR9IRBuilder48isRedundantNullInitializerForPropertyDe'
         'clarationEPNS_8PropertyEPN6QQmlJS3AST9StatementE',
-        CuteMixin._addressOf(property), CuteMixin._addressOf(statement),
-    )
+        CuteMixin._addressOf(property), CuteMixin._addressOf(statement))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -910,9 +908,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#IRBuilder
     """
     #  QmlIR::IRBuilder::IRBuilder()
-    self._noteCreation(IRBuilder, lambda: Rituals.call(
-        'ritual_ZN5QmlIR9IRBuilderC1Ev',
-    ))
+    self._noteCreation(IRBuilder, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: IRBuilder) -> None:
@@ -930,9 +927,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
       Python's own.
     """
     #  QmlIR::IRBuilder::IRBuilder(const QmlIR::IRBuilder &other)
-    self._noteCreation(IRBuilder, lambda: Rituals.call(
-        'ritual_ZN5QmlIR9IRBuilderC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(IRBuilder, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

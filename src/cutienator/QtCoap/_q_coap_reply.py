@@ -127,10 +127,9 @@ class QCoapReply(QIODevice):
       The text Qt gave back.
     """
     #  QString QCoapReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QCoapReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCoap', 'ritual_ZN10QCoapReply2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,10 +363,9 @@ class QCoapReply(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)
-    self._noteCreation(QCoapReply, lambda: Rituals.call(
-        'ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCoapReply, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

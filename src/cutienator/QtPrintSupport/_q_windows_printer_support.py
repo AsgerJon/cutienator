@@ -180,9 +180,8 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
     https://doc.qt.io/qt-6/qwindowsprintersupport.html#QWindowsPrinterSupport
     """
     #  QWindowsPrinterSupport::QWindowsPrinterSupport()
-    self._noteCreation(QWindowsPrinterSupport, lambda: Rituals.call(
-        'ritual_ZN22QWindowsPrinterSupportC1Ev',
-    ))
+    self._noteCreation(QWindowsPrinterSupport, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN22QWindowsPrinterSupportC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

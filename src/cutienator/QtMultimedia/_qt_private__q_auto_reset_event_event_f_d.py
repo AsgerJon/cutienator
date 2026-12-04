@@ -131,10 +131,10 @@ class QAutoResetEventEventFD(QObject):
     """
     #  QString QtPrivate::QAutoResetEventEventFD::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN9QtPrivate22QAutoResetEventEventFD2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,10 +260,10 @@ class QAutoResetEventEventFD(QObject):
     """
     #  QtPrivate::QAutoResetEventEventFD::QAutoResetEventEventFD(QObject
     #      *parent)
-    self._noteCreation(QAutoResetEventEventFD, lambda: Rituals.call(
+    self._noteCreation(QAutoResetEventEventFD, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN9QtPrivate22QAutoResetEventEventFDC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

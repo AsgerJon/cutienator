@@ -485,9 +485,9 @@ class QDockWidgetPrivate(QWidgetPrivate):
       https://doc.qt.io/qt-6/qdockwidgetprivate-dragstate.html#DragState
       """
       #  QDockWidgetPrivate::DragState::DragState()
-      self._noteCreation(QDockWidgetPrivate.DragState, lambda: Rituals.call(
-          'ritual_ZN18QDockWidgetPrivate9DragStateC1Ev',
-      ))
+      self._noteCreation(
+          QDockWidgetPrivate.DragState, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN18QDockWidgetPrivate9DragStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDockWidgetPrivate.DragState) -> None:
@@ -509,10 +509,10 @@ class QDockWidgetPrivate(QWidgetPrivate):
       """
       #  QDockWidgetPrivate::DragState::DragState(const
       #      QDockWidgetPrivate::DragState &other)
-      self._noteCreation(QDockWidgetPrivate.DragState, lambda: Rituals.call(
-          'ritual_ZN18QDockWidgetPrivate9DragStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QDockWidgetPrivate.DragState, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN18QDockWidgetPrivate9DragStateC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,11 +564,10 @@ class QDockWidgetPrivate(QWidgetPrivate):
     """
     #  Qt::DockWidgetArea
     #      QDockWidgetPrivate::toDockWidgetArea(QInternal::DockPosition pos)
-    return Qt.DockWidgetArea(Rituals.call(
+    return Qt.DockWidgetArea(Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN18QDockWidgetPrivate16toDockWidgetAreaEN9QInternal12DockP'
-        'ositionE',
-        pos.value,
-    ))
+        'ositionE', pos.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,9 +914,8 @@ class QDockWidgetPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qdockwidgetprivate.html#QDockWidgetPrivate
     """
     #  QDockWidgetPrivate::QDockWidgetPrivate()
-    self._noteCreation(QDockWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN18QDockWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QDockWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QDockWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

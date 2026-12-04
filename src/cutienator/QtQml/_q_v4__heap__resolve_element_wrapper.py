@@ -105,11 +105,11 @@ class ResolveElementWrapper(QV4.Heap.FunctionObject, QV4.Heap.ResolveElementWrap
     """
     #  void QV4::Heap::ResolveElementWrapper::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap21ResolveElementWrapper11markObjectsEPNS0_4BaseE'
-        'PNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'PNS_9MarkStackE', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

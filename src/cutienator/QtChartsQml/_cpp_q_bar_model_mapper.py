@@ -146,9 +146,8 @@ class CppQBarModelMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqbarmodelmapper.html#CppQBarModelMapper
     """
     #  CppQBarModelMapper::CppQBarModelMapper()
-    self._noteCreation(CppQBarModelMapper, lambda: Rituals.call(
-        'ritual_ZN18CppQBarModelMapperC1Ev',
-    ))
+    self._noteCreation(CppQBarModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQBarModelMapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQBarModelMapper) -> None:
@@ -169,9 +168,9 @@ class CppQBarModelMapper(CuteMixin, metaclass=MetaCute):
     """
     #  CppQBarModelMapper::CppQBarModelMapper(const CppQBarModelMapper
     #      &other)
-    self._noteCreation(CppQBarModelMapper, lambda: Rituals.call(
-        'ritual_ZN18CppQBarModelMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQBarModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQBarModelMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

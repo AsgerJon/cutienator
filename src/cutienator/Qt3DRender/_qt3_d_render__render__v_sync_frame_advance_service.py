@@ -129,10 +129,10 @@ class VSyncFrameAdvanceService(Qt3DCore.QAbstractFrameAdvanceService):
     """
     #  Qt3DRender::Render::VSyncFrameAdvanceService::
     #      VSyncFrameAdvanceService(bool drivenByRenderThread)
-    self._noteCreation(VSyncFrameAdvanceService, lambda: Rituals.call(
+    self._noteCreation(VSyncFrameAdvanceService, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render24VSyncFrameAdvanceServiceC1Eb',
-        drivenByRenderThread,
-    ))
+        drivenByRenderThread))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

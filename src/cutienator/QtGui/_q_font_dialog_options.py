@@ -287,9 +287,9 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
       as no address.
     """
     #  QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate *dd)
-    self._noteCreation(QFontDialogOptions, lambda: Rituals.call(
-        'ritual_ZN18QFontDialogOptionsC1EP25QFontDialogOptionsPrivate', dd,
-    ))
+    self._noteCreation(QFontDialogOptions, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN18QFontDialogOptionsC1EP25QFontDialogOptionsPrivate', dd))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

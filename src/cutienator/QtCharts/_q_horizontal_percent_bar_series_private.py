@@ -147,11 +147,10 @@ class QHorizontalPercentBarSeriesPrivate(QAbstractBarSeriesPrivate):
     #  QHorizontalPercentBarSeriesPrivate::
     #      QHorizontalPercentBarSeriesPrivate(QHorizontalPercentBarSeries *q)
     self._noteCreation(
-        QHorizontalPercentBarSeriesPrivate, lambda: Rituals.call(
+        QHorizontalPercentBarSeriesPrivate, lambda: Rituals.callFrom(
+            'QtCharts',
             'ritual_ZN34QHorizontalPercentBarSeriesPrivateC1EP27QHorizontal'
-            'PercentBarSeries',
-            self._addressOf(q),
-        ))
+            'PercentBarSeries', self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

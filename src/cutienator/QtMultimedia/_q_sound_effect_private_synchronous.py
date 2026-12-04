@@ -249,10 +249,11 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
       """
       #  QSoundEffectPrivateSynchronous::AudioSinkDeleter::AudioSinkDeleter()
       self._noteCreation(
-          QSoundEffectPrivateSynchronous.AudioSinkDeleter, lambda: Rituals.call(
+          QSoundEffectPrivateSynchronous.AudioSinkDeleter,
+          lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
-              '1Ev',
-          ))
+              '1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -280,11 +281,11 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
       #      AudioSinkDeleter(const
       #      QSoundEffectPrivateSynchronous::AudioSinkDeleter &other)
       self._noteCreation(
-          QSoundEffectPrivateSynchronous.AudioSinkDeleter, lambda: Rituals.call(
+          QSoundEffectPrivateSynchronous.AudioSinkDeleter,
+          lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
-              '1ERKS0_',
-              self._valueOf(other),
-          ))
+              '1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1084,11 +1085,12 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     """
     #  QSoundEffectPrivateSynchronous::QSoundEffectPrivateSynchronous(
     #      QSoundEffect *q, const QAudioDevice &audioDevice)
-    self._noteCreation(QSoundEffectPrivateSynchronous, lambda: Rituals.call(
-        'ritual_ZN30QSoundEffectPrivateSynchronousC1EP12QSoundEffectRK12QAu'
-        'dioDevice',
-        self._addressOf(q), self._valueOf(audioDevice),
-    ))
+    self._noteCreation(
+        QSoundEffectPrivateSynchronous, lambda: Rituals.callFrom(
+            'QtMultimedia',
+            'ritual_ZN30QSoundEffectPrivateSynchronousC1EP12QSoundEffectRK12'
+            'QAu' 'dioDevice', self._addressOf(q),
+            self._valueOf(audioDevice)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

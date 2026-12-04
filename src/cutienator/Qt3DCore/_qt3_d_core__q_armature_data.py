@@ -164,9 +164,8 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qarmaturedata.html#QArmatureData
     """
     #  Qt3DCore::QArmatureData::QArmatureData()
-    self._noteCreation(QArmatureData, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QArmatureDataC1Ev',
-    ))
+    self._noteCreation(QArmatureData, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QArmatureDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QArmatureData) -> None:
@@ -187,9 +186,9 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QArmatureData::QArmatureData(const Qt3DCore::QArmatureData
     #      &other)
-    self._noteCreation(QArmatureData, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QArmatureDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QArmatureData, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QArmatureDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

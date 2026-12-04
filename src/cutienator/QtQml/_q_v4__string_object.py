@@ -98,11 +98,10 @@ class StringObject(QV4.Object):
     """
     #  Heap::InternalClass
     #      *QV4::StringObject::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412StringObject20defaultInternalClassEPNS_10EngineBase'
-        'E',
-        CuteMixin._addressOf(e),
-    )
+        'E', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -134,11 +133,10 @@ class StringObject(QV4.Object):
     """
     #  QV4::Object *QV4::StringObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412StringObject16defaultPrototypeEPNS_15ExecutionEngin'
-        'eE',
-        CuteMixin._addressOf(e),
-    )
+        'eE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -168,11 +166,10 @@ class StringObject(QV4.Object):
     """
     #  bool QV4::StringObject::virtualDeleteProperty(Managed *m, PropertyKey
     #      id)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412StringObject21virtualDeletePropertyEPNS_7ManagedENS'
-        '_11PropertyKeyE',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-    )
+        '_11PropertyKeyE', CuteMixin._addressOf(m), CuteMixin._valueOf(id))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -216,12 +213,11 @@ class StringObject(QV4.Object):
     """
     #  PropertyAttributes QV4::StringObject::virtualGetOwnProperty(const
     #      Managed *m, PropertyKey id, Property *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412StringObject21virtualGetOwnPropertyEPKNS_7ManagedEN'
-        'S_11PropertyKeyEPNS_8PropertyE',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p),
-    )
+        'S_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
     return QV4.PropertyAttributes._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

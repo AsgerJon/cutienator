@@ -467,9 +467,9 @@ class QRhiMetal(QRhiImplementation):
         """
         #  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs()
         self._noteCreation(
-            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.call(
-                'ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1Ev',
-            ))
+            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.callFrom(
+                'QtGui',
+                'ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QRhiMetal.TessDrawArgs.IndexedArgs) -> None:
@@ -492,10 +492,10 @@ class QRhiMetal(QRhiImplementation):
         #  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs(const
         #      QRhiMetal::TessDrawArgs::IndexedArgs &other)
         self._noteCreation(
-            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.call(
+            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,9 +761,9 @@ class QRhiMetal(QRhiImplementation):
         """
         #  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs()
         self._noteCreation(
-            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.call(
-                'ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1Ev',
-            ))
+            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.callFrom(
+                'QtGui',
+                'ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -789,10 +789,10 @@ class QRhiMetal(QRhiImplementation):
         #  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs(const
         #      QRhiMetal::TessDrawArgs::NonIndexedArgs &other)
         self._noteCreation(
-            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.call(
+            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,9 +917,8 @@ class QRhiMetal(QRhiImplementation):
       https://doc.qt.io/qt-6/qrhimetal-tessdrawargs.html#TessDrawArgs
       """
       #  QRhiMetal::TessDrawArgs::TessDrawArgs()
-      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.call(
-          'ritual_ZN9QRhiMetal12TessDrawArgsC1Ev',
-      ))
+      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiMetal12TessDrawArgsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiMetal.TessDrawArgs) -> None:
@@ -940,9 +939,9 @@ class QRhiMetal(QRhiImplementation):
       """
       #  QRhiMetal::TessDrawArgs::TessDrawArgs(const QRhiMetal::TessDrawArgs
       #      &other)
-      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.call(
-          'ritual_ZN9QRhiMetal12TessDrawArgsC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiMetal12TessDrawArgsC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

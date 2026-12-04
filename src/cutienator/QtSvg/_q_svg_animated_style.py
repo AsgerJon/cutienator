@@ -245,9 +245,8 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvganimatedstyle.html#QSvgAnimatedStyle
     """
     #  QSvgAnimatedStyle::QSvgAnimatedStyle()
-    self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.call(
-        'ritual_ZN17QSvgAnimatedStyleC1Ev',
-    ))
+    self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgAnimatedStyle) -> None:
@@ -267,9 +266,9 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSvgAnimatedStyle::QSvgAnimatedStyle(const QSvgAnimatedStyle &other)
-    self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.call(
-        'ritual_ZN17QSvgAnimatedStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

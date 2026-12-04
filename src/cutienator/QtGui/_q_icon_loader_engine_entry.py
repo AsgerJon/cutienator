@@ -192,9 +192,8 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qiconloaderengineentry.html#QIconLoaderEngineEntry
     """
     #  QIconLoaderEngineEntry::QIconLoaderEngineEntry()
-    self._noteCreation(QIconLoaderEngineEntry, lambda: Rituals.call(
-        'ritual_ZN22QIconLoaderEngineEntryC1Ev',
-    ))
+    self._noteCreation(QIconLoaderEngineEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QIconLoaderEngineEntryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

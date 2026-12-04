@@ -350,10 +350,9 @@ class Invoke(DocumentModel.Instruction):
       which stays Python's own.
     """
     #  DocumentModel::Invoke::Invoke(const XmlLocation &xmlLocation)
-    self._noteCreation(Invoke, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel6InvokeC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(Invoke, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel6InvokeC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

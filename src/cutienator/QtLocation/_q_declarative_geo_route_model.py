@@ -183,10 +183,9 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
     """
     #  QString QDeclarativeGeoRouteModel::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QDeclarativeGeoRouteModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -889,10 +888,9 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeGeoRouteModel::QDeclarativeGeoRouteModel(QObject *parent)
-    self._noteCreation(QDeclarativeGeoRouteModel, lambda: Rituals.call(
-        'ritual_ZN25QDeclarativeGeoRouteModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDeclarativeGeoRouteModel, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

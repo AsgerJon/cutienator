@@ -113,15 +113,23 @@ NAMED = (
     r"^(?:names|gives) '(?P<type>[^']*)', which has no cute class yet",
     r'^takes or gives a type that cannot be passed yet: (?P<type>.*)\.$',
 )
+MOVED_CATEGORY = 'Values moved in (&&)'
+ITERATOR_CATEGORY = 'C++ iterators'
 TAKES = r'^takes a type Python has no way to hand over yet'
 GIVES = r'^gives a type Python has no way to take yet'
 
 
 def kindOf(text: str) -> str:
   """The gap category of the kind of a C++ type, or of the first of
-  several types that has one."""
+  several types that has one. A value moved in ('&&') and a range of
+  keys and values ('QKeyValueRange') are what they are whatever they
+  hold, as 'QHash<QByteArray, QByteArray> &&' is moved in."""
   if re.search(ENUMS_UNNAMED, text):
     return ENUM_CATEGORY
+  if '&&' in text:
+    return MOVED_CATEGORY
+  if 'QKeyValueRange<' in text:
+    return ITERATOR_CATEGORY
   for name, pattern in KINDS:
     if re.search(pattern, text):
       return name

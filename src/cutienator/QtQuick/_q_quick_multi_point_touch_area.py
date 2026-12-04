@@ -173,10 +173,9 @@ class QQuickMultiPointTouchArea(QQuickItem):
     """
     #  QString QQuickMultiPointTouchArea::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuickMultiPointTouchArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickMultiPointTouchArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuickTouchPoint)
@@ -208,11 +207,11 @@ class QQuickMultiPointTouchArea(QQuickItem):
     """
     #  void QQuickMultiPointTouchArea::touchPoint_append(
     #      QQmlListProperty<QQuickTouchPoint> *list, QQuickTouchPoint *touch)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QQuickMultiPointTouchArea17touchPoint_appendEP16QQmlLis'
-        'tPropertyI16QQuickTouchPointEPS1_',
-        list, CuteMixin._addressOf(touch),
-    )
+        'tPropertyI16QQuickTouchPointEPS1_', list,
+        CuteMixin._addressOf(touch))
 
   @staticmethod
   @overload(int)
@@ -235,11 +234,10 @@ class QQuickMultiPointTouchArea(QQuickItem):
     """
     #  qsizetype QQuickMultiPointTouchArea::touchPoint_count(
     #      QQmlListProperty<QQuickTouchPoint> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QQuickMultiPointTouchArea16touchPoint_countEP16QQmlList'
-        'PropertyI16QQuickTouchPointE',
-        list,
-    )
+        'PropertyI16QQuickTouchPointE', list)
 
   @staticmethod
   @overload(int, int)
@@ -275,11 +273,10 @@ class QQuickMultiPointTouchArea(QQuickItem):
     """
     #  QQuickTouchPoint *QQuickMultiPointTouchArea::touchPoint_at(
     #      QQmlListProperty<QQuickTouchPoint> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QQuickMultiPointTouchArea13touchPoint_atEP16QQmlListPro'
-        'pertyI16QQuickTouchPointEx',
-        list, index,
-    )
+        'pertyI16QQuickTouchPointEx', list, index)
     from . import QQuickTouchPoint
     return QQuickTouchPoint._cuteAt(address)
 
@@ -892,10 +889,9 @@ class QQuickMultiPointTouchArea(QQuickItem):
     """
     #  QQuickMultiPointTouchArea::QQuickMultiPointTouchArea(QQuickItem
     #      *parent)
-    self._noteCreation(QQuickMultiPointTouchArea, lambda: Rituals.call(
-        'ritual_ZN25QQuickMultiPointTouchAreaC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickMultiPointTouchArea, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickMultiPointTouchAreaC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

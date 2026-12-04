@@ -126,10 +126,9 @@ class QGraphicsRotation(QGraphicsTransform):
       The text Qt gave back.
     """
     #  QString QGraphicsRotation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QGraphicsRotation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QGraphicsRotation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,10 +337,9 @@ class QGraphicsRotation(QGraphicsTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsRotation::QGraphicsRotation(QObject *parent)
-    self._noteCreation(QGraphicsRotation, lambda: Rituals.call(
-        'ritual_ZN17QGraphicsRotationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsRotation, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QGraphicsRotationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

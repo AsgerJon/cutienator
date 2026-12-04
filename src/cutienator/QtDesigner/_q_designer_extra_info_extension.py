@@ -290,9 +290,8 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html
     """
     #  QDesignerExtraInfoExtension::QDesignerExtraInfoExtension()
-    self._noteCreation(QDesignerExtraInfoExtension, lambda: Rituals.call(
-        'ritual_ZN27QDesignerExtraInfoExtensionC1Ev',
-    ))
+    self._noteCreation(QDesignerExtraInfoExtension, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN27QDesignerExtraInfoExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

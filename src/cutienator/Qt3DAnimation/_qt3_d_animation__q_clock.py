@@ -117,10 +117,9 @@ class QClock(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DAnimation::QClock::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13Qt3DAnimation6QClock2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation6QClock2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,10 +244,10 @@ class QClock(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QClock::QClock(Qt3DCore::QNode *parent)
-    self._noteCreation(QClock, lambda: Rituals.call(
+    self._noteCreation(QClock, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation6QClockC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QClockPrivate'])
   @overload(WAIT['Qt3DAnimation.QClockPrivate'], Qt3DCore.QNode)
@@ -278,11 +277,10 @@ class QClock(Qt3DCore.QNode):
     """
     #  Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QClock, lambda: Rituals.call(
+    self._noteCreation(QClock, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation6QClockC1ERNS_13QClockPrivateEPN8Qt3DCore5'
-        'QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

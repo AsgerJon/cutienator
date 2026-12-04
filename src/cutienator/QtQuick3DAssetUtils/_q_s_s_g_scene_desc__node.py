@@ -349,11 +349,10 @@ class Node(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Node::Node(QByteArray name, Node::Type type,
     #      Node::RuntimeType rt)
-    self._noteCreation(Node, lambda: Rituals.call(
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc4NodeC1E10QByteArrayNS0_4TypeEN21QSSGRende'
-        'rGraphObject4TypeE',
-        self._valueOf(name), type.value, rt.value,
-    ))
+        'rGraphObject4TypeE', self._valueOf(name), type.value, rt.value))
 
   @overload(Type, QSSGRenderGraphObject.Type)
   def __init__(self, type: Type, rt: QSSGRenderGraphObject.Type) -> None:
@@ -373,11 +372,10 @@ class Node(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSSGSceneDesc::Node::Node(Node::Type type, Node::RuntimeType rt)
-    self._noteCreation(Node, lambda: Rituals.call(
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc4NodeC1ENS0_4TypeEN21QSSGRenderGraphObject'
-        '4TypeE',
-        type.value, rt.value,
-    ))
+        '4TypeE', type.value, rt.value))
 
   @overload(THIS)
   def __init__(self, other: Node) -> None:
@@ -395,9 +393,9 @@ class Node(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGSceneDesc::Node::Node(const QSSGSceneDesc::Node &other)
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc4NodeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4NodeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

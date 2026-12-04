@@ -209,10 +209,9 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const RequiredPropertyKey &a, const
     #      RequiredPropertyKey &b)
-    return Rituals.call(
-        'ritual_ZeqRK19RequiredPropertyKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZeqRK19RequiredPropertyKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -238,9 +237,8 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/requiredpropertykey.html#RequiredPropertyKey
     """
     #  RequiredPropertyKey::RequiredPropertyKey()
-    self._noteCreation(RequiredPropertyKey, lambda: Rituals.call(
-        'ritual_ZN19RequiredPropertyKeyC1Ev',
-    ))
+    self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19RequiredPropertyKeyC1Ev'))
 
   @overload(QObject, QQmlPropertyData)
   @overload(QObject, NoneType)
@@ -272,10 +270,10 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  RequiredPropertyKey::RequiredPropertyKey(const QObject *object, const
     #      QQmlPropertyData *data)
-    self._noteCreation(RequiredPropertyKey, lambda: Rituals.call(
+    self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19RequiredPropertyKeyC1EPK7QObjectPK16QQmlPropertyData',
-        self._addressOf(object, 'QObject'), self._addressOf(data),
-    ))
+        self._addressOf(object, 'QObject'), self._addressOf(data)))
 
   @overload(THIS)
   def __init__(self, other: RequiredPropertyKey) -> None:
@@ -296,9 +294,9 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  RequiredPropertyKey::RequiredPropertyKey(const RequiredPropertyKey
     #      &other)
-    self._noteCreation(RequiredPropertyKey, lambda: Rituals.call(
-        'ritual_ZN19RequiredPropertyKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19RequiredPropertyKeyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

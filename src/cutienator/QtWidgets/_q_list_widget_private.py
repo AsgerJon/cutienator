@@ -205,9 +205,8 @@ class QListWidgetPrivate(QListViewPrivate):
     https://doc.qt.io/qt-6/qlistwidgetprivate.html#QListWidgetPrivate
     """
     #  QListWidgetPrivate::QListWidgetPrivate()
-    self._noteCreation(QListWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN18QListWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QListWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QListWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

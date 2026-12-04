@@ -145,9 +145,8 @@ class QParameterForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qparameterforeign.html#QParameterForeign
     """
     #  QParameterForeign::QParameterForeign()
-    self._noteCreation(QParameterForeign, lambda: Rituals.call(
-        'ritual_ZN17QParameterForeignC1Ev',
-    ))
+    self._noteCreation(QParameterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QParameterForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QParameterForeign) -> None:
@@ -167,9 +166,9 @@ class QParameterForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QParameterForeign::QParameterForeign(const QParameterForeign &other)
-    self._noteCreation(QParameterForeign, lambda: Rituals.call(
-        'ritual_ZN17QParameterForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QParameterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QParameterForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -232,9 +232,8 @@ class QWebEnginePermissionPrivate(QSharedData):
     https://doc.qt.io/qt-6/qwebenginepermissionprivate.html
     """
     #  QWebEnginePermissionPrivate::QWebEnginePermissionPrivate()
-    self._noteCreation(QWebEnginePermissionPrivate, lambda: Rituals.call(
-        'ritual_ZN27QWebEnginePermissionPrivateC1Ev',
-    ))
+    self._noteCreation(QWebEnginePermissionPrivate, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN27QWebEnginePermissionPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEnginePermissionPrivate) -> None:
@@ -255,10 +254,9 @@ class QWebEnginePermissionPrivate(QSharedData):
     """
     #  QWebEnginePermissionPrivate::QWebEnginePermissionPrivate(const
     #      QWebEnginePermissionPrivate &other)
-    self._noteCreation(QWebEnginePermissionPrivate, lambda: Rituals.call(
-        'ritual_ZN27QWebEnginePermissionPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QWebEnginePermissionPrivate, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN27QWebEnginePermissionPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -141,10 +141,9 @@ class ChartDataSet(QObject):
       The text Qt gave back.
     """
     #  QString ChartDataSet::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12ChartDataSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12ChartDataSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,9 +427,9 @@ class ChartDataSet(QObject):
       object.
     """
     #  ChartDataSet::ChartDataSet(QChart *chart)
-    self._noteCreation(ChartDataSet, lambda: Rituals.call(
-        'ritual_ZN12ChartDataSetC1EP6QChart', self._addressOf(chart),
-    ))
+    self._noteCreation(ChartDataSet, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12ChartDataSetC1EP6QChart',
+        self._addressOf(chart)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

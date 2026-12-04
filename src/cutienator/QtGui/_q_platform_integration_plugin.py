@@ -116,10 +116,9 @@ class QPlatformIntegrationPlugin(QObject):
     """
     #  QString QPlatformIntegrationPlugin::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QPlatformIntegrationPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QPlatformIntegrationPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,10 +219,9 @@ class QPlatformIntegrationPlugin(QObject):
     """
     #  QPlatformIntegrationPlugin::QPlatformIntegrationPlugin(QObject
     #      *parent)
-    self._noteCreation(QPlatformIntegrationPlugin, lambda: Rituals.call(
-        'ritual_ZN26QPlatformIntegrationPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlatformIntegrationPlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QPlatformIntegrationPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

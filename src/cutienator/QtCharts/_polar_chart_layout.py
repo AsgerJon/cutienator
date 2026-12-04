@@ -241,10 +241,9 @@ class PolarChartLayout(AbstractChartLayout):
       object.
     """
     #  PolarChartLayout::PolarChartLayout(ChartPresenter *presenter)
-    self._noteCreation(PolarChartLayout, lambda: Rituals.call(
-        'ritual_ZN16PolarChartLayoutC1EP14ChartPresenter',
-        self._addressOf(presenter),
-    ))
+    self._noteCreation(PolarChartLayout, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16PolarChartLayoutC1EP14ChartPresenter',
+        self._addressOf(presenter)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

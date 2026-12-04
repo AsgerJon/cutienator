@@ -135,10 +135,9 @@ class QQuickTimeline(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickTimeline::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickTimeline2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN14QQuickTimeline2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,10 +351,9 @@ class QQuickTimeline(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTimeline::QQuickTimeline(QObject *parent)
-    self._noteCreation(QQuickTimeline, lambda: Rituals.call(
-        'ritual_ZN14QQuickTimelineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTimeline, lambda: Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN14QQuickTimelineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

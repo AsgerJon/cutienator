@@ -145,9 +145,8 @@ class QQuickIconForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickiconforeign.html#QQuickIconForeign
     """
     #  QQuickIconForeign::QQuickIconForeign()
-    self._noteCreation(QQuickIconForeign, lambda: Rituals.call(
-        'ritual_ZN17QQuickIconForeignC1Ev',
-    ))
+    self._noteCreation(QQuickIconForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN17QQuickIconForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickIconForeign) -> None:
@@ -167,9 +166,9 @@ class QQuickIconForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickIconForeign::QQuickIconForeign(const QQuickIconForeign &other)
-    self._noteCreation(QQuickIconForeign, lambda: Rituals.call(
-        'ritual_ZN17QQuickIconForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickIconForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN17QQuickIconForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

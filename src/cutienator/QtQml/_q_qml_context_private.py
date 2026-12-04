@@ -118,10 +118,9 @@ class QQmlContextPrivate(QObjectPrivate):
       no object.
     """
     #  QQmlContextPrivate *QQmlContextPrivate::get(QQmlContext *context)
-    address = Rituals.call(
-        'ritual_ZN18QQmlContextPrivate3getEP11QQmlContext',
-        CuteMixin._addressOf(context),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlContextPrivate3getEP11QQmlContext',
+        CuteMixin._addressOf(context))
     return QQmlContextPrivate._cuteAt(address)
 
   @staticmethod
@@ -148,10 +147,9 @@ class QQmlContextPrivate(QObjectPrivate):
       no object.
     """
     #  QQmlContext *QQmlContextPrivate::get(QQmlContextPrivate *context)
-    address = Rituals.call(
-        'ritual_ZN18QQmlContextPrivate3getEPS_',
-        CuteMixin._addressOf(context),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlContextPrivate3getEPS_',
+        CuteMixin._addressOf(context))
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
@@ -176,11 +174,10 @@ class QQmlContextPrivate(QObjectPrivate):
     """
     #  qsizetype QQmlContextPrivate::context_count(QQmlListProperty<QObject>
     #      *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlContextPrivate13context_countEP16QQmlListPropertyI7'
-        'QObjectE',
-        prop,
-    )
+        'QObjectE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -213,11 +210,10 @@ class QQmlContextPrivate(QObjectPrivate):
     """
     #  QObject *QQmlContextPrivate::context_at(QQmlListProperty<QObject> *a0,
     #      qsizetype a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlContextPrivate10context_atEP16QQmlListPropertyI7QOb'
-        'jectEx',
-        prop, index,
-    )
+        'jectEx', prop, index)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -468,10 +464,9 @@ class QQmlContextPrivate(QObjectPrivate):
       object.
     """
     #  QQmlContextPrivate::QQmlContextPrivate(QQmlContextData *data)
-    self._noteCreation(QQmlContextPrivate, lambda: Rituals.call(
-        'ritual_ZN18QQmlContextPrivateC1EP15QQmlContextData',
-        self._addressOf(data),
-    ))
+    self._noteCreation(QQmlContextPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlContextPrivateC1EP15QQmlContextData',
+        self._addressOf(data)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

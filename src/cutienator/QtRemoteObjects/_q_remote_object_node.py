@@ -178,10 +178,9 @@ class QRemoteObjectNode(QObject):
       The text Qt gave back.
     """
     #  QString QRemoteObjectNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QRemoteObjectNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN17QRemoteObjectNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,10 +501,9 @@ class QRemoteObjectNode(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRemoteObjectNode::QRemoteObjectNode(QObject *parent)
-    self._noteCreation(QRemoteObjectNode, lambda: Rituals.call(
-        'ritual_ZN17QRemoteObjectNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN17QRemoteObjectNodeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QUrl)
   @overload(QUrl, QObject)
@@ -535,10 +533,9 @@ class QRemoteObjectNode(QObject):
     """
     #  QRemoteObjectNode::QRemoteObjectNode(const QUrl &registryAddress,
     #      QObject *parent)
-    self._noteCreation(QRemoteObjectNode, lambda: Rituals.call(
-        'ritual_ZN17QRemoteObjectNodeC1ERK4QUrlP7QObject',
-        self._valueOf(registryAddress), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN17QRemoteObjectNodeC1ERK4QUrlP7QObject',
+        self._valueOf(registryAddress), self._addressOf(parent, 'QObject')))
 
   @overload(QRemoteObjectNodePrivate, QObject)
   @overload(QRemoteObjectNodePrivate, NoneType)
@@ -568,11 +565,10 @@ class QRemoteObjectNode(QObject):
     """
     #  QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
     #      QObject *parent)
-    self._noteCreation(QRemoteObjectNode, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN17QRemoteObjectNodeC1ER24QRemoteObjectNodePrivateP7QObjec'
-        't',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(a0), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

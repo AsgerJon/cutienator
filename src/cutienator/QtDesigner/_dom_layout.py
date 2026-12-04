@@ -1000,9 +1000,8 @@ class DomLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domlayout.html#DomLayout
     """
     #  DomLayout::DomLayout()
-    self._noteCreation(DomLayout, lambda: Rituals.call(
-        'ritual_ZN9DomLayoutC1Ev',
-    ))
+    self._noteCreation(DomLayout, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomLayoutC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

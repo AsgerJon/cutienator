@@ -245,9 +245,10 @@ class QEventDispatcherGlibPrivate(QAbstractEventDispatcherPrivate):
     """
     #  QEventDispatcherGlibPrivate::QEventDispatcherGlibPrivate(GMainContext
     #      *context)
-    self._noteCreation(QEventDispatcherGlibPrivate, lambda: Rituals.call(
-        'ritual_ZN27QEventDispatcherGlibPrivateC1EP13_GMainContext', context,
-    ))
+    self._noteCreation(QEventDispatcherGlibPrivate, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN27QEventDispatcherGlibPrivateC1EP13_GMainContext',
+        context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

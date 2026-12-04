@@ -197,9 +197,8 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qalphatestdata.html#QAlphaTestData
     """
     #  Qt3DRender::QAlphaTestData::QAlphaTestData()
-    self._noteCreation(QAlphaTestData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender14QAlphaTestDataC1Ev',
-    ))
+    self._noteCreation(QAlphaTestData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QAlphaTestDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAlphaTestData) -> None:
@@ -220,10 +219,9 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QAlphaTestData::QAlphaTestData(const
     #      Qt3DRender::QAlphaTestData &other)
-    self._noteCreation(QAlphaTestData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender14QAlphaTestDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAlphaTestData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QAlphaTestDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

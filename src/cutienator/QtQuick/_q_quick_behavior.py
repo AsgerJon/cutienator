@@ -138,10 +138,9 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
       The text Qt gave back.
     """
     #  QString QQuickBehavior::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickBehavior2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickBehavior2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,10 +346,9 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickBehavior::QQuickBehavior(QObject *parent)
-    self._noteCreation(QQuickBehavior, lambda: Rituals.call(
-        'ritual_ZN14QQuickBehaviorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickBehavior, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickBehaviorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

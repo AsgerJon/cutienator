@@ -111,11 +111,11 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     """
     #  void QQuickImagePreviewProvider::registerPreview(QUuid
     #      captureInstance, QString id, QImage a2)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN26QQuickImagePreviewProvider15registerPreviewE5QUuid7QStr'
-        'ing6QImage',
-        CuteMixin._valueOf(captureInstance), id, CuteMixin._valueOf(preview),
-    )
+        'ing6QImage', CuteMixin._valueOf(captureInstance), id,
+        CuteMixin._valueOf(preview))
 
   @staticmethod
   @overload(QUuid)
@@ -135,10 +135,10 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     """
     #  void QQuickImagePreviewProvider::cleanupInstance(QUuid
     #      captureInstance)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN26QQuickImagePreviewProvider15cleanupInstanceE5QUuid',
-        CuteMixin._valueOf(captureInstance),
-    )
+        CuteMixin._valueOf(captureInstance))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,9 +192,8 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     https://doc.qt.io/qt-6/qquickimagepreviewprovider.html
     """
     #  QQuickImagePreviewProvider::QQuickImagePreviewProvider()
-    self._noteCreation(QQuickImagePreviewProvider, lambda: Rituals.call(
-        'ritual_ZN26QQuickImagePreviewProviderC1Ev',
-    ))
+    self._noteCreation(QQuickImagePreviewProvider, lambda: Rituals.callFrom(
+        'QtMultimediaQuick', 'ritual_ZN26QQuickImagePreviewProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

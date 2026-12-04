@@ -228,9 +228,8 @@ class Median(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtconcurrent-median.html#Median
     """
     #  QtConcurrent::Median::Median()
-    self._noteCreation(Median, lambda: Rituals.call(
-        'ritual_ZN12QtConcurrent6MedianC1Ev',
-    ))
+    self._noteCreation(Median, lambda: Rituals.callFrom(
+        'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Median) -> None:
@@ -248,9 +247,9 @@ class Median(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtConcurrent::Median::Median(const QtConcurrent::Median &other)
-    self._noteCreation(Median, lambda: Rituals.call(
-        'ritual_ZN12QtConcurrent6MedianC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Median, lambda: Rituals.callFrom(
+        'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

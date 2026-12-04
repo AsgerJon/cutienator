@@ -132,10 +132,10 @@ class QDiffuseMapMaterial(Qt3DRender.QMaterial):
     """
     #  QString Qt3DExtras::QDiffuseMapMaterial::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QDiffuseMapMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,10 +430,10 @@ class QDiffuseMapMaterial(Qt3DRender.QMaterial):
     """
     #  Qt3DExtras::QDiffuseMapMaterial::QDiffuseMapMaterial(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QDiffuseMapMaterial, lambda: Rituals.call(
+    self._noteCreation(QDiffuseMapMaterial, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QDiffuseMapMaterialC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

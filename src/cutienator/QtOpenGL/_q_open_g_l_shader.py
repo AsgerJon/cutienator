@@ -146,10 +146,9 @@ class QOpenGLShader(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLShader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QOpenGLShader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN13QOpenGLShader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(ShaderType)
@@ -178,11 +177,10 @@ class QOpenGLShader(QObject):
     """
     #  bool QOpenGLShader::hasOpenGLShaders(ShaderType type, QOpenGLContext
     #      *context)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN13QOpenGLShader16hasOpenGLShadersE6QFlagsINS_13ShaderType'
-        'BitEEP14QOpenGLContext',
-        type.value, CuteMixin._addressOf(context),
-    )
+        'BitEEP14QOpenGLContext', type.value, CuteMixin._addressOf(context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,10 +335,10 @@ class QOpenGLShader(QObject):
     """
     #  QOpenGLShader::QOpenGLShader(QOpenGLShader::ShaderType type, QObject
     #      *parent)
-    self._noteCreation(QOpenGLShader, lambda: Rituals.call(
+    self._noteCreation(QOpenGLShader, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN13QOpenGLShaderC1E6QFlagsINS_13ShaderTypeBitEEP7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
-    ))
+        type.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

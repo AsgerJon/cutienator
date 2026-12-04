@@ -186,10 +186,9 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickPointerHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickPointerHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickPointerHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,10 +817,9 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPointerHandler::QQuickPointerHandler(QQuickItem *parent)
-    self._noteCreation(QQuickPointerHandler, lambda: Rituals.call(
-        'ritual_ZN20QQuickPointerHandlerC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickPointerHandler, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickPointerHandlerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickPointerHandlerPrivate, QQuickItem)
   @overload(QQuickPointerHandlerPrivate, NoneType)
@@ -851,11 +849,10 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     """
     #  QQuickPointerHandler::QQuickPointerHandler(QQuickPointerHandlerPrivate
     #      &dd, QQuickItem *parent)
-    self._noteCreation(QQuickPointerHandler, lambda: Rituals.call(
+    self._noteCreation(QQuickPointerHandler, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickPointerHandlerC1ER27QQuickPointerHandlerPrivateP1'
-        '0QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '0QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

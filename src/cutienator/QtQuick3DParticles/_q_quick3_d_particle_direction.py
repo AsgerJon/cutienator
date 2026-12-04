@@ -144,10 +144,10 @@ class QQuick3DParticleDirection(QObject):
     """
     #  QString QQuick3DParticleDirection::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,10 +291,10 @@ class QQuick3DParticleDirection(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleDirection::QQuick3DParticleDirection(QObject *parent)
-    self._noteCreation(QQuick3DParticleDirection, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleDirection, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

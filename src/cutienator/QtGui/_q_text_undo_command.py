@@ -346,9 +346,8 @@ class QTextUndoCommand(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextundocommand.html#QTextUndoCommand
     """
     #  QTextUndoCommand::QTextUndoCommand()
-    self._noteCreation(QTextUndoCommand, lambda: Rituals.call(
-        'ritual_ZN16QTextUndoCommandC1Ev',
-    ))
+    self._noteCreation(QTextUndoCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextUndoCommandC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextUndoCommand) -> None:
@@ -367,9 +366,8 @@ class QTextUndoCommand(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextUndoCommand::QTextUndoCommand(const QTextUndoCommand &other)
-    self._noteCreation(QTextUndoCommand, lambda: Rituals.call(
-        'ritual_ZN16QTextUndoCommandC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextUndoCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextUndoCommandC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

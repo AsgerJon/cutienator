@@ -135,9 +135,9 @@ class UntilIterator(QtTaskTree.Iterator):
     """
     #  QtTaskTree::UntilIterator::UntilIterator(const
     #      QtTaskTree::UntilIterator &other)
-    self._noteCreation(UntilIterator, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(UntilIterator, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -364,9 +364,8 @@ class QSGRenderNode(QSGNode):
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#RenderState
       """
       #  QSGRenderNode::RenderState::RenderState()
-      self._noteCreation(QSGRenderNode.RenderState, lambda: Rituals.call(
-          'ritual_ZN13QSGRenderNode11RenderStateC1Ev',
-      ))
+      self._noteCreation(QSGRenderNode.RenderState, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN13QSGRenderNode11RenderStateC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -700,9 +699,8 @@ class QSGRenderNode(QSGNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#QSGRenderNode
     """
     #  QSGRenderNode::QSGRenderNode()
-    self._noteCreation(QSGRenderNode, lambda: Rituals.call(
-        'ritual_ZN13QSGRenderNodeC1Ev',
-    ))
+    self._noteCreation(QSGRenderNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGRenderNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

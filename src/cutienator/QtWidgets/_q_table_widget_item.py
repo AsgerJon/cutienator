@@ -992,9 +992,8 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTableWidgetItem::QTableWidgetItem(int type)
-    self._noteCreation(QTableWidgetItem, lambda: Rituals.call(
-        'ritual_ZN16QTableWidgetItemC1Ei', type,
-    ))
+    self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1Ei', type))
 
   @overload(str)
   @overload(str, int)
@@ -1016,9 +1015,9 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTableWidgetItem::QTableWidgetItem(const QString &text, int type)
-    self._noteCreation(QTableWidgetItem, lambda: Rituals.call(
-        'ritual_ZN16QTableWidgetItemC1ERK7QStringi', text, type,
-    ))
+    self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK7QStringi', text,
+        type))
 
   @overload(QIcon, str)
   @overload(QIcon, str, int)
@@ -1045,10 +1044,9 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetItem::QTableWidgetItem(const QIcon &icon, const QString
     #      &text, int type)
-    self._noteCreation(QTableWidgetItem, lambda: Rituals.call(
-        'ritual_ZN16QTableWidgetItemC1ERK5QIconRK7QStringi',
-        self._valueOf(icon), text, type,
-    ))
+    self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK5QIconRK7QStringi',
+        self._valueOf(icon), text, type))
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetItem) -> None:
@@ -1067,9 +1065,9 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTableWidgetItem::QTableWidgetItem(const QTableWidgetItem &other)
-    self._noteCreation(QTableWidgetItem, lambda: Rituals.call(
-        'ritual_ZN16QTableWidgetItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

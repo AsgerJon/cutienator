@@ -172,9 +172,8 @@ class evt_cmd_complete(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/evt_cmd_complete.html#evt_cmd_complete
     """
     #  evt_cmd_complete::evt_cmd_complete()
-    self._noteCreation(evt_cmd_complete, lambda: Rituals.call(
-        'ritual_ZN16evt_cmd_completeC1Ev',
-    ))
+    self._noteCreation(evt_cmd_complete, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN16evt_cmd_completeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: evt_cmd_complete) -> None:
@@ -193,9 +192,9 @@ class evt_cmd_complete(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  evt_cmd_complete::evt_cmd_complete(const evt_cmd_complete &other)
-    self._noteCreation(evt_cmd_complete, lambda: Rituals.call(
-        'ritual_ZN16evt_cmd_completeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(evt_cmd_complete, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN16evt_cmd_completeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

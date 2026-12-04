@@ -260,9 +260,9 @@ class QWindowStateChangeEvent(QEvent):
     """
     #  QWindowStateChangeEvent::QWindowStateChangeEvent(const
     #      QWindowStateChangeEvent &a0)
-    self._noteCreation(QWindowStateChangeEvent, lambda: Rituals.call(
-        'ritual_ZN23QWindowStateChangeEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QWindowStateChangeEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QWindowStateChangeEventC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(Qt.WindowStates)
   @overload(Qt.WindowStates, bool)
@@ -290,10 +290,10 @@ class QWindowStateChangeEvent(QEvent):
     """
     #  QWindowStateChangeEvent::QWindowStateChangeEvent(Qt::WindowStates
     #      oldState, bool isOverride)
-    self._noteCreation(QWindowStateChangeEvent, lambda: Rituals.call(
+    self._noteCreation(QWindowStateChangeEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QWindowStateChangeEventC1E6QFlagsIN2Qt11WindowStateEEb',
-        oldState.value, isOverride,
-    ))
+        oldState.value, isOverride))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

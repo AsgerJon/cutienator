@@ -154,9 +154,8 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsensorreadingprivate.html#QSensorReadingPrivate
     """
     #  QSensorReadingPrivate::QSensorReadingPrivate()
-    self._noteCreation(QSensorReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN21QSensorReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QSensorReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN21QSensorReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSensorReadingPrivate) -> None:
@@ -177,9 +176,9 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSensorReadingPrivate::QSensorReadingPrivate(const
     #      QSensorReadingPrivate &other)
-    self._noteCreation(QSensorReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN21QSensorReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSensorReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN21QSensorReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

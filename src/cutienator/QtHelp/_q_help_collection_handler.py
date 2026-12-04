@@ -337,9 +337,9 @@ class QHelpCollectionHandler(QObject):
       """
       #  QHelpCollectionHandler::ContentsData::ContentsData()
       self._noteCreation(
-          QHelpCollectionHandler.ContentsData, lambda: Rituals.call(
-              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev',
-          ))
+          QHelpCollectionHandler.ContentsData, lambda: Rituals.callFrom(
+              'QtHelp',
+              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.ContentsData) -> None:
@@ -362,10 +362,10 @@ class QHelpCollectionHandler(QObject):
       #  QHelpCollectionHandler::ContentsData::ContentsData(const
       #      QHelpCollectionHandler::ContentsData &other)
       self._noteCreation(
-          QHelpCollectionHandler.ContentsData, lambda: Rituals.call(
+          QHelpCollectionHandler.ContentsData, lambda: Rituals.callFrom(
+              'QtHelp',
               'ritual_ZN22QHelpCollectionHandler12ContentsDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,9 +601,8 @@ class QHelpCollectionHandler(QObject):
       """
       #  QHelpCollectionHandler::FileInfo::FileInfo()
       self._noteCreation(
-          QHelpCollectionHandler.FileInfo, lambda: Rituals.call(
-              'ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev',
-          ))
+          QHelpCollectionHandler.FileInfo, lambda: Rituals.callFrom(
+              'QtHelp', 'ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.FileInfo) -> None:
@@ -626,10 +625,9 @@ class QHelpCollectionHandler(QObject):
       #  QHelpCollectionHandler::FileInfo::FileInfo(const
       #      QHelpCollectionHandler::FileInfo &other)
       self._noteCreation(
-          QHelpCollectionHandler.FileInfo, lambda: Rituals.call(
-              'ritual_ZN22QHelpCollectionHandler8FileInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QHelpCollectionHandler.FileInfo, lambda: Rituals.callFrom(
+              'QtHelp', 'ritual_ZN22QHelpCollectionHandler8FileInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -911,9 +909,8 @@ class QHelpCollectionHandler(QObject):
       """
       #  QHelpCollectionHandler::TimeStamp::TimeStamp()
       self._noteCreation(
-          QHelpCollectionHandler.TimeStamp, lambda: Rituals.call(
-              'ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev',
-          ))
+          QHelpCollectionHandler.TimeStamp, lambda: Rituals.callFrom(
+              'QtHelp', 'ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.TimeStamp) -> None:
@@ -936,10 +933,10 @@ class QHelpCollectionHandler(QObject):
       #  QHelpCollectionHandler::TimeStamp::TimeStamp(const
       #      QHelpCollectionHandler::TimeStamp &other)
       self._noteCreation(
-          QHelpCollectionHandler.TimeStamp, lambda: Rituals.call(
+          QHelpCollectionHandler.TimeStamp, lambda: Rituals.callFrom(
+              'QtHelp',
               'ritual_ZN22QHelpCollectionHandler9TimeStampC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1000,10 +997,10 @@ class QHelpCollectionHandler(QObject):
     #  QUrl QHelpCollectionHandler::buildQUrl(const QString &ns, const
     #      QString &folder, const QString &relFileName, const QString
     #      &anchor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN22QHelpCollectionHandler9buildQUrlERK7QStringS2_S2_S2_',
-        ns, folder, relFileName, anchor,
-    )
+        ns, folder, relFileName, anchor)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 

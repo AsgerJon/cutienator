@@ -528,9 +528,9 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html
     """
     #  QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()
-    self._noteCreation(QDesignerMemberSheetExtension, lambda: Rituals.call(
-        'ritual_ZN29QDesignerMemberSheetExtensionC1Ev',
-    ))
+    self._noteCreation(
+        QDesignerMemberSheetExtension, lambda: Rituals.callFrom(
+            'QtDesigner', 'ritual_ZN29QDesignerMemberSheetExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

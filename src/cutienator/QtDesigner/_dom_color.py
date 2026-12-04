@@ -395,9 +395,8 @@ class DomColor(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domcolor.html#DomColor
     """
     #  DomColor::DomColor()
-    self._noteCreation(DomColor, lambda: Rituals.call(
-        'ritual_ZN8DomColorC1Ev',
-    ))
+    self._noteCreation(DomColor, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN8DomColorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

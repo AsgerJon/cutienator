@@ -189,9 +189,8 @@ class MediaRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-mediarule.html#MediaRule
     """
     #  QCss::MediaRule::MediaRule()
-    self._noteCreation(MediaRule, lambda: Rituals.call(
-        'ritual_ZN4QCss9MediaRuleC1Ev',
-    ))
+    self._noteCreation(MediaRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9MediaRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MediaRule) -> None:
@@ -209,9 +208,8 @@ class MediaRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::MediaRule::MediaRule(const QCss::MediaRule &other)
-    self._noteCreation(MediaRule, lambda: Rituals.call(
-        'ritual_ZN4QCss9MediaRuleC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MediaRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9MediaRuleC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

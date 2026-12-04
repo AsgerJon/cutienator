@@ -365,11 +365,10 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindable::QUntypedBindable(QUntypedPropertyData *d, const
     #      QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
+    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QUntypedBindableC1EP20QUntypedPropertyDataPKN9QtPrivate'
-        '18QBindableInterfaceE',
-        self._addressOf(d), self._addressOf(i),
-    ))
+        '18QBindableInterfaceE', self._addressOf(d), self._addressOf(i)))
 
   @overload(QObject, QMetaProperty, WAIT['QtPrivate.QBindableInterface'])
   @overload(QObject, QMetaProperty, NoneType)
@@ -407,12 +406,11 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindable::QUntypedBindable(QObject *obj, const QMetaProperty
     #      &property, const QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
+    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QUntypedBindableC1EP7QObjectRK13QMetaPropertyPKN9QtPriv'
-        'ate18QBindableInterfaceE',
-        self._addressOf(obj, 'QObject'), self._valueOf(property),
-        self._addressOf(i),
-    ))
+        'ate18QBindableInterfaceE', self._addressOf(obj, 'QObject'),
+        self._valueOf(property), self._addressOf(i)))
 
   @overload(QObject, str, WAIT['QtPrivate.QBindableInterface'])
   @overload(QObject, str, NoneType)
@@ -453,12 +451,11 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindable::QUntypedBindable(QObject *obj, const char *property,
     #      const QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
+    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QUntypedBindableC1EP7QObjectPKcPKN9QtPrivate18QBindable'
-        'InterfaceE',
-        self._addressOf(obj, 'QObject'), self._bytesOf(property),
-        self._addressOf(i),
-    ))
+        'InterfaceE', self._addressOf(obj, 'QObject'),
+        self._bytesOf(property), self._addressOf(i)))
 
   @overload()
   def __init__(self) -> None:
@@ -470,9 +467,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
     """
     #  QUntypedBindable::QUntypedBindable()
-    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
-        'ritual_ZN16QUntypedBindableC1Ev',
-    ))
+    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QUntypedBindableC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUntypedBindable) -> None:
@@ -491,9 +487,9 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QUntypedBindable::QUntypedBindable(const QUntypedBindable &other)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
-        'ritual_ZN16QUntypedBindableC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QUntypedBindableC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

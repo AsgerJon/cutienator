@@ -157,10 +157,9 @@ class QGraphicsEffect(QObject):
       The text Qt gave back.
     """
     #  QString QGraphicsEffect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGraphicsEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,10 +466,9 @@ class QGraphicsEffect(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsEffect::QGraphicsEffect(QObject *parent)
-    self._noteCreation(QGraphicsEffect, lambda: Rituals.call(
-        'ritual_ZN15QGraphicsEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsEffectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGraphicsEffectPrivate)
   @overload(QGraphicsEffectPrivate, QObject)
@@ -501,10 +499,10 @@ class QGraphicsEffect(QObject):
     """
     #  QGraphicsEffect::QGraphicsEffect(QGraphicsEffectPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QGraphicsEffect, lambda: Rituals.call(
+    self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsEffectC1ER22QGraphicsEffectPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

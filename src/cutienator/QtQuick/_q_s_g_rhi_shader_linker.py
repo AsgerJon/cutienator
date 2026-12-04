@@ -327,9 +327,9 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsgrhishaderlinker-constant.html#Constant
       """
       #  QSGRhiShaderLinker::Constant::Constant()
-      self._noteCreation(QSGRhiShaderLinker.Constant, lambda: Rituals.call(
-          'ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev',
-      ))
+      self._noteCreation(
+          QSGRhiShaderLinker.Constant, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGRhiShaderLinker.Constant) -> None:
@@ -351,10 +351,10 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
       """
       #  QSGRhiShaderLinker::Constant::Constant(const
       #      QSGRhiShaderLinker::Constant &other)
-      self._noteCreation(QSGRhiShaderLinker.Constant, lambda: Rituals.call(
-          'ritual_ZN18QSGRhiShaderLinker8ConstantC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGRhiShaderLinker.Constant, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN18QSGRhiShaderLinker8ConstantC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,9 +592,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgrhishaderlinker.html#QSGRhiShaderLinker
     """
     #  QSGRhiShaderLinker::QSGRhiShaderLinker()
-    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.call(
-        'ritual_ZN18QSGRhiShaderLinkerC1Ev',
-    ))
+    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGRhiShaderLinkerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGRhiShaderLinker) -> None:
@@ -615,9 +614,9 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiShaderLinker::QSGRhiShaderLinker(const QSGRhiShaderLinker
     #      &other)
-    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.call(
-        'ritual_ZN18QSGRhiShaderLinkerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGRhiShaderLinkerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

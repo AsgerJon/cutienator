@@ -156,9 +156,8 @@ class AnalogAxisInput(Qt3DInput.Input.AbstractAxisInput):
     https://doc.qt.io/qt-6/qt3dinput-input-analogaxisinput.html
     """
     #  Qt3DInput::Input::AnalogAxisInput::AnalogAxisInput()
-    self._noteCreation(AnalogAxisInput, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input15AnalogAxisInputC1Ev',
-    ))
+    self._noteCreation(AnalogAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15AnalogAxisInputC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

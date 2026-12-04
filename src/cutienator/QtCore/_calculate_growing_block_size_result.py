@@ -190,9 +190,9 @@ class CalculateGrowingBlockSizeResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/calculategrowingblocksizeresult.html
     """
     #  CalculateGrowingBlockSizeResult::CalculateGrowingBlockSizeResult()
-    self._noteCreation(CalculateGrowingBlockSizeResult, lambda: Rituals.call(
-        'ritual_ZN31CalculateGrowingBlockSizeResultC1Ev',
-    ))
+    self._noteCreation(
+        CalculateGrowingBlockSizeResult, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN31CalculateGrowingBlockSizeResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CalculateGrowingBlockSizeResult) -> None:
@@ -214,10 +214,10 @@ class CalculateGrowingBlockSizeResult(CuteMixin, metaclass=MetaCute):
     """
     #  CalculateGrowingBlockSizeResult::CalculateGrowingBlockSizeResult(const
     #      CalculateGrowingBlockSizeResult &other)
-    self._noteCreation(CalculateGrowingBlockSizeResult, lambda: Rituals.call(
-        'ritual_ZN31CalculateGrowingBlockSizeResultC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        CalculateGrowingBlockSizeResult, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN31CalculateGrowingBlockSizeResultC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

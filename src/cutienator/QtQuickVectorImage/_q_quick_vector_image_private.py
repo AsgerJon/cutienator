@@ -112,10 +112,10 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickVectorImagePrivate
     #      *QQuickVectorImagePrivate::get(QQuickVectorImage *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickVectorImage',
         'ritual_ZN24QQuickVectorImagePrivate3getEP17QQuickVectorImage',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QQuickVectorImagePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,9 +446,8 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickvectorimageprivate.html
     """
     #  QQuickVectorImagePrivate::QQuickVectorImagePrivate()
-    self._noteCreation(QQuickVectorImagePrivate, lambda: Rituals.call(
-        'ritual_ZN24QQuickVectorImagePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickVectorImagePrivate, lambda: Rituals.callFrom(
+        'QtQuickVectorImage', 'ritual_ZN24QQuickVectorImagePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

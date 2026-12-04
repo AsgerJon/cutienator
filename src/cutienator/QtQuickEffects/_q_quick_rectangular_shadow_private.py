@@ -461,9 +461,9 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
       """
       #  QQuickRectangularShadowPrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickRectangularShadowPrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN30QQuickRectangularShadowPrivate9ExtraDataC1Ev',
-          ))
+          QQuickRectangularShadowPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuickEffects',
+              'ritual_ZN30QQuickRectangularShadowPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -489,10 +489,10 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
       #  QQuickRectangularShadowPrivate::ExtraData::ExtraData(const
       #      QQuickRectangularShadowPrivate::ExtraData &other)
       self._noteCreation(
-          QQuickRectangularShadowPrivate.ExtraData, lambda: Rituals.call(
+          QQuickRectangularShadowPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuickEffects',
               'ritual_ZN30QQuickRectangularShadowPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -912,9 +912,10 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickrectangularshadowprivate.html
     """
     #  QQuickRectangularShadowPrivate::QQuickRectangularShadowPrivate()
-    self._noteCreation(QQuickRectangularShadowPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickRectangularShadowPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickRectangularShadowPrivate, lambda: Rituals.callFrom(
+            'QtQuickEffects',
+            'ritual_ZN30QQuickRectangularShadowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -375,10 +375,10 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
       #  QQmlJavaScriptExpression::DeleteWatcher::DeleteWatcher(
       #      QQmlJavaScriptExpression *a0)
       self._noteCreation(
-          QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.call(
+          QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1EPS_',
-              self._addressOf(a0, 'QQmlJavaScriptExpression'),
-          ))
+              self._addressOf(a0, 'QQmlJavaScriptExpression')))
 
     @overload(THIS)
     def __init__(
@@ -404,10 +404,10 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
       #  QQmlJavaScriptExpression::DeleteWatcher::DeleteWatcher(const
       #      QQmlJavaScriptExpression::DeleteWatcher &other)
       self._noteCreation(
-          QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.call(
+          QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1079,9 +1079,8 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljavascriptexpression.html
     """
     #  QQmlJavaScriptExpression::QQmlJavaScriptExpression()
-    self._noteCreation(QQmlJavaScriptExpression, lambda: Rituals.call(
-        'ritual_ZN24QQmlJavaScriptExpressionC1Ev',
-    ))
+    self._noteCreation(QQmlJavaScriptExpression, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlJavaScriptExpressionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,10 +129,9 @@ class QQuickKeyframe(QObject):
       The text Qt gave back.
     """
     #  QString QQuickKeyframe::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickKeyframe2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN14QQuickKeyframe2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,10 +371,9 @@ class QQuickKeyframe(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickKeyframe::QQuickKeyframe(QObject *parent)
-    self._noteCreation(QQuickKeyframe, lambda: Rituals.call(
-        'ritual_ZN14QQuickKeyframeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickKeyframe, lambda: Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN14QQuickKeyframeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

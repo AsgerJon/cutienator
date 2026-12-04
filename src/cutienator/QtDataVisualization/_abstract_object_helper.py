@@ -304,9 +304,8 @@ class AbstractObjectHelper(QOpenGLFunctions):
     https://doc.qt.io/qt-6/abstractobjecthelper.html#AbstractObjectHelper
     """
     #  AbstractObjectHelper::AbstractObjectHelper()
-    self._noteCreation(AbstractObjectHelper, lambda: Rituals.call(
-        'ritual_ZN20AbstractObjectHelperC1Ev',
-    ))
+    self._noteCreation(AbstractObjectHelper, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN20AbstractObjectHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AbstractObjectHelper) -> None:
@@ -327,9 +326,9 @@ class AbstractObjectHelper(QOpenGLFunctions):
     """
     #  AbstractObjectHelper::AbstractObjectHelper(const AbstractObjectHelper
     #      &other)
-    self._noteCreation(AbstractObjectHelper, lambda: Rituals.call(
-        'ritual_ZN20AbstractObjectHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(AbstractObjectHelper, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN20AbstractObjectHelperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

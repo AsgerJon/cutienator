@@ -160,9 +160,8 @@ class QArmaturePrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dcore-qarmatureprivate.html#QArmaturePrivate
     """
     #  Qt3DCore::QArmaturePrivate::QArmaturePrivate()
-    self._noteCreation(QArmaturePrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore16QArmaturePrivateC1Ev',
-    ))
+    self._noteCreation(QArmaturePrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16QArmaturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

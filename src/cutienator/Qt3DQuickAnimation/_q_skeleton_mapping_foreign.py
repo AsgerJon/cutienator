@@ -132,9 +132,8 @@ class QSkeletonMappingForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qskeletonmappingforeign.html
     """
     #  QSkeletonMappingForeign::QSkeletonMappingForeign()
-    self._noteCreation(QSkeletonMappingForeign, lambda: Rituals.call(
-        'ritual_ZN23QSkeletonMappingForeignC1Ev',
-    ))
+    self._noteCreation(QSkeletonMappingForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN23QSkeletonMappingForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSkeletonMappingForeign) -> None:
@@ -155,9 +154,9 @@ class QSkeletonMappingForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSkeletonMappingForeign::QSkeletonMappingForeign(const
     #      QSkeletonMappingForeign &other)
-    self._noteCreation(QSkeletonMappingForeign, lambda: Rituals.call(
-        'ritual_ZN23QSkeletonMappingForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSkeletonMappingForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN23QSkeletonMappingForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

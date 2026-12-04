@@ -158,9 +158,8 @@ class QUtf32BECodec(QUtf32Codec):
     Qt's own words: https://doc.qt.io/qt-6/qutf32becodec.html#QUtf32BECodec
     """
     #  QUtf32BECodec::QUtf32BECodec()
-    self._noteCreation(QUtf32BECodec, lambda: Rituals.call(
-        'ritual_ZN13QUtf32BECodecC1Ev',
-    ))
+    self._noteCreation(QUtf32BECodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QUtf32BECodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

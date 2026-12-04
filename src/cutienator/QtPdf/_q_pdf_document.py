@@ -190,10 +190,9 @@ class QPdfDocument(QObject):
       The text Qt gave back.
     """
     #  QString QPdfDocument::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QPdfDocument2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdf', 'ritual_ZN12QPdfDocument2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,9 +413,8 @@ class QPdfDocument(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qpdfdocument.html#QPdfDocument
     """
     #  QPdfDocument::QPdfDocument()
-    self._noteCreation(QPdfDocument, lambda: Rituals.call(
-        'ritual_ZN12QPdfDocumentC1Ev',
-    ))
+    self._noteCreation(QPdfDocument, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN12QPdfDocumentC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -435,10 +433,9 @@ class QPdfDocument(QObject):
       object.
     """
     #  QPdfDocument::QPdfDocument(QObject *parent)
-    self._noteCreation(QPdfDocument, lambda: Rituals.call(
-        'ritual_ZN12QPdfDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPdfDocument, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN12QPdfDocumentC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

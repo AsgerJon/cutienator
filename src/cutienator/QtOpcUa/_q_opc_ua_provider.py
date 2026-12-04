@@ -119,10 +119,9 @@ class QOpcUaProvider(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaProvider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QOpcUaProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaProvider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def availableBackends() -> QStringList:
@@ -139,7 +138,8 @@ class QOpcUaProvider(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QOpcUaProvider::availableBackends()
-    address = Rituals.call('ritual_ZN14QOpcUaProvider17availableBackendsEv')
+    address = Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaProvider17availableBackendsEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,10 +219,9 @@ class QOpcUaProvider(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpcUaProvider::QOpcUaProvider(QObject *parent)
-    self._noteCreation(QOpcUaProvider, lambda: Rituals.call(
-        'ritual_ZN14QOpcUaProviderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpcUaProvider, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN14QOpcUaProviderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

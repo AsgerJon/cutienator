@@ -495,10 +495,9 @@ class QSvgRectF(QRectF):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QSvgRectF &r)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK9QSvgRectF',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtSvg', 'ritual_Zls6QDebugRK9QSvgRectF', CuteMixin._valueOf(debug),
+        CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -531,9 +530,8 @@ class QSvgRectF(QRectF):
       own.
     """
     #  QSvgRectF::QSvgRectF(const QSvgRectF &other)
-    self._noteCreation(QSvgRectF, lambda: Rituals.call(
-        'ritual_ZN9QSvgRectFC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgRectF, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgRectFC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QRectF)
@@ -587,10 +585,11 @@ class QSvgRectF(QRectF):
     #      unitH)
     if r is None:
       r = QRectF()
-    self._noteCreation(QSvgRectF, lambda: Rituals.call(
+    self._noteCreation(QSvgRectF, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN9QSvgRectFC1ERK6QRectFN5QtSvg9UnitTypesES4_S4_S4_',
-        self._valueOf(r), unitX.value, unitY.value, unitW.value, unitH.value,
-    ))
+        self._valueOf(r), unitX.value, unitY.value, unitW.value,
+        unitH.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class QRhiVulkanRenderPassNativeHandles(QRhiNativeHandles):
     """
     #  QRhiVulkanRenderPassNativeHandles::QRhiVulkanRenderPassNativeHandles()
     self._noteCreation(
-        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.call(
-            'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1Ev',
-        ))
+        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiVulkanRenderPassNativeHandles) -> None:
@@ -182,10 +181,9 @@ class QRhiVulkanRenderPassNativeHandles(QRhiNativeHandles):
     #      QRhiVulkanRenderPassNativeHandles(const
     #      QRhiVulkanRenderPassNativeHandles &other)
     self._noteCreation(
-        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.call(
-            'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1ERKS_',
-            self._valueOf(other),
-        ))
+        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -343,9 +343,8 @@ class QJointPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dcore-qjointprivate.html#QJointPrivate
     """
     #  Qt3DCore::QJointPrivate::QJointPrivate()
-    self._noteCreation(QJointPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QJointPrivateC1Ev',
-    ))
+    self._noteCreation(QJointPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QJointPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

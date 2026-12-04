@@ -138,10 +138,9 @@ class QQuick3DRenderExtension(QQuick3DObject):
     """
     #  QString QQuick3DRenderExtension::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuick3DRenderExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN23QQuick3DRenderExtension2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,10 +226,10 @@ class QQuick3DRenderExtension(QQuick3DObject):
     """
     #  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObject
     #      *parent)
-    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.call(
+    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DRenderExtensionC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, QQuick3DObject)
@@ -261,11 +260,10 @@ class QQuick3DRenderExtension(QQuick3DObject):
     """
     #  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
     #      &dd, QQuick3DObject *parent)
-    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.call(
+    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DRenderExtensionC1ER21QQuick3DObjectPrivateP14QQ'
-        'uick3DObject',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'uick3DObject', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

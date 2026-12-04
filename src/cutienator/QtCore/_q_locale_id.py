@@ -317,9 +317,8 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlocaleid.html#QLocaleId
     """
     #  QLocaleId::QLocaleId()
-    self._noteCreation(QLocaleId, lambda: Rituals.call(
-        'ritual_ZN9QLocaleIdC1Ev',
-    ))
+    self._noteCreation(QLocaleId, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QLocaleIdC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLocaleId) -> None:
@@ -337,9 +336,8 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLocaleId::QLocaleId(const QLocaleId &other)
-    self._noteCreation(QLocaleId, lambda: Rituals.call(
-        'ritual_ZN9QLocaleIdC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLocaleId, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QLocaleIdC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

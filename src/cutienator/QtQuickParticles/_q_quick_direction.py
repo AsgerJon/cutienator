@@ -136,10 +136,9 @@ class QQuickDirection(QObject):
       The text Qt gave back.
     """
     #  QString QQuickDirection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN15QQuickDirection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,10 +232,9 @@ class QQuickDirection(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDirection::QQuickDirection(QObject *parent)
-    self._noteCreation(QQuickDirection, lambda: Rituals.call(
-        'ritual_ZN15QQuickDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickDirection, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN15QQuickDirectionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

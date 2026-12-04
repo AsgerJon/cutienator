@@ -249,9 +249,8 @@ class AxisSetting(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-axissetting.html#AxisSetting
     """
     #  Qt3DInput::Input::AxisSetting::AxisSetting()
-    self._noteCreation(AxisSetting, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input11AxisSettingC1Ev',
-    ))
+    self._noteCreation(AxisSetting, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input11AxisSettingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

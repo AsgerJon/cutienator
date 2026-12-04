@@ -191,9 +191,8 @@ class RenderCaptureData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-rendercapturedata.html
     """
     #  Qt3DRender::RenderCaptureData::RenderCaptureData()
-    self._noteCreation(RenderCaptureData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17RenderCaptureDataC1Ev',
-    ))
+    self._noteCreation(RenderCaptureData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17RenderCaptureDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RenderCaptureData) -> None:
@@ -214,10 +213,9 @@ class RenderCaptureData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::RenderCaptureData::RenderCaptureData(const
     #      Qt3DRender::RenderCaptureData &other)
-    self._noteCreation(RenderCaptureData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17RenderCaptureDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RenderCaptureData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17RenderCaptureDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

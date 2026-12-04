@@ -128,10 +128,10 @@ class IconThemeEnumEditor(QWidget):
     """
     #  QString qdesigner_internal::IconThemeEnumEditor::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -156,9 +156,9 @@ class IconThemeEnumEditor(QWidget):
       The text Qt gave back.
     """
     #  QString qdesigner_internal::IconThemeEnumEditor::iconName(int e)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal19IconThemeEnumEditor8iconNameEi', e,
-    )
+    return Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal19IconThemeEnumEditor8iconNameEi', e)
 
   @staticmethod
   @overload()
@@ -192,11 +192,10 @@ class IconThemeEnumEditor(QWidget):
     #  QComboBox
     #      *qdesigner_internal::IconThemeEnumEditor::createComboBox(QWidget
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditor14createComboBox'
-        'EP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+        'EP7QWidget', CuteMixin._addressOf(parent))
     from ..QtWidgets import QComboBox
     return QComboBox._cuteAt(address)
 
@@ -331,10 +330,10 @@ class IconThemeEnumEditor(QWidget):
     """
     #  qdesigner_internal::IconThemeEnumEditor::IconThemeEnumEditor(QWidget
     #      *parent, bool wantResetButton)
-    self._noteCreation(IconThemeEnumEditor, lambda: Rituals.call(
+    self._noteCreation(IconThemeEnumEditor, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditorC1EP7QWidgetb',
-        self._addressOf(parent), wantResetButton,
-    ))
+        self._addressOf(parent), wantResetButton))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

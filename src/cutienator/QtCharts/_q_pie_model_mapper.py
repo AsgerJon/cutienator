@@ -126,10 +126,9 @@ class QPieModelMapper(QObject):
       The text Qt gave back.
     """
     #  QString QPieModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QPieModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QPieModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,10 +451,9 @@ class QPieModelMapper(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPieModelMapper::QPieModelMapper(QObject *parent)
-    self._noteCreation(QPieModelMapper, lambda: Rituals.call(
-        'ritual_ZN15QPieModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPieModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QPieModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,10 +142,9 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
     """
     #  QString Qt3DCore::QAspectManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore14QAspectManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QAspectManager2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,10 +1036,10 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QAspectManager::QAspectManager(QAspectEngine *parent)
-    self._noteCreation(QAspectManager, lambda: Rituals.call(
+    self._noteCreation(QAspectManager, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore14QAspectManagerC1EPNS_13QAspectEngineE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

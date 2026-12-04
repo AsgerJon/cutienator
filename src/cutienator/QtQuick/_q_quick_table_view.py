@@ -225,10 +225,9 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
       The text Qt gave back.
     """
     #  QString QQuickTableView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickTableView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTableView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -259,10 +258,10 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     """
     #  QQuickTableViewAttached
     #      *QQuickTableView::qmlAttachedProperties(QObject *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickTableView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     from . import QQuickTableViewAttached
     return QQuickTableViewAttached._cuteAt(address)
 
@@ -1884,10 +1883,9 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTableView::QQuickTableView(QQuickItem *parent)
-    self._noteCreation(QQuickTableView, lambda: Rituals.call(
-        'ritual_ZN15QQuickTableViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTableView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickTableViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickTableViewPrivate, QQuickItem)
   @overload(QQuickTableViewPrivate, NoneType)
@@ -1917,11 +1915,10 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     """
     #  QQuickTableView::QQuickTableView(QQuickTableViewPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickTableView, lambda: Rituals.call(
+    self._noteCreation(QQuickTableView, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickTableViewC1ER22QQuickTableViewPrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

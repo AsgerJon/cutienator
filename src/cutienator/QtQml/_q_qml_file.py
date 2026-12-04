@@ -106,7 +106,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlFile::isSynchronous(const QString &url)
-    return Rituals.call('ritual_ZN8QQmlFile13isSynchronousERK7QString', url)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile13isSynchronousERK7QString', url)
 
   @staticmethod
   @overload(QUrl)
@@ -123,9 +124,9 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QQmlFile::isSynchronous(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN8QQmlFile13isSynchronousERK4QUrl', CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile13isSynchronousERK4QUrl',
+        CuteMixin._valueOf(url))
 
   @staticmethod
   @overload(str)
@@ -142,7 +143,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlFile::isLocalFile(const QString &url)
-    return Rituals.call('ritual_ZN8QQmlFile11isLocalFileERK7QString', url)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile11isLocalFileERK7QString', url)
 
   @staticmethod
   @overload(QUrl)
@@ -159,9 +161,9 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QQmlFile::isLocalFile(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN8QQmlFile11isLocalFileERK4QUrl', CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile11isLocalFileERK4QUrl',
+        CuteMixin._valueOf(url))
 
   @staticmethod
   @overload(str)
@@ -184,9 +186,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQmlFile::urlToLocalFileOrQrc(const QString &a0)
-    return Rituals.call(
-        'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', url,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', url)
 
   @staticmethod
   @overload(QUrl)
@@ -209,10 +210,9 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQmlFile::urlToLocalFileOrQrc(const QUrl &a0)
-    return Rituals.call(
-        'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK4QUrl',
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,9 +401,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlfile.html#QQmlFile
     """
     #  QQmlFile::QQmlFile()
-    self._noteCreation(QQmlFile, lambda: Rituals.call(
-        'ritual_ZN8QQmlFileC1Ev',
-    ))
+    self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFileC1Ev'))
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
@@ -425,10 +424,9 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QUrl &url)
-    self._noteCreation(QQmlFile, lambda: Rituals.call(
-        'ritual_ZN8QQmlFileC1EP10QQmlEngineRK4QUrl',
-        self._addressOf(engine), self._valueOf(url),
-    ))
+    self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK4QUrl',
+        self._addressOf(engine), self._valueOf(url)))
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
@@ -450,10 +448,9 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QString &url)
-    self._noteCreation(QQmlFile, lambda: Rituals.call(
-        'ritual_ZN8QQmlFileC1EP10QQmlEngineRK7QString',
-        self._addressOf(engine), url,
-    ))
+    self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK7QString',
+        self._addressOf(engine), url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

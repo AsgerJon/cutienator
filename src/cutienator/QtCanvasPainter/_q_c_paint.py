@@ -310,9 +310,8 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcpaint.html#QCPaint
     """
     #  QCPaint::QCPaint()
-    self._noteCreation(QCPaint, lambda: Rituals.call(
-        'ritual_ZN7QCPaintC1Ev',
-    ))
+    self._noteCreation(QCPaint, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCPaintC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCPaint) -> None:
@@ -330,9 +329,8 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCPaint::QCPaint(const QCPaint &other)
-    self._noteCreation(QCPaint, lambda: Rituals.call(
-        'ritual_ZN7QCPaintC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCPaint, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCPaintC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

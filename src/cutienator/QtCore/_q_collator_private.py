@@ -313,9 +313,9 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCollatorPrivate::QCollatorPrivate(const QLocale &locale)
-    self._noteCreation(QCollatorPrivate, lambda: Rituals.call(
-        'ritual_ZN16QCollatorPrivateC1ERK7QLocale', self._valueOf(locale),
-    ))
+    self._noteCreation(QCollatorPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCollatorPrivateC1ERK7QLocale',
+        self._valueOf(locale)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

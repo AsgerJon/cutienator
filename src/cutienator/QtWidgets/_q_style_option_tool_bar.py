@@ -343,9 +343,8 @@ class QStyleOptionToolBar(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiontoolbar.html#QStyleOptionToolBar
     """
     #  QStyleOptionToolBar::QStyleOptionToolBar()
-    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.call(
-        'ritual_ZN19QStyleOptionToolBarC1Ev',
-    ))
+    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QStyleOptionToolBarC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionToolBar) -> None:
@@ -366,9 +365,9 @@ class QStyleOptionToolBar(QStyleOption):
     """
     #  QStyleOptionToolBar::QStyleOptionToolBar(const QStyleOptionToolBar
     #      &other)
-    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.call(
-        'ritual_ZN19QStyleOptionToolBarC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QStyleOptionToolBarC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -387,9 +386,8 @@ class QStyleOptionToolBar(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionToolBar::QStyleOptionToolBar(int version)
-    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.call(
-        'ritual_ZN19QStyleOptionToolBarC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QStyleOptionToolBarC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

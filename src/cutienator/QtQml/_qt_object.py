@@ -240,9 +240,8 @@ class QtObject(QObject):
       Qt's own words: https://doc.qt.io/qt-6/qtobject-contexts.html#Contexts
       """
       #  QtObject::Contexts::Contexts()
-      self._noteCreation(QtObject.Contexts, lambda: Rituals.call(
-          'ritual_ZN8QtObject8ContextsC1Ev',
-      ))
+      self._noteCreation(QtObject.Contexts, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN8QtObject8ContextsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QtObject.Contexts) -> None:
@@ -260,9 +259,9 @@ class QtObject(QObject):
         stays Python's own.
       """
       #  QtObject::Contexts::Contexts(const QtObject::Contexts &other)
-      self._noteCreation(QtObject.Contexts, lambda: Rituals.call(
-          'ritual_ZN8QtObject8ContextsC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QtObject.Contexts, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN8QtObject8ContextsC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,10 +324,9 @@ class QtObject(QObject):
       The text Qt gave back.
     """
     #  QString QtObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QtObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QtObject2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -345,7 +343,8 @@ class QtObject(QObject):
       no object.
     """
     #  const QMetaObject *QtObject::qmlExtendedNamespace()
-    address = Rituals.call('ritual_ZN8QtObject20qmlExtendedNamespaceEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QtObject20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -383,10 +382,9 @@ class QtObject(QObject):
       no object.
     """
     #  QtObject *QtObject::create(QQmlEngine *a0, QJSEngine *jsEngine)
-    address = Rituals.call(
-        'ritual_ZN8QtObject6createEP10QQmlEngineP9QJSEngine',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(jsEngine),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QtObject6createEP10QQmlEngineP9QJSEngine',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(jsEngine))
     return QtObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2880,10 +2878,9 @@ class QtObject(QObject):
       object.
     """
     #  QtObject::QtObject(QV4::ExecutionEngine *engine)
-    self._noteCreation(QtObject, lambda: Rituals.call(
-        'ritual_ZN8QtObjectC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(QtObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QtObjectC1EPN3QV415ExecutionEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

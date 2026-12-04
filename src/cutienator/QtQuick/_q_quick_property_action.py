@@ -142,10 +142,9 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
       The text Qt gave back.
     """
     #  QString QQuickPropertyAction::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickPropertyAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickPropertyAction2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,10 +387,9 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPropertyAction::QQuickPropertyAction(QObject *parent)
-    self._noteCreation(QQuickPropertyAction, lambda: Rituals.call(
-        'ritual_ZN20QQuickPropertyActionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPropertyAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickPropertyActionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

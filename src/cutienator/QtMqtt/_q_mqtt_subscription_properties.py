@@ -250,9 +250,8 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttsubscriptionproperties.html
     """
     #  QMqttSubscriptionProperties::QMqttSubscriptionProperties()
-    self._noteCreation(QMqttSubscriptionProperties, lambda: Rituals.call(
-        'ritual_ZN27QMqttSubscriptionPropertiesC1Ev',
-    ))
+    self._noteCreation(QMqttSubscriptionProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN27QMqttSubscriptionPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QMqttSubscriptionProperties) -> None:
@@ -273,9 +272,9 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttSubscriptionProperties::QMqttSubscriptionProperties(const
     #      QMqttSubscriptionProperties &a0)
-    self._noteCreation(QMqttSubscriptionProperties, lambda: Rituals.call(
-        'ritual_ZN27QMqttSubscriptionPropertiesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QMqttSubscriptionProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN27QMqttSubscriptionPropertiesC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

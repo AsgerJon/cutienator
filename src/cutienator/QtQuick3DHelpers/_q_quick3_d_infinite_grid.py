@@ -129,10 +129,9 @@ class QQuick3DInfiniteGrid(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuick3DInfiniteGrid::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuick3DInfiniteGrid2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN20QQuick3DInfiniteGrid2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,9 +439,8 @@ class QQuick3DInfiniteGrid(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qquick3dinfinitegrid.html#QQuick3DInfiniteGrid
     """
     #  QQuick3DInfiniteGrid::QQuick3DInfiniteGrid()
-    self._noteCreation(QQuick3DInfiniteGrid, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DInfiniteGridC1Ev',
-    ))
+    self._noteCreation(QQuick3DInfiniteGrid, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN20QQuick3DInfiniteGridC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

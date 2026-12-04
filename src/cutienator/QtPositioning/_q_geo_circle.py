@@ -271,10 +271,9 @@ class QGeoCircle(QGeoShape):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoCircle &circle)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK10QGeoCircle',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK10QGeoCircle',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -300,9 +299,8 @@ class QGeoCircle(QGeoShape):
     Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#QGeoCircle
     """
     #  QGeoCircle::QGeoCircle()
-    self._noteCreation(QGeoCircle, lambda: Rituals.call(
-        'ritual_ZN10QGeoCircleC1Ev',
-    ))
+    self._noteCreation(QGeoCircle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN10QGeoCircleC1Ev'))
 
   @overload(QGeoCoordinate)
   @overload(QGeoCoordinate, float)
@@ -324,10 +322,9 @@ class QGeoCircle(QGeoShape):
       Passed on as it is. May be left out, as in Qt: it is then -1.0.
     """
     #  QGeoCircle::QGeoCircle(const QGeoCoordinate &center, qreal radius)
-    self._noteCreation(QGeoCircle, lambda: Rituals.call(
-        'ritual_ZN10QGeoCircleC1ERK14QGeoCoordinated',
-        self._valueOf(center), radius,
-    ))
+    self._noteCreation(QGeoCircle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN10QGeoCircleC1ERK14QGeoCoordinated',
+        self._valueOf(center), radius))
 
   @overload(THIS)
   def __init__(self, other: QGeoCircle) -> None:
@@ -345,9 +342,9 @@ class QGeoCircle(QGeoShape):
       own.
     """
     #  QGeoCircle::QGeoCircle(const QGeoCircle &other)
-    self._noteCreation(QGeoCircle, lambda: Rituals.call(
-        'ritual_ZN10QGeoCircleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCircle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN10QGeoCircleC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -365,9 +362,9 @@ class QGeoCircle(QGeoShape):
       own.
     """
     #  QGeoCircle::QGeoCircle(const QGeoShape &other)
-    self._noteCreation(QGeoCircle, lambda: Rituals.call(
-        'ritual_ZN10QGeoCircleC1ERK9QGeoShape', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCircle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN10QGeoCircleC1ERK9QGeoShape',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

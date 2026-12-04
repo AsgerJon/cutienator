@@ -356,9 +356,10 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/hpack-fieldlookuptable-searchentry.html
       """
       #  HPack::FieldLookupTable::SearchEntry::SearchEntry()
-      self._noteCreation(FieldLookupTable.SearchEntry, lambda: Rituals.call(
-          'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1Ev',
-      ))
+      self._noteCreation(
+          FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: FieldLookupTable.SearchEntry) -> None:
@@ -380,10 +381,11 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
       """
       #  HPack::FieldLookupTable::SearchEntry::SearchEntry(const
       #      HPack::FieldLookupTable::SearchEntry &other)
-      self._noteCreation(FieldLookupTable.SearchEntry, lambda: Rituals.call(
-          'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1ERKS1_',
+              self._valueOf(other)))
 
     @overload(WAIT['HPack.HeaderField'], int, int, FieldLookupTable)
     @overload(WAIT['HPack.HeaderField'], int, int, NoneType)
@@ -430,11 +432,12 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
       """
       #  HPack::FieldLookupTable::SearchEntry::SearchEntry(const HeaderField
       #      *f, const Chunk *c, quint32 o, const FieldLookupTable *t)
-      self._noteCreation(FieldLookupTable.SearchEntry, lambda: Rituals.call(
-          'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1EPKNS_11HeaderFi'
-          'eldEPKSt6vectorIS2_SaIS2_EEjPKS0_',
-          self._addressOf(f), c, o, self._addressOf(t),
-      ))
+      self._noteCreation(
+          FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1EPKNS_11Heade'
+              'rFi' 'eldEPKSt6vectorIS2_SaIS2_EEjPKS0_', self._addressOf(f),
+              c, o, self._addressOf(t)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1082,9 +1085,9 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
     """
     #  HPack::FieldLookupTable::FieldLookupTable(quint32 maxTableSize, bool
     #      useIndex)
-    self._noteCreation(FieldLookupTable, lambda: Rituals.call(
-        'ritual_ZN5HPack16FieldLookupTableC1Ejb', maxTableSize, useIndex,
-    ))
+    self._noteCreation(FieldLookupTable, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack16FieldLookupTableC1Ejb', maxTableSize,
+        useIndex))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

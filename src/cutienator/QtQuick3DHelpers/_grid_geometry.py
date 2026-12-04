@@ -122,10 +122,9 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString GridGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12GridGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN12GridGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,9 +389,8 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/gridgeometry.html#GridGeometry
     """
     #  GridGeometry::GridGeometry()
-    self._noteCreation(GridGeometry, lambda: Rituals.call(
-        'ritual_ZN12GridGeometryC1Ev',
-    ))
+    self._noteCreation(GridGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN12GridGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -107,10 +107,10 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     """
     #  QPersistentModelIndexData *QPersistentModelIndexData::create(const
     #      QModelIndex &index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QPersistentModelIndexData6createERK11QModelIndex',
-        CuteMixin._valueOf(index),
-    )
+        CuteMixin._valueOf(index))
     return QPersistentModelIndexData._cuteAt(address)
 
   @staticmethod
@@ -133,10 +133,9 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     """
     #  void QPersistentModelIndexData::destroy(QPersistentModelIndexData
     #      *data)
-    Rituals.call(
-        'ritual_ZN25QPersistentModelIndexData7destroyEPS_',
-        CuteMixin._addressOf(data),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QPersistentModelIndexData7destroyEPS_',
+        CuteMixin._addressOf(data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,9 +272,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpersistentmodelindexdata.html
     """
     #  QPersistentModelIndexData::QPersistentModelIndexData()
-    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.call(
-        'ritual_ZN25QPersistentModelIndexDataC1Ev',
-    ))
+    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1Ev'))
 
   @overload(QModelIndex)
   def __init__(self, idx: QModelIndex) -> None:
@@ -296,10 +294,9 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     """
     #  QPersistentModelIndexData::QPersistentModelIndexData(const QModelIndex
     #      &idx)
-    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.call(
-        'ritual_ZN25QPersistentModelIndexDataC1ERK11QModelIndex',
-        self._valueOf(idx),
-    ))
+    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1ERK11QModelIndex',
+        self._valueOf(idx)))
 
   @overload(THIS)
   def __init__(self, other: QPersistentModelIndexData) -> None:
@@ -320,9 +317,9 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     """
     #  QPersistentModelIndexData::QPersistentModelIndexData(const
     #      QPersistentModelIndexData &other)
-    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.call(
-        'ritual_ZN25QPersistentModelIndexDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

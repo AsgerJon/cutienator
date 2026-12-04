@@ -369,10 +369,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     if opaqueValue is None:
       from ..QtCore import QByteArray
       opaqueValue = QByteArray()
-    self._noteCreation(QCoapOption, lambda: Rituals.call(
-        'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK10QByteArray',
-        name.value, self._valueOf(opaqueValue),
-    ))
+    self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK10QByteArray',
+        name.value, self._valueOf(opaqueValue)))
 
   @overload(OptionName, str)
   def __init__(self, name: OptionName, stringValue: str) -> None:
@@ -392,10 +391,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QCoapOption::QCoapOption(OptionName name, const QString &stringValue)
-    self._noteCreation(QCoapOption, lambda: Rituals.call(
-        'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK7QString',
-        name.value, stringValue,
-    ))
+    self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK7QString',
+        name.value, stringValue))
 
   @overload(OptionName, int)
   def __init__(self, name: OptionName, intValue: int) -> None:
@@ -415,9 +413,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QCoapOption::QCoapOption(OptionName name, quint32 intValue)
-    self._noteCreation(QCoapOption, lambda: Rituals.call(
-        'ritual_ZN11QCoapOptionC1ENS_10OptionNameEj', name.value, intValue,
-    ))
+    self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameEj', name.value,
+        intValue))
 
   @overload(THIS)
   def __init__(self, other: QCoapOption) -> None:
@@ -435,9 +433,8 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCoapOption::QCoapOption(const QCoapOption &other)
-    self._noteCreation(QCoapOption, lambda: Rituals.call(
-        'ritual_ZN11QCoapOptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

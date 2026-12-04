@@ -121,9 +121,9 @@ class QFSFileEngine(QAbstractFileEngine):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFSFileEngine::setCurrentPath(const QString &path)
-    return Rituals.call(
-        'ritual_ZN13QFSFileEngine14setCurrentPathERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFSFileEngine14setCurrentPathERK7QString',
+        path)
 
   @staticmethod
   @overload()
@@ -148,9 +148,8 @@ class QFSFileEngine(QAbstractFileEngine):
       The text Qt gave back.
     """
     #  QString QFSFileEngine::currentPath(const QString &path)
-    return Rituals.call(
-        'ritual_ZN13QFSFileEngine11currentPathERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFSFileEngine11currentPathERK7QString', path)
 
   @staticmethod
   def drives() -> QList[QFileInfo]:
@@ -166,7 +165,7 @@ class QFSFileEngine(QAbstractFileEngine):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QFileInfoList QFSFileEngine::drives()
-    address = Rituals.call('ritual_ZN13QFSFileEngine6drivesEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN13QFSFileEngine6drivesEv')
     from . import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
@@ -675,9 +674,8 @@ class QFSFileEngine(QAbstractFileEngine):
     Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#QFSFileEngine
     """
     #  QFSFileEngine::QFSFileEngine()
-    self._noteCreation(QFSFileEngine, lambda: Rituals.call(
-        'ritual_ZN13QFSFileEngineC1Ev',
-    ))
+    self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFSFileEngineC1Ev'))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -694,9 +692,8 @@ class QFSFileEngine(QAbstractFileEngine):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QFSFileEngine::QFSFileEngine(const QString &file)
-    self._noteCreation(QFSFileEngine, lambda: Rituals.call(
-        'ritual_ZN13QFSFileEngineC1ERK7QString', file,
-    ))
+    self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFSFileEngineC1ERK7QString', file))
 
   @overload(QFSFileEnginePrivate)
   def __init__(self, dd: QFSFileEnginePrivate) -> None:
@@ -715,10 +712,9 @@ class QFSFileEngine(QAbstractFileEngine):
       change: the change is seen in the object.
     """
     #  QFSFileEngine::QFSFileEngine(QFSFileEnginePrivate &dd)
-    self._noteCreation(QFSFileEngine, lambda: Rituals.call(
-        'ritual_ZN13QFSFileEngineC1ER20QFSFileEnginePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFSFileEngineC1ER20QFSFileEnginePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

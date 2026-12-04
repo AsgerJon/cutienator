@@ -121,10 +121,9 @@ class QErrorMessage(QDialog):
       The text Qt gave back.
     """
     #  QString QErrorMessage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QErrorMessage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QErrorMessage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qtHandler() -> Optional[QErrorMessage]:
@@ -141,7 +140,8 @@ class QErrorMessage(QDialog):
       no object.
     """
     #  QErrorMessage *QErrorMessage::qtHandler()
-    address = Rituals.call('ritual_ZN13QErrorMessage9qtHandlerEv')
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QErrorMessage9qtHandlerEv')
     return QErrorMessage._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +221,9 @@ class QErrorMessage(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QErrorMessage::QErrorMessage(QWidget *parent)
-    self._noteCreation(QErrorMessage, lambda: Rituals.call(
-        'ritual_ZN13QErrorMessageC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QErrorMessage, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QErrorMessageC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

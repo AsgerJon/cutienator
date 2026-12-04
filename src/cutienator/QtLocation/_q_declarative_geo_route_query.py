@@ -242,10 +242,9 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     """
     #  QString QDeclarativeGeoRouteQuery::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QDeclarativeGeoRouteQuery2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteQuery2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -929,10 +928,9 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeGeoRouteQuery::QDeclarativeGeoRouteQuery(QObject *parent)
-    self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.call(
-        'ritual_ZN25QDeclarativeGeoRouteQueryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteQueryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoRouteRequest)
   @overload(QGeoRouteRequest, QObject)
@@ -964,11 +962,10 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     """
     #  QDeclarativeGeoRouteQuery::QDeclarativeGeoRouteQuery(const
     #      QGeoRouteRequest &request, QObject *parent)
-    self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN25QDeclarativeGeoRouteQueryC1ERK16QGeoRouteRequestP7QObje'
-        'ct',
-        self._valueOf(request), self._addressOf(parent, 'QObject'),
-    ))
+        'ct', self._valueOf(request), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

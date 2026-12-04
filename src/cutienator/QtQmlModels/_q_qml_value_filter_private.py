@@ -156,9 +156,8 @@ class QQmlValueFilterPrivate(QQmlRoleFilterPrivate):
     https://doc.qt.io/qt-6/qqmlvaluefilterprivate.html#QQmlValueFilterPrivate
     """
     #  QQmlValueFilterPrivate::QQmlValueFilterPrivate()
-    self._noteCreation(QQmlValueFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQmlValueFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlValueFilterPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN22QQmlValueFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

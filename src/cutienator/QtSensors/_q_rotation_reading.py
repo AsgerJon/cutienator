@@ -115,10 +115,9 @@ class QRotationReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QRotationReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QRotationReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN16QRotationReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QRotationReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRotationReading::QRotationReading(QObject *parent)
-    self._noteCreation(QRotationReading, lambda: Rituals.call(
-        'ritual_ZN16QRotationReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRotationReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN16QRotationReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

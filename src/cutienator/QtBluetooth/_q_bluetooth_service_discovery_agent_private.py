@@ -781,10 +781,10 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
     #      QBluetoothServiceDiscoveryAgentPrivate(const
     #      QBluetoothServiceDiscoveryAgentPrivate &other)
     self._noteCreation(
-        QBluetoothServiceDiscoveryAgentPrivate, lambda: Rituals.call(
+        QBluetoothServiceDiscoveryAgentPrivate, lambda: Rituals.callFrom(
+            'QtBluetooth',
             'ritual_ZN38QBluetoothServiceDiscoveryAgentPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

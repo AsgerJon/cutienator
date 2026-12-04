@@ -338,9 +338,9 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::GlyphData::GlyphData()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.GlyphData, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.GlyphData, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -366,10 +366,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::GlyphData::GlyphData(const
       #      QCRhiDistanceFieldGlyphCache::GlyphData &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.GlyphData, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.GlyphData, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,9 +576,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::GlyphPosition::GlyphPosition()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.GlyphPosition,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -605,11 +606,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::GlyphPosition::GlyphPosition(const
       #      QCRhiDistanceFieldGlyphCache::GlyphPosition &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.GlyphPosition,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -891,9 +892,9 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::Metrics::Metrics()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.Metrics, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.Metrics, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCRhiDistanceFieldGlyphCache.Metrics) -> None:
@@ -916,10 +917,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::Metrics::Metrics(const
       #      QCRhiDistanceFieldGlyphCache::Metrics &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.Metrics, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.Metrics, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1193,9 +1194,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.ReferenceFont, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.ReferenceFont,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1222,11 +1224,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont(const
       #      QCRhiDistanceFieldGlyphCache::ReferenceFont &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.ReferenceFont, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.ReferenceFont,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1565,9 +1567,9 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::TexCoord::TexCoord()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TexCoord, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.TexCoord, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCRhiDistanceFieldGlyphCache.TexCoord) -> None:
@@ -1590,10 +1592,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::TexCoord::TexCoord(const
       #      QCRhiDistanceFieldGlyphCache::TexCoord &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TexCoord, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.TexCoord, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1966,11 +1968,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         from ..QtCore import QRect
         preallocRect = QRect()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoC1ERK5QR'
-              'ect',
-              self._valueOf(preallocRect),
-          ))
+              'ect', self._valueOf(preallocRect)))
 
     @overload(THIS)
     def __init__(
@@ -1996,10 +1997,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const
       #      QCRhiDistanceFieldGlyphCache::TextureInfo &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2272,9 +2273,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       """
       #  QCRhiDistanceFieldGlyphCache::TexturedPoint2D::TexturedPoint2D()
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TexturedPoint2D, lambda: Rituals.call(
-              'ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DC1Ev',
-          ))
+          QCRhiDistanceFieldGlyphCache.TexturedPoint2D,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -2301,11 +2304,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QCRhiDistanceFieldGlyphCache::TexturedPoint2D::TexturedPoint2D(const
       #      QCRhiDistanceFieldGlyphCache::TexturedPoint2D &other)
       self._noteCreation(
-          QCRhiDistanceFieldGlyphCache.TexturedPoint2D, lambda: Rituals.call(
+          QCRhiDistanceFieldGlyphCache.TexturedPoint2D,
+          lambda: Rituals.callFrom(
+              'QtCanvasPainter',
               'ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3147,10 +3150,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCRhiDistanceFieldGlyphCache::QCRhiDistanceFieldGlyphCache(QRhi *rhi)
-    self._noteCreation(QCRhiDistanceFieldGlyphCache, lambda: Rituals.call(
-        'ritual_ZN28QCRhiDistanceFieldGlyphCacheC1EP4QRhi',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(
+        QCRhiDistanceFieldGlyphCache, lambda: Rituals.callFrom(
+            'QtCanvasPainter',
+            'ritual_ZN28QCRhiDistanceFieldGlyphCacheC1EP4QRhi',
+            self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

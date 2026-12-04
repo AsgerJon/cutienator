@@ -133,10 +133,9 @@ class CandlestickAnimation(QObject):
       The text Qt gave back.
     """
     #  QString CandlestickAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20CandlestickAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20CandlestickAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,11 +346,10 @@ class CandlestickAnimation(QObject):
     """
     #  CandlestickAnimation::CandlestickAnimation(CandlestickChartItem *item,
     #      int duration, QEasingCurve &curve)
-    self._noteCreation(CandlestickAnimation, lambda: Rituals.call(
+    self._noteCreation(CandlestickAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN20CandlestickAnimationC1EP20CandlestickChartItemiR12QEasi'
-        'ngCurve',
-        self._addressOf(item), duration, self._addressOf(curve),
-    ))
+        'ngCurve', self._addressOf(item), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

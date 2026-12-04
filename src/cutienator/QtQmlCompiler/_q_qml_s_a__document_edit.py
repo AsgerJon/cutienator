@@ -189,10 +189,9 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const DocumentEdit &lhs, const DocumentEdit &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAeqERKNS_12DocumentEditES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_12DocumentEditES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -220,10 +219,9 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const DocumentEdit &lhs, const DocumentEdit &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAneERKNS_12DocumentEditES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_12DocumentEditES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -268,11 +266,10 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::DocumentEdit::DocumentEdit(const QString &filename, const
     #      SourceLocation &location, const QString &replacement)
-    self._noteCreation(DocumentEdit, lambda: Rituals.call(
+    self._noteCreation(DocumentEdit, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA12DocumentEditC1ERK7QStringRKNS_14SourceLocationES'
-        '3_',
-        filename, self._valueOf(location), replacement,
-    ))
+        '3_', filename, self._valueOf(location), replacement))
 
   @overload(THIS)
   def __init__(self, other: DocumentEdit) -> None:
@@ -291,9 +288,9 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QQmlSA::DocumentEdit::DocumentEdit(const DocumentEdit &a0)
-    self._noteCreation(DocumentEdit, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(DocumentEdit, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

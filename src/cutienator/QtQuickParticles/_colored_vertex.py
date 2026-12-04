@@ -398,9 +398,8 @@ class ColoredVertex(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/coloredvertex.html#ColoredVertex
     """
     #  ColoredVertex::ColoredVertex()
-    self._noteCreation(ColoredVertex, lambda: Rituals.call(
-        'ritual_ZN13ColoredVertexC1Ev',
-    ))
+    self._noteCreation(ColoredVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN13ColoredVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ColoredVertex) -> None:
@@ -418,9 +417,9 @@ class ColoredVertex(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  ColoredVertex::ColoredVertex(const ColoredVertex &other)
-    self._noteCreation(ColoredVertex, lambda: Rituals.call(
-        'ritual_ZN13ColoredVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ColoredVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN13ColoredVertexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

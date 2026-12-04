@@ -154,10 +154,9 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
       The text Qt gave back.
     """
     #  QString QQuickTimeLine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickTimeLine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTimeLine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,10 +359,9 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTimeLine::QQuickTimeLine(QObject *parent)
-    self._noteCreation(QQuickTimeLine, lambda: Rituals.call(
-        'ritual_ZN14QQuickTimeLineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTimeLine, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTimeLineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

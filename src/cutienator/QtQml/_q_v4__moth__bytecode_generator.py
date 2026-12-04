@@ -238,9 +238,9 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::ExceptionHandler::ExceptionHandler()
       self._noteCreation(
-          BytecodeGenerator.ExceptionHandler, lambda: Rituals.call(
-              'ritual_ZN3QV44Moth17BytecodeGenerator16ExceptionHandlerC1Ev',
-          ))
+          BytecodeGenerator.ExceptionHandler, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV44Moth17BytecodeGenerator16ExceptionHandlerC1Ev'))
 
     @overload(BytecodeGenerator)
     @overload(NoneType)
@@ -263,11 +263,10 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::BytecodeGenerator::ExceptionHandler::
       #      ExceptionHandler(BytecodeGenerator *generator)
       self._noteCreation(
-          BytecodeGenerator.ExceptionHandler, lambda: Rituals.call(
+          BytecodeGenerator.ExceptionHandler, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV44Moth17BytecodeGenerator16ExceptionHandlerC1EPS'
-              '1_',
-              self._addressOf(generator),
-          ))
+              '1_', self._addressOf(generator)))
 
     @overload(THIS)
     def __init__(self, a0: BytecodeGenerator.ExceptionHandler) -> None:
@@ -290,11 +289,10 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::BytecodeGenerator::ExceptionHandler::
       #      ExceptionHandler(const ExceptionHandler &a0)
       self._noteCreation(
-          BytecodeGenerator.ExceptionHandler, lambda: Rituals.call(
+          BytecodeGenerator.ExceptionHandler, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV44Moth17BytecodeGenerator16ExceptionHandlerC1ERK'
-              'S2_',
-              self._valueOf(a0),
-          ))
+              'S2_', self._valueOf(a0)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,9 +614,8 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-moth-bytecodegenerator-i.html#I
       """
       #  QV4::Moth::BytecodeGenerator::I::I()
-      self._noteCreation(BytecodeGenerator.I, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator1IC1Ev',
-      ))
+      self._noteCreation(BytecodeGenerator.I, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV44Moth17BytecodeGenerator1IC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: BytecodeGenerator.I) -> None:
@@ -640,10 +637,9 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::I::I(const
       #      QV4::Moth::BytecodeGenerator::I &other)
-      self._noteCreation(BytecodeGenerator.I, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator1IC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(BytecodeGenerator.I, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV44Moth17BytecodeGenerator1IC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -855,10 +851,9 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::Jump::Jump(BytecodeGenerator
       #      *generator, int instruction)
-      self._noteCreation(BytecodeGenerator.Jump, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator4JumpC1EPS1_i',
-          self._addressOf(generator), instruction,
-      ))
+      self._noteCreation(BytecodeGenerator.Jump, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV44Moth17BytecodeGenerator4JumpC1EPS1_i',
+          self._addressOf(generator), instruction))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1101,9 +1096,8 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-moth-bytecodegenerator-label.html#Label
       """
       #  QV4::Moth::BytecodeGenerator::Label::Label()
-      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1Ev',
-      ))
+      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1Ev'))
 
     @overload(BytecodeGenerator)
     @overload(NoneType)
@@ -1135,10 +1129,10 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::Label::Label(BytecodeGenerator
       #      *generator, LinkMode mode)
-      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.call(
+      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1EPS1_NS2_8LinkModeE',
-          self._addressOf(generator), mode.value,
-      ))
+          self._addressOf(generator), mode.value))
 
     @overload(THIS)
     def __init__(self, other: BytecodeGenerator.Label) -> None:
@@ -1160,10 +1154,9 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::Label::Label(const
       #      QV4::Moth::BytecodeGenerator::Label &other)
-      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(BytecodeGenerator.Label, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1343,9 +1336,10 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-moth-bytecodegenerator-labelinfo.html
       """
       #  QV4::Moth::BytecodeGenerator::LabelInfo::LabelInfo()
-      self._noteCreation(BytecodeGenerator.LabelInfo, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoC1Ev',
-      ))
+      self._noteCreation(
+          BytecodeGenerator.LabelInfo, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: BytecodeGenerator.LabelInfo) -> None:
@@ -1367,10 +1361,11 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::BytecodeGenerator::LabelInfo::LabelInfo(const
       #      QV4::Moth::BytecodeGenerator::LabelInfo &other)
-      self._noteCreation(BytecodeGenerator.LabelInfo, lambda: Rituals.call(
-          'ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          BytecodeGenerator.LabelInfo, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoC1ERKS2_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1893,10 +1888,9 @@ class BytecodeGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::BytecodeGenerator::BytecodeGenerator(int line, bool debug,
     #      bool storeSourceLocation)
-    self._noteCreation(BytecodeGenerator, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth17BytecodeGeneratorC1Eibb',
-        line, debug, storeSourceLocation,
-    ))
+    self._noteCreation(BytecodeGenerator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth17BytecodeGeneratorC1Eibb', line, debug,
+        storeSourceLocation))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

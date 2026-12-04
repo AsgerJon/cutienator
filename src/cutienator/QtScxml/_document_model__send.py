@@ -433,10 +433,9 @@ class Send(DocumentModel.Instruction):
       which stays Python's own.
     """
     #  DocumentModel::Send::Send(const XmlLocation &xmlLocation)
-    self._noteCreation(Send, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel4SendC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(Send, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel4SendC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

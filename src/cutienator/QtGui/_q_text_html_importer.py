@@ -292,9 +292,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       Qt's own words: https://doc.qt.io/qt-6/qtexthtmlimporter-list.html#List
       """
       #  QTextHtmlImporter::List::List()
-      self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.call(
-          'ritual_ZN17QTextHtmlImporter4ListC1Ev',
-      ))
+      self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN17QTextHtmlImporter4ListC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.List) -> None:
@@ -312,9 +311,9 @@ class QTextHtmlImporter(QTextHtmlParser):
         stays Python's own.
       """
       #  QTextHtmlImporter::List::List(const QTextHtmlImporter::List &other)
-      self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.call(
-          'ritual_ZN17QTextHtmlImporter4ListC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN17QTextHtmlImporter4ListC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,9 +564,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       """
       #  QTextHtmlImporter::RowColSpanInfo::RowColSpanInfo()
       self._noteCreation(
-          QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.call(
-              'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1Ev',
-          ))
+          QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.RowColSpanInfo) -> None:
@@ -590,10 +588,10 @@ class QTextHtmlImporter(QTextHtmlParser):
       #  QTextHtmlImporter::RowColSpanInfo::RowColSpanInfo(const
       #      QTextHtmlImporter::RowColSpanInfo &other)
       self._noteCreation(
-          QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.call(
+          QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -848,9 +846,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       https://doc.qt.io/qt-6/qtexthtmlimporter-table.html#Table
       """
       #  QTextHtmlImporter::Table::Table()
-      self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.call(
-          'ritual_ZN17QTextHtmlImporter5TableC1Ev',
-      ))
+      self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN17QTextHtmlImporter5TableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.Table) -> None:
@@ -870,9 +867,9 @@ class QTextHtmlImporter(QTextHtmlParser):
       """
       #  QTextHtmlImporter::Table::Table(const QTextHtmlImporter::Table
       #      &other)
-      self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.call(
-          'ritual_ZN17QTextHtmlImporter5TableC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN17QTextHtmlImporter5TableC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1170,11 +1167,10 @@ class QTextHtmlImporter(QTextHtmlParser):
       #  QTextHtmlImporter::TableCellIterator::TableCellIterator(QTextTable
       #      *t)
       self._noteCreation(
-          QTextHtmlImporter.TableCellIterator, lambda: Rituals.call(
+          QTextHtmlImporter.TableCellIterator, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QTextHtmlImporter17TableCellIteratorC1EP10QTextTa'
-              'ble',
-              self._addressOf(t),
-          ))
+              'ble', self._addressOf(t)))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.TableCellIterator) -> None:
@@ -1197,10 +1193,10 @@ class QTextHtmlImporter(QTextHtmlParser):
       #  QTextHtmlImporter::TableCellIterator::TableCellIterator(const
       #      QTextHtmlImporter::TableCellIterator &other)
       self._noteCreation(
-          QTextHtmlImporter.TableCellIterator, lambda: Rituals.call(
+          QTextHtmlImporter.TableCellIterator, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN17QTextHtmlImporter17TableCellIteratorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1688,9 +1684,9 @@ class QTextHtmlImporter(QTextHtmlParser):
       Python's own.
     """
     #  QTextHtmlImporter::QTextHtmlImporter(const QTextHtmlImporter &other)
-    self._noteCreation(QTextHtmlImporter, lambda: Rituals.call(
-        'ritual_ZN17QTextHtmlImporterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextHtmlImporter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QTextHtmlImporterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

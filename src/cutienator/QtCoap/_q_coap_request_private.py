@@ -126,11 +126,10 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     """
     #  QCoapRequest QCoapRequestPrivate::createRequest(const QCoapRequest
     #      &other, QtCoap::Method method, bool isSecure)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN19QCoapRequestPrivate13createRequestERK12QCoapRequestN6Qt'
-        'Coap6MethodEb',
-        CuteMixin._valueOf(other), method.value, isSecure,
-    )
+        'Coap6MethodEb', CuteMixin._valueOf(other), method.value, isSecure)
     from . import QCoapRequest
     return QCoapRequest._cuteOwning(address)
 
@@ -160,10 +159,9 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool secure)
-    address = Rituals.call(
-        'ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb',
-        CuteMixin._valueOf(url), secure,
-    )
+    address = Rituals.callFrom(
+        'QtCoap', 'ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb',
+        CuteMixin._valueOf(url), secure)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -183,10 +181,9 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QCoapRequestPrivate::isUrlValid(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtCoap', 'ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl',
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

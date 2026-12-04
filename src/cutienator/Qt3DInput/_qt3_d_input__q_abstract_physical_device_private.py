@@ -174,9 +174,10 @@ class QAbstractPhysicalDevicePrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DInput::QAbstractPhysicalDevicePrivate::
     #      QAbstractPhysicalDevicePrivate()
-    self._noteCreation(QAbstractPhysicalDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput30QAbstractPhysicalDevicePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractPhysicalDevicePrivate, lambda: Rituals.callFrom(
+            'Qt3DInput',
+            'ritual_ZN9Qt3DInput30QAbstractPhysicalDevicePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

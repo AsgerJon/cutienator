@@ -153,10 +153,9 @@ class QmlAccelerometerReading(QmlSensorReading):
     """
     #  QString QmlAccelerometerReading::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QmlAccelerometerReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN23QmlAccelerometerReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_x_offset() -> int:
@@ -167,9 +166,9 @@ class QmlAccelerometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlaccelerometerreading.html
     """
     #  size_t QmlAccelerometerReading::_qt_property_m_x_offset()
-    return Rituals.call(
-        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_x_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_x_offsetEv')
 
   @staticmethod
   def _qt_property_m_y_offset() -> int:
@@ -180,9 +179,9 @@ class QmlAccelerometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlaccelerometerreading.html
     """
     #  size_t QmlAccelerometerReading::_qt_property_m_y_offset()
-    return Rituals.call(
-        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_y_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_y_offsetEv')
 
   @staticmethod
   def _qt_property_m_z_offset() -> int:
@@ -193,9 +192,9 @@ class QmlAccelerometerReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlaccelerometerreading.html
     """
     #  size_t QmlAccelerometerReading::_qt_property_m_z_offset()
-    return Rituals.call(
-        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_z_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN23QmlAccelerometerReading23_qt_property_m_z_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,10 +368,10 @@ class QmlAccelerometerReading(QmlSensorReading):
     """
     #  QmlAccelerometerReading::QmlAccelerometerReading(QAccelerometer
     #      *sensor)
-    self._noteCreation(QmlAccelerometerReading, lambda: Rituals.call(
+    self._noteCreation(QmlAccelerometerReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN23QmlAccelerometerReadingC1EP14QAccelerometer',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

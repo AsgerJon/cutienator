@@ -113,10 +113,9 @@ class QLidSensor(QSensor):
       The text Qt gave back.
     """
     #  QString QLidSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QLidSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QLidSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,10 +212,9 @@ class QLidSensor(QSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLidSensor::QLidSensor(QObject *parent)
-    self._noteCreation(QLidSensor, lambda: Rituals.call(
-        'ritual_ZN10QLidSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QLidSensor, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QLidSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

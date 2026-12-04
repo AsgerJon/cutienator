@@ -189,12 +189,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Add::call(ExecutionEngine *a0, const
       #      Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime3Add4callEPNS_15ExecutionEngineERKNS_5Value'
-          'ES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
-          CuteMixin._valueOf(right),
-      )
+          'ES6_', CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,9 +257,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-add.html#Add
       """
       #  QV4::Runtime::Add::Add()
-      self._noteCreation(Runtime.Add, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3AddC1Ev',
-      ))
+      self._noteCreation(Runtime.Add, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3AddC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Add) -> None:
@@ -278,9 +276,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Add::Add(const QV4::Runtime::Add &other)
-      self._noteCreation(Runtime.Add, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3AddC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Add, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3AddC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,11 +376,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::ArrayLiteral::call(ExecutionEngine *a0,
       #      Value *a1, uint a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12ArrayLiteral4callEPNS_15ExecutionEngineEP'
-          'NS_5ValueEj',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(values), length,
-      )
+          'NS_5ValueEj', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(values), length)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,9 +446,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-arrayliteral.html#ArrayLiteral
       """
       #  QV4::Runtime::ArrayLiteral::ArrayLiteral()
-      self._noteCreation(Runtime.ArrayLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12ArrayLiteralC1Ev',
-      ))
+      self._noteCreation(Runtime.ArrayLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12ArrayLiteralC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ArrayLiteral) -> None:
@@ -471,10 +468,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ArrayLiteral::ArrayLiteral(const
       #      QV4::Runtime::ArrayLiteral &other)
-      self._noteCreation(Runtime.ArrayLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12ArrayLiteralC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ArrayLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12ArrayLiteralC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,12 +565,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::As::call(ExecutionEngine *a0, const
       #      Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime2As4callEPNS_15ExecutionEngineERKNS_5ValueE'
-          'S6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(lval),
-          CuteMixin._valueOf(rval),
-      )
+          'S6_', CuteMixin._addressOf(engine), CuteMixin._valueOf(lval),
+          CuteMixin._valueOf(rval))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,9 +633,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-as.html#As
       """
       #  QV4::Runtime::As::As()
-      self._noteCreation(Runtime.As, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime2AsC1Ev',
-      ))
+      self._noteCreation(Runtime.As, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime2AsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.As) -> None:
@@ -658,9 +652,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::As::As(const QV4::Runtime::As &other)
-      self._noteCreation(Runtime.As, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime2AsC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.As, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime2AsC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,10 +737,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::BitAnd::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime6BitAnd4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitAnd4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,9 +803,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-bitand.html#BitAnd
       """
       #  QV4::Runtime::BitAnd::BitAnd()
-      self._noteCreation(Runtime.BitAnd, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6BitAndC1Ev',
-      ))
+      self._noteCreation(Runtime.BitAnd, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitAndC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.BitAnd) -> None:
@@ -831,9 +822,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::BitAnd::BitAnd(const QV4::Runtime::BitAnd &other)
-      self._noteCreation(Runtime.BitAnd, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6BitAndC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.BitAnd, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitAndC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,10 +908,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::BitOr::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime5BitOr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5BitOr4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -984,9 +974,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-bitor.html#BitOr
       """
       #  QV4::Runtime::BitOr::BitOr()
-      self._noteCreation(Runtime.BitOr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime5BitOrC1Ev',
-      ))
+      self._noteCreation(Runtime.BitOr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5BitOrC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.BitOr) -> None:
@@ -1004,9 +993,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::BitOr::BitOr(const QV4::Runtime::BitOr &other)
-      self._noteCreation(Runtime.BitOr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime5BitOrC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.BitOr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5BitOrC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1090,10 +1079,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::BitXor::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime6BitXor4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitXor4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1157,9 +1145,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-bitxor.html#BitXor
       """
       #  QV4::Runtime::BitXor::BitXor()
-      self._noteCreation(Runtime.BitXor, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6BitXorC1Ev',
-      ))
+      self._noteCreation(Runtime.BitXor, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitXorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.BitXor) -> None:
@@ -1177,9 +1164,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::BitXor::BitXor(const QV4::Runtime::BitXor &other)
-      self._noteCreation(Runtime.BitXor, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6BitXorC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.BitXor, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6BitXorC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1282,12 +1269,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallGlobalLookup::call(ExecutionEngine
       #      *a0, uint a1, Value *a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16CallGlobalLookup4callEPNS_15ExecutionEngi'
-          'neEjPNS_5ValueEi',
-          CuteMixin._addressOf(engine), index, CuteMixin._addressOf(argv),
-          argc,
-      )
+          'neEjPNS_5ValueEi', CuteMixin._addressOf(engine), index,
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1353,9 +1339,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callgloballookup.html
       """
       #  QV4::Runtime::CallGlobalLookup::CallGlobalLookup()
-      self._noteCreation(Runtime.CallGlobalLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CallGlobalLookupC1Ev',
-      ))
+      self._noteCreation(Runtime.CallGlobalLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CallGlobalLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallGlobalLookup) -> None:
@@ -1377,10 +1362,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallGlobalLookup::CallGlobalLookup(const
       #      QV4::Runtime::CallGlobalLookup &other)
-      self._noteCreation(Runtime.CallGlobalLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CallGlobalLookupC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallGlobalLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CallGlobalLookupC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1479,12 +1463,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallName::call(ExecutionEngine *a0, int
       #      a1, Value *a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime8CallName4callEPNS_15ExecutionEngineEiPNS_5'
-          'ValueEi',
-          CuteMixin._addressOf(engine), nameIndex,
-          CuteMixin._addressOf(argv), argc,
-      )
+          'ValueEi', CuteMixin._addressOf(engine), nameIndex,
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1549,9 +1532,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callname.html#CallName
       """
       #  QV4::Runtime::CallName::CallName()
-      self._noteCreation(Runtime.CallName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8CallNameC1Ev',
-      ))
+      self._noteCreation(Runtime.CallName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8CallNameC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallName) -> None:
@@ -1571,9 +1553,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallName::CallName(const QV4::Runtime::CallName
       #      &other)
-      self._noteCreation(Runtime.CallName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8CallNameC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8CallNameC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1675,11 +1657,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::CallPossiblyDirectEval::call(ExecutionEngine *a0,
       #      Value *a1, int a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime22CallPossiblyDirectEval4callEPNS_15Executi'
-          'onEngineEPNS_5ValueEi',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(argv), argc,
-      )
+          'onEngineEPNS_5ValueEi', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1747,9 +1729,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallPossiblyDirectEval::CallPossiblyDirectEval()
       self._noteCreation(
-          Runtime.CallPossiblyDirectEval, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime22CallPossiblyDirectEvalC1Ev',
-          ))
+          Runtime.CallPossiblyDirectEval, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime22CallPossiblyDirectEvalC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallPossiblyDirectEval) -> None:
@@ -1772,10 +1753,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::CallPossiblyDirectEval::CallPossiblyDirectEval(const
       #      QV4::Runtime::CallPossiblyDirectEval &other)
       self._noteCreation(
-          Runtime.CallPossiblyDirectEval, lambda: Rituals.call(
+          Runtime.CallPossiblyDirectEval, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime22CallPossiblyDirectEvalC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1887,12 +1868,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallProperty::call(ExecutionEngine *a0,
       #      const Value &a1, int a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12CallProperty4callEPNS_15ExecutionEngineER'
-          'KNS_5ValueEiPS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(baseRef),
-          nameIndex, CuteMixin._addressOf(argv), argc,
-      )
+          'KNS_5ValueEiPS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(baseRef), nameIndex, CuteMixin._addressOf(argv),
+          argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1958,9 +1939,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callproperty.html#CallProperty
       """
       #  QV4::Runtime::CallProperty::CallProperty()
-      self._noteCreation(Runtime.CallProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12CallPropertyC1Ev',
-      ))
+      self._noteCreation(Runtime.CallProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12CallPropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallProperty) -> None:
@@ -1981,10 +1961,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallProperty::CallProperty(const
       #      QV4::Runtime::CallProperty &other)
-      self._noteCreation(Runtime.CallProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12CallPropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12CallPropertyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2097,12 +2076,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallPropertyLookup::call(ExecutionEngine
       #      *a0, const Value &a1, uint a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime18CallPropertyLookup4callEPNS_15ExecutionEn'
-          'gineERKNS_5ValueEjPS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(base), index,
-          CuteMixin._addressOf(argv), argc,
-      )
+          'gineERKNS_5ValueEjPS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(base), index, CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2168,9 +2146,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callpropertylookup.html
       """
       #  QV4::Runtime::CallPropertyLookup::CallPropertyLookup()
-      self._noteCreation(Runtime.CallPropertyLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CallPropertyLookupC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CallPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CallPropertyLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallPropertyLookup) -> None:
@@ -2192,10 +2170,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallPropertyLookup::CallPropertyLookup(const
       #      QV4::Runtime::CallPropertyLookup &other)
-      self._noteCreation(Runtime.CallPropertyLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CallPropertyLookupC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CallPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CallPropertyLookupC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2301,12 +2279,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::CallQmlContextPropertyLookup::call(ExecutionEngine
       #      *a0, uint a1, Value *a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime28CallQmlContextPropertyLookup4callEPNS_15E'
-          'xecutionEngineEjPNS_5ValueEi',
-          CuteMixin._addressOf(engine), index, CuteMixin._addressOf(argv),
-          argc,
-      )
+          'xecutionEngineEjPNS_5ValueEi', CuteMixin._addressOf(engine),
+          index, CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2376,9 +2353,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::CallQmlContextPropertyLookup::
       #      CallQmlContextPropertyLookup()
       self._noteCreation(
-          Runtime.CallQmlContextPropertyLookup, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime28CallQmlContextPropertyLookupC1Ev',
-          ))
+          Runtime.CallQmlContextPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime28CallQmlContextPropertyLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallQmlContextPropertyLookup) -> None:
@@ -2403,10 +2380,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      CallQmlContextPropertyLookup(const
       #      QV4::Runtime::CallQmlContextPropertyLookup &other)
       self._noteCreation(
-          Runtime.CallQmlContextPropertyLookup, lambda: Rituals.call(
+          Runtime.CallQmlContextPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime28CallQmlContextPropertyLookupC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2509,12 +2486,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallValue::call(ExecutionEngine *a0,
       #      const Value &a1, Value *a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime9CallValue4callEPNS_15ExecutionEngineERKNS_'
-          '5ValueEPS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(func),
-          CuteMixin._addressOf(argv), argc,
-      )
+          '5ValueEPS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(func), CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2579,9 +2555,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callvalue.html#CallValue
       """
       #  QV4::Runtime::CallValue::CallValue()
-      self._noteCreation(Runtime.CallValue, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9CallValueC1Ev',
-      ))
+      self._noteCreation(Runtime.CallValue, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9CallValueC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallValue) -> None:
@@ -2602,9 +2577,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallValue::CallValue(const QV4::Runtime::CallValue
       #      &other)
-      self._noteCreation(Runtime.CallValue, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9CallValueC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallValue, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9CallValueC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2722,12 +2697,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallWithReceiver::call(ExecutionEngine
       #      *a0, const Value &a1, const Value &a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16CallWithReceiver4callEPNS_15ExecutionEngi'
-          'neERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(func),
-          CuteMixin._valueOf(thisObject), CuteMixin._addressOf(argv), argc,
-      )
+          'neERKNS_5ValueES6_PS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(func), CuteMixin._valueOf(thisObject),
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2793,9 +2768,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callwithreceiver.html
       """
       #  QV4::Runtime::CallWithReceiver::CallWithReceiver()
-      self._noteCreation(Runtime.CallWithReceiver, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CallWithReceiverC1Ev',
-      ))
+      self._noteCreation(Runtime.CallWithReceiver, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CallWithReceiverC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallWithReceiver) -> None:
@@ -2817,10 +2791,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallWithReceiver::CallWithReceiver(const
       #      QV4::Runtime::CallWithReceiver &other)
-      self._noteCreation(Runtime.CallWithReceiver, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CallWithReceiverC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallWithReceiver, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CallWithReceiverC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2937,12 +2910,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CallWithSpread::call(ExecutionEngine
       #      *a0, const Value &a1, const Value &a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime14CallWithSpread4callEPNS_15ExecutionEngine'
-          'ERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
-          CuteMixin._valueOf(thisObject), CuteMixin._addressOf(argv), argc,
-      )
+          'ERKNS_5ValueES6_PS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(function), CuteMixin._valueOf(thisObject),
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3008,9 +2981,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-callwithspread.html#CallWithSpread
       """
       #  QV4::Runtime::CallWithSpread::CallWithSpread()
-      self._noteCreation(Runtime.CallWithSpread, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14CallWithSpreadC1Ev',
-      ))
+      self._noteCreation(Runtime.CallWithSpread, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14CallWithSpreadC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CallWithSpread) -> None:
@@ -3032,10 +3004,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CallWithSpread::CallWithSpread(const
       #      QV4::Runtime::CallWithSpread &other)
-      self._noteCreation(Runtime.CallWithSpread, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14CallWithSpreadC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CallWithSpread, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14CallWithSpreadC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3119,11 +3090,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  void QV4::Runtime::CloneBlockContext::call(ExecutionEngine *a0)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime17CloneBlockContext4callEPNS_15ExecutionEng'
-          'ineE',
-          CuteMixin._addressOf(engine),
-      )
+          'ineE', CuteMixin._addressOf(engine))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3189,9 +3159,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-cloneblockcontext.html
       """
       #  QV4::Runtime::CloneBlockContext::CloneBlockContext()
-      self._noteCreation(Runtime.CloneBlockContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17CloneBlockContextC1Ev',
-      ))
+      self._noteCreation(Runtime.CloneBlockContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17CloneBlockContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CloneBlockContext) -> None:
@@ -3213,10 +3182,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CloneBlockContext::CloneBlockContext(const
       #      QV4::Runtime::CloneBlockContext &other)
-      self._noteCreation(Runtime.CloneBlockContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17CloneBlockContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CloneBlockContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17CloneBlockContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3301,10 +3269,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Closure::call(ExecutionEngine *a0, int
       #      a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime7Closure4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(engine), functionId,
-      )
+          CuteMixin._addressOf(engine), functionId)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3368,9 +3336,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-closure.html#Closure
       """
       #  QV4::Runtime::Closure::Closure()
-      self._noteCreation(Runtime.Closure, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime7ClosureC1Ev',
-      ))
+      self._noteCreation(Runtime.Closure, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime7ClosureC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Closure) -> None:
@@ -3388,9 +3355,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::Closure::Closure(const QV4::Runtime::Closure &other)
-      self._noteCreation(Runtime.Closure, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime7ClosureC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Closure, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime7ClosureC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3477,10 +3444,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareEqual::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12CompareEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3546,9 +3513,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-compareequal.html#CompareEqual
       """
       #  QV4::Runtime::CompareEqual::CompareEqual()
-      self._noteCreation(Runtime.CompareEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12CompareEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12CompareEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareEqual) -> None:
@@ -3569,10 +3535,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareEqual::CompareEqual(const
       #      QV4::Runtime::CompareEqual &other)
-      self._noteCreation(Runtime.CompareEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12CompareEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12CompareEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3660,10 +3625,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareGreaterEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime19CompareGreaterEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
-      )
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3729,9 +3694,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparegreaterequal.html
       """
       #  QV4::Runtime::CompareGreaterEqual::CompareGreaterEqual()
-      self._noteCreation(Runtime.CompareGreaterEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19CompareGreaterEqualC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CompareGreaterEqual, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19CompareGreaterEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareGreaterEqual) -> None:
@@ -3753,10 +3718,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareGreaterEqual::CompareGreaterEqual(const
       #      QV4::Runtime::CompareGreaterEqual &other)
-      self._noteCreation(Runtime.CompareGreaterEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19CompareGreaterEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CompareGreaterEqual, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19CompareGreaterEqualC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3844,10 +3809,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareGreaterThan::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime18CompareGreaterThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
-      )
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3913,9 +3878,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparegreaterthan.html
       """
       #  QV4::Runtime::CompareGreaterThan::CompareGreaterThan()
-      self._noteCreation(Runtime.CompareGreaterThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CompareGreaterThanC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CompareGreaterThan, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CompareGreaterThanC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareGreaterThan) -> None:
@@ -3937,10 +3902,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareGreaterThan::CompareGreaterThan(const
       #      QV4::Runtime::CompareGreaterThan &other)
-      self._noteCreation(Runtime.CompareGreaterThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CompareGreaterThanC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CompareGreaterThan, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CompareGreaterThanC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4036,12 +4001,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareIn::call(ExecutionEngine *a0, const Value
       #      &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime9CompareIn4callEPNS_15ExecutionEngineERKNS_'
-          '5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
-          CuteMixin._valueOf(right),
-      )
+          '5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4106,9 +4070,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparein.html#CompareIn
       """
       #  QV4::Runtime::CompareIn::CompareIn()
-      self._noteCreation(Runtime.CompareIn, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9CompareInC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareIn, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9CompareInC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareIn) -> None:
@@ -4129,9 +4092,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareIn::CompareIn(const QV4::Runtime::CompareIn
       #      &other)
-      self._noteCreation(Runtime.CompareIn, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9CompareInC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareIn, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9CompareInC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4230,12 +4193,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareInstanceof::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime17CompareInstanceof4callEPNS_15ExecutionEng'
-          'ineERKNS_5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
-          CuteMixin._valueOf(right),
-      )
+          'ineERKNS_5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4301,9 +4263,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-compareinstanceof.html
       """
       #  QV4::Runtime::CompareInstanceof::CompareInstanceof()
-      self._noteCreation(Runtime.CompareInstanceof, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17CompareInstanceofC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareInstanceof, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17CompareInstanceofC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareInstanceof) -> None:
@@ -4325,10 +4286,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareInstanceof::CompareInstanceof(const
       #      QV4::Runtime::CompareInstanceof &other)
-      self._noteCreation(Runtime.CompareInstanceof, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17CompareInstanceofC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareInstanceof, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17CompareInstanceofC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4416,10 +4376,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareLessEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16CompareLessEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
-      )
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4485,9 +4445,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparelessequal.html
       """
       #  QV4::Runtime::CompareLessEqual::CompareLessEqual()
-      self._noteCreation(Runtime.CompareLessEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CompareLessEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareLessEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CompareLessEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareLessEqual) -> None:
@@ -4509,10 +4468,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareLessEqual::CompareLessEqual(const
       #      QV4::Runtime::CompareLessEqual &other)
-      self._noteCreation(Runtime.CompareLessEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16CompareLessEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareLessEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16CompareLessEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4599,10 +4557,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareLessThan::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15CompareLessThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
-      )
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4668,9 +4626,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparelessthan.html#CompareLessThan
       """
       #  QV4::Runtime::CompareLessThan::CompareLessThan()
-      self._noteCreation(Runtime.CompareLessThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15CompareLessThanC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareLessThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15CompareLessThanC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareLessThan) -> None:
@@ -4692,10 +4649,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareLessThan::CompareLessThan(const
       #      QV4::Runtime::CompareLessThan &other)
-      self._noteCreation(Runtime.CompareLessThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15CompareLessThanC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareLessThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15CompareLessThanC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4782,10 +4738,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareNotEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15CompareNotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4851,9 +4807,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparenotequal.html#CompareNotEqual
       """
       #  QV4::Runtime::CompareNotEqual::CompareNotEqual()
-      self._noteCreation(Runtime.CompareNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15CompareNotEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.CompareNotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15CompareNotEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareNotEqual) -> None:
@@ -4875,10 +4830,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareNotEqual::CompareNotEqual(const
       #      QV4::Runtime::CompareNotEqual &other)
-      self._noteCreation(Runtime.CompareNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15CompareNotEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CompareNotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15CompareNotEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4966,10 +4920,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareStrictEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime18CompareStrictEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5035,9 +4989,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparestrictequal.html
       """
       #  QV4::Runtime::CompareStrictEqual::CompareStrictEqual()
-      self._noteCreation(Runtime.CompareStrictEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CompareStrictEqualC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CompareStrictEqual, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CompareStrictEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareStrictEqual) -> None:
@@ -5059,10 +5013,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareStrictEqual::CompareStrictEqual(const
       #      QV4::Runtime::CompareStrictEqual &other)
-      self._noteCreation(Runtime.CompareStrictEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18CompareStrictEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CompareStrictEqual, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18CompareStrictEqualC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5150,11 +5104,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::CompareStrictNotEqual::call(const Value &a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime21CompareStrictNotEqual4callERKNS_5ValueES4'
-          '_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          '_', CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5220,9 +5173,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-comparestrictnotequal.html
       """
       #  QV4::Runtime::CompareStrictNotEqual::CompareStrictNotEqual()
-      self._noteCreation(Runtime.CompareStrictNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime21CompareStrictNotEqualC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CompareStrictNotEqual, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime21CompareStrictNotEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CompareStrictNotEqual) -> None:
@@ -5244,10 +5197,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CompareStrictNotEqual::CompareStrictNotEqual(const
       #      QV4::Runtime::CompareStrictNotEqual &other)
-      self._noteCreation(Runtime.CompareStrictNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime21CompareStrictNotEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CompareStrictNotEqual, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime21CompareStrictNotEqualC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5361,12 +5315,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Construct::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime9Construct4callEPNS_15ExecutionEngineERKNS_'
-          '5ValueES6_PS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
-          CuteMixin._valueOf(newTarget), CuteMixin._addressOf(argv), argc,
-      )
+          '5ValueES6_PS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(function), CuteMixin._valueOf(newTarget),
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5431,9 +5385,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-construct.html#Construct
       """
       #  QV4::Runtime::Construct::Construct()
-      self._noteCreation(Runtime.Construct, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9ConstructC1Ev',
-      ))
+      self._noteCreation(Runtime.Construct, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9ConstructC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Construct) -> None:
@@ -5454,9 +5407,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::Construct::Construct(const QV4::Runtime::Construct
       #      &other)
-      self._noteCreation(Runtime.Construct, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9ConstructC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Construct, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9ConstructC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5575,12 +5528,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::ConstructWithSpread::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2, Value *a3, int a4)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime19ConstructWithSpread4callEPNS_15ExecutionE'
-          'ngineERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
-          CuteMixin._valueOf(newTarget), CuteMixin._addressOf(argv), argc,
-      )
+          'ngineERKNS_5ValueES6_PS4_i', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(function), CuteMixin._valueOf(newTarget),
+          CuteMixin._addressOf(argv), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5646,9 +5599,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-constructwithspread.html
       """
       #  QV4::Runtime::ConstructWithSpread::ConstructWithSpread()
-      self._noteCreation(Runtime.ConstructWithSpread, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ConstructWithSpreadC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.ConstructWithSpread, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ConstructWithSpreadC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ConstructWithSpread) -> None:
@@ -5670,10 +5623,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ConstructWithSpread::ConstructWithSpread(const
       #      QV4::Runtime::ConstructWithSpread &other)
-      self._noteCreation(Runtime.ConstructWithSpread, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ConstructWithSpreadC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.ConstructWithSpread, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ConstructWithSpreadC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5764,11 +5717,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::ConvertThisToObject::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime19ConvertThisToObject4callEPNS_15ExecutionE'
-          'ngineERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(t),
-      )
+          'ngineERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(t))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5834,9 +5787,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-convertthistoobject.html
       """
       #  QV4::Runtime::ConvertThisToObject::ConvertThisToObject()
-      self._noteCreation(Runtime.ConvertThisToObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ConvertThisToObjectC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.ConvertThisToObject, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ConvertThisToObjectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ConvertThisToObject) -> None:
@@ -5858,10 +5811,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ConvertThisToObject::ConvertThisToObject(const
       #      QV4::Runtime::ConvertThisToObject &other)
-      self._noteCreation(Runtime.ConvertThisToObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ConvertThisToObjectC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.ConvertThisToObject, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ConvertThisToObjectC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5967,13 +5920,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CreateClass::call(ExecutionEngine *a0,
       #      int a1, const Value &a2, Value *a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime11CreateClass4callEPNS_15ExecutionEngineEiR'
-          'KNS_5ValueEPS4_',
-          CuteMixin._addressOf(engine), classIndex,
+          'KNS_5ValueEPS4_', CuteMixin._addressOf(engine), classIndex,
           CuteMixin._valueOf(superClass),
-          CuteMixin._addressOf(computedNames),
-      )
+          CuteMixin._addressOf(computedNames))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6039,9 +5991,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-createclass.html#CreateClass
       """
       #  QV4::Runtime::CreateClass::CreateClass()
-      self._noteCreation(Runtime.CreateClass, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11CreateClassC1Ev',
-      ))
+      self._noteCreation(Runtime.CreateClass, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11CreateClassC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CreateClass) -> None:
@@ -6062,9 +6013,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CreateClass::CreateClass(const
       #      QV4::Runtime::CreateClass &other)
-      self._noteCreation(Runtime.CreateClass, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11CreateClassC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.CreateClass, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11CreateClassC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6152,11 +6103,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::CreateMappedArgumentsObject::call(ExecutionEngine
       #      *a0)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime27CreateMappedArgumentsObject4callEPNS_15Ex'
-          'ecutionEngineE',
-          CuteMixin._addressOf(engine),
-      )
+          'ecutionEngineE', CuteMixin._addressOf(engine))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6226,9 +6176,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::CreateMappedArgumentsObject::
       #      CreateMappedArgumentsObject()
       self._noteCreation(
-          Runtime.CreateMappedArgumentsObject, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectC1Ev',
-          ))
+          Runtime.CreateMappedArgumentsObject, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CreateMappedArgumentsObject) -> None:
@@ -6253,10 +6203,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      CreateMappedArgumentsObject(const
       #      QV4::Runtime::CreateMappedArgumentsObject &other)
       self._noteCreation(
-          Runtime.CreateMappedArgumentsObject, lambda: Rituals.call(
+          Runtime.CreateMappedArgumentsObject, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6345,11 +6295,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::CreateRestParameter::call(ExecutionEngine *a0, int
       #      a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime19CreateRestParameter4callEPNS_15ExecutionE'
-          'ngineEi',
-          CuteMixin._addressOf(engine), argIndex,
-      )
+          'ngineEi', CuteMixin._addressOf(engine), argIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6415,9 +6364,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-createrestparameter.html
       """
       #  QV4::Runtime::CreateRestParameter::CreateRestParameter()
-      self._noteCreation(Runtime.CreateRestParameter, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19CreateRestParameterC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.CreateRestParameter, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19CreateRestParameterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CreateRestParameter) -> None:
@@ -6439,10 +6388,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::CreateRestParameter::CreateRestParameter(const
       #      QV4::Runtime::CreateRestParameter &other)
-      self._noteCreation(Runtime.CreateRestParameter, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19CreateRestParameterC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.CreateRestParameter, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19CreateRestParameterC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6530,11 +6479,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::CreateUnmappedArgumentsObject::call(
       #      ExecutionEngine *a0)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObject4callEPNS_15'
-          'ExecutionEngineE',
-          CuteMixin._addressOf(engine),
-      )
+          'ExecutionEngineE', CuteMixin._addressOf(engine))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6604,9 +6552,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::CreateUnmappedArgumentsObject::
       #      CreateUnmappedArgumentsObject()
       self._noteCreation(
-          Runtime.CreateUnmappedArgumentsObject, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectC1Ev',
-          ))
+          Runtime.CreateUnmappedArgumentsObject, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.CreateUnmappedArgumentsObject) -> None:
@@ -6632,10 +6580,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      CreateUnmappedArgumentsObject(const
       #      QV4::Runtime::CreateUnmappedArgumentsObject &other)
       self._noteCreation(
-          Runtime.CreateUnmappedArgumentsObject, lambda: Rituals.call(
+          Runtime.CreateUnmappedArgumentsObject, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6728,10 +6676,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::DeclareVar::call(ExecutionEngine *a0, Bool a1,
       #      int a2)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime10DeclareVar4callEPNS_15ExecutionEngineEji',
-          CuteMixin._addressOf(engine), deletable, nameIndex,
-      )
+          CuteMixin._addressOf(engine), deletable, nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6797,9 +6745,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-declarevar.html#DeclareVar
       """
       #  QV4::Runtime::DeclareVar::DeclareVar()
-      self._noteCreation(Runtime.DeclareVar, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10DeclareVarC1Ev',
-      ))
+      self._noteCreation(Runtime.DeclareVar, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10DeclareVarC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DeclareVar) -> None:
@@ -6820,9 +6767,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DeclareVar::DeclareVar(const QV4::Runtime::DeclareVar
       #      &other)
-      self._noteCreation(Runtime.DeclareVar, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10DeclareVarC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.DeclareVar, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10DeclareVarC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6919,11 +6866,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::DeleteName::call(ExecutionEngine *a0,
       #      Function *a1, int a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime10DeleteName4callEPNS_15ExecutionEngineEPNS'
-          '_8FunctionEi',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(function), name,
-      )
+          '_8FunctionEi', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(function), name)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6989,9 +6936,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-deletename.html#DeleteName
       """
       #  QV4::Runtime::DeleteName::DeleteName()
-      self._noteCreation(Runtime.DeleteName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10DeleteNameC1Ev',
-      ))
+      self._noteCreation(Runtime.DeleteName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10DeleteNameC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DeleteName) -> None:
@@ -7012,9 +6958,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DeleteName::DeleteName(const QV4::Runtime::DeleteName
       #      &other)
-      self._noteCreation(Runtime.DeleteName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10DeleteNameC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.DeleteName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10DeleteNameC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7102,11 +7048,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::DeleteName_NoThrow::call(ExecutionEngine *a0, int
       #      a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime18DeleteName_NoThrow4callEPNS_15ExecutionEn'
-          'gineEi',
-          CuteMixin._addressOf(engine), nameIndex,
-      )
+          'gineEi', CuteMixin._addressOf(engine), nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7172,9 +7117,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-deletename_nothrow.html
       """
       #  QV4::Runtime::DeleteName_NoThrow::DeleteName_NoThrow()
-      self._noteCreation(Runtime.DeleteName_NoThrow, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18DeleteName_NoThrowC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.DeleteName_NoThrow, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18DeleteName_NoThrowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DeleteName_NoThrow) -> None:
@@ -7196,10 +7141,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DeleteName_NoThrow::DeleteName_NoThrow(const
       #      QV4::Runtime::DeleteName_NoThrow &other)
-      self._noteCreation(Runtime.DeleteName_NoThrow, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18DeleteName_NoThrowC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.DeleteName_NoThrow, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18DeleteName_NoThrowC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7311,12 +7256,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::DeleteProperty::call(ExecutionEngine
       #      *a0, Function *a1, const Value &a2, const Value &a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime14DeleteProperty4callEPNS_15ExecutionEngine'
-          'EPNS_8FunctionERKNS_5ValueES8_',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(function),
-          CuteMixin._valueOf(base), CuteMixin._valueOf(index),
-      )
+          'EPNS_8FunctionERKNS_5ValueES8_', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(function), CuteMixin._valueOf(base),
+          CuteMixin._valueOf(index))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7382,9 +7327,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-deleteproperty.html#DeleteProperty
       """
       #  QV4::Runtime::DeleteProperty::DeleteProperty()
-      self._noteCreation(Runtime.DeleteProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14DeletePropertyC1Ev',
-      ))
+      self._noteCreation(Runtime.DeleteProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14DeletePropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DeleteProperty) -> None:
@@ -7406,10 +7350,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DeleteProperty::DeleteProperty(const
       #      QV4::Runtime::DeleteProperty &other)
-      self._noteCreation(Runtime.DeleteProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14DeletePropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.DeleteProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14DeletePropertyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7511,12 +7454,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  Bool QV4::Runtime::DeleteProperty_NoThrow::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime22DeleteProperty_NoThrow4callEPNS_15Executi'
-          'onEngineERKNS_5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(base),
-          CuteMixin._valueOf(index),
-      )
+          'onEngineERKNS_5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(base), CuteMixin._valueOf(index))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7584,9 +7526,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DeleteProperty_NoThrow::DeleteProperty_NoThrow()
       self._noteCreation(
-          Runtime.DeleteProperty_NoThrow, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime22DeleteProperty_NoThrowC1Ev',
-          ))
+          Runtime.DeleteProperty_NoThrow, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime22DeleteProperty_NoThrowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DeleteProperty_NoThrow) -> None:
@@ -7609,10 +7550,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::DeleteProperty_NoThrow::DeleteProperty_NoThrow(const
       #      QV4::Runtime::DeleteProperty_NoThrow &other)
       self._noteCreation(
-          Runtime.DeleteProperty_NoThrow, lambda: Rituals.call(
+          Runtime.DeleteProperty_NoThrow, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime22DeleteProperty_NoThrowC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7708,11 +7649,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::DestructureRestElement::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime22DestructureRestElement4callEPNS_15Executi'
-          'onEngineERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
-      )
+          'onEngineERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(iterator))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7780,9 +7721,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::DestructureRestElement::DestructureRestElement()
       self._noteCreation(
-          Runtime.DestructureRestElement, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime22DestructureRestElementC1Ev',
-          ))
+          Runtime.DestructureRestElement, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime22DestructureRestElementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.DestructureRestElement) -> None:
@@ -7805,10 +7745,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::DestructureRestElement::DestructureRestElement(const
       #      QV4::Runtime::DestructureRestElement &other)
       self._noteCreation(
-          Runtime.DestructureRestElement, lambda: Rituals.call(
+          Runtime.DestructureRestElement, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime22DestructureRestElementC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7892,10 +7832,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Div::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Div4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Div4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7959,9 +7898,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-div.html#Div
       """
       #  QV4::Runtime::Div::Div()
-      self._noteCreation(Runtime.Div, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3DivC1Ev',
-      ))
+      self._noteCreation(Runtime.Div, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3DivC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Div) -> None:
@@ -7979,9 +7917,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Div::Div(const QV4::Runtime::Div &other)
-      self._noteCreation(Runtime.Div, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3DivC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Div, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3DivC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8065,10 +8003,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Equal::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime5Equal4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5Equal4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8132,9 +8069,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-equal.html#Equal
       """
       #  QV4::Runtime::Equal::Equal()
-      self._noteCreation(Runtime.Equal, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime5EqualC1Ev',
-      ))
+      self._noteCreation(Runtime.Equal, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5EqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Equal) -> None:
@@ -8152,9 +8088,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::Equal::Equal(const QV4::Runtime::Equal &other)
-      self._noteCreation(Runtime.Equal, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime5EqualC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Equal, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime5EqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8238,10 +8174,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Exp::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Exp4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(base), CuteMixin._valueOf(exp),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Exp4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(base), CuteMixin._valueOf(exp))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8305,9 +8240,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-exp.html#Exp
       """
       #  QV4::Runtime::Exp::Exp()
-      self._noteCreation(Runtime.Exp, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ExpC1Ev',
-      ))
+      self._noteCreation(Runtime.Exp, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ExpC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Exp) -> None:
@@ -8325,9 +8259,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Exp::Exp(const QV4::Runtime::Exp &other)
-      self._noteCreation(Runtime.Exp, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ExpC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Exp, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ExpC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8423,11 +8357,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::GetIterator::call(ExecutionEngine *a0,
       #      const Value &a1, int a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime11GetIterator4callEPNS_15ExecutionEngineERK'
-          'NS_5ValueEi',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(in_), iterator,
-      )
+          'NS_5ValueEi', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(in_), iterator)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8493,9 +8427,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-getiterator.html#GetIterator
       """
       #  QV4::Runtime::GetIterator::GetIterator()
-      self._noteCreation(Runtime.GetIterator, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11GetIteratorC1Ev',
-      ))
+      self._noteCreation(Runtime.GetIterator, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11GetIteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.GetIterator) -> None:
@@ -8516,9 +8449,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::GetIterator::GetIterator(const
       #      QV4::Runtime::GetIterator &other)
-      self._noteCreation(Runtime.GetIterator, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11GetIteratorC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.GetIterator, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11GetIteratorC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8621,12 +8554,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::GetLookup::call(ExecutionEngine *a0,
       #      Function *a1, const Value &a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime9GetLookup4callEPNS_15ExecutionEngineEPNS_8'
-          'FunctionERKNS_5ValueEi',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(f),
-          CuteMixin._valueOf(base), index,
-      )
+          'FunctionERKNS_5ValueEi', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(f), CuteMixin._valueOf(base), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8691,9 +8623,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-getlookup.html#GetLookup
       """
       #  QV4::Runtime::GetLookup::GetLookup()
-      self._noteCreation(Runtime.GetLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9GetLookupC1Ev',
-      ))
+      self._noteCreation(Runtime.GetLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9GetLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.GetLookup) -> None:
@@ -8714,9 +8645,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::GetLookup::GetLookup(const QV4::Runtime::GetLookup
       #      &other)
-      self._noteCreation(Runtime.GetLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9GetLookupC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.GetLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9GetLookupC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8804,10 +8735,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::GetTemplateObject::call(Function *a0,
       #      int a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime17GetTemplateObject4callEPNS_8FunctionEi',
-          CuteMixin._addressOf(function), index,
-      )
+          CuteMixin._addressOf(function), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8873,9 +8804,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-gettemplateobject.html
       """
       #  QV4::Runtime::GetTemplateObject::GetTemplateObject()
-      self._noteCreation(Runtime.GetTemplateObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17GetTemplateObjectC1Ev',
-      ))
+      self._noteCreation(Runtime.GetTemplateObject, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17GetTemplateObjectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.GetTemplateObject) -> None:
@@ -8897,10 +8827,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::GetTemplateObject::GetTemplateObject(const
       #      QV4::Runtime::GetTemplateObject &other)
-      self._noteCreation(Runtime.GetTemplateObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17GetTemplateObjectC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.GetTemplateObject, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17GetTemplateObjectC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8987,10 +8916,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::GreaterEqual::call(const Value &a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12GreaterEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9056,9 +8985,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-greaterequal.html#GreaterEqual
       """
       #  QV4::Runtime::GreaterEqual::GreaterEqual()
-      self._noteCreation(Runtime.GreaterEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12GreaterEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.GreaterEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12GreaterEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.GreaterEqual) -> None:
@@ -9079,10 +9007,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::GreaterEqual::GreaterEqual(const
       #      QV4::Runtime::GreaterEqual &other)
-      self._noteCreation(Runtime.GreaterEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12GreaterEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.GreaterEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12GreaterEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9169,10 +9096,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::GreaterThan::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime11GreaterThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11GreaterThan4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9238,9 +9164,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-greaterthan.html#GreaterThan
       """
       #  QV4::Runtime::GreaterThan::GreaterThan()
-      self._noteCreation(Runtime.GreaterThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11GreaterThanC1Ev',
-      ))
+      self._noteCreation(Runtime.GreaterThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11GreaterThanC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.GreaterThan) -> None:
@@ -9261,9 +9186,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::GreaterThan::GreaterThan(const
       #      QV4::Runtime::GreaterThan &other)
-      self._noteCreation(Runtime.GreaterThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11GreaterThanC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.GreaterThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11GreaterThanC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9358,12 +9283,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::In::call(ExecutionEngine *a0, const
       #      Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime2In4callEPNS_15ExecutionEngineERKNS_5ValueE'
-          'S6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
-          CuteMixin._valueOf(right),
-      )
+          'S6_', CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9427,9 +9351,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-in.html#In
       """
       #  QV4::Runtime::In::In()
-      self._noteCreation(Runtime.In, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime2InC1Ev',
-      ))
+      self._noteCreation(Runtime.In, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime2InC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.In) -> None:
@@ -9447,9 +9370,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::In::In(const QV4::Runtime::In &other)
-      self._noteCreation(Runtime.In, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime2InC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.In, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime2InC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9547,12 +9469,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Instanceof::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime10Instanceof4callEPNS_15ExecutionEngineERKN'
-          'S_5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(lval),
-          CuteMixin._valueOf(rval),
-      )
+          'S_5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(lval), CuteMixin._valueOf(rval))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9618,9 +9539,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-instanceof.html#Instanceof
       """
       #  QV4::Runtime::Instanceof::Instanceof()
-      self._noteCreation(Runtime.Instanceof, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10InstanceofC1Ev',
-      ))
+      self._noteCreation(Runtime.Instanceof, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10InstanceofC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Instanceof) -> None:
@@ -9641,9 +9561,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::Instanceof::Instanceof(const QV4::Runtime::Instanceof
       #      &other)
-      self._noteCreation(Runtime.Instanceof, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10InstanceofC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Instanceof, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10InstanceofC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9735,11 +9655,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::IteratorClose::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime13IteratorClose4callEPNS_15ExecutionEngineE'
-          'RKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
-      )
+          'RKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(iterator))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9805,9 +9725,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-iteratorclose.html#IteratorClose
       """
       #  QV4::Runtime::IteratorClose::IteratorClose()
-      self._noteCreation(Runtime.IteratorClose, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13IteratorCloseC1Ev',
-      ))
+      self._noteCreation(Runtime.IteratorClose, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13IteratorCloseC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.IteratorClose) -> None:
@@ -9828,10 +9747,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::IteratorClose::IteratorClose(const
       #      QV4::Runtime::IteratorClose &other)
-      self._noteCreation(Runtime.IteratorClose, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13IteratorCloseC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.IteratorClose, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13IteratorCloseC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9932,12 +9850,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::IteratorNext::call(ExecutionEngine *a0,
       #      const Value &a1, Value *a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12IteratorNext4callEPNS_15ExecutionEngineER'
-          'KNS_5ValueEPS4_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
-          CuteMixin._addressOf(value),
-      )
+          'KNS_5ValueEPS4_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(iterator), CuteMixin._addressOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10003,9 +9920,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-iteratornext.html#IteratorNext
       """
       #  QV4::Runtime::IteratorNext::IteratorNext()
-      self._noteCreation(Runtime.IteratorNext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12IteratorNextC1Ev',
-      ))
+      self._noteCreation(Runtime.IteratorNext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12IteratorNextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.IteratorNext) -> None:
@@ -10026,10 +9942,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::IteratorNext::IteratorNext(const
       #      QV4::Runtime::IteratorNext &other)
-      self._noteCreation(Runtime.IteratorNext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12IteratorNextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.IteratorNext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12IteratorNextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10146,12 +10061,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::IteratorNextForYieldStar::call(ExecutionEngine
       #      *a0, const Value &a1, const Value &a2, Value *a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime24IteratorNextForYieldStar4callEPNS_15Execu'
-          'tionEngineERKNS_5ValueES6_PS4_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(received),
-          CuteMixin._valueOf(iterator), CuteMixin._addressOf(object),
-      )
+          'tionEngineERKNS_5ValueES6_PS4_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(received), CuteMixin._valueOf(iterator),
+          CuteMixin._addressOf(object))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10219,9 +10134,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::IteratorNextForYieldStar::IteratorNextForYieldStar()
       self._noteCreation(
-          Runtime.IteratorNextForYieldStar, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime24IteratorNextForYieldStarC1Ev',
-          ))
+          Runtime.IteratorNextForYieldStar, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime24IteratorNextForYieldStarC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.IteratorNextForYieldStar) -> None:
@@ -10245,10 +10160,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      IteratorNextForYieldStar(const
       #      QV4::Runtime::IteratorNextForYieldStar &other)
       self._noteCreation(
-          Runtime.IteratorNextForYieldStar, lambda: Rituals.call(
+          Runtime.IteratorNextForYieldStar, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime24IteratorNextForYieldStarC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10333,10 +10248,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LessEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime9LessEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9LessEqual4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10401,9 +10315,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-lessequal.html#LessEqual
       """
       #  QV4::Runtime::LessEqual::LessEqual()
-      self._noteCreation(Runtime.LessEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9LessEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.LessEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9LessEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LessEqual) -> None:
@@ -10424,9 +10337,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LessEqual::LessEqual(const QV4::Runtime::LessEqual
       #      &other)
-      self._noteCreation(Runtime.LessEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9LessEqualC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LessEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9LessEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10511,10 +10424,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LessThan::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime8LessThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8LessThan4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10579,9 +10491,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-lessthan.html#LessThan
       """
       #  QV4::Runtime::LessThan::LessThan()
-      self._noteCreation(Runtime.LessThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8LessThanC1Ev',
-      ))
+      self._noteCreation(Runtime.LessThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8LessThanC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LessThan) -> None:
@@ -10601,9 +10512,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LessThan::LessThan(const QV4::Runtime::LessThan
       #      &other)
-      self._noteCreation(Runtime.LessThan, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8LessThanC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LessThan, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8LessThanC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10702,12 +10613,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LoadElement::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime11LoadElement4callEPNS_15ExecutionEngineERK'
-          'NS_5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
-          CuteMixin._valueOf(index),
-      )
+          'NS_5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(object), CuteMixin._valueOf(index))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10773,9 +10683,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadelement.html#LoadElement
       """
       #  QV4::Runtime::LoadElement::LoadElement()
-      self._noteCreation(Runtime.LoadElement, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11LoadElementC1Ev',
-      ))
+      self._noteCreation(Runtime.LoadElement, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11LoadElementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadElement) -> None:
@@ -10796,9 +10705,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadElement::LoadElement(const
       #      QV4::Runtime::LoadElement &other)
-      self._noteCreation(Runtime.LoadElement, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11LoadElementC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LoadElement, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11LoadElementC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10897,11 +10806,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LoadGlobalLookup::call(ExecutionEngine
       #      *a0, Function *a1, int a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16LoadGlobalLookup4callEPNS_15ExecutionEngi'
-          'neEPNS_8FunctionEi',
-          CuteMixin._addressOf(engine), CuteMixin._addressOf(f), index,
-      )
+          'neEPNS_8FunctionEi', CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(f), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10967,9 +10876,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadgloballookup.html
       """
       #  QV4::Runtime::LoadGlobalLookup::LoadGlobalLookup()
-      self._noteCreation(Runtime.LoadGlobalLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16LoadGlobalLookupC1Ev',
-      ))
+      self._noteCreation(Runtime.LoadGlobalLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16LoadGlobalLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadGlobalLookup) -> None:
@@ -10991,10 +10899,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadGlobalLookup::LoadGlobalLookup(const
       #      QV4::Runtime::LoadGlobalLookup &other)
-      self._noteCreation(Runtime.LoadGlobalLookup, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16LoadGlobalLookupC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LoadGlobalLookup, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16LoadGlobalLookupC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11079,10 +10986,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LoadName::call(ExecutionEngine *a0, int
       #      a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime8LoadName4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(engine), nameIndex,
-      )
+          CuteMixin._addressOf(engine), nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11147,9 +11054,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadname.html#LoadName
       """
       #  QV4::Runtime::LoadName::LoadName()
-      self._noteCreation(Runtime.LoadName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8LoadNameC1Ev',
-      ))
+      self._noteCreation(Runtime.LoadName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8LoadNameC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadName) -> None:
@@ -11169,9 +11075,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadName::LoadName(const QV4::Runtime::LoadName
       #      &other)
-      self._noteCreation(Runtime.LoadName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8LoadNameC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LoadName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8LoadNameC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11267,12 +11173,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LoadProperty::call(ExecutionEngine *a0,
       #      const Value &a1, int a2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12LoadProperty4callEPNS_15ExecutionEngineER'
-          'KNS_5ValueEi',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
-          nameIndex,
-      )
+          'KNS_5ValueEi', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(object), nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11338,9 +11243,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadproperty.html#LoadProperty
       """
       #  QV4::Runtime::LoadProperty::LoadProperty()
-      self._noteCreation(Runtime.LoadProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12LoadPropertyC1Ev',
-      ))
+      self._noteCreation(Runtime.LoadProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12LoadPropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadProperty) -> None:
@@ -11361,10 +11265,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadProperty::LoadProperty(const
       #      QV4::Runtime::LoadProperty &other)
-      self._noteCreation(Runtime.LoadProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12LoadPropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LoadProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12LoadPropertyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11456,11 +11359,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::LoadQmlContextPropertyLookup::call(ExecutionEngine
       #      *a0, uint a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookup4callEPNS_15E'
-          'xecutionEngineEj',
-          CuteMixin._addressOf(engine), index,
-      )
+          'xecutionEngineEj', CuteMixin._addressOf(engine), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11530,9 +11432,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::LoadQmlContextPropertyLookup::
       #      LoadQmlContextPropertyLookup()
       self._noteCreation(
-          Runtime.LoadQmlContextPropertyLookup, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupC1Ev',
-          ))
+          Runtime.LoadQmlContextPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadQmlContextPropertyLookup) -> None:
@@ -11557,10 +11459,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      LoadQmlContextPropertyLookup(const
       #      QV4::Runtime::LoadQmlContextPropertyLookup &other)
       self._noteCreation(
-          Runtime.LoadQmlContextPropertyLookup, lambda: Rituals.call(
+          Runtime.LoadQmlContextPropertyLookup, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11651,11 +11553,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  ReturnedValue
       #      QV4::Runtime::LoadSuperConstructor::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime20LoadSuperConstructor4callEPNS_15Execution'
-          'EngineERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(t),
-      )
+          'EngineERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(t))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11721,9 +11623,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadsuperconstructor.html
       """
       #  QV4::Runtime::LoadSuperConstructor::LoadSuperConstructor()
-      self._noteCreation(Runtime.LoadSuperConstructor, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime20LoadSuperConstructorC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.LoadSuperConstructor, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime20LoadSuperConstructorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadSuperConstructor) -> None:
@@ -11745,10 +11647,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadSuperConstructor::LoadSuperConstructor(const
       #      QV4::Runtime::LoadSuperConstructor &other)
-      self._noteCreation(Runtime.LoadSuperConstructor, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime20LoadSuperConstructorC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.LoadSuperConstructor, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime20LoadSuperConstructorC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11841,11 +11743,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::LoadSuperProperty::call(ExecutionEngine
       #      *a0, const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime17LoadSuperProperty4callEPNS_15ExecutionEng'
-          'ineERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(property),
-      )
+          'ineERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(property))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11911,9 +11813,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-loadsuperproperty.html
       """
       #  QV4::Runtime::LoadSuperProperty::LoadSuperProperty()
-      self._noteCreation(Runtime.LoadSuperProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17LoadSuperPropertyC1Ev',
-      ))
+      self._noteCreation(Runtime.LoadSuperProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17LoadSuperPropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.LoadSuperProperty) -> None:
@@ -11935,10 +11836,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::LoadSuperProperty::LoadSuperProperty(const
       #      QV4::Runtime::LoadSuperProperty &other)
-      self._noteCreation(Runtime.LoadSuperProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17LoadSuperPropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.LoadSuperProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17LoadSuperPropertyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12019,10 +11919,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  void QV4::Runtime::MarkCustom::call(const Value &toBeMarked)
-      Rituals.call(
-          'ritual_ZN3QV47Runtime10MarkCustom4callERKNS_5ValueE',
-          CuteMixin._valueOf(toBeMarked),
-      )
+      Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10MarkCustom4callERKNS_5ValueE',
+          CuteMixin._valueOf(toBeMarked))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12088,9 +11987,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-markcustom.html#MarkCustom
       """
       #  QV4::Runtime::MarkCustom::MarkCustom()
-      self._noteCreation(Runtime.MarkCustom, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10MarkCustomC1Ev',
-      ))
+      self._noteCreation(Runtime.MarkCustom, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10MarkCustomC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.MarkCustom) -> None:
@@ -12111,9 +12009,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::MarkCustom::MarkCustom(const QV4::Runtime::MarkCustom
       #      &other)
-      self._noteCreation(Runtime.MarkCustom, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10MarkCustomC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.MarkCustom, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10MarkCustomC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12197,10 +12095,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Mod::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Mod4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Mod4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12264,9 +12161,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-mod.html#Mod
       """
       #  QV4::Runtime::Mod::Mod()
-      self._noteCreation(Runtime.Mod, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ModC1Ev',
-      ))
+      self._noteCreation(Runtime.Mod, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ModC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Mod) -> None:
@@ -12284,9 +12180,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Mod::Mod(const QV4::Runtime::Mod &other)
-      self._noteCreation(Runtime.Mod, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ModC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Mod, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ModC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12370,10 +12266,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Mul::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Mul4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Mul4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12437,9 +12332,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-mul.html#Mul
       """
       #  QV4::Runtime::Mul::Mul()
-      self._noteCreation(Runtime.Mul, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3MulC1Ev',
-      ))
+      self._noteCreation(Runtime.Mul, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3MulC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Mul) -> None:
@@ -12457,9 +12351,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Mul::Mul(const QV4::Runtime::Mul &other)
-      self._noteCreation(Runtime.Mul, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3MulC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Mul, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3MulC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12544,10 +12438,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::NotEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime8NotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8NotEqual4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12612,9 +12505,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-notequal.html#NotEqual
       """
       #  QV4::Runtime::NotEqual::NotEqual()
-      self._noteCreation(Runtime.NotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8NotEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.NotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8NotEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.NotEqual) -> None:
@@ -12634,9 +12526,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::NotEqual::NotEqual(const QV4::Runtime::NotEqual
       #      &other)
-      self._noteCreation(Runtime.NotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8NotEqualC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.NotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8NotEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12738,12 +12630,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::ObjectLiteral::call(ExecutionEngine *a0,
       #      int a1, Value *a2, int a3)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime13ObjectLiteral4callEPNS_15ExecutionEngineE'
-          'iPNS_5ValueEi',
-          CuteMixin._addressOf(engine), classId, CuteMixin._addressOf(args),
-          argc,
-      )
+          'iPNS_5ValueEi', CuteMixin._addressOf(engine), classId,
+          CuteMixin._addressOf(args), argc)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12809,9 +12700,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-objectliteral.html#ObjectLiteral
       """
       #  QV4::Runtime::ObjectLiteral::ObjectLiteral()
-      self._noteCreation(Runtime.ObjectLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13ObjectLiteralC1Ev',
-      ))
+      self._noteCreation(Runtime.ObjectLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13ObjectLiteralC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ObjectLiteral) -> None:
@@ -12832,10 +12722,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ObjectLiteral::ObjectLiteral(const
       #      QV4::Runtime::ObjectLiteral &other)
-      self._noteCreation(Runtime.ObjectLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13ObjectLiteralC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ObjectLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13ObjectLiteralC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12919,11 +12808,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  void QV4::Runtime::PopScriptContext::call(ExecutionEngine *a0)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16PopScriptContext4callEPNS_15ExecutionEngi'
-          'neE',
-          CuteMixin._addressOf(engine),
-      )
+          'neE', CuteMixin._addressOf(engine))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12989,9 +12877,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-popscriptcontext.html
       """
       #  QV4::Runtime::PopScriptContext::PopScriptContext()
-      self._noteCreation(Runtime.PopScriptContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PopScriptContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PopScriptContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PopScriptContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PopScriptContext) -> None:
@@ -13013,10 +12900,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PopScriptContext::PopScriptContext(const
       #      QV4::Runtime::PopScriptContext &other)
-      self._noteCreation(Runtime.PopScriptContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PopScriptContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PopScriptContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PopScriptContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13104,11 +12990,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::PushBlockContext::call(ExecutionEngine *a0, int
       #      a1)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16PushBlockContext4callEPNS_15ExecutionEngi'
-          'neEi',
-          CuteMixin._addressOf(engine), index,
-      )
+          'neEi', CuteMixin._addressOf(engine), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13174,9 +13059,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-pushblockcontext.html
       """
       #  QV4::Runtime::PushBlockContext::PushBlockContext()
-      self._noteCreation(Runtime.PushBlockContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PushBlockContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PushBlockContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PushBlockContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PushBlockContext) -> None:
@@ -13198,10 +13082,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PushBlockContext::PushBlockContext(const
       #      QV4::Runtime::PushBlockContext &other)
-      self._noteCreation(Runtime.PushBlockContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PushBlockContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PushBlockContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PushBlockContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13284,11 +13167,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  void QV4::Runtime::PushCallContext::call(JSTypesStackFrame *a0)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15PushCallContext4callEPNS_17JSTypesStackFr'
-          'ameE',
-          CuteMixin._addressOf(frame),
-      )
+          'ameE', CuteMixin._addressOf(frame))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13354,9 +13236,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-pushcallcontext.html#PushCallContext
       """
       #  QV4::Runtime::PushCallContext::PushCallContext()
-      self._noteCreation(Runtime.PushCallContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15PushCallContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PushCallContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15PushCallContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PushCallContext) -> None:
@@ -13378,10 +13259,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PushCallContext::PushCallContext(const
       #      QV4::Runtime::PushCallContext &other)
-      self._noteCreation(Runtime.PushCallContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15PushCallContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PushCallContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15PushCallContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13476,11 +13356,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::PushCatchContext::call(ExecutionEngine *a0, int
       #      a1, int a2)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime16PushCatchContext4callEPNS_15ExecutionEngi'
-          'neEii',
-          CuteMixin._addressOf(engine), blockIndex, exceptionVarNameIndex,
-      )
+          'neEii', CuteMixin._addressOf(engine), blockIndex,
+          exceptionVarNameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13546,9 +13426,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-pushcatchcontext.html
       """
       #  QV4::Runtime::PushCatchContext::PushCatchContext()
-      self._noteCreation(Runtime.PushCatchContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PushCatchContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PushCatchContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PushCatchContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PushCatchContext) -> None:
@@ -13570,10 +13449,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PushCatchContext::PushCatchContext(const
       #      QV4::Runtime::PushCatchContext &other)
-      self._noteCreation(Runtime.PushCatchContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime16PushCatchContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PushCatchContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime16PushCatchContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13661,11 +13539,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::PushScriptContext::call(ExecutionEngine *a0, int
       #      a1)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime17PushScriptContext4callEPNS_15ExecutionEng'
-          'ineEi',
-          CuteMixin._addressOf(engine), index,
-      )
+          'ineEi', CuteMixin._addressOf(engine), index)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13731,9 +13608,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-pushscriptcontext.html
       """
       #  QV4::Runtime::PushScriptContext::PushScriptContext()
-      self._noteCreation(Runtime.PushScriptContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17PushScriptContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PushScriptContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17PushScriptContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PushScriptContext) -> None:
@@ -13755,10 +13631,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PushScriptContext::PushScriptContext(const
       #      QV4::Runtime::PushScriptContext &other)
-      self._noteCreation(Runtime.PushScriptContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime17PushScriptContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PushScriptContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime17PushScriptContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13847,11 +13722,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::PushWithContext::call(ExecutionEngine
       #      *a0, const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15PushWithContext4callEPNS_15ExecutionEngin'
-          'eERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(acc),
-      )
+          'eERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(acc))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13917,9 +13792,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-pushwithcontext.html#PushWithContext
       """
       #  QV4::Runtime::PushWithContext::PushWithContext()
-      self._noteCreation(Runtime.PushWithContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15PushWithContextC1Ev',
-      ))
+      self._noteCreation(Runtime.PushWithContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15PushWithContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.PushWithContext) -> None:
@@ -13941,10 +13815,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::PushWithContext::PushWithContext(const
       #      QV4::Runtime::PushWithContext &other)
-      self._noteCreation(Runtime.PushWithContext, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15PushWithContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.PushWithContext, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15PushWithContextC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14031,11 +13904,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::RegexpLiteral::call(ExecutionEngine *a0,
       #      int a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime13RegexpLiteral4callEPNS_15ExecutionEngineE'
-          'i',
-          CuteMixin._addressOf(engine), id,
-      )
+          'i', CuteMixin._addressOf(engine), id)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14101,9 +13973,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-regexpliteral.html#RegexpLiteral
       """
       #  QV4::Runtime::RegexpLiteral::RegexpLiteral()
-      self._noteCreation(Runtime.RegexpLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13RegexpLiteralC1Ev',
-      ))
+      self._noteCreation(Runtime.RegexpLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13RegexpLiteralC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.RegexpLiteral) -> None:
@@ -14124,10 +13995,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::RegexpLiteral::RegexpLiteral(const
       #      QV4::Runtime::RegexpLiteral &other)
-      self._noteCreation(Runtime.RegexpLiteral, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13RegexpLiteralC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.RegexpLiteral, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13RegexpLiteralC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14229,12 +14099,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::SetLookupSloppy::call(Function *a0, const Value
       #      &a1, int a2, const Value &a3)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15SetLookupSloppy4callEPNS_8FunctionERKNS_5'
-          'ValueEiS6_',
-          CuteMixin._addressOf(f), CuteMixin._valueOf(base), index,
-          CuteMixin._valueOf(value),
-      )
+          'ValueEiS6_', CuteMixin._addressOf(f), CuteMixin._valueOf(base),
+          index, CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14300,9 +14169,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-setlookupsloppy.html#SetLookupSloppy
       """
       #  QV4::Runtime::SetLookupSloppy::SetLookupSloppy()
-      self._noteCreation(Runtime.SetLookupSloppy, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15SetLookupSloppyC1Ev',
-      ))
+      self._noteCreation(Runtime.SetLookupSloppy, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15SetLookupSloppyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.SetLookupSloppy) -> None:
@@ -14324,10 +14192,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::SetLookupSloppy::SetLookupSloppy(const
       #      QV4::Runtime::SetLookupSloppy &other)
-      self._noteCreation(Runtime.SetLookupSloppy, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15SetLookupSloppyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.SetLookupSloppy, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15SetLookupSloppyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14429,12 +14296,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::SetLookupStrict::call(Function *a0, const Value
       #      &a1, int a2, const Value &a3)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15SetLookupStrict4callEPNS_8FunctionERKNS_5'
-          'ValueEiS6_',
-          CuteMixin._addressOf(f), CuteMixin._valueOf(base), index,
-          CuteMixin._valueOf(value),
-      )
+          'ValueEiS6_', CuteMixin._addressOf(f), CuteMixin._valueOf(base),
+          index, CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14500,9 +14366,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-setlookupstrict.html#SetLookupStrict
       """
       #  QV4::Runtime::SetLookupStrict::SetLookupStrict()
-      self._noteCreation(Runtime.SetLookupStrict, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15SetLookupStrictC1Ev',
-      ))
+      self._noteCreation(Runtime.SetLookupStrict, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15SetLookupStrictC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.SetLookupStrict) -> None:
@@ -14524,10 +14389,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::SetLookupStrict::SetLookupStrict(const
       #      QV4::Runtime::SetLookupStrict &other)
-      self._noteCreation(Runtime.SetLookupStrict, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15SetLookupStrictC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.SetLookupStrict, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15SetLookupStrictC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14611,10 +14475,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Shl::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Shl4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Shl4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14678,9 +14541,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-shl.html#Shl
       """
       #  QV4::Runtime::Shl::Shl()
-      self._noteCreation(Runtime.Shl, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ShlC1Ev',
-      ))
+      self._noteCreation(Runtime.Shl, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ShlC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Shl) -> None:
@@ -14698,9 +14560,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Shl::Shl(const QV4::Runtime::Shl &other)
-      self._noteCreation(Runtime.Shl, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ShlC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Shl, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ShlC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14784,10 +14646,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Shr::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Shr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Shr4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14851,9 +14712,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-shr.html#Shr
       """
       #  QV4::Runtime::Shr::Shr()
-      self._noteCreation(Runtime.Shr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ShrC1Ev',
-      ))
+      self._noteCreation(Runtime.Shr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ShrC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Shr) -> None:
@@ -14871,9 +14731,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Shr::Shr(const QV4::Runtime::Shr &other)
-      self._noteCreation(Runtime.Shr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3ShrC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Shr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3ShrC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15000,9 +14860,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-stackoffsets.html#StackOffsets
       """
       #  QV4::Runtime::StackOffsets::StackOffsets()
-      self._noteCreation(Runtime.StackOffsets, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12StackOffsetsC1Ev',
-      ))
+      self._noteCreation(Runtime.StackOffsets, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12StackOffsetsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StackOffsets) -> None:
@@ -15023,10 +14882,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StackOffsets::StackOffsets(const
       #      QV4::Runtime::StackOffsets &other)
-      self._noteCreation(Runtime.StackOffsets, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12StackOffsetsC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StackOffsets, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12StackOffsetsC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15132,12 +14990,12 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::StoreElement::call(ExecutionEngine *a0, const
       #      Value &a1, const Value &a2, const Value &a3)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime12StoreElement4callEPNS_15ExecutionEngineER'
-          'KNS_5ValueES6_S6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
-          CuteMixin._valueOf(index), CuteMixin._valueOf(value),
-      )
+          'KNS_5ValueES6_S6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(object), CuteMixin._valueOf(index),
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15203,9 +15061,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-storeelement.html#StoreElement
       """
       #  QV4::Runtime::StoreElement::StoreElement()
-      self._noteCreation(Runtime.StoreElement, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12StoreElementC1Ev',
-      ))
+      self._noteCreation(Runtime.StoreElement, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12StoreElementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StoreElement) -> None:
@@ -15226,10 +15083,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StoreElement::StoreElement(const
       #      QV4::Runtime::StoreElement &other)
-      self._noteCreation(Runtime.StoreElement, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime12StoreElementC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StoreElement, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime12StoreElementC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15324,11 +15180,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::StoreNameSloppy::call(ExecutionEngine *a0, int
       #      a1, const Value &a2)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15StoreNameSloppy4callEPNS_15ExecutionEngin'
-          'eEiRKNS_5ValueE',
-          CuteMixin._addressOf(engine), nameIndex, CuteMixin._valueOf(value),
-      )
+          'eEiRKNS_5ValueE', CuteMixin._addressOf(engine), nameIndex,
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15394,9 +15250,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-storenamesloppy.html#StoreNameSloppy
       """
       #  QV4::Runtime::StoreNameSloppy::StoreNameSloppy()
-      self._noteCreation(Runtime.StoreNameSloppy, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15StoreNameSloppyC1Ev',
-      ))
+      self._noteCreation(Runtime.StoreNameSloppy, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15StoreNameSloppyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StoreNameSloppy) -> None:
@@ -15418,10 +15273,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StoreNameSloppy::StoreNameSloppy(const
       #      QV4::Runtime::StoreNameSloppy &other)
-      self._noteCreation(Runtime.StoreNameSloppy, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15StoreNameSloppyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StoreNameSloppy, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15StoreNameSloppyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15516,11 +15370,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::StoreNameStrict::call(ExecutionEngine *a0, int
       #      a1, const Value &a2)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime15StoreNameStrict4callEPNS_15ExecutionEngin'
-          'eEiRKNS_5ValueE',
-          CuteMixin._addressOf(engine), nameIndex, CuteMixin._valueOf(value),
-      )
+          'eEiRKNS_5ValueE', CuteMixin._addressOf(engine), nameIndex,
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15586,9 +15440,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-storenamestrict.html#StoreNameStrict
       """
       #  QV4::Runtime::StoreNameStrict::StoreNameStrict()
-      self._noteCreation(Runtime.StoreNameStrict, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15StoreNameStrictC1Ev',
-      ))
+      self._noteCreation(Runtime.StoreNameStrict, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15StoreNameStrictC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StoreNameStrict) -> None:
@@ -15610,10 +15463,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StoreNameStrict::StoreNameStrict(const
       #      QV4::Runtime::StoreNameStrict &other)
-      self._noteCreation(Runtime.StoreNameStrict, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime15StoreNameStrictC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StoreNameStrict, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime15StoreNameStrictC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15716,12 +15568,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::StoreProperty::call(ExecutionEngine *a0, const
       #      Value &a1, int a2, const Value &a3)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime13StoreProperty4callEPNS_15ExecutionEngineE'
-          'RKNS_5ValueEiS6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
-          nameIndex, CuteMixin._valueOf(value),
-      )
+          'RKNS_5ValueEiS6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(object), nameIndex, CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15787,9 +15638,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-storeproperty.html#StoreProperty
       """
       #  QV4::Runtime::StoreProperty::StoreProperty()
-      self._noteCreation(Runtime.StoreProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13StorePropertyC1Ev',
-      ))
+      self._noteCreation(Runtime.StoreProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13StorePropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StoreProperty) -> None:
@@ -15810,10 +15660,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StoreProperty::StoreProperty(const
       #      QV4::Runtime::StoreProperty &other)
-      self._noteCreation(Runtime.StoreProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime13StorePropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StoreProperty, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime13StorePropertyC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15912,12 +15761,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::StoreSuperProperty::call(ExecutionEngine *a0,
       #      const Value &a1, const Value &a2)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime18StoreSuperProperty4callEPNS_15ExecutionEn'
-          'gineERKNS_5ValueES6_',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(property),
-          CuteMixin._valueOf(value),
-      )
+          'gineERKNS_5ValueES6_', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(property), CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15983,9 +15831,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-storesuperproperty.html
       """
       #  QV4::Runtime::StoreSuperProperty::StoreSuperProperty()
-      self._noteCreation(Runtime.StoreSuperProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18StoreSuperPropertyC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.StoreSuperProperty, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18StoreSuperPropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StoreSuperProperty) -> None:
@@ -16007,10 +15855,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StoreSuperProperty::StoreSuperProperty(const
       #      QV4::Runtime::StoreSuperProperty &other)
-      self._noteCreation(Runtime.StoreSuperProperty, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime18StoreSuperPropertyC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.StoreSuperProperty, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime18StoreSuperPropertyC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16097,10 +15945,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::StrictEqual::call(const Value &a0, const
       #      Value &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime11StrictEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11StrictEqual4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16166,9 +16013,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-strictequal.html#StrictEqual
       """
       #  QV4::Runtime::StrictEqual::StrictEqual()
-      self._noteCreation(Runtime.StrictEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11StrictEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.StrictEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11StrictEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StrictEqual) -> None:
@@ -16189,9 +16035,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StrictEqual::StrictEqual(const
       #      QV4::Runtime::StrictEqual &other)
-      self._noteCreation(Runtime.StrictEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11StrictEqualC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StrictEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11StrictEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16278,10 +16124,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::StrictNotEqual::call(const Value &a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime14StrictNotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16347,9 +16193,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-strictnotequal.html#StrictNotEqual
       """
       #  QV4::Runtime::StrictNotEqual::StrictNotEqual()
-      self._noteCreation(Runtime.StrictNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14StrictNotEqualC1Ev',
-      ))
+      self._noteCreation(Runtime.StrictNotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14StrictNotEqualC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.StrictNotEqual) -> None:
@@ -16371,10 +16216,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::StrictNotEqual::StrictNotEqual(const
       #      QV4::Runtime::StrictNotEqual &other)
-      self._noteCreation(Runtime.StrictNotEqual, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14StrictNotEqualC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.StrictNotEqual, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14StrictNotEqualC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16458,10 +16302,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::Sub::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime3Sub4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3Sub4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16525,9 +16368,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-sub.html#Sub
       """
       #  QV4::Runtime::Sub::Sub()
-      self._noteCreation(Runtime.Sub, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3SubC1Ev',
-      ))
+      self._noteCreation(Runtime.Sub, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3SubC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.Sub) -> None:
@@ -16545,9 +16387,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QV4::Runtime::Sub::Sub(const QV4::Runtime::Sub &other)
-      self._noteCreation(Runtime.Sub, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime3SubC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.Sub, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime3SubC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16639,11 +16481,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::TailCall::call(JSTypesStackFrame *a0,
       #      ExecutionEngine *engine)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime8TailCall4callEPNS_17JSTypesStackFrameEPNS_'
-          '15ExecutionEngineE',
-          CuteMixin._addressOf(frame), CuteMixin._addressOf(engine),
-      )
+          '15ExecutionEngineE', CuteMixin._addressOf(frame),
+          CuteMixin._addressOf(engine))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16708,9 +16550,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-tailcall.html#TailCall
       """
       #  QV4::Runtime::TailCall::TailCall()
-      self._noteCreation(Runtime.TailCall, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8TailCallC1Ev',
-      ))
+      self._noteCreation(Runtime.TailCall, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8TailCallC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.TailCall) -> None:
@@ -16730,9 +16571,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::TailCall::TailCall(const QV4::Runtime::TailCall
       #      &other)
-      self._noteCreation(Runtime.TailCall, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8TailCallC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.TailCall, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8TailCallC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16823,11 +16664,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::ThrowException::call(ExecutionEngine *a0, const
       #      Value &a1)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime14ThrowException4callEPNS_15ExecutionEngine'
-          'ERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
-      )
+          'ERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16893,9 +16734,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-throwexception.html#ThrowException
       """
       #  QV4::Runtime::ThrowException::ThrowException()
-      self._noteCreation(Runtime.ThrowException, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14ThrowExceptionC1Ev',
-      ))
+      self._noteCreation(Runtime.ThrowException, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14ThrowExceptionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ThrowException) -> None:
@@ -16917,10 +16757,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ThrowException::ThrowException(const
       #      QV4::Runtime::ThrowException &other)
-      self._noteCreation(Runtime.ThrowException, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime14ThrowExceptionC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ThrowException, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime14ThrowExceptionC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17012,11 +16851,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::ThrowOnNullOrUndefined::call(ExecutionEngine *a0,
       #      const Value &a1)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime22ThrowOnNullOrUndefined4callEPNS_15Executi'
-          'onEngineERKNS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(v),
-      )
+          'onEngineERKNS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(v))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17084,9 +16923,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ThrowOnNullOrUndefined::ThrowOnNullOrUndefined()
       self._noteCreation(
-          Runtime.ThrowOnNullOrUndefined, lambda: Rituals.call(
-              'ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedC1Ev',
-          ))
+          Runtime.ThrowOnNullOrUndefined, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ThrowOnNullOrUndefined) -> None:
@@ -17109,10 +16947,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #  QV4::Runtime::ThrowOnNullOrUndefined::ThrowOnNullOrUndefined(const
       #      QV4::Runtime::ThrowOnNullOrUndefined &other)
       self._noteCreation(
-          Runtime.ThrowOnNullOrUndefined, lambda: Rituals.call(
+          Runtime.ThrowOnNullOrUndefined, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17200,11 +17038,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  void QV4::Runtime::ThrowReferenceError::call(ExecutionEngine *a0,
       #      int a1)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime19ThrowReferenceError4callEPNS_15ExecutionE'
-          'ngineEi',
-          CuteMixin._addressOf(engine), nameIndex,
-      )
+          'ngineEi', CuteMixin._addressOf(engine), nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17270,9 +17107,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-throwreferenceerror.html
       """
       #  QV4::Runtime::ThrowReferenceError::ThrowReferenceError()
-      self._noteCreation(Runtime.ThrowReferenceError, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ThrowReferenceErrorC1Ev',
-      ))
+      self._noteCreation(
+          Runtime.ThrowReferenceError, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ThrowReferenceErrorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ThrowReferenceError) -> None:
@@ -17294,10 +17131,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ThrowReferenceError::ThrowReferenceError(const
       #      QV4::Runtime::ThrowReferenceError &other)
-      self._noteCreation(Runtime.ThrowReferenceError, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime19ThrowReferenceErrorC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Runtime.ThrowReferenceError, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV47Runtime19ThrowReferenceErrorC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17376,10 +17213,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  Bool QV4::Runtime::ToBoolean::call(const Value &a0)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime9ToBoolean4callERKNS_5ValueE',
-          CuteMixin._valueOf(obj),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9ToBoolean4callERKNS_5ValueE',
+          CuteMixin._valueOf(obj))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17444,9 +17280,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-toboolean.html#ToBoolean
       """
       #  QV4::Runtime::ToBoolean::ToBoolean()
-      self._noteCreation(Runtime.ToBoolean, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9ToBooleanC1Ev',
-      ))
+      self._noteCreation(Runtime.ToBoolean, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9ToBooleanC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ToBoolean) -> None:
@@ -17467,9 +17302,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ToBoolean::ToBoolean(const QV4::Runtime::ToBoolean
       #      &other)
-      self._noteCreation(Runtime.ToBoolean, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime9ToBooleanC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ToBoolean, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime9ToBooleanC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17555,11 +17390,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::ToNumber::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime8ToNumber4callEPNS_15ExecutionEngineERKNS_5'
-          'ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(v),
-      )
+          'ValueE', CuteMixin._addressOf(a0), CuteMixin._valueOf(v))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17624,9 +17458,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-tonumber.html#ToNumber
       """
       #  QV4::Runtime::ToNumber::ToNumber()
-      self._noteCreation(Runtime.ToNumber, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8ToNumberC1Ev',
-      ))
+      self._noteCreation(Runtime.ToNumber, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8ToNumberC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ToNumber) -> None:
@@ -17646,9 +17479,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ToNumber::ToNumber(const QV4::Runtime::ToNumber
       #      &other)
-      self._noteCreation(Runtime.ToNumber, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8ToNumberC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ToNumber, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8ToNumberC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17734,11 +17567,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::ToObject::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime8ToObject4callEPNS_15ExecutionEngineERKNS_5'
-          'ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(obj),
-      )
+          'ValueE', CuteMixin._addressOf(engine), CuteMixin._valueOf(obj))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17803,9 +17635,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-toobject.html#ToObject
       """
       #  QV4::Runtime::ToObject::ToObject()
-      self._noteCreation(Runtime.ToObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8ToObjectC1Ev',
-      ))
+      self._noteCreation(Runtime.ToObject, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8ToObjectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.ToObject) -> None:
@@ -17825,9 +17656,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::ToObject::ToObject(const QV4::Runtime::ToObject
       #      &other)
-      self._noteCreation(Runtime.ToObject, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime8ToObjectC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.ToObject, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime8ToObjectC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17913,10 +17744,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::TypeofName::call(ExecutionEngine *a0,
       #      int a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime10TypeofName4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(engine), nameIndex,
-      )
+          CuteMixin._addressOf(engine), nameIndex)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17982,9 +17813,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-typeofname.html#TypeofName
       """
       #  QV4::Runtime::TypeofName::TypeofName()
-      self._noteCreation(Runtime.TypeofName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10TypeofNameC1Ev',
-      ))
+      self._noteCreation(Runtime.TypeofName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10TypeofNameC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.TypeofName) -> None:
@@ -18005,9 +17835,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::TypeofName::TypeofName(const QV4::Runtime::TypeofName
       #      &other)
-      self._noteCreation(Runtime.TypeofName, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime10TypeofNameC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.TypeofName, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime10TypeofNameC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18095,11 +17925,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::TypeofValue::call(ExecutionEngine *a0,
       #      const Value &a1)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV47Runtime11TypeofValue4callEPNS_15ExecutionEngineERK'
-          'NS_5ValueE',
-          CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
-      )
+          'NS_5ValueE', CuteMixin._addressOf(engine),
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18165,9 +17995,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-runtime-typeofvalue.html#TypeofValue
       """
       #  QV4::Runtime::TypeofValue::TypeofValue()
-      self._noteCreation(Runtime.TypeofValue, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11TypeofValueC1Ev',
-      ))
+      self._noteCreation(Runtime.TypeofValue, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11TypeofValueC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.TypeofValue) -> None:
@@ -18188,9 +18017,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Runtime::TypeofValue::TypeofValue(const
       #      QV4::Runtime::TypeofValue &other)
-      self._noteCreation(Runtime.TypeofValue, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime11TypeofValueC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.TypeofValue, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime11TypeofValueC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18268,10 +18097,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  ReturnedValue QV4::Runtime::UMinus::call(const Value &a0)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime6UMinus4callERKNS_5ValueE',
-          CuteMixin._valueOf(value),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6UMinus4callERKNS_5ValueE',
+          CuteMixin._valueOf(value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18335,9 +18163,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-uminus.html#UMinus
       """
       #  QV4::Runtime::UMinus::UMinus()
-      self._noteCreation(Runtime.UMinus, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6UMinusC1Ev',
-      ))
+      self._noteCreation(Runtime.UMinus, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6UMinusC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.UMinus) -> None:
@@ -18355,9 +18182,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::UMinus::UMinus(const QV4::Runtime::UMinus &other)
-      self._noteCreation(Runtime.UMinus, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime6UMinusC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.UMinus, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime6UMinusC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18441,10 +18268,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       """
       #  ReturnedValue QV4::Runtime::UShr::call(const Value &a0, const Value
       #      &a1)
-      return Rituals.call(
-          'ritual_ZN3QV47Runtime4UShr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime4UShr4callERKNS_5ValueES4_',
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18508,9 +18334,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qv4-runtime-ushr.html#UShr
       """
       #  QV4::Runtime::UShr::UShr()
-      self._noteCreation(Runtime.UShr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime4UShrC1Ev',
-      ))
+      self._noteCreation(Runtime.UShr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime4UShrC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Runtime.UShr) -> None:
@@ -18528,9 +18353,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QV4::Runtime::UShr::UShr(const QV4::Runtime::UShr &other)
-      self._noteCreation(Runtime.UShr, lambda: Rituals.call(
-          'ritual_ZN3QV47Runtime4UShrC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Runtime.UShr, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47Runtime4UShrC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18616,9 +18441,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-runtime.html#Runtime
     """
     #  QV4::Runtime::Runtime()
-    self._noteCreation(Runtime, lambda: Rituals.call(
-        'ritual_ZN3QV47RuntimeC1Ev',
-    ))
+    self._noteCreation(Runtime, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47RuntimeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Runtime) -> None:
@@ -18636,9 +18460,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::Runtime::Runtime(const QV4::Runtime &other)
-    self._noteCreation(Runtime, lambda: Rituals.call(
-        'ritual_ZN3QV47RuntimeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Runtime, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47RuntimeC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

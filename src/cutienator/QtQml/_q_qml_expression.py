@@ -129,10 +129,9 @@ class QQmlExpression(QObject):
       The text Qt gave back.
     """
     #  QString QQmlExpression::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlExpression2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlExpression2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,9 +415,8 @@ class QQmlExpression(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
     """
     #  QQmlExpression::QQmlExpression()
-    self._noteCreation(QQmlExpression, lambda: Rituals.call(
-        'ritual_ZN14QQmlExpressionC1Ev',
-    ))
+    self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlExpressionC1Ev'))
 
   @overload(QQmlContext, QObject, str)
   @overload(QQmlContext, NoneType, str)
@@ -466,11 +464,11 @@ class QQmlExpression(QObject):
     """
     #  QQmlExpression::QQmlExpression(QQmlContext *a0, QObject *a1, const
     #      QString &a2, QObject *a3)
-    self._noteCreation(QQmlExpression, lambda: Rituals.call(
+    self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlExpressionC1EP11QQmlContextP7QObjectRK7QStringS3_',
         self._addressOf(a0), self._addressOf(a1, 'QObject'), a2,
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlScriptString)
   @overload(QQmlScriptString, QQmlContext)
@@ -522,12 +520,11 @@ class QQmlExpression(QObject):
     """
     #  QQmlExpression::QQmlExpression(const QQmlScriptString &a0, QQmlContext
     #      *a1, QObject *a2, QObject *a3)
-    self._noteCreation(QQmlExpression, lambda: Rituals.call(
+    self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlExpressionC1ERK16QQmlScriptStringP11QQmlContextP7QO'
-        'bjectS6_',
-        self._valueOf(a0), self._addressOf(a1), self._addressOf(a2,
-        'QObject'), self._addressOf(parent, 'QObject'),
-    ))
+        'bjectS6_', self._valueOf(a0), self._addressOf(a1),
+        self._addressOf(a2, 'QObject'), self._addressOf(parent, 'QObject')))
 
   @overload(QQmlExpressionPrivate, QObject)
   @overload(QQmlExpressionPrivate, NoneType)
@@ -556,10 +553,10 @@ class QQmlExpression(QObject):
     """
     #  QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QQmlExpression, lambda: Rituals.call(
+    self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlExpressionC1ER21QQmlExpressionPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

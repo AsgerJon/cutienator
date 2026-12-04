@@ -240,9 +240,8 @@ class QDBusMetaObject(QMetaObject):
     https://doc.qt.io/qt-6/qdbusmetaobject.html#QDBusMetaObject
     """
     #  QDBusMetaObject::QDBusMetaObject()
-    self._noteCreation(QDBusMetaObject, lambda: Rituals.call(
-        'ritual_ZN15QDBusMetaObjectC1Ev',
-    ))
+    self._noteCreation(QDBusMetaObject, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMetaObject) -> None:
@@ -261,9 +260,8 @@ class QDBusMetaObject(QMetaObject):
       Python's own.
     """
     #  QDBusMetaObject::QDBusMetaObject(const QDBusMetaObject &other)
-    self._noteCreation(QDBusMetaObject, lambda: Rituals.call(
-        'ritual_ZN15QDBusMetaObjectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMetaObject, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

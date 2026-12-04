@@ -810,9 +810,8 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickhandlerpoint.html#QQuickHandlerPoint
     """
     #  QQuickHandlerPoint::QQuickHandlerPoint()
-    self._noteCreation(QQuickHandlerPoint, lambda: Rituals.call(
-        'ritual_ZN18QQuickHandlerPointC1Ev',
-    ))
+    self._noteCreation(QQuickHandlerPoint, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickHandlerPointC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickHandlerPoint) -> None:
@@ -833,9 +832,9 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickHandlerPoint::QQuickHandlerPoint(const QQuickHandlerPoint
     #      &other)
-    self._noteCreation(QQuickHandlerPoint, lambda: Rituals.call(
-        'ritual_ZN18QQuickHandlerPointC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickHandlerPoint, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickHandlerPointC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

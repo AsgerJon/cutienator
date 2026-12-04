@@ -205,11 +205,10 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
     #      QSSGRenderWinding inWinding)
-    self._noteCreation(QSSGRenderMesh, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderMesh, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderMeshC1E18QSSGRenderDrawMode17QSSGRenderWindin'
-        'g',
-        inDrawMode.value, inWinding.value,
-    ))
+        'g', inDrawMode.value, inWinding.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

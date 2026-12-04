@@ -246,10 +246,9 @@ class QAudioListener(QObject):
       object.
     """
     #  QAudioListener::QAudioListener(QAudioEngine *engine)
-    self._noteCreation(QAudioListener, lambda: Rituals.call(
-        'ritual_ZN14QAudioListenerC1EP12QAudioEngine',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(QAudioListener, lambda: Rituals.callFrom(
+        'QtSpatialAudio', 'ritual_ZN14QAudioListenerC1EP12QAudioEngine',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

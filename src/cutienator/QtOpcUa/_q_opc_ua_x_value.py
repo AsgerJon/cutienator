@@ -199,9 +199,8 @@ class QOpcUaXValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qopcuaxvalue.html#QOpcUaXValue
     """
     #  QOpcUaXValue::QOpcUaXValue()
-    self._noteCreation(QOpcUaXValue, lambda: Rituals.call(
-        'ritual_ZN12QOpcUaXValueC1Ev',
-    ))
+    self._noteCreation(QOpcUaXValue, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN12QOpcUaXValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaXValue) -> None:
@@ -219,9 +218,8 @@ class QOpcUaXValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaXValue::QOpcUaXValue(const QOpcUaXValue &a0)
-    self._noteCreation(QOpcUaXValue, lambda: Rituals.call(
-        'ritual_ZN12QOpcUaXValueC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaXValue, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN12QOpcUaXValueC1ERKS_', self._valueOf(rhs)))
 
   @overload(float, float)
   def __init__(self, x: float, value: float) -> None:
@@ -241,9 +239,8 @@ class QOpcUaXValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QOpcUaXValue::QOpcUaXValue(double x, float value)
-    self._noteCreation(QOpcUaXValue, lambda: Rituals.call(
-        'ritual_ZN12QOpcUaXValueC1Edf', x, value,
-    ))
+    self._noteCreation(QOpcUaXValue, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN12QOpcUaXValueC1Edf', x, value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

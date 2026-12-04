@@ -107,10 +107,10 @@ class QGeometryViewPrivate(Qt3DCore.QNodePrivate):
     """
     #  QGeometryViewPrivate
     #      *Qt3DCore::QGeometryViewPrivate::get(QGeometryView *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore20QGeometryViewPrivate3getEPNS_13QGeometryViewE',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QGeometryViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,9 +515,8 @@ class QGeometryViewPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dcore-qgeometryviewprivate.html
     """
     #  Qt3DCore::QGeometryViewPrivate::QGeometryViewPrivate()
-    self._noteCreation(QGeometryViewPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore20QGeometryViewPrivateC1Ev',
-    ))
+    self._noteCreation(QGeometryViewPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore20QGeometryViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

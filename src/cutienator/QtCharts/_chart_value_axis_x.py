@@ -132,10 +132,9 @@ class ChartValueAxisX(HorizontalAxis):
       The text Qt gave back.
     """
     #  QString ChartValueAxisX::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15ChartValueAxisX2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15ChartValueAxisX2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,10 +317,10 @@ class ChartValueAxisX(HorizontalAxis):
     """
     #  ChartValueAxisX::ChartValueAxisX(QValueAxis *axis, QGraphicsItem
     #      *item)
-    self._noteCreation(ChartValueAxisX, lambda: Rituals.call(
+    self._noteCreation(ChartValueAxisX, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN15ChartValueAxisXC1EP10QValueAxisP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

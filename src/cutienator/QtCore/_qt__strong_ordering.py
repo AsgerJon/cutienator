@@ -196,11 +196,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QteqENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload(THIS)
   def __eq__(self, rhs: strong_ordering) -> bool:
@@ -217,10 +216,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(strong_ordering lhs, strong_ordering rhs)
-    return Rituals.call(
-        'ritual_ZN2QteqENS_15strong_orderingES0_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN2QteqENS_15strong_orderingES0_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.partial_ordering'])
   def __eq__(self, rhs: Qt.partial_ordering) -> bool:
@@ -237,10 +235,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(strong_ordering lhs, partial_ordering rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QteqENS_15strong_orderingENS_16partial_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.weak_ordering'])
   def __eq__(self, rhs: Qt.weak_ordering) -> bool:
@@ -257,10 +255,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(strong_ordering lhs, weak_ordering rhs)
-    return Rituals.call(
-        'ritual_ZN2QteqENS_15strong_orderingENS_13weak_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN2QteqENS_15strong_orderingENS_13weak_orderingE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -288,11 +285,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtneENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload(THIS)
   def __ne__(self, rhs: strong_ordering) -> bool:
@@ -309,10 +305,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(strong_ordering lhs, strong_ordering rhs)
-    return Rituals.call(
-        'ritual_ZN2QtneENS_15strong_orderingES0_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN2QtneENS_15strong_orderingES0_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.partial_ordering'])
   def __ne__(self, rhs: Qt.partial_ordering) -> bool:
@@ -329,10 +324,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(strong_ordering lhs, partial_ordering rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtneENS_15strong_orderingENS_16partial_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(WAIT['Qt.weak_ordering'])
   def __ne__(self, rhs: Qt.weak_ordering) -> bool:
@@ -349,10 +344,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(strong_ordering lhs, weak_ordering rhs)
-    return Rituals.call(
-        'ritual_ZN2QtneENS_15strong_orderingENS_13weak_orderingE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN2QtneENS_15strong_orderingENS_13weak_orderingE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -380,11 +374,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtltENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -412,11 +405,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtleENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -444,11 +436,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtgtENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -476,11 +467,10 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(strong_ordering lhs,
     #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN2QtgeENS_15strong_orderingEN9QtPrivate25CompareAgainstLit'
-        'eralZeroE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        'eralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -512,9 +502,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  Qt::strong_ordering::strong_ordering(QtPrivate::Ordering order)
-    self._noteCreation(strong_ordering, lambda: Rituals.call(
-        'ritual_ZN2Qt15strong_orderingC1EN9QtPrivate8OrderingE', order.value,
-    ))
+    self._noteCreation(strong_ordering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN2Qt15strong_orderingC1EN9QtPrivate8OrderingE',
+        order.value))
 
   @overload(THIS)
   def __init__(self, other: strong_ordering) -> None:
@@ -534,9 +524,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Qt::strong_ordering::strong_ordering(const Qt::strong_ordering &other)
-    self._noteCreation(strong_ordering, lambda: Rituals.call(
-        'ritual_ZN2Qt15strong_orderingC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(strong_ordering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN2Qt15strong_orderingC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -186,10 +186,9 @@ class QQuickImageBase(QQuickImplicitSizeItem):
       The text Qt gave back.
     """
     #  QString QQuickImageBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickImageBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickImageBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QUrl, float, QUrl)
@@ -230,12 +229,12 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     #      targetDevicePixelRatio, QUrl *sourceUrl, qreal
     #      *sourceDevicePixelRatio)
     sourceDevicePixelRatio = ctypes.c_double()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickImageBase18resolve2xLocalFileERK4QUrldPS0_Pd',
         CuteMixin._valueOf(url), targetDevicePixelRatio,
         CuteMixin._addressOf(sourceUrl),
-        ctypes.addressof(sourceDevicePixelRatio),
-    )
+        ctypes.addressof(sourceDevicePixelRatio))
     return sourceDevicePixelRatio.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,10 +830,9 @@ class QQuickImageBase(QQuickImplicitSizeItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickImageBase::QQuickImageBase(QQuickItem *parent)
-    self._noteCreation(QQuickImageBase, lambda: Rituals.call(
-        'ritual_ZN15QQuickImageBaseC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickImageBase, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickImageBaseC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickImageBasePrivate, QQuickItem)
   @overload(QQuickImageBasePrivate, NoneType)
@@ -864,11 +862,10 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     """
     #  QQuickImageBase::QQuickImageBase(QQuickImageBasePrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickImageBase, lambda: Rituals.call(
+    self._noteCreation(QQuickImageBase, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickImageBaseC1ER22QQuickImageBasePrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

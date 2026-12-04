@@ -174,9 +174,8 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFileDialogOptions::defaultNameFilterString()
-    return Rituals.call(
-        'ritual_ZN18QFileDialogOptions23defaultNameFilterStringEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QFileDialogOptions23defaultNameFilterStringEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1024,9 +1023,9 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
       as no address.
     """
     #  QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate *dd)
-    self._noteCreation(QFileDialogOptions, lambda: Rituals.call(
-        'ritual_ZN18QFileDialogOptionsC1EP25QFileDialogOptionsPrivate', dd,
-    ))
+    self._noteCreation(QFileDialogOptions, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN18QFileDialogOptionsC1EP25QFileDialogOptionsPrivate', dd))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

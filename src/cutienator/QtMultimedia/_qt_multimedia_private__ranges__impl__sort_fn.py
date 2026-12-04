@@ -137,9 +137,9 @@ class sort_fn(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-sort_fn.html
     """
     #  QtMultimediaPrivate::ranges::impl::sort_fn::sort_fn()
-    self._noteCreation(sort_fn, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl7sort_fnC1Ev',
-    ))
+    self._noteCreation(sort_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl7sort_fnC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: sort_fn) -> None:
@@ -161,10 +161,10 @@ class sort_fn(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::ranges::impl::sort_fn::sort_fn(const
     #      QtMultimediaPrivate::ranges::impl::sort_fn &other)
-    self._noteCreation(sort_fn, lambda: Rituals.call(
+    self._noteCreation(sort_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl7sort_fnC1ERKS2_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

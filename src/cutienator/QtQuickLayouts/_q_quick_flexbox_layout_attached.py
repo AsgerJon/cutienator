@@ -131,10 +131,10 @@ class QQuickFlexboxLayoutAttached(QObject):
     """
     #  QString QQuickFlexboxLayoutAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN27QQuickFlexboxLayoutAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,10 +283,10 @@ class QQuickFlexboxLayoutAttached(QObject):
     """
     #  QQuickFlexboxLayoutAttached::QQuickFlexboxLayoutAttached(QObject
     #      *object)
-    self._noteCreation(QQuickFlexboxLayoutAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickFlexboxLayoutAttached, lambda: Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN27QQuickFlexboxLayoutAttachedC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,10 +134,10 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
     """
     #  QString QQuickSaturationLightnessPickerCanvas::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN37QQuickSaturationLightnessPickerCanvas2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,11 +403,10 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
     #  QQuickSaturationLightnessPickerCanvas::
     #      QQuickSaturationLightnessPickerCanvas(QQuickItem *parent)
     self._noteCreation(
-        QQuickSaturationLightnessPickerCanvas, lambda: Rituals.call(
+        QQuickSaturationLightnessPickerCanvas, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
             'ritual_ZN37QQuickSaturationLightnessPickerCanvasC1EP10QQuickIt'
-            'em',
-            self._addressOf(parent),
-        ))
+            'em', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

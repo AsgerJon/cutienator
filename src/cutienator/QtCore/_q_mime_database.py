@@ -515,9 +515,8 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmimedatabase.html#QMimeDatabase
     """
     #  QMimeDatabase::QMimeDatabase()
-    self._noteCreation(QMimeDatabase, lambda: Rituals.call(
-        'ritual_ZN13QMimeDatabaseC1Ev',
-    ))
+    self._noteCreation(QMimeDatabase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMimeDatabaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

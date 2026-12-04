@@ -288,11 +288,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(AttachedProperty a, AttachedProperty b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content16AttachedProper'
-            'tyES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'tyES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -323,11 +322,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(AttachedProperty a, AttachedProperty b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content16AttachedProper'
-            'tyES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'tyES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -355,10 +353,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::AttachedProperty::
         #      AttachedProperty()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.AttachedProperty, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.AttachedProperty,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content16AttachedProp'
-                'ertyC1Ev',
-            ))
+                'ertyC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -387,11 +386,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      AttachedProperty(const
         #      QQmlJSMetaPropertyBinding::Content::AttachedProperty &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.AttachedProperty, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.AttachedProperty,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content16AttachedProp'
-                'ertyC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'ertyC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,11 +572,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(BoolLiteral a, BoolLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content11BoolLiteralES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -608,11 +606,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(BoolLiteral a, BoolLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content11BoolLiteralES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -639,10 +636,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::BoolLiteral::BoolLiteral()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.BoolLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.BoolLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11BoolLiteralC'
-                '1Ev',
-            ))
+                '1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -669,11 +667,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::BoolLiteral::BoolLiteral(const
         #      QQmlJSMetaPropertyBinding::Content::BoolLiteral &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.BoolLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.BoolLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11BoolLiteralC'
-                '1ERKS1_',
-                self._valueOf(other),
-            ))
+                '1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -816,11 +814,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(GroupProperty a, GroupProperty b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content13GroupPropertyE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -851,11 +848,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(GroupProperty a, GroupProperty b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content13GroupPropertyE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -882,10 +878,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::GroupProperty::GroupProperty()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.GroupProperty, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.GroupProperty,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13GroupPropert'
-                'yC1Ev',
-            ))
+                'yC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -913,11 +910,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      GroupProperty(const
         #      QQmlJSMetaPropertyBinding::Content::GroupProperty &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.GroupProperty, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.GroupProperty,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13GroupPropert'
-                'yC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'yC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1099,11 +1096,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(Interceptor a, Interceptor b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content11InterceptorES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -1134,11 +1130,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(Interceptor a, Interceptor b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content11InterceptorES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -1165,10 +1160,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::Interceptor::Interceptor()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Interceptor, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.Interceptor,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11InterceptorC'
-                '1Ev',
-            ))
+                '1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1195,11 +1191,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::Interceptor::Interceptor(const
         #      QQmlJSMetaPropertyBinding::Content::Interceptor &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Interceptor, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.Interceptor,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11InterceptorC'
-                '1ERKS1_',
-                self._valueOf(other),
-            ))
+                '1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1333,10 +1329,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           QQmlJSMetaPropertyBinding::Content::Null, which stays Python's own.
         """
         #  bool operator==(Null a0, Null a1)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content4NullES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -1363,10 +1359,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           QQmlJSMetaPropertyBinding::Content::Null, which stays Python's own.
         """
         #  bool operator!=(Null a, Null b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content4NullES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -1393,9 +1389,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::Null::Null()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Null, lambda: Rituals.call(
-                'ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1Ev',
-            ))
+            QQmlJSMetaPropertyBinding.Content.Null, lambda: Rituals.callFrom(
+                'QtQmlCompiler',
+                'ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1421,10 +1417,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::Null::Null(const
         #      QQmlJSMetaPropertyBinding::Content::Null &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Null, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.Null, lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1607,11 +1603,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(NumberLiteral a, NumberLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content13NumberLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -1642,11 +1637,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(NumberLiteral a, NumberLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content13NumberLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -1673,10 +1667,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::NumberLiteral::NumberLiteral()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.NumberLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.NumberLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13NumberLitera'
-                'lC1Ev',
-            ))
+                'lC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1704,11 +1699,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      NumberLiteral(const
         #      QQmlJSMetaPropertyBinding::Content::NumberLiteral &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.NumberLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.NumberLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13NumberLitera'
-                'lC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'lC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1881,10 +1876,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           own.
         """
         #  bool operator==(Object a, Object b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content6ObjectES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -1912,10 +1907,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           own.
         """
         #  bool operator!=(Object a, Object b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content6ObjectES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -1942,9 +1937,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::Object::Object()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Object, lambda: Rituals.call(
-                'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ObjectC1Ev',
-            ))
+            QQmlJSMetaPropertyBinding.Content.Object,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
+                'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ObjectC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1971,11 +1967,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::Object::Object(const
         #      QQmlJSMetaPropertyBinding::Content::Object &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Object, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.Object,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ObjectC1ERKS1'
-                '_',
-                self._valueOf(other),
-            ))
+                '_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2158,11 +2154,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(RegexpLiteral a, RegexpLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content13RegexpLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -2193,11 +2188,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(RegexpLiteral a, RegexpLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content13RegexpLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -2224,10 +2218,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::RegexpLiteral::RegexpLiteral()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.RegexpLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.RegexpLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13RegexpLitera'
-                'lC1Ev',
-            ))
+                'lC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2255,11 +2250,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      RegexpLiteral(const
         #      QQmlJSMetaPropertyBinding::Content::RegexpLiteral &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.RegexpLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.RegexpLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13RegexpLitera'
-                'lC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'lC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2496,10 +2491,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           own.
         """
         #  bool operator==(Script a, Script b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content6ScriptES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -2527,10 +2522,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           own.
         """
         #  bool operator!=(Script a, Script b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content6ScriptES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -2557,9 +2552,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::Script::Script()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Script, lambda: Rituals.call(
-                'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ScriptC1Ev',
-            ))
+            QQmlJSMetaPropertyBinding.Content.Script,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
+                'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ScriptC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2586,11 +2582,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::Script::Script(const
         #      QQmlJSMetaPropertyBinding::Content::Script &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.Script, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.Script,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content6ScriptC1ERKS1'
-                '_',
-                self._valueOf(other),
-            ))
+                '_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2773,11 +2769,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(StringLiteral a, StringLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content13StringLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -2808,11 +2803,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(StringLiteral a, StringLiteral b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content13StringLiteralE'
-            'S1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'S1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -2839,10 +2833,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::StringLiteral::StringLiteral()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.StringLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.StringLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13StringLitera'
-                'lC1Ev',
-            ))
+                'lC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2870,11 +2865,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      StringLiteral(const
         #      QQmlJSMetaPropertyBinding::Content::StringLiteral &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.StringLiteral, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.StringLiteral,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content13StringLitera'
-                'lC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'lC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3090,11 +3085,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(TranslationById a, TranslationById b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content15TranslationByI'
-            'dES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'dES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -3125,11 +3119,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(TranslationById a, TranslationById b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content15TranslationByI'
-            'dES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'dES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -3157,10 +3150,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::TranslationById::
         #      TranslationById()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.TranslationById, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.TranslationById,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content15TranslationB'
-                'yIdC1Ev',
-            ))
+                'yIdC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -3189,11 +3183,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      TranslationById(const
         #      QQmlJSMetaPropertyBinding::Content::TranslationById &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.TranslationById, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.TranslationById,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content15TranslationB'
-                'yIdC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'yIdC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3472,11 +3466,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(TranslationString a, TranslationString b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content17TranslationStr'
-            'ingES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'ingES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -3508,11 +3501,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(TranslationString a, TranslationString b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content17TranslationStr'
-            'ingES1_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            'ingES1_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -3540,10 +3532,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::TranslationString::
         #      TranslationString()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.TranslationString, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.TranslationString,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content17TranslationS'
-                'tringC1Ev',
-            ))
+                'tringC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -3572,11 +3565,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      TranslationString(const
         #      QQmlJSMetaPropertyBinding::Content::TranslationString &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.TranslationString, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.TranslationString,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content17TranslationS'
-                'tringC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'tringC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3758,11 +3751,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator==(ValueSource a, ValueSource b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZeqN25QQmlJSMetaPropertyBinding7Content11ValueSourceES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __eq__(self, *args: object) -> object:
@@ -3793,11 +3785,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
           Python's own.
         """
         #  bool operator!=(ValueSource a, ValueSource b)
-        return Rituals.call(
+        return Rituals.callFrom(
+            'QtQmlCompiler',
             'ritual_ZneN25QQmlJSMetaPropertyBinding7Content11ValueSourceES1'
-            '_',
-            CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-        )
+            '_', CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
       @overload.fallback
       def __ne__(self, *args: object) -> object:
@@ -3824,10 +3815,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlJSMetaPropertyBinding::Content::ValueSource::ValueSource()
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.ValueSource, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.ValueSource,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11ValueSourceC'
-                '1Ev',
-            ))
+                '1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -3854,11 +3846,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #  QQmlJSMetaPropertyBinding::Content::ValueSource::ValueSource(const
         #      QQmlJSMetaPropertyBinding::Content::ValueSource &other)
         self._noteCreation(
-            QQmlJSMetaPropertyBinding.Content.ValueSource, lambda: Rituals.call(
+            QQmlJSMetaPropertyBinding.Content.ValueSource,
+            lambda: Rituals.callFrom(
+                'QtQmlCompiler',
                 'ritual_ZN25QQmlJSMetaPropertyBinding7Content11ValueSourceC'
-                '1ERKS1_',
-                self._valueOf(other),
-            ))
+                '1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3949,9 +3941,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSMetaPropertyBinding::Content::Content()
       self._noteCreation(
-          QQmlJSMetaPropertyBinding.Content, lambda: Rituals.call(
-              'ritual_ZN25QQmlJSMetaPropertyBinding7ContentC1Ev',
-          ))
+          QQmlJSMetaPropertyBinding.Content, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN25QQmlJSMetaPropertyBinding7ContentC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSMetaPropertyBinding.Content) -> None:
@@ -3974,10 +3966,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
       #  QQmlJSMetaPropertyBinding::Content::Content(const
       #      QQmlJSMetaPropertyBinding::Content &other)
       self._noteCreation(
-          QQmlJSMetaPropertyBinding.Content, lambda: Rituals.call(
+          QQmlJSMetaPropertyBinding.Content, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN25QQmlJSMetaPropertyBinding7ContentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4098,11 +4090,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QQmlJSMetaPropertyBinding::isLiteralBinding(BindingType type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN25QQmlJSMetaPropertyBinding16isLiteralBindingEN6QQmlSA11B'
-        'indingTypeE',
-        type.value,
-    )
+        'indingTypeE', type.value)
 
   def propertyName(self) -> str:
     """
@@ -4742,10 +4733,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlJSMetaPropertyBinding &a, const
     #      QQmlJSMetaPropertyBinding &b)
-    return Rituals.call(
-        'ritual_ZeqRK25QQmlJSMetaPropertyBindingS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZeqRK25QQmlJSMetaPropertyBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -4774,10 +4764,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QQmlJSMetaPropertyBinding &a, const
     #      QQmlJSMetaPropertyBinding &b)
-    return Rituals.call(
-        'ritual_ZneRK25QQmlJSMetaPropertyBindingS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZneRK25QQmlJSMetaPropertyBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -4803,9 +4792,8 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsmetapropertybinding.html
     """
     #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding()
-    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN25QQmlJSMetaPropertyBindingC1Ev',
-    ))
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN25QQmlJSMetaPropertyBindingC1Ev'))
 
   @overload(WAIT['QQmlJS.SourceLocation'])
   def __init__(self, location: QQmlJS.SourceLocation) -> None:
@@ -4826,10 +4814,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(QQmlJS::
     #      SourceLocation location)
-    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN25QQmlJSMetaPropertyBindingC1EN6QQmlJS14SourceLocationE',
-        self._valueOf(location),
-    ))
+        self._valueOf(location)))
 
   @overload(WAIT['QQmlJS.SourceLocation'], str)
   def __init__(self, location: QQmlJS.SourceLocation, propName: str) -> None:
@@ -4854,11 +4842,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(QQmlJS::
     #      SourceLocation location, const QString &propName)
-    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN25QQmlJSMetaPropertyBindingC1EN6QQmlJS14SourceLocationERK'
-        '7QString',
-        self._valueOf(location), propName,
-    ))
+        '7QString', self._valueOf(location), propName))
 
   @overload(WAIT['QQmlJS.SourceLocation'], QQmlJSMetaProperty)
   def __init__(
@@ -4888,11 +4875,11 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(QQmlJS::
     #      SourceLocation location, const QQmlJSMetaProperty &prop)
-    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN25QQmlJSMetaPropertyBindingC1EN6QQmlJS14SourceLocationERK'
-        '18QQmlJSMetaProperty',
-        self._valueOf(location), self._valueOf(prop),
-    ))
+        '18QQmlJSMetaProperty', self._valueOf(location),
+        self._valueOf(prop)))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaPropertyBinding) -> None:
@@ -4913,9 +4900,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(const
     #      QQmlJSMetaPropertyBinding &other)
-    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN25QQmlJSMetaPropertyBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN25QQmlJSMetaPropertyBindingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

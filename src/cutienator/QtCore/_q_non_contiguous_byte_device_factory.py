@@ -126,10 +126,10 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QNonContiguousByteDevice
     #      *QNonContiguousByteDeviceFactory::create(QIODevice *device)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN31QNonContiguousByteDeviceFactory6createEP9QIODevice',
-        CuteMixin._addressOf(device),
-    )
+        CuteMixin._addressOf(device))
     from . import QNonContiguousByteDevice
     return QNonContiguousByteDevice._cuteAt(address)
 
@@ -160,10 +160,10 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     #  QNonContiguousByteDevice
     #      *QNonContiguousByteDeviceFactory::create(const QByteArray
     #      &byteArray)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN31QNonContiguousByteDeviceFactory6createERK10QByteArray',
-        CuteMixin._valueOf(byteArray),
-    )
+        CuteMixin._valueOf(byteArray))
     from . import QNonContiguousByteDevice
     return QNonContiguousByteDevice._cuteAt(address)
 
@@ -198,11 +198,10 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     #  QIODevice
     #      *QNonContiguousByteDeviceFactory::wrap(QNonContiguousByteDevice
     #      *byteDevice)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN31QNonContiguousByteDeviceFactory4wrapEP24QNonContiguousB'
-        'yteDevice',
-        CuteMixin._addressOf(byteDevice),
-    )
+        'yteDevice', CuteMixin._addressOf(byteDevice))
     from . import QIODevice
     return QIODevice._cuteAt(address)
 
@@ -270,9 +269,9 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html
     """
     #  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory()
-    self._noteCreation(QNonContiguousByteDeviceFactory, lambda: Rituals.call(
-        'ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev',
-    ))
+    self._noteCreation(
+        QNonContiguousByteDeviceFactory, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNonContiguousByteDeviceFactory) -> None:
@@ -294,10 +293,10 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory(const
     #      QNonContiguousByteDeviceFactory &other)
-    self._noteCreation(QNonContiguousByteDeviceFactory, lambda: Rituals.call(
-        'ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QNonContiguousByteDeviceFactory, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,10 +128,9 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
     """
     #  QString QGraphicsColorizeEffect::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QGraphicsColorizeEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QGraphicsColorizeEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +295,9 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsColorizeEffect::QGraphicsColorizeEffect(QObject *parent)
-    self._noteCreation(QGraphicsColorizeEffect, lambda: Rituals.call(
-        'ritual_ZN23QGraphicsColorizeEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsColorizeEffect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QGraphicsColorizeEffectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

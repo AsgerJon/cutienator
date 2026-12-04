@@ -144,10 +144,9 @@ class QColorDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QColorDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QColorDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -201,12 +200,11 @@ class QColorDialog(QDialog):
     if initial is None:
       from ..QtGui import QColor
       initial = QColor(Qt.GlobalColor.white)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QColorDialog8getColorERK6QColorP7QWidgetRK7QString6QFla'
-        'gsINS_17ColorDialogOptionEE',
-        CuteMixin._valueOf(initial), CuteMixin._addressOf(parent), title,
-        options.value,
-    )
+        'gsINS_17ColorDialogOptionEE', CuteMixin._valueOf(initial),
+        CuteMixin._addressOf(parent), title, options.value)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -218,7 +216,8 @@ class QColorDialog(QDialog):
     Qt's own words: https://doc.qt.io/qt-6/qcolordialog.html#customCount
     """
     #  int QColorDialog::customCount()
-    return Rituals.call('ritual_ZN12QColorDialog11customCountEv')
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog11customCountEv')
 
   @staticmethod
   @overload(int)
@@ -241,7 +240,8 @@ class QColorDialog(QDialog):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QColorDialog::customColor(int index)
-    address = Rituals.call('ritual_ZN12QColorDialog11customColorEi', index)
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog11customColorEi', index)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -264,10 +264,9 @@ class QColorDialog(QDialog):
       own.
     """
     #  void QColorDialog::setCustomColor(int index, QColor color)
-    Rituals.call(
-        'ritual_ZN12QColorDialog14setCustomColorEi6QColor',
-        index, CuteMixin._valueOf(color),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog14setCustomColorEi6QColor',
+        index, CuteMixin._valueOf(color))
 
   @staticmethod
   @overload(int)
@@ -290,7 +289,8 @@ class QColorDialog(QDialog):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QColorDialog::standardColor(int index)
-    address = Rituals.call('ritual_ZN12QColorDialog13standardColorEi', index)
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog13standardColorEi', index)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -314,10 +314,9 @@ class QColorDialog(QDialog):
       own.
     """
     #  void QColorDialog::setStandardColor(int index, QColor color)
-    Rituals.call(
-        'ritual_ZN12QColorDialog16setStandardColorEi6QColor',
-        index, CuteMixin._valueOf(color),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialog16setStandardColorEi6QColor',
+        index, CuteMixin._valueOf(color))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,9 +552,9 @@ class QColorDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColorDialog::QColorDialog(QWidget *parent)
-    self._noteCreation(QColorDialog, lambda: Rituals.call(
-        'ritual_ZN12QColorDialogC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QColorDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialogC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QColor)
   @overload(QColor, QWidget)
@@ -583,10 +582,9 @@ class QColorDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColorDialog::QColorDialog(const QColor &initial, QWidget *parent)
-    self._noteCreation(QColorDialog, lambda: Rituals.call(
-        'ritual_ZN12QColorDialogC1ERK6QColorP7QWidget',
-        self._valueOf(initial), self._addressOf(parent),
-    ))
+    self._noteCreation(QColorDialog, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QColorDialogC1ERK6QColorP7QWidget',
+        self._valueOf(initial), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

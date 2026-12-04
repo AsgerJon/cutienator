@@ -191,9 +191,8 @@ class QLinkedListData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlinkedlistdata.html#QLinkedListData
     """
     #  QLinkedListData::QLinkedListData()
-    self._noteCreation(QLinkedListData, lambda: Rituals.call(
-        'ritual_ZN15QLinkedListDataC1Ev',
-    ))
+    self._noteCreation(QLinkedListData, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QLinkedListDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

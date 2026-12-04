@@ -145,10 +145,10 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  QString Qt3DAnimation::QAnimationClipLoader::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QAnimationClipLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,11 +299,10 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QAnimationClipLoader, lambda: Rituals.call(
+    self._noteCreation(QAnimationClipLoader, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1EPN8Qt3DCore5QNode'
-        'E',
-        self._addressOf(parent),
-    ))
+        'E', self._addressOf(parent)))
 
   @overload(QUrl)
   @overload(QUrl, Qt3DCore.QNode)
@@ -333,11 +332,10 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(const QUrl
     #      &source, Qt3DCore::QNode *parent)
-    self._noteCreation(QAnimationClipLoader, lambda: Rituals.call(
+    self._noteCreation(QAnimationClipLoader, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1ERK4QUrlPN8Qt3DCor'
-        'e5QNodeE',
-        self._valueOf(source), self._addressOf(parent),
-    ))
+        'e5QNodeE', self._valueOf(source), self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QAnimationClipLoaderPrivate'])
   @overload(
@@ -371,11 +369,11 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
     """
     #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
     #      QAnimationClipLoaderPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAnimationClipLoader, lambda: Rituals.call(
+    self._noteCreation(QAnimationClipLoader, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1ERNS_27QAnimationC'
-        'lipLoaderPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'lipLoaderPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

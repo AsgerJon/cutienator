@@ -120,10 +120,9 @@ class QNode(QObject):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore5QNode2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5QNode2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +311,9 @@ class QNode(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QNode::QNode(QNode *parent)
-    self._noteCreation(QNode, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5QNodeC1EPS0_', self._addressOf(parent),
-    ))
+    self._noteCreation(QNode, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5QNodeC1EPS0_',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QNodePrivate'])
   @overload(WAIT['Qt3DCore.QNodePrivate'], THIS)
@@ -342,10 +341,9 @@ class QNode(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QNode::QNode(QNodePrivate &dd, QNode *parent)
-    self._noteCreation(QNode, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5QNodeC1ERNS_12QNodePrivateEPS0_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QNode, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5QNodeC1ERNS_12QNodePrivateEPS0_',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

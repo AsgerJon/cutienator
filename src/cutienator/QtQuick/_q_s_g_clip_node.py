@@ -252,9 +252,8 @@ class QSGClipNode(QSGBasicGeometryNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgclipnode.html#QSGClipNode
     """
     #  QSGClipNode::QSGClipNode()
-    self._noteCreation(QSGClipNode, lambda: Rituals.call(
-        'ritual_ZN11QSGClipNodeC1Ev',
-    ))
+    self._noteCreation(QSGClipNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGClipNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

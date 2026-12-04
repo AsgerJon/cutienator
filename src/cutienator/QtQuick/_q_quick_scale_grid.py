@@ -138,10 +138,9 @@ class QQuickScaleGrid(QObject):
       The text Qt gave back.
     """
     #  QString QQuickScaleGrid::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickScaleGrid2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickScaleGrid2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,10 +421,9 @@ class QQuickScaleGrid(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScaleGrid::QQuickScaleGrid(QObject *parent)
-    self._noteCreation(QQuickScaleGrid, lambda: Rituals.call(
-        'ritual_ZN15QQuickScaleGridC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickScaleGrid, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickScaleGridC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

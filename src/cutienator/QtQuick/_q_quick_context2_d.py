@@ -970,9 +970,8 @@ class QQuickContext2D(QQuickCanvasContext):
       Qt's own words: https://doc.qt.io/qt-6/qquickcontext2d-state.html#State
       """
       #  QQuickContext2D::State::State()
-      self._noteCreation(QQuickContext2D.State, lambda: Rituals.call(
-          'ritual_ZN15QQuickContext2D5StateC1Ev',
-      ))
+      self._noteCreation(QQuickContext2D.State, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN15QQuickContext2D5StateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickContext2D.State) -> None:
@@ -990,9 +989,9 @@ class QQuickContext2D(QQuickCanvasContext):
         stays Python's own.
       """
       #  QQuickContext2D::State::State(const QQuickContext2D::State &other)
-      self._noteCreation(QQuickContext2D.State, lambda: Rituals.call(
-          'ritual_ZN15QQuickContext2D5StateC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuickContext2D.State, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN15QQuickContext2D5StateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

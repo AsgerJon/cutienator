@@ -1009,9 +1009,8 @@ class QGeoRoutePrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeorouteprivate.html#QGeoRoutePrivate
     """
     #  QGeoRoutePrivate::QGeoRoutePrivate()
-    self._noteCreation(QGeoRoutePrivate, lambda: Rituals.call(
-        'ritual_ZN16QGeoRoutePrivateC1Ev',
-    ))
+    self._noteCreation(QGeoRoutePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QGeoRoutePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

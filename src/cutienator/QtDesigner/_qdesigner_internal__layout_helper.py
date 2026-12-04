@@ -112,11 +112,10 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     """
     #  int qdesigner_internal::LayoutHelper::indexOf(const QLayout *lt, const
     #      QWidget *widget)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12LayoutHelper7indexOfEPK7QLayoutPK7Q'
-        'Widget',
-        CuteMixin._addressOf(lt), CuteMixin._addressOf(widget),
-    )
+        'Widget', CuteMixin._addressOf(lt), CuteMixin._addressOf(widget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,9 +365,8 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#LayoutHelper
     """
     #  qdesigner_internal::LayoutHelper::LayoutHelper()
-    self._noteCreation(LayoutHelper, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelperC1Ev',
-    ))
+    self._noteCreation(LayoutHelper, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal12LayoutHelperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -196,9 +196,8 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qanimationgroupprivate.html#QAnimationGroupPrivate
     """
     #  QAnimationGroupPrivate::QAnimationGroupPrivate()
-    self._noteCreation(QAnimationGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN22QAnimationGroupPrivateC1Ev',
-    ))
+    self._noteCreation(QAnimationGroupPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QAnimationGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,9 +116,9 @@ class QStroker(QStrokerOps):
       gives.
     """
     #  Qt::PenCapStyle QStroker::capForJoinMode(LineJoinMode mode)
-    return Qt.PenCapStyle(Rituals.call(
-        'ritual_ZN8QStroker14capForJoinModeENS_12LineJoinModeE', mode.value,
-    ))
+    return Qt.PenCapStyle(Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QStroker14capForJoinModeENS_12LineJoinModeE',
+        mode.value))
 
   @staticmethod
   @overload(Qt.PenCapStyle)
@@ -143,9 +143,9 @@ class QStroker(QStrokerOps):
       gives.
     """
     #  LineJoinMode QStroker::joinModeForCap(Qt::PenCapStyle a0)
-    return QStroker.LineJoinMode(Rituals.call(
-        'ritual_ZN8QStroker14joinModeForCapEN2Qt11PenCapStyleE', style.value,
-    ))
+    return QStroker.LineJoinMode(Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QStroker14joinModeForCapEN2Qt11PenCapStyleE',
+        style.value))
 
   @staticmethod
   @overload(LineJoinMode)
@@ -171,9 +171,9 @@ class QStroker(QStrokerOps):
       gives.
     """
     #  Qt::PenJoinStyle QStroker::joinForJoinMode(LineJoinMode mode)
-    return Qt.PenJoinStyle(Rituals.call(
-        'ritual_ZN8QStroker15joinForJoinModeENS_12LineJoinModeE', mode.value,
-    ))
+    return Qt.PenJoinStyle(Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QStroker15joinForJoinModeENS_12LineJoinModeE',
+        mode.value))
 
   @staticmethod
   @overload(Qt.PenJoinStyle)
@@ -199,10 +199,9 @@ class QStroker(QStrokerOps):
       gives.
     """
     #  LineJoinMode QStroker::joinModeForJoin(Qt::PenJoinStyle joinStyle)
-    return QStroker.LineJoinMode(Rituals.call(
-        'ritual_ZN8QStroker15joinModeForJoinEN2Qt12PenJoinStyleE',
-        joinStyle.value,
-    ))
+    return QStroker.LineJoinMode(Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QStroker15joinModeForJoinEN2Qt12PenJoinStyleE',
+        joinStyle.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,9 +629,8 @@ class QStroker(QStrokerOps):
     Qt's own words: https://doc.qt.io/qt-6/qstroker.html#QStroker
     """
     #  QStroker::QStroker()
-    self._noteCreation(QStroker, lambda: Rituals.call(
-        'ritual_ZN8QStrokerC1Ev',
-    ))
+    self._noteCreation(QStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QStrokerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

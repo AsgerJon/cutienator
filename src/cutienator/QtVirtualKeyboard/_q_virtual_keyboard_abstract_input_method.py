@@ -164,10 +164,10 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     """
     #  QString QVirtualKeyboardAbstractInputMethod::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN35QVirtualKeyboardAbstractInputMethod2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,11 +584,11 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     #      QVirtualKeyboardAbstractInputMethod(
     #      QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)
     self._noteCreation(
-        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.call(
+        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKe'
-            'yboardAbstractInputMethodPrivateP7QObject',
-            self._addressOf(dd), self._addressOf(parent, 'QObject'),
-        ))
+            'yboardAbstractInputMethodPrivateP7QObject', self._addressOf(dd),
+            self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -612,10 +612,10 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     #  QVirtualKeyboardAbstractInputMethod::
     #      QVirtualKeyboardAbstractInputMethod(QObject *parent)
     self._noteCreation(
-        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.call(
+        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -149,10 +149,9 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     """
     #  QString QQuickGraphsScatterNode::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickGraphsScatterNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN23QQuickGraphsScatterNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QScatter3DSeries)
@@ -185,11 +184,10 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     #  void QQuickGraphsScatterNode::appendSeriesFunc(
     #      QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries
     #      *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsScatterNode16appendSeriesFuncEP16QQmlListPr'
-        'opertyI16QScatter3DSeriesEPS1_',
-        list, CuteMixin._addressOf(series),
-    )
+        'opertyI16QScatter3DSeriesEPS1_', list, CuteMixin._addressOf(series))
 
   @staticmethod
   @overload(int)
@@ -212,11 +210,10 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     """
     #  qsizetype QQuickGraphsScatterNode::countSeriesFunc(
     #      QQmlListProperty<QScatter3DSeries> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsScatterNode15countSeriesFuncEP16QQmlListPro'
-        'pertyI16QScatter3DSeriesE',
-        list,
-    )
+        'pertyI16QScatter3DSeriesE', list)
 
   @staticmethod
   @overload(int, int)
@@ -253,11 +250,10 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     """
     #  QScatter3DSeries *QQuickGraphsScatterNode::atSeriesFunc(
     #      QQmlListProperty<QScatter3DSeries> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsScatterNode12atSeriesFuncEP16QQmlListProper'
-        'tyI16QScatter3DSeriesEx',
-        list, index,
-    )
+        'tyI16QScatter3DSeriesEx', list, index)
     from . import QScatter3DSeries
     return QScatter3DSeries._cuteAt(address)
 
@@ -282,11 +278,10 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     """
     #  void QQuickGraphsScatterNode::clearSeriesFunc(
     #      QQmlListProperty<QScatter3DSeries> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN23QQuickGraphsScatterNode15clearSeriesFuncEP16QQmlListPro'
-        'pertyI16QScatter3DSeriesE',
-        list,
-    )
+        'pertyI16QScatter3DSeriesE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -790,10 +785,9 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsScatterNode::QQuickGraphsScatterNode(QQuick3DNode *parent)
-    self._noteCreation(QQuickGraphsScatterNode, lambda: Rituals.call(
-        'ritual_ZN23QQuickGraphsScatterNodeC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsScatterNode, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN23QQuickGraphsScatterNodeC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

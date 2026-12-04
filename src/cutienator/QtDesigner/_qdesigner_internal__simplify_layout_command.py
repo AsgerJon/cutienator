@@ -126,12 +126,12 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #      QDesignerFormEditorInterface *core, const QWidget *w, int
     #      *layoutType)
     layoutType = ctypes.c_int()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal21SimplifyLayoutCommand11canSimplifyE'
         'P28QDesignerFormEditorInterfacePK7QWidgetPi',
         CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-        ctypes.addressof(layoutType),
-    )
+        ctypes.addressof(layoutType))
     return given, layoutType.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,11 +321,10 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::SimplifyLayoutCommand::SimplifyLayoutCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(SimplifyLayoutCommand, lambda: Rituals.call(
+    self._noteCreation(SimplifyLayoutCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal21SimplifyLayoutCommandC1EP28QDesigne'
-        'rFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'rFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

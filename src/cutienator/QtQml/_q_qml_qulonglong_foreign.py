@@ -147,9 +147,8 @@ class QQmlQulonglongForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlqulonglongforeign.html#QQmlQulonglongForeign
     """
     #  QQmlQulonglongForeign::QQmlQulonglongForeign()
-    self._noteCreation(QQmlQulonglongForeign, lambda: Rituals.call(
-        'ritual_ZN21QQmlQulonglongForeignC1Ev',
-    ))
+    self._noteCreation(QQmlQulonglongForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlQulonglongForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlQulonglongForeign) -> None:
@@ -170,9 +169,9 @@ class QQmlQulonglongForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQulonglongForeign::QQmlQulonglongForeign(const
     #      QQmlQulonglongForeign &other)
-    self._noteCreation(QQmlQulonglongForeign, lambda: Rituals.call(
-        'ritual_ZN21QQmlQulonglongForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlQulonglongForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlQulonglongForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,10 +137,9 @@ class QLottieLayer(QLottieBase):
       no object.
     """
     #  QLottieLayer *QLottieLayer::construct(QJsonObject definition)
-    address = Rituals.call(
-        'ritual_ZN12QLottieLayer9constructE11QJsonObject',
-        CuteMixin._valueOf(definition),
-    )
+    address = Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieLayer9constructE11QJsonObject',
+        CuteMixin._valueOf(definition))
     return QLottieLayer._cuteAt(address)
 
   @staticmethod
@@ -171,10 +170,9 @@ class QLottieLayer(QLottieBase):
       no object.
     """
     #  QLottieLayer *QLottieLayer::constructMaskLayer(QLottieLayer *layer)
-    address = Rituals.call(
-        'ritual_ZN12QLottieLayer18constructMaskLayerEPS_',
-        CuteMixin._addressOf(layer),
-    )
+    address = Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieLayer18constructMaskLayerEPS_',
+        CuteMixin._addressOf(layer))
     return QLottieLayer._cuteAt(address)
 
   @staticmethod
@@ -209,12 +207,11 @@ class QLottieLayer(QLottieBase):
     """
     #  int QLottieLayer::constructLayers(QJsonArray jsonLayers, QLottieBase
     #      *parent, const QMap<QString, QJsonObject> &assets)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLottie',
         'ritual_ZN12QLottieLayer15constructLayersE10QJsonArrayP11QLottieBas'
-        'eRK4QMapI7QString11QJsonObjectE',
-        CuteMixin._valueOf(jsonLayers), CuteMixin._addressOf(parent),
-        CuteMixin._valueOf(assets),
-    )
+        'eRK4QMapI7QString11QJsonObjectE', CuteMixin._valueOf(jsonLayers),
+        CuteMixin._addressOf(parent), CuteMixin._valueOf(assets))
 
   @staticmethod
   @overload(QLottieBase)
@@ -241,10 +238,9 @@ class QLottieLayer(QLottieBase):
       no object.
     """
     #  const QLottieLayer *QLottieLayer::checkedCast(const QLottieBase *node)
-    address = Rituals.call(
-        'ritual_ZN12QLottieLayer11checkedCastEPK11QLottieBase',
-        CuteMixin._addressOf(node),
-    )
+    address = Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieLayer11checkedCastEPK11QLottieBase',
+        CuteMixin._addressOf(node))
     return QLottieLayer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -937,9 +933,8 @@ class QLottieLayer(QLottieBase):
     Qt's own words: https://doc.qt.io/qt-6/qlottielayer.html#QLottieLayer
     """
     #  QLottieLayer::QLottieLayer()
-    self._noteCreation(QLottieLayer, lambda: Rituals.call(
-        'ritual_ZN12QLottieLayerC1Ev',
-    ))
+    self._noteCreation(QLottieLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieLayer) -> None:
@@ -957,9 +952,8 @@ class QLottieLayer(QLottieBase):
       Python's own.
     """
     #  QLottieLayer::QLottieLayer(const QLottieLayer &other)
-    self._noteCreation(QLottieLayer, lambda: Rituals.call(
-        'ritual_ZN12QLottieLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieLayerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

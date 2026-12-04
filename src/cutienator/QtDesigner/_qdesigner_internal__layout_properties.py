@@ -170,11 +170,10 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
     """
     #  int qdesigner_internal::LayoutProperties::visibleProperties(const
     #      QLayout *layout)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16LayoutProperties17visibleProperties'
-        'EPK7QLayout',
-        CuteMixin._addressOf(layout),
-    )
+        'EPK7QLayout', CuteMixin._addressOf(layout))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,9 +1038,8 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-layoutproperties.html
     """
     #  qdesigner_internal::LayoutProperties::LayoutProperties()
-    self._noteCreation(LayoutProperties, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal16LayoutPropertiesC1Ev',
-    ))
+    self._noteCreation(LayoutProperties, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal16LayoutPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: LayoutProperties) -> None:
@@ -1063,10 +1061,10 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::LayoutProperties::LayoutProperties(const
     #      qdesigner_internal::LayoutProperties &other)
-    self._noteCreation(LayoutProperties, lambda: Rituals.call(
+    self._noteCreation(LayoutProperties, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16LayoutPropertiesC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

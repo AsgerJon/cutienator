@@ -327,10 +327,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK12QGeoTileSpecS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -357,10 +356,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK12QGeoTileSpecS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -387,10 +385,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
-    return Rituals.call(
-        'ritual_ZltRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZltRK12QGeoTileSpecS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -414,9 +411,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeotilespec.html#QGeoTileSpec
     """
     #  QGeoTileSpec::QGeoTileSpec()
-    self._noteCreation(QGeoTileSpec, lambda: Rituals.call(
-        'ritual_ZN12QGeoTileSpecC1Ev',
-    ))
+    self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoTileSpec) -> None:
@@ -434,9 +430,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoTileSpec::QGeoTileSpec(const QGeoTileSpec &other)
-    self._noteCreation(QGeoTileSpec, lambda: Rituals.call(
-        'ritual_ZN12QGeoTileSpecC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERKS_',
+        self._valueOf(other)))
 
   @overload(str, int, int, int, int)
   @overload(str, int, int, int, int, int)
@@ -479,10 +475,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTileSpec::QGeoTileSpec(const QString &plugin, int mapId, int zoom,
     #      int x, int y, int version)
-    self._noteCreation(QGeoTileSpec, lambda: Rituals.call(
-        'ritual_ZN12QGeoTileSpecC1ERK7QStringiiiii',
-        plugin, mapId, zoom, x, y, version,
-    ))
+    self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERK7QStringiiiii', plugin,
+        mapId, zoom, x, y, version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

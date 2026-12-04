@@ -122,9 +122,8 @@ class Undefined(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtcbor-undefined.html#Undefined
     """
     #  QtCbor::Undefined::Undefined()
-    self._noteCreation(Undefined, lambda: Rituals.call(
-        'ritual_ZN6QtCbor9UndefinedC1Ev',
-    ))
+    self._noteCreation(Undefined, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Undefined) -> None:
@@ -142,9 +141,9 @@ class Undefined(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtCbor::Undefined::Undefined(const QtCbor::Undefined &other)
-    self._noteCreation(Undefined, lambda: Rituals.call(
-        'ritual_ZN6QtCbor9UndefinedC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Undefined, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

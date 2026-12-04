@@ -106,11 +106,10 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     #  QScxmlDataModel
     #      *QScxmlDataModelPrivate::instantiateDataModel(DocumentModel::
     #      Scxml::DataModelType type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN22QScxmlDataModelPrivate20instantiateDataModelEN13Documen'
-        'tModel5Scxml13DataModelTypeE',
-        type.value,
-    )
+        'tModel5Scxml13DataModelTypeE', type.value)
     from . import QScxmlDataModel
     return QScxmlDataModel._cuteAt(address)
 
@@ -124,10 +123,10 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qscxmldatamodelprivate.html
     """
     #  size_t QScxmlDataModelPrivate::_qt_property_m_stateMachine_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN22QScxmlDataModelPrivate34_qt_property_m_stateMachine_off'
-        'setEv',
-    )
+        'setEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,9 +209,8 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qscxmldatamodelprivate.html#QScxmlDataModelPrivate
     """
     #  QScxmlDataModelPrivate::QScxmlDataModelPrivate()
-    self._noteCreation(QScxmlDataModelPrivate, lambda: Rituals.call(
-        'ritual_ZN22QScxmlDataModelPrivateC1Ev',
-    ))
+    self._noteCreation(QScxmlDataModelPrivate, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN22QScxmlDataModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

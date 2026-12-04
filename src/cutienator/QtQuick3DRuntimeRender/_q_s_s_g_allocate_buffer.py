@@ -327,9 +327,8 @@ class QSSGAllocateBuffer(QSSGCommand):
     https://doc.qt.io/qt-6/qssgallocatebuffer.html#QSSGAllocateBuffer
     """
     #  QSSGAllocateBuffer::QSSGAllocateBuffer()
-    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.call(
-        'ritual_ZN18QSSGAllocateBufferC1Ev',
-    ))
+    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGAllocateBufferC1Ev'))
 
   @overload(
       QByteArray, QSSGRenderTextureFormat, QSSGRenderTextureFilterOp,
@@ -382,13 +381,13 @@ class QSSGAllocateBuffer(QSSGCommand):
     #      QSSGRenderTextureFormat inFormat, QSSGRenderTextureFilterOp
     #      inFilterOp, QSSGRenderTextureCoordOp inCoordOp, float
     #      inMultiplier, QSSGAllocateBufferFlags inFlags)
-    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.call(
+    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN18QSSGAllocateBufferC1ERK10QByteArray23QSSGRenderTextureF'
         'ormat25QSSGRenderTextureFilterOp24QSSGRenderTextureCoordOpf23QSSGA'
-        'llocateBufferFlags',
-        self._valueOf(inName), self._valueOf(inFormat), inFilterOp.value,
-        inCoordOp.value, inMultiplier, self._valueOf(inFlags),
-    ))
+        'llocateBufferFlags', self._valueOf(inName), self._valueOf(inFormat),
+        inFilterOp.value, inCoordOp.value, inMultiplier,
+        self._valueOf(inFlags)))
 
   @overload(THIS)
   def __init__(self, command: QSSGAllocateBuffer) -> None:
@@ -409,9 +408,9 @@ class QSSGAllocateBuffer(QSSGCommand):
     """
     #  QSSGAllocateBuffer::QSSGAllocateBuffer(const QSSGAllocateBuffer
     #      &command)
-    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.call(
-        'ritual_ZN18QSSGAllocateBufferC1ERKS_', self._valueOf(command),
-    ))
+    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGAllocateBufferC1ERKS_',
+        self._valueOf(command)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

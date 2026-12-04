@@ -152,7 +152,7 @@ class EventClasses:
     address : int
       Where the event is.
     """
-    number = Rituals.call('ritual_ZNK6QEvent4typeEv', address)
+    number = Rituals.callFrom('QtCore', 'ritual_ZNK6QEvent4typeEv', address)
     found = cls._getTable().get(number, None)
     if found is None:
       return asked

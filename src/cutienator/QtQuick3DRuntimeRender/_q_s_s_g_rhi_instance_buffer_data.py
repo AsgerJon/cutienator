@@ -408,9 +408,9 @@ class QSSGRhiInstanceBufferData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhiinstancebufferdata.html
     """
     #  QSSGRhiInstanceBufferData::QSSGRhiInstanceBufferData()
-    self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.call(
-        'ritual_ZN25QSSGRhiInstanceBufferDataC1Ev',
-    ))
+    self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRhiInstanceBufferDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiInstanceBufferData) -> None:
@@ -431,9 +431,9 @@ class QSSGRhiInstanceBufferData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiInstanceBufferData::QSSGRhiInstanceBufferData(const
     #      QSSGRhiInstanceBufferData &other)
-    self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.call(
-        'ritual_ZN25QSSGRhiInstanceBufferDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRhiInstanceBufferDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

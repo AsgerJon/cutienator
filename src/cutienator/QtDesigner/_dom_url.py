@@ -230,7 +230,8 @@ class DomUrl(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domurl.html#DomUrl
     """
     #  DomUrl::DomUrl()
-    self._noteCreation(DomUrl, lambda: Rituals.call('ritual_ZN6DomUrlC1Ev'))
+    self._noteCreation(DomUrl, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN6DomUrlC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

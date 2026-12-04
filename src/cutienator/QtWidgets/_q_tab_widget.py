@@ -166,10 +166,9 @@ class QTabWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QTabWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTabWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QTabWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1120,9 +1119,9 @@ class QTabWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTabWidget::QTabWidget(QWidget *parent)
-    self._noteCreation(QTabWidget, lambda: Rituals.call(
-        'ritual_ZN10QTabWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTabWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QTabWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

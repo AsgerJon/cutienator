@@ -120,9 +120,8 @@ class QJSPrimitiveUndefined(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjsprimitiveundefined.html#QJSPrimitiveUndefined
     """
     #  QJSPrimitiveUndefined::QJSPrimitiveUndefined()
-    self._noteCreation(QJSPrimitiveUndefined, lambda: Rituals.call(
-        'ritual_ZN21QJSPrimitiveUndefinedC1Ev',
-    ))
+    self._noteCreation(QJSPrimitiveUndefined, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QJSPrimitiveUndefinedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QJSPrimitiveUndefined) -> None:
@@ -143,9 +142,9 @@ class QJSPrimitiveUndefined(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveUndefined::QJSPrimitiveUndefined(const
     #      QJSPrimitiveUndefined &other)
-    self._noteCreation(QJSPrimitiveUndefined, lambda: Rituals.call(
-        'ritual_ZN21QJSPrimitiveUndefinedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJSPrimitiveUndefined, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QJSPrimitiveUndefinedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

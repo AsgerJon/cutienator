@@ -161,9 +161,8 @@ class QQmlProtobufBoolListForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprotobufboollistforeign.html
     """
     #  QQmlProtobufBoolListForeign::QQmlProtobufBoolListForeign()
-    self._noteCreation(QQmlProtobufBoolListForeign, lambda: Rituals.call(
-        'ritual_ZN27QQmlProtobufBoolListForeignC1Ev',
-    ))
+    self._noteCreation(QQmlProtobufBoolListForeign, lambda: Rituals.callFrom(
+        'QtProtobufQuick', 'ritual_ZN27QQmlProtobufBoolListForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlProtobufBoolListForeign) -> None:
@@ -184,10 +183,9 @@ class QQmlProtobufBoolListForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProtobufBoolListForeign::QQmlProtobufBoolListForeign(const
     #      QQmlProtobufBoolListForeign &other)
-    self._noteCreation(QQmlProtobufBoolListForeign, lambda: Rituals.call(
-        'ritual_ZN27QQmlProtobufBoolListForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQmlProtobufBoolListForeign, lambda: Rituals.callFrom(
+        'QtProtobufQuick', 'ritual_ZN27QQmlProtobufBoolListForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

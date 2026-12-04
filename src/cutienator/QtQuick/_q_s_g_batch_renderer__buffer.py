@@ -225,9 +225,8 @@ class Buffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-buffer.html#Buffer
     """
     #  QSGBatchRenderer::Buffer::Buffer()
-    self._noteCreation(Buffer, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer6BufferC1Ev',
-    ))
+    self._noteCreation(Buffer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer6BufferC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Buffer) -> None:
@@ -247,9 +246,9 @@ class Buffer(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::Buffer::Buffer(const QSGBatchRenderer::Buffer
     #      &other)
-    self._noteCreation(Buffer, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer6BufferC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Buffer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer6BufferC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

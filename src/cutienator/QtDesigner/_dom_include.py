@@ -350,9 +350,8 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dominclude.html#DomInclude
     """
     #  DomInclude::DomInclude()
-    self._noteCreation(DomInclude, lambda: Rituals.call(
-        'ritual_ZN10DomIncludeC1Ev',
-    ))
+    self._noteCreation(DomInclude, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN10DomIncludeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

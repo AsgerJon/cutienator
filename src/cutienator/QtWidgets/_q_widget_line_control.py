@@ -423,10 +423,10 @@ class QWidgetLineControl(QInputControl):
       """
       #  QWidgetLineControl::Command::Command(const
       #      QWidgetLineControl::Command &other)
-      self._noteCreation(QWidgetLineControl.Command, lambda: Rituals.call(
-          'ritual_ZN18QWidgetLineControl7CommandC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QWidgetLineControl.Command, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN18QWidgetLineControl7CommandC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -670,9 +670,9 @@ class QWidgetLineControl(QInputControl):
       """
       #  QWidgetLineControl::MaskInputData::MaskInputData()
       self._noteCreation(
-          QWidgetLineControl.MaskInputData, lambda: Rituals.call(
-              'ritual_ZN18QWidgetLineControl13MaskInputDataC1Ev',
-          ))
+          QWidgetLineControl.MaskInputData, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN18QWidgetLineControl13MaskInputDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QWidgetLineControl.MaskInputData) -> None:
@@ -695,10 +695,10 @@ class QWidgetLineControl(QInputControl):
       #  QWidgetLineControl::MaskInputData::MaskInputData(const
       #      QWidgetLineControl::MaskInputData &other)
       self._noteCreation(
-          QWidgetLineControl.MaskInputData, lambda: Rituals.call(
+          QWidgetLineControl.MaskInputData, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN18QWidgetLineControl13MaskInputDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -762,10 +762,9 @@ class QWidgetLineControl(QInputControl):
       The text Qt gave back.
     """
     #  QString QWidgetLineControl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QWidgetLineControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QWidgetLineControl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2980,9 +2979,8 @@ class QWidgetLineControl(QInputControl):
       out, as in Qt: it is then ''.
     """
     #  QWidgetLineControl::QWidgetLineControl(const QString &txt)
-    self._noteCreation(QWidgetLineControl, lambda: Rituals.call(
-        'ritual_ZN18QWidgetLineControlC1ERK7QString', txt,
-    ))
+    self._noteCreation(QWidgetLineControl, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QWidgetLineControlC1ERK7QString', txt))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

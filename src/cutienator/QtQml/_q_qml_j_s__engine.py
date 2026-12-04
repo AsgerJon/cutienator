@@ -322,9 +322,8 @@ class Engine(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-engine.html#Engine
     """
     #  QQmlJS::Engine::Engine()
-    self._noteCreation(Engine, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS6EngineC1Ev',
-    ))
+    self._noteCreation(Engine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS6EngineC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

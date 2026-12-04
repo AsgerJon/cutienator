@@ -162,10 +162,9 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QWaylandQuickItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QWaylandQuickItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN17QWaylandQuickItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -854,10 +853,10 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandQuickItem::QWaylandQuickItem(QQuickItem *parent)
-    self._noteCreation(QWaylandQuickItem, lambda: Rituals.call(
+    self._noteCreation(QWaylandQuickItem, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN17QWaylandQuickItemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QWaylandQuickItemPrivate)
   @overload(QWaylandQuickItemPrivate, QQuickItem)
@@ -888,11 +887,10 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QWaylandQuickItem, lambda: Rituals.call(
+    self._noteCreation(QWaylandQuickItem, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN17QWaylandQuickItemC1ER24QWaylandQuickItemPrivateP10QQuic'
-        'kItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'kItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,10 +157,9 @@ class QQuick3DLoader(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuick3DLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN14QQuick3DLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQmlV4Function)
@@ -187,10 +186,10 @@ class QQuick3DLoader(QQuick3DNode):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QQuick3DLoader::resolveSourceUrl(QQmlV4FunctionPtr args)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN14QQuick3DLoader16resolveSourceUrlEP14QQmlV4Function',
-        CuteMixin._addressOf(args),
-    )
+        CuteMixin._addressOf(args))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -783,10 +782,9 @@ class QQuick3DLoader(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DLoader::QQuick3DLoader(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DLoader, lambda: Rituals.call(
-        'ritual_ZN14QQuick3DLoaderC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DLoader, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN14QQuick3DLoaderC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

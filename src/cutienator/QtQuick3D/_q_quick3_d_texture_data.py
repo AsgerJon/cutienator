@@ -187,10 +187,9 @@ class QQuick3DTextureData(QQuick3DObject):
       The text Qt gave back.
     """
     #  QString QQuick3DTextureData::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuick3DTextureData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DTextureData2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,10 +454,9 @@ class QQuick3DTextureData(QQuick3DObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DTextureData::QQuick3DTextureData(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DTextureData, lambda: Rituals.call(
-        'ritual_ZN19QQuick3DTextureDataC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DTextureData, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DTextureDataC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

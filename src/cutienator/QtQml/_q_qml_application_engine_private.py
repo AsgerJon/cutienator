@@ -311,9 +311,9 @@ class QQmlApplicationEnginePrivate(QQmlEnginePrivate):
     https://doc.qt.io/qt-6/qqmlapplicationengineprivate.html
     """
     #  QQmlApplicationEnginePrivate::QQmlApplicationEnginePrivate()
-    self._noteCreation(QQmlApplicationEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN28QQmlApplicationEnginePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQmlApplicationEnginePrivate, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN28QQmlApplicationEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

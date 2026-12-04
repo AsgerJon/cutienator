@@ -375,9 +375,8 @@ class RegisterSequentialContainer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterSequentialContainer::
     #      RegisterSequentialContainer()
-    self._noteCreation(RegisterSequentialContainer, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate27RegisterSequentialContainerC1Ev',
-    ))
+    self._noteCreation(RegisterSequentialContainer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate27RegisterSequentialContainerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterSequentialContainer) -> None:
@@ -400,10 +399,10 @@ class RegisterSequentialContainer(CuteMixin, metaclass=MetaCute):
     #  QQmlPrivate::RegisterSequentialContainer::
     #      RegisterSequentialContainer(const
     #      QQmlPrivate::RegisterSequentialContainer &other)
-    self._noteCreation(RegisterSequentialContainer, lambda: Rituals.call(
+    self._noteCreation(RegisterSequentialContainer, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlPrivate27RegisterSequentialContainerC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

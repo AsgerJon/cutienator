@@ -130,11 +130,10 @@ class QAbstractCollisionQueryServicePrivate(Qt3DCore.QAbstractServiceProviderPri
     #  Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate::
     #      QAbstractCollisionQueryServicePrivate(const QString &description)
     self._noteCreation(
-        QAbstractCollisionQueryServicePrivate, lambda: Rituals.call(
+        QAbstractCollisionQueryServicePrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
             'ritual_ZN10Qt3DRender10RayCasting37QAbstractCollisionQueryServ'
-            'icePrivateC1ERK7QString',
-            description,
-        ))
+            'icePrivateC1ERK7QString', description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

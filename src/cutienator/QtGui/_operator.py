@@ -326,9 +326,8 @@ class Operator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/operator.html#Operator
     """
     #  Operator::Operator()
-    self._noteCreation(Operator, lambda: Rituals.call(
-        'ritual_ZN8OperatorC1Ev',
-    ))
+    self._noteCreation(Operator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8OperatorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Operator) -> None:
@@ -346,9 +345,8 @@ class Operator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Operator::Operator(const Operator &other)
-    self._noteCreation(Operator, lambda: Rituals.call(
-        'ritual_ZN8OperatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Operator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8OperatorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,10 +153,9 @@ class QModbusServer(QModbusDevice):
       The text Qt gave back.
     """
     #  QString QModbusServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QModbusServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN13QModbusServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,10 +533,9 @@ class QModbusServer(QModbusDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QModbusServer::QModbusServer(QObject *parent)
-    self._noteCreation(QModbusServer, lambda: Rituals.call(
-        'ritual_ZN13QModbusServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN13QModbusServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QModbusServerPrivate)
   @overload(QModbusServerPrivate, QObject)
@@ -567,10 +565,10 @@ class QModbusServer(QModbusDevice):
     """
     #  QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QModbusServer, lambda: Rituals.call(
+    self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN13QModbusServerC1ER20QModbusServerPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

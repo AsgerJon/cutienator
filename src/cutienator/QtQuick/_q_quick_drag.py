@@ -168,10 +168,9 @@ class QQuickDrag(QObject):
       The text Qt gave back.
     """
     #  QString QQuickDrag::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickDrag2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickDrag2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -201,10 +200,9 @@ class QQuickDrag(QObject):
       no object.
     """
     #  QQuickDragAttached *QQuickDrag::qmlAttachedProperties(QObject *obj)
-    address = Rituals.call(
-        'ritual_ZN10QQuickDrag21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickDrag21qmlAttachedPropertiesEP7QObject',
+        CuteMixin._addressOf(obj, 'QObject'))
     from . import QQuickDragAttached
     return QQuickDragAttached._cuteAt(address)
 
@@ -783,10 +781,9 @@ class QQuickDrag(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDrag::QQuickDrag(QObject *parent)
-    self._noteCreation(QQuickDrag, lambda: Rituals.call(
-        'ritual_ZN10QQuickDragC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickDrag, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickDragC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

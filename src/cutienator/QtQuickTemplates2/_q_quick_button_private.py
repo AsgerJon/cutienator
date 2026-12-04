@@ -191,9 +191,8 @@ class QQuickButtonPrivate(QQuickAbstractButtonPrivate):
     https://doc.qt.io/qt-6/qquickbuttonprivate.html#QQuickButtonPrivate
     """
     #  QQuickButtonPrivate::QQuickButtonPrivate()
-    self._noteCreation(QQuickButtonPrivate, lambda: Rituals.call(
-        'ritual_ZN19QQuickButtonPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickButtonPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN19QQuickButtonPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,7 +22,7 @@ from .ritual_experts import (AddressExpert, CallExpert, CharsExpert,
                              NumberAddressExpert, NumberExpert,
                              OptionalExpert, PathExpert,
                              ProbeExpert, RawAddressExpert, ReachExpert,
-                             ReferenceExpert, RitualExpert,
+                             ReferenceExpert, RetakeExpert, RitualExpert,
                              RitualFileExpert, SpellingExpert,
                              TextsAddressExpert, TypeExpert, ValueExpert)
 
@@ -148,7 +148,7 @@ class RitualGenerator:
     ('ReferenceExpert').
 
   The words of a sigil
-  ------------------
+  --------------------
 
   - 'nothing': the ritual gives nothing back.
   - 'address': the address of an object, a value class included; of
@@ -666,27 +666,27 @@ class RitualGenerator:
     return self.getExpert(CuteClassExpert).getDeclaredVirtuals()
 
   def getListKinds(self) -> Dict[Tuple[str, str], Record]:
-    """Gives every kind of list and of map the functions of Qt take or
-    give; see 'ListExpert.getListKinds'."""
+    """Gives every specialization of a list and of a map the functions of Qt
+    take or give; see 'ListExpert.getListKinds'."""
     return self.getExpert(ListExpert).getListKinds()
 
   def getOwnListKinds(self) -> List[Record]:
-    """Gives the kinds of list that hold the class; see
+    """Gives the specializations of lists that hold the class; see
     'ListExpert.getOwnListKinds'."""
     return self.getExpert(ListExpert).getOwnListKinds()
 
   def getOwnMapKinds(self) -> List[Record]:
-    """Gives the kinds of map whose values are of the class; see
+    """Gives the specializations of maps whose values are of the class; see
     'MapExpert.getOwnMapKinds'."""
     return self.getExpert(MapExpert).getOwnMapKinds()
 
   def getListNames(self, listed: Record) -> List[str]:
-    """Gives the names Qt itself has for one kind of list; see
+    """Gives the names Qt itself has for one specialization of a list; see
     'ListExpert.getListNames'."""
     return self.getExpert(ListExpert).getListNames(listed)
 
   def getMapNames(self, mapped: Record) -> List[str]:
-    """Gives the names Qt itself has for one kind of map; see
+    """Gives the names Qt itself has for one specialization of a map; see
     'MapExpert.getMapNames'."""
     return self.getExpert(MapExpert).getMapNames(mapped)
 
@@ -1064,12 +1064,12 @@ class RitualGenerator:
     return found is not None
 
   def _findListKind(self, cppType: str) -> Optional[Record]:
-    """Says which kind of list a type hands around as a value; see
-    'ListExpert.findListKind'."""
+    """Says which specialization of a list a type hands around as a value;
+    see 'ListExpert.findListKind'."""
     return self.getExpert(ListExpert).findListKind(cppType)
 
   def _findMapKind(self, cppType: str) -> Optional[Record]:
-    """Says which kind of map a type hands around as a value; see
+    """Says which specialization of a map a type hands around as a value; see
     'MapExpert.findMapKind'."""
     return self.getExpert(MapExpert).findMapKind(cppType)
 
@@ -1899,3 +1899,25 @@ class RitualGenerator:
     with open(self.getSigilFile(), 'w') as file:
       file.write(self.getSigilText())
     return ritualFile
+
+  def retake(self, folder: str,
+             byHand: Dict[Tuple[str, str], str]) -> Record:
+    """
+    Brings the ritual file the repository ships for the class, in the
+    folder of ritual files of its part, up to what this generator writes
+    now, without writing the file anew, so the hand edits in it stay;
+    see 'RetakeExpert' for what it brings in. Gives what was done:
+    'did' is 'new', 'changed', 'same', 'kept' or 'skipped'.
+
+    Parameters
+    ----------
+
+    folder : str
+      The folder of ritual files of the class's part, as
+      '.../occult/rituals/QtCoreRituals'.
+
+    byHand : Dict[Tuple[str, str], str]
+      What 'RetakeExpert.readByHand' gives of
+      'bin/dev_tooling/by_hand.txt'.
+    """
+    return self.getExpert(RetakeExpert).retake(folder, byHand)

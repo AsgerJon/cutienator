@@ -142,9 +142,9 @@ class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QMediaCaptureSessionForeign::
     #      QMediaCaptureSessionForeign()
-    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate27QMediaCaptureSessionForeignC1Ev',
-    ))
+    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate27QMediaCaptureSessionForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaCaptureSessionForeign) -> None:
@@ -169,11 +169,10 @@ class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QMediaCaptureSessionForeign::
     #      QMediaCaptureSessionForeign(const
     #      QtMultimediaPrivate::QMediaCaptureSessionForeign &other)
-    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.call(
+    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate27QMediaCaptureSessionForeignC1ERKS0'
-        '_',
-        self._valueOf(other),
-    ))
+        '_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

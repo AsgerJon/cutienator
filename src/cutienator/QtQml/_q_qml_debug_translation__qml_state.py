@@ -182,10 +182,10 @@ class QmlState(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &stream, const QmlState &qmlState)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_8QmlStateE',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -213,9 +213,8 @@ class QmlState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmldebugtranslation-qmlstate.html#QmlState
     """
     #  QQmlDebugTranslation::QmlState::QmlState()
-    self._noteCreation(QmlState, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebugTranslation8QmlStateC1Ev',
-    ))
+    self._noteCreation(QmlState, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation8QmlStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QmlState) -> None:
@@ -237,10 +236,9 @@ class QmlState(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebugTranslation::QmlState::QmlState(const
     #      QQmlDebugTranslation::QmlState &other)
-    self._noteCreation(QmlState, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebugTranslation8QmlStateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QmlState, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation8QmlStateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

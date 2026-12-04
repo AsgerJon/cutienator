@@ -288,9 +288,8 @@ class QCPoint(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcpoint.html#QCPoint
     """
     #  QCPoint::QCPoint()
-    self._noteCreation(QCPoint, lambda: Rituals.call(
-        'ritual_ZN7QCPointC1Ev',
-    ))
+    self._noteCreation(QCPoint, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCPointC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCPoint) -> None:
@@ -308,9 +307,8 @@ class QCPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCPoint::QCPoint(const QCPoint &other)
-    self._noteCreation(QCPoint, lambda: Rituals.call(
-        'ritual_ZN7QCPointC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCPoint, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN7QCPointC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -343,9 +343,8 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html
     """
     #  QAbstractProtobufSerializer::QAbstractProtobufSerializer()
-    self._noteCreation(QAbstractProtobufSerializer, lambda: Rituals.call(
-        'ritual_ZN27QAbstractProtobufSerializerC1Ev',
-    ))
+    self._noteCreation(QAbstractProtobufSerializer, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN27QAbstractProtobufSerializerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

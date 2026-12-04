@@ -146,10 +146,9 @@ class QHistoryState(QAbstractState):
       The text Qt gave back.
     """
     #  QString QHistoryState::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QHistoryState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN13QHistoryState2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,9 +365,9 @@ class QHistoryState(QAbstractState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHistoryState::QHistoryState(QState *parent)
-    self._noteCreation(QHistoryState, lambda: Rituals.call(
-        'ritual_ZN13QHistoryStateC1EP6QState', self._addressOf(parent),
-    ))
+    self._noteCreation(QHistoryState, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN13QHistoryStateC1EP6QState',
+        self._addressOf(parent)))
 
   @overload(HistoryType)
   @overload(HistoryType, QState)
@@ -395,10 +394,10 @@ class QHistoryState(QAbstractState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHistoryState::QHistoryState(HistoryType type, QState *parent)
-    self._noteCreation(QHistoryState, lambda: Rituals.call(
-        'ritual_ZN13QHistoryStateC1ENS_11HistoryTypeEP6QState',
-        type.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QHistoryState, lambda: Rituals.callFrom(
+        'QtStateMachine',
+        'ritual_ZN13QHistoryStateC1ENS_11HistoryTypeEP6QState', type.value,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,9 +133,8 @@ class QWebEngineScriptDerived(QWebEngineScript):
     https://doc.qt.io/qt-6/qwebenginescriptderived.html
     """
     #  QWebEngineScriptDerived::QWebEngineScriptDerived()
-    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.call(
-        'ritual_ZN23QWebEngineScriptDerivedC1Ev',
-    ))
+    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23QWebEngineScriptDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineScriptDerived) -> None:
@@ -156,9 +155,9 @@ class QWebEngineScriptDerived(QWebEngineScript):
     """
     #  QWebEngineScriptDerived::QWebEngineScriptDerived(const
     #      QWebEngineScriptDerived &other)
-    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.call(
-        'ritual_ZN23QWebEngineScriptDerivedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23QWebEngineScriptDerivedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

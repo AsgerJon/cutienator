@@ -169,9 +169,9 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
       be left out, as in Qt: it is then ''.
     """
     #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const char *inName)
-    self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.call(
-        'ritual_ZN20QSSGShaderKeyBooleanC1EPKc', self._bytesOf(inName),
-    ))
+    self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGShaderKeyBooleanC1EPKc',
+        self._bytesOf(inName)))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyBoolean) -> None:
@@ -192,9 +192,9 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
     """
     #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const QSSGShaderKeyBoolean
     #      &other)
-    self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.call(
-        'ritual_ZN20QSSGShaderKeyBooleanC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGShaderKeyBooleanC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

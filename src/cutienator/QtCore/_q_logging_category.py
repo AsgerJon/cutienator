@@ -150,9 +150,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qloggingcategory-atomicbools.html#AtomicBools
       """
       #  QLoggingCategory::AtomicBools::AtomicBools()
-      self._noteCreation(QLoggingCategory.AtomicBools, lambda: Rituals.call(
-          'ritual_ZN16QLoggingCategory11AtomicBoolsC1Ev',
-      ))
+      self._noteCreation(
+          QLoggingCategory.AtomicBools, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN16QLoggingCategory11AtomicBoolsC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,9 +286,10 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       #  QLoggingCategory::UnregisteredInitialization::
       #      UnregisteredInitialization()
       self._noteCreation(
-          QLoggingCategory.UnregisteredInitialization, lambda: Rituals.call(
-              'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1Ev',
-          ))
+          QLoggingCategory.UnregisteredInitialization,
+          lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -317,11 +318,11 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       #      UnregisteredInitialization(const
       #      QLoggingCategory::UnregisteredInitialization &other)
       self._noteCreation(
-          QLoggingCategory.UnregisteredInitialization, lambda: Rituals.call(
+          QLoggingCategory.UnregisteredInitialization,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QLoggingCategory *QLoggingCategory::defaultCategory()
-    address = Rituals.call('ritual_ZN16QLoggingCategory15defaultCategoryEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QLoggingCategory15defaultCategoryEv')
     return QLoggingCategory._cuteAt(address)
 
   @staticmethod
@@ -393,9 +395,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       number; None when Qt gave back no address.
     """
     #  CategoryFilter QLoggingCategory::installFilter(CategoryFilter a0)
-    return Rituals.call(
-        'ritual_ZN16QLoggingCategory13installFilterEPFvPS_E', filter,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QLoggingCategory13installFilterEPFvPS_E',
+        filter)
 
   @staticmethod
   @overload(str)
@@ -413,9 +415,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QLoggingCategory::setFilterRules(const QString &rules)
-    Rituals.call(
-        'ritual_ZN16QLoggingCategory14setFilterRulesERK7QString', rules,
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QLoggingCategory14setFilterRulesERK7QString',
+        rules)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,10 +645,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingCategory::QLoggingCategory(const char *category, QtMsgType
     #      severityLevel)
-    self._noteCreation(QLoggingCategory, lambda: Rituals.call(
-        'ritual_ZN16QLoggingCategoryC1EPKc9QtMsgType',
-        self._bytesOf(category), severityLevel.value,
-    ))
+    self._noteCreation(QLoggingCategory, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QLoggingCategoryC1EPKc9QtMsgType',
+        self._bytesOf(category), severityLevel.value))
 
   @overload(UnregisteredInitialization, str)
   @overload(UnregisteredInitialization, NoneType)
@@ -675,10 +676,10 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingCategory::QLoggingCategory(UnregisteredInitialization a0,
     #      const char *category)
-    self._noteCreation(QLoggingCategory, lambda: Rituals.call(
+    self._noteCreation(QLoggingCategory, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QLoggingCategoryC1ENS_26UnregisteredInitializationEPKc',
-        self._valueOf(a0), self._bytesOf(category),
-    ))
+        self._valueOf(a0), self._bytesOf(category)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

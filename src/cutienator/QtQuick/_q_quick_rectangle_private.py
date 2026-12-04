@@ -402,9 +402,8 @@ class QQuickRectanglePrivate(QQuickItemPrivate):
       """
       #  QQuickRectanglePrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickRectanglePrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN22QQuickRectanglePrivate9ExtraDataC1Ev',
-          ))
+          QQuickRectanglePrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN22QQuickRectanglePrivate9ExtraDataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,9 +589,8 @@ class QQuickRectanglePrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickrectangleprivate.html#QQuickRectanglePrivate
     """
     #  QQuickRectanglePrivate::QQuickRectanglePrivate()
-    self._noteCreation(QQuickRectanglePrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickRectanglePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickRectanglePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickRectanglePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

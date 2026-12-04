@@ -522,9 +522,8 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#DtlsCryptograph
     """
     #  QTlsPrivate::DtlsCryptograph::DtlsCryptograph()
-    self._noteCreation(DtlsCryptograph, lambda: Rituals.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptographC1Ev',
-    ))
+    self._noteCreation(DtlsCryptograph, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsPrivate15DtlsCryptographC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

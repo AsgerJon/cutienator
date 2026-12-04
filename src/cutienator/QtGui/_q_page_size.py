@@ -325,9 +325,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPageSize::key(PageSizeId pageSizeId)
-    return Rituals.call(
-        'ritual_ZN9QPageSize3keyENS_10PageSizeIdE', pageSizeId.value,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize3keyENS_10PageSizeIdE',
+        pageSizeId.value)
 
   @overload()
   def name(self) -> str:
@@ -366,9 +366,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPageSize::name(PageSizeId pageSizeId)
-    return Rituals.call(
-        'ritual_ZN9QPageSize4nameENS_10PageSizeIdE', pageSizeId.value,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize4nameENS_10PageSizeIdE',
+        pageSizeId.value)
 
   @overload()
   def id(self) -> PageSizeId:
@@ -423,10 +423,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  PageSizeId QPageSize::id(const QSize &pointSize, SizeMatchPolicy
     #      matchPolicy)
-    return QPageSize.PageSizeId(Rituals.call(
-        'ritual_ZN9QPageSize2idERK5QSizeNS_15SizeMatchPolicyE',
-        CuteMixin._valueOf(pointSize), matchPolicy.value,
-    ))
+    return QPageSize.PageSizeId(Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize2idERK5QSizeNS_15SizeMatchPolicyE',
+        CuteMixin._valueOf(pointSize), matchPolicy.value))
 
   @staticmethod
   @overload(QSizeF, Unit)
@@ -466,10 +465,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  PageSizeId QPageSize::id(const QSizeF &size, Unit units,
     #      SizeMatchPolicy matchPolicy)
-    return QPageSize.PageSizeId(Rituals.call(
+    return QPageSize.PageSizeId(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN9QPageSize2idERK6QSizeFNS_4UnitENS_15SizeMatchPolicyE',
-        CuteMixin._valueOf(size), units.value, matchPolicy.value,
-    ))
+        CuteMixin._valueOf(size), units.value, matchPolicy.value))
 
   @staticmethod
   @overload(int)
@@ -494,9 +493,8 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       gives.
     """
     #  PageSizeId QPageSize::id(int windowsId)
-    return QPageSize.PageSizeId(Rituals.call(
-        'ritual_ZN9QPageSize2idEi', windowsId,
-    ))
+    return QPageSize.PageSizeId(Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize2idEi', windowsId))
 
   @overload()
   def windowsId(self) -> int:
@@ -523,9 +521,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  int QPageSize::windowsId(PageSizeId pageSizeId)
-    return Rituals.call(
-        'ritual_ZN9QPageSize9windowsIdENS_10PageSizeIdE', pageSizeId.value,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize9windowsIdENS_10PageSizeIdE',
+        pageSizeId.value)
 
   @overload()
   def definitionSize(self) -> QSizeF:
@@ -566,10 +564,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
     #  QSizeF QPageSize::definitionSize(PageSizeId pageSizeId)
-    address = Rituals.call(
-        'ritual_ZN9QPageSize14definitionSizeENS_10PageSizeIdE',
-        pageSizeId.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize14definitionSizeENS_10PageSizeIdE',
+        pageSizeId.value)
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
@@ -614,10 +611,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Unit(number)' gives.
     """
     #  Unit QPageSize::definitionUnits(PageSizeId pageSizeId)
-    return QPageSize.Unit(Rituals.call(
-        'ritual_ZN9QPageSize15definitionUnitsENS_10PageSizeIdE',
-        pageSizeId.value,
-    ))
+    return QPageSize.Unit(Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize15definitionUnitsENS_10PageSizeIdE',
+        pageSizeId.value))
 
   @overload(Unit)
   def size(self, units: Unit) -> QSizeF:
@@ -669,10 +665,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
     #  QSizeF QPageSize::size(PageSizeId pageSizeId, Unit units)
-    address = Rituals.call(
-        'ritual_ZN9QPageSize4sizeENS_10PageSizeIdENS_4UnitE',
-        pageSizeId.value, units.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize4sizeENS_10PageSizeIdENS_4UnitE',
+        pageSizeId.value, units.value)
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
@@ -715,9 +710,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QPageSize::sizePoints(PageSizeId pageSizeId)
-    address = Rituals.call(
-        'ritual_ZN9QPageSize10sizePointsENS_10PageSizeIdE', pageSizeId.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize10sizePointsENS_10PageSizeIdE',
+        pageSizeId.value)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -772,10 +767,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QPageSize::sizePixels(PageSizeId pageSizeId, int resolution)
-    address = Rituals.call(
-        'ritual_ZN9QPageSize10sizePixelsENS_10PageSizeIdEi',
-        pageSizeId.value, resolution,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSize10sizePixelsENS_10PageSizeIdEi',
+        pageSizeId.value, resolution)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -905,10 +899,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QPageSize &lhs, const QPageSize &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QPageSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK9QPageSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -934,10 +927,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QPageSize &lhs, const QPageSize &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QPageSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK9QPageSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -961,9 +953,8 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpagesize.html#QPageSize
     """
     #  QPageSize::QPageSize()
-    self._noteCreation(QPageSize, lambda: Rituals.call(
-        'ritual_ZN9QPageSizeC1Ev',
-    ))
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSizeC1Ev'))
 
   @overload(PageSizeId)
   def __init__(self, pageSizeId: PageSizeId) -> None:
@@ -980,9 +971,8 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QPageSize::QPageSize(PageSizeId pageSizeId)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
-        'ritual_ZN9QPageSizeC1ENS_10PageSizeIdE', pageSizeId.value,
-    ))
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSizeC1ENS_10PageSizeIdE', pageSizeId.value))
 
   @overload(QSize)
   @overload(QSize, str)
@@ -1016,10 +1006,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  QPageSize::QPageSize(const QSize &pointSize, const QString &name,
     #      SizeMatchPolicy matchPolicy)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN9QPageSizeC1ERK5QSizeRK7QStringNS_15SizeMatchPolicyE',
-        self._valueOf(pointSize), name, matchPolicy.value,
-    ))
+        self._valueOf(pointSize), name, matchPolicy.value))
 
   @overload(QSizeF, Unit)
   @overload(QSizeF, Unit, str)
@@ -1058,11 +1048,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  QPageSize::QPageSize(const QSizeF &size, Unit units, const QString
     #      &name, SizeMatchPolicy matchPolicy)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN9QPageSizeC1ERK6QSizeFNS_4UnitERK7QStringNS_15SizeMatchPo'
-        'licyE',
-        self._valueOf(size), units.value, name, matchPolicy.value,
-    ))
+        'licyE', self._valueOf(size), units.value, name, matchPolicy.value))
 
   @overload(THIS)
   def __init__(self, other: QPageSize) -> None:
@@ -1080,9 +1069,8 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPageSize::QPageSize(const QPageSize &other)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
-        'ritual_ZN9QPageSizeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSizeC1ERKS_', self._valueOf(other)))
 
   @overload(str, QSize, str)
   def __init__(self, key: str, pointSize: QSize, name: str) -> None:
@@ -1107,10 +1095,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  QPageSize::QPageSize(const QString &key, const QSize &pointSize, const
     #      QString &name)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
-        'ritual_ZN9QPageSizeC1ERK7QStringRK5QSizeS2_',
-        key, self._valueOf(pointSize), name,
-    ))
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSizeC1ERK7QStringRK5QSizeS2_', key,
+        self._valueOf(pointSize), name))
 
   @overload(int, QSize, str)
   def __init__(self, windowsId: int, pointSize: QSize, name: str) -> None:
@@ -1135,10 +1122,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     """
     #  QPageSize::QPageSize(int windowsId, const QSize &pointSize, const
     #      QString &name)
-    self._noteCreation(QPageSize, lambda: Rituals.call(
-        'ritual_ZN9QPageSizeC1EiRK5QSizeRK7QString',
-        windowsId, self._valueOf(pointSize), name,
-    ))
+    self._noteCreation(QPageSize, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPageSizeC1EiRK5QSizeRK7QString', windowsId,
+        self._valueOf(pointSize), name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

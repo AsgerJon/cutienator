@@ -169,9 +169,8 @@ class ParserStatus(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/parserstatus.html#ParserStatus
     """
     #  ParserStatus::ParserStatus()
-    self._noteCreation(ParserStatus, lambda: Rituals.call(
-        'ritual_ZN12ParserStatusC1Ev',
-    ))
+    self._noteCreation(ParserStatus, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12ParserStatusC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ParserStatus) -> None:
@@ -189,9 +188,8 @@ class ParserStatus(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  ParserStatus::ParserStatus(const ParserStatus &other)
-    self._noteCreation(ParserStatus, lambda: Rituals.call(
-        'ritual_ZN12ParserStatusC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ParserStatus, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12ParserStatusC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

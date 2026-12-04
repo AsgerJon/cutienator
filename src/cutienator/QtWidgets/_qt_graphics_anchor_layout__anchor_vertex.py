@@ -296,11 +296,11 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QtGraphicsAnchorLayout::AnchorVertex::AnchorVertex(QGraphicsLayoutItem
     #      *item, Qt::AnchorPoint edge)
-    self._noteCreation(AnchorVertex, lambda: Rituals.call(
+    self._noteCreation(AnchorVertex, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1EP19QGraphicsLayo'
         'utItemN2Qt11AnchorPointE',
-        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value,
-    ))
+        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value))
 
   @overload()
   def __init__(self) -> None:
@@ -313,9 +313,8 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtgraphicsanchorlayout-anchorvertex.html
     """
     #  QtGraphicsAnchorLayout::AnchorVertex::AnchorVertex()
-    self._noteCreation(AnchorVertex, lambda: Rituals.call(
-        'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1Ev',
-    ))
+    self._noteCreation(AnchorVertex, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AnchorVertex) -> None:
@@ -337,10 +336,10 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QtGraphicsAnchorLayout::AnchorVertex::AnchorVertex(const
     #      QtGraphicsAnchorLayout::AnchorVertex &other)
-    self._noteCreation(AnchorVertex, lambda: Rituals.call(
+    self._noteCreation(AnchorVertex, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

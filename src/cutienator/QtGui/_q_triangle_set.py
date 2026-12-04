@@ -185,9 +185,8 @@ class QTriangleSet(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtriangleset.html#QTriangleSet
     """
     #  QTriangleSet::QTriangleSet()
-    self._noteCreation(QTriangleSet, lambda: Rituals.call(
-        'ritual_ZN12QTriangleSetC1Ev',
-    ))
+    self._noteCreation(QTriangleSet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QTriangleSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTriangleSet) -> None:
@@ -205,9 +204,8 @@ class QTriangleSet(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTriangleSet::QTriangleSet(const QTriangleSet &other)
-    self._noteCreation(QTriangleSet, lambda: Rituals.call(
-        'ritual_ZN12QTriangleSetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTriangleSet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QTriangleSetC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -568,9 +568,9 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#Accessors
       """
       #  QQmlAdaptorModel::Accessors::Accessors()
-      self._noteCreation(QQmlAdaptorModel.Accessors, lambda: Rituals.call(
-          'ritual_ZN16QQmlAdaptorModel9AccessorsC1Ev',
-      ))
+      self._noteCreation(
+          QQmlAdaptorModel.Accessors, lambda: Rituals.callFrom(
+              'QtQmlModels', 'ritual_ZN16QQmlAdaptorModel9AccessorsC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,10 +730,10 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQmlAdaptorModel::objectDestroyedImpl(QQmlGuardImpl *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN16QQmlAdaptorModel19objectDestroyedImplEP13QQmlGuardImpl',
-        CuteMixin._addressOf(guard),
-    )
+        CuteMixin._addressOf(guard))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1246,9 +1246,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmladaptormodel.html#QQmlAdaptorModel
     """
     #  QQmlAdaptorModel::QQmlAdaptorModel()
-    self._noteCreation(QQmlAdaptorModel, lambda: Rituals.call(
-        'ritual_ZN16QQmlAdaptorModelC1Ev',
-    ))
+    self._noteCreation(QQmlAdaptorModel, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlAdaptorModelC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

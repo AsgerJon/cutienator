@@ -382,9 +382,8 @@ class glyph_metrics_t(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/glyph_metrics_t.html#glyph_metrics_t
     """
     #  glyph_metrics_t::glyph_metrics_t()
-    self._noteCreation(glyph_metrics_t, lambda: Rituals.call(
-        'ritual_ZN15glyph_metrics_tC1Ev',
-    ))
+    self._noteCreation(glyph_metrics_t, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15glyph_metrics_tC1Ev'))
 
   @overload(QFixed, QFixed, QFixed, QFixed, QFixed, QFixed)
   def __init__(
@@ -433,11 +432,10 @@ class glyph_metrics_t(CuteMixin, metaclass=MetaCute):
     """
     #  glyph_metrics_t::glyph_metrics_t(QFixed _x, QFixed _y, QFixed _width,
     #      QFixed _height, QFixed _xoff, QFixed _yoff)
-    self._noteCreation(glyph_metrics_t, lambda: Rituals.call(
-        'ritual_ZN15glyph_metrics_tC1E6QFixedS0_S0_S0_S0_S0_',
+    self._noteCreation(glyph_metrics_t, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15glyph_metrics_tC1E6QFixedS0_S0_S0_S0_S0_',
         self._valueOf(_x), self._valueOf(_y), self._valueOf(_width),
-        self._valueOf(_height), self._valueOf(_xoff), self._valueOf(_yoff),
-    ))
+        self._valueOf(_height), self._valueOf(_xoff), self._valueOf(_yoff)))
 
   @overload(THIS)
   def __init__(self, other: glyph_metrics_t) -> None:
@@ -456,9 +454,8 @@ class glyph_metrics_t(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  glyph_metrics_t::glyph_metrics_t(const glyph_metrics_t &other)
-    self._noteCreation(glyph_metrics_t, lambda: Rituals.call(
-        'ritual_ZN15glyph_metrics_tC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(glyph_metrics_t, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15glyph_metrics_tC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

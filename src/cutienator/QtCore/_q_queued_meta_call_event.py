@@ -192,9 +192,9 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
       """
       #  QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage()
       self._noteCreation(
-          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.call(
-              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev',
-          ))
+          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQueuedMetaCallEvent.ArgValueStorage) -> None:
@@ -217,10 +217,10 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
       #  QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage(const
       #      QQueuedMetaCallEvent::ArgValueStorage &other)
       self._noteCreation(
-          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.call(
+          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,10 +264,10 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
       own.
     """
     #  bool QQueuedMetaCallEvent::typeFitsInPlace(const QMetaType type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QQueuedMetaCallEvent15typeFitsInPlaceE9QMetaType',
-        CuteMixin._valueOf(type),
-    )
+        CuteMixin._valueOf(type))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,12 +381,13 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
     #      *const *argValues)
     argTypes = self._memoryOf(argTypes, ctypes.c_void_p, False)
     argValues = self._memoryOf(argValues, ctypes.c_void_p, False)
-    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.call(
+    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QQueuedMetaCallEventC1EttPFvP7QObjectN11QMetaObject4Cal'
         'lEiPPvEPKS0_iiPKPKN9QtPrivate18QMetaTypeInterfaceEPKPKv',
-        method_offset, method_relative, callFunction, self._addressOf(sender,
-        'QObject'), signalId, argCount, argTypes[0], argValues[0],
-    ))
+        method_offset, method_relative, callFunction,
+        self._addressOf(sender, 'QObject'), signalId, argCount, argTypes[0],
+        argValues[0]))
 
   @overload(
       WAIT['QtPrivate.QSlotObjectBase'], QObject, int, int, object, object,
@@ -452,13 +453,13 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
     #      *argValues)
     argTypes = self._memoryOf(argTypes, ctypes.c_void_p, False)
     argValues = self._memoryOf(argValues, ctypes.c_void_p, False)
-    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.call(
+    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QQueuedMetaCallEventC1EPN9QtPrivate15QSlotObjectBaseEPK'
         '7QObjectiiPKPKNS0_18QMetaTypeInterfaceEPKPKv',
         self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
         self._addressOf(sender, 'QObject'), signalId, argCount, argTypes[0],
-        argValues[0],
-    ))
+        argValues[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

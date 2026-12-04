@@ -143,9 +143,8 @@ class QScxmlCppDataModelPrivate(QScxmlDataModelPrivate):
     https://doc.qt.io/qt-6/qscxmlcppdatamodelprivate.html
     """
     #  QScxmlCppDataModelPrivate::QScxmlCppDataModelPrivate()
-    self._noteCreation(QScxmlCppDataModelPrivate, lambda: Rituals.call(
-        'ritual_ZN25QScxmlCppDataModelPrivateC1Ev',
-    ))
+    self._noteCreation(QScxmlCppDataModelPrivate, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN25QScxmlCppDataModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

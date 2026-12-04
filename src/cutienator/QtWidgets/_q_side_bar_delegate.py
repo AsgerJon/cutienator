@@ -140,9 +140,9 @@ class QSideBarDelegate(QStyledItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSideBarDelegate::QSideBarDelegate(QWidget *parent)
-    self._noteCreation(QSideBarDelegate, lambda: Rituals.call(
-        'ritual_ZN16QSideBarDelegateC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QSideBarDelegate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QSideBarDelegateC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

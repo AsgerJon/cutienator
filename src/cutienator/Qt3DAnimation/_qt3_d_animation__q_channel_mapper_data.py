@@ -173,9 +173,8 @@ class QChannelMapperData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qchannelmapperdata.html
     """
     #  Qt3DAnimation::QChannelMapperData::QChannelMapperData()
-    self._noteCreation(QChannelMapperData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation18QChannelMapperDataC1Ev',
-    ))
+    self._noteCreation(QChannelMapperData, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QChannelMapperDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QChannelMapperData) -> None:
@@ -197,10 +196,10 @@ class QChannelMapperData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QChannelMapperData::QChannelMapperData(const
     #      Qt3DAnimation::QChannelMapperData &other)
-    self._noteCreation(QChannelMapperData, lambda: Rituals.call(
+    self._noteCreation(QChannelMapperData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QChannelMapperDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

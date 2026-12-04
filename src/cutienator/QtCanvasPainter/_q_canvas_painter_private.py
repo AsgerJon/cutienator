@@ -125,10 +125,10 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainterPrivate *QCanvasPainterPrivate::get(QCanvasPainter
     #      *painter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN21QCanvasPainterPrivate3getEP14QCanvasPainter',
-        CuteMixin._addressOf(painter),
-    )
+        CuteMixin._addressOf(painter))
     return QCanvasPainterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,9 +573,8 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvaspainterprivate.html#QCanvasPainterPrivate
     """
     #  QCanvasPainterPrivate::QCanvasPainterPrivate()
-    self._noteCreation(QCanvasPainterPrivate, lambda: Rituals.call(
-        'ritual_ZN21QCanvasPainterPrivateC1Ev',
-    ))
+    self._noteCreation(QCanvasPainterPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasPainterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -504,9 +504,9 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaapplicationdescription.html
     """
     #  QOpcUaApplicationDescription::QOpcUaApplicationDescription()
-    self._noteCreation(QOpcUaApplicationDescription, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaApplicationDescriptionC1Ev',
-    ))
+    self._noteCreation(
+        QOpcUaApplicationDescription, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaApplicationDescription) -> None:
@@ -527,10 +527,10 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaApplicationDescription::QOpcUaApplicationDescription(const
     #      QOpcUaApplicationDescription &a0)
-    self._noteCreation(QOpcUaApplicationDescription, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QOpcUaApplicationDescription, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

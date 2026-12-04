@@ -765,9 +765,8 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
     https://doc.qt.io/qt-6/qabstractscrollareaprivate.html
     """
     #  QAbstractScrollAreaPrivate::QAbstractScrollAreaPrivate()
-    self._noteCreation(QAbstractScrollAreaPrivate, lambda: Rituals.call(
-        'ritual_ZN26QAbstractScrollAreaPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractScrollAreaPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QAbstractScrollAreaPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

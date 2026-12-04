@@ -301,9 +301,8 @@ class QFileDialogPrivate(QDialogPrivate):
       """
       #  QFileDialogPrivate::HistoryItem::HistoryItem()
       self._noteCreation(
-          QFileDialogPrivate.HistoryItem, lambda: Rituals.call(
-              'ritual_ZN18QFileDialogPrivate11HistoryItemC1Ev',
-          ))
+          QFileDialogPrivate.HistoryItem, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN18QFileDialogPrivate11HistoryItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFileDialogPrivate.HistoryItem) -> None:
@@ -326,10 +325,10 @@ class QFileDialogPrivate(QDialogPrivate):
       #  QFileDialogPrivate::HistoryItem::HistoryItem(const
       #      QFileDialogPrivate::HistoryItem &other)
       self._noteCreation(
-          QFileDialogPrivate.HistoryItem, lambda: Rituals.call(
+          QFileDialogPrivate.HistoryItem, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN18QFileDialogPrivate11HistoryItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,9 +383,9 @@ class QFileDialogPrivate(QDialogPrivate):
       Passed on as it is: a QString is made of it for the call.
     """
     #  long QFileDialogPrivate::maxNameLength(const QString &path)
-    return Rituals.call(
-        'ritual_ZN18QFileDialogPrivate13maxNameLengthERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN18QFileDialogPrivate13maxNameLengthERK7QString', path)
 
   @staticmethod
   @overload(str)
@@ -409,9 +408,9 @@ class QFileDialogPrivate(QDialogPrivate):
       The text Qt gave back.
     """
     #  QString QFileDialogPrivate::toInternal(const QString &path)
-    return Rituals.call(
-        'ritual_ZN18QFileDialogPrivate10toInternalERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QFileDialogPrivate10toInternalERK7QString',
+        path)
 
   @staticmethod
   @overload(QUrl)
@@ -430,10 +429,10 @@ class QFileDialogPrivate(QDialogPrivate):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QFileDialogPrivate::setLastVisitedDirectory(const QUrl &dir)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN18QFileDialogPrivate23setLastVisitedDirectoryERK4QUrl',
-        CuteMixin._valueOf(dir),
-    )
+        CuteMixin._valueOf(dir))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1481,9 +1480,8 @@ class QFileDialogPrivate(QDialogPrivate):
     https://doc.qt.io/qt-6/qfiledialogprivate.html#QFileDialogPrivate
     """
     #  QFileDialogPrivate::QFileDialogPrivate()
-    self._noteCreation(QFileDialogPrivate, lambda: Rituals.call(
-        'ritual_ZN18QFileDialogPrivateC1Ev',
-    ))
+    self._noteCreation(QFileDialogPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QFileDialogPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

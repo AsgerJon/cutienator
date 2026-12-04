@@ -172,10 +172,9 @@ class QWebSocketServer(QObject):
       The text Qt gave back.
     """
     #  QString QWebSocketServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QWebSocketServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN16QWebSocketServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,10 +726,10 @@ class QWebSocketServer(QObject):
     """
     #  QWebSocketServer::QWebSocketServer(const QString &serverName, SslMode
     #      secureMode, QObject *parent)
-    self._noteCreation(QWebSocketServer, lambda: Rituals.call(
+    self._noteCreation(QWebSocketServer, lambda: Rituals.callFrom(
+        'QtWebSockets',
         'ritual_ZN16QWebSocketServerC1ERK7QStringNS_7SslModeEP7QObject',
-        serverName, secureMode.value, self._addressOf(parent, 'QObject'),
-    ))
+        serverName, secureMode.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

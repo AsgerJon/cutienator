@@ -133,10 +133,9 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
     """
     #  QString QMacPanGestureRecognizer::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QMacPanGestureRecognizer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QMacPanGestureRecognizer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,9 +275,8 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
     https://doc.qt.io/qt-6/qmacpangesturerecognizer.html
     """
     #  QMacPanGestureRecognizer::QMacPanGestureRecognizer()
-    self._noteCreation(QMacPanGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN24QMacPanGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QMacPanGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QMacPanGestureRecognizerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

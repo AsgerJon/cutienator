@@ -132,9 +132,8 @@ class QScissorTestForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscissortestforeign.html#QScissorTestForeign
     """
     #  QScissorTestForeign::QScissorTestForeign()
-    self._noteCreation(QScissorTestForeign, lambda: Rituals.call(
-        'ritual_ZN19QScissorTestForeignC1Ev',
-    ))
+    self._noteCreation(QScissorTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN19QScissorTestForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScissorTestForeign) -> None:
@@ -155,9 +154,9 @@ class QScissorTestForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QScissorTestForeign::QScissorTestForeign(const QScissorTestForeign
     #      &other)
-    self._noteCreation(QScissorTestForeign, lambda: Rituals.call(
-        'ritual_ZN19QScissorTestForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScissorTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN19QScissorTestForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

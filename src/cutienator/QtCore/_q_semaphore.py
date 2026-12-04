@@ -129,9 +129,8 @@ class QSemaphore(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QSemaphore::QSemaphore(int n)
-    self._noteCreation(QSemaphore, lambda: Rituals.call(
-        'ritual_ZN10QSemaphoreC1Ei', n,
-    ))
+    self._noteCreation(QSemaphore, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QSemaphoreC1Ei', n))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

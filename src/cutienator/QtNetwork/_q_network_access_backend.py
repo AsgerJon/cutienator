@@ -198,10 +198,9 @@ class QNetworkAccessBackend(QObject):
       The text Qt gave back.
     """
     #  QString QNetworkAccessBackend::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QNetworkAccessBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkAccessBackend2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -926,11 +925,11 @@ class QNetworkAccessBackend(QObject):
     """
     #  QNetworkAccessBackend::QNetworkAccessBackend(TargetTypes targetTypes,
     #      SecurityFeatures securityFeatures, IOFeatures ioFeatures)
-    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.call(
+    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_15SecurityFeatureEES0_INS_9IOFeatureEE',
-        targetTypes.value, securityFeatures.value, ioFeatures.value,
-    ))
+        '_15SecurityFeatureEES0_INS_9IOFeatureEE', targetTypes.value,
+        securityFeatures.value, ioFeatures.value))
 
   @overload(TargetTypes)
   def __init__(self, targetTypes: TargetTypes) -> None:
@@ -949,10 +948,10 @@ class QNetworkAccessBackend(QObject):
       Passed on as its number.
     """
     #  QNetworkAccessBackend::QNetworkAccessBackend(TargetTypes targetTypes)
-    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.call(
+    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEE',
-        targetTypes.value,
-    ))
+        targetTypes.value))
 
   @overload(TargetTypes, SecurityFeatures)
   def __init__(
@@ -979,11 +978,10 @@ class QNetworkAccessBackend(QObject):
     """
     #  QNetworkAccessBackend::QNetworkAccessBackend(TargetTypes targetTypes,
     #      SecurityFeatures securityFeatures)
-    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.call(
+    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_15SecurityFeatureEE',
-        targetTypes.value, securityFeatures.value,
-    ))
+        '_15SecurityFeatureEE', targetTypes.value, securityFeatures.value))
 
   @overload(TargetTypes, IOFeatures)
   def __init__(
@@ -1010,11 +1008,10 @@ class QNetworkAccessBackend(QObject):
     """
     #  QNetworkAccessBackend::QNetworkAccessBackend(TargetTypes targetTypes,
     #      IOFeatures ioFeatures)
-    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.call(
+    self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_9IOFeatureEE',
-        targetTypes.value, ioFeatures.value,
-    ))
+        '_9IOFeatureEE', targetTypes.value, ioFeatures.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

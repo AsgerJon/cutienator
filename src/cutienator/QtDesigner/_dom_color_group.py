@@ -307,9 +307,8 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domcolorgroup.html#DomColorGroup
     """
     #  DomColorGroup::DomColorGroup()
-    self._noteCreation(DomColorGroup, lambda: Rituals.call(
-        'ritual_ZN13DomColorGroupC1Ev',
-    ))
+    self._noteCreation(DomColorGroup, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13DomColorGroupC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,7 +148,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFileInfo::exists(const QString &file)
-    return Rituals.call('ritual_ZN9QFileInfo6existsERK7QString', file)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfo6existsERK7QString', file)
 
   def filePath(self) -> str:
     """
@@ -1189,10 +1190,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QFileInfo &lhs, const QFileInfo &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QFileInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QFileInfoS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1218,10 +1218,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QFileInfo &lhs, const QFileInfo &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QFileInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QFileInfoS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1253,9 +1252,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QFileInfo::QFileInfo(QFileInfoPrivate *d)
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1EP16QFileInfoPrivate', self._addressOf(d),
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1EP16QFileInfoPrivate',
+        self._addressOf(d)))
 
   @overload()
   def __init__(self) -> None:
@@ -1266,9 +1265,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
     """
     #  QFileInfo::QFileInfo()
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1Ev',
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1Ev'))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -1285,9 +1283,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QFileInfo::QFileInfo(const QString &file)
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1ERK7QString', file,
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1ERK7QString', file))
 
   @overload(QFileDevice)
   def __init__(self, file: QFileDevice) -> None:
@@ -1305,9 +1302,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QFileInfo::QFileInfo(const QFileDevice &file)
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1ERK11QFileDevice', self._addressOf(file),
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1ERK11QFileDevice',
+        self._addressOf(file)))
 
   @overload(QDir, str)
   def __init__(self, dir: QDir, file: str) -> None:
@@ -1327,9 +1324,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QFileInfo::QFileInfo(const QDir &dir, const QString &file)
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1ERK4QDirRK7QString', self._valueOf(dir), file,
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1ERK4QDirRK7QString',
+        self._valueOf(dir), file))
 
   @overload(THIS)
   def __init__(self, fileinfo: QFileInfo) -> None:
@@ -1347,9 +1344,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QFileInfo::QFileInfo(const QFileInfo &fileinfo)
-    self._noteCreation(QFileInfo, lambda: Rituals.call(
-        'ritual_ZN9QFileInfoC1ERKS_', self._valueOf(fileinfo),
-    ))
+    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QFileInfoC1ERKS_', self._valueOf(fileinfo)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

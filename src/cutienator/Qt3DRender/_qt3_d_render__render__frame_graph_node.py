@@ -496,9 +496,8 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-framegraphnode.html
     """
     #  Qt3DRender::Render::FrameGraphNode::FrameGraphNode()
-    self._noteCreation(FrameGraphNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1Ev',
-    ))
+    self._noteCreation(FrameGraphNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1Ev'))
 
   @overload(FrameGraphNodeType)
   @overload(FrameGraphNodeType, Qt3DCore.QBackendNode.Mode)
@@ -527,11 +526,10 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::FrameGraphNode::FrameGraphNode(FrameGraphNodeType
     #      nodeType, QBackendNode::Mode mode)
-    self._noteCreation(FrameGraphNode, lambda: Rituals.call(
+    self._noteCreation(FrameGraphNode, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1ENS1_18FrameGraphNod'
-        'eTypeEN8Qt3DCore12QBackendNode4ModeE',
-        nodeType.value, mode.value,
-    ))
+        'eTypeEN8Qt3DCore12QBackendNode4ModeE', nodeType.value, mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

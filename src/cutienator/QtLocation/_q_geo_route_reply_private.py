@@ -264,10 +264,10 @@ class QGeoRouteReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRouteReplyPrivate::QGeoRouteReplyPrivate(const QGeoRouteRequest
     #      &request)
-    self._noteCreation(QGeoRouteReplyPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoRouteReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN21QGeoRouteReplyPrivateC1ERK16QGeoRouteRequest',
-        self._valueOf(request),
-    ))
+        self._valueOf(request)))
 
   @overload(QGeoRouteReply.Error, str)
   def __init__(self, error: QGeoRouteReply.Error, errorString: str) -> None:
@@ -290,11 +290,10 @@ class QGeoRouteReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRouteReplyPrivate::QGeoRouteReplyPrivate(QGeoRouteReply::Error
     #      error, QString errorString)
-    self._noteCreation(QGeoRouteReplyPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoRouteReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN21QGeoRouteReplyPrivateC1EN14QGeoRouteReply5ErrorE7QStrin'
-        'g',
-        error.value, errorString,
-    ))
+        'g', error.value, errorString))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

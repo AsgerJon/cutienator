@@ -126,9 +126,8 @@ class ChartThemeLight(ChartTheme):
     https://doc.qt.io/qt-6/chartthemelight.html#ChartThemeLight
     """
     #  ChartThemeLight::ChartThemeLight()
-    self._noteCreation(ChartThemeLight, lambda: Rituals.call(
-        'ritual_ZN15ChartThemeLightC1Ev',
-    ))
+    self._noteCreation(ChartThemeLight, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15ChartThemeLightC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeLight) -> None:
@@ -147,9 +146,9 @@ class ChartThemeLight(ChartTheme):
       Python's own.
     """
     #  ChartThemeLight::ChartThemeLight(const ChartThemeLight &other)
-    self._noteCreation(ChartThemeLight, lambda: Rituals.call(
-        'ritual_ZN15ChartThemeLightC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeLight, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15ChartThemeLightC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

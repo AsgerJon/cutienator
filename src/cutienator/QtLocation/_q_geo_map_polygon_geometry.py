@@ -274,9 +274,8 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
     https://doc.qt.io/qt-6/qgeomappolygongeometry.html#QGeoMapPolygonGeometry
     """
     #  QGeoMapPolygonGeometry::QGeoMapPolygonGeometry()
-    self._noteCreation(QGeoMapPolygonGeometry, lambda: Rituals.call(
-        'ritual_ZN22QGeoMapPolygonGeometryC1Ev',
-    ))
+    self._noteCreation(QGeoMapPolygonGeometry, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QGeoMapPolygonGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

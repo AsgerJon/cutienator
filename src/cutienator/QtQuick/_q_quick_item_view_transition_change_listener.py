@@ -144,9 +144,9 @@ class QQuickItemViewTransitionChangeListener(CuteMixin, metaclass=MetaCute):
     #  QQuickItemViewTransitionChangeListener::
     #      QQuickItemViewTransitionChangeListener()
     self._noteCreation(
-        QQuickItemViewTransitionChangeListener, lambda: Rituals.call(
-            'ritual_ZN38QQuickItemViewTransitionChangeListenerC1Ev',
-        ))
+        QQuickItemViewTransitionChangeListener, lambda: Rituals.callFrom(
+            'QtQuick',
+            'ritual_ZN38QQuickItemViewTransitionChangeListenerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

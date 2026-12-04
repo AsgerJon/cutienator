@@ -121,11 +121,10 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
     """
     #  void QV4::Heap::ExecutionContext::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap16ExecutionContext11markObjectsEPNS0_4BaseEPNS_9'
-        'MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'MarkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

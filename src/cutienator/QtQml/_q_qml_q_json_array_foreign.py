@@ -158,9 +158,8 @@ class QQmlQJsonArrayForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlqjsonarrayforeign.html#QQmlQJsonArrayForeign
     """
     #  QQmlQJsonArrayForeign::QQmlQJsonArrayForeign()
-    self._noteCreation(QQmlQJsonArrayForeign, lambda: Rituals.call(
-        'ritual_ZN21QQmlQJsonArrayForeignC1Ev',
-    ))
+    self._noteCreation(QQmlQJsonArrayForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlQJsonArrayForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlQJsonArrayForeign) -> None:
@@ -181,9 +180,9 @@ class QQmlQJsonArrayForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQJsonArrayForeign::QQmlQJsonArrayForeign(const
     #      QQmlQJsonArrayForeign &other)
-    self._noteCreation(QQmlQJsonArrayForeign, lambda: Rituals.call(
-        'ritual_ZN21QQmlQJsonArrayForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlQJsonArrayForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlQJsonArrayForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

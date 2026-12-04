@@ -269,9 +269,8 @@ class QSceneLoaderPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qsceneloaderprivate.html
     """
     #  Qt3DRender::QSceneLoaderPrivate::QSceneLoaderPrivate()
-    self._noteCreation(QSceneLoaderPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QSceneLoaderPrivateC1Ev',
-    ))
+    self._noteCreation(QSceneLoaderPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneLoaderPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

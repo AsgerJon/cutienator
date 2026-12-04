@@ -139,9 +139,8 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3drenderlayerhelpers.html
     """
     #  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers()
-    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.call(
-        'ritual_ZN26QQuick3DRenderLayerHelpersC1Ev',
-    ))
+    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN26QQuick3DRenderLayerHelpersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DRenderLayerHelpers) -> None:
@@ -162,9 +161,9 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers(const
     #      QQuick3DRenderLayerHelpers &other)
-    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.call(
-        'ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

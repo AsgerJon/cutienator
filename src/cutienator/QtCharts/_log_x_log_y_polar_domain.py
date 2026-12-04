@@ -143,10 +143,9 @@ class LogXLogYPolarDomain(PolarDomain):
       The text Qt gave back.
     """
     #  QString LogXLogYPolarDomain::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19LogXLogYPolarDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN19LogXLogYPolarDomain2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,10 +508,9 @@ class LogXLogYPolarDomain(PolarDomain):
       object. May be left out, as in Qt: it is then None.
     """
     #  LogXLogYPolarDomain::LogXLogYPolarDomain(QObject *object)
-    self._noteCreation(LogXLogYPolarDomain, lambda: Rituals.call(
-        'ritual_ZN19LogXLogYPolarDomainC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+    self._noteCreation(LogXLogYPolarDomain, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN19LogXLogYPolarDomainC1EP7QObject',
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -309,9 +309,9 @@ class QQuick3DParticleSystem(QQuick3DNode):
       """
       #  QQuick3DParticleSystem::TrailEmits::TrailEmits()
       self._noteCreation(
-          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.call(
-              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev',
-          ))
+          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleSystem.TrailEmits) -> None:
@@ -334,10 +334,10 @@ class QQuick3DParticleSystem(QQuick3DNode):
       #  QQuick3DParticleSystem::TrailEmits::TrailEmits(const
       #      QQuick3DParticleSystem::TrailEmits &other)
       self._noteCreation(
-          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.call(
+          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,10 +402,9 @@ class QQuick3DParticleSystem(QQuick3DNode):
     """
     #  QString QQuick3DParticleSystem::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuick3DParticleSystem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN22QQuick3DParticleSystem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def isGloballyDisabled() -> bool:
@@ -416,9 +415,9 @@ class QQuick3DParticleSystem(QQuick3DNode):
     https://doc.qt.io/qt-6/qquick3dparticlesystem.html#isGloballyDisabled
     """
     #  bool QQuick3DParticleSystem::isGloballyDisabled()
-    return Rituals.call(
-        'ritual_ZN22QQuick3DParticleSystem18isGloballyDisabledEv',
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
+        'ritual_ZN22QQuick3DParticleSystem18isGloballyDisabledEv')
 
   @staticmethod
   def isEditorModeOn() -> bool:
@@ -429,9 +428,9 @@ class QQuick3DParticleSystem(QQuick3DNode):
     https://doc.qt.io/qt-6/qquick3dparticlesystem.html#isEditorModeOn
     """
     #  bool QQuick3DParticleSystem::isEditorModeOn()
-    return Rituals.call(
-        'ritual_ZN22QQuick3DParticleSystem14isEditorModeOnEv',
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
+        'ritual_ZN22QQuick3DParticleSystem14isEditorModeOnEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1521,10 +1520,10 @@ class QQuick3DParticleSystem(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleSystem::QQuick3DParticleSystem(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleSystem, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleSystem, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN22QQuick3DParticleSystemC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

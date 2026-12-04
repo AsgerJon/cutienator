@@ -174,9 +174,8 @@ class CameraSelector(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-cameraselector.html
     """
     #  Qt3DRender::Render::CameraSelector::CameraSelector()
-    self._noteCreation(CameraSelector, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render14CameraSelectorC1Ev',
-    ))
+    self._noteCreation(CameraSelector, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14CameraSelectorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

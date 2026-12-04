@@ -150,10 +150,10 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
     """
     #  QString Qt3DCore::Quick::QQuaternionAnimation::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick20QQuaternionAnimation2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,10 +588,10 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
     """
     #  Qt3DCore::Quick::QQuaternionAnimation::QQuaternionAnimation(QObject
     #      *parent)
-    self._noteCreation(QQuaternionAnimation, lambda: Rituals.call(
+    self._noteCreation(QQuaternionAnimation, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick20QQuaternionAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

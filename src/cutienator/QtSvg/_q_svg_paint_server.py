@@ -182,9 +182,8 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgpaintserver.html#QSvgPaintServer
     """
     #  QSvgPaintServer::QSvgPaintServer()
-    self._noteCreation(QSvgPaintServer, lambda: Rituals.call(
-        'ritual_ZN15QSvgPaintServerC1Ev',
-    ))
+    self._noteCreation(QSvgPaintServer, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgPaintServerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

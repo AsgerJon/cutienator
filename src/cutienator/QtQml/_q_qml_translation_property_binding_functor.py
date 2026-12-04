@@ -240,10 +240,10 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
     #      QQmlTranslationPropertyBindingFunctor(const
     #      QQmlTranslationPropertyBindingFunctor &other)
     self._noteCreation(
-        QQmlTranslationPropertyBindingFunctor, lambda: Rituals.call(
+        QQmlTranslationPropertyBindingFunctor, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN37QQmlTranslationPropertyBindingFunctorC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

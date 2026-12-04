@@ -82,7 +82,8 @@ class QGregorianCalendar(QRomanCalendar):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGregorianCalendar::nameList()
-    address = Rituals.call('ritual_ZN18QGregorianCalendar8nameListEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar8nameListEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -101,9 +102,8 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as it is.
     """
     #  int QGregorianCalendar::weekDayOfJulian(qint64 jd)
-    return Rituals.call(
-        'ritual_ZN18QGregorianCalendar15weekDayOfJulianEx', jd,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar15weekDayOfJulianEx', jd)
 
   @staticmethod
   @overload(int)
@@ -120,7 +120,8 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as it is.
     """
     #  bool QGregorianCalendar::leapTest(int year)
-    return Rituals.call('ritual_ZN18QGregorianCalendar8leapTestEi', year)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar8leapTestEi', year)
 
   @staticmethod
   @overload(int, int)
@@ -141,9 +142,9 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as it is.
     """
     #  int QGregorianCalendar::monthLength(int month, int year)
-    return Rituals.call(
-        'ritual_ZN18QGregorianCalendar11monthLengthEii', month, year,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar11monthLengthEii', month,
+        year)
 
   @staticmethod
   @overload(int, int, int)
@@ -167,9 +168,9 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as it is.
     """
     #  bool QGregorianCalendar::validParts(int year, int month, int day)
-    return Rituals.call(
-        'ritual_ZN18QGregorianCalendar10validPartsEiii', year, month, day,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar10validPartsEiii', year,
+        month, day)
 
   @staticmethod
   @overload(int)
@@ -195,9 +196,8 @@ class QGregorianCalendar(QRomanCalendar):
       owns it.
     """
     #  QCalendar::YearMonthDay QGregorianCalendar::partsFromJulian(qint64 jd)
-    address = Rituals.call(
-        'ritual_ZN18QGregorianCalendar15partsFromJulianEx', jd,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar15partsFromJulianEx', jd)
     return QCalendar.YearMonthDay._cuteOwning(address)
 
   @staticmethod
@@ -230,10 +230,9 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  std::optional<qint64> QGregorianCalendar::julianFromParts(int year,
     #      int month, int day)
-    address = Rituals.call(
-        'ritual_ZN18QGregorianCalendar15julianFromPartsEiii',
-        year, month, day,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar15julianFromPartsEiii', year,
+        month, day)
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -255,9 +254,8 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as it is.
     """
     #  int QGregorianCalendar::yearStartWeekDay(int year)
-    return Rituals.call(
-        'ritual_ZN18QGregorianCalendar16yearStartWeekDayEi', year,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendar16yearStartWeekDayEi', year)
 
   @staticmethod
   @overload(QDate)
@@ -275,10 +273,10 @@ class QGregorianCalendar(QRomanCalendar):
       Passed on as a value: Qt reads the C++ QDate, which stays Python's own.
     """
     #  int QGregorianCalendar::yearSharingWeekDays(QDate date)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QGregorianCalendar19yearSharingWeekDaysE5QDate',
-        CuteMixin._valueOf(date),
-    )
+        CuteMixin._valueOf(date))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,9 +472,8 @@ class QGregorianCalendar(QRomanCalendar):
     https://doc.qt.io/qt-6/qgregoriancalendar.html#QGregorianCalendar
     """
     #  QGregorianCalendar::QGregorianCalendar()
-    self._noteCreation(QGregorianCalendar, lambda: Rituals.call(
-        'ritual_ZN18QGregorianCalendarC1Ev',
-    ))
+    self._noteCreation(QGregorianCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QGregorianCalendarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

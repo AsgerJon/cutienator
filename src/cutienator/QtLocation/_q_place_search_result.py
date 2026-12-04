@@ -328,9 +328,8 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplacesearchresult.html#QPlaceSearchResult
     """
     #  QPlaceSearchResult::QPlaceSearchResult()
-    self._noteCreation(QPlaceSearchResult, lambda: Rituals.call(
-        'ritual_ZN18QPlaceSearchResultC1Ev',
-    ))
+    self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceSearchResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSearchResult) -> None:
@@ -351,9 +350,9 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceSearchResult::QPlaceSearchResult(const QPlaceSearchResult
     #      &other)
-    self._noteCreation(QPlaceSearchResult, lambda: Rituals.call(
-        'ritual_ZN18QPlaceSearchResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceSearchResultC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QPlaceSearchResultPrivate)
   @overload(NoneType)
@@ -374,10 +373,10 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPlaceSearchResult::QPlaceSearchResult(QPlaceSearchResultPrivate *d)
-    self._noteCreation(QPlaceSearchResult, lambda: Rituals.call(
+    self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN18QPlaceSearchResultC1EP25QPlaceSearchResultPrivate',
-        self._addressOf(d),
-    ))
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

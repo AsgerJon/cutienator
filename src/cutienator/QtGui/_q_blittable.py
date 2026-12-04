@@ -291,10 +291,9 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QBlittable::QBlittable(const QSize &size, Capabilities caps)
-    self._noteCreation(QBlittable, lambda: Rituals.call(
-        'ritual_ZN10QBlittableC1ERK5QSize6QFlagsINS_10CapabilityEE',
-        self._valueOf(size), caps.value,
-    ))
+    self._noteCreation(QBlittable, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QBlittableC1ERK5QSize6QFlagsINS_10CapabilityEE',
+        self._valueOf(size), caps.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

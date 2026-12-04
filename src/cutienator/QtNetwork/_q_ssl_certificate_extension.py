@@ -207,9 +207,8 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsslcertificateextension.html
     """
     #  QSslCertificateExtension::QSslCertificateExtension()
-    self._noteCreation(QSslCertificateExtension, lambda: Rituals.call(
-        'ritual_ZN24QSslCertificateExtensionC1Ev',
-    ))
+    self._noteCreation(QSslCertificateExtension, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QSslCertificateExtensionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSslCertificateExtension) -> None:
@@ -230,9 +229,9 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCertificateExtension::QSslCertificateExtension(const
     #      QSslCertificateExtension &other)
-    self._noteCreation(QSslCertificateExtension, lambda: Rituals.call(
-        'ritual_ZN24QSslCertificateExtensionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslCertificateExtension, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QSslCertificateExtensionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,10 +132,9 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
       The text Qt gave back.
     """
     #  QString QQmlExtensionPlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQmlExtensionPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlExtensionPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

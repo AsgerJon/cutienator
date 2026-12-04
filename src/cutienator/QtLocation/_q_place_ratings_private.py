@@ -238,9 +238,8 @@ class QPlaceRatingsPrivate(QSharedData):
     https://doc.qt.io/qt-6/qplaceratingsprivate.html#QPlaceRatingsPrivate
     """
     #  QPlaceRatingsPrivate::QPlaceRatingsPrivate()
-    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.call(
-        'ritual_ZN20QPlaceRatingsPrivateC1Ev',
-    ))
+    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QPlaceRatingsPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceRatingsPrivate) -> None:
@@ -261,9 +260,9 @@ class QPlaceRatingsPrivate(QSharedData):
     """
     #  QPlaceRatingsPrivate::QPlaceRatingsPrivate(const QPlaceRatingsPrivate
     #      &other)
-    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.call(
-        'ritual_ZN20QPlaceRatingsPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QPlaceRatingsPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

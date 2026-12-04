@@ -171,10 +171,9 @@ class QQuickVectorImage(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickVectorImage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickVectorImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickVectorImage', 'ritual_ZN17QQuickVectorImage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,10 +560,9 @@ class QQuickVectorImage(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickVectorImage::QQuickVectorImage(QQuickItem *parent)
-    self._noteCreation(QQuickVectorImage, lambda: Rituals.call(
-        'ritual_ZN17QQuickVectorImageC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickVectorImage, lambda: Rituals.callFrom(
+        'QtQuickVectorImage', 'ritual_ZN17QQuickVectorImageC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

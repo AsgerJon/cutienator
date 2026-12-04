@@ -413,9 +413,8 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpainterpathstroker.html#QPainterPathStroker
     """
     #  QPainterPathStroker::QPainterPathStroker()
-    self._noteCreation(QPainterPathStroker, lambda: Rituals.call(
-        'ritual_ZN19QPainterPathStrokerC1Ev',
-    ))
+    self._noteCreation(QPainterPathStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QPainterPathStrokerC1Ev'))
 
   @overload(QPen)
   def __init__(self, pen: QPen) -> None:
@@ -434,9 +433,9 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
     #  QPainterPathStroker::QPainterPathStroker(const QPen &pen)
-    self._noteCreation(QPainterPathStroker, lambda: Rituals.call(
-        'ritual_ZN19QPainterPathStrokerC1ERK4QPen', self._valueOf(pen),
-    ))
+    self._noteCreation(QPainterPathStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QPainterPathStrokerC1ERK4QPen',
+        self._valueOf(pen)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

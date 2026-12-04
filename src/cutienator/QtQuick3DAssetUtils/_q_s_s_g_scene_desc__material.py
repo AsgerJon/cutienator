@@ -136,10 +136,10 @@ class Material(QSSGSceneDesc.Node):
       Passed on as its number.
     """
     #  QSSGSceneDesc::Material::Material(Node::RuntimeType rt)
-    self._noteCreation(Material, lambda: Rituals.call(
+    self._noteCreation(Material, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc8MaterialC1EN21QSSGRenderGraphObject4TypeE',
-        rt.value,
-    ))
+        rt.value))
 
   @overload(THIS)
   def __init__(self, other: Material) -> None:
@@ -159,9 +159,9 @@ class Material(QSSGSceneDesc.Node):
     """
     #  QSSGSceneDesc::Material::Material(const QSSGSceneDesc::Material
     #      &other)
-    self._noteCreation(Material, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc8MaterialC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Material, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8MaterialC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

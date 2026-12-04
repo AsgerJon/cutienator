@@ -343,9 +343,8 @@ class PhysicalDeviceProxy(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-physicaldeviceproxy.html
     """
     #  Qt3DInput::Input::PhysicalDeviceProxy::PhysicalDeviceProxy()
-    self._noteCreation(PhysicalDeviceProxy, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input19PhysicalDeviceProxyC1Ev',
-    ))
+    self._noteCreation(PhysicalDeviceProxy, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19PhysicalDeviceProxyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

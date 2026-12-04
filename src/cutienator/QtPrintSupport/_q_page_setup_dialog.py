@@ -124,10 +124,9 @@ class QPageSetupDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QPageSetupDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPageSetupDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN16QPageSetupDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,10 @@ class QPageSetupDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPageSetupDialog::QPageSetupDialog(QPrinter *printer, QWidget *parent)
-    self._noteCreation(QPageSetupDialog, lambda: Rituals.call(
+    self._noteCreation(QPageSetupDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport',
         'ritual_ZN16QPageSetupDialogC1EP8QPrinterP7QWidget',
-        self._addressOf(printer), self._addressOf(parent),
-    ))
+        self._addressOf(printer), self._addressOf(parent)))
 
   @overload()
   @overload(QWidget)
@@ -245,9 +244,9 @@ class QPageSetupDialog(QDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPageSetupDialog::QPageSetupDialog(QWidget *parent)
-    self._noteCreation(QPageSetupDialog, lambda: Rituals.call(
-        'ritual_ZN16QPageSetupDialogC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QPageSetupDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN16QPageSetupDialogC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

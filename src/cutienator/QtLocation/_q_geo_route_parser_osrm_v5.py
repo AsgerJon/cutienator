@@ -128,10 +128,9 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
       The text Qt gave back.
     """
     #  QString QGeoRouteParserOsrmV5::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QGeoRouteParserOsrmV52trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QGeoRouteParserOsrmV52trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,10 +249,9 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGeoRouteParserOsrmV5::QGeoRouteParserOsrmV5(QObject *parent)
-    self._noteCreation(QGeoRouteParserOsrmV5, lambda: Rituals.call(
-        'ritual_ZN21QGeoRouteParserOsrmV5C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoRouteParserOsrmV5, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QGeoRouteParserOsrmV5C1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

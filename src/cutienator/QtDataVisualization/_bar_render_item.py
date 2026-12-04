@@ -300,9 +300,8 @@ class BarRenderItem(AbstractRenderItem):
     Qt's own words: https://doc.qt.io/qt-6/barrenderitem.html#BarRenderItem
     """
     #  BarRenderItem::BarRenderItem()
-    self._noteCreation(BarRenderItem, lambda: Rituals.call(
-        'ritual_ZN13BarRenderItemC1Ev',
-    ))
+    self._noteCreation(BarRenderItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN13BarRenderItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BarRenderItem) -> None:
@@ -320,9 +319,9 @@ class BarRenderItem(AbstractRenderItem):
       Python's own.
     """
     #  BarRenderItem::BarRenderItem(const BarRenderItem &other)
-    self._noteCreation(BarRenderItem, lambda: Rituals.call(
-        'ritual_ZN13BarRenderItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BarRenderItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN13BarRenderItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

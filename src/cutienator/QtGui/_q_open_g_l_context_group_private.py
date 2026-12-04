@@ -320,9 +320,8 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qopenglcontextgroupprivate.html
     """
     #  QOpenGLContextGroupPrivate::QOpenGLContextGroupPrivate()
-    self._noteCreation(QOpenGLContextGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN26QOpenGLContextGroupPrivateC1Ev',
-    ))
+    self._noteCreation(QOpenGLContextGroupPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QOpenGLContextGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

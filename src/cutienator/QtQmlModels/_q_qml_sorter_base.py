@@ -152,10 +152,9 @@ class QQmlSorterBase(QObject):
       The text Qt gave back.
     """
     #  QString QQmlSorterBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlSorterBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlSorterBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,10 +413,10 @@ class QQmlSorterBase(QObject):
     """
     #  QQmlSorterBase::QQmlSorterBase(QQmlSorterBasePrivate *privObj, QObject
     #      *parent)
-    self._noteCreation(QQmlSorterBase, lambda: Rituals.call(
+    self._noteCreation(QQmlSorterBase, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN14QQmlSorterBaseC1EP21QQmlSorterBasePrivateP7QObject',
-        self._addressOf(privObj), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(privObj), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -109,11 +109,10 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
     #  QWebEngineProfile
     #      *QWebEngineProfileBuilder::createOffTheRecordProfile(QObject
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN24QWebEngineProfileBuilder25createOffTheRecordProfileEP7Q'
-        'Object',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        'Object', CuteMixin._addressOf(parent, 'QObject'))
     return QWebEngineProfile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,9 +452,8 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
     """
     #  QWebEngineProfileBuilder::QWebEngineProfileBuilder()
-    self._noteCreation(QWebEngineProfileBuilder, lambda: Rituals.call(
-        'ritual_ZN24QWebEngineProfileBuilderC1Ev',
-    ))
+    self._noteCreation(QWebEngineProfileBuilder, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineProfileBuilderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

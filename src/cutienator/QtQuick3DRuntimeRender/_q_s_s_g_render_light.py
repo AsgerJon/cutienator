@@ -822,10 +822,10 @@ class QSSGRenderLight(QSSGRenderNode):
       QSSGRenderGraphObject.Type.DirectionalLight.
     """
     #  QSSGRenderLight::QSSGRenderLight(Type type)
-    self._noteCreation(QSSGRenderLight, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderLight, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGRenderLightC1EN21QSSGRenderGraphObject4TypeE',
-        type.value,
-    ))
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

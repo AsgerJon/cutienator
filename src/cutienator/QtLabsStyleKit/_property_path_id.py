@@ -254,9 +254,9 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  PropertyPathId::PropertyPathId(const PropertyPathId &other)
-    self._noteCreation(PropertyPathId, lambda: Rituals.call(
-        'ritual_ZN14PropertyPathIdC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(PropertyPathId, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN14PropertyPathIdC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

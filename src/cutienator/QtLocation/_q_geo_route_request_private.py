@@ -428,9 +428,8 @@ class QGeoRouteRequestPrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeorouterequestprivate.html
     """
     #  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate()
-    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN23QGeoRouteRequestPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN23QGeoRouteRequestPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteRequestPrivate) -> None:
@@ -451,9 +450,9 @@ class QGeoRouteRequestPrivate(QSharedData):
     """
     #  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate(const
     #      QGeoRouteRequestPrivate &other)
-    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.call(
-        'ritual_ZN23QGeoRouteRequestPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN23QGeoRouteRequestPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

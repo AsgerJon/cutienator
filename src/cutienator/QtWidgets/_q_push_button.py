@@ -135,10 +135,9 @@ class QPushButton(QAbstractButton):
       The text Qt gave back.
     """
     #  QString QPushButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QPushButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPushButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,9 +409,9 @@ class QPushButton(QAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPushButton::QPushButton(QWidget *parent)
-    self._noteCreation(QPushButton, lambda: Rituals.call(
-        'ritual_ZN11QPushButtonC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QPushButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPushButtonC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(str)
   @overload(str, QWidget)
@@ -435,10 +434,9 @@ class QPushButton(QAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPushButton::QPushButton(const QString &text, QWidget *parent)
-    self._noteCreation(QPushButton, lambda: Rituals.call(
-        'ritual_ZN11QPushButtonC1ERK7QStringP7QWidget',
-        text, self._addressOf(parent),
-    ))
+    self._noteCreation(QPushButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPushButtonC1ERK7QStringP7QWidget', text,
+        self._addressOf(parent)))
 
   @overload(QIcon, str)
   @overload(QIcon, str, QWidget)
@@ -471,10 +469,9 @@ class QPushButton(QAbstractButton):
     """
     #  QPushButton::QPushButton(const QIcon &icon, const QString &text,
     #      QWidget *parent)
-    self._noteCreation(QPushButton, lambda: Rituals.call(
-        'ritual_ZN11QPushButtonC1ERK5QIconRK7QStringP7QWidget',
-        self._valueOf(icon), text, self._addressOf(parent),
-    ))
+    self._noteCreation(QPushButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QPushButtonC1ERK5QIconRK7QStringP7QWidget',
+        self._valueOf(icon), text, self._addressOf(parent)))
 
   @overload(QPushButtonPrivate)
   @overload(QPushButtonPrivate, QWidget)
@@ -503,10 +500,10 @@ class QPushButton(QAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)
-    self._noteCreation(QPushButton, lambda: Rituals.call(
+    self._noteCreation(QPushButton, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QPushButtonC1ER18QPushButtonPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

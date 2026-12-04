@@ -146,10 +146,9 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
       The text Qt gave back.
     """
     #  QString QQStyleKitStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQStyleKitStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def current() -> Optional[QQStyleKitStyle]:
@@ -166,7 +165,8 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
       no object.
     """
     #  QQStyleKitStyle *QQStyleKitStyle::current()
-    address = Rituals.call('ritual_ZN15QQStyleKitStyle7currentEv')
+    address = Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyle7currentEv')
     return QQStyleKitStyle._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -843,10 +843,9 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQStyleKitStyle::QQStyleKitStyle(QObject *parent)
-    self._noteCreation(QQStyleKitStyle, lambda: Rituals.call(
-        'ritual_ZN15QQStyleKitStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQStyleKitStyle, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyleC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

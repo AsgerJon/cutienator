@@ -137,10 +137,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
       The text Qt gave back.
     """
     #  QString QStyledItemDelegate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QStyledItemDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QStyledItemDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,10 +515,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QStyledItemDelegate::QStyledItemDelegate(QObject *parent)
-    self._noteCreation(QStyledItemDelegate, lambda: Rituals.call(
-        'ritual_ZN19QStyledItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QStyledItemDelegate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QStyledItemDelegateC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

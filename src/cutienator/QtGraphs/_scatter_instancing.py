@@ -129,10 +129,9 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString ScatterInstancing::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17ScatterInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN17ScatterInstancing2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,9 +540,8 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/scatterinstancing.html#ScatterInstancing
     """
     #  ScatterInstancing::ScatterInstancing()
-    self._noteCreation(ScatterInstancing, lambda: Rituals.call(
-        'ritual_ZN17ScatterInstancingC1Ev',
-    ))
+    self._noteCreation(ScatterInstancing, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN17ScatterInstancingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

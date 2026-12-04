@@ -161,9 +161,10 @@ class QQmlProtobufFloatListForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprotobuffloatlistforeign.html
     """
     #  QQmlProtobufFloatListForeign::QQmlProtobufFloatListForeign()
-    self._noteCreation(QQmlProtobufFloatListForeign, lambda: Rituals.call(
-        'ritual_ZN28QQmlProtobufFloatListForeignC1Ev',
-    ))
+    self._noteCreation(
+        QQmlProtobufFloatListForeign, lambda: Rituals.callFrom(
+            'QtProtobufQuick',
+            'ritual_ZN28QQmlProtobufFloatListForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlProtobufFloatListForeign) -> None:
@@ -184,10 +185,11 @@ class QQmlProtobufFloatListForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProtobufFloatListForeign::QQmlProtobufFloatListForeign(const
     #      QQmlProtobufFloatListForeign &other)
-    self._noteCreation(QQmlProtobufFloatListForeign, lambda: Rituals.call(
-        'ritual_ZN28QQmlProtobufFloatListForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlProtobufFloatListForeign, lambda: Rituals.callFrom(
+            'QtProtobufQuick',
+            'ritual_ZN28QQmlProtobufFloatListForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

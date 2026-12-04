@@ -87,7 +87,8 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-qthreadfunctionbase.html#syncAll
     """
     #  void QtTaskTree::QThreadFunctionBase::syncAll()
-    Rituals.call('ritual_ZN10QtTaskTree19QThreadFunctionBase7syncAllEv')
+    Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QThreadFunctionBase7syncAllEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +249,8 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-qthreadfunctionbase.html
     """
     #  QtTaskTree::QThreadFunctionBase::QThreadFunctionBase()
-    self._noteCreation(QThreadFunctionBase, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree19QThreadFunctionBaseC1Ev',
-    ))
+    self._noteCreation(QThreadFunctionBase, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QThreadFunctionBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

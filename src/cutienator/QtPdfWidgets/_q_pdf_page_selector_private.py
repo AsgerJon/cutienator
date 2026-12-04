@@ -174,9 +174,8 @@ class QPdfPageSelectorPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpdfpageselectorprivate.html
     """
     #  QPdfPageSelectorPrivate::QPdfPageSelectorPrivate()
-    self._noteCreation(QPdfPageSelectorPrivate, lambda: Rituals.call(
-        'ritual_ZN23QPdfPageSelectorPrivateC1Ev',
-    ))
+    self._noteCreation(QPdfPageSelectorPrivate, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN23QPdfPageSelectorPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPdfPageSelectorPrivate) -> None:
@@ -197,9 +196,9 @@ class QPdfPageSelectorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfPageSelectorPrivate::QPdfPageSelectorPrivate(const
     #      QPdfPageSelectorPrivate &other)
-    self._noteCreation(QPdfPageSelectorPrivate, lambda: Rituals.call(
-        'ritual_ZN23QPdfPageSelectorPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPdfPageSelectorPrivate, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN23QPdfPageSelectorPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

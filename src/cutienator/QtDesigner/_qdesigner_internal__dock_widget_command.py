@@ -148,11 +148,11 @@ class DockWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::DockWidgetCommand::DockWidgetCommand(const QString
     #      &description, QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(DockWidgetCommand, lambda: Rituals.call(
+    self._noteCreation(DockWidgetCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17DockWidgetCommandC1ERK7QStringP28QD'
-        'esignerFormWindowInterface',
-        description, self._addressOf(formWindow),
-    ))
+        'esignerFormWindowInterface', description,
+        self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

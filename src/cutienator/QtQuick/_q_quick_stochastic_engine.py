@@ -141,10 +141,9 @@ class QQuickStochasticEngine(QObject):
     """
     #  QString QQuickStochasticEngine::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickStochasticEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickStochasticEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -754,10 +753,9 @@ class QQuickStochasticEngine(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStochasticEngine::QQuickStochasticEngine(QObject *parent)
-    self._noteCreation(QQuickStochasticEngine, lambda: Rituals.call(
-        'ritual_ZN22QQuickStochasticEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickStochasticEngine, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickStochasticEngineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QList[QQuickStochasticState])
   @overload(QList[QQuickStochasticState], QObject)
@@ -790,11 +788,11 @@ class QQuickStochasticEngine(QObject):
     """
     #  QQuickStochasticEngine::QQuickStochasticEngine(const
     #      QList<QQuickStochasticState *> &states, QObject *parent)
-    self._noteCreation(QQuickStochasticEngine, lambda: Rituals.call(
+    self._noteCreation(QQuickStochasticEngine, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickStochasticEngineC1ERK5QListIP21QQuickStochasticSt'
-        'ateEP7QObject',
-        self._valueOf(states), self._addressOf(parent, 'QObject'),
-    ))
+        'ateEP7QObject', self._valueOf(states),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

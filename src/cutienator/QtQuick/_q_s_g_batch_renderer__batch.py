@@ -630,9 +630,8 @@ class Batch(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-batch.html#Batch
     """
     #  QSGBatchRenderer::Batch::Batch()
-    self._noteCreation(Batch, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer5BatchC1Ev',
-    ))
+    self._noteCreation(Batch, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer5BatchC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

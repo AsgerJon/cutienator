@@ -123,10 +123,9 @@ class If(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QtTaskTree::If::If(const ExecutableItem &condition)
-    self._noteCreation(If, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree2IfC1ERKNS_14ExecutableItemE',
-        self._valueOf(condition),
-    ))
+    self._noteCreation(If, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree2IfC1ERKNS_14ExecutableItemE',
+        self._valueOf(condition)))
 
   @overload(THIS)
   def __init__(self, other: If) -> None:
@@ -144,9 +143,9 @@ class If(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtTaskTree::If::If(const If &other)
-    self._noteCreation(If, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree2IfC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(If, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree2IfC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

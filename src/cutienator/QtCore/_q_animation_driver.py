@@ -123,10 +123,9 @@ class QAnimationDriver(QObject):
       The text Qt gave back.
     """
     #  QString QAnimationDriver::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QAnimationDriver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QAnimationDriver2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,10 +265,9 @@ class QAnimationDriver(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAnimationDriver::QAnimationDriver(QObject *parent)
-    self._noteCreation(QAnimationDriver, lambda: Rituals.call(
-        'ritual_ZN16QAnimationDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QAnimationDriverC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAnimationDriverPrivate)
   @overload(QAnimationDriverPrivate, QObject)
@@ -300,10 +298,10 @@ class QAnimationDriver(QObject):
     """
     #  QAnimationDriver::QAnimationDriver(QAnimationDriverPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QAnimationDriver, lambda: Rituals.call(
+    self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QAnimationDriverC1ER23QAnimationDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

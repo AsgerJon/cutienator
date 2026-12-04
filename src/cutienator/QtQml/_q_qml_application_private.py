@@ -173,9 +173,8 @@ class QQmlApplicationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqmlapplicationprivate.html#QQmlApplicationPrivate
     """
     #  QQmlApplicationPrivate::QQmlApplicationPrivate()
-    self._noteCreation(QQmlApplicationPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQmlApplicationPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlApplicationPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN22QQmlApplicationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -307,9 +307,8 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSurface::QSurface(SurfaceClass type)
-    self._noteCreation(QSurface, lambda: Rituals.call(
-        'ritual_ZN8QSurfaceC1ENS_12SurfaceClassE', type.value,
-    ))
+    self._noteCreation(QSurface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QSurfaceC1ENS_12SurfaceClassE', type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

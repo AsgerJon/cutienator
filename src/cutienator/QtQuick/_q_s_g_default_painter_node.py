@@ -1336,10 +1336,9 @@ class QSGDefaultPainterNode(QSGPainterNode):
       object.
     """
     #  QSGDefaultPainterNode::QSGDefaultPainterNode(QQuickPaintedItem *item)
-    self._noteCreation(QSGDefaultPainterNode, lambda: Rituals.call(
-        'ritual_ZN21QSGDefaultPainterNodeC1EP17QQuickPaintedItem',
-        self._addressOf(item),
-    ))
+    self._noteCreation(QSGDefaultPainterNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGDefaultPainterNodeC1EP17QQuickPaintedItem',
+        self._addressOf(item)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

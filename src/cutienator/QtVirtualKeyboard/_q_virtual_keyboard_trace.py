@@ -144,10 +144,9 @@ class QVirtualKeyboardTrace(QObject):
       The text Qt gave back.
     """
     #  QString QVirtualKeyboardTrace::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QVirtualKeyboardTrace2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtVirtualKeyboard', 'ritual_ZN21QVirtualKeyboardTrace2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,10 +504,9 @@ class QVirtualKeyboardTrace(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVirtualKeyboardTrace::QVirtualKeyboardTrace(QObject *parent)
-    self._noteCreation(QVirtualKeyboardTrace, lambda: Rituals.call(
-        'ritual_ZN21QVirtualKeyboardTraceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVirtualKeyboardTrace, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard', 'ritual_ZN21QVirtualKeyboardTraceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

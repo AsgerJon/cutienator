@@ -223,9 +223,8 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpserverhttp2data.html#QHttpServerHttp2Data
     """
     #  QHttpServerHttp2Data::QHttpServerHttp2Data()
-    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.call(
-        'ritual_ZN20QHttpServerHttp2DataC1Ev',
-    ))
+    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN20QHttpServerHttp2DataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerHttp2Data) -> None:
@@ -246,9 +245,9 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerHttp2Data::QHttpServerHttp2Data(const QHttpServerHttp2Data
     #      &other)
-    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.call(
-        'ritual_ZN20QHttpServerHttp2DataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN20QHttpServerHttp2DataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

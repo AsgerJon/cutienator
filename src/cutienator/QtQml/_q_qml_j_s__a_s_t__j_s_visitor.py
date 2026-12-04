@@ -112,9 +112,8 @@ class JSVisitor(QQmlJS.AST.BaseVisitor):
     https://doc.qt.io/qt-6/qqmljs-ast-jsvisitor.html#JSVisitor
     """
     #  QQmlJS::AST::JSVisitor::JSVisitor()
-    self._noteCreation(JSVisitor, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST9JSVisitorC1Ev',
-    ))
+    self._noteCreation(JSVisitor, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST9JSVisitorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

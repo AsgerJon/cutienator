@@ -195,10 +195,9 @@ class QQmlAliasAnnotator(QQmlCompilePass):
       object.
     """
     #  QQmlAliasAnnotator::QQmlAliasAnnotator(QQmlTypeCompiler *typeCompiler)
-    self._noteCreation(QQmlAliasAnnotator, lambda: Rituals.call(
-        'ritual_ZN18QQmlAliasAnnotatorC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler),
-    ))
+    self._noteCreation(QQmlAliasAnnotator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAliasAnnotatorC1EP16QQmlTypeCompiler',
+        self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(self, other: QQmlAliasAnnotator) -> None:
@@ -219,9 +218,9 @@ class QQmlAliasAnnotator(QQmlCompilePass):
     """
     #  QQmlAliasAnnotator::QQmlAliasAnnotator(const QQmlAliasAnnotator
     #      &other)
-    self._noteCreation(QQmlAliasAnnotator, lambda: Rituals.call(
-        'ritual_ZN18QQmlAliasAnnotatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlAliasAnnotator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlAliasAnnotatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

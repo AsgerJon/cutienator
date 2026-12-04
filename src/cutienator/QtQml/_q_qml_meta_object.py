@@ -120,10 +120,9 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlMetaObject::canConvert(const QQmlMetaObject &from, const
     #      QQmlMetaObject &to)
-    return Rituals.call(
-        'ritual_ZN14QQmlMetaObject10canConvertERKS_S1_',
-        CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlMetaObject10canConvertERKS_S1_',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to))
 
   @staticmethod
   @overload(QMetaObject.Call, object)
@@ -162,11 +161,11 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     #      Call type, const QMetaObject **metaObject, int *index)
     metaObject = CuteMixin._memoryOf(metaObject, ctypes.c_void_p, True)
     index = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlMetaObject34resolveGadgetMethodOrPropertyIndexEN11Q'
-        'MetaObject4CallEPPKS0_Pi',
-        type.value, metaObject[0], ctypes.addressof(index),
-    )
+        'MetaObject4CallEPPKS0_Pi', type.value, metaObject[0],
+        ctypes.addressof(index))
     return index.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,9 +360,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlmetaobject.html#QQmlMetaObject
     """
     #  QQmlMetaObject::QQmlMetaObject()
-    self._noteCreation(QQmlMetaObject, lambda: Rituals.call(
-        'ritual_ZN14QQmlMetaObjectC1Ev',
-    ))
+    self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -382,10 +380,9 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlMetaObject::QQmlMetaObject(const QObject *a0)
-    self._noteCreation(QQmlMetaObject, lambda: Rituals.call(
-        'ritual_ZN14QQmlMetaObjectC1EPK7QObject',
-        self._addressOf(a0, 'QObject'),
-    ))
+    self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1EPK7QObject',
+        self._addressOf(a0, 'QObject')))
 
   @overload(QMetaObject)
   def __init__(self, a0: Optional[QMetaObject]) -> None:
@@ -403,10 +400,9 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlMetaObject::QQmlMetaObject(const QMetaObject *a0)
-    self._noteCreation(QQmlMetaObject, lambda: Rituals.call(
-        'ritual_ZN14QQmlMetaObjectC1EPK11QMetaObject',
-        self._addressOf(a0, 'QMetaObject'),
-    ))
+    self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1EPK11QMetaObject',
+        self._addressOf(a0, 'QMetaObject')))
 
   @overload(QQmlPropertyCache.ConstPtr)
   def __init__(self, a0: QQmlPropertyCache.ConstPtr) -> None:
@@ -424,10 +420,10 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QQmlMetaObject::QQmlMetaObject(const QQmlPropertyCache::ConstPtr &a0)
-    self._noteCreation(QQmlMetaObject, lambda: Rituals.call(
+    self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlMetaObjectC1ERKN17QQmlPropertyCache8ConstPtrE',
-        self._valueOf(a0),
-    ))
+        self._valueOf(a0)))
 
   @overload(THIS)
   def __init__(self, a0: QQmlMetaObject) -> None:
@@ -445,9 +441,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlMetaObject::QQmlMetaObject(const QQmlMetaObject &a0)
-    self._noteCreation(QQmlMetaObject, lambda: Rituals.call(
-        'ritual_ZN14QQmlMetaObjectC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

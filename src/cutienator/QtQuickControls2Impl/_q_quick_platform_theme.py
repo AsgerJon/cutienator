@@ -135,10 +135,9 @@ class QQuickPlatformTheme(QObject):
       The text Qt gave back.
     """
     #  QString QQuickPlatformTheme::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickPlatformTheme2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN19QQuickPlatformTheme2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -157,9 +156,9 @@ class QQuickPlatformTheme(QObject):
       no object.
     """
     #  const QMetaObject *QQuickPlatformTheme::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN19QQuickPlatformTheme20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuickControls2Impl',
+        'ritual_ZN19QQuickPlatformTheme20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -187,11 +186,10 @@ class QQuickPlatformTheme(QObject):
     """
     #  QVariant QQuickPlatformTheme::getThemeHint(QPlatformTheme::ThemeHint
     #      themeHint)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN19QQuickPlatformTheme12getThemeHintEN14QPlatformTheme9The'
-        'meHintE',
-        themeHint.value,
-    )
+        'meHintE', themeHint.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -308,10 +306,9 @@ class QQuickPlatformTheme(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPlatformTheme::QQuickPlatformTheme(QObject *parent)
-    self._noteCreation(QQuickPlatformTheme, lambda: Rituals.call(
-        'ritual_ZN19QQuickPlatformThemeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPlatformTheme, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN19QQuickPlatformThemeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

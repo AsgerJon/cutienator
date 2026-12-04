@@ -98,7 +98,8 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QtROClientFactory *QtROClientFactory::instance()
-    address = Rituals.call('ritual_ZN17QtROClientFactory8instanceEv')
+    address = Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN17QtROClientFactory8instanceEv')
     return QtROClientFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,9 +173,9 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtROClientFactory::QtROClientFactory(const QtROClientFactory &other)
-    self._noteCreation(QtROClientFactory, lambda: Rituals.call(
-        'ritual_ZN17QtROClientFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtROClientFactory, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN17QtROClientFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

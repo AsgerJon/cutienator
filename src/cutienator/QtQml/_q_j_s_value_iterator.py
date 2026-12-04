@@ -170,9 +170,9 @@ class QJSValueIterator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QJSValueIterator::QJSValueIterator(const QJSValue &value)
-    self._noteCreation(QJSValueIterator, lambda: Rituals.call(
-        'ritual_ZN16QJSValueIteratorC1ERK8QJSValue', self._valueOf(value),
-    ))
+    self._noteCreation(QJSValueIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QJSValueIteratorC1ERK8QJSValue',
+        self._valueOf(value)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

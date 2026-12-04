@@ -132,10 +132,9 @@ class QBarSet(QObject):
       The text Qt gave back.
     """
     #  QString QBarSet::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QBarSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN7QBarSet2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,9 +599,9 @@ class QBarSet(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarSet::QBarSet(QObject *parent)
-    self._noteCreation(QBarSet, lambda: Rituals.call(
-        'ritual_ZN7QBarSetC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarSet, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN7QBarSetC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -625,10 +624,9 @@ class QBarSet(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarSet::QBarSet(const QString &label, QObject *parent)
-    self._noteCreation(QBarSet, lambda: Rituals.call(
-        'ritual_ZN7QBarSetC1ERK7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarSet, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN7QBarSetC1ERK7QStringP7QObject', label,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

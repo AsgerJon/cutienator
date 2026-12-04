@@ -162,10 +162,10 @@ class QSSGAssetImportManager(QObject):
     """
     #  QString QSSGAssetImportManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DAssetImport',
         'ritual_ZN22QSSGAssetImportManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,10 +314,10 @@ class QSSGAssetImportManager(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSSGAssetImportManager::QSSGAssetImportManager(QObject *parent)
-    self._noteCreation(QSSGAssetImportManager, lambda: Rituals.call(
+    self._noteCreation(QSSGAssetImportManager, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport',
         'ritual_ZN22QSSGAssetImportManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

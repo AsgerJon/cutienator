@@ -320,11 +320,10 @@ class CoordinateReader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::CoordinateReader::CoordinateReader(NodeManagers
     #      *manager)
-    self._noteCreation(CoordinateReader, lambda: Rituals.call(
+    self._noteCreation(CoordinateReader, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16CoordinateReaderC1EPNS0_12NodeManage'
-        'rsE',
-        self._addressOf(manager),
-    ))
+        'rsE', self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: CoordinateReader) -> None:
@@ -346,10 +345,10 @@ class CoordinateReader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::CoordinateReader::CoordinateReader(const
     #      Qt3DRender::Render::CoordinateReader &other)
-    self._noteCreation(CoordinateReader, lambda: Rituals.call(
+    self._noteCreation(CoordinateReader, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16CoordinateReaderC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

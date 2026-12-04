@@ -139,10 +139,9 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     """
     #  QString Qt3DExtras::QForwardRenderer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras16QForwardRenderer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras16QForwardRenderer2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -608,10 +607,10 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     """
     #  Qt3DExtras::QForwardRenderer::QForwardRenderer(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QForwardRenderer, lambda: Rituals.call(
+    self._noteCreation(QForwardRenderer, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras16QForwardRendererC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

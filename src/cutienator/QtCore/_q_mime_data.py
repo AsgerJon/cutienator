@@ -125,10 +125,9 @@ class QMimeData(QObject):
       The text Qt gave back.
     """
     #  QString QMimeData::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QMimeData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMimeData2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,9 +570,8 @@ class QMimeData(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qmimedata.html#QMimeData
     """
     #  QMimeData::QMimeData()
-    self._noteCreation(QMimeData, lambda: Rituals.call(
-        'ritual_ZN9QMimeDataC1Ev',
-    ))
+    self._noteCreation(QMimeData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMimeDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

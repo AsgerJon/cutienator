@@ -166,9 +166,8 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicktimelineobject.html#QQuickTimeLineObject
     """
     #  QQuickTimeLineObject::QQuickTimeLineObject()
-    self._noteCreation(QQuickTimeLineObject, lambda: Rituals.call(
-        'ritual_ZN20QQuickTimeLineObjectC1Ev',
-    ))
+    self._noteCreation(QQuickTimeLineObject, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickTimeLineObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickTimeLineObject) -> None:
@@ -189,9 +188,9 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTimeLineObject::QQuickTimeLineObject(const QQuickTimeLineObject
     #      &other)
-    self._noteCreation(QQuickTimeLineObject, lambda: Rituals.call(
-        'ritual_ZN20QQuickTimeLineObjectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickTimeLineObject, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickTimeLineObjectC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

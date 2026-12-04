@@ -126,11 +126,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGMaterialShaderGenerator::getSamplerName(
     #      QSSGRenderableImage::Type type)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator14getSamplerNameEN19QSSGRend'
-        'erableImage4TypeE',
-        type.value,
-    )
+        'erableImage4TypeE', type.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -150,10 +149,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGMaterialShaderGenerator::
     #      directionalLightProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator37directionalLightProcessorA'
-        'rgumentListEv',
-    )
+        'rgumentListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -173,10 +172,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::pointLightProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator31pointLightProcessorArgumen'
-        'tListEv',
-    )
+        'tListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -196,10 +195,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::spotLightProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator30spotLightProcessorArgument'
-        'ListEv',
-    )
+        'ListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -219,10 +218,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::ambientLightProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator33ambientLightProcessorArgum'
-        'entListEv',
-    )
+        'entListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -242,10 +241,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::specularLightProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator34specularLightProcessorArgu'
-        'mentListEv',
-    )
+        'mentListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -265,10 +264,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::shadedFragmentMainArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator30shadedFragmentMainArgument'
-        'ListEv',
-    )
+        'ListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -287,10 +286,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMaterialShaderGenerator::postProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator25postProcessorArgumentListE'
-        'v',
-    )
+        'v')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -310,10 +309,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::iblProbeProcessorArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator29iblProbeProcessorArgumentL'
-        'istEv',
-    )
+        'istEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -332,9 +331,9 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMaterialShaderGenerator::vertexMainArgumentList()
-    chars = Rituals.call(
-        'ritual_ZN27QSSGMaterialShaderGenerator22vertexMainArgumentListEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN27QSSGMaterialShaderGenerator22vertexMainArgumentListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -354,10 +353,10 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  const char
     #      *QSSGMaterialShaderGenerator::vertexInstancedMainArgumentList()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator31vertexInstancedMainArgumen'
-        'tListEv',
-    )
+        'tListEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

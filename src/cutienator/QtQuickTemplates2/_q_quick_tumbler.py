@@ -161,10 +161,9 @@ class QQuickTumbler(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickTumbler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickTumbler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickTumbler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -195,10 +194,10 @@ class QQuickTumbler(QQuickControl):
     """
     #  QQuickTumblerAttached *QQuickTumbler::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN13QQuickTumbler21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickTumblerAttached
     return QQuickTumblerAttached._cuteAt(address)
 
@@ -534,9 +533,9 @@ class QQuickTumbler(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTumbler::QQuickTumbler(QQuickItem *parent)
-    self._noteCreation(QQuickTumbler, lambda: Rituals.call(
-        'ritual_ZN13QQuickTumblerC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTumbler, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickTumblerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

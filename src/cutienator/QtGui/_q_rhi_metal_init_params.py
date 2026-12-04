@@ -124,9 +124,8 @@ class QRhiMetalInitParams(QRhiInitParams):
     https://doc.qt.io/qt-6/qrhimetalinitparams.html#QRhiMetalInitParams
     """
     #  QRhiMetalInitParams::QRhiMetalInitParams()
-    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.call(
-        'ritual_ZN19QRhiMetalInitParamsC1Ev',
-    ))
+    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QRhiMetalInitParamsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiMetalInitParams) -> None:
@@ -147,9 +146,9 @@ class QRhiMetalInitParams(QRhiInitParams):
     """
     #  QRhiMetalInitParams::QRhiMetalInitParams(const QRhiMetalInitParams
     #      &other)
-    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.call(
-        'ritual_ZN19QRhiMetalInitParamsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QRhiMetalInitParamsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

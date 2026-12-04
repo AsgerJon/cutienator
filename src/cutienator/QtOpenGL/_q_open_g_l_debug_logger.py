@@ -133,10 +133,9 @@ class QOpenGLDebugLogger(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLDebugLogger::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QOpenGLDebugLogger2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLDebugLogger2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,10 +282,9 @@ class QOpenGLDebugLogger(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpenGLDebugLogger::QOpenGLDebugLogger(QObject *parent)
-    self._noteCreation(QOpenGLDebugLogger, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLDebugLoggerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpenGLDebugLogger, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLDebugLoggerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

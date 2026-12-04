@@ -304,10 +304,9 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QTableWidgetSelectionRange &lhs, const
     #      QTableWidgetSelectionRange &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK26QTableWidgetSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZeqRK26QTableWidgetSelectionRangeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -336,10 +335,9 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QTableWidgetSelectionRange &lhs, const
     #      QTableWidgetSelectionRange &rhs)
-    return Rituals.call(
-        'ritual_ZneRK26QTableWidgetSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZneRK26QTableWidgetSelectionRangeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -365,9 +363,8 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtablewidgetselectionrange.html
     """
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange()
-    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.call(
-        'ritual_ZN26QTableWidgetSelectionRangeC1Ev',
-    ))
+    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Ev'))
 
   @overload(int, int, int, int)
   def __init__(self, top: int, left: int, bottom: int, right: int) -> None:
@@ -396,10 +393,9 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange(int top, int
     #      left, int bottom, int right)
-    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.call(
-        'ritual_ZN26QTableWidgetSelectionRangeC1Eiiii',
-        top, left, bottom, right,
-    ))
+    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Eiiii', top,
+        left, bottom, right))
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetSelectionRange) -> None:
@@ -420,9 +416,9 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange(const
     #      QTableWidgetSelectionRange &other)
-    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.call(
-        'ritual_ZN26QTableWidgetSelectionRangeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -367,9 +367,10 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/spheregeometry-geometrydata.html#GeometryData
       """
       #  SphereGeometry::GeometryData::GeometryData()
-      self._noteCreation(SphereGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN14SphereGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          SphereGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN14SphereGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: SphereGeometry.GeometryData) -> None:
@@ -391,10 +392,11 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  SphereGeometry::GeometryData::GeometryData(const
       #      SphereGeometry::GeometryData &other)
-      self._noteCreation(SphereGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN14SphereGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          SphereGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN14SphereGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,10 +460,9 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString SphereGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14SphereGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN14SphereGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, int, int)
@@ -500,10 +501,10 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     #  SphereGeometry::GeometryData
     #      SphereGeometry::generateSphereGeometry(float radius, int rings,
     #      int segments)
-    address = Rituals.call(
-        'ritual_ZN14SphereGeometry22generateSphereGeometryEfii',
-        radius, rings, segments,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
+        'ritual_ZN14SphereGeometry22generateSphereGeometryEfii', radius,
+        rings, segments)
     return SphereGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -869,10 +870,9 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  SphereGeometry::SphereGeometry(QQuick3DObject *parent)
-    self._noteCreation(SphereGeometry, lambda: Rituals.call(
-        'ritual_ZN14SphereGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(SphereGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN14SphereGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

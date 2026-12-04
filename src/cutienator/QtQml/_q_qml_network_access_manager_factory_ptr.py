@@ -128,11 +128,10 @@ class QQmlNetworkAccessManagerFactoryPtr(CuteMixin, metaclass=MetaCute):
     #      QQmlNetworkAccessManagerFactoryPtr(QQmlTypeLoaderLockedData
     #      *lockedData)
     self._noteCreation(
-        QQmlNetworkAccessManagerFactoryPtr, lambda: Rituals.call(
+        QQmlNetworkAccessManagerFactoryPtr, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN34QQmlNetworkAccessManagerFactoryPtrC1EP24QQmlTypeLoa'
-            'derLockedData',
-            self._addressOf(lockedData),
-        ))
+            'derLockedData', self._addressOf(lockedData)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

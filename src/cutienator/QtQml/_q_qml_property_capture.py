@@ -295,12 +295,11 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     #  QQmlPropertyCapture::QQmlPropertyCapture(QQmlEngine *engine,
     #      QQmlJavaScriptExpression *e,
     #      QQmlJavaScriptExpression::DeleteWatcher *w)
-    self._noteCreation(QQmlPropertyCapture, lambda: Rituals.call(
+    self._noteCreation(QQmlPropertyCapture, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyCaptureC1EP10QQmlEngineP24QQmlJavaScriptExp'
-        'ressionPNS2_13DeleteWatcherE',
-        self._addressOf(engine), self._addressOf(e,
-        'QQmlJavaScriptExpression'), self._addressOf(w),
-    ))
+        'ressionPNS2_13DeleteWatcherE', self._addressOf(engine),
+        self._addressOf(e, 'QQmlJavaScriptExpression'), self._addressOf(w)))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyCapture) -> None:
@@ -321,9 +320,9 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyCapture::QQmlPropertyCapture(const QQmlPropertyCapture
     #      &other)
-    self._noteCreation(QQmlPropertyCapture, lambda: Rituals.call(
-        'ritual_ZN19QQmlPropertyCaptureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPropertyCapture, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyCaptureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,10 +126,10 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickSideBarPrivate *QQuickSideBarPrivate::get(QQuickSideBar
     #      *sidebar)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN20QQuickSideBarPrivate3getEP13QQuickSideBar',
-        CuteMixin._addressOf(sidebar),
-    )
+        CuteMixin._addressOf(sidebar))
     return QQuickSideBarPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -969,9 +969,8 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicksidebarprivate.html#QQuickSideBarPrivate
     """
     #  QQuickSideBarPrivate::QQuickSideBarPrivate()
-    self._noteCreation(QQuickSideBarPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickSideBarPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickSideBarPrivate, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN20QQuickSideBarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

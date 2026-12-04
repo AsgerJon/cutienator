@@ -155,10 +155,9 @@ class QDockWidgetLayout(QLayout):
       The text Qt gave back.
     """
     #  QString QDockWidgetLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QDockWidgetLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QDockWidgetLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def wmSupportsNativeWindowDeco() -> bool:
@@ -169,9 +168,9 @@ class QDockWidgetLayout(QLayout):
     https://doc.qt.io/qt-6/qdockwidgetlayout.html#wmSupportsNativeWindowDeco
     """
     #  bool QDockWidgetLayout::wmSupportsNativeWindowDeco()
-    return Rituals.call(
-        'ritual_ZN17QDockWidgetLayout26wmSupportsNativeWindowDecoEv',
-    )
+    return Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN17QDockWidgetLayout26wmSupportsNativeWindowDecoEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -665,9 +664,9 @@ class QDockWidgetLayout(QLayout):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDockWidgetLayout::QDockWidgetLayout(QWidget *parent)
-    self._noteCreation(QDockWidgetLayout, lambda: Rituals.call(
-        'ritual_ZN17QDockWidgetLayoutC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDockWidgetLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QDockWidgetLayoutC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

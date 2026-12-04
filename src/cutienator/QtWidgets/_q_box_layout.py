@@ -145,10 +145,9 @@ class QBoxLayout(QLayout):
       The text Qt gave back.
     """
     #  QString QBoxLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QBoxLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QBoxLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,10 +573,9 @@ class QBoxLayout(QLayout):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBoxLayout::QBoxLayout(Direction a0, QWidget *parent)
-    self._noteCreation(QBoxLayout, lambda: Rituals.call(
-        'ritual_ZN10QBoxLayoutC1ENS_9DirectionEP7QWidget',
-        dir.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QBoxLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QBoxLayoutC1ENS_9DirectionEP7QWidget',
+        dir.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

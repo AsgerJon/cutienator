@@ -276,10 +276,10 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
         #  QRunnable::QGenericRunnable::HelperBase::HelperBase(const
         #      QRunnable::QGenericRunnable::HelperBase &other)
         self._noteCreation(
-            QRunnable.QGenericRunnable.HelperBase, lambda: Rituals.call(
+            QRunnable.QGenericRunnable.HelperBase, lambda: Rituals.callFrom(
+                'QtCore',
                 'ritual_ZN9QRunnable16QGenericRunnable10HelperBaseC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       @overload(int)
       @overload(NoneType)
@@ -304,11 +304,10 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
         """
         #  QRunnable::QGenericRunnable::HelperBase::HelperBase(OpFn f)
         self._noteCreation(
-            QRunnable.QGenericRunnable.HelperBase, lambda: Rituals.call(
+            QRunnable.QGenericRunnable.HelperBase, lambda: Rituals.callFrom(
+                'QtCore',
                 'ritual_ZN9QRunnable16QGenericRunnable10HelperBaseC1EPFPvNS'
-                '1_2OpEPS1_S2_E',
-                f,
-            ))
+                '1_2OpEPS1_S2_E', f))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,7 +498,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QRunnable *QRunnable::warnNullCallable()
-    address = Rituals.call('ritual_ZN9QRunnable16warnNullCallableEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QRunnable16warnNullCallableEv')
     return QRunnable._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,9 +616,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrunnable.html#QRunnable
     """
     #  QRunnable::QRunnable()
-    self._noteCreation(QRunnable, lambda: Rituals.call(
-        'ritual_ZN9QRunnableC1Ev',
-    ))
+    self._noteCreation(QRunnable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QRunnableC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

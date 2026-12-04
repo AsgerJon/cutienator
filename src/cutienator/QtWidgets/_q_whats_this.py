@@ -87,7 +87,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwhatsthis.html#enterWhatsThisMode
     """
     #  void QWhatsThis::enterWhatsThisMode()
-    Rituals.call('ritual_ZN10QWhatsThis18enterWhatsThisModeEv')
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QWhatsThis18enterWhatsThisModeEv')
 
   @staticmethod
   def inWhatsThisMode() -> bool:
@@ -97,7 +98,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwhatsthis.html#inWhatsThisMode
     """
     #  bool QWhatsThis::inWhatsThisMode()
-    return Rituals.call('ritual_ZN10QWhatsThis15inWhatsThisModeEv')
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QWhatsThis15inWhatsThisModeEv')
 
   @staticmethod
   def leaveWhatsThisMode() -> None:
@@ -107,7 +109,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwhatsthis.html#leaveWhatsThisMode
     """
     #  void QWhatsThis::leaveWhatsThisMode()
-    Rituals.call('ritual_ZN10QWhatsThis18leaveWhatsThisModeEv')
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QWhatsThis18leaveWhatsThisModeEv')
 
   @staticmethod
   @overload(QPoint, str)
@@ -136,10 +139,10 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     """
     #  void QWhatsThis::showText(const QPoint &pos, const QString &text,
     #      QWidget *w)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN10QWhatsThis8showTextERK6QPointRK7QStringP7QWidget',
-        CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w),
-    )
+        CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w))
 
   @staticmethod
   def hideText() -> None:
@@ -149,7 +152,7 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwhatsthis.html#hideText
     """
     #  void QWhatsThis::hideText()
-    Rituals.call('ritual_ZN10QWhatsThis8hideTextEv')
+    Rituals.callFrom('QtWidgets', 'ritual_ZN10QWhatsThis8hideTextEv')
 
   @staticmethod
   @overload()
@@ -176,10 +179,9 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAction *QWhatsThis::createAction(QObject *parent)
-    address = Rituals.call(
-        'ritual_ZN10QWhatsThis12createActionEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QWhatsThis12createActionEP7QObject',
+        CuteMixin._addressOf(parent, 'QObject'))
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
@@ -250,9 +252,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QWhatsThis::QWhatsThis(const QWhatsThis &other)
-    self._noteCreation(QWhatsThis, lambda: Rituals.call(
-        'ritual_ZN10QWhatsThisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWhatsThis, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QWhatsThisC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

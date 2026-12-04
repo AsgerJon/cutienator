@@ -116,11 +116,10 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     #  ExternalRefCountData
     #      *QtSharedPointer::ExternalRefCountData::getAndRef(const QObject
     #      *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN15QtSharedPointer20ExternalRefCountData9getAndRefEPK7QObj'
-        'ect',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        'ect', CuteMixin._addressOf(obj, 'QObject'))
     return ExternalRefCountData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

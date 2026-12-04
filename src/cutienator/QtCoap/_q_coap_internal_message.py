@@ -112,10 +112,9 @@ class QCoapInternalMessage(QObject):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QCoapInternalMessage::isUrlValid(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN20QCoapInternalMessage10isUrlValidERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtCoap', 'ritual_ZN20QCoapInternalMessage10isUrlValidERK4QUrl',
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

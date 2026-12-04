@@ -135,9 +135,9 @@ class VariantAssociationObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::VariantAssociationObjectOffsetStruct::
     #      VariantAssociationObjectOffsetStruct()
     self._noteCreation(
-        VariantAssociationObjectOffsetStruct, lambda: Rituals.call(
-            'ritual_ZN3QV44Heap36VariantAssociationObjectOffsetStructC1Ev',
-        ))
+        VariantAssociationObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap36VariantAssociationObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: VariantAssociationObjectOffsetStruct) -> None:
@@ -163,12 +163,11 @@ class VariantAssociationObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      VariantAssociationObjectOffsetStruct(const
     #      QV4::Heap::VariantAssociationObjectOffsetStruct &other)
     self._noteCreation(
-        VariantAssociationObjectOffsetStruct, lambda: Rituals.call(
+        VariantAssociationObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap36VariantAssociationObjectOffsetStructC1ERKS'
             '1_',
-            self._valueOf(other,
-            'QV4::Heap::VariantAssociationObjectOffsetStruct'),
-        ))
+            self._valueOf(other, 'QV4::Heap::VariantAssociationObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

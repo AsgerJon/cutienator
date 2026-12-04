@@ -148,9 +148,9 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::RayCasting::QBoundingVolumeProvider::
     #      QBoundingVolumeProvider()
-    self._noteCreation(QBoundingVolumeProvider, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting23QBoundingVolumeProviderC1Ev',
-    ))
+    self._noteCreation(QBoundingVolumeProvider, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender10RayCasting23QBoundingVolumeProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

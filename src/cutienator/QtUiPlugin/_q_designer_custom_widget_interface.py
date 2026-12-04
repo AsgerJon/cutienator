@@ -370,9 +370,9 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html
     """
     #  QDesignerCustomWidgetInterface::QDesignerCustomWidgetInterface()
-    self._noteCreation(QDesignerCustomWidgetInterface, lambda: Rituals.call(
-        'ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QDesignerCustomWidgetInterface, lambda: Rituals.callFrom(
+            'QtUiPlugin', 'ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

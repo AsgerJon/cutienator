@@ -118,11 +118,10 @@ class QQuickDialogButtonBoxPrivate(QQuickContainerPrivate):
     """
     #  QQuickDialogButtonBoxPrivate
     #      *QQuickDialogButtonBoxPrivate::get(QQuickDialogButtonBox *box)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN28QQuickDialogButtonBoxPrivate3getEP21QQuickDialogButtonB'
-        'ox',
-        CuteMixin._addressOf(box),
-    )
+        'ox', CuteMixin._addressOf(box))
     return QQuickDialogButtonBoxPrivate._cuteAt(address)
 
   @staticmethod
@@ -153,11 +152,10 @@ class QQuickDialogButtonBoxPrivate(QQuickContainerPrivate):
     #  QString
     #      QQuickDialogButtonBoxPrivate::buttonText(QPlatformDialogHelper::
     #      StandardButton standardButton)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN28QQuickDialogButtonBoxPrivate10buttonTextEN21QPlatformDi'
-        'alogHelper14StandardButtonE',
-        standardButton.value,
-    )
+        'alogHelper14StandardButtonE', standardButton.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,9 +503,10 @@ class QQuickDialogButtonBoxPrivate(QQuickContainerPrivate):
     https://doc.qt.io/qt-6/qquickdialogbuttonboxprivate.html
     """
     #  QQuickDialogButtonBoxPrivate::QQuickDialogButtonBoxPrivate()
-    self._noteCreation(QQuickDialogButtonBoxPrivate, lambda: Rituals.call(
-        'ritual_ZN28QQuickDialogButtonBoxPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickDialogButtonBoxPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickDialogButtonBoxPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -202,10 +202,10 @@ class FormWindowBase(QDesignerFormWindowInterface):
     """
     #  QString qdesigner_internal::FormWindowBase::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultDesignerGrid() -> qdesigner_internal.Grid:
@@ -224,10 +224,10 @@ class FormWindowBase(QDesignerFormWindowInterface):
       Python owns it.
     """
     #  const Grid &qdesigner_internal::FormWindowBase::defaultDesignerGrid()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase19defaultDesignerGrid'
-        'Ev',
-    )
+        'Ev')
     return qdesigner_internal.Grid._cuteOwning(address)
 
   @staticmethod
@@ -250,11 +250,10 @@ class FormWindowBase(QDesignerFormWindowInterface):
     """
     #  void qdesigner_internal::FormWindowBase::setDefaultDesignerGrid(const
     #      Grid &grid)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase22setDefaultDesignerG'
-        'ridERKNS_4GridE',
-        CuteMixin._valueOf(grid),
-    )
+        'ridERKNS_4GridE', CuteMixin._valueOf(grid))
 
   @staticmethod
   @overload(QDesignerFormWindowInterface, QObject)
@@ -302,12 +301,12 @@ class FormWindowBase(QDesignerFormWindowInterface):
     #  QMenu *qdesigner_internal::FormWindowBase::createExtensionTaskMenu(
     #      QDesignerFormWindowInterface *fw, QObject *o, bool
     #      trailingSeparator)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase23createExtensionTask'
         'MenuEP28QDesignerFormWindowInterfaceP7QObjectb',
         CuteMixin._addressOf(fw), CuteMixin._addressOf(o, 'QObject'),
-        trailingSeparator,
-    )
+        trailingSeparator)
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 

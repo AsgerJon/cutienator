@@ -288,10 +288,10 @@ class QQmlDelegateModelItem(QObject):
       #  QQmlDelegateModelItem::ObjectReference::ObjectReference(
       #      QQmlDelegateModelItem *item)
       self._noteCreation(
-          QQmlDelegateModelItem.ObjectReference, lambda: Rituals.call(
+          QQmlDelegateModelItem.ObjectReference, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN21QQmlDelegateModelItem15ObjectReferenceC1EPS_',
-              self._addressOf(item),
-          ))
+              self._addressOf(item)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,10 +605,10 @@ class QQmlDelegateModelItem(QObject):
       #  QQmlDelegateModelItem::ScriptReference::ScriptReference(
       #      QQmlDelegateModelItem *item)
       self._noteCreation(
-          QQmlDelegateModelItem.ScriptReference, lambda: Rituals.call(
+          QQmlDelegateModelItem.ScriptReference, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN21QQmlDelegateModelItem15ScriptReferenceC1EPS_',
-              self._addressOf(item),
-          ))
+              self._addressOf(item)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,10 +672,9 @@ class QQmlDelegateModelItem(QObject):
       The text Qt gave back.
     """
     #  QString QQmlDelegateModelItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQmlDelegateModelItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN21QQmlDelegateModelItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -706,10 +705,10 @@ class QQmlDelegateModelItem(QObject):
     """
     #  QQmlDelegateModelItem *QQmlDelegateModelItem::dataForObject(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem13dataForObjectEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     return QQmlDelegateModelItem._cuteAt(address)
 
   @staticmethod
@@ -758,12 +757,11 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue QQmlDelegateModelItem::get_model(const
     #      QV4::FunctionObject *a0, const QV4::Value *thisObject, const
     #      QV4::Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem9get_modelEPKN3QV414FunctionObject'
-        'EPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'EPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -811,12 +809,11 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue QQmlDelegateModelItem::get_groups(const
     #      QV4::FunctionObject *a0, const QV4::Value *thisObject, const
     #      QV4::Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10get_groupsEPKN3QV414FunctionObje'
-        'ctEPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -864,12 +861,11 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue QQmlDelegateModelItem::set_groups(const
     #      QV4::FunctionObject *a0, const QV4::Value *thisObject, const
     #      QV4::Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10set_groupsEPKN3QV414FunctionObje'
-        'ctEPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -904,10 +900,10 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue
     #      QQmlDelegateModelItem::get_member(QQmlDelegateModelItem *thisItem,
     #      uint flag, const QV4::Value &a2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10get_memberEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(a2),
-    )
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(a2))
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -942,10 +938,10 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue
     #      QQmlDelegateModelItem::set_member(QQmlDelegateModelItem *thisItem,
     #      uint flag, const QV4::Value &arg)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10set_memberEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg),
-    )
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg))
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -980,10 +976,10 @@ class QQmlDelegateModelItem(QObject):
     #  QV4::ReturnedValue
     #      QQmlDelegateModelItem::get_index(QQmlDelegateModelItem *thisItem,
     #      uint flag, const QV4::Value &arg)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem9get_indexEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg),
-    )
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

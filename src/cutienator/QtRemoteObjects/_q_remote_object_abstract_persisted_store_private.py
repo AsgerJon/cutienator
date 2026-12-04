@@ -126,9 +126,9 @@ class QRemoteObjectAbstractPersistedStorePrivate(QObjectPrivate):
     #  QRemoteObjectAbstractPersistedStorePrivate::
     #      QRemoteObjectAbstractPersistedStorePrivate()
     self._noteCreation(
-        QRemoteObjectAbstractPersistedStorePrivate, lambda: Rituals.call(
-            'ritual_ZN42QRemoteObjectAbstractPersistedStorePrivateC1Ev',
-        ))
+        QRemoteObjectAbstractPersistedStorePrivate, lambda: Rituals.callFrom(
+            'QtRemoteObjects',
+            'ritual_ZN42QRemoteObjectAbstractPersistedStorePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

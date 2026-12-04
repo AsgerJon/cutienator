@@ -288,9 +288,9 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
       """
       #  QQmlJSShadowCheck::ResettableStore::ResettableStore()
       self._noteCreation(
-          QQmlJSShadowCheck.ResettableStore, lambda: Rituals.call(
-              'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1Ev',
-          ))
+          QQmlJSShadowCheck.ResettableStore, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSShadowCheck.ResettableStore) -> None:
@@ -313,10 +313,10 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
       #  QQmlJSShadowCheck::ResettableStore::ResettableStore(const
       #      QQmlJSShadowCheck::ResettableStore &other)
       self._noteCreation(
-          QQmlJSShadowCheck.ResettableStore, lambda: Rituals.call(
+          QQmlJSShadowCheck.ResettableStore, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -288,10 +288,9 @@ class QScxmlDataModel(QObject):
       The text Qt gave back.
     """
     #  QString QScxmlDataModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QScxmlDataModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN15QScxmlDataModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -318,10 +317,10 @@ class QScxmlDataModel(QObject):
     """
     #  QScxmlDataModel *QScxmlDataModel::createScxmlDataModel(const QString
     #      &pluginKey)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN15QScxmlDataModel20createScxmlDataModelERK7QString',
-        pluginKey,
-    )
+        pluginKey)
     return QScxmlDataModel._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

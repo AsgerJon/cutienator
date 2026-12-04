@@ -203,9 +203,8 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanbusfactory.html#QCanBusFactory
     """
     #  QCanBusFactory::QCanBusFactory()
-    self._noteCreation(QCanBusFactory, lambda: Rituals.call(
-        'ritual_ZN14QCanBusFactoryC1Ev',
-    ))
+    self._noteCreation(QCanBusFactory, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN14QCanBusFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

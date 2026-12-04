@@ -118,9 +118,8 @@ class QFrameActionPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dlogic-qframeactionprivate.html
     """
     #  Qt3DLogic::QFrameActionPrivate::QFrameActionPrivate()
-    self._noteCreation(QFrameActionPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DLogic19QFrameActionPrivateC1Ev',
-    ))
+    self._noteCreation(QFrameActionPrivate, lambda: Rituals.callFrom(
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic19QFrameActionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

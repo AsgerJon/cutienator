@@ -132,9 +132,8 @@ class QRotationSensorPrivate(QSensorPrivate):
     https://doc.qt.io/qt-6/qrotationsensorprivate.html#QRotationSensorPrivate
     """
     #  QRotationSensorPrivate::QRotationSensorPrivate()
-    self._noteCreation(QRotationSensorPrivate, lambda: Rituals.call(
-        'ritual_ZN22QRotationSensorPrivateC1Ev',
-    ))
+    self._noteCreation(QRotationSensorPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN22QRotationSensorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

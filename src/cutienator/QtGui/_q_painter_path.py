@@ -383,9 +383,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qpainterpath-element.html#Element
       """
       #  QPainterPath::Element::Element()
-      self._noteCreation(QPainterPath.Element, lambda: Rituals.call(
-          'ritual_ZN12QPainterPath7ElementC1Ev',
-      ))
+      self._noteCreation(QPainterPath.Element, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN12QPainterPath7ElementC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPainterPath.Element) -> None:
@@ -404,9 +403,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QPainterPath::Element::Element(const QPainterPath::Element &other)
-      self._noteCreation(QPainterPath.Element, lambda: Rituals.call(
-          'ritual_ZN12QPainterPath7ElementC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QPainterPath.Element, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN12QPainterPath7ElementC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1602,10 +1601,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK12QPainterPath',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK12QPainterPath',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1631,9 +1629,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#QPainterPath
     """
     #  QPainterPath::QPainterPath()
-    self._noteCreation(QPainterPath, lambda: Rituals.call(
-        'ritual_ZN12QPainterPathC1Ev',
-    ))
+    self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPainterPathC1Ev'))
 
   @overload(QPointF)
   def __init__(self, startPoint: QPointF) -> None:
@@ -1651,10 +1648,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPainterPath::QPainterPath(const QPointF &startPoint)
-    self._noteCreation(QPainterPath, lambda: Rituals.call(
-        'ritual_ZN12QPainterPathC1ERK7QPointF',
-        self._valueOf(startPoint, 'QPointF'),
-    ))
+    self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPainterPathC1ERK7QPointF',
+        self._valueOf(startPoint, 'QPointF')))
 
   @overload(THIS)
   def __init__(self, other: QPainterPath) -> None:
@@ -1672,9 +1668,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPainterPath::QPainterPath(const QPainterPath &other)
-    self._noteCreation(QPainterPath, lambda: Rituals.call(
-        'ritual_ZN12QPainterPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPainterPathC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

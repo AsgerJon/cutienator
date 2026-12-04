@@ -130,9 +130,8 @@ class QCullFaceForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcullfaceforeign.html#QCullFaceForeign
     """
     #  QCullFaceForeign::QCullFaceForeign()
-    self._noteCreation(QCullFaceForeign, lambda: Rituals.call(
-        'ritual_ZN16QCullFaceForeignC1Ev',
-    ))
+    self._noteCreation(QCullFaceForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QCullFaceForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCullFaceForeign) -> None:
@@ -151,9 +150,9 @@ class QCullFaceForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCullFaceForeign::QCullFaceForeign(const QCullFaceForeign &other)
-    self._noteCreation(QCullFaceForeign, lambda: Rituals.call(
-        'ritual_ZN16QCullFaceForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCullFaceForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QCullFaceForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

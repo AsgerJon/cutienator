@@ -139,10 +139,9 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
     """
     #  QString QQuick3DShaderUtilsShader::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuick3DShaderUtilsShader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsShader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,9 +282,8 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
     https://doc.qt.io/qt-6/qquick3dshaderutilsshader.html
     """
     #  QQuick3DShaderUtilsShader::QQuick3DShaderUtilsShader()
-    self._noteCreation(QQuick3DShaderUtilsShader, lambda: Rituals.call(
-        'ritual_ZN25QQuick3DShaderUtilsShaderC1Ev',
-    ))
+    self._noteCreation(QQuick3DShaderUtilsShader, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsShaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

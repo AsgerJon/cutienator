@@ -118,9 +118,8 @@ class QQuickImageResponsePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickimageresponseprivate.html
     """
     #  QQuickImageResponsePrivate::QQuickImageResponsePrivate()
-    self._noteCreation(QQuickImageResponsePrivate, lambda: Rituals.call(
-        'ritual_ZN26QQuickImageResponsePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickImageResponsePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickImageResponsePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -232,9 +232,8 @@ class QQuickFocusFrameDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickfocusframedescription.html
     """
     #  QQuickFocusFrameDescription::QQuickFocusFrameDescription()
-    self._noteCreation(QQuickFocusFrameDescription, lambda: Rituals.call(
-        'ritual_ZN27QQuickFocusFrameDescriptionC1Ev',
-    ))
+    self._noteCreation(QQuickFocusFrameDescription, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN27QQuickFocusFrameDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickFocusFrameDescription) -> None:
@@ -255,10 +254,10 @@ class QQuickFocusFrameDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickFocusFrameDescription::QQuickFocusFrameDescription(const
     #      QQuickFocusFrameDescription &other)
-    self._noteCreation(QQuickFocusFrameDescription, lambda: Rituals.call(
+    self._noteCreation(QQuickFocusFrameDescription, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN27QQuickFocusFrameDescriptionC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,10 +138,9 @@ class QCategoryAxis(QValueAxis):
       The text Qt gave back.
     """
     #  QString QCategoryAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QCategoryAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QCategoryAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,10 +368,10 @@ class QCategoryAxis(QValueAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCategoryAxis::QCategoryAxis(QCategoryAxisPrivate &d, QObject *parent)
-    self._noteCreation(QCategoryAxis, lambda: Rituals.call(
+    self._noteCreation(QCategoryAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13QCategoryAxisC1ER20QCategoryAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -392,10 +391,9 @@ class QCategoryAxis(QValueAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCategoryAxis::QCategoryAxis(QObject *parent)
-    self._noteCreation(QCategoryAxis, lambda: Rituals.call(
-        'ritual_ZN13QCategoryAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCategoryAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QCategoryAxisC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

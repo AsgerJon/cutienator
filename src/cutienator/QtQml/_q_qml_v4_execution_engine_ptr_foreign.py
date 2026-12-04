@@ -153,9 +153,9 @@ class QQmlV4ExecutionEnginePtrForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlv4executionengineptrforeign.html
     """
     #  QQmlV4ExecutionEnginePtrForeign::QQmlV4ExecutionEnginePtrForeign()
-    self._noteCreation(QQmlV4ExecutionEnginePtrForeign, lambda: Rituals.call(
-        'ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1Ev',
-    ))
+    self._noteCreation(
+        QQmlV4ExecutionEnginePtrForeign, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlV4ExecutionEnginePtrForeign) -> None:
@@ -177,10 +177,10 @@ class QQmlV4ExecutionEnginePtrForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlV4ExecutionEnginePtrForeign::QQmlV4ExecutionEnginePtrForeign(const
     #      QQmlV4ExecutionEnginePtrForeign &other)
-    self._noteCreation(QQmlV4ExecutionEnginePtrForeign, lambda: Rituals.call(
-        'ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlV4ExecutionEnginePtrForeign, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

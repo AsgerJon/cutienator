@@ -191,9 +191,8 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qndefaccessfsm.html#QNdefAccessFsm
     """
     #  QNdefAccessFsm::QNdefAccessFsm()
-    self._noteCreation(QNdefAccessFsm, lambda: Rituals.call(
-        'ritual_ZN14QNdefAccessFsmC1Ev',
-    ))
+    self._noteCreation(QNdefAccessFsm, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN14QNdefAccessFsmC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

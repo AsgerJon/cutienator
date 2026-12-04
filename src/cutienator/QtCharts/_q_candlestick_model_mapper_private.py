@@ -146,10 +146,9 @@ class QCandlestickModelMapperPrivate(QObject):
     """
     #  QString QCandlestickModelMapperPrivate::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN30QCandlestickModelMapperPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN30QCandlestickModelMapperPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -610,11 +609,11 @@ class QCandlestickModelMapperPrivate(QObject):
     """
     #  QCandlestickModelMapperPrivate::QCandlestickModelMapperPrivate(
     #      QCandlestickModelMapper *q)
-    self._noteCreation(QCandlestickModelMapperPrivate, lambda: Rituals.call(
-        'ritual_ZN30QCandlestickModelMapperPrivateC1EP23QCandlestickModelMa'
-        'pper',
-        self._addressOf(q),
-    ))
+    self._noteCreation(
+        QCandlestickModelMapperPrivate, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN30QCandlestickModelMapperPrivateC1EP23QCandlestickMode'
+            'lMa' 'pper', self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

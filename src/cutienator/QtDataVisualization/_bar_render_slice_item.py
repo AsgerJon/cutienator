@@ -282,9 +282,8 @@ class BarRenderSliceItem(BarRenderItem):
     https://doc.qt.io/qt-6/barrendersliceitem.html#BarRenderSliceItem
     """
     #  BarRenderSliceItem::BarRenderSliceItem()
-    self._noteCreation(BarRenderSliceItem, lambda: Rituals.call(
-        'ritual_ZN18BarRenderSliceItemC1Ev',
-    ))
+    self._noteCreation(BarRenderSliceItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN18BarRenderSliceItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BarRenderSliceItem) -> None:
@@ -305,9 +304,9 @@ class BarRenderSliceItem(BarRenderItem):
     """
     #  BarRenderSliceItem::BarRenderSliceItem(const BarRenderSliceItem
     #      &other)
-    self._noteCreation(BarRenderSliceItem, lambda: Rituals.call(
-        'ritual_ZN18BarRenderSliceItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BarRenderSliceItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN18BarRenderSliceItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

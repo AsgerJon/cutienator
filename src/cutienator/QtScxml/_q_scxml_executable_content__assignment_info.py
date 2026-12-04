@@ -223,9 +223,8 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-assignmentinfo.html
     """
     #  QScxmlExecutableContent::AssignmentInfo::AssignmentInfo()
-    self._noteCreation(AssignmentInfo, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1Ev',
-    ))
+    self._noteCreation(AssignmentInfo, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AssignmentInfo) -> None:
@@ -247,10 +246,10 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::AssignmentInfo::AssignmentInfo(const
     #      QScxmlExecutableContent::AssignmentInfo &other)
-    self._noteCreation(AssignmentInfo, lambda: Rituals.call(
+    self._noteCreation(AssignmentInfo, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

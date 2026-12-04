@@ -120,10 +120,9 @@ class QCoreSettings(Qt3DCore.QComponent):
     """
     #  QString Qt3DCore::QCoreSettings::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore13QCoreSettings2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QCoreSettings2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,10 +245,9 @@ class QCoreSettings(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QCoreSettings::QCoreSettings(Qt3DCore::QNode *parent)
-    self._noteCreation(QCoreSettings, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QCoreSettingsC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QCoreSettings, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QCoreSettingsC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

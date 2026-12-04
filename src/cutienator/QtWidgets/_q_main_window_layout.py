@@ -166,7 +166,8 @@ class QMainWindowLayout(QLayout):
     https://doc.qt.io/qt-6/qmainwindowlayout.html#needsPlatformDrag
     """
     #  bool QMainWindowLayout::needsPlatformDrag()
-    return Rituals.call('ritual_ZN17QMainWindowLayout17needsPlatformDragEv')
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QMainWindowLayout17needsPlatformDragEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

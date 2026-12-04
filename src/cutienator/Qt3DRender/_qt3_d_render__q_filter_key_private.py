@@ -183,9 +183,8 @@ class QFilterKeyPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qfilterkeyprivate.html
     """
     #  Qt3DRender::QFilterKeyPrivate::QFilterKeyPrivate()
-    self._noteCreation(QFilterKeyPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17QFilterKeyPrivateC1Ev',
-    ))
+    self._noteCreation(QFilterKeyPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QFilterKeyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

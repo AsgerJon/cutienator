@@ -138,10 +138,9 @@ class QQuickParticleExtruder(QObject):
     """
     #  QString QQuickParticleExtruder::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickParticleExtruder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN22QQuickParticleExtruder2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +247,9 @@ class QQuickParticleExtruder(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickParticleExtruder::QQuickParticleExtruder(QObject *parent)
-    self._noteCreation(QQuickParticleExtruder, lambda: Rituals.call(
-        'ritual_ZN22QQuickParticleExtruderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickParticleExtruder, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN22QQuickParticleExtruderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

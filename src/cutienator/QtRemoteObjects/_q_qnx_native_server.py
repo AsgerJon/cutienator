@@ -126,10 +126,9 @@ class QQnxNativeServer(QObject):
       The text Qt gave back.
     """
     #  QString QQnxNativeServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQnxNativeServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16QQnxNativeServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,10 +250,9 @@ class QQnxNativeServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQnxNativeServer::QQnxNativeServer(QObject *parent)
-    self._noteCreation(QQnxNativeServer, lambda: Rituals.call(
-        'ritual_ZN16QQnxNativeServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQnxNativeServer, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16QQnxNativeServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

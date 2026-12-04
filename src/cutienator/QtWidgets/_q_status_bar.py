@@ -126,10 +126,9 @@ class QStatusBar(QWidget):
       The text Qt gave back.
     """
     #  QString QStatusBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QStatusBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QStatusBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +252,9 @@ class QStatusBar(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QStatusBar::QStatusBar(QWidget *parent)
-    self._noteCreation(QStatusBar, lambda: Rituals.call(
-        'ritual_ZN10QStatusBarC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QStatusBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QStatusBarC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

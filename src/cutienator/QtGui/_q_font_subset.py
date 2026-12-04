@@ -371,10 +371,9 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QFontSubset::QFontSubset(QFontEngine *fe, uint obj_id)
-    self._noteCreation(QFontSubset, lambda: Rituals.call(
-        'ritual_ZN11QFontSubsetC1EP11QFontEnginej',
-        self._addressOf(fe), obj_id,
-    ))
+    self._noteCreation(QFontSubset, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontSubsetC1EP11QFontEnginej',
+        self._addressOf(fe), obj_id))
 
   @overload(THIS)
   def __init__(self, other: QFontSubset) -> None:
@@ -392,9 +391,8 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFontSubset::QFontSubset(const QFontSubset &other)
-    self._noteCreation(QFontSubset, lambda: Rituals.call(
-        'ritual_ZN11QFontSubsetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFontSubset, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontSubsetC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

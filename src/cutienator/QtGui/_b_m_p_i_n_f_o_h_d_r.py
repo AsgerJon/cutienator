@@ -593,9 +593,8 @@ class BMP_INFOHDR(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/bmp_infohdr.html#BMP_INFOHDR
     """
     #  BMP_INFOHDR::BMP_INFOHDR()
-    self._noteCreation(BMP_INFOHDR, lambda: Rituals.call(
-        'ritual_ZN11BMP_INFOHDRC1Ev',
-    ))
+    self._noteCreation(BMP_INFOHDR, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11BMP_INFOHDRC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BMP_INFOHDR) -> None:
@@ -613,9 +612,8 @@ class BMP_INFOHDR(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  BMP_INFOHDR::BMP_INFOHDR(const BMP_INFOHDR &other)
-    self._noteCreation(BMP_INFOHDR, lambda: Rituals.call(
-        'ritual_ZN11BMP_INFOHDRC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BMP_INFOHDR, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11BMP_INFOHDRC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

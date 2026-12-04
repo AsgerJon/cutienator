@@ -100,10 +100,10 @@ class QGraphicsLayout(QGraphicsLayoutItem):
       Passed on as it is.
     """
     #  void QGraphicsLayout::setInstantInvalidatePropagation(bool enable)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsLayout31setInstantInvalidatePropagationEb',
-        enable,
-    )
+        enable)
 
   @staticmethod
   def instantInvalidatePropagation() -> bool:
@@ -114,9 +114,9 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     https://doc.qt.io/qt-6/qgraphicslayout.html#instantInvalidatePropagation
     """
     #  bool QGraphicsLayout::instantInvalidatePropagation()
-    return Rituals.call(
-        'ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv',
-    )
+    return Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,10 +304,9 @@ class QGraphicsLayout(QGraphicsLayoutItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutItem *parent)
-    self._noteCreation(QGraphicsLayout, lambda: Rituals.call(
-        'ritual_ZN15QGraphicsLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
+    self._noteCreation(QGraphicsLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsLayoutC1EP19QGraphicsLayoutItem',
+        self._addressOf(parent, 'QGraphicsLayoutItem')))
 
   @overload(QGraphicsLayoutPrivate, QGraphicsLayoutItem)
   @overload(QGraphicsLayoutPrivate, NoneType)
@@ -337,11 +336,11 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     """
     #  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
     #      QGraphicsLayoutItem *a1)
-    self._noteCreation(QGraphicsLayout, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLayout, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphics'
-        'LayoutItem',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
+        'LayoutItem', self._addressOf(dd),
+        self._addressOf(parent, 'QGraphicsLayoutItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

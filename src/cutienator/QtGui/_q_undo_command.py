@@ -301,9 +301,8 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUndoCommand::QUndoCommand(QUndoCommand *parent)
-    self._noteCreation(QUndoCommand, lambda: Rituals.call(
-        'ritual_ZN12QUndoCommandC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QUndoCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QUndoCommandC1EPS_', self._addressOf(parent)))
 
   @overload(str)
   @overload(str, THIS)
@@ -330,10 +329,9 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUndoCommand::QUndoCommand(const QString &text, QUndoCommand *parent)
-    self._noteCreation(QUndoCommand, lambda: Rituals.call(
-        'ritual_ZN12QUndoCommandC1ERK7QStringPS_',
-        text, self._addressOf(parent),
-    ))
+    self._noteCreation(QUndoCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QUndoCommandC1ERK7QStringPS_', text,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

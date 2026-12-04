@@ -312,10 +312,10 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
       Passed on as its number.
     """
     #  QHwVideoBuffer::QHwVideoBuffer(QVideoFrame::HandleType type)
-    self._noteCreation(QHwVideoBuffer, lambda: Rituals.call(
+    self._noteCreation(QHwVideoBuffer, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN14QHwVideoBufferC1EN11QVideoFrame10HandleTypeE',
-        type.value,
-    ))
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

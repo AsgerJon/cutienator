@@ -153,10 +153,9 @@ class QGeoSatelliteInfoSource(QObject):
     """
     #  QString QGeoSatelliteInfoSource::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QGeoSatelliteInfoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN23QGeoSatelliteInfoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -187,10 +186,10 @@ class QGeoSatelliteInfoSource(QObject):
     """
     #  QGeoSatelliteInfoSource
     #      *QGeoSatelliteInfoSource::createDefaultSource(QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoSatelliteInfoSource._cuteAt(address)
 
   @staticmethod
@@ -230,12 +229,11 @@ class QGeoSatelliteInfoSource(QObject):
     #  QGeoSatelliteInfoSource
     #      *QGeoSatelliteInfoSource::createDefaultSource(const QVariantMap
     #      &parameters, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceERK4QMapI7Q'
-        'String8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent,
-        'QObject'),
-    )
+        'String8QVariantEP7QObject', CuteMixin._valueOf(parameters),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoSatelliteInfoSource._cuteAt(address)
 
   @staticmethod
@@ -272,11 +270,10 @@ class QGeoSatelliteInfoSource(QObject):
     """
     #  QGeoSatelliteInfoSource *QGeoSatelliteInfoSource::createSource(const
     #      QString &sourceName, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringP7QObje'
-        'ct',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'),
-    )
+        'ct', sourceName, CuteMixin._addressOf(parent, 'QObject'))
     return QGeoSatelliteInfoSource._cuteAt(address)
 
   @staticmethod
@@ -320,12 +317,12 @@ class QGeoSatelliteInfoSource(QObject):
     #  QGeoSatelliteInfoSource *QGeoSatelliteInfoSource::createSource(const
     #      QString &sourceName, const QVariantMap &parameters, QObject
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringRK4QMap'
-        'IS0_8QVariantEP7QObject',
-        sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        'IS0_8QVariantEP7QObject', sourceName,
+        CuteMixin._valueOf(parameters),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoSatelliteInfoSource._cuteAt(address)
 
   @staticmethod
@@ -343,9 +340,9 @@ class QGeoSatelliteInfoSource(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGeoSatelliteInfoSource::availableSources()
-    address = Rituals.call(
-        'ritual_ZN23QGeoSatelliteInfoSource16availableSourcesEv',
-    )
+    address = Rituals.callFrom(
+        'QtPositioning',
+        'ritual_ZN23QGeoSatelliteInfoSource16availableSourcesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -635,10 +632,9 @@ class QGeoSatelliteInfoSource(QObject):
       object.
     """
     #  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(QObject *parent)
-    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.call(
-        'ritual_ZN23QGeoSatelliteInfoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN23QGeoSatelliteInfoSourceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoSatelliteInfoSourcePrivate, QObject)
   @overload(QGeoSatelliteInfoSourcePrivate, NoneType)
@@ -669,11 +665,11 @@ class QGeoSatelliteInfoSource(QObject):
     """
     #  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
     #      QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)
-    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.call(
+    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSourceC1ER30QGeoSatelliteInfoSourcePri'
-        'vateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'vateP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

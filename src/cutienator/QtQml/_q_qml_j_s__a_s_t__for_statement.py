@@ -645,12 +645,11 @@ class ForStatement(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::ForStatement::ForStatement(ExpressionNode *i,
     #      ExpressionNode *c, ExpressionNode *e, Statement *stmt)
-    self._noteCreation(ForStatement, lambda: Rituals.call(
+    self._noteCreation(ForStatement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST12ForStatementC1EPNS0_14ExpressionNodeES3_S3_P'
-        'NS0_9StatementE',
-        self._addressOf(pool), self._addressOf(i), self._addressOf(c),
-        self._addressOf(e), self._addressOf(stmt),
-    ))
+        'NS0_9StatementE', self._addressOf(pool), self._addressOf(i),
+        self._addressOf(c), self._addressOf(e), self._addressOf(stmt)))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.VariableDeclarationList'],
@@ -762,12 +761,12 @@ class ForStatement(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::ForStatement::ForStatement(VariableDeclarationList
     #      *vlist, ExpressionNode *c, ExpressionNode *e, Statement *stmt)
-    self._noteCreation(ForStatement, lambda: Rituals.call(
+    self._noteCreation(ForStatement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST12ForStatementC1EPNS0_23VariableDeclarationLis'
-        'tEPNS0_14ExpressionNodeES5_PNS0_9StatementE',
-        self._addressOf(pool), self._addressOf(vlist), self._addressOf(c),
-        self._addressOf(e), self._addressOf(stmt),
-    ))
+        'tEPNS0_14ExpressionNodeES5_PNS0_9StatementE', self._addressOf(pool),
+        self._addressOf(vlist), self._addressOf(c), self._addressOf(e),
+        self._addressOf(stmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

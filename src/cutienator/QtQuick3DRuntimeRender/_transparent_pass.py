@@ -188,16 +188,15 @@ class TransparentPass(QSSGRenderPass):
     #      shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const
     #      QSSGRenderableObjectList &sortedTransparentObjects, bool oit)
     passKey = CuteMixin._memoryOf(passKey, None, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN15TransparentPass4prepERK26QSSGRenderContextInterfaceR19Q'
         'SSGLayerRenderDataPvR28QSSGRhiGraphicsPipelineState18QSSGShaderFea'
         'turesP24QRhiRenderPassDescriptorRK5QListI26QSSGRenderableObjectHan'
-        'dleEb',
-        CuteMixin._addressOf(ctx), CuteMixin._addressOf(data), passKey[0],
-        CuteMixin._addressOf(ps), CuteMixin._valueOf(shaderFeatures),
-        CuteMixin._addressOf(rpDesc),
-        CuteMixin._valueOf(sortedTransparentObjects), oit,
-    )
+        'dleEb', CuteMixin._addressOf(ctx), CuteMixin._addressOf(data),
+        passKey[0], CuteMixin._addressOf(ps),
+        CuteMixin._valueOf(shaderFeatures), CuteMixin._addressOf(rpDesc),
+        CuteMixin._valueOf(sortedTransparentObjects), oit)
 
   @staticmethod
   @overload(
@@ -235,13 +234,12 @@ class TransparentPass(QSSGRenderPass):
     #  void TransparentPass::render(const QSSGRenderContextInterface &ctx,
     #      const QSSGRhiGraphicsPipelineState &ps, const
     #      QSSGRenderableObjectList &sortedTransparentObjects)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN15TransparentPass6renderERK26QSSGRenderContextInterfaceRK'
         '28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandl'
-        'eE',
-        CuteMixin._addressOf(ctx), CuteMixin._valueOf(ps),
-        CuteMixin._valueOf(sortedTransparentObjects),
-    )
+        'eE', CuteMixin._addressOf(ctx), CuteMixin._valueOf(ps),
+        CuteMixin._valueOf(sortedTransparentObjects))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

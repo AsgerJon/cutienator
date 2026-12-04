@@ -394,9 +394,10 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
       """
       #  QSGSoftwareRenderableNodeUpdater::NodeState::NodeState()
       self._noteCreation(
-          QSGSoftwareRenderableNodeUpdater.NodeState, lambda: Rituals.call(
-              'ritual_ZN32QSGSoftwareRenderableNodeUpdater9NodeStateC1Ev',
-          ))
+          QSGSoftwareRenderableNodeUpdater.NodeState,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN32QSGSoftwareRenderableNodeUpdater9NodeStateC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -423,11 +424,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
       #  QSGSoftwareRenderableNodeUpdater::NodeState::NodeState(const
       #      QSGSoftwareRenderableNodeUpdater::NodeState &other)
       self._noteCreation(
-          QSGSoftwareRenderableNodeUpdater.NodeState, lambda: Rituals.call(
+          QSGSoftwareRenderableNodeUpdater.NodeState,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN32QSGSoftwareRenderableNodeUpdater9NodeStateC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,11 +643,10 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     #      QSGSoftwareRenderableNodeUpdater(QSGAbstractSoftwareRenderer
     #      *renderer)
     self._noteCreation(
-        QSGSoftwareRenderableNodeUpdater, lambda: Rituals.call(
+        QSGSoftwareRenderableNodeUpdater, lambda: Rituals.callFrom(
+            'QtQuick',
             'ritual_ZN32QSGSoftwareRenderableNodeUpdaterC1EP27QSGAbstractSo'
-            'ftwareRenderer',
-            self._addressOf(renderer),
-        ))
+            'ftwareRenderer', self._addressOf(renderer)))
 
   @overload(THIS)
   def __init__(self, other: QSGSoftwareRenderableNodeUpdater) -> None:
@@ -670,10 +670,9 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     #      QSGSoftwareRenderableNodeUpdater(const
     #      QSGSoftwareRenderableNodeUpdater &other)
     self._noteCreation(
-        QSGSoftwareRenderableNodeUpdater, lambda: Rituals.call(
-            'ritual_ZN32QSGSoftwareRenderableNodeUpdaterC1ERKS_',
-            self._valueOf(other),
-        ))
+        QSGSoftwareRenderableNodeUpdater, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN32QSGSoftwareRenderableNodeUpdaterC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

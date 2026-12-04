@@ -117,9 +117,8 @@ class QQuickLinearLayoutPrivate(QQuickGridLayoutBasePrivate):
     https://doc.qt.io/qt-6/qquicklinearlayoutprivate.html
     """
     #  QQuickLinearLayoutPrivate::QQuickLinearLayoutPrivate()
-    self._noteCreation(QQuickLinearLayoutPrivate, lambda: Rituals.call(
-        'ritual_ZN25QQuickLinearLayoutPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickLinearLayoutPrivate, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN25QQuickLinearLayoutPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

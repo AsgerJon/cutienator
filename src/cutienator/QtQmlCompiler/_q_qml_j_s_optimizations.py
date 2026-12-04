@@ -322,9 +322,9 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
       """
       #  QQmlJSOptimizations::RegisterAccess::RegisterAccess()
       self._noteCreation(
-          QQmlJSOptimizations.RegisterAccess, lambda: Rituals.call(
-              'ritual_ZN19QQmlJSOptimizations14RegisterAccessC1Ev',
-          ))
+          QQmlJSOptimizations.RegisterAccess, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN19QQmlJSOptimizations14RegisterAccessC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSOptimizations.RegisterAccess) -> None:
@@ -347,10 +347,10 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
       #  QQmlJSOptimizations::RegisterAccess::RegisterAccess(const
       #      QQmlJSOptimizations::RegisterAccess &other)
       self._noteCreation(
-          QQmlJSOptimizations.RegisterAccess, lambda: Rituals.call(
+          QQmlJSOptimizations.RegisterAccess, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSOptimizations14RegisterAccessC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

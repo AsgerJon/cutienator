@@ -348,10 +348,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
     """
     #  QByteArrayView QHttpHeaders::wellKnownHeaderName(WellKnownHeader name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN12QHttpHeaders19wellKnownHeaderNameENS_15WellKnownHeaderE',
-        name.value,
-    )
+        name.value)
     from ..QtCore import QByteArrayView
     return QByteArrayView._cuteOwning(address)
 
@@ -1001,10 +1001,9 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QHttpHeaders &headers)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QHttpHeaders',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_Zls6QDebugRK12QHttpHeaders',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1032,10 +1031,9 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QHttpHeaders
     #      &headers)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK12QHttpHeaders',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZlsR11QDataStreamRK12QHttpHeaders',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1061,9 +1059,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#QHttpHeaders
     """
     #  QHttpHeaders::QHttpHeaders()
-    self._noteCreation(QHttpHeaders, lambda: Rituals.call(
-        'ritual_ZN12QHttpHeadersC1Ev',
-    ))
+    self._noteCreation(QHttpHeaders, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHttpHeadersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaders) -> None:
@@ -1081,9 +1078,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHttpHeaders::QHttpHeaders(const QHttpHeaders &other)
-    self._noteCreation(QHttpHeaders, lambda: Rituals.call(
-        'ritual_ZN12QHttpHeadersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpHeaders, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHttpHeadersC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

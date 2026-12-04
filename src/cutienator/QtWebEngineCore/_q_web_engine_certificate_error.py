@@ -277,9 +277,8 @@ class QWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginecertificateerror.html
     """
     #  QWebEngineCertificateError::QWebEngineCertificateError()
-    self._noteCreation(QWebEngineCertificateError, lambda: Rituals.call(
-        'ritual_ZN26QWebEngineCertificateErrorC1Ev',
-    ))
+    self._noteCreation(QWebEngineCertificateError, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN26QWebEngineCertificateErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineCertificateError) -> None:
@@ -300,9 +299,9 @@ class QWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineCertificateError::QWebEngineCertificateError(const
     #      QWebEngineCertificateError &other)
-    self._noteCreation(QWebEngineCertificateError, lambda: Rituals.call(
-        'ritual_ZN26QWebEngineCertificateErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineCertificateError, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN26QWebEngineCertificateErrorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

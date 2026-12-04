@@ -187,9 +187,8 @@ class QLineWidthPrivate(Qt3DRender.QRenderStatePrivate):
       Passed on as it is.
     """
     #  Qt3DRender::QLineWidthPrivate::QLineWidthPrivate(float value)
-    self._noteCreation(QLineWidthPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17QLineWidthPrivateC1Ef', value,
-    ))
+    self._noteCreation(QLineWidthPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QLineWidthPrivateC1Ef', value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

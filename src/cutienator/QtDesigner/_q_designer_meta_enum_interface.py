@@ -422,9 +422,8 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html
     """
     #  QDesignerMetaEnumInterface::QDesignerMetaEnumInterface()
-    self._noteCreation(QDesignerMetaEnumInterface, lambda: Rituals.call(
-        'ritual_ZN26QDesignerMetaEnumInterfaceC1Ev',
-    ))
+    self._noteCreation(QDesignerMetaEnumInterface, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN26QDesignerMetaEnumInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -331,9 +331,8 @@ class hci_dev_stats(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hci_dev_stats.html#hci_dev_stats
     """
     #  hci_dev_stats::hci_dev_stats()
-    self._noteCreation(hci_dev_stats, lambda: Rituals.call(
-        'ritual_ZN13hci_dev_statsC1Ev',
-    ))
+    self._noteCreation(hci_dev_stats, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN13hci_dev_statsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: hci_dev_stats) -> None:
@@ -351,9 +350,9 @@ class hci_dev_stats(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  hci_dev_stats::hci_dev_stats(const hci_dev_stats &other)
-    self._noteCreation(hci_dev_stats, lambda: Rituals.call(
-        'ritual_ZN13hci_dev_statsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(hci_dev_stats, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN13hci_dev_statsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

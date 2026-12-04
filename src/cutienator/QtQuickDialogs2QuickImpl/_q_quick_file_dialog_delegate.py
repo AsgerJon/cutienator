@@ -131,10 +131,10 @@ class QQuickFileDialogDelegate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickFileDialogDelegate::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickFileDialogDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,10 +300,10 @@ class QQuickFileDialogDelegate(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFileDialogDelegate::QQuickFileDialogDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickFileDialogDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickFileDialogDelegate, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickFileDialogDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

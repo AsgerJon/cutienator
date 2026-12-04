@@ -128,10 +128,9 @@ class QHelpFilterSettingsWidget(QWidget):
     """
     #  QString QHelpFilterSettingsWidget::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QHelpFilterSettingsWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN25QHelpFilterSettingsWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,10 +291,9 @@ class QHelpFilterSettingsWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHelpFilterSettingsWidget::QHelpFilterSettingsWidget(QWidget *parent)
-    self._noteCreation(QHelpFilterSettingsWidget, lambda: Rituals.call(
-        'ritual_ZN25QHelpFilterSettingsWidgetC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QHelpFilterSettingsWidget, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN25QHelpFilterSettingsWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

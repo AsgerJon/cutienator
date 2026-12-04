@@ -171,11 +171,10 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlJSTypeDescriptionReader::tr(const char *sourceText, const
     #      char *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN27QQmlJSTypeDescriptionReader2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN27QQmlJSTypeDescriptionReader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,10 +501,10 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSTypeDescriptionReader::QQmlJSTypeDescriptionReader(QString
     #      fileName, QString data)
-    self._noteCreation(QQmlJSTypeDescriptionReader, lambda: Rituals.call(
-        'ritual_ZN27QQmlJSTypeDescriptionReaderC1E7QStringS0_',
-        fileName, data,
-    ))
+    self._noteCreation(QQmlJSTypeDescriptionReader, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN27QQmlJSTypeDescriptionReaderC1E7QStringS0_', fileName,
+        data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

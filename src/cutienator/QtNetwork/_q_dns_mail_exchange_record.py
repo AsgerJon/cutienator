@@ -186,9 +186,8 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdnsmailexchangerecord.html#QDnsMailExchangeRecord
     """
     #  QDnsMailExchangeRecord::QDnsMailExchangeRecord()
-    self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.call(
-        'ritual_ZN22QDnsMailExchangeRecordC1Ev',
-    ))
+    self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QDnsMailExchangeRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsMailExchangeRecord) -> None:
@@ -209,9 +208,9 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsMailExchangeRecord::QDnsMailExchangeRecord(const
     #      QDnsMailExchangeRecord &other)
-    self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.call(
-        'ritual_ZN22QDnsMailExchangeRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QDnsMailExchangeRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

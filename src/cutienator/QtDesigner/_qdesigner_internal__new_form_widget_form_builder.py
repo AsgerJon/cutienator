@@ -161,11 +161,11 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
     #      DeviceProfile &deviceProfile)
     if deviceProfile is None:
       deviceProfile = qdesigner_internal.DeviceProfile()
-    self._noteCreation(NewFormWidgetFormBuilder, lambda: Rituals.call(
+    self._noteCreation(NewFormWidgetFormBuilder, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24NewFormWidgetFormBuilderC1EP28QDesi'
         'gnerFormEditorInterfaceRKNS_13DeviceProfileE',
-        self._addressOf(core), self._valueOf(deviceProfile),
-    ))
+        self._addressOf(core), self._valueOf(deviceProfile)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

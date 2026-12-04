@@ -230,9 +230,9 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
     https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimageprivate.html
     """
     #  Qt3DRender::QPaintedTextureImagePrivate::QPaintedTextureImagePrivate()
-    self._noteCreation(QPaintedTextureImagePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender27QPaintedTextureImagePrivateC1Ev',
-    ))
+    self._noteCreation(QPaintedTextureImagePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender27QPaintedTextureImagePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

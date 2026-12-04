@@ -127,10 +127,10 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
     """
     #  QString Qt3DAnimation::QAbstractAnimationClip::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation22QAbstractAnimationClip2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,11 +251,11 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
     """
     #  Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(
     #      QAbstractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractAnimationClip, lambda: Rituals.call(
+    self._noteCreation(QAbstractAnimationClip, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation22QAbstractAnimationClipC1ERNS_29QAbstract'
-        'AnimationClipPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'AnimationClipPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

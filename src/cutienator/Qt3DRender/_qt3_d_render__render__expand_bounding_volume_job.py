@@ -238,9 +238,9 @@ class ExpandBoundingVolumeJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3drender-render-expandboundingvolumejob.html
     """
     #  Qt3DRender::Render::ExpandBoundingVolumeJob::ExpandBoundingVolumeJob()
-    self._noteCreation(ExpandBoundingVolumeJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render23ExpandBoundingVolumeJobC1Ev',
-    ))
+    self._noteCreation(ExpandBoundingVolumeJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render23ExpandBoundingVolumeJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,9 +155,8 @@ class QTableWidgetPrivate(QTableViewPrivate):
     https://doc.qt.io/qt-6/qtablewidgetprivate.html#QTableWidgetPrivate
     """
     #  QTableWidgetPrivate::QTableWidgetPrivate()
-    self._noteCreation(QTableWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN19QTableWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QTableWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QTableWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

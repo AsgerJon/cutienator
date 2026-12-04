@@ -318,9 +318,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qvectorpath-cacheentry.html#CacheEntry
       """
       #  QVectorPath::CacheEntry::CacheEntry()
-      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.call(
-          'ritual_ZN11QVectorPath10CacheEntryC1Ev',
-      ))
+      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QVectorPath10CacheEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVectorPath.CacheEntry) -> None:
@@ -341,9 +340,9 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       """
       #  QVectorPath::CacheEntry::CacheEntry(const QVectorPath::CacheEntry
       #      &other)
-      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.call(
-          'ritual_ZN11QVectorPath10CacheEntryC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QVectorPath10CacheEntryC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,11 +384,10 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  uint QVectorPath::polygonFlags(QPaintEngine::PolygonDrawMode mode)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QVectorPath12polygonFlagsEN12QPaintEngine15PolygonDrawM'
-        'odeE',
-        mode.value,
-    )
+        'odeE', mode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -840,10 +838,10 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  QVectorPath::QVectorPath(const qreal *points, int count, const
     #      QPainterPath::ElementType *elements, uint hints)
     points = self._memoryOf(points, ctypes.c_double, False)
-    self._noteCreation(QVectorPath, lambda: Rituals.call(
+    self._noteCreation(QVectorPath, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QVectorPathC1EPKdiPKN12QPainterPath11ElementTypeEj',
-        points[0], count, elements, hints,
-    ))
+        points[0], count, elements, hints))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -315,11 +315,11 @@ class QPaintedTextureImageDataGenerator(Qt3DRender.QTextureImageDataGenerator):
     #      QPaintedTextureImageDataGenerator(const QImage &image, int gen,
     #      Qt3DCore::QNodeId texId)
     self._noteCreation(
-        QPaintedTextureImageDataGenerator, lambda: Rituals.call(
+        QPaintedTextureImageDataGenerator, lambda: Rituals.callFrom(
+            'Qt3DRender',
             'ritual_ZN10Qt3DRender33QPaintedTextureImageDataGeneratorC1ERK6'
-            'QImageiN8Qt3DCore7QNodeIdE',
-            self._valueOf(image), gen, self._valueOf(texId),
-        ))
+            'QImageiN8Qt3DCore7QNodeIdE', self._valueOf(image), gen,
+            self._valueOf(texId)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

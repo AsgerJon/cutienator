@@ -153,10 +153,9 @@ class QMediaCaptureSession(QObject):
       The text Qt gave back.
     """
     #  QString QMediaCaptureSession::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QMediaCaptureSession2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QMediaCaptureSession2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,10 +737,9 @@ class QMediaCaptureSession(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMediaCaptureSession::QMediaCaptureSession(QObject *parent)
-    self._noteCreation(QMediaCaptureSession, lambda: Rituals.call(
-        'ritual_ZN20QMediaCaptureSessionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMediaCaptureSession, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QMediaCaptureSessionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

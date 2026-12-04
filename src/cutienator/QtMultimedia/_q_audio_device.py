@@ -434,9 +434,8 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qaudiodevice.html#QAudioDevice
     """
     #  QAudioDevice::QAudioDevice()
-    self._noteCreation(QAudioDevice, lambda: Rituals.call(
-        'ritual_ZN12QAudioDeviceC1Ev',
-    ))
+    self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAudioDevice) -> None:
@@ -454,9 +453,9 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QAudioDevice::QAudioDevice(const QAudioDevice &other)
-    self._noteCreation(QAudioDevice, lambda: Rituals.call(
-        'ritual_ZN12QAudioDeviceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QAudioDevicePrivate)
   @overload(NoneType)
@@ -476,10 +475,9 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QAudioDevice::QAudioDevice(QAudioDevicePrivate *p)
-    self._noteCreation(QAudioDevice, lambda: Rituals.call(
-        'ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate',
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

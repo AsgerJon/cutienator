@@ -437,9 +437,9 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-lerpclipblend.html
     """
     #  Qt3DAnimation::Animation::LerpClipBlend::LerpClipBlend()
-    self._noteCreation(LerpClipBlend, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation13LerpClipBlendC1Ev',
-    ))
+    self._noteCreation(LerpClipBlend, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation13LerpClipBlendC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

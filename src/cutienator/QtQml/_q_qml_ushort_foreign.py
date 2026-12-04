@@ -145,9 +145,8 @@ class QQmlUshortForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlushortforeign.html#QQmlUshortForeign
     """
     #  QQmlUshortForeign::QQmlUshortForeign()
-    self._noteCreation(QQmlUshortForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlUshortForeignC1Ev',
-    ))
+    self._noteCreation(QQmlUshortForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlUshortForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlUshortForeign) -> None:
@@ -167,9 +166,9 @@ class QQmlUshortForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlUshortForeign::QQmlUshortForeign(const QQmlUshortForeign &other)
-    self._noteCreation(QQmlUshortForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlUshortForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlUshortForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlUshortForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

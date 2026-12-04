@@ -402,9 +402,8 @@ class BoxWhiskersData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/boxwhiskersdata.html#BoxWhiskersData
     """
     #  BoxWhiskersData::BoxWhiskersData()
-    self._noteCreation(BoxWhiskersData, lambda: Rituals.call(
-        'ritual_ZN15BoxWhiskersDataC1Ev',
-    ))
+    self._noteCreation(BoxWhiskersData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15BoxWhiskersDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BoxWhiskersData) -> None:
@@ -423,9 +422,9 @@ class BoxWhiskersData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  BoxWhiskersData::BoxWhiskersData(const BoxWhiskersData &other)
-    self._noteCreation(BoxWhiskersData, lambda: Rituals.call(
-        'ritual_ZN15BoxWhiskersDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BoxWhiskersData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15BoxWhiskersDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

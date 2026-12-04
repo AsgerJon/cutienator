@@ -106,11 +106,10 @@ class VariantAssociationPrototype(QV4.Object):
     """
     #  QV4::Object *QV4::VariantAssociationPrototype::defaultPrototype(QV4::
     #      ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV427VariantAssociationPrototype16defaultPrototypeEPNS_1'
-        '5ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        '5ExecutionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -172,13 +171,13 @@ class VariantAssociationPrototype(QV4.Object):
     #      QV4::VariantAssociationPrototype::fromQVariantMap(ExecutionEngine
     #      *engine, const QVariantMap &variantMap, QV4::Heap::Object
     #      *container, int property, Heap::ReferenceObject::Flags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV427VariantAssociationPrototype15fromQVariantMapEPNS_15'
         'ExecutionEngineERK4QMapI7QString8QVariantEPNS_4Heap6ObjectEi6QFlag'
-        'sINS9_15ReferenceObject4FlagEE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(variantMap),
-        CuteMixin._addressOf(container), property, flags.value,
-    )
+        'sINS9_15ReferenceObject4FlagEE', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(variantMap), CuteMixin._addressOf(container),
+        property, flags.value)
 
   @staticmethod
   @overload(
@@ -239,13 +238,13 @@ class VariantAssociationPrototype(QV4.Object):
     #      QV4::VariantAssociationPrototype::fromQVariantHash(ExecutionEngine
     #      *engine, const QVariantHash &variantHash, QV4::Heap::Object
     #      *container, int property, Heap::ReferenceObject::Flags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV427VariantAssociationPrototype16fromQVariantHashEPNS_1'
         '5ExecutionEngineERK5QHashI7QString8QVariantEPNS_4Heap6ObjectEi6QFl'
-        'agsINS9_15ReferenceObject4FlagEE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(variantHash),
-        CuteMixin._addressOf(container), property, flags.value,
-    )
+        'agsINS9_15ReferenceObject4FlagEE', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(variantHash), CuteMixin._addressOf(container),
+        property, flags.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -151,10 +151,9 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
     """
     #  QString QQuick3DQuaternionAnimation::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QQuick3DQuaternionAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN27QQuick3DQuaternionAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,10 +562,9 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
     """
     #  QQuick3DQuaternionAnimation::QQuick3DQuaternionAnimation(QObject
     #      *parent)
-    self._noteCreation(QQuick3DQuaternionAnimation, lambda: Rituals.call(
-        'ritual_ZN27QQuick3DQuaternionAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DQuaternionAnimation, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN27QQuick3DQuaternionAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

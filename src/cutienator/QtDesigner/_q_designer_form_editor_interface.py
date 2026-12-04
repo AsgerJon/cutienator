@@ -163,10 +163,9 @@ class QDesignerFormEditorInterface(QObject):
     """
     #  QString QDesignerFormEditorInterface::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QDesignerFormEditorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN28QDesignerFormEditorInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -191,10 +190,10 @@ class QDesignerFormEditorInterface(QObject):
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
     #  QIcon QDesignerFormEditorInterface::createIcon(const QString &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN28QDesignerFormEditorInterface10createIconERK7QString',
-        name,
-    )
+        name)
     from ..QtGui import QIcon
     return QIcon._cuteOwning(address)
 
@@ -1283,10 +1282,11 @@ class QDesignerFormEditorInterface(QObject):
     """
     #  QDesignerFormEditorInterface::QDesignerFormEditorInterface(QObject
     #      *parent)
-    self._noteCreation(QDesignerFormEditorInterface, lambda: Rituals.call(
-        'ritual_ZN28QDesignerFormEditorInterfaceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QDesignerFormEditorInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN28QDesignerFormEditorInterfaceC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -438,9 +438,8 @@ class DomItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domitem.html#DomItem
     """
     #  DomItem::DomItem()
-    self._noteCreation(DomItem, lambda: Rituals.call(
-        'ritual_ZN7DomItemC1Ev',
-    ))
+    self._noteCreation(DomItem, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

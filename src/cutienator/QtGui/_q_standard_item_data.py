@@ -223,9 +223,8 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstandarditemdata.html#QStandardItemData
     """
     #  QStandardItemData::QStandardItemData()
-    self._noteCreation(QStandardItemData, lambda: Rituals.call(
-        'ritual_ZN17QStandardItemDataC1Ev',
-    ))
+    self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QStandardItemDataC1Ev'))
 
   @overload(int, QVariant)
   def __init__(self, r: int, v: QVariant) -> None:
@@ -247,9 +246,9 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QStandardItemData::QStandardItemData(int r, const QVariant &v)
-    self._noteCreation(QStandardItemData, lambda: Rituals.call(
-        'ritual_ZN17QStandardItemDataC1EiRK8QVariant', r, self._valueOf(v),
-    ))
+    self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QStandardItemDataC1EiRK8QVariant', r,
+        self._valueOf(v)))
 
   @overload(THIS)
   def __init__(self, other: QStandardItemData) -> None:
@@ -269,9 +268,9 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStandardItemData::QStandardItemData(const QStandardItemData &other)
-    self._noteCreation(QStandardItemData, lambda: Rituals.call(
-        'ritual_ZN17QStandardItemDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QStandardItemDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

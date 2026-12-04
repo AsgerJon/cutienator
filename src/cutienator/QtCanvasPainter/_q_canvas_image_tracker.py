@@ -398,9 +398,8 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasimagetracker.html#QCanvasImageTracker
     """
     #  QCanvasImageTracker::QCanvasImageTracker()
-    self._noteCreation(QCanvasImageTracker, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImageTrackerC1Ev',
-    ))
+    self._noteCreation(QCanvasImageTracker, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImageTrackerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanvasImageTracker) -> None:
@@ -421,9 +420,9 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImageTracker::QCanvasImageTracker(const QCanvasImageTracker
     #      &other)
-    self._noteCreation(QCanvasImageTracker, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImageTrackerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanvasImageTracker, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImageTrackerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

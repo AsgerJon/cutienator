@@ -199,9 +199,8 @@ class QMaterialPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qmaterialprivate.html#QMaterialPrivate
     """
     #  Qt3DRender::QMaterialPrivate::QMaterialPrivate()
-    self._noteCreation(QMaterialPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender16QMaterialPrivateC1Ev',
-    ))
+    self._noteCreation(QMaterialPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QMaterialPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

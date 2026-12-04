@@ -126,10 +126,9 @@ class Quick3DJoint(QObject):
     """
     #  QString Qt3DCore::Quick::Quick3DJoint::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick12Quick3DJoint2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick12Quick3DJoint2trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,10 +233,9 @@ class Quick3DJoint(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::Quick::Quick3DJoint::Quick3DJoint(QObject *parent)
-    self._noteCreation(Quick3DJoint, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick12Quick3DJointC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Quick3DJoint, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick12Quick3DJointC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,9 +132,8 @@ class QDirectionalLightForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdirectionallightforeign.html
     """
     #  QDirectionalLightForeign::QDirectionalLightForeign()
-    self._noteCreation(QDirectionalLightForeign, lambda: Rituals.call(
-        'ritual_ZN24QDirectionalLightForeignC1Ev',
-    ))
+    self._noteCreation(QDirectionalLightForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN24QDirectionalLightForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDirectionalLightForeign) -> None:
@@ -155,9 +154,9 @@ class QDirectionalLightForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDirectionalLightForeign::QDirectionalLightForeign(const
     #      QDirectionalLightForeign &other)
-    self._noteCreation(QDirectionalLightForeign, lambda: Rituals.call(
-        'ritual_ZN24QDirectionalLightForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDirectionalLightForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN24QDirectionalLightForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

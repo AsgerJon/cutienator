@@ -100,11 +100,10 @@ class MapIteratorObject(QV4.Heap.Object, QV4.Heap.MapIteratorObjectData):
     """
     #  void QV4::Heap::MapIteratorObject::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap17MapIteratorObject11markObjectsEPNS0_4BaseEPNS_'
-        '9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        '9MarkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

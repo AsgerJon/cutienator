@@ -198,9 +198,9 @@ class QGeoCodingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeocodingmanagerengineprivate.html
     """
     #  QGeoCodingManagerEnginePrivate::QGeoCodingManagerEnginePrivate()
-    self._noteCreation(QGeoCodingManagerEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN30QGeoCodingManagerEnginePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGeoCodingManagerEnginePrivate, lambda: Rituals.callFrom(
+            'QtLocation', 'ritual_ZN30QGeoCodingManagerEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

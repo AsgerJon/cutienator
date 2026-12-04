@@ -110,9 +110,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
       'InvalidDataPolicy(number)' gives.
     """
     #  InvalidDataPolicy QDomImplementation::invalidDataPolicy()
-    return QDomImplementation.InvalidDataPolicy(Rituals.call(
-        'ritual_ZN18QDomImplementation17invalidDataPolicyEv',
-    ))
+    return QDomImplementation.InvalidDataPolicy(Rituals.callFrom(
+        'QtXml', 'ritual_ZN18QDomImplementation17invalidDataPolicyEv'))
 
   @staticmethod
   @overload(InvalidDataPolicy)
@@ -132,11 +131,10 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  void QDomImplementation::setInvalidDataPolicy(InvalidDataPolicy
     #      policy)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtXml',
         'ritual_ZN18QDomImplementation20setInvalidDataPolicyENS_17InvalidDa'
-        'taPolicyE',
-        policy.value,
-    )
+        'taPolicyE', policy.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,9 +324,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdomimplementation.html#QDomImplementation
     """
     #  QDomImplementation::QDomImplementation()
-    self._noteCreation(QDomImplementation, lambda: Rituals.call(
-        'ritual_ZN18QDomImplementationC1Ev',
-    ))
+    self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN18QDomImplementationC1Ev'))
 
   @overload(THIS)
   def __init__(self, implementation: QDomImplementation) -> None:
@@ -349,10 +346,9 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  QDomImplementation::QDomImplementation(const QDomImplementation
     #      &implementation)
-    self._noteCreation(QDomImplementation, lambda: Rituals.call(
-        'ritual_ZN18QDomImplementationC1ERKS_',
-        self._valueOf(implementation),
-    ))
+    self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN18QDomImplementationC1ERKS_',
+        self._valueOf(implementation)))
 
   @overload(QDomImplementationPrivate)
   @overload(NoneType)
@@ -373,10 +369,10 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDomImplementation::QDomImplementation(QDomImplementationPrivate *a0)
-    self._noteCreation(QDomImplementation, lambda: Rituals.call(
+    self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate',
-        self._addressOf(a0),
-    ))
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

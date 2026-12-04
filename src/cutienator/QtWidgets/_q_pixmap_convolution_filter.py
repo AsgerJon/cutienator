@@ -135,10 +135,9 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     """
     #  QString QPixmapConvolutionFilter::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QPixmapConvolutionFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QPixmapConvolutionFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,10 +341,9 @@ class QPixmapConvolutionFilter(QPixmapFilter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPixmapConvolutionFilter::QPixmapConvolutionFilter(QObject *parent)
-    self._noteCreation(QPixmapConvolutionFilter, lambda: Rituals.call(
-        'ritual_ZN24QPixmapConvolutionFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPixmapConvolutionFilter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QPixmapConvolutionFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

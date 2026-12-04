@@ -463,9 +463,8 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dombrush.html#DomBrush
     """
     #  DomBrush::DomBrush()
-    self._noteCreation(DomBrush, lambda: Rituals.call(
-        'ritual_ZN8DomBrushC1Ev',
-    ))
+    self._noteCreation(DomBrush, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN8DomBrushC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

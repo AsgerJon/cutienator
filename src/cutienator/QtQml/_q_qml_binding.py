@@ -178,12 +178,12 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     """
     #  QQmlBinding *QQmlBinding::create(const QQmlPropertyData *a0, const
     #      QQmlScriptString &a1, QObject *a2, QQmlContext *a3)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN11QQmlBinding6createEPK16QQmlPropertyDataRK16QQmlScriptSt'
-        'ringP7QObjectP11QQmlContext',
-        CuteMixin._addressOf(property), CuteMixin._valueOf(script),
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
-    )
+        'ringP7QObjectP11QQmlContext', CuteMixin._addressOf(property),
+        CuteMixin._valueOf(script), CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._addressOf(ctxt))
     return QQmlBinding._cuteAt(address)
 
   @staticmethod
@@ -213,10 +213,9 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       no object.
     """
     #  QQmlBinding *QQmlBinding::newBinding(const QQmlPropertyData *property)
-    address = Rituals.call(
-        'ritual_ZN11QQmlBinding10newBindingEPK16QQmlPropertyData',
-        CuteMixin._addressOf(property),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlBinding10newBindingEPK16QQmlPropertyData',
+        CuteMixin._addressOf(property))
     return QQmlBinding._cuteAt(address)
 
   @staticmethod
@@ -243,10 +242,9 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       no object.
     """
     #  QQmlBinding *QQmlBinding::newBinding(QMetaType propertyType)
-    address = Rituals.call(
-        'ritual_ZN11QQmlBinding10newBindingE9QMetaType',
-        CuteMixin._valueOf(propertyType),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlBinding10newBindingE9QMetaType',
+        CuteMixin._valueOf(propertyType))
     return QQmlBinding._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,9 +594,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#QQmlBinding
     """
     #  QQmlBinding::QQmlBinding()
-    self._noteCreation(QQmlBinding, lambda: Rituals.call(
-        'ritual_ZN11QQmlBindingC1Ev',
-    ))
+    self._noteCreation(QQmlBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlBindingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

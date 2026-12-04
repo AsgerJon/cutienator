@@ -211,11 +211,11 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       """
       #  QDomNodePrivate *QDomNodeList::It::findNextInOrder(const
       #      QDomNodeListPrivate *parent, QDomNodePrivate *current)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtXml',
           'ritual_ZN12QDomNodeList2It15findNextInOrderEPK19QDomNodeListPriv'
-          'ateP15QDomNodePrivate',
-          CuteMixin._addressOf(parent), CuteMixin._addressOf(current),
-      )
+          'ateP15QDomNodePrivate', CuteMixin._addressOf(parent),
+          CuteMixin._addressOf(current))
       from . import QDomNodePrivate
       return QDomNodePrivate._cuteAt(address)
 
@@ -255,11 +255,11 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       """
       #  QDomNodePrivate *QDomNodeList::It::findPrevInOrder(const
       #      QDomNodeListPrivate *parent, QDomNodePrivate *current)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtXml',
           'ritual_ZN12QDomNodeList2It15findPrevInOrderEPK19QDomNodeListPriv'
-          'ateP15QDomNodePrivate',
-          CuteMixin._addressOf(parent), CuteMixin._addressOf(current),
-      )
+          'ateP15QDomNodePrivate', CuteMixin._addressOf(parent),
+          CuteMixin._addressOf(current))
       from . import QDomNodePrivate
       return QDomNodePrivate._cuteAt(address)
 
@@ -386,10 +386,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator==(const It &lhs, const It &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN12QDomNodeList2ItES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtXml', 'ritual_ZeqRKN12QDomNodeList2ItES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -415,10 +414,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator!=(const It &lhs, const It &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN12QDomNodeList2ItES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtXml', 'ritual_ZneRKN12QDomNodeList2ItES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -458,10 +456,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QDomNodeList::It::It(const QDomNodeListPrivate *lp, bool start)
-      self._noteCreation(QDomNodeList.It, lambda: Rituals.call(
-          'ritual_ZN12QDomNodeList2ItC1EPK19QDomNodeListPrivateb',
-          self._addressOf(lp), start,
-      ))
+      self._noteCreation(QDomNodeList.It, lambda: Rituals.callFrom(
+          'QtXml', 'ritual_ZN12QDomNodeList2ItC1EPK19QDomNodeListPrivateb',
+          self._addressOf(lp), start))
 
     @overload()
     def __init__(self) -> None:
@@ -472,9 +469,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdomnodelist-it.html#It
       """
       #  QDomNodeList::It::It()
-      self._noteCreation(QDomNodeList.It, lambda: Rituals.call(
-          'ritual_ZN12QDomNodeList2ItC1Ev',
-      ))
+      self._noteCreation(QDomNodeList.It, lambda: Rituals.callFrom(
+          'QtXml', 'ritual_ZN12QDomNodeList2ItC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDomNodeList.It) -> None:
@@ -492,9 +488,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QDomNodeList::It::It(const QDomNodeList::It &other)
-      self._noteCreation(QDomNodeList.It, lambda: Rituals.call(
-          'ritual_ZN12QDomNodeList2ItC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDomNodeList.It, lambda: Rituals.callFrom(
+          'QtXml', 'ritual_ZN12QDomNodeList2ItC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -721,10 +717,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QDomNodeList &lhs, const QDomNodeList &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QDomNodeListS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtXml', 'ritual_ZeqRK12QDomNodeListS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -751,10 +746,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QDomNodeList &lhs, const QDomNodeList &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QDomNodeListS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtXml', 'ritual_ZneRK12QDomNodeListS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -778,9 +772,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#QDomNodeList
     """
     #  QDomNodeList::QDomNodeList()
-    self._noteCreation(QDomNodeList, lambda: Rituals.call(
-        'ritual_ZN12QDomNodeListC1Ev',
-    ))
+    self._noteCreation(QDomNodeList, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNodeListC1Ev'))
 
   @overload(THIS)
   def __init__(self, nodeList: QDomNodeList) -> None:
@@ -798,9 +791,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDomNodeList::QDomNodeList(const QDomNodeList &nodeList)
-    self._noteCreation(QDomNodeList, lambda: Rituals.call(
-        'ritual_ZN12QDomNodeListC1ERKS_', self._valueOf(nodeList),
-    ))
+    self._noteCreation(QDomNodeList, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNodeListC1ERKS_', self._valueOf(nodeList)))
 
   @overload(QDomNodeListPrivate)
   @overload(NoneType)
@@ -820,10 +812,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDomNodeList::QDomNodeList(QDomNodeListPrivate *a0)
-    self._noteCreation(QDomNodeList, lambda: Rituals.call(
-        'ritual_ZN12QDomNodeListC1EP19QDomNodeListPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomNodeList, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNodeListC1EP19QDomNodeListPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

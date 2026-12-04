@@ -135,10 +135,9 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
       The text Qt gave back.
     """
     #  QString QQuickAnimationGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickAnimationGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,10 +226,9 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
       object.
     """
     #  QQuickAnimationGroup::QQuickAnimationGroup(QObject *parent)
-    self._noteCreation(QQuickAnimationGroup, lambda: Rituals.call(
-        'ritual_ZN20QQuickAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAnimationGroup, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickAnimationGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickAnimationGroupPrivate, QObject)
   @overload(QQuickAnimationGroupPrivate, NoneType)
@@ -260,11 +258,10 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
     """
     #  QQuickAnimationGroup::QQuickAnimationGroup(QQuickAnimationGroupPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QQuickAnimationGroup, lambda: Rituals.call(
+    self._noteCreation(QQuickAnimationGroup, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN20QQuickAnimationGroupC1ER27QQuickAnimationGroupPrivateP7'
-        'QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

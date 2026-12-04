@@ -140,10 +140,10 @@ class PlainTextEditorDialog(QDialog):
     """
     #  QString qdesigner_internal::PlainTextEditorDialog::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal21PlainTextEditorDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,11 +380,11 @@ class PlainTextEditorDialog(QDialog):
     """
     #  qdesigner_internal::PlainTextEditorDialog::PlainTextEditorDialog(
     #      QDesignerFormEditorInterface *core, QWidget *parent)
-    self._noteCreation(PlainTextEditorDialog, lambda: Rituals.call(
+    self._noteCreation(PlainTextEditorDialog, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal21PlainTextEditorDialogC1EP28QDesigne'
-        'rFormEditorInterfaceP7QWidget',
-        self._addressOf(core), self._addressOf(parent),
-    ))
+        'rFormEditorInterfaceP7QWidget', self._addressOf(core),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

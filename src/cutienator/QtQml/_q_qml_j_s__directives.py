@@ -161,9 +161,8 @@ class Directives(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-directives.html#Directives
     """
     #  QQmlJS::Directives::Directives()
-    self._noteCreation(Directives, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS10DirectivesC1Ev',
-    ))
+    self._noteCreation(Directives, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS10DirectivesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Directives) -> None:
@@ -181,9 +180,9 @@ class Directives(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJS::Directives::Directives(const QQmlJS::Directives &other)
-    self._noteCreation(Directives, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS10DirectivesC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Directives, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS10DirectivesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

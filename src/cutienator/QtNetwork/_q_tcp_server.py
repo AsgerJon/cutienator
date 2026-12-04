@@ -131,10 +131,9 @@ class QTcpServer(QObject):
       The text Qt gave back.
     """
     #  QString QTcpServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTcpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QTcpServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,10 +449,9 @@ class QTcpServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTcpServer::QTcpServer(QObject *parent)
-    self._noteCreation(QTcpServer, lambda: Rituals.call(
-        'ritual_ZN10QTcpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QTcpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractSocket.SocketType, QTcpServerPrivate)
   @overload(QAbstractSocket.SocketType, QTcpServerPrivate, QObject)
@@ -488,12 +486,11 @@ class QTcpServer(QObject):
     """
     #  QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
     #      QTcpServerPrivate &dd, QObject *parent)
-    self._noteCreation(QTcpServer, lambda: Rituals.call(
+    self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN10QTcpServerC1EN15QAbstractSocket10SocketTypeER17QTcpServ'
-        'erPrivateP7QObject',
-        socketType.value, self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
-    ))
+        'erPrivateP7QObject', socketType.value, self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

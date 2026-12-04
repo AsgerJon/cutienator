@@ -195,9 +195,9 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QCtfTracePointProvider::QCtfTracePointProvider(const QString
     #      &provider)
-    self._noteCreation(QCtfTracePointProvider, lambda: Rituals.call(
-        'ritual_ZN22QCtfTracePointProviderC1ERK7QString', provider,
-    ))
+    self._noteCreation(QCtfTracePointProvider, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QCtfTracePointProviderC1ERK7QString',
+        provider))
 
   @overload(THIS)
   def __init__(self, other: QCtfTracePointProvider) -> None:
@@ -218,9 +218,9 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QCtfTracePointProvider::QCtfTracePointProvider(const
     #      QCtfTracePointProvider &other)
-    self._noteCreation(QCtfTracePointProvider, lambda: Rituals.call(
-        'ritual_ZN22QCtfTracePointProviderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCtfTracePointProvider, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QCtfTracePointProviderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

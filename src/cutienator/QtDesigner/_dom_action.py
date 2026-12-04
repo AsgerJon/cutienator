@@ -458,9 +458,8 @@ class DomAction(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domaction.html#DomAction
     """
     #  DomAction::DomAction()
-    self._noteCreation(DomAction, lambda: Rituals.call(
-        'ritual_ZN9DomActionC1Ev',
-    ))
+    self._noteCreation(DomAction, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomActionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

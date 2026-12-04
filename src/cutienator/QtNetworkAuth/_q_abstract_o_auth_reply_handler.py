@@ -127,10 +127,9 @@ class QAbstractOAuthReplyHandler(QObject):
     """
     #  QString QAbstractOAuthReplyHandler::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QAbstractOAuthReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN26QAbstractOAuthReplyHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,10 +266,9 @@ class QAbstractOAuthReplyHandler(QObject):
     """
     #  QAbstractOAuthReplyHandler::QAbstractOAuthReplyHandler(QObject
     #      *parent)
-    self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.call(
-        'ritual_ZN26QAbstractOAuthReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN26QAbstractOAuthReplyHandlerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -301,11 +299,11 @@ class QAbstractOAuthReplyHandler(QObject):
     """
     #  QAbstractOAuthReplyHandler::QAbstractOAuthReplyHandler(QObjectPrivate
     #      &d, QObject *parent)
-    self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.call(
+    self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN26QAbstractOAuthReplyHandlerC1ER14QObjectPrivateP7QObject',
-        self._addressOf(d, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(d, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

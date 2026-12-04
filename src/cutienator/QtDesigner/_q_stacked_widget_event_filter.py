@@ -134,10 +134,9 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     """
     #  QString QStackedWidgetEventFilter::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QStackedWidgetEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QStackedWidgetEventFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QStackedWidget)
@@ -158,10 +157,10 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
       object.
     """
     #  void QStackedWidgetEventFilter::install(QStackedWidget *stackedWidget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter7installEP14QStackedWidget',
-        CuteMixin._addressOf(stackedWidget),
-    )
+        CuteMixin._addressOf(stackedWidget))
 
   @staticmethod
   @overload(QStackedWidget)
@@ -194,11 +193,10 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     #  QStackedWidgetEventFilter
     #      *QStackedWidgetEventFilter::eventFilterOf(const QStackedWidget
     #      *stackedWidget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter13eventFilterOfEPK14QStackedWi'
-        'dget',
-        CuteMixin._addressOf(stackedWidget),
-    )
+        'dget', CuteMixin._addressOf(stackedWidget))
     return QStackedWidgetEventFilter._cuteAt(address)
 
   @staticmethod
@@ -238,11 +236,11 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     """
     #  QMenu *QStackedWidgetEventFilter::addStackedWidgetContextMenuActions(
     #      const QStackedWidget *stackedWidget, QMenu *popup)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter34addStackedWidgetContextMenuA'
         'ctionsEPK14QStackedWidgetP5QMenu',
-        CuteMixin._addressOf(stackedWidget), CuteMixin._addressOf(popup),
-    )
+        CuteMixin._addressOf(stackedWidget), CuteMixin._addressOf(popup))
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -559,10 +557,10 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     """
     #  QStackedWidgetEventFilter::QStackedWidgetEventFilter(QStackedWidget
     #      *parent)
-    self._noteCreation(QStackedWidgetEventFilter, lambda: Rituals.call(
+    self._noteCreation(QStackedWidgetEventFilter, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilterC1EP14QStackedWidget',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

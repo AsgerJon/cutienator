@@ -79,9 +79,9 @@ class String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QV4::CompiledData::String::calculateSize(const QString &str)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData6String13calculateSizeERK7QString', str,
-    )
+    return Rituals.callFrom(
+        'QtQml',
+        'ritual_ZN3QV412CompiledData6String13calculateSizeERK7QString', str)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,9 +146,8 @@ class String(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-string.html#String
     """
     #  QV4::CompiledData::String::String()
-    self._noteCreation(String, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData6StringC1Ev',
-    ))
+    self._noteCreation(String, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData6StringC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: String) -> None:
@@ -168,9 +167,9 @@ class String(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::String::String(const QV4::CompiledData::String
     #      &other)
-    self._noteCreation(String, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData6StringC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(String, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData6StringC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -253,9 +253,9 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qt3dextras-qtextureatlasdata-update.html#Update
       """
       #  Qt3DExtras::QTextureAtlasData::Update::Update()
-      self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.call(
-          'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1Ev',
-      ))
+      self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.callFrom(
+          'Qt3DExtras',
+          'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextureAtlasData.Update) -> None:
@@ -277,10 +277,10 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DExtras::QTextureAtlasData::Update::Update(const
       #      Qt3DExtras::QTextureAtlasData::Update &other)
-      self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.call(
+      self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.callFrom(
+          'Qt3DExtras',
           'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,10 +473,10 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DExtras::QTextureAtlasData::QTextureAtlasData(int w, int h,
     #      QImage::Format fmt)
-    self._noteCreation(QTextureAtlasData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras17QTextureAtlasDataC1EiiN6QImage6FormatE',
-        w, h, fmt.value,
-    ))
+    self._noteCreation(QTextureAtlasData, lambda: Rituals.callFrom(
+        'Qt3DExtras',
+        'ritual_ZN10Qt3DExtras17QTextureAtlasDataC1EiiN6QImage6FormatE', w,
+        h, fmt.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

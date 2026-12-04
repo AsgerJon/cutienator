@@ -148,11 +148,10 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderTextureFormat::Format
     #      QSSGRhiEffectSystem::overriddenOutputFormat(const QSSGRenderEffect
     #      *inEffect)
-    return QSSGRenderTextureFormat.Format(Rituals.call(
+    return QSSGRenderTextureFormat.Format(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiEffectSystem22overriddenOutputFormatEPK16QSSGRen'
-        'derEffect',
-        CuteMixin._addressOf(inEffect),
-    ))
+        'derEffect', CuteMixin._addressOf(inEffect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,9 +495,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiEffectSystem::QSSGRhiEffectSystem(const QSSGRhiEffectSystem
     #      &other)
-    self._noteCreation(QSSGRhiEffectSystem, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiEffectSystemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiEffectSystem, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiEffectSystemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

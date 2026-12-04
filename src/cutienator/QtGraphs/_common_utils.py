@@ -132,9 +132,8 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/commonutils.html#CommonUtils
     """
     #  CommonUtils::CommonUtils()
-    self._noteCreation(CommonUtils, lambda: Rituals.call(
-        'ritual_ZN11CommonUtilsC1Ev',
-    ))
+    self._noteCreation(CommonUtils, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11CommonUtilsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CommonUtils) -> None:
@@ -152,9 +151,8 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CommonUtils::CommonUtils(const CommonUtils &other)
-    self._noteCreation(CommonUtils, lambda: Rituals.call(
-        'ritual_ZN11CommonUtilsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CommonUtils, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11CommonUtilsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

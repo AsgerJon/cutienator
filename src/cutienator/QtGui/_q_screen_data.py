@@ -303,9 +303,8 @@ class QScreenData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscreendata.html#QScreenData
     """
     #  QScreenData::QScreenData()
-    self._noteCreation(QScreenData, lambda: Rituals.call(
-        'ritual_ZN11QScreenDataC1Ev',
-    ))
+    self._noteCreation(QScreenData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScreenDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScreenData) -> None:
@@ -323,9 +322,9 @@ class QScreenData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScreenData::QScreenData(const QScreenData &other)
-    self._noteCreation(QScreenData, lambda: Rituals.call(
-        'ritual_ZN11QScreenDataC1ERKS_', self._valueOf(other, 'QScreenData'),
-    ))
+    self._noteCreation(QScreenData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScreenDataC1ERKS_',
+        self._valueOf(other, 'QScreenData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

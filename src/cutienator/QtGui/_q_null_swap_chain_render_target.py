@@ -237,11 +237,10 @@ class QNullSwapChainRenderTarget(QRhiSwapChainRenderTarget):
     """
     #  QNullSwapChainRenderTarget::QNullSwapChainRenderTarget(
     #      QRhiImplementation *rhi, QRhiSwapChain *swapchain)
-    self._noteCreation(QNullSwapChainRenderTarget, lambda: Rituals.call(
+    self._noteCreation(QNullSwapChainRenderTarget, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QNullSwapChainRenderTargetC1EP18QRhiImplementationP13QR'
-        'hiSwapChain',
-        self._addressOf(rhi), self._addressOf(swapchain),
-    ))
+        'hiSwapChain', self._addressOf(rhi), self._addressOf(swapchain)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

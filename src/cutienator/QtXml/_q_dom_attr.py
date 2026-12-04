@@ -233,9 +233,8 @@ class QDomAttr(QDomNode):
     Qt's own words: https://doc.qt.io/qt-6/qdomattr.html#QDomAttr
     """
     #  QDomAttr::QDomAttr()
-    self._noteCreation(QDomAttr, lambda: Rituals.call(
-        'ritual_ZN8QDomAttrC1Ev',
-    ))
+    self._noteCreation(QDomAttr, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomAttrC1Ev'))
 
   @overload(THIS)
   def __init__(self, attr: QDomAttr) -> None:
@@ -253,9 +252,8 @@ class QDomAttr(QDomNode):
       own.
     """
     #  QDomAttr::QDomAttr(const QDomAttr &attr)
-    self._noteCreation(QDomAttr, lambda: Rituals.call(
-        'ritual_ZN8QDomAttrC1ERKS_', self._valueOf(attr),
-    ))
+    self._noteCreation(QDomAttr, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomAttrC1ERKS_', self._valueOf(attr)))
 
   @overload(QDomAttrPrivate)
   @overload(NoneType)
@@ -274,9 +272,9 @@ class QDomAttr(QDomNode):
       object.
     """
     #  QDomAttr::QDomAttr(QDomAttrPrivate *a0)
-    self._noteCreation(QDomAttr, lambda: Rituals.call(
-        'ritual_ZN8QDomAttrC1EP15QDomAttrPrivate', self._addressOf(a0),
-    ))
+    self._noteCreation(QDomAttr, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomAttrC1EP15QDomAttrPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

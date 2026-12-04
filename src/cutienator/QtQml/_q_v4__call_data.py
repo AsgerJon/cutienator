@@ -103,7 +103,7 @@ class CallData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-calldata.html#HeaderSize
     """
     #  int QV4::CallData::HeaderSize()
-    return Rituals.call('ritual_ZN3QV48CallData10HeaderSizeEv')
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV48CallData10HeaderSizeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,9 +367,8 @@ class CallData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-calldata.html#CallData
     """
     #  QV4::CallData::CallData()
-    self._noteCreation(CallData, lambda: Rituals.call(
-        'ritual_ZN3QV48CallDataC1Ev',
-    ))
+    self._noteCreation(CallData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48CallDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CallData) -> None:
@@ -387,9 +386,8 @@ class CallData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::CallData::CallData(const QV4::CallData &other)
-    self._noteCreation(CallData, lambda: Rituals.call(
-        'ritual_ZN3QV48CallDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(CallData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48CallDataC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

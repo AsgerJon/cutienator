@@ -155,10 +155,10 @@ class QWebEngineNavigationRequest(QObject):
     """
     #  QString QWebEngineNavigationRequest::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN27QWebEngineNavigationRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,12 +406,12 @@ class QWebEngineNavigationRequest(QObject):
     #  QWebEngineNavigationRequest::QWebEngineNavigationRequest(const QUrl
     #      &url, NavigationType navigationType, bool mainFrame, bool
     #      formData, bool userInitiated, QObject *parent)
-    self._noteCreation(QWebEngineNavigationRequest, lambda: Rituals.call(
+    self._noteCreation(QWebEngineNavigationRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN27QWebEngineNavigationRequestC1ERK4QUrlNS_14NavigationTyp'
-        'eEbbbP7QObject',
-        self._valueOf(url), navigationType.value, mainFrame, formData,
-        userInitiated, self._addressOf(parent, 'QObject'),
-    ))
+        'eEbbbP7QObject', self._valueOf(url), navigationType.value,
+        mainFrame, formData, userInitiated,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

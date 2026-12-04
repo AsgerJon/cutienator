@@ -198,10 +198,9 @@ class QWaylandOutput(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandOutput::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWaylandOutput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandOutput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -228,9 +227,9 @@ class QWaylandOutput(QWaylandObject):
       no object.
     """
     #  QWaylandOutput *QWaylandOutput::fromResource(wl_resource *resource)
-    address = Rituals.call(
-        'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource', resource,
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource', resource)
     return QWaylandOutput._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -793,9 +792,8 @@ class QWaylandOutput(QWaylandObject):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#QWaylandOutput
     """
     #  QWaylandOutput::QWaylandOutput()
-    self._noteCreation(QWaylandOutput, lambda: Rituals.call(
-        'ritual_ZN14QWaylandOutputC1Ev',
-    ))
+    self._noteCreation(QWaylandOutput, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandOutputC1Ev'))
 
   @overload(QWaylandCompositor, QWindow)
   @overload(QWaylandCompositor, NoneType)
@@ -826,10 +824,10 @@ class QWaylandOutput(QWaylandObject):
     """
     #  QWaylandOutput::QWaylandOutput(QWaylandCompositor *compositor, QWindow
     #      *window)
-    self._noteCreation(QWaylandOutput, lambda: Rituals.call(
+    self._noteCreation(QWaylandOutput, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandOutputC1EP18QWaylandCompositorP7QWindow',
-        self._addressOf(compositor), self._addressOf(window),
-    ))
+        self._addressOf(compositor), self._addressOf(window)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

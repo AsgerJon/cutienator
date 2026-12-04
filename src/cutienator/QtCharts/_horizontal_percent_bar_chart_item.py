@@ -131,10 +131,9 @@ class HorizontalPercentBarChartItem(AbstractBarChartItem):
     """
     #  QString HorizontalPercentBarChartItem::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29HorizontalPercentBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN29HorizontalPercentBarChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,11 +233,12 @@ class HorizontalPercentBarChartItem(AbstractBarChartItem):
     """
     #  HorizontalPercentBarChartItem::HorizontalPercentBarChartItem(
     #      QAbstractBarSeries *series, QGraphicsItem *item)
-    self._noteCreation(HorizontalPercentBarChartItem, lambda: Rituals.call(
-        'ritual_ZN29HorizontalPercentBarChartItemC1EP18QAbstractBarSeriesP1'
-        '3QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+    self._noteCreation(
+        HorizontalPercentBarChartItem, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN29HorizontalPercentBarChartItemC1EP18QAbstractBarSerie'
+            'sP1' '3QGraphicsItem', self._addressOf(series),
+            self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

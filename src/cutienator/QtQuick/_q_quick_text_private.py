@@ -1002,9 +1002,9 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
       https://doc.qt.io/qt-6/qquicktextprivate-extradata.html#ExtraData
       """
       #  QQuickTextPrivate::ExtraData::ExtraData()
-      self._noteCreation(QQuickTextPrivate.ExtraData, lambda: Rituals.call(
-          'ritual_ZN17QQuickTextPrivate9ExtraDataC1Ev',
-      ))
+      self._noteCreation(
+          QQuickTextPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QQuickTextPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextPrivate.ExtraData) -> None:
@@ -1026,10 +1026,10 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextPrivate::ExtraData::ExtraData(const
       #      QQuickTextPrivate::ExtraData &other)
-      self._noteCreation(QQuickTextPrivate.ExtraData, lambda: Rituals.call(
-          'ritual_ZN17QQuickTextPrivate9ExtraDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickTextPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QQuickTextPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1298,9 +1298,9 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
       https://doc.qt.io/qt-6/qquicktextprivate-linkdesc.html#LinkDesc
       """
       #  QQuickTextPrivate::LinkDesc::LinkDesc()
-      self._noteCreation(QQuickTextPrivate.LinkDesc, lambda: Rituals.call(
-          'ritual_ZN17QQuickTextPrivate8LinkDescC1Ev',
-      ))
+      self._noteCreation(
+          QQuickTextPrivate.LinkDesc, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QQuickTextPrivate8LinkDescC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextPrivate.LinkDesc) -> None:
@@ -1321,10 +1321,10 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextPrivate::LinkDesc::LinkDesc(const
       #      QQuickTextPrivate::LinkDesc &other)
-      self._noteCreation(QQuickTextPrivate.LinkDesc, lambda: Rituals.call(
-          'ritual_ZN17QQuickTextPrivate8LinkDescC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickTextPrivate.LinkDesc, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN17QQuickTextPrivate8LinkDescC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1392,11 +1392,11 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     """
     #  QString QQuickTextPrivate::anchorAt(const QTextLayout *layout, const
     #      QPointF &mousePos)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN17QQuickTextPrivate8anchorAtEPK11QTextLayoutRK7QPointF',
-        CuteMixin._addressOf(layout), CuteMixin._valueOf(mousePos,
-        'QPointF'),
-    )
+        CuteMixin._addressOf(layout),
+        CuteMixin._valueOf(mousePos, 'QPointF'))
 
   @overload(QPointF)
   def anchorAt(self, pos: QPointF) -> str:
@@ -1449,10 +1449,9 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
       no object.
     """
     #  QQuickTextPrivate *QQuickTextPrivate::get(QQuickText *t)
-    address = Rituals.call(
-        'ritual_ZN17QQuickTextPrivate3getEP10QQuickText',
-        CuteMixin._addressOf(t),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickTextPrivate3getEP10QQuickText',
+        CuteMixin._addressOf(t))
     return QQuickTextPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2904,9 +2903,8 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     https://doc.qt.io/qt-6/qquicktextprivate.html#QQuickTextPrivate
     """
     #  QQuickTextPrivate::QQuickTextPrivate()
-    self._noteCreation(QQuickTextPrivate, lambda: Rituals.call(
-        'ritual_ZN17QQuickTextPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTextPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickTextPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

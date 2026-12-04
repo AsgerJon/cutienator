@@ -353,9 +353,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias()
       self._noteCreation(
-          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.call(
-              'ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1Ev',
-          ))
+          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlPropertyPrivate.ResolvedAlias) -> None:
@@ -378,10 +377,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       #  QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias(const
       #      QQmlPropertyPrivate::ResolvedAlias &other)
       self._noteCreation(
-          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.call(
+          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,9 +415,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlpropertyprivate.html#resolveUrlsOnAssignment
     """
     #  bool QQmlPropertyPrivate::resolveUrlsOnAssignment()
-    return Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate23resolveUrlsOnAssignmentEv',
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate23resolveUrlsOnAssignmentEv')
 
   @staticmethod
   @overload(QMetaType)
@@ -445,10 +443,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaObject QQmlPropertyPrivate::rawMetaObjectForType(QMetaType
     #      metaType)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate20rawMetaObjectForTypeE9QMetaType',
-        CuteMixin._valueOf(metaType),
-    )
+        CuteMixin._valueOf(metaType))
     from . import QQmlMetaObject
     return QQmlMetaObject._cuteOwning(address)
 
@@ -493,12 +491,12 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::writeEnumProperty(const QMetaProperty &prop,
     #      int idx, QObject *object, const QVariant &value, int flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate17writeEnumPropertyERK13QMetaPropert'
-        'yiP7QObjectRK8QVarianti',
-        CuteMixin._valueOf(prop), idx, CuteMixin._addressOf(object,
-        'QObject'), CuteMixin._valueOf(value), flags,
-    )
+        'yiP7QObjectRK8QVarianti', CuteMixin._valueOf(prop), idx,
+        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(value),
+        flags)
 
   @staticmethod
   @overload(int, QMetaType, QVariant)
@@ -543,12 +541,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #  ListCopyResult QQmlPropertyPrivate::convertToQQmlListProperty(
     #      QQmlListProperty<QObject> *listProperty, QMetaType actualListType,
     #      const QVariant &value)
-    return QQmlPropertyPrivate.ListCopyResult(Rituals.call(
+    return QQmlPropertyPrivate.ListCopyResult(Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate25convertToQQmlListPropertyEP16QQmlL'
-        'istPropertyI7QObjectE9QMetaTypeRK8QVariant',
-        listProperty, CuteMixin._valueOf(actualListType),
-        CuteMixin._valueOf(value),
-    ))
+        'istPropertyI7QObjectE9QMetaTypeRK8QVariant', listProperty,
+        CuteMixin._valueOf(actualListType), CuteMixin._valueOf(value)))
 
   @staticmethod
   @overload(QVariant, QMetaType)
@@ -582,11 +579,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlPropertyPrivate::convertToWriteTargetType(const QVariant
     #      &value, QMetaType targetMetaType)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate24convertToWriteTargetTypeERK8QVaria'
-        'nt9QMetaType',
-        CuteMixin._valueOf(value), CuteMixin._valueOf(targetMetaType),
-    )
+        'nt9QMetaType', CuteMixin._valueOf(value),
+        CuteMixin._valueOf(targetMetaType))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -623,12 +620,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::reset(QObject *a0, const QQmlPropertyData
     #      &a1, QQmlPropertyData::WriteFlags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate5resetEP7QObjectRK16QQmlPropertyData'
-        '6QFlagsINS2_9WriteFlagEE',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._valueOf(property), flags.value,
-    )
+        '6QFlagsINS2_9WriteFlagEE', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(property), flags.value)
 
   @staticmethod
   @overload(QObject, QQmlPropertyIndex)
@@ -664,12 +660,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  ResolvedAlias QQmlPropertyPrivate::findAliasTarget(QObject
     #      *baseObject, QQmlPropertyIndex baseIndex)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate15findAliasTargetEP7QObject17QQmlPro'
-        'pertyIndex',
-        CuteMixin._addressOf(baseObject, 'QObject'),
-        CuteMixin._valueOf(baseIndex),
-    )
+        'pertyIndex', CuteMixin._addressOf(baseObject, 'QObject'),
+        CuteMixin._valueOf(baseIndex))
     return QQmlPropertyPrivate.ResolvedAlias._cuteOwning(address)
 
   @staticmethod
@@ -715,13 +710,12 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #  void QQmlPropertyPrivate::findAliasTarget(QObject *a0,
     #      QQmlPropertyIndex a1, QObject **a2, QQmlPropertyIndex *a3)
     targetObject = CuteMixin._memoryOf(targetObject, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate15findAliasTargetEP7QObject17QQmlPro'
-        'pertyIndexPS1_PS2_',
-        CuteMixin._addressOf(object, 'QObject'),
+        'pertyIndexPS1_PS2_', CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._valueOf(bindingIndex), targetObject[0],
-        CuteMixin._addressOf(targetBindingIndex),
-    )
+        CuteMixin._addressOf(targetBindingIndex))
 
   @staticmethod
   @overload(QQmlAbstractBinding)
@@ -760,12 +754,12 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlPropertyPrivate::setBinding(QQmlAbstractBinding *binding,
     #      BindingFlags flags, QQmlPropertyData::WriteFlags writeFlags)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate10setBindingEP19QQmlAbstractBinding6'
         'QFlagsINS_11BindingFlagEES2_IN16QQmlPropertyData9WriteFlagEE',
         CuteMixin._addressOf(binding, 'QQmlAbstractBinding'), flags.value,
-        writeFlags.value,
-    )
+        writeFlags.value)
 
   @staticmethod
   @overload(QQmlProperty, QQmlAbstractBinding)
@@ -794,12 +788,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlPropertyPrivate::setBinding(const QQmlProperty &that,
     #      QQmlAbstractBinding *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate10setBindingERK12QQmlPropertyP19QQml'
-        'AbstractBinding',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(newBinding,
-        'QQmlAbstractBinding'),
-    )
+        'AbstractBinding', CuteMixin._valueOf(that),
+        CuteMixin._addressOf(newBinding, 'QQmlAbstractBinding'))
 
   @staticmethod
   @overload(QQmlProperty)
@@ -828,11 +821,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::removeBinding(const QQmlProperty &that,
     #      BindingFlags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate13removeBindingERK12QQmlProperty6QFl'
-        'agsINS_11BindingFlagEE',
-        CuteMixin._valueOf(that), flags.value,
-    )
+        'agsINS_11BindingFlagEE', CuteMixin._valueOf(that), flags.value)
 
   @staticmethod
   @overload(QObject, QQmlPropertyIndex)
@@ -868,12 +860,12 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::removeBinding(QObject *o, QQmlPropertyIndex
     #      index, BindingFlags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate13removeBindingEP7QObject17QQmlPrope'
         'rtyIndex6QFlagsINS_11BindingFlagEE',
         CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(index),
-        flags.value,
-    )
+        flags.value)
 
   @staticmethod
   @overload(QQmlAbstractBinding)
@@ -904,11 +896,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::removeBinding(QQmlAbstractBinding *b,
     #      QQmlPropertyPrivate::BindingFlags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate13removeBindingEP19QQmlAbstractBindi'
         'ng6QFlagsINS_11BindingFlagEE',
-        CuteMixin._addressOf(b, 'QQmlAbstractBinding'), flags.value,
-    )
+        CuteMixin._addressOf(b, 'QQmlAbstractBinding'), flags.value)
 
   @staticmethod
   @overload(QObject, QQmlPropertyIndex)
@@ -943,11 +935,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAbstractBinding *QQmlPropertyPrivate::binding(QObject *a0,
     #      QQmlPropertyIndex index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate7bindingEP7QObject17QQmlPropertyInde'
-        'x',
-        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(index),
-    )
+        'x', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(index))
     from . import QQmlAbstractBinding
     return QQmlAbstractBinding._cuteAt(address)
 
@@ -976,10 +968,9 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAbstractBinding *QQmlPropertyPrivate::binding(const QQmlProperty
     #      &that)
-    address = Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate7bindingERK12QQmlProperty',
-        CuteMixin._valueOf(that),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate7bindingERK12QQmlProperty',
+        CuteMixin._valueOf(that))
     from . import QQmlAbstractBinding
     return QQmlAbstractBinding._cuteAt(address)
 
@@ -1007,10 +998,9 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QQmlPropertyPrivate *QQmlPropertyPrivate::get(const QQmlProperty &p)
-    address = Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate3getERK12QQmlProperty',
-        CuteMixin._valueOf(p),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate3getERK12QQmlProperty',
+        CuteMixin._valueOf(p))
     return QQmlPropertyPrivate._cuteAt(address)
 
   @staticmethod
@@ -1041,10 +1031,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlBoundSignalExpression *QQmlPropertyPrivate::signalExpression(const
     #      QQmlProperty &that)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate16signalExpressionERK12QQmlProperty',
-        CuteMixin._valueOf(that),
-    )
+        CuteMixin._valueOf(that))
     from . import QQmlBoundSignalExpression
     return QQmlBoundSignalExpression._cuteAt(address)
 
@@ -1075,11 +1065,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlPropertyPrivate::setSignalExpression(const QQmlProperty
     #      &that, QQmlBoundSignalExpression *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate19setSignalExpressionERK12QQmlProper'
-        'tyP25QQmlBoundSignalExpression',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(expr),
-    )
+        'tyP25QQmlBoundSignalExpression', CuteMixin._valueOf(that),
+        CuteMixin._addressOf(expr))
 
   @staticmethod
   @overload(QQmlProperty, QQmlBoundSignalExpression)
@@ -1108,11 +1098,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlPropertyPrivate::takeSignalExpression(const QQmlProperty
     #      &that, QQmlBoundSignalExpression *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate20takeSignalExpressionERK12QQmlPrope'
-        'rtyP25QQmlBoundSignalExpression',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(expr),
-    )
+        'rtyP25QQmlBoundSignalExpression', CuteMixin._valueOf(that),
+        CuteMixin._addressOf(expr))
 
   @staticmethod
   @overload(QQmlProperty, QVariant, QQmlPropertyData.WriteFlags)
@@ -1143,11 +1133,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyPrivate::write(const QQmlProperty &that, const
     #      QVariant &a1, QQmlPropertyData::WriteFlags a2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate5writeERK12QQmlPropertyRK8QVariant6Q'
-        'FlagsIN16QQmlPropertyData9WriteFlagEE',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(value), flags.value,
-    )
+        'FlagsIN16QQmlPropertyData9WriteFlagEE', CuteMixin._valueOf(that),
+        CuteMixin._valueOf(value), flags.value)
 
   @staticmethod
   @overload(QQmlProperty)
@@ -1175,10 +1165,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyIndex QQmlPropertyPrivate::propertyIndex(const
     #      QQmlProperty &that)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate13propertyIndexERK12QQmlProperty',
-        CuteMixin._valueOf(that),
-    )
+        CuteMixin._valueOf(that))
     from . import QQmlPropertyIndex
     return QQmlPropertyIndex._cuteOwning(address)
 
@@ -1215,11 +1205,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethod QQmlPropertyPrivate::findSignalByName(const QMetaObject
     #      *mo, const QByteArray &a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate16findSignalByNameEPK11QMetaObjectRK'
-        '10QByteArray',
-        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(name),
-    )
+        '10QByteArray', CuteMixin._addressOf(mo, 'QMetaObject'),
+        CuteMixin._valueOf(name))
     from ..QtCore import QMetaMethod
     return QMetaMethod._cuteOwning(address)
 
@@ -1256,11 +1246,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaProperty QQmlPropertyPrivate::findPropertyByName(const
     #      QMetaObject *mo, const QByteArray &a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate18findPropertyByNameEPK11QMetaObject'
-        'RK10QByteArray',
-        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(name),
-    )
+        'RK10QByteArray', CuteMixin._addressOf(mo, 'QMetaObject'),
+        CuteMixin._valueOf(name))
     from ..QtCore import QMetaProperty
     return QMetaProperty._cuteOwning(address)
 
@@ -1317,12 +1307,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #      signal_index, const QObject *receiver, int method_index, int type,
     #      int *types)
     types = ctypes.c_int()
-    given = Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate7connectEPK7QObjectiS2_iiPi',
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate7connectEPK7QObjectiS2_iiPi',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
         CuteMixin._addressOf(receiver, 'QObject'), method_index, type,
-        ctypes.addressof(types),
-    )
+        ctypes.addressof(types))
     return given, types.value
 
   @staticmethod
@@ -1348,10 +1337,9 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlPropertyPrivate::flushSignal(const QObject *sender, int
     #      signal_index)
-    Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate11flushSignalEPK7QObjecti',
-        CuteMixin._addressOf(sender, 'QObject'), signal_index,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate11flushSignalEPK7QObjecti',
+        CuteMixin._addressOf(sender, 'QObject'), signal_index)
 
   @staticmethod
   @overload(QVariant)
@@ -1377,10 +1365,9 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QUrl> QQmlPropertyPrivate::urlSequence(const QVariant &value)
-    address = Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivate11urlSequenceERK8QVariant',
-        CuteMixin._valueOf(value),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivate11urlSequenceERK8QVariant',
+        CuteMixin._valueOf(value))
     from ..QtCore import QUrl
     return QList[QUrl]._cuteOwning(address)
 
@@ -1502,11 +1489,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyIndex QQmlPropertyPrivate::encodedIndex(const
     #      QQmlPropertyData &core, const QQmlPropertyData &valueTypeData)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN19QQmlPropertyPrivate12encodedIndexERK16QQmlPropertyDataS'
-        '2_',
-        CuteMixin._valueOf(core), CuteMixin._valueOf(valueTypeData),
-    )
+        '2_', CuteMixin._valueOf(core), CuteMixin._valueOf(valueTypeData))
     from . import QQmlPropertyIndex
     return QQmlPropertyIndex._cuteOwning(address)
 
@@ -1662,9 +1648,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlpropertyprivate.html#QQmlPropertyPrivate
     """
     #  QQmlPropertyPrivate::QQmlPropertyPrivate()
-    self._noteCreation(QQmlPropertyPrivate, lambda: Rituals.call(
-        'ritual_ZN19QQmlPropertyPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlPropertyPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlPropertyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

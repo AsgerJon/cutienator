@@ -363,9 +363,8 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsvgstylestate.html#QSvgStyleState
     """
     #  QSvgStyleState::QSvgStyleState()
-    self._noteCreation(QSvgStyleState, lambda: Rituals.call(
-        'ritual_ZN14QSvgStyleStateC1Ev',
-    ))
+    self._noteCreation(QSvgStyleState, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN14QSvgStyleStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgStyleState) -> None:
@@ -383,9 +382,8 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSvgStyleState::QSvgStyleState(const QSvgStyleState &other)
-    self._noteCreation(QSvgStyleState, lambda: Rituals.call(
-        'ritual_ZN14QSvgStyleStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgStyleState, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN14QSvgStyleStateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

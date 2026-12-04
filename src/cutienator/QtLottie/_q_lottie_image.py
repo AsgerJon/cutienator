@@ -321,9 +321,8 @@ class QLottieImage(QLottieBase):
       Python's own.
     """
     #  QLottieImage::QLottieImage(const QLottieImage &other)
-    self._noteCreation(QLottieImage, lambda: Rituals.call(
-        'ritual_ZN12QLottieImageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieImage, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieImageC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -343,9 +342,9 @@ class QLottieImage(QLottieBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieImage::QLottieImage(QLottieBase *parent)
-    self._noteCreation(QLottieImage, lambda: Rituals.call(
-        'ritual_ZN12QLottieImageC1EP11QLottieBase', self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieImage, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieImageC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -319,10 +319,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator==(const FormatRange &lhs, const FormatRange &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN11QTextLayout11FormatRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZeqRKN11QTextLayout11FormatRangeES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -350,10 +349,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator!=(const FormatRange &lhs, const FormatRange &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN11QTextLayout11FormatRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZneRKN11QTextLayout11FormatRangeES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -379,9 +377,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qtextlayout-formatrange.html#FormatRange
       """
       #  QTextLayout::FormatRange::FormatRange()
-      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.call(
-          'ritual_ZN11QTextLayout11FormatRangeC1Ev',
-      ))
+      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextLayout.FormatRange) -> None:
@@ -402,10 +399,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       """
       #  QTextLayout::FormatRange::FormatRange(const QTextLayout::FormatRange
       #      &other)
-      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.call(
-          'ritual_ZN11QTextLayout11FormatRangeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1155,9 +1151,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#QTextLayout
     """
     #  QTextLayout::QTextLayout()
-    self._noteCreation(QTextLayout, lambda: Rituals.call(
-        'ritual_ZN11QTextLayoutC1Ev',
-    ))
+    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLayoutC1Ev'))
 
   @overload(str)
   def __init__(self, text: str) -> None:
@@ -1174,9 +1169,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QTextLayout::QTextLayout(const QString &text)
-    self._noteCreation(QTextLayout, lambda: Rituals.call(
-        'ritual_ZN11QTextLayoutC1ERK7QString', text,
-    ))
+    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLayoutC1ERK7QString', text))
 
   @overload(str, QFont)
   @overload(str, QFont, QPaintDevice)
@@ -1209,11 +1203,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLayout::QTextLayout(const QString &text, const QFont &font, const
     #      QPaintDevice *paintdevice)
-    self._noteCreation(QTextLayout, lambda: Rituals.call(
-        'ritual_ZN11QTextLayoutC1ERK7QStringRK5QFontPK12QPaintDevice',
-        text, self._valueOf(font), self._addressOf(paintdevice,
-        'QPaintDevice'),
-    ))
+    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN11QTextLayoutC1ERK7QStringRK5QFontPK12QPaintDevice', text,
+        self._valueOf(font), self._addressOf(paintdevice, 'QPaintDevice')))
 
   @overload(QTextBlock)
   def __init__(self, b: QTextBlock) -> None:
@@ -1231,9 +1224,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTextLayout::QTextLayout(const QTextBlock &b)
-    self._noteCreation(QTextLayout, lambda: Rituals.call(
-        'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),
-    ))
+    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock',
+        self._valueOf(b)))
 
   @overload(QTextEngine)
   @overload(NoneType)
@@ -1252,9 +1245,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QTextLayout::QTextLayout(QTextEngine *e)
-    self._noteCreation(QTextLayout, lambda: Rituals.call(
-        'ritual_ZN11QTextLayoutC1EP11QTextEngine', self._addressOf(e),
-    ))
+    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTextLayoutC1EP11QTextEngine',
+        self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

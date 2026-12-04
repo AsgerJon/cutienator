@@ -71,7 +71,8 @@ class QMilankovicCalendar(QRomanCalendar):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QMilankovicCalendar::nameList()
-    address = Rituals.call('ritual_ZN19QMilankovicCalendar8nameListEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QMilankovicCalendar8nameListEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,9 +236,8 @@ class QMilankovicCalendar(QRomanCalendar):
     https://doc.qt.io/qt-6/qmilankoviccalendar.html#QMilankovicCalendar
     """
     #  QMilankovicCalendar::QMilankovicCalendar()
-    self._noteCreation(QMilankovicCalendar, lambda: Rituals.call(
-        'ritual_ZN19QMilankovicCalendarC1Ev',
-    ))
+    self._noteCreation(QMilankovicCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QMilankovicCalendarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

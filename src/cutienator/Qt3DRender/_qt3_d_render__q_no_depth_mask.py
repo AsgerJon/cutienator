@@ -117,10 +117,9 @@ class QNoDepthMask(Qt3DRender.QRenderState):
     """
     #  QString Qt3DRender::QNoDepthMask::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender12QNoDepthMask2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QNoDepthMask2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,10 +204,10 @@ class QNoDepthMask(Qt3DRender.QRenderState):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QNoDepthMask::QNoDepthMask(Qt3DCore::QNode *parent)
-    self._noteCreation(QNoDepthMask, lambda: Rituals.call(
+    self._noteCreation(QNoDepthMask, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender12QNoDepthMaskC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

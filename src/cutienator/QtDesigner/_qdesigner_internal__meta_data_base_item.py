@@ -633,10 +633,10 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
     """
     #  qdesigner_internal::MetaDataBaseItem::MetaDataBaseItem(QObject
     #      *object)
-    self._noteCreation(MetaDataBaseItem, lambda: Rituals.call(
+    self._noteCreation(MetaDataBaseItem, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16MetaDataBaseItemC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

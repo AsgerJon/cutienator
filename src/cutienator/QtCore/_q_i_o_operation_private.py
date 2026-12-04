@@ -113,10 +113,9 @@ class QIOOperationPrivate(QObjectPrivate):
       no object.
     """
     #  QIOOperationPrivate *QIOOperationPrivate::get(QIOOperation *op)
-    address = Rituals.call(
-        'ritual_ZN19QIOOperationPrivate3getEP12QIOOperation',
-        CuteMixin._addressOf(op),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QIOOperationPrivate3getEP12QIOOperation',
+        CuteMixin._addressOf(op))
     return QIOOperationPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,11 +314,10 @@ class QIOOperationPrivate(QObjectPrivate):
     """
     #  QIOOperationPrivate::QIOOperationPrivate(QtPrivate::
     #      QIOOperationDataStorage *storage)
-    self._noteCreation(QIOOperationPrivate, lambda: Rituals.call(
+    self._noteCreation(QIOOperationPrivate, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QIOOperationPrivateC1EPN9QtPrivate23QIOOperationDataSto'
-        'rageE',
-        self._addressOf(storage),
-    ))
+        'rageE', self._addressOf(storage)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

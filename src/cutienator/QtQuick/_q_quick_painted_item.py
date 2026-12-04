@@ -174,10 +174,9 @@ class QQuickPaintedItem(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickPaintedItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickPaintedItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPaintedItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,10 +689,9 @@ class QQuickPaintedItem(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPaintedItem::QQuickPaintedItem(QQuickItem *parent)
-    self._noteCreation(QQuickPaintedItem, lambda: Rituals.call(
-        'ritual_ZN17QQuickPaintedItemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickPaintedItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPaintedItemC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickPaintedItemPrivate)
   @overload(QQuickPaintedItemPrivate, QQuickItem)
@@ -724,11 +722,10 @@ class QQuickPaintedItem(QQuickItem):
     """
     #  QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickPaintedItem, lambda: Rituals.call(
+    self._noteCreation(QQuickPaintedItem, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN17QQuickPaintedItemC1ER24QQuickPaintedItemPrivateP10QQuic'
-        'kItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'kItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

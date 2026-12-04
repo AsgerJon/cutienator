@@ -173,10 +173,9 @@ class ConstData(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBinaryJsonPrivate::ConstData::ConstData(const char *raw, uint a)
-    self._noteCreation(ConstData, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate9ConstDataC1EPKcj',
-        self._bytesOf(raw), a,
-    ))
+    self._noteCreation(ConstData, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate9ConstDataC1EPKcj',
+        self._bytesOf(raw), a))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

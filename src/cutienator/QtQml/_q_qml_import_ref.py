@@ -204,9 +204,8 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlimportref.html#QQmlImportRef
     """
     #  QQmlImportRef::QQmlImportRef()
-    self._noteCreation(QQmlImportRef, lambda: Rituals.call(
-        'ritual_ZN13QQmlImportRefC1Ev',
-    ))
+    self._noteCreation(QQmlImportRef, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlImportRefC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlImportRef) -> None:
@@ -224,9 +223,8 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlImportRef::QQmlImportRef(const QQmlImportRef &other)
-    self._noteCreation(QQmlImportRef, lambda: Rituals.call(
-        'ritual_ZN13QQmlImportRefC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlImportRef, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlImportRefC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

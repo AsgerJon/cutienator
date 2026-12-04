@@ -175,9 +175,8 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgskyiblfacetargets.html#QSSGSkyIblFaceTargets
     """
     #  QSSGSkyIblFaceTargets::QSSGSkyIblFaceTargets()
-    self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.call(
-        'ritual_ZN21QSSGSkyIblFaceTargetsC1Ev',
-    ))
+    self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGSkyIblFaceTargetsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGSkyIblFaceTargets) -> None:
@@ -198,9 +197,9 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSkyIblFaceTargets::QSSGSkyIblFaceTargets(const
     #      QSSGSkyIblFaceTargets &other)
-    self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.call(
-        'ritual_ZN21QSSGSkyIblFaceTargetsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGSkyIblFaceTargetsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

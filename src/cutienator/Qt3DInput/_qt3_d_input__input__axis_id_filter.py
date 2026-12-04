@@ -198,9 +198,8 @@ class AxisIdFilter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-input-axisidfilter.html#AxisIdFilter
     """
     #  Qt3DInput::Input::AxisIdFilter::AxisIdFilter()
-    self._noteCreation(AxisIdFilter, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1Ev',
-    ))
+    self._noteCreation(AxisIdFilter, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AxisIdFilter) -> None:
@@ -222,10 +221,9 @@ class AxisIdFilter(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::AxisIdFilter::AxisIdFilter(const
     #      Qt3DInput::Input::AxisIdFilter &other)
-    self._noteCreation(AxisIdFilter, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(AxisIdFilter, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

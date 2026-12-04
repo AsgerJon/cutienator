@@ -173,11 +173,10 @@ class AddActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::AddActionCommand::AddActionCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(AddActionCommand, lambda: Rituals.call(
+    self._noteCreation(AddActionCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16AddActionCommandC1EP28QDesignerForm'
-        'WindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'WindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

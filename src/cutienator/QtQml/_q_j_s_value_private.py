@@ -135,9 +135,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Kind(number)' gives.
     """
     #  Kind QJSValuePrivate::tag(quint64 raw)
-    return QJSValuePrivate.Kind(Rituals.call(
-        'ritual_ZN15QJSValuePrivate3tagEy', raw,
-    ))
+    return QJSValuePrivate.Kind(Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate3tagEy', raw))
 
   @staticmethod
   @overload(int)
@@ -161,7 +160,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       back no address.
     """
     #  void *QJSValuePrivate::pointer(quint64 raw)
-    return Rituals.call('ritual_ZN15QJSValuePrivate7pointerEy', raw)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate7pointerEy', raw)
 
   @staticmethod
   @overload(object, Kind)
@@ -187,10 +187,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 QJSValuePrivate::encodePointer(void *pointer, Kind tag)
     pointer = CuteMixin._memoryOf(pointer, None, True)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate13encodePointerEPvNS_4KindE',
-        pointer[0], tag.value,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate13encodePointerEPvNS_4KindE',
+        pointer[0], tag.value)
 
   @staticmethod
   def encodeUndefined() -> int:
@@ -201,7 +200,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjsvalueprivate.html#encodeUndefined
     """
     #  quint64 QJSValuePrivate::encodeUndefined()
-    return Rituals.call('ritual_ZN15QJSValuePrivate15encodeUndefinedEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate15encodeUndefinedEv')
 
   @staticmethod
   def encodeNull() -> int:
@@ -211,7 +211,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qjsvalueprivate.html#encodeNull
     """
     #  quint64 QJSValuePrivate::encodeNull()
-    return Rituals.call('ritual_ZN15QJSValuePrivate10encodeNullEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate10encodeNullEv')
 
   @staticmethod
   @overload(int)
@@ -228,7 +229,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QJSValuePrivate::intValue(quint64 v)
-    return Rituals.call('ritual_ZN15QJSValuePrivate8intValueEy', v)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate8intValueEy', v)
 
   @staticmethod
   @overload(int)
@@ -245,7 +247,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QJSValuePrivate::encode(int intValue)
-    return Rituals.call('ritual_ZN15QJSValuePrivate6encodeEi', intValue)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeEi', intValue)
 
   @staticmethod
   @overload(bool)
@@ -262,7 +265,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QJSValuePrivate::encode(bool boolValue)
-    return Rituals.call('ritual_ZN15QJSValuePrivate6encodeEb', boolValue)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeEb', boolValue)
 
   @staticmethod
   @overload(float)
@@ -279,7 +283,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QJSValuePrivate::encode(double doubleValue)
-    return Rituals.call('ritual_ZN15QJSValuePrivate6encodeEd', doubleValue)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeEd', doubleValue)
 
   @staticmethod
   @overload(WAIT['QV4.Value'])
@@ -297,10 +302,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  quint64 QJSValuePrivate::encode(const QV4::Value &qv4Value)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate6encodeERKN3QV45ValueE',
-        CuteMixin._valueOf(qv4Value),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeERKN3QV45ValueE',
+        CuteMixin._valueOf(qv4Value))
 
   @staticmethod
   @overload(str)
@@ -317,9 +321,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  quint64 QJSValuePrivate::encode(QString stringValue)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate6encodeE7QString', stringValue,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeE7QString', stringValue)
 
   @staticmethod
   @overload(QLatin1String)
@@ -337,10 +340,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  quint64 QJSValuePrivate::encode(QLatin1String stringValue)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate6encodeE13QLatin1String',
-        CuteMixin._valueOf(stringValue),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6encodeE13QLatin1String',
+        CuteMixin._valueOf(stringValue))
 
   @staticmethod
   @overload(int)
@@ -357,7 +359,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QJSValuePrivate::boolValue(quint64 v)
-    return Rituals.call('ritual_ZN15QJSValuePrivate9boolValueEy', v)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate9boolValueEy', v)
 
   @staticmethod
   @overload(int)
@@ -381,7 +384,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QV4::Value *QJSValuePrivate::qv4ValuePtr(quint64 v)
-    address = Rituals.call('ritual_ZN15QJSValuePrivate11qv4ValuePtrEy', v)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate11qv4ValuePtrEy', v)
     return QV4.Value._cuteAt(address)
 
   @staticmethod
@@ -406,7 +410,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QString *QJSValuePrivate::qStringPtr(quint64 v)
-    address = Rituals.call('ritual_ZN15QJSValuePrivate10qStringPtrEy', v)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate10qStringPtrEy', v)
     from ..QtCore import QString
     return QString._cuteAt(address)
 
@@ -433,9 +438,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QJSValuePrivate::fromReturnedValue(QV4::ReturnedValue d)
-    address = Rituals.call(
-        'ritual_ZN15QJSValuePrivate17fromReturnedValueEy', d,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate17fromReturnedValueEy', d)
     from . import QJSValue
     return QJSValue._cuteOwning(address)
 
@@ -465,10 +469,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QV4::Value *QJSValuePrivate::takeManagedValue(QJSValue *jsval)
-    address = Rituals.call(
-        'ritual_ZN15QJSValuePrivate16takeManagedValueEP8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate16takeManagedValueEP8QJSValue',
+        CuteMixin._addressOf(jsval))
     return QV4.Value._cuteAt(address)
 
   @staticmethod
@@ -491,10 +494,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ReturnedValue QJSValuePrivate::asPrimitiveType(const QJSValue
     #      *jsval)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate15asPrimitiveTypeEPK8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate15asPrimitiveTypeEPK8QJSValue',
+        CuteMixin._addressOf(jsval))
 
   @staticmethod
   @overload(QJSValue)
@@ -521,10 +523,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QString *QJSValuePrivate::asQString(const QJSValue *jsval)
-    address = Rituals.call(
-        'ritual_ZN15QJSValuePrivate9asQStringEPK8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate9asQStringEPK8QJSValue',
+        CuteMixin._addressOf(jsval))
     from ..QtCore import QString
     return QString._cuteAt(address)
 
@@ -548,10 +549,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ReturnedValue QJSValuePrivate::asReturnedValue(const QJSValue
     #      *jsval)
-    return Rituals.call(
-        'ritual_ZN15QJSValuePrivate15asReturnedValueEPK8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate15asReturnedValueEPK8QJSValue',
+        CuteMixin._addressOf(jsval))
 
   @staticmethod
   @overload(QJSValue, str)
@@ -573,10 +573,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QJSValuePrivate::setString(QJSValue *jsval, QString s)
-    Rituals.call(
-        'ritual_ZN15QJSValuePrivate9setStringEP8QJSValue7QString',
-        CuteMixin._addressOf(jsval), s,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate9setStringEP8QJSValue7QString',
+        CuteMixin._addressOf(jsval), s)
 
   @staticmethod
   @overload(QJSValue, WAIT['QV4.Value'])
@@ -607,11 +606,10 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QJSValuePrivate::adoptPersistentValue(QJSValue *jsval, QV4::Value
     #      *v)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSValuePrivate20adoptPersistentValueEP8QJSValuePN3QV45'
-        'ValueE',
-        CuteMixin._addressOf(jsval), CuteMixin._addressOf(v),
-    )
+        'ValueE', CuteMixin._addressOf(jsval), CuteMixin._addressOf(v))
 
   @staticmethod
   @overload(QJSValue, WAIT['QV4.Value'])
@@ -635,10 +633,10 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QJSValuePrivate::setValue(QJSValue *jsval, const QV4::Value &v)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSValuePrivate8setValueEP8QJSValueRKN3QV45ValueE',
-        CuteMixin._addressOf(jsval), CuteMixin._valueOf(v),
-    )
+        CuteMixin._addressOf(jsval), CuteMixin._valueOf(v))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJSValue)
@@ -670,11 +668,11 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QJSValuePrivate::manageStringOnV4Heap(QV4::ExecutionEngine *e,
     #      QJSValue *jsval)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSValuePrivate20manageStringOnV4HeapEPN3QV415Execution'
-        'EngineEP8QJSValue',
-        CuteMixin._addressOf(e), CuteMixin._addressOf(jsval),
-    )
+        'EngineEP8QJSValue', CuteMixin._addressOf(e),
+        CuteMixin._addressOf(jsval))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJSValue)
@@ -705,11 +703,11 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     #  QV4::ReturnedValue
     #      QJSValuePrivate::convertToReturnedValue(QV4::ExecutionEngine *e,
     #      const QJSValue &jsval)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSValuePrivate22convertToReturnedValueEPN3QV415Executi'
-        'onEngineERK8QJSValue',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(jsval),
-    )
+        'onEngineERK8QJSValue', CuteMixin._addressOf(e),
+        CuteMixin._valueOf(jsval))
 
   @staticmethod
   @overload(QJSValue)
@@ -736,10 +734,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QV4::ExecutionEngine *QJSValuePrivate::engine(const QJSValue *jsval)
-    address = Rituals.call(
-        'ritual_ZN15QJSValuePrivate6engineEPK8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate6engineEPK8QJSValue',
+        CuteMixin._addressOf(jsval))
     return QV4.ExecutionEngine._cuteAt(address)
 
   @staticmethod
@@ -765,11 +762,10 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QJSValuePrivate::checkEngine(QV4::ExecutionEngine *e, const
     #      QJSValue &jsval)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSValuePrivate11checkEngineEPN3QV415ExecutionEngineERK'
-        '8QJSValue',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(jsval),
-    )
+        '8QJSValue', CuteMixin._addressOf(e), CuteMixin._valueOf(jsval))
 
   @staticmethod
   @overload(QJSValue)
@@ -788,10 +784,9 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QJSValuePrivate::free(QJSValue *jsval)
-    Rituals.call(
-        'ritual_ZN15QJSValuePrivate4freeEP8QJSValue',
-        CuteMixin._addressOf(jsval),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivate4freeEP8QJSValue',
+        CuteMixin._addressOf(jsval))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,9 +851,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjsvalueprivate.html#QJSValuePrivate
     """
     #  QJSValuePrivate::QJSValuePrivate()
-    self._noteCreation(QJSValuePrivate, lambda: Rituals.call(
-        'ritual_ZN15QJSValuePrivateC1Ev',
-    ))
+    self._noteCreation(QJSValuePrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QJSValuePrivate) -> None:
@@ -877,9 +871,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QJSValuePrivate::QJSValuePrivate(const QJSValuePrivate &other)
-    self._noteCreation(QJSValuePrivate, lambda: Rituals.call(
-        'ritual_ZN15QJSValuePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJSValuePrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSValuePrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

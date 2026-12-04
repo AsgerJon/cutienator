@@ -145,11 +145,10 @@ class QSettingsPrivate(QObjectPrivate):
     """
     #  void QSettingsPrivate::processChild(QStringView key, ChildSpec spec,
     #      QStringList &result)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QSettingsPrivate12processChildE11QStringViewNS_9ChildSp'
-        'ecER5QListI7QStringE',
-        key, spec.value, CuteMixin._valueOf(result),
-    )
+        'ecER5QListI7QStringE', key, spec.value, CuteMixin._valueOf(result))
     return result
 
   @staticmethod
@@ -178,11 +177,10 @@ class QSettingsPrivate(QObjectPrivate):
     """
     #  QStringList QSettingsPrivate::variantListToStringList(const
     #      QVariantList &l)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QSettingsPrivate23variantListToStringListERK5QListI8QVa'
-        'riantE',
-        CuteMixin._valueOf(l),
-    )
+        'riantE', CuteMixin._valueOf(l))
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -211,11 +209,10 @@ class QSettingsPrivate(QObjectPrivate):
     """
     #  QVariant QSettingsPrivate::stringListToVariantList(const QStringList
     #      &l)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QSettingsPrivate23stringListToVariantListERK5QListI7QSt'
-        'ringE',
-        CuteMixin._valueOf(l),
-    )
+        'ringE', CuteMixin._valueOf(l))
     from . import QVariant
     return QVariant._cuteOwning(address)
 
@@ -243,10 +240,9 @@ class QSettingsPrivate(QObjectPrivate):
       The text Qt gave back.
     """
     #  QString QSettingsPrivate::variantToString(const QVariant &v)
-    return Rituals.call(
-        'ritual_ZN16QSettingsPrivate15variantToStringERK8QVariant',
-        CuteMixin._valueOf(v),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QSettingsPrivate15variantToStringERK8QVariant',
+        CuteMixin._valueOf(v))
 
   @staticmethod
   @overload(str)
@@ -271,9 +267,9 @@ class QSettingsPrivate(QObjectPrivate):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QSettingsPrivate::stringToVariant(const QString &s)
-    address = Rituals.call(
-        'ritual_ZN16QSettingsPrivate15stringToVariantERK7QString', s,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QSettingsPrivate15stringToVariantERK7QString',
+        s)
     from . import QVariant
     return QVariant._cuteOwning(address)
 
@@ -307,11 +303,10 @@ class QSettingsPrivate(QObjectPrivate):
     #  bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key, QString
     #      &result)
     result = Rituals.holdText(result)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QSettingsPrivate15iniUnescapedKeyE14QByteArrayViewR7QSt'
-        'ring',
-        CuteMixin._valueOf(key), result,
-    )
+        'ring', CuteMixin._valueOf(key), result)
     return given, Rituals.releaseText(result)
 
   @staticmethod
@@ -340,9 +335,9 @@ class QSettingsPrivate(QObjectPrivate):
     """
     #  QStringList QSettingsPrivate::splitArgs(const QString &s, qsizetype
     #      idx)
-    address = Rituals.call(
-        'ritual_ZN16QSettingsPrivate9splitArgsERK7QStringx', s, idx,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QSettingsPrivate9splitArgsERK7QStringx', s,
+        idx)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

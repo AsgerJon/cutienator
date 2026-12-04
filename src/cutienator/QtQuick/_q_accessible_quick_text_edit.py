@@ -198,10 +198,9 @@ class QAccessibleQuickTextEdit(QAccessibleQuickItem, QAccessibleEditableTextInte
     """
     #  QAccessibleQuickTextEdit::QAccessibleQuickTextEdit(QQuickTextEdit
     #      *textEdit)
-    self._noteCreation(QAccessibleQuickTextEdit, lambda: Rituals.call(
-        'ritual_ZN24QAccessibleQuickTextEditC1EP14QQuickTextEdit',
-        self._addressOf(textEdit),
-    ))
+    self._noteCreation(QAccessibleQuickTextEdit, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QAccessibleQuickTextEditC1EP14QQuickTextEdit',
+        self._addressOf(textEdit)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

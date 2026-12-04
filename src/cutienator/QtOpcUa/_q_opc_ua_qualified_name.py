@@ -241,10 +241,9 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QOpcUaQualifiedName &qn)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QOpcUaQualifiedName',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtOpcUa', 'ritual_Zls6QDebugRK19QOpcUaQualifiedName',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -272,9 +271,8 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaqualifiedname.html#QOpcUaQualifiedName
     """
     #  QOpcUaQualifiedName::QOpcUaQualifiedName()
-    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaQualifiedNameC1Ev',
-    ))
+    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaQualifiedName) -> None:
@@ -295,9 +293,9 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaQualifiedName::QOpcUaQualifiedName(const QOpcUaQualifiedName
     #      &a0)
-    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaQualifiedNameC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1ERKS_',
+        self._valueOf(rhs)))
 
   @overload(int, str)
   def __init__(self, namespaceIndex: int, name: str) -> None:
@@ -320,9 +318,9 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaQualifiedName::QOpcUaQualifiedName(quint16 namespaceIndex, const
     #      QString &name)
-    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaQualifiedNameC1EtRK7QString', namespaceIndex, name,
-    ))
+    self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1EtRK7QString',
+        namespaceIndex, name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,10 +136,10 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
     """
     #  QString QQuickPlatformFileDialog::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFileDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,10 +437,10 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
       object.
     """
     #  QQuickPlatformFileDialog::QQuickPlatformFileDialog(QObject *parent)
-    self._noteCreation(QQuickPlatformFileDialog, lambda: Rituals.call(
+    self._noteCreation(QQuickPlatformFileDialog, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFileDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

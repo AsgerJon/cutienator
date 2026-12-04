@@ -130,9 +130,8 @@ class QAlphaTestForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qalphatestforeign.html#QAlphaTestForeign
     """
     #  QAlphaTestForeign::QAlphaTestForeign()
-    self._noteCreation(QAlphaTestForeign, lambda: Rituals.call(
-        'ritual_ZN17QAlphaTestForeignC1Ev',
-    ))
+    self._noteCreation(QAlphaTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QAlphaTestForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAlphaTestForeign) -> None:
@@ -152,9 +151,9 @@ class QAlphaTestForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QAlphaTestForeign::QAlphaTestForeign(const QAlphaTestForeign &other)
-    self._noteCreation(QAlphaTestForeign, lambda: Rituals.call(
-        'ritual_ZN17QAlphaTestForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAlphaTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QAlphaTestForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

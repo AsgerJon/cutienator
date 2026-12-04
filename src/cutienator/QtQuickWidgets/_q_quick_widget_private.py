@@ -139,10 +139,10 @@ class QQuickWidgetPrivate(QWidgetPrivate):
       no object.
     """
     #  QQuickWidgetPrivate *QQuickWidgetPrivate::get(QQuickWidget *view)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickWidgets',
         'ritual_ZN19QQuickWidgetPrivate3getEP12QQuickWidget',
-        CuteMixin._addressOf(view),
-    )
+        CuteMixin._addressOf(view))
     return QQuickWidgetPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

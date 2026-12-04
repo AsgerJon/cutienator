@@ -369,12 +369,11 @@ class UiArrayBinding(QQmlJS.AST.UiObjectMember):
     """
     #  QQmlJS::AST::UiArrayBinding::UiArrayBinding(UiQualifiedId
     #      *qualifiedId, UiArrayMemberList *members)
-    self._noteCreation(UiArrayBinding, lambda: Rituals.call(
+    self._noteCreation(UiArrayBinding, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14UiArrayBindingC1EPNS0_13UiQualifiedIdEPNS0_1'
-        '7UiArrayMemberListE',
-        self._addressOf(pool), self._addressOf(qualifiedId),
-        self._addressOf(members),
-    ))
+        '7UiArrayMemberListE', self._addressOf(pool),
+        self._addressOf(qualifiedId), self._addressOf(members)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

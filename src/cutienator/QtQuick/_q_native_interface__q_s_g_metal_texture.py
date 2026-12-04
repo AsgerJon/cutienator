@@ -181,9 +181,9 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qsgmetaltexture-typeinfo.html
       """
       #  QNativeInterface::QSGMetalTexture::TypeInfo::TypeInfo()
-      self._noteCreation(QSGMetalTexture.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface15QSGMetalTexture8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QSGMetalTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QNativeInterface15QSGMetalTexture8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGMetalTexture.TypeInfo) -> None:
@@ -206,10 +206,10 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QSGMetalTexture::TypeInfo::TypeInfo(const
       #      QNativeInterface::QSGMetalTexture::TypeInfo &other)
-      self._noteCreation(QSGMetalTexture.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QSGMetalTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QNativeInterface15QSGMetalTexture8TypeInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,12 +288,12 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
     #  QSGTexture *QNativeInterface::QSGMetalTexture::fromNative(id texture,
     #      QQuickWindow *window, const QSize &size,
     #      QQuickWindow::CreateTextureOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QNativeInterface15QSGMetalTexture10fromNativeEP11objc_o'
         'bjectP12QQuickWindowRK5QSize6QFlagsINS3_19CreateTextureOptionEE',
         texture, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
-        options.value,
-    )
+        options.value)
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
@@ -379,9 +379,8 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-qsgmetaltexture.html
     """
     #  QNativeInterface::QSGMetalTexture::QSGMetalTexture()
-    self._noteCreation(QSGMetalTexture, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface15QSGMetalTextureC1Ev',
-    ))
+    self._noteCreation(QSGMetalTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QNativeInterface15QSGMetalTextureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

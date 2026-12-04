@@ -153,9 +153,8 @@ class QNdefNfcSizeRecord(QNdefRecord):
     https://doc.qt.io/qt-6/qndefnfcsizerecord.html#QNdefNfcSizeRecord
     """
     #  QNdefNfcSizeRecord::QNdefNfcSizeRecord()
-    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.call(
-        'ritual_ZN18QNdefNfcSizeRecordC1Ev',
-    ))
+    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN18QNdefNfcSizeRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNdefNfcSizeRecord) -> None:
@@ -176,9 +175,9 @@ class QNdefNfcSizeRecord(QNdefRecord):
     """
     #  QNdefNfcSizeRecord::QNdefNfcSizeRecord(const QNdefNfcSizeRecord
     #      &other)
-    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.call(
-        'ritual_ZN18QNdefNfcSizeRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN18QNdefNfcSizeRecordC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QNdefRecord)
   def __init__(self, other: QNdefRecord) -> None:
@@ -198,10 +197,9 @@ class QNdefNfcSizeRecord(QNdefRecord):
       Python's own.
     """
     #  QNdefNfcSizeRecord::QNdefNfcSizeRecord(const QNdefRecord &other)
-    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.call(
-        'ritual_ZN18QNdefNfcSizeRecordC1ERK11QNdefRecord',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QNdefNfcSizeRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN18QNdefNfcSizeRecordC1ERK11QNdefRecord',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

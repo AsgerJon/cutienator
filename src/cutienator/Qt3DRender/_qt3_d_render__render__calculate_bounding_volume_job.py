@@ -327,9 +327,9 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob, Qt3DCore.BoundingVolumeJob
     """
     #  Qt3DRender::Render::CalculateBoundingVolumeJob::
     #      CalculateBoundingVolumeJob()
-    self._noteCreation(CalculateBoundingVolumeJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render26CalculateBoundingVolumeJobC1Ev',
-    ))
+    self._noteCreation(CalculateBoundingVolumeJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render26CalculateBoundingVolumeJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

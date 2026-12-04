@@ -309,11 +309,10 @@ class QAbstractPhysicalDeviceProxyPrivate(Qt3DInput.QAbstractPhysicalDevicePriva
     #  Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::
     #      QAbstractPhysicalDeviceProxyPrivate(const QString &deviceName)
     self._noteCreation(
-        QAbstractPhysicalDeviceProxyPrivate, lambda: Rituals.call(
+        QAbstractPhysicalDeviceProxyPrivate, lambda: Rituals.callFrom(
+            'Qt3DInput',
             'ritual_ZN9Qt3DInput35QAbstractPhysicalDeviceProxyPrivateC1ERK7'
-            'QString',
-            deviceName,
-        ))
+            'QString', deviceName))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

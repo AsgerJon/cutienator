@@ -116,10 +116,10 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlPluginImporter::truncateToDirectory(const QString
     #      &qmldirFilePath)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlPluginImporter19truncateToDirectoryERK7QString',
-        qmldirFilePath,
-    )
+        qmldirFilePath)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,12 +317,12 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     #  QQmlPluginImporter::QQmlPluginImporter(const QString &uri,
     #      QTypeRevision version, const QQmlTypeLoaderQmldirContent *qmldir,
     #      QQmlTypeLoader *typeLoader, QList<QQmlError> *errors)
-    self._noteCreation(QQmlPluginImporter, lambda: Rituals.call(
+    self._noteCreation(QQmlPluginImporter, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlPluginImporterC1ERK7QString13QTypeRevisionPK27QQmlT'
-        'ypeLoaderQmldirContentP14QQmlTypeLoaderP5QListI9QQmlErrorE',
-        uri, self._valueOf(version), self._addressOf(qmldir),
-        self._addressOf(typeLoader), errors,
-    ))
+        'ypeLoaderQmldirContentP14QQmlTypeLoaderP5QListI9QQmlErrorE', uri,
+        self._valueOf(version), self._addressOf(qmldir),
+        self._addressOf(typeLoader), errors))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

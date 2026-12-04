@@ -628,7 +628,8 @@ class Signal(Object):
       cuteClass, toPython = kind[1], kind[2]
 
       def readKind(args: int, i: int) -> Any:
-        address = Rituals.call('ritual_cute_slot_copy', args, i, typeId)
+        address = Rituals.callFrom(
+            'QtCore', 'ritual_cute_slot_copy', args, i, typeId)
         return toPython(cuteClass._cuteOwning(address))
 
       return readKind
@@ -639,7 +640,8 @@ class Signal(Object):
     if given is bool:
       return lambda args, i: ctypes.c_bool.from_address(at(args, i)).value
     if given is str and typeId == QSTRING:
-      return lambda args, i: Rituals.call('ritual_cute_slot_text', args, i)
+      return lambda args, i: Rituals.callFrom(
+          'QtCore', 'ritual_cute_slot_text', args, i)
     if given in (int, float) or issubclass(
         given, (CuteNum, CuteFlags, CuteNumber)):
       number = NUMBERS.get(typeId, None)
@@ -669,7 +671,8 @@ class Signal(Object):
       return readPointer
     if getattr(given, '__qt_class__', None) is not None:
       def readValue(args: int, i: int) -> Any:
-        address = Rituals.call('ritual_cute_slot_copy', args, i, typeId)
+        address = Rituals.callFrom(
+            'QtCore', 'ritual_cute_slot_copy', args, i, typeId)
         return given._cuteOwning(address)
 
       return readValue
@@ -759,15 +762,14 @@ class Signal(Object):
     link = [self._holdSlot(slot), readers, count, None]
     Signal.__signal_links__[key] = link
     call, drop = self._getCallFunctions()
-    address = Rituals.call(
-        'ritual_cute_connect_slot',
-        sender._addressAs('QObject'), method.methodIndex(),
-        context._addressAs('QObject'),
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_connect_slot', sender._addressAs('QObject'),
+        method.methodIndex(), context._addressAs('QObject'),
         ctypes.cast(call, ctypes.c_void_p).value,
-        ctypes.cast(drop, ctypes.c_void_p).value, key, type_.value,
-    )
+        ctypes.cast(drop, ctypes.c_void_p).value, key, type_.value)
     connection = QMetaObject.Connection._cuteOwning(address)
-    if not Rituals.call('ritual_cute_connection_made', address):
+    if not Rituals.callFrom(
+        'QtCore', 'ritual_cute_connection_made', address):
       Signal.__signal_links__.pop(key, None)
       infoSpec = """Qt refused to connect '%s' of %r to %r."""
       info = infoSpec % (self.getFieldName(), sender, slot)
@@ -876,11 +878,12 @@ class Signal(Object):
         value = self._makeArgument(arg, given, texts)
         held.append(value)
         argv[place] = self._addressOfArgument(value)
-      Rituals.call('ritual_cute_emit', sender._addressAs('QObject'),
-                   index, ctypes.addressof(argv))
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_emit', sender._addressAs('QObject'), index,
+          ctypes.addressof(argv))
     finally:
       for text in texts:
-        Rituals.call('ritual_cute_value_free', text, QSTRING)
+        Rituals.callFrom('QtCore', 'ritual_cute_value_free', text, QSTRING)
 
   @staticmethod
   def _addressOfArgument(value: Any) -> int:
@@ -916,7 +919,8 @@ class Signal(Object):
     if given is float:
       return ctypes.c_double(arg)
     if given is str:
-      text = Rituals.call('ritual_cute_text_new', arg.encode('utf-8'))
+      text = Rituals.callFrom(
+          'QtCore', 'ritual_cute_text_new', arg.encode('utf-8'))
       texts.append(text)
       return text
     if issubclass(given, (CuteNum, CuteFlags)):
@@ -994,7 +998,8 @@ class Signal(Object):
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
       address = cuteObject._addressAs('QObject')
-      if not Rituals.call('ritual_cute_set_class_meta', address, held[0]):
+      if not Rituals.callFrom(
+          'QtCore', 'ritual_cute_set_class_meta', address, held[0]):
         infoSpec = """The signals and slots of '%s' cannot be given to its
         C++ object: it is no Cute++ object."""
         info = infoSpec % type(cuteObject).__name__
@@ -1065,8 +1070,9 @@ class Signal(Object):
           ctypes.c_void_p)
       function = callType(cls._callClassSlot)
       type.__setattr__(cls, '__slot_call_function__', function)
-      Rituals.call('ritual_cute_set_slot_call',
-                   ctypes.cast(function, ctypes.c_void_p).value)
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_set_slot_call',
+          ctypes.cast(function, ctypes.c_void_p).value)
     return cls.__slot_call_function__
 
   @classmethod
@@ -1090,7 +1096,8 @@ class Signal(Object):
       name, form, giving, readers = entry
       if readers is None:
         from ..QtCore import QMetaObject
-        offset = Rituals.call('ritual_cute_method_offset', meta)
+        offset = Rituals.callFrom(
+            'QtCore', 'ritual_cute_method_offset', meta)
         method = QMetaObject._cuteAt(meta).method(offset + place)
         readers = [cls._makeReader(given, method.parameterType(index))
                    for index, given in enumerate(form)]
@@ -1136,11 +1143,12 @@ class Signal(Object):
     texts = []  # type: List[int]
     try:
       value = cls._makeArgument(given, giving, texts)
-      Rituals.call('ritual_cute_slot_give', args, returnId,
-                   cls._addressOfArgument(value))
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_slot_give', args, returnId,
+          cls._addressOfArgument(value))
     finally:
       for text in texts:
-        Rituals.call('ritual_cute_value_free', text, QSTRING)
+        Rituals.callFrom('QtCore', 'ritual_cute_value_free', text, QSTRING)
 
   @staticmethod
   def _isQObjectClass(objectClass: type) -> bool:
@@ -1221,13 +1229,11 @@ class Signal(Object):
     ritualName = 'ritual_method_list_%s' % qtClass.replace('::', '_')
     partName = objectClass._getPartName()
     try:
-      if partName is None:
-        return Rituals.call(ritualName)
       return Rituals.callFrom(partName, ritualName)
     except NotImplementedError:
       if address is None:
         raise
-      return Rituals.call('ritual_cute_meta_of', address)
+      return Rituals.callFrom('QtCore', 'ritual_cute_meta_of', address)
 
   @classmethod
   def _findClassList(cls, objectClass: type,
@@ -1289,15 +1295,14 @@ class Signal(Object):
     for key, value in (vars(objectClass).get('__class_info__', None)
                        or {}).items():
       lines.append('c%s\t%s' % (key, value))
-    meta = Rituals.call(
-        'ritual_cute_class_meta', superMeta,
-        objectClass.__name__.encode(), '\n'.join(lines).encode(),
-    )
+    meta = Rituals.callFrom(
+        'QtCore', 'ritual_cute_class_meta', superMeta,
+        objectClass.__name__.encode(), '\n'.join(lines).encode())
     if slotKeys:
       cls._getSlotCallFunction()
     for place, (name, form, giving) in enumerate(slotKeys, len(keys)):
       cls.__slot_entries__[(meta, place)] = [name, form, giving, None]
-    first = Rituals.call('ritual_cute_method_offset', meta)
+    first = Rituals.callFrom('QtCore', 'ritual_cute_method_offset', meta)
     own = {name for name, _ in keys}
     indexes = {key: index for key, index in indexes.items()
                if key[0] not in own}

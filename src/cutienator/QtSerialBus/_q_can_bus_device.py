@@ -414,10 +414,9 @@ class QCanBusDevice(QObject):
         stays Python's own.
       """
       #  bool operator==(const Filter &a, const Filter &b)
-      return Rituals.call(
-          'ritual_ZeqRKN13QCanBusDevice6FilterES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-      )
+      return Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZeqRKN13QCanBusDevice6FilterES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -444,10 +443,9 @@ class QCanBusDevice(QObject):
         stays Python's own.
       """
       #  bool operator!=(const Filter &a, const Filter &b)
-      return Rituals.call(
-          'ritual_ZneRKN13QCanBusDevice6FilterES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-      )
+      return Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZneRKN13QCanBusDevice6FilterES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -471,9 +469,8 @@ class QCanBusDevice(QObject):
       Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice-filter.html#Filter
       """
       #  QCanBusDevice::Filter::Filter()
-      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.call(
-          'ritual_ZN13QCanBusDevice6FilterC1Ev',
-      ))
+      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCanBusDevice.Filter) -> None:
@@ -491,9 +488,9 @@ class QCanBusDevice(QObject):
         stays Python's own.
       """
       #  QCanBusDevice::Filter::Filter(const QCanBusDevice::Filter &other)
-      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.call(
-          'ritual_ZN13QCanBusDevice6FilterC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.callFrom(
+          'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,10 +554,9 @@ class QCanBusDevice(QObject):
       The text Qt gave back.
     """
     #  QString QCanBusDevice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QCanBusDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN13QCanBusDevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str, str, bool, bool)
@@ -603,10 +599,10 @@ class QCanBusDevice(QObject):
     #  QCanBusDeviceInfo QCanBusDevice::createDeviceInfo(const QString
     #      &plugin, const QString &name, bool isVirtual, bool
     #      isFlexibleDataRateCapable)
-    address = Rituals.call(
-        'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_bb',
-        plugin, name, isVirtual, isFlexibleDataRateCapable,
-    )
+    address = Rituals.callFrom(
+        'QtSerialBus',
+        'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_bb', plugin,
+        name, isVirtual, isFlexibleDataRateCapable)
     from . import QCanBusDeviceInfo
     return QCanBusDeviceInfo._cuteOwning(address)
 
@@ -669,12 +665,11 @@ class QCanBusDevice(QObject):
     #      &plugin, const QString &name, const QString &serialNumber, const
     #      QString &description, const QString &alias, int channel, bool
     #      isVirtual, bool isFlexibleDataRateCapable)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_S2_S2_S2_i'
-        'bb',
-        plugin, name, serialNumber, description, alias, channel, isVirtual,
-        isFlexibleDataRateCapable,
-    )
+        'bb', plugin, name, serialNumber, description, alias, channel,
+        isVirtual, isFlexibleDataRateCapable)
     from . import QCanBusDeviceInfo
     return QCanBusDeviceInfo._cuteOwning(address)
 
@@ -1081,10 +1076,9 @@ class QCanBusDevice(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCanBusDevice::QCanBusDevice(QObject *parent)
-    self._noteCreation(QCanBusDevice, lambda: Rituals.call(
-        'ritual_ZN13QCanBusDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCanBusDevice, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN13QCanBusDeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

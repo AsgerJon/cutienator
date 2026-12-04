@@ -345,9 +345,8 @@ class QSGSpriteNode(QSGVisitableNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#QSGSpriteNode
     """
     #  QSGSpriteNode::QSGSpriteNode()
-    self._noteCreation(QSGSpriteNode, lambda: Rituals.call(
-        'ritual_ZN13QSGSpriteNodeC1Ev',
-    ))
+    self._noteCreation(QSGSpriteNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGSpriteNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

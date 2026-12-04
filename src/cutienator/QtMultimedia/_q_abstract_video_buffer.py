@@ -195,9 +195,9 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qabstractvideobuffer-mapdata.html#MapData
       """
       #  QAbstractVideoBuffer::MapData::MapData()
-      self._noteCreation(QAbstractVideoBuffer.MapData, lambda: Rituals.call(
-          'ritual_ZN20QAbstractVideoBuffer7MapDataC1Ev',
-      ))
+      self._noteCreation(
+          QAbstractVideoBuffer.MapData, lambda: Rituals.callFrom(
+              'QtMultimedia', 'ritual_ZN20QAbstractVideoBuffer7MapDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QAbstractVideoBuffer.MapData) -> None:
@@ -219,10 +219,11 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
       """
       #  QAbstractVideoBuffer::MapData::MapData(const
       #      QAbstractVideoBuffer::MapData &other)
-      self._noteCreation(QAbstractVideoBuffer.MapData, lambda: Rituals.call(
-          'ritual_ZN20QAbstractVideoBuffer7MapDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QAbstractVideoBuffer.MapData, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN20QAbstractVideoBuffer7MapDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +343,8 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractvideobuffer.html#QAbstractVideoBuffer
     """
     #  QAbstractVideoBuffer::QAbstractVideoBuffer()
-    self._noteCreation(QAbstractVideoBuffer, lambda: Rituals.call(
-        'ritual_ZN20QAbstractVideoBufferC1Ev',
-    ))
+    self._noteCreation(QAbstractVideoBuffer, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QAbstractVideoBufferC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

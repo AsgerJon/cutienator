@@ -139,10 +139,9 @@ class QAreaSeries(QAbstractSeries):
       The text Qt gave back.
     """
     #  QString QAreaSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QAreaSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QAreaSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,10 +636,10 @@ class QAreaSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QAreaSeries, lambda: Rituals.call(
+    self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN11QAreaSeriesC1ER18QAreaSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -660,10 +659,9 @@ class QAreaSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAreaSeries::QAreaSeries(QObject *parent)
-    self._noteCreation(QAreaSeries, lambda: Rituals.call(
-        'ritual_ZN11QAreaSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QAreaSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

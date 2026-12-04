@@ -119,10 +119,9 @@ class QPluginLoader(QObject):
       The text Qt gave back.
     """
     #  QString QPluginLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QPluginLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QPluginLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def staticInstances() -> QList[QObject]:
@@ -138,7 +137,8 @@ class QPluginLoader(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QObjectList QPluginLoader::staticInstances()
-    address = Rituals.call('ritual_ZN13QPluginLoader15staticInstancesEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QPluginLoader15staticInstancesEv')
     return QList[QObject]._cuteOwning(address)
 
   @staticmethod
@@ -155,7 +155,8 @@ class QPluginLoader(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStaticPlugin> QPluginLoader::staticPlugins()
-    address = Rituals.call('ritual_ZN13QPluginLoader13staticPluginsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QPluginLoader13staticPluginsEv')
     from . import QStaticPlugin
     return QList[QStaticPlugin]._cuteOwning(address)
 
@@ -398,10 +399,9 @@ class QPluginLoader(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPluginLoader::QPluginLoader(QObject *parent)
-    self._noteCreation(QPluginLoader, lambda: Rituals.call(
-        'ritual_ZN13QPluginLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPluginLoader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QPluginLoaderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -428,10 +428,9 @@ class QPluginLoader(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPluginLoader::QPluginLoader(const QString &fileName, QObject *parent)
-    self._noteCreation(QPluginLoader, lambda: Rituals.call(
-        'ritual_ZN13QPluginLoaderC1ERK7QStringP7QObject',
-        fileName, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPluginLoader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QPluginLoaderC1ERK7QStringP7QObject', fileName,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1166,10 +1166,9 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlatformMediaPlayer::QPlatformMediaPlayer(QMediaPlayer *parent)
-    self._noteCreation(QPlatformMediaPlayer, lambda: Rituals.call(
-        'ritual_ZN20QPlatformMediaPlayerC1EP12QMediaPlayer',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QPlatformMediaPlayer, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QPlatformMediaPlayerC1EP12QMediaPlayer',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,11 +131,11 @@ class StringOrSymbol(QV4.Heap.Base):
     """
     #  void QV4::Heap::StringOrSymbol::markObjects(Heap::Base *that,
     #      MarkStack *markStack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap14StringOrSymbol11markObjectsEPNS0_4BaseEPNS_9Ma'
-        'rkStackE',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
-    )
+        'rkStackE', CuteMixin._addressOf(that),
+        CuteMixin._addressOf(markStack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

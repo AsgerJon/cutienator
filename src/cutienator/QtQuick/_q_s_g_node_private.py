@@ -98,10 +98,9 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  quint8 QSGNodePrivate::mutabilityGroup(const QSGNode *node)
-    return Rituals.call(
-        'ritual_ZN14QSGNodePrivate15mutabilityGroupEPK7QSGNode',
-        CuteMixin._addressOf(node, 'QSGNode'),
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodePrivate15mutabilityGroupEPK7QSGNode',
+        CuteMixin._addressOf(node, 'QSGNode'))
 
   @staticmethod
   @overload(QSGNode, int)
@@ -129,10 +128,10 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGNodePrivate::setMutabilityGroupOfSubtree(QSGNode *node, quint8
     #      mutabilityGroup)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QSGNodePrivate27setMutabilityGroupOfSubtreeEP7QSGNodeh',
-        CuteMixin._addressOf(node, 'QSGNode'), mutabilityGroup,
-    )
+        CuteMixin._addressOf(node, 'QSGNode'), mutabilityGroup)
 
   @staticmethod
   @overload(QSGNode, str)
@@ -156,10 +155,10 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGNodePrivate::setDescription(QSGNode *node, const QString
     #      &description)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QSGNodePrivate14setDescriptionEP7QSGNodeRK7QString',
-        CuteMixin._addressOf(node, 'QSGNode'), description,
-    )
+        CuteMixin._addressOf(node, 'QSGNode'), description)
 
   @staticmethod
   @overload(QSGNode)
@@ -184,10 +183,9 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSGNodePrivate::description(const QSGNode *node)
-    return Rituals.call(
-        'ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode',
-        CuteMixin._addressOf(node, 'QSGNode'),
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode',
+        CuteMixin._addressOf(node, 'QSGNode'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,9 +298,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnodeprivate.html#QSGNodePrivate
     """
     #  QSGNodePrivate::QSGNodePrivate()
-    self._noteCreation(QSGNodePrivate, lambda: Rituals.call(
-        'ritual_ZN14QSGNodePrivateC1Ev',
-    ))
+    self._noteCreation(QSGNodePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGNodePrivate) -> None:
@@ -320,9 +317,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGNodePrivate::QSGNodePrivate(const QSGNodePrivate &other)
-    self._noteCreation(QSGNodePrivate, lambda: Rituals.call(
-        'ritual_ZN14QSGNodePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGNodePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodePrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

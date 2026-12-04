@@ -210,12 +210,11 @@ class FxViewItem(QQuickItemViewFxItem):
     """
     #  FxViewItem::FxViewItem(QQuickItem *a0, QQuickItemView *a1, bool own,
     #      QQuickItemViewAttached *attached)
-    self._noteCreation(FxViewItem, lambda: Rituals.call(
+    self._noteCreation(FxViewItem, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10FxViewItemC1EP10QQuickItemP14QQuickItemViewbP22QQuickIt'
-        'emViewAttached',
-        self._addressOf(i), self._addressOf(v), own,
-        self._addressOf(attached),
-    ))
+        'emViewAttached', self._addressOf(i), self._addressOf(v), own,
+        self._addressOf(attached)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

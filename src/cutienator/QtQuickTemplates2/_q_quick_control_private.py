@@ -835,9 +835,9 @@ class QQuickControlPrivate(QQuickItemPrivate):
       """
       #  QQuickControlPrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickControlPrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN20QQuickControlPrivate9ExtraDataC1Ev',
-          ))
+          QQuickControlPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
+              'ritual_ZN20QQuickControlPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickControlPrivate.ExtraData) -> None:
@@ -860,10 +860,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
       #  QQuickControlPrivate::ExtraData::ExtraData(const
       #      QQuickControlPrivate::ExtraData &other)
       self._noteCreation(
-          QQuickControlPrivate.ExtraData, lambda: Rituals.call(
+          QQuickControlPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
               'ritual_ZN20QQuickControlPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,10 +917,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  QQuickControlPrivate *QQuickControlPrivate::get(QQuickControl
     #      *control)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate3getEP13QQuickControl',
-        CuteMixin._addressOf(control),
-    )
+        CuteMixin._addressOf(control))
     return QQuickControlPrivate._cuteAt(address)
 
   @staticmethod
@@ -952,10 +952,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  QQuickAccessibleAttached
     #      *QQuickControlPrivate::accessibleAttached(const QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate18accessibleAttachedEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from ..QtQuick import QQuickAccessibleAttached
     return QQuickAccessibleAttached._cuteAt(address)
 
@@ -982,11 +982,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::updateFontRecur(QQuickItem *item, const
     #      QFont &font)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate15updateFontRecurEP10QQuickItemRK5Q'
-        'Font',
-        CuteMixin._addressOf(item), CuteMixin._valueOf(font),
-    )
+        'Font', CuteMixin._addressOf(item), CuteMixin._valueOf(font))
 
   @staticmethod
   @overload(QQuickItem)
@@ -1013,10 +1012,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
     #  QFont QQuickControlPrivate::parentFont(const QQuickItem *item)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate10parentFontEPK10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -1044,11 +1043,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::updateLocaleRecur(QQuickItem *item, const
     #      QLocale &l)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate17updateLocaleRecurEP10QQuickItemRK'
-        '7QLocale',
-        CuteMixin._addressOf(item), CuteMixin._valueOf(l),
-    )
+        '7QLocale', CuteMixin._addressOf(item), CuteMixin._valueOf(l))
 
   @staticmethod
   @overload(QQuickItem)
@@ -1075,10 +1073,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
       A new cute QLocale around the copy Qt gave back. Python owns it.
     """
     #  QLocale QQuickControlPrivate::calcLocale(const QQuickItem *item)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate10calcLocaleEPK10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
     from ..QtCore import QLocale
     return QLocale._cuteOwning(address)
 
@@ -1108,11 +1106,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::updateHoverEnabledRecur(QQuickItem *item,
     #      bool enabled)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate23updateHoverEnabledRecurEP10QQuick'
-        'Itemb',
-        CuteMixin._addressOf(item), enabled,
-    )
+        'Itemb', CuteMixin._addressOf(item), enabled)
 
   @staticmethod
   @overload(QQuickItem)
@@ -1133,10 +1130,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
       object.
     """
     #  bool QQuickControlPrivate::calcHoverEnabled(const QQuickItem *item)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate16calcHoverEnabledEPK10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
 
   @staticmethod
   @overload(QObject, QQuickItem, str)
@@ -1172,12 +1169,12 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::warnIfCustomizationNotSupported(QObject
     #      *control, QQuickItem *item, const QString &propertyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate31warnIfCustomizationNotSupportedEP'
         '7QObjectP10QQuickItemRK7QString',
         CuteMixin._addressOf(control, 'QObject'), CuteMixin._addressOf(item),
-        propertyName,
-    )
+        propertyName)
 
   @staticmethod
   @overload(QQuickItem)
@@ -1197,10 +1194,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
       object.
     """
     #  void QQuickControlPrivate::hideOldItem(QQuickItem *item)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate11hideOldItemEP10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
 
   @staticmethod
   @overload(QQuickControl, QQuickItem)
@@ -1240,12 +1237,11 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::unhideOldItem(QQuickControl *control,
     #      QQuickItem *item, UnhideVisibility visibility)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate13unhideOldItemEP13QQuickControlP10'
-        'QQuickItemNS_16UnhideVisibilityE',
-        CuteMixin._addressOf(control), CuteMixin._addressOf(item),
-        visibility.value,
-    )
+        'QQuickItemNS_16UnhideVisibilityE', CuteMixin._addressOf(control),
+        CuteMixin._addressOf(item), visibility.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2384,9 +2380,8 @@ class QQuickControlPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickcontrolprivate.html#QQuickControlPrivate
     """
     #  QQuickControlPrivate::QQuickControlPrivate()
-    self._noteCreation(QQuickControlPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickControlPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickControlPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickControlPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2894,13 +2889,13 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::addImplicitSizeListener(QQuickItem *item,
     #      QQuickItemChangeListener *listener, ChangeTypes changes)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate23addImplicitSizeListenerEP10QQuick'
         'ItemP24QQuickItemChangeListener6QFlagsIN17QQuickItemPrivate10Chang'
-        'eTypeEE',
-        CuteMixin._addressOf(item), CuteMixin._addressOf(listener,
-        'QQuickItemChangeListener'), changes.value,
-    )
+        'eTypeEE', CuteMixin._addressOf(item),
+        CuteMixin._addressOf(listener, 'QQuickItemChangeListener'),
+        changes.value)
 
   @overload(QQuickItem, QQuickItemPrivate.ChangeTypes)
   @overload(NoneType, QQuickItemPrivate.ChangeTypes)
@@ -2973,13 +2968,13 @@ class QQuickControlPrivate(QQuickItemPrivate):
     """
     #  void QQuickControlPrivate::removeImplicitSizeListener(QQuickItem
     #      *item, QQuickItemChangeListener *listener, ChangeTypes changes)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickControlPrivate26removeImplicitSizeListenerEP10QQu'
         'ickItemP24QQuickItemChangeListener6QFlagsIN17QQuickItemPrivate10Ch'
-        'angeTypeEE',
-        CuteMixin._addressOf(item), CuteMixin._addressOf(listener,
-        'QQuickItemChangeListener'), changes.value,
-    )
+        'angeTypeEE', CuteMixin._addressOf(item),
+        CuteMixin._addressOf(listener, 'QQuickItemChangeListener'),
+        changes.value)
 
   @overload(QQuickItem)
   @overload(NoneType)

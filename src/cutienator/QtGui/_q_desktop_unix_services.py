@@ -370,9 +370,8 @@ class QDesktopUnixServices(QPlatformServices):
     https://doc.qt.io/qt-6/qdesktopunixservices.html#QDesktopUnixServices
     """
     #  QDesktopUnixServices::QDesktopUnixServices()
-    self._noteCreation(QDesktopUnixServices, lambda: Rituals.call(
-        'ritual_ZN20QDesktopUnixServicesC1Ev',
-    ))
+    self._noteCreation(QDesktopUnixServices, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QDesktopUnixServicesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

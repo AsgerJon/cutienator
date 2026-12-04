@@ -209,9 +209,8 @@ class GeneratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-generatorobjectoffsetstruct.html
     """
     #  QV4::Heap::GeneratorObjectOffsetStruct::GeneratorObjectOffsetStruct()
-    self._noteCreation(GeneratorObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap27GeneratorObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(GeneratorObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap27GeneratorObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GeneratorObjectOffsetStruct) -> None:
@@ -234,10 +233,9 @@ class GeneratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::GeneratorObjectOffsetStruct::
     #      GeneratorObjectOffsetStruct(const
     #      QV4::Heap::GeneratorObjectOffsetStruct &other)
-    self._noteCreation(GeneratorObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap27GeneratorObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::GeneratorObjectOffsetStruct'),
-    ))
+    self._noteCreation(GeneratorObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap27GeneratorObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::GeneratorObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

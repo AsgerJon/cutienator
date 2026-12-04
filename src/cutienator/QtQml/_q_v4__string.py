@@ -110,7 +110,8 @@ class String(QV4.StringOrSymbol):
       no object.
     """
     #  const QV4::VTable *QV4::String::staticVTable()
-    address = Rituals.call('ritual_ZN3QV46String12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46String12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -142,10 +143,10 @@ class String(QV4.StringOrSymbol):
     """
     #  Heap::InternalClass *QV4::String::defaultInternalClass(QV4::EngineBase
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV46String20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -177,10 +178,9 @@ class String(QV4.StringOrSymbol):
     #  uint QV4::String::createHashValue(const QChar *ch, int length, uint
     #      *subtype)
     subtype = ctypes.c_uint()
-    given = Rituals.call(
-        'ritual_ZN3QV46String15createHashValueEPK5QChariPj',
-        CuteMixin._addressOf(ch), length, ctypes.addressof(subtype),
-    )
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46String15createHashValueEPK5QChariPj',
+        CuteMixin._addressOf(ch), length, ctypes.addressof(subtype))
     return given, subtype.value
 
   @staticmethod
@@ -208,10 +208,9 @@ class String(QV4.StringOrSymbol):
     #  uint QV4::String::createHashValue(const char *ch, int length, uint
     #      *subtype)
     subtype = ctypes.c_uint()
-    given = Rituals.call(
-        'ritual_ZN3QV46String15createHashValueEPKciPj',
-        ch, len(ch), ctypes.addressof(subtype),
-    )
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46String15createHashValueEPKciPj', ch, len(ch),
+        ctypes.addressof(subtype))
     return given, subtype.value
 
   @staticmethod
@@ -247,11 +246,10 @@ class String(QV4.StringOrSymbol):
     #  uint QV4::String::createHashValueDisallowingArrayIndex(const QChar
     #      *ch, int length, uint *subtype)
     subtype = ctypes.c_uint()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV46String36createHashValueDisallowingArrayIndexEPK5QCha'
-        'riPj',
-        CuteMixin._addressOf(ch), length, ctypes.addressof(subtype),
-    )
+        'riPj', CuteMixin._addressOf(ch), length, ctypes.addressof(subtype))
     return given, subtype.value
 
   @staticmethod
@@ -281,10 +279,9 @@ class String(QV4.StringOrSymbol):
       object.
     """
     #  bool QV4::String::virtualIsEqualTo(Managed *that, Managed *o)
-    return Rituals.call(
-        'ritual_ZN3QV46String16virtualIsEqualToEPNS_7ManagedES2_',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(o),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46String16virtualIsEqualToEPNS_7ManagedES2_',
+        CuteMixin._addressOf(that), CuteMixin._addressOf(o))
 
   @staticmethod
   @overload(QV4.Managed)
@@ -303,10 +300,9 @@ class String(QV4.StringOrSymbol):
       object.
     """
     #  qint64 QV4::String::virtualGetLength(const Managed *m)
-    return Rituals.call(
-        'ritual_ZN3QV46String16virtualGetLengthEPKNS_7ManagedE',
-        CuteMixin._addressOf(m),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46String16virtualGetLengthEPKNS_7ManagedE',
+        CuteMixin._addressOf(m))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

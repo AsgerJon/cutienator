@@ -231,9 +231,8 @@ class QQmlSizeValueType(QSize):
     https://doc.qt.io/qt-6/qqmlsizevaluetype.html#QQmlSizeValueType
     """
     #  QQmlSizeValueType::QQmlSizeValueType()
-    self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlSizeValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlSizeValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlSizeValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlSizeValueType) -> None:
@@ -253,9 +252,9 @@ class QQmlSizeValueType(QSize):
       Python's own.
     """
     #  QQmlSizeValueType::QQmlSizeValueType(const QQmlSizeValueType &other)
-    self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlSizeValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlSizeValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlSizeValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QSize)
   def __init__(self, size: QSize) -> None:
@@ -274,9 +273,9 @@ class QQmlSizeValueType(QSize):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QQmlSizeValueType::QQmlSizeValueType(const QSize &size)
-    self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlSizeValueTypeC1ERK5QSize', self._valueOf(size),
-    ))
+    self._noteCreation(QQmlSizeValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlSizeValueTypeC1ERK5QSize',
+        self._valueOf(size)))
 
   @overload(QSizeF)
   def __init__(self, size: QSizeF) -> None:
@@ -296,9 +295,9 @@ class QQmlSizeValueType(QSize):
       own.
     """
     #  QQmlSizeValueType::QQmlSizeValueType(const QSizeF &size)
-    self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlSizeValueTypeC1ERK6QSizeF', self._valueOf(size),
-    ))
+    self._noteCreation(QQmlSizeValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlSizeValueTypeC1ERK6QSizeF',
+        self._valueOf(size)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

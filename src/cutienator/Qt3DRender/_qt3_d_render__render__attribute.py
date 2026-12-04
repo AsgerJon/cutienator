@@ -606,9 +606,8 @@ class Attribute(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-attribute.html#Attribute
     """
     #  Qt3DRender::Render::Attribute::Attribute()
-    self._noteCreation(Attribute, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9AttributeC1Ev',
-    ))
+    self._noteCreation(Attribute, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9AttributeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

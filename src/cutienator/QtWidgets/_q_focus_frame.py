@@ -126,10 +126,9 @@ class QFocusFrame(QWidget):
       The text Qt gave back.
     """
     #  QString QFocusFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFocusFrame2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,9 +265,9 @@ class QFocusFrame(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFocusFrame::QFocusFrame(QWidget *parent)
-    self._noteCreation(QFocusFrame, lambda: Rituals.call(
-        'ritual_ZN11QFocusFrameC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QFocusFrame, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QFocusFrameC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

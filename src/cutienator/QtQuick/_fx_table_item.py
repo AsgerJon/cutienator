@@ -274,10 +274,10 @@ class FxTableItem(QQuickItemViewFxItem):
     """
     #  FxTableItem::FxTableItem(QQuickItem *item, QQuickTableView *table,
     #      bool own)
-    self._noteCreation(FxTableItem, lambda: Rituals.call(
+    self._noteCreation(FxTableItem, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN11FxTableItemC1EP10QQuickItemP15QQuickTableViewb',
-        self._addressOf(item), self._addressOf(table), own,
-    ))
+        self._addressOf(item), self._addressOf(table), own))
 
   @overload(THIS)
   def __init__(self, other: FxTableItem) -> None:
@@ -295,9 +295,8 @@ class FxTableItem(QQuickItemViewFxItem):
       Python's own.
     """
     #  FxTableItem::FxTableItem(const FxTableItem &other)
-    self._noteCreation(FxTableItem, lambda: Rituals.call(
-        'ritual_ZN11FxTableItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(FxTableItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11FxTableItemC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,10 +155,9 @@ class QmlRotationSensorReading(QmlSensorReading):
     """
     #  QString QmlRotationSensorReading::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QmlRotationSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN24QmlRotationSensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_x_offset() -> int:
@@ -169,9 +168,9 @@ class QmlRotationSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlrotationsensorreading.html
     """
     #  size_t QmlRotationSensorReading::_qt_property_m_x_offset()
-    return Rituals.call(
-        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_x_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_x_offsetEv')
 
   @staticmethod
   def _qt_property_m_y_offset() -> int:
@@ -182,9 +181,9 @@ class QmlRotationSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlrotationsensorreading.html
     """
     #  size_t QmlRotationSensorReading::_qt_property_m_y_offset()
-    return Rituals.call(
-        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_y_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_y_offsetEv')
 
   @staticmethod
   def _qt_property_m_z_offset() -> int:
@@ -195,9 +194,9 @@ class QmlRotationSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlrotationsensorreading.html
     """
     #  size_t QmlRotationSensorReading::_qt_property_m_z_offset()
-    return Rituals.call(
-        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_z_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN24QmlRotationSensorReading23_qt_property_m_z_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,10 +370,10 @@ class QmlRotationSensorReading(QmlSensorReading):
     """
     #  QmlRotationSensorReading::QmlRotationSensorReading(QRotationSensor
     #      *sensor)
-    self._noteCreation(QmlRotationSensorReading, lambda: Rituals.call(
+    self._noteCreation(QmlRotationSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN24QmlRotationSensorReadingC1EP15QRotationSensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

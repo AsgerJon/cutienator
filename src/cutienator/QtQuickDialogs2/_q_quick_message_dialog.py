@@ -129,10 +129,9 @@ class QQuickMessageDialog(QQuickAbstractDialog):
       The text Qt gave back.
     """
     #  QString QQuickMessageDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickMessageDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2', 'ritual_ZN19QQuickMessageDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -151,9 +150,9 @@ class QQuickMessageDialog(QQuickAbstractDialog):
       no object.
     """
     #  const QMetaObject *QQuickMessageDialog::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN19QQuickMessageDialog20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuickDialogs2',
+        'ritual_ZN19QQuickMessageDialog20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -449,10 +448,9 @@ class QQuickMessageDialog(QQuickAbstractDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMessageDialog::QQuickMessageDialog(QObject *parent)
-    self._noteCreation(QQuickMessageDialog, lambda: Rituals.call(
-        'ritual_ZN19QQuickMessageDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickMessageDialog, lambda: Rituals.callFrom(
+        'QtQuickDialogs2', 'ritual_ZN19QQuickMessageDialogC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,10 +143,10 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  bool QWebEnginePermission::isPersistent(QWebEnginePermission::
     #      PermissionType permissionType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN20QWebEnginePermission12isPersistentENS_14PermissionTypeE',
-        permissionType.value,
-    )
+        permissionType.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,10 +300,9 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QWebEnginePermission &lhs, const
     #      QWebEnginePermission &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK20QWebEnginePermissionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZeqRK20QWebEnginePermissionS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -332,10 +331,9 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QWebEnginePermission &lhs, const
     #      QWebEnginePermission &rhs)
-    return Rituals.call(
-        'ritual_ZneRK20QWebEnginePermissionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZneRK20QWebEnginePermissionS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -361,9 +359,8 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginepermission.html#QWebEnginePermission
     """
     #  QWebEnginePermission::QWebEnginePermission()
-    self._noteCreation(QWebEnginePermission, lambda: Rituals.call(
-        'ritual_ZN20QWebEnginePermissionC1Ev',
-    ))
+    self._noteCreation(QWebEnginePermission, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN20QWebEnginePermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEnginePermission) -> None:
@@ -384,9 +381,9 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEnginePermission::QWebEnginePermission(const QWebEnginePermission
     #      &other)
-    self._noteCreation(QWebEnginePermission, lambda: Rituals.call(
-        'ritual_ZN20QWebEnginePermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEnginePermission, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN20QWebEnginePermissionC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QWebEnginePermissionPrivate)
   @overload(NoneType)
@@ -408,10 +405,10 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEnginePermission::QWebEnginePermission(QWebEnginePermissionPrivate
     #      *pvt)
-    self._noteCreation(QWebEnginePermission, lambda: Rituals.call(
+    self._noteCreation(QWebEnginePermission, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN20QWebEnginePermissionC1EP27QWebEnginePermissionPrivate',
-        self._addressOf(pvt),
-    ))
+        self._addressOf(pvt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

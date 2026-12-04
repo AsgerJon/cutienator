@@ -292,10 +292,9 @@ class UiVersionSpecifier(QQmlJS.AST.Node):
       Passed on as it is.
     """
     #  QQmlJS::AST::UiVersionSpecifier::UiVersionSpecifier(int majorum)
-    self._noteCreation(UiVersionSpecifier, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST18UiVersionSpecifierC1Ei',
-        self._addressOf(pool), majorum,
-    ))
+    self._noteCreation(UiVersionSpecifier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST18UiVersionSpecifierC1Ei',
+        self._addressOf(pool), majorum))
 
   @overload(WAIT['QQmlJS.MemoryPool'], int, int)
   @overload(NoneType, int, int)
@@ -328,10 +327,9 @@ class UiVersionSpecifier(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiVersionSpecifier::UiVersionSpecifier(int majorum, int
     #      minorum)
-    self._noteCreation(UiVersionSpecifier, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST18UiVersionSpecifierC1Eii',
-        self._addressOf(pool), majorum, minorum,
-    ))
+    self._noteCreation(UiVersionSpecifier, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST18UiVersionSpecifierC1Eii',
+        self._addressOf(pool), majorum, minorum))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

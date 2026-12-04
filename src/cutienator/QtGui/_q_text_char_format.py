@@ -1404,10 +1404,9 @@ class QTextCharFormat(QTextFormat):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QTextCharFormat &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK15QTextCharFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK15QTextCharFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1434,9 +1433,8 @@ class QTextCharFormat(QTextFormat):
     https://doc.qt.io/qt-6/qtextcharformat.html#QTextCharFormat
     """
     #  QTextCharFormat::QTextCharFormat()
-    self._noteCreation(QTextCharFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextCharFormatC1Ev',
-    ))
+    self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextCharFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextCharFormat) -> None:
@@ -1455,9 +1453,8 @@ class QTextCharFormat(QTextFormat):
       Python's own.
     """
     #  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
-    self._noteCreation(QTextCharFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -1476,9 +1473,9 @@ class QTextCharFormat(QTextFormat):
       Python's own.
     """
     #  QTextCharFormat::QTextCharFormat(const QTextFormat &fmt)
-    self._noteCreation(QTextCharFormat, lambda: Rituals.call(
-        'ritual_ZN15QTextCharFormatC1ERK11QTextFormat', self._valueOf(fmt),
-    ))
+    self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QTextCharFormatC1ERK11QTextFormat',
+        self._valueOf(fmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

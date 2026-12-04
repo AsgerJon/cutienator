@@ -166,11 +166,10 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     #  QString
     #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService2'
-        'trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'trEPKcS3_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

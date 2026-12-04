@@ -224,9 +224,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qclipdata-clipline.html#ClipLine
       """
       #  QClipData::ClipLine::ClipLine()
-      self._noteCreation(QClipData.ClipLine, lambda: Rituals.call(
-          'ritual_ZN9QClipData8ClipLineC1Ev',
-      ))
+      self._noteCreation(QClipData.ClipLine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QClipData8ClipLineC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QClipData.ClipLine) -> None:
@@ -244,9 +243,9 @@ class QClipData(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QClipData::ClipLine::ClipLine(const QClipData::ClipLine &other)
-      self._noteCreation(QClipData.ClipLine, lambda: Rituals.call(
-          'ritual_ZN9QClipData8ClipLineC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QClipData.ClipLine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QClipData8ClipLineC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,9 +659,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QClipData::QClipData(int height)
-    self._noteCreation(QClipData, lambda: Rituals.call(
-        'ritual_ZN9QClipDataC1Ei', height,
-    ))
+    self._noteCreation(QClipData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QClipDataC1Ei', height))
 
   @overload(THIS)
   def __init__(self, other: QClipData) -> None:
@@ -680,9 +678,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QClipData::QClipData(const QClipData &other)
-    self._noteCreation(QClipData, lambda: Rituals.call(
-        'ritual_ZN9QClipDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QClipData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QClipDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

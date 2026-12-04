@@ -139,10 +139,9 @@ class QStackedLayout(QLayout):
       The text Qt gave back.
     """
     #  QString QStackedLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QStackedLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QStackedLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,9 +479,8 @@ class QStackedLayout(QLayout):
     Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#QStackedLayout
     """
     #  QStackedLayout::QStackedLayout()
-    self._noteCreation(QStackedLayout, lambda: Rituals.call(
-        'ritual_ZN14QStackedLayoutC1Ev',
-    ))
+    self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QStackedLayoutC1Ev'))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -501,9 +499,9 @@ class QStackedLayout(QLayout):
       object.
     """
     #  QStackedLayout::QStackedLayout(QWidget *parent)
-    self._noteCreation(QStackedLayout, lambda: Rituals.call(
-        'ritual_ZN14QStackedLayoutC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QStackedLayoutC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QLayout)
   def __init__(self, parentLayout: Optional[QLayout]) -> None:
@@ -521,10 +519,9 @@ class QStackedLayout(QLayout):
       object.
     """
     #  QStackedLayout::QStackedLayout(QLayout *parentLayout)
-    self._noteCreation(QStackedLayout, lambda: Rituals.call(
-        'ritual_ZN14QStackedLayoutC1EP7QLayout',
-        self._addressOf(parentLayout),
-    ))
+    self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QStackedLayoutC1EP7QLayout',
+        self._addressOf(parentLayout)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

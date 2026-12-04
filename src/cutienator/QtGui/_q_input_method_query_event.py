@@ -260,9 +260,8 @@ class QInputMethodQueryEvent(QEvent):
       """
       #  QInputMethodQueryEvent::QueryPair::QueryPair()
       self._noteCreation(
-          QInputMethodQueryEvent.QueryPair, lambda: Rituals.call(
-              'ritual_ZN22QInputMethodQueryEvent9QueryPairC1Ev',
-          ))
+          QInputMethodQueryEvent.QueryPair, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN22QInputMethodQueryEvent9QueryPairC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QInputMethodQueryEvent.QueryPair) -> None:
@@ -285,10 +284,9 @@ class QInputMethodQueryEvent(QEvent):
       #  QInputMethodQueryEvent::QueryPair::QueryPair(const
       #      QInputMethodQueryEvent::QueryPair &other)
       self._noteCreation(
-          QInputMethodQueryEvent.QueryPair, lambda: Rituals.call(
-              'ritual_ZN22QInputMethodQueryEvent9QueryPairC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QInputMethodQueryEvent.QueryPair, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN22QInputMethodQueryEvent9QueryPairC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,9 +565,9 @@ class QInputMethodQueryEvent(QEvent):
     """
     #  QInputMethodQueryEvent::QInputMethodQueryEvent(const
     #      QInputMethodQueryEvent &a0)
-    self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.call(
-        'ritual_ZN22QInputMethodQueryEventC1ERKS_', self._valueOf(queries),
-    ))
+    self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QInputMethodQueryEventC1ERKS_',
+        self._valueOf(queries)))
 
   @overload(Qt.InputMethodQueries)
   def __init__(self, queries: Qt.InputMethodQueries) -> None:
@@ -589,11 +587,10 @@ class QInputMethodQueryEvent(QEvent):
     """
     #  QInputMethodQueryEvent::QInputMethodQueryEvent(Qt::InputMethodQueries
     #      queries)
-    self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.call(
+    self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QInputMethodQueryEventC1E6QFlagsIN2Qt16InputMethodQuery'
-        'EE',
-        queries.value,
-    ))
+        'EE', queries.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

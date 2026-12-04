@@ -161,14 +161,13 @@ class QDesignerFormBuilder(QFormBuilder):
     #      QDesignerFormWindowInterface *fw, const QString &styleName, const
     #      QString &appStyleSheet, const DeviceProfile &deviceProfile,
     #      QString *errorMessage)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_RKNS_13DeviceProfile'
-        'EPS4_',
-        CuteMixin._addressOf(fw), styleName, appStyleSheet,
+        'EPS4_', CuteMixin._addressOf(fw), styleName, appStyleSheet,
         CuteMixin._valueOf(deviceProfile),
-        CuteMixin._addressOf(errorMessage),
-    )
+        CuteMixin._addressOf(errorMessage))
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -209,11 +208,11 @@ class QDesignerFormBuilder(QFormBuilder):
     """
     #  QWidget *qdesigner_internal::QDesignerFormBuilder::createPreview(const
     #      QDesignerFormWindowInterface *fw, const QString &styleName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QString',
-        CuteMixin._addressOf(fw), styleName,
-    )
+        CuteMixin._addressOf(fw), styleName)
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -264,12 +263,12 @@ class QDesignerFormBuilder(QFormBuilder):
     #  QWidget *qdesigner_internal::QDesignerFormBuilder::createPreview(const
     #      QDesignerFormWindowInterface *fw, const QString &styleName, const
     #      QString &appStyleSheet, QString *errorMessage)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_PS4_',
         CuteMixin._addressOf(fw), styleName, appStyleSheet,
-        CuteMixin._addressOf(errorMessage),
-    )
+        CuteMixin._addressOf(errorMessage))
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -313,11 +312,11 @@ class QDesignerFormBuilder(QFormBuilder):
     #  QWidget *qdesigner_internal::QDesignerFormBuilder::createPreview(const
     #      QDesignerFormWindowInterface *fw, const QString &styleName, const
     #      QString &appStyleSheet)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_',
-        CuteMixin._addressOf(fw), styleName, appStyleSheet,
-    )
+        CuteMixin._addressOf(fw), styleName, appStyleSheet)
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -366,11 +365,11 @@ class QDesignerFormBuilder(QFormBuilder):
     #  QPixmap qdesigner_internal::QDesignerFormBuilder::createPreviewPixmap(
     #      const QDesignerFormWindowInterface *fw, const QString &styleName,
     #      const QString &appStyleSheet)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder19createPreview'
         'PixmapEPK28QDesignerFormWindowInterfaceRK7QStringS6_',
-        CuteMixin._addressOf(fw), styleName, appStyleSheet,
-    )
+        CuteMixin._addressOf(fw), styleName, appStyleSheet)
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -775,11 +774,11 @@ class QDesignerFormBuilder(QFormBuilder):
     #      &deviceProfile)
     if deviceProfile is None:
       deviceProfile = qdesigner_internal.DeviceProfile()
-    self._noteCreation(QDesignerFormBuilder, lambda: Rituals.call(
+    self._noteCreation(QDesignerFormBuilder, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilderC1EP28QDesigner'
-        'FormEditorInterfaceRKNS_13DeviceProfileE',
-        self._addressOf(core), self._valueOf(deviceProfile),
-    ))
+        'FormEditorInterfaceRKNS_13DeviceProfileE', self._addressOf(core),
+        self._valueOf(deviceProfile)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

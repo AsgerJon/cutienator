@@ -354,9 +354,8 @@ class QFusionStylePrivate(QCommonStylePrivate):
     https://doc.qt.io/qt-6/qfusionstyleprivate.html#QFusionStylePrivate
     """
     #  QFusionStylePrivate::QFusionStylePrivate()
-    self._noteCreation(QFusionStylePrivate, lambda: Rituals.call(
-        'ritual_ZN19QFusionStylePrivateC1Ev',
-    ))
+    self._noteCreation(QFusionStylePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QFusionStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

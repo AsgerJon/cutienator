@@ -111,10 +111,10 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSystemSemaphoreSystemV::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QSystemSemaphoreSystemV8supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -125,9 +125,9 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphoresystemv.html#runtimeSupportCheck
     """
     #  bool QSystemSemaphoreSystemV::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN23QSystemSemaphoreSystemV19runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN23QSystemSemaphoreSystemV19runtimeSupportCheckEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,9 +328,8 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphoresystemv.html
     """
     #  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV()
-    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.call(
-        'ritual_ZN23QSystemSemaphoreSystemVC1Ev',
-    ))
+    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QSystemSemaphoreSystemVC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphoreSystemV) -> None:
@@ -351,9 +350,9 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV(const
     #      QSystemSemaphoreSystemV &other)
-    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.call(
-        'ritual_ZN23QSystemSemaphoreSystemVC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QSystemSemaphoreSystemVC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

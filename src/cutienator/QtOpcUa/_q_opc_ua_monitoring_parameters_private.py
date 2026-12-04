@@ -694,9 +694,8 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
     """
     #  QOpcUaMonitoringParametersPrivate::QOpcUaMonitoringParametersPrivate()
     self._noteCreation(
-        QOpcUaMonitoringParametersPrivate, lambda: Rituals.call(
-            'ritual_ZN33QOpcUaMonitoringParametersPrivateC1Ev',
-        ))
+        QOpcUaMonitoringParametersPrivate, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN33QOpcUaMonitoringParametersPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaMonitoringParametersPrivate) -> None:
@@ -720,10 +719,9 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
     #      QOpcUaMonitoringParametersPrivate(const
     #      QOpcUaMonitoringParametersPrivate &other)
     self._noteCreation(
-        QOpcUaMonitoringParametersPrivate, lambda: Rituals.call(
-            'ritual_ZN33QOpcUaMonitoringParametersPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+        QOpcUaMonitoringParametersPrivate, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN33QOpcUaMonitoringParametersPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

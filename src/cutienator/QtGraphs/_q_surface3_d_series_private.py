@@ -650,9 +650,8 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
     https://doc.qt.io/qt-6/qsurface3dseriesprivate.html
     """
     #  QSurface3DSeriesPrivate::QSurface3DSeriesPrivate()
-    self._noteCreation(QSurface3DSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN23QSurface3DSeriesPrivateC1Ev',
-    ))
+    self._noteCreation(QSurface3DSeriesPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN23QSurface3DSeriesPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

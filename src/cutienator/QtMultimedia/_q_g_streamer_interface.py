@@ -97,7 +97,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QGStreamerInterface *QGStreamerInterface::instance()
-    address = Rituals.call('ritual_ZN19QGStreamerInterface8instanceEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QGStreamerInterface8instanceEv')
     return QGStreamerInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,9 +208,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgstreamerinterface.html#QGStreamerInterface
     """
     #  QGStreamerInterface::QGStreamerInterface()
-    self._noteCreation(QGStreamerInterface, lambda: Rituals.call(
-        'ritual_ZN19QGStreamerInterfaceC1Ev',
-    ))
+    self._noteCreation(QGStreamerInterface, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QGStreamerInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

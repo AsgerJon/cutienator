@@ -287,9 +287,8 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineextensioninfo.html
     """
     #  QWebEngineExtensionInfo::QWebEngineExtensionInfo()
-    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.call(
-        'ritual_ZN23QWebEngineExtensionInfoC1Ev',
-    ))
+    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineExtensionInfo) -> None:
@@ -310,9 +309,9 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineExtensionInfo::QWebEngineExtensionInfo(const
     #      QWebEngineExtensionInfo &other)
-    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.call(
-        'ritual_ZN23QWebEngineExtensionInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QWebEngineExtensionInfoPrivate)
   @overload(NoneType)
@@ -334,11 +333,10 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineExtensionInfo::QWebEngineExtensionInfo(
     #      QWebEngineExtensionInfoPrivate *d)
-    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.call(
+    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN23QWebEngineExtensionInfoC1EP30QWebEngineExtensionInfoPri'
-        'vate',
-        self._addressOf(d),
-    ))
+        'vate', self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

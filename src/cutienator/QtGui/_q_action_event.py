@@ -268,9 +268,8 @@ class QActionEvent(QEvent):
       Python's own.
     """
     #  QActionEvent::QActionEvent(const QActionEvent &a0)
-    self._noteCreation(QActionEvent, lambda: Rituals.call(
-        'ritual_ZN12QActionEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QActionEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QActionEventC1ERKS_', self._valueOf(a0)))
 
   @overload(int, QAction)
   @overload(int, NoneType)
@@ -305,10 +304,9 @@ class QActionEvent(QEvent):
       object. May be left out, as in Qt: it is then None.
     """
     #  QActionEvent::QActionEvent(int type, QAction *action, QAction *before)
-    self._noteCreation(QActionEvent, lambda: Rituals.call(
-        'ritual_ZN12QActionEventC1EiP7QActionS1_',
-        type, self._addressOf(action), self._addressOf(before),
-    ))
+    self._noteCreation(QActionEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QActionEventC1EiP7QActionS1_', type,
+        self._addressOf(action), self._addressOf(before)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

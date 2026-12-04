@@ -162,10 +162,11 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
     #  QQuickFileNameFilterQuickDialogs2QuickImplForeign::
     #      QQuickFileNameFilterQuickDialogs2QuickImplForeign()
     self._noteCreation(
-        QQuickFileNameFilterQuickDialogs2QuickImplForeign, lambda: Rituals.call(
+        QQuickFileNameFilterQuickDialogs2QuickImplForeign,
+        lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
             'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
-            'Ev',
-        ))
+            'Ev'))
 
   @overload(THIS)
   def __init__(
@@ -194,11 +195,11 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
     #      QQuickFileNameFilterQuickDialogs2QuickImplForeign(const
     #      QQuickFileNameFilterQuickDialogs2QuickImplForeign &other)
     self._noteCreation(
-        QQuickFileNameFilterQuickDialogs2QuickImplForeign, lambda: Rituals.call(
+        QQuickFileNameFilterQuickDialogs2QuickImplForeign,
+        lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
             'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
-            'ERKS_',
-            self._valueOf(other),
-        ))
+            'ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

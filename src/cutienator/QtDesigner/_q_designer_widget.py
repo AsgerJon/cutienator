@@ -134,10 +134,9 @@ class QDesignerWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QDesignerWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QDesignerWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15QDesignerWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,11 +307,10 @@ class QDesignerWidget(QWidget):
     """
     #  QDesignerWidget::QDesignerWidget(QDesignerFormWindowInterface
     #      *formWindow, QWidget *parent)
-    self._noteCreation(QDesignerWidget, lambda: Rituals.call(
+    self._noteCreation(QDesignerWidget, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN15QDesignerWidgetC1EP28QDesignerFormWindowInterfaceP7QWid'
-        'get',
-        self._addressOf(formWindow), self._addressOf(parent),
-    ))
+        'get', self._addressOf(formWindow), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

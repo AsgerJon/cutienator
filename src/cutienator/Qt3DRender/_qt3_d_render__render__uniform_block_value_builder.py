@@ -311,10 +311,10 @@ class UniformBlockValueBuilder(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::UniformBlockValueBuilder::
     #      UniformBlockValueBuilder(const
     #      Qt3DRender::Render::UniformBlockValueBuilder &other)
-    self._noteCreation(UniformBlockValueBuilder, lambda: Rituals.call(
+    self._noteCreation(UniformBlockValueBuilder, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilderC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

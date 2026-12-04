@@ -486,9 +486,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscxmlevent.html#QScxmlEvent
     """
     #  QScxmlEvent::QScxmlEvent()
-    self._noteCreation(QScxmlEvent, lambda: Rituals.call(
-        'ritual_ZN11QScxmlEventC1Ev',
-    ))
+    self._noteCreation(QScxmlEvent, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN11QScxmlEventC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScxmlEvent) -> None:
@@ -506,9 +505,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScxmlEvent::QScxmlEvent(const QScxmlEvent &other)
-    self._noteCreation(QScxmlEvent, lambda: Rituals.call(
-        'ritual_ZN11QScxmlEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScxmlEvent, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN11QScxmlEventC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

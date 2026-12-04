@@ -342,9 +342,9 @@ class Texture(Qt3DRender.Render.BackendNode):
       https://doc.qt.io/qt-6/qt3drender-render-texture-textureupdateinfo.html
       """
       #  Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo()
-      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1Ev',
-      ))
+      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Texture.TextureUpdateInfo) -> None:
@@ -368,10 +368,10 @@ class Texture(Qt3DRender.Render.BackendNode):
       #  Qt3DRender::Render::Texture::TextureUpdateInfo::
       #      TextureUpdateInfo(const
       #      Qt3DRender::Render::Texture::TextureUpdateInfo &other)
-      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.call(
+      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.callFrom(
+          'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -719,9 +719,8 @@ class Texture(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-texture.html#Texture
     """
     #  Qt3DRender::Render::Texture::Texture()
-    self._noteCreation(Texture, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render7TextureC1Ev',
-    ))
+    self._noteCreation(Texture, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render7TextureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

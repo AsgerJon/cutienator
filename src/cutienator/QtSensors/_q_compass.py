@@ -113,10 +113,9 @@ class QCompass(QSensor):
       The text Qt gave back.
     """
     #  QString QCompass::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QCompass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN8QCompass2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +212,9 @@ class QCompass(QSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCompass::QCompass(QObject *parent)
-    self._noteCreation(QCompass, lambda: Rituals.call(
-        'ritual_ZN8QCompassC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCompass, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN8QCompassC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

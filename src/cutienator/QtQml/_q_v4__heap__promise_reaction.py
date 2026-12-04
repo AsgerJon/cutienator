@@ -122,11 +122,10 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
     """
     #  void QV4::Heap::PromiseReaction::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap15PromiseReaction11markObjectsEPNS0_4BaseEPNS_9M'
-        'arkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'arkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

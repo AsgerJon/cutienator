@@ -128,9 +128,8 @@ class QSvgLinearEasing(QSvgEasingInterface):
     https://doc.qt.io/qt-6/qsvglineareasing.html#QSvgLinearEasing
     """
     #  QSvgLinearEasing::QSvgLinearEasing()
-    self._noteCreation(QSvgLinearEasing, lambda: Rituals.call(
-        'ritual_ZN16QSvgLinearEasingC1Ev',
-    ))
+    self._noteCreation(QSvgLinearEasing, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgLinearEasingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

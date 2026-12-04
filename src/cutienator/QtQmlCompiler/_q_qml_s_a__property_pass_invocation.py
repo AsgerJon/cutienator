@@ -192,9 +192,8 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlsa-propertypassinvocation.html
     """
     #  QQmlSA::PropertyPassInvocation::PropertyPassInvocation()
-    self._noteCreation(PropertyPassInvocation, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA22PropertyPassInvocationC1Ev',
-    ))
+    self._noteCreation(PropertyPassInvocation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA22PropertyPassInvocationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertyPassInvocation) -> None:
@@ -216,10 +215,9 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PropertyPassInvocation::PropertyPassInvocation(const
     #      QQmlSA::PropertyPassInvocation &other)
-    self._noteCreation(PropertyPassInvocation, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA22PropertyPassInvocationC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(PropertyPassInvocation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA22PropertyPassInvocationC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

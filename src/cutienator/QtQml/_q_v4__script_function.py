@@ -96,11 +96,10 @@ class ScriptFunction(QV4.ArrowFunction):
     """
     #  Heap::InternalClass
     #      *QV4::ScriptFunction::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414ScriptFunction20defaultInternalClassEPNS_10EngineBa'
-        'seE',
-        CuteMixin._addressOf(e),
-    )
+        'seE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

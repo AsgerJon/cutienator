@@ -194,10 +194,9 @@ class QMediaRecorder(QObject):
       The text Qt gave back.
     """
     #  QString QMediaRecorder::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QMediaRecorder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QMediaRecorder2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -949,10 +948,9 @@ class QMediaRecorder(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMediaRecorder::QMediaRecorder(QObject *parent)
-    self._noteCreation(QMediaRecorder, lambda: Rituals.call(
-        'ritual_ZN14QMediaRecorderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMediaRecorder, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QMediaRecorderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

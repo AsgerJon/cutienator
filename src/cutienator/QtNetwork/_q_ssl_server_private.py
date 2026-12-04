@@ -275,10 +275,11 @@ class QSslServerPrivate(QTcpServerPrivate):
       """
       #  QSslServerPrivate::SocketData::SocketData(const
       #      QSslServerPrivate::SocketData &other)
-      self._noteCreation(QSslServerPrivate.SocketData, lambda: Rituals.call(
-          'ritual_ZN17QSslServerPrivate10SocketDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSslServerPrivate.SocketData, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN17QSslServerPrivate10SocketDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,9 +444,8 @@ class QSslServerPrivate(QTcpServerPrivate):
     https://doc.qt.io/qt-6/qsslserverprivate.html#QSslServerPrivate
     """
     #  QSslServerPrivate::QSslServerPrivate()
-    self._noteCreation(QSslServerPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSslServerPrivateC1Ev',
-    ))
+    self._noteCreation(QSslServerPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslServerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

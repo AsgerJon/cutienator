@@ -316,9 +316,8 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#DtlsBase
     """
     #  QTlsPrivate::DtlsBase::DtlsBase()
-    self._noteCreation(DtlsBase, lambda: Rituals.call(
-        'ritual_ZN11QTlsPrivate8DtlsBaseC1Ev',
-    ))
+    self._noteCreation(DtlsBase, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsPrivate8DtlsBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,9 +128,8 @@ class QUtf8BaseTraitsNoAscii(QUtf8BaseTraits):
     https://doc.qt.io/qt-6/qutf8basetraitsnoascii.html#QUtf8BaseTraitsNoAscii
     """
     #  QUtf8BaseTraitsNoAscii::QUtf8BaseTraitsNoAscii()
-    self._noteCreation(QUtf8BaseTraitsNoAscii, lambda: Rituals.call(
-        'ritual_ZN22QUtf8BaseTraitsNoAsciiC1Ev',
-    ))
+    self._noteCreation(QUtf8BaseTraitsNoAscii, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QUtf8BaseTraitsNoAsciiC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUtf8BaseTraitsNoAscii) -> None:
@@ -151,9 +150,9 @@ class QUtf8BaseTraitsNoAscii(QUtf8BaseTraits):
     """
     #  QUtf8BaseTraitsNoAscii::QUtf8BaseTraitsNoAscii(const
     #      QUtf8BaseTraitsNoAscii &other)
-    self._noteCreation(QUtf8BaseTraitsNoAscii, lambda: Rituals.call(
-        'ritual_ZN22QUtf8BaseTraitsNoAsciiC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUtf8BaseTraitsNoAscii, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QUtf8BaseTraitsNoAsciiC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

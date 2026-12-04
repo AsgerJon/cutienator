@@ -133,10 +133,9 @@ class QFrontFace(Qt3DRender.QRenderState):
     """
     #  QString Qt3DRender::QFrontFace::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QFrontFace2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QFrontFace2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,10 +265,10 @@ class QFrontFace(Qt3DRender.QRenderState):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QFrontFace::QFrontFace(Qt3DCore::QNode *parent)
-    self._noteCreation(QFrontFace, lambda: Rituals.call(
+    self._noteCreation(QFrontFace, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QFrontFaceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

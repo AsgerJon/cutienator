@@ -374,9 +374,8 @@ class QLottieRect(QLottieShape):
       Python's own.
     """
     #  QLottieRect::QLottieRect(const QLottieRect &other)
-    self._noteCreation(QLottieRect, lambda: Rituals.call(
-        'ritual_ZN11QLottieRectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieRect, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieRectC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -396,9 +395,9 @@ class QLottieRect(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieRect::QLottieRect(QLottieBase *parent)
-    self._noteCreation(QLottieRect, lambda: Rituals.call(
-        'ritual_ZN11QLottieRectC1EP11QLottieBase', self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieRect, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieRectC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

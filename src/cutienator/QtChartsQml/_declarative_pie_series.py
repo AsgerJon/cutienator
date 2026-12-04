@@ -131,11 +131,11 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
     """
     #  void DeclarativePieSeries::appendSeriesChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN20DeclarativePieSeries20appendSeriesChildrenEP16QQmlListP'
-        'ropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'ropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

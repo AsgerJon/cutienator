@@ -643,9 +643,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       https://doc.qt.io/qt-6/qquickgraphsbars-barmodel.html#BarModel
       """
       #  QQuickGraphsBars::BarModel::BarModel()
-      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars8BarModelC1Ev',
-      ))
+      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN16QQuickGraphsBars8BarModelC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.BarModel) -> None:
@@ -666,10 +665,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       """
       #  QQuickGraphsBars::BarModel::BarModel(const
       #      QQuickGraphsBars::BarModel &other)
-      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars8BarModelC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN16QQuickGraphsBars8BarModelC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -880,9 +878,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       https://doc.qt.io/qt-6/qquickgraphsbars-changeitem.html#ChangeItem
       """
       #  QQuickGraphsBars::ChangeItem::ChangeItem()
-      self._noteCreation(QQuickGraphsBars.ChangeItem, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars10ChangeItemC1Ev',
-      ))
+      self._noteCreation(
+          QQuickGraphsBars.ChangeItem, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars10ChangeItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.ChangeItem) -> None:
@@ -904,10 +902,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
       """
       #  QQuickGraphsBars::ChangeItem::ChangeItem(const
       #      QQuickGraphsBars::ChangeItem &other)
-      self._noteCreation(QQuickGraphsBars.ChangeItem, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars10ChangeItemC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickGraphsBars.ChangeItem, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars10ChangeItemC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,9 +1109,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       https://doc.qt.io/qt-6/qquickgraphsbars-changerow.html#ChangeRow
       """
       #  QQuickGraphsBars::ChangeRow::ChangeRow()
-      self._noteCreation(QQuickGraphsBars.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars9ChangeRowC1Ev',
-      ))
+      self._noteCreation(
+          QQuickGraphsBars.ChangeRow, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars9ChangeRowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.ChangeRow) -> None:
@@ -1134,10 +1132,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
       """
       #  QQuickGraphsBars::ChangeRow::ChangeRow(const
       #      QQuickGraphsBars::ChangeRow &other)
-      self._noteCreation(QQuickGraphsBars.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsBars9ChangeRowC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickGraphsBars.ChangeRow, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars9ChangeRowC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,10 +1212,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       The text Qt gave back.
     """
     #  QString QQuickGraphsBars::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickGraphsBars2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QQuickGraphsBars2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QBar3DSeries)
@@ -1250,11 +1247,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     """
     #  void QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries>
     #      *list, QBar3DSeries *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsBars16appendSeriesFuncEP16QQmlListPropertyI'
-        '12QBar3DSeriesEPS1_',
-        list, CuteMixin._addressOf(series),
-    )
+        '12QBar3DSeriesEPS1_', list, CuteMixin._addressOf(series))
 
   @staticmethod
   @overload(int)
@@ -1278,11 +1274,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  qsizetype
     #      QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsBars15countSeriesFuncEP16QQmlListPropertyI1'
-        '2QBar3DSeriesE',
-        list,
-    )
+        '2QBar3DSeriesE', list)
 
   @staticmethod
   @overload(int, int)
@@ -1319,11 +1314,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  QBar3DSeries
     #      *QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsBars12atSeriesFuncEP16QQmlListPropertyI12QB'
-        'ar3DSeriesEx',
-        list, index,
-    )
+        'ar3DSeriesEx', list, index)
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
 
@@ -1348,11 +1342,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     """
     #  void QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries>
     #      *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsBars15clearSeriesFuncEP16QQmlListPropertyI1'
-        '2QBar3DSeriesE',
-        list,
-    )
+        '2QBar3DSeriesE', list)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -1369,9 +1362,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QQuickGraphsBars::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN16QQuickGraphsBars24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtGraphs',
+        'ritual_ZN16QQuickGraphsBars24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -3521,10 +3514,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsBars::QQuickGraphsBars(QQuickItem *parent)
-    self._noteCreation(QQuickGraphsBars, lambda: Rituals.call(
-        'ritual_ZN16QQuickGraphsBarsC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsBars, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QQuickGraphsBarsC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

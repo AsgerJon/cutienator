@@ -690,9 +690,9 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QWidgetRepaintManager::QWidgetRepaintManager(QWidget *t)
-    self._noteCreation(QWidgetRepaintManager, lambda: Rituals.call(
-        'ritual_ZN21QWidgetRepaintManagerC1EP7QWidget', self._addressOf(t),
-    ))
+    self._noteCreation(QWidgetRepaintManager, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QWidgetRepaintManagerC1EP7QWidget',
+        self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

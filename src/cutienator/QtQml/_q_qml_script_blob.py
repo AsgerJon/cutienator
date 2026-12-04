@@ -312,9 +312,8 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
       """
       #  QQmlScriptBlob::ScriptReference::ScriptReference()
       self._noteCreation(
-          QQmlScriptBlob.ScriptReference, lambda: Rituals.call(
-              'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1Ev',
-          ))
+          QQmlScriptBlob.ScriptReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlScriptBlob.ScriptReference) -> None:
@@ -337,10 +336,9 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
       #  QQmlScriptBlob::ScriptReference::ScriptReference(const
       #      QQmlScriptBlob::ScriptReference &other)
       self._noteCreation(
-          QQmlScriptBlob.ScriptReference, lambda: Rituals.call(
-              'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QQmlScriptBlob.ScriptReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,11 +518,11 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     """
     #  QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader
     #      *typeLoader, IsESModule isESModule)
-    self._noteCreation(QQmlScriptBlob, lambda: Rituals.call(
+    self._noteCreation(QQmlScriptBlob, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlScriptBlobC1ERK4QUrlP14QQmlTypeLoaderNS_10IsESModul'
-        'eE',
-        self._valueOf(url), self._addressOf(typeLoader), isESModule.value,
-    ))
+        'eE', self._valueOf(url), self._addressOf(typeLoader),
+        isESModule.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

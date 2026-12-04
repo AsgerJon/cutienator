@@ -899,10 +899,10 @@ class QWebSocketServerPrivate(QObjectPrivate):
     """
     #  QWebSocketServerPrivate::QWebSocketServerPrivate(const QString
     #      &serverName, SslMode secureMode)
-    self._noteCreation(QWebSocketServerPrivate, lambda: Rituals.call(
+    self._noteCreation(QWebSocketServerPrivate, lambda: Rituals.callFrom(
+        'QtWebSockets',
         'ritual_ZN23QWebSocketServerPrivateC1ERK7QStringNS_7SslModeE',
-        serverName, secureMode.value,
-    ))
+        serverName, secureMode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

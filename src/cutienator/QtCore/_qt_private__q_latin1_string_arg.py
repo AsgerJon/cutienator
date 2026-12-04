@@ -177,9 +177,8 @@ class QLatin1StringArg(QtPrivate.ArgBase):
     https://doc.qt.io/qt-6/qtprivate-qlatin1stringarg.html#QLatin1StringArg
     """
     #  QtPrivate::QLatin1StringArg::QLatin1StringArg()
-    self._noteCreation(QLatin1StringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate16QLatin1StringArgC1Ev',
-    ))
+    self._noteCreation(QLatin1StringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate16QLatin1StringArgC1Ev'))
 
   @overload(QLatin1String)
   def __init__(self, v: QLatin1String) -> None:
@@ -199,10 +198,9 @@ class QLatin1StringArg(QtPrivate.ArgBase):
       Python's own.
     """
     #  QtPrivate::QLatin1StringArg::QLatin1StringArg(QLatin1StringView v)
-    self._noteCreation(QLatin1StringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate16QLatin1StringArgC1E13QLatin1String',
-        self._valueOf(v),
-    ))
+    self._noteCreation(QLatin1StringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate16QLatin1StringArgC1E13QLatin1String',
+        self._valueOf(v)))
 
   @overload(THIS)
   def __init__(self, other: QLatin1StringArg) -> None:
@@ -223,10 +221,9 @@ class QLatin1StringArg(QtPrivate.ArgBase):
     """
     #  QtPrivate::QLatin1StringArg::QLatin1StringArg(const
     #      QtPrivate::QLatin1StringArg &other)
-    self._noteCreation(QLatin1StringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate16QLatin1StringArgC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QLatin1StringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate16QLatin1StringArgC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

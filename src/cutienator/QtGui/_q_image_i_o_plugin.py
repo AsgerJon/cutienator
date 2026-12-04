@@ -136,10 +136,9 @@ class QImageIOPlugin(QObject):
       The text Qt gave back.
     """
     #  QString QImageIOPlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QImageIOPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QImageIOPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,10 +309,9 @@ class QImageIOPlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QImageIOPlugin::QImageIOPlugin(QObject *parent)
-    self._noteCreation(QImageIOPlugin, lambda: Rituals.call(
-        'ritual_ZN14QImageIOPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QImageIOPlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QImageIOPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

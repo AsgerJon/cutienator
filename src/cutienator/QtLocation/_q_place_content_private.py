@@ -212,10 +212,10 @@ class QPlaceContentPrivate(QSharedData):
       Passed on as its number.
     """
     #  QPlaceContentPrivate::QPlaceContentPrivate(QPlaceContent::Type type)
-    self._noteCreation(QPlaceContentPrivate, lambda: Rituals.call(
+    self._noteCreation(QPlaceContentPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN20QPlaceContentPrivateC1EN13QPlaceContent4TypeE',
-        type.value,
-    ))
+        type.value))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContentPrivate) -> None:
@@ -236,9 +236,9 @@ class QPlaceContentPrivate(QSharedData):
     """
     #  QPlaceContentPrivate::QPlaceContentPrivate(const QPlaceContentPrivate
     #      &other)
-    self._noteCreation(QPlaceContentPrivate, lambda: Rituals.call(
-        'ritual_ZN20QPlaceContentPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceContentPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QPlaceContentPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

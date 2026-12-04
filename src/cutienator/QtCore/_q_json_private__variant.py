@@ -134,9 +134,8 @@ class Variant(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-variant.html#Variant
     """
     #  QJsonPrivate::Variant::Variant()
-    self._noteCreation(Variant, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate7VariantC1Ev',
-    ))
+    self._noteCreation(Variant, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate7VariantC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Variant) -> None:
@@ -154,9 +153,9 @@ class Variant(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QJsonPrivate::Variant::Variant(const QJsonPrivate::Variant &other)
-    self._noteCreation(Variant, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate7VariantC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Variant, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate7VariantC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

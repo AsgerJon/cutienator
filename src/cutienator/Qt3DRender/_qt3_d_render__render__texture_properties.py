@@ -494,9 +494,8 @@ class TextureProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-textureproperties.html
     """
     #  Qt3DRender::Render::TextureProperties::TextureProperties()
-    self._noteCreation(TextureProperties, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render17TexturePropertiesC1Ev',
-    ))
+    self._noteCreation(TextureProperties, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17TexturePropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TextureProperties) -> None:
@@ -518,10 +517,10 @@ class TextureProperties(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::TextureProperties::TextureProperties(const
     #      Qt3DRender::Render::TextureProperties &other)
-    self._noteCreation(TextureProperties, lambda: Rituals.call(
+    self._noteCreation(TextureProperties, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17TexturePropertiesC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

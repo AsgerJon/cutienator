@@ -373,7 +373,8 @@ class QBindable(QUntypedBindable):
     """Gives a new QVariant of a meta-type, a copy of the value at the
     address."""
     from . import QVariant
-    made = Rituals.call('ritual_cute_variant_of', metaType.id(), address)
+    made = Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', metaType.id(), address)
     return QVariant._cuteOwning(made)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

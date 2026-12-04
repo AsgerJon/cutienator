@@ -259,9 +259,8 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextbuilder.html#QTextBuilder
     """
     #  QTextBuilder::QTextBuilder()
-    self._noteCreation(QTextBuilder, lambda: Rituals.call(
-        'ritual_ZN12QTextBuilderC1Ev',
-    ))
+    self._noteCreation(QTextBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12QTextBuilderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextBuilder) -> None:
@@ -279,9 +278,9 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextBuilder::QTextBuilder(const QTextBuilder &other)
-    self._noteCreation(QTextBuilder, lambda: Rituals.call(
-        'ritual_ZN12QTextBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12QTextBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

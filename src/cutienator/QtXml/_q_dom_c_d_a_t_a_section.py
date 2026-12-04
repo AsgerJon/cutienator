@@ -165,9 +165,8 @@ class QDomCDATASection(QDomText):
     https://doc.qt.io/qt-6/qdomcdatasection.html#QDomCDATASection
     """
     #  QDomCDATASection::QDomCDATASection()
-    self._noteCreation(QDomCDATASection, lambda: Rituals.call(
-        'ritual_ZN16QDomCDATASectionC1Ev',
-    ))
+    self._noteCreation(QDomCDATASection, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomCDATASectionC1Ev'))
 
   @overload(THIS)
   def __init__(self, cdataSection: QDomCDATASection) -> None:
@@ -187,9 +186,9 @@ class QDomCDATASection(QDomText):
     """
     #  QDomCDATASection::QDomCDATASection(const QDomCDATASection
     #      &cdataSection)
-    self._noteCreation(QDomCDATASection, lambda: Rituals.call(
-        'ritual_ZN16QDomCDATASectionC1ERKS_', self._valueOf(cdataSection),
-    ))
+    self._noteCreation(QDomCDATASection, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomCDATASectionC1ERKS_',
+        self._valueOf(cdataSection)))
 
   @overload(QDomCDATASectionPrivate)
   @overload(NoneType)
@@ -210,10 +209,9 @@ class QDomCDATASection(QDomText):
       object.
     """
     #  QDomCDATASection::QDomCDATASection(QDomCDATASectionPrivate *a0)
-    self._noteCreation(QDomCDATASection, lambda: Rituals.call(
-        'ritual_ZN16QDomCDATASectionC1EP23QDomCDATASectionPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomCDATASection, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomCDATASectionC1EP23QDomCDATASectionPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

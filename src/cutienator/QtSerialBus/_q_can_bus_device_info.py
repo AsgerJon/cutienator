@@ -257,9 +257,9 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanBusDeviceInfo::QCanBusDeviceInfo(const QCanBusDeviceInfo &other)
-    self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.call(
-        'ritual_ZN17QCanBusDeviceInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN17QCanBusDeviceInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QCanBusDeviceInfoPrivate)
   def __init__(self, dd: QCanBusDeviceInfoPrivate) -> None:
@@ -279,10 +279,10 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QCanBusDeviceInfo::QCanBusDeviceInfo(QCanBusDeviceInfoPrivate &dd)
-    self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.call(
+    self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN17QCanBusDeviceInfoC1ER24QCanBusDeviceInfoPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

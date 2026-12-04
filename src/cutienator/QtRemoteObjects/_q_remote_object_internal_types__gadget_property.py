@@ -213,9 +213,9 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectinternaltypes-gadgetproperty.html
     """
     #  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty()
-    self._noteCreation(GadgetProperty, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev',
-    ))
+    self._noteCreation(GadgetProperty, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GadgetProperty) -> None:
@@ -237,10 +237,10 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty(const
     #      QRemoteObjectInternalTypes::GadgetProperty &other)
-    self._noteCreation(GadgetProperty, lambda: Rituals.call(
+    self._noteCreation(GadgetProperty, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

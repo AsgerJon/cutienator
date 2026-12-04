@@ -207,10 +207,10 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::BindingsPrivate::BindingsPrivate(QQmlSA::Binding::Bindings
     #      *a0)
-    self._noteCreation(BindingsPrivate, lambda: Rituals.call(
+    self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsE',
-        self._addressOf(iface),
-    ))
+        self._addressOf(iface)))
 
   @overload(QQmlSA.Binding.Bindings, THIS)
   @overload(NoneType, THIS)
@@ -240,10 +240,10 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::BindingsPrivate::BindingsPrivate(QQmlSA::Binding::Bindings
     #      *a0, const BindingsPrivate &a1)
-    self._noteCreation(BindingsPrivate, lambda: Rituals.call(
+    self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsERKS0_',
-        self._addressOf(iface), self._valueOf(other),
-    ))
+        self._addressOf(iface), self._valueOf(other)))
 
   @overload(THIS)
   def __init__(self, other: BindingsPrivate) -> None:
@@ -264,9 +264,9 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::BindingsPrivate::BindingsPrivate(const QQmlSA::BindingsPrivate
     #      &other)
-    self._noteCreation(BindingsPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA15BindingsPrivateC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA15BindingsPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -233,11 +233,10 @@ class FunctionCallProfiler(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::FunctionCallProfiler::FunctionCallProfiler(
     #      ExecutionEngine *engine, Function *f)
-    self._noteCreation(FunctionCallProfiler, lambda: Rituals.call(
+    self._noteCreation(FunctionCallProfiler, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV49Profiling20FunctionCallProfilerC1EPNS_15ExecutionEng'
-        'ineEPNS_8FunctionE',
-        self._addressOf(engine), self._addressOf(f),
-    ))
+        'ineEPNS_8FunctionE', self._addressOf(engine), self._addressOf(f)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

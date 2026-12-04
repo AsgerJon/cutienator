@@ -239,9 +239,8 @@ class DomConnectionHints(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/domconnectionhints.html#DomConnectionHints
     """
     #  DomConnectionHints::DomConnectionHints()
-    self._noteCreation(DomConnectionHints, lambda: Rituals.call(
-        'ritual_ZN18DomConnectionHintsC1Ev',
-    ))
+    self._noteCreation(DomConnectionHints, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18DomConnectionHintsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

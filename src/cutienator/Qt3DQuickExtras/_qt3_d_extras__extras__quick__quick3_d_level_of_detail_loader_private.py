@@ -255,10 +255,10 @@ class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
     #  Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
     #      Quick3DLevelOfDetailLoaderPrivate()
     self._noteCreation(
-        Quick3DLevelOfDetailLoaderPrivate, lambda: Rituals.call(
+        Quick3DLevelOfDetailLoaderPrivate, lambda: Rituals.callFrom(
+            'Qt3DQuickExtras',
             'ritual_ZN10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoader'
-            'PrivateC1Ev',
-        ))
+            'PrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

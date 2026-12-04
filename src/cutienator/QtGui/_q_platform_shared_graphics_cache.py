@@ -148,10 +148,9 @@ class QPlatformSharedGraphicsCache(QObject):
     """
     #  QString QPlatformSharedGraphicsCache::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN28QPlatformSharedGraphicsCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +338,10 @@ class QPlatformSharedGraphicsCache(QObject):
     """
     #  QPlatformSharedGraphicsCache::QPlatformSharedGraphicsCache(QObject
     #      *parent)
-    self._noteCreation(QPlatformSharedGraphicsCache, lambda: Rituals.call(
-        'ritual_ZN28QPlatformSharedGraphicsCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QPlatformSharedGraphicsCache, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QPlatformSharedGraphicsCacheC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

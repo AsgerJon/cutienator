@@ -131,9 +131,8 @@ class QSGBasicGeometryNodePrivate(QSGNodePrivate):
     https://doc.qt.io/qt-6/qsgbasicgeometrynodeprivate.html
     """
     #  QSGBasicGeometryNodePrivate::QSGBasicGeometryNodePrivate()
-    self._noteCreation(QSGBasicGeometryNodePrivate, lambda: Rituals.call(
-        'ritual_ZN27QSGBasicGeometryNodePrivateC1Ev',
-    ))
+    self._noteCreation(QSGBasicGeometryNodePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QSGBasicGeometryNodePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGBasicGeometryNodePrivate) -> None:
@@ -154,10 +153,9 @@ class QSGBasicGeometryNodePrivate(QSGNodePrivate):
     """
     #  QSGBasicGeometryNodePrivate::QSGBasicGeometryNodePrivate(const
     #      QSGBasicGeometryNodePrivate &other)
-    self._noteCreation(QSGBasicGeometryNodePrivate, lambda: Rituals.call(
-        'ritual_ZN27QSGBasicGeometryNodePrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QSGBasicGeometryNodePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QSGBasicGeometryNodePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

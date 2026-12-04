@@ -407,11 +407,11 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
         from ..QtCore import QRect
         preallocRect = QRect()
       self._noteCreation(
-          QSGRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+          QSGRhiDistanceFieldGlyphCache.TextureInfo,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERK5Q'
-              'Rect',
-              self._valueOf(preallocRect),
-          ))
+              'Rect', self._valueOf(preallocRect)))
 
     @overload(THIS)
     def __init__(
@@ -437,11 +437,11 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
       #  QSGRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const
       #      QSGRhiDistanceFieldGlyphCache::TextureInfo &other)
       self._noteCreation(
-          QSGRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+          QSGRhiDistanceFieldGlyphCache.TextureInfo,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,11 +979,12 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
     #  QSGRhiDistanceFieldGlyphCache::QSGRhiDistanceFieldGlyphCache(
     #      QSGDefaultRenderContext *rc, const QRawFont &font, int
     #      renderTypeQuality)
-    self._noteCreation(QSGRhiDistanceFieldGlyphCache, lambda: Rituals.call(
-        'ritual_ZN29QSGRhiDistanceFieldGlyphCacheC1EP23QSGDefaultRenderCont'
-        'extRK8QRawFonti',
-        self._addressOf(rc), self._valueOf(font), renderTypeQuality,
-    ))
+    self._noteCreation(
+        QSGRhiDistanceFieldGlyphCache, lambda: Rituals.callFrom(
+            'QtQuick',
+            'ritual_ZN29QSGRhiDistanceFieldGlyphCacheC1EP23QSGDefaultRenderC'
+            'ont' 'extRK8QRawFonti', self._addressOf(rc),
+            self._valueOf(font), renderTypeQuality))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

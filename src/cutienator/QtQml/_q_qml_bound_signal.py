@@ -282,11 +282,10 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
     """
     #  QQmlBoundSignal::QQmlBoundSignal(QObject *target, int signal, QObject
     #      *owner, QQmlEngine *engine)
-    self._noteCreation(QQmlBoundSignal, lambda: Rituals.call(
-        'ritual_ZN15QQmlBoundSignalC1EP7QObjectiS1_P10QQmlEngine',
-        self._addressOf(target, 'QObject'), signal, self._addressOf(owner,
-        'QObject'), self._addressOf(engine),
-    ))
+    self._noteCreation(QQmlBoundSignal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlBoundSignalC1EP7QObjectiS1_P10QQmlEngine',
+        self._addressOf(target, 'QObject'), signal,
+        self._addressOf(owner, 'QObject'), self._addressOf(engine)))
 
   @overload(THIS)
   def __init__(self, other: QQmlBoundSignal) -> None:
@@ -305,9 +304,8 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
       Python's own.
     """
     #  QQmlBoundSignal::QQmlBoundSignal(const QQmlBoundSignal &other)
-    self._noteCreation(QQmlBoundSignal, lambda: Rituals.call(
-        'ritual_ZN15QQmlBoundSignalC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlBoundSignal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlBoundSignalC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

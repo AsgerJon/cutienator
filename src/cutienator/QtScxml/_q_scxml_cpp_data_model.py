@@ -131,10 +131,9 @@ class QScxmlCppDataModel(QScxmlDataModel):
       The text Qt gave back.
     """
     #  QString QScxmlCppDataModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QScxmlCppDataModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN18QScxmlCppDataModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

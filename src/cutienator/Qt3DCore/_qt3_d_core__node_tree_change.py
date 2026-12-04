@@ -268,9 +268,8 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-nodetreechange.html#NodeTreeChange
     """
     #  Qt3DCore::NodeTreeChange::NodeTreeChange()
-    self._noteCreation(NodeTreeChange, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev',
-    ))
+    self._noteCreation(NodeTreeChange, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: NodeTreeChange) -> None:
@@ -291,9 +290,9 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::NodeTreeChange::NodeTreeChange(const
     #      Qt3DCore::NodeTreeChange &other)
-    self._noteCreation(NodeTreeChange, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore14NodeTreeChangeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(NodeTreeChange, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14NodeTreeChangeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

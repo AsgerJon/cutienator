@@ -152,9 +152,9 @@ class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
     #  QSSGRenderTextureProviderExtension::
     #      QSSGRenderTextureProviderExtension()
     self._noteCreation(
-        QSSGRenderTextureProviderExtension, lambda: Rituals.call(
-            'ritual_ZN34QSSGRenderTextureProviderExtensionC1Ev',
-        ))
+        QSSGRenderTextureProviderExtension, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN34QSSGRenderTextureProviderExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

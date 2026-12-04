@@ -169,9 +169,8 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#Rearranger
     """
     #  QMdi::Rearranger::Rearranger()
-    self._noteCreation(Rearranger, lambda: Rituals.call(
-        'ritual_ZN4QMdi10RearrangerC1Ev',
-    ))
+    self._noteCreation(Rearranger, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi10RearrangerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,10 +133,10 @@ class QGfxSourceProxyME(QQuickItem):
       no object.
     """
     #  QObject *QGfxSourceProxyME::findLayer(QQuickItem *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickEffects',
         'ritual_ZN17QGfxSourceProxyME9findLayerEP10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

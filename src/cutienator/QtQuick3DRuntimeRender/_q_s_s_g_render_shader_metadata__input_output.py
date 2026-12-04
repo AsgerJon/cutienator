@@ -99,11 +99,10 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderGeneratorStage
     #      QSSGRenderShaderMetadata::InputOutput::stageFromString(const
     #      QString &stage)
-    return QSSGShaderGeneratorStage(Rituals.call(
+    return QSSGShaderGeneratorStage(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata11InputOutput15stageFromStringE'
-        'RK7QString',
-        stage,
-    ))
+        'RK7QString', stage))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,9 +300,9 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrendershadermetadata-inputoutput.html
     """
     #  QSSGRenderShaderMetadata::InputOutput::InputOutput()
-    self._noteCreation(InputOutput, lambda: Rituals.call(
-        'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev',
-    ))
+    self._noteCreation(InputOutput, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: InputOutput) -> None:
@@ -325,10 +324,10 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderShaderMetadata::InputOutput::InputOutput(const
     #      QSSGRenderShaderMetadata::InputOutput &other)
-    self._noteCreation(InputOutput, lambda: Rituals.call(
+    self._noteCreation(InputOutput, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

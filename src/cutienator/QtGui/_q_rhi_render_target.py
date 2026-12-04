@@ -288,10 +288,9 @@ class QRhiRenderTarget(QRhiResource):
       object.
     """
     #  QRhiRenderTarget::QRhiRenderTarget(QRhiImplementation *rhi)
-    self._noteCreation(QRhiRenderTarget, lambda: Rituals.call(
-        'ritual_ZN16QRhiRenderTargetC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QRhiRenderTarget, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QRhiRenderTargetC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

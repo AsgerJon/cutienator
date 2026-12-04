@@ -119,12 +119,12 @@ class QSGNinePatchNode(QSGGeometryNode):
     #  void QSGNinePatchNode::rebuildGeometry(QSGTexture *texture,
     #      QSGGeometry *geometry, const QVector4D &padding, const QRectF
     #      &bounds, qreal dpr)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGNinePatchNode15rebuildGeometryEP10QSGTextureP11QSGGe'
-        'ometryRK9QVector4DRK6QRectFd',
-        CuteMixin._addressOf(texture), CuteMixin._addressOf(geometry),
-        CuteMixin._valueOf(padding), CuteMixin._valueOf(bounds), dpr,
-    )
+        'ometryRK9QVector4DRK6QRectFd', CuteMixin._addressOf(texture),
+        CuteMixin._addressOf(geometry), CuteMixin._valueOf(padding),
+        CuteMixin._valueOf(bounds), dpr)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,9 +311,8 @@ class QSGNinePatchNode(QSGGeometryNode):
     https://doc.qt.io/qt-6/qsgninepatchnode.html#QSGNinePatchNode
     """
     #  QSGNinePatchNode::QSGNinePatchNode()
-    self._noteCreation(QSGNinePatchNode, lambda: Rituals.call(
-        'ritual_ZN16QSGNinePatchNodeC1Ev',
-    ))
+    self._noteCreation(QSGNinePatchNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGNinePatchNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

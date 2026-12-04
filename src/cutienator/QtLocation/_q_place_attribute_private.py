@@ -219,9 +219,8 @@ class QPlaceAttributePrivate(QSharedData):
     https://doc.qt.io/qt-6/qplaceattributeprivate.html#QPlaceAttributePrivate
     """
     #  QPlaceAttributePrivate::QPlaceAttributePrivate()
-    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.call(
-        'ritual_ZN22QPlaceAttributePrivateC1Ev',
-    ))
+    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QPlaceAttributePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceAttributePrivate) -> None:
@@ -242,9 +241,9 @@ class QPlaceAttributePrivate(QSharedData):
     """
     #  QPlaceAttributePrivate::QPlaceAttributePrivate(const
     #      QPlaceAttributePrivate &other)
-    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.call(
-        'ritual_ZN22QPlaceAttributePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QPlaceAttributePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

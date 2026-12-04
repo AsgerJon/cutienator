@@ -156,10 +156,9 @@ class QGuiApplication(QCoreApplication):
       The text Qt gave back.
     """
     #  QString QGuiApplication::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGuiApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -178,10 +177,10 @@ class QGuiApplication(QCoreApplication):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QGuiApplication::setApplicationDisplayName(const QString &name)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGuiApplication25setApplicationDisplayNameERK7QString',
-        name,
-    )
+        name)
 
   @staticmethod
   def applicationDisplayName() -> str:
@@ -198,9 +197,8 @@ class QGuiApplication(QCoreApplication):
       The text Qt gave back.
     """
     #  QString QGuiApplication::applicationDisplayName()
-    return Rituals.call(
-        'ritual_ZN15QGuiApplication22applicationDisplayNameEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication22applicationDisplayNameEv')
 
   @staticmethod
   @overload(str)
@@ -219,9 +217,9 @@ class QGuiApplication(QCoreApplication):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QGuiApplication::setDesktopFileName(const QString &name)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication18setDesktopFileNameERK7QString', name,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication18setDesktopFileNameERK7QString',
+        name)
 
   @staticmethod
   def desktopFileName() -> str:
@@ -238,7 +236,8 @@ class QGuiApplication(QCoreApplication):
       The text Qt gave back.
     """
     #  QString QGuiApplication::desktopFileName()
-    return Rituals.call('ritual_ZN15QGuiApplication15desktopFileNameEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication15desktopFileNameEv')
 
   @staticmethod
   def allWindows() -> QList[QWindow]:
@@ -254,7 +253,8 @@ class QGuiApplication(QCoreApplication):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QWindowList QGuiApplication::allWindows()
-    address = Rituals.call('ritual_ZN15QGuiApplication10allWindowsEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication10allWindowsEv')
     from . import QWindow
     return QList[QWindow]._cuteOwning(address)
 
@@ -273,7 +273,8 @@ class QGuiApplication(QCoreApplication):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QWindowList QGuiApplication::topLevelWindows()
-    address = Rituals.call('ritual_ZN15QGuiApplication15topLevelWindowsEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication15topLevelWindowsEv')
     from . import QWindow
     return QList[QWindow]._cuteOwning(address)
 
@@ -300,10 +301,9 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QWindow *QGuiApplication::topLevelAt(const QPoint &pos)
-    address = Rituals.call(
-        'ritual_ZN15QGuiApplication10topLevelAtERK6QPoint',
-        CuteMixin._valueOf(pos),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication10topLevelAtERK6QPoint',
+        CuteMixin._valueOf(pos))
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -322,10 +322,9 @@ class QGuiApplication(QCoreApplication):
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
     """
     #  void QGuiApplication::setWindowIcon(const QIcon &icon)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication13setWindowIconERK5QIcon',
-        CuteMixin._valueOf(icon),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication13setWindowIconERK5QIcon',
+        CuteMixin._valueOf(icon))
 
   @staticmethod
   def windowIcon() -> QIcon:
@@ -341,7 +340,8 @@ class QGuiApplication(QCoreApplication):
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
     #  QIcon QGuiApplication::windowIcon()
-    address = Rituals.call('ritual_ZN15QGuiApplication10windowIconEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication10windowIconEv')
     from . import QIcon
     return QIcon._cuteOwning(address)
 
@@ -359,7 +359,8 @@ class QGuiApplication(QCoreApplication):
       The text Qt gave back.
     """
     #  QString QGuiApplication::platformName()
-    return Rituals.call('ritual_ZN15QGuiApplication12platformNameEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication12platformNameEv')
 
   @staticmethod
   def modalWindow() -> Optional[QWindow]:
@@ -376,7 +377,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QWindow *QGuiApplication::modalWindow()
-    address = Rituals.call('ritual_ZN15QGuiApplication11modalWindowEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication11modalWindowEv')
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -395,7 +397,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QWindow *QGuiApplication::focusWindow()
-    address = Rituals.call('ritual_ZN15QGuiApplication11focusWindowEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication11focusWindowEv')
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -414,7 +417,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QObject *QGuiApplication::focusObject()
-    address = Rituals.call('ritual_ZN15QGuiApplication11focusObjectEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication11focusObjectEv')
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -432,7 +436,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QScreen *QGuiApplication::primaryScreen()
-    address = Rituals.call('ritual_ZN15QGuiApplication13primaryScreenEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication13primaryScreenEv')
     from . import QScreen
     return QScreen._cuteAt(address)
 
@@ -450,7 +455,8 @@ class QGuiApplication(QCoreApplication):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QScreen *> QGuiApplication::screens()
-    address = Rituals.call('ritual_ZN15QGuiApplication7screensEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication7screensEv')
     from . import QScreen
     return QList[QScreen]._cuteOwning(address)
 
@@ -477,10 +483,9 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QScreen *QGuiApplication::screenAt(const QPoint &point)
-    address = Rituals.call(
-        'ritual_ZN15QGuiApplication8screenAtERK6QPoint',
-        CuteMixin._valueOf(point),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication8screenAtERK6QPoint',
+        CuteMixin._valueOf(point))
     from . import QScreen
     return QScreen._cuteAt(address)
 
@@ -500,7 +505,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QCursor *QGuiApplication::overrideCursor()
-    address = Rituals.call('ritual_ZN15QGuiApplication14overrideCursorEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication14overrideCursorEv')
     from . import QCursor
     return QCursor._cuteAt(address)
 
@@ -521,10 +527,9 @@ class QGuiApplication(QCoreApplication):
       own.
     """
     #  void QGuiApplication::setOverrideCursor(const QCursor &a0)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication17setOverrideCursorERK7QCursor',
-        CuteMixin._valueOf(cursor),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication17setOverrideCursorERK7QCursor',
+        CuteMixin._valueOf(cursor))
 
   @staticmethod
   @overload(QCursor)
@@ -544,10 +549,10 @@ class QGuiApplication(QCoreApplication):
       own.
     """
     #  void QGuiApplication::changeOverrideCursor(const QCursor &a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGuiApplication20changeOverrideCursorERK7QCursor',
-        CuteMixin._valueOf(cursor),
-    )
+        CuteMixin._valueOf(cursor))
 
   @staticmethod
   def restoreOverrideCursor() -> None:
@@ -558,7 +563,8 @@ class QGuiApplication(QCoreApplication):
     https://doc.qt.io/qt-6/qguiapplication.html#restoreOverrideCursor
     """
     #  void QGuiApplication::restoreOverrideCursor()
-    Rituals.call('ritual_ZN15QGuiApplication21restoreOverrideCursorEv')
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication21restoreOverrideCursorEv')
 
   @staticmethod
   def font() -> QFont:
@@ -574,7 +580,7 @@ class QGuiApplication(QCoreApplication):
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
     #  QFont QGuiApplication::font()
-    address = Rituals.call('ritual_ZN15QGuiApplication4fontEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN15QGuiApplication4fontEv')
     from . import QFont
     return QFont._cuteOwning(address)
 
@@ -593,10 +599,9 @@ class QGuiApplication(QCoreApplication):
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QGuiApplication::setFont(const QFont &a0)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication7setFontERK5QFont',
-        CuteMixin._valueOf(font),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication7setFontERK5QFont',
+        CuteMixin._valueOf(font))
 
   @staticmethod
   def clipboard() -> Optional[QClipboard]:
@@ -613,7 +618,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QClipboard *QGuiApplication::clipboard()
-    address = Rituals.call('ritual_ZN15QGuiApplication9clipboardEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication9clipboardEv')
     from . import QClipboard
     return QClipboard._cuteAt(address)
 
@@ -631,7 +637,8 @@ class QGuiApplication(QCoreApplication):
       A new cute QPalette around the copy Qt gave back. Python owns it.
     """
     #  QPalette QGuiApplication::palette()
-    address = Rituals.call('ritual_ZN15QGuiApplication7paletteEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication7paletteEv')
     from . import QPalette
     return QPalette._cuteOwning(address)
 
@@ -651,10 +658,9 @@ class QGuiApplication(QCoreApplication):
       own.
     """
     #  void QGuiApplication::setPalette(const QPalette &pal)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication10setPaletteERK8QPalette',
-        CuteMixin._valueOf(pal),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication10setPaletteERK8QPalette',
+        CuteMixin._valueOf(pal))
 
   @staticmethod
   def keyboardModifiers() -> Qt.KeyboardModifiers:
@@ -671,9 +677,8 @@ class QGuiApplication(QCoreApplication):
       The value standing for the combination Qt gave back.
     """
     #  Qt::KeyboardModifiers QGuiApplication::keyboardModifiers()
-    return Qt.KeyboardModifiers(Rituals.call(
-        'ritual_ZN15QGuiApplication17keyboardModifiersEv',
-    ))
+    return Qt.KeyboardModifiers(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication17keyboardModifiersEv'))
 
   @staticmethod
   def queryKeyboardModifiers() -> Qt.KeyboardModifiers:
@@ -691,9 +696,8 @@ class QGuiApplication(QCoreApplication):
       The value standing for the combination Qt gave back.
     """
     #  Qt::KeyboardModifiers QGuiApplication::queryKeyboardModifiers()
-    return Qt.KeyboardModifiers(Rituals.call(
-        'ritual_ZN15QGuiApplication22queryKeyboardModifiersEv',
-    ))
+    return Qt.KeyboardModifiers(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication22queryKeyboardModifiersEv'))
 
   @staticmethod
   def mouseButtons() -> Qt.MouseButtons:
@@ -709,9 +713,8 @@ class QGuiApplication(QCoreApplication):
       The value standing for the combination Qt gave back.
     """
     #  Qt::MouseButtons QGuiApplication::mouseButtons()
-    return Qt.MouseButtons(Rituals.call(
-        'ritual_ZN15QGuiApplication12mouseButtonsEv',
-    ))
+    return Qt.MouseButtons(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication12mouseButtonsEv'))
 
   @staticmethod
   @overload(Qt.LayoutDirection)
@@ -731,11 +734,10 @@ class QGuiApplication(QCoreApplication):
     """
     #  void QGuiApplication::setLayoutDirection(Qt::LayoutDirection
     #      direction)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGuiApplication18setLayoutDirectionEN2Qt15LayoutDirecti'
-        'onE',
-        direction.value,
-    )
+        'onE', direction.value)
 
   @staticmethod
   def layoutDirection() -> Qt.LayoutDirection:
@@ -754,9 +756,8 @@ class QGuiApplication(QCoreApplication):
       'Qt.LayoutDirection(number)' gives.
     """
     #  Qt::LayoutDirection QGuiApplication::layoutDirection()
-    return Qt.LayoutDirection(Rituals.call(
-        'ritual_ZN15QGuiApplication15layoutDirectionEv',
-    ))
+    return Qt.LayoutDirection(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication15layoutDirectionEv'))
 
   @staticmethod
   def isRightToLeft() -> bool:
@@ -766,7 +767,8 @@ class QGuiApplication(QCoreApplication):
     Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#isRightToLeft
     """
     #  bool QGuiApplication::isRightToLeft()
-    return Rituals.call('ritual_ZN15QGuiApplication13isRightToLeftEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication13isRightToLeftEv')
 
   @staticmethod
   def isLeftToRight() -> bool:
@@ -776,7 +778,8 @@ class QGuiApplication(QCoreApplication):
     Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#isLeftToRight
     """
     #  bool QGuiApplication::isLeftToRight()
-    return Rituals.call('ritual_ZN15QGuiApplication13isLeftToRightEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication13isLeftToRightEv')
 
   @staticmethod
   def styleHints() -> Optional[QStyleHints]:
@@ -793,7 +796,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QStyleHints *QGuiApplication::styleHints()
-    address = Rituals.call('ritual_ZN15QGuiApplication10styleHintsEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication10styleHintsEv')
     from . import QStyleHints
     return QStyleHints._cuteAt(address)
 
@@ -813,7 +817,8 @@ class QGuiApplication(QCoreApplication):
       Passed on as it is.
     """
     #  void QGuiApplication::setDesktopSettingsAware(bool on)
-    Rituals.call('ritual_ZN15QGuiApplication23setDesktopSettingsAwareEb', on)
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication23setDesktopSettingsAwareEb', on)
 
   @staticmethod
   def desktopSettingsAware() -> bool:
@@ -824,7 +829,8 @@ class QGuiApplication(QCoreApplication):
     https://doc.qt.io/qt-6/qguiapplication.html#desktopSettingsAware
     """
     #  bool QGuiApplication::desktopSettingsAware()
-    return Rituals.call('ritual_ZN15QGuiApplication20desktopSettingsAwareEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication20desktopSettingsAwareEv')
 
   @staticmethod
   def inputMethod() -> Optional[QInputMethod]:
@@ -841,7 +847,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QInputMethod *QGuiApplication::inputMethod()
-    address = Rituals.call('ritual_ZN15QGuiApplication11inputMethodEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication11inputMethodEv')
     from . import QInputMethod
     return QInputMethod._cuteAt(address)
 
@@ -862,9 +869,8 @@ class QGuiApplication(QCoreApplication):
       no object.
     """
     #  QPlatformNativeInterface *QGuiApplication::platformNativeInterface()
-    address = Rituals.call(
-        'ritual_ZN15QGuiApplication23platformNativeInterfaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication23platformNativeInterfaceEv')
     from . import QPlatformNativeInterface
     return QPlatformNativeInterface._cuteAt(address)
 
@@ -894,10 +900,10 @@ class QGuiApplication(QCoreApplication):
     """
     #  QFunctionPointer QGuiApplication::platformFunction(const QByteArray
     #      &function)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGuiApplication16platformFunctionERK10QByteArray',
-        CuteMixin._valueOf(function),
-    )
+        CuteMixin._valueOf(function))
 
   @staticmethod
   @overload(bool)
@@ -915,9 +921,9 @@ class QGuiApplication(QCoreApplication):
       Passed on as it is.
     """
     #  void QGuiApplication::setQuitOnLastWindowClosed(bool quit)
-    Rituals.call(
-        'ritual_ZN15QGuiApplication25setQuitOnLastWindowClosedEb', quit,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication25setQuitOnLastWindowClosedEb',
+        quit)
 
   @staticmethod
   def quitOnLastWindowClosed() -> bool:
@@ -928,9 +934,8 @@ class QGuiApplication(QCoreApplication):
     https://doc.qt.io/qt-6/qguiapplication.html#quitOnLastWindowClosed
     """
     #  bool QGuiApplication::quitOnLastWindowClosed()
-    return Rituals.call(
-        'ritual_ZN15QGuiApplication22quitOnLastWindowClosedEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication22quitOnLastWindowClosedEv')
 
   @staticmethod
   def applicationState() -> Qt.ApplicationState:
@@ -949,9 +954,8 @@ class QGuiApplication(QCoreApplication):
       'Qt.ApplicationState(number)' gives.
     """
     #  Qt::ApplicationState QGuiApplication::applicationState()
-    return Qt.ApplicationState(Rituals.call(
-        'ritual_ZN15QGuiApplication16applicationStateEv',
-    ))
+    return Qt.ApplicationState(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplication16applicationStateEv'))
 
   @staticmethod
   @overload(Qt.HighDpiScaleFactorRoundingPolicy)
@@ -974,11 +978,10 @@ class QGuiApplication(QCoreApplication):
     """
     #  void QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::
     #      HighDpiScaleFactorRoundingPolicy policy)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGuiApplication35setHighDpiScaleFactorRoundingPolicyEN2'
-        'Qt32HighDpiScaleFactorRoundingPolicyE',
-        policy.value,
-    )
+        'Qt32HighDpiScaleFactorRoundingPolicyE', policy.value)
 
   @staticmethod
   def highDpiScaleFactorRoundingPolicy(
@@ -1000,9 +1003,9 @@ class QGuiApplication(QCoreApplication):
     """
     #  Qt::HighDpiScaleFactorRoundingPolicy
     #      QGuiApplication::highDpiScaleFactorRoundingPolicy()
-    return Qt.HighDpiScaleFactorRoundingPolicy(Rituals.call(
-        'ritual_ZN15QGuiApplication32highDpiScaleFactorRoundingPolicyEv',
-    ))
+    return Qt.HighDpiScaleFactorRoundingPolicy(Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN15QGuiApplication32highDpiScaleFactorRoundingPolicyEv'))
 
   @staticmethod
   def exec() -> int:
@@ -1012,7 +1015,7 @@ class QGuiApplication(QCoreApplication):
     Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#exec
     """
     #  int QGuiApplication::exec()
-    return Rituals.call('ritual_ZN15QGuiApplication4execEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN15QGuiApplication4execEv')
 
   @staticmethod
   def sync() -> None:
@@ -1022,7 +1025,7 @@ class QGuiApplication(QCoreApplication):
     Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#sync
     """
     #  void QGuiApplication::sync()
-    Rituals.call('ritual_ZN15QGuiApplication4syncEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN15QGuiApplication4syncEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1242,9 +1245,9 @@ class QGuiApplication(QCoreApplication):
       Passed on as it is. May be left out, as in Qt: it is then 396288.
     """
     #  QGuiApplication::QGuiApplication(int &argc, char **argv, int a2)
-    self._noteCreation(QGuiApplication, lambda: Rituals.call(
-        'ritual_ZN15QGuiApplicationC1ERiPPci', *self._startTextsOf(argv), a2,
-    ))
+    self._noteCreation(QGuiApplication, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplicationC1ERiPPci',
+        *self._startTextsOf(argv), a2))
     self._getUglySide()
 
   @overload(QGuiApplicationPrivate)
@@ -1265,10 +1268,9 @@ class QGuiApplication(QCoreApplication):
       change: the change is seen in the object.
     """
     #  QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)
-    self._noteCreation(QGuiApplication, lambda: Rituals.call(
-        'ritual_ZN15QGuiApplicationC1ER22QGuiApplicationPrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QGuiApplication, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QGuiApplicationC1ER22QGuiApplicationPrivate',
+        self._addressOf(p)))
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

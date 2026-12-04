@@ -116,9 +116,8 @@ class QGeoMapCircleGeometry(QGeoMapPolygonGeometry):
     https://doc.qt.io/qt-6/qgeomapcirclegeometry.html#QGeoMapCircleGeometry
     """
     #  QGeoMapCircleGeometry::QGeoMapCircleGeometry()
-    self._noteCreation(QGeoMapCircleGeometry, lambda: Rituals.call(
-        'ritual_ZN21QGeoMapCircleGeometryC1Ev',
-    ))
+    self._noteCreation(QGeoMapCircleGeometry, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QGeoMapCircleGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

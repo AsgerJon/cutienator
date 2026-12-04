@@ -153,9 +153,8 @@ class QSwipeGestureRecognizer(QGestureRecognizer):
     https://doc.qt.io/qt-6/qswipegesturerecognizer.html
     """
     #  QSwipeGestureRecognizer::QSwipeGestureRecognizer()
-    self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN23QSwipeGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QSwipeGestureRecognizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSwipeGestureRecognizer) -> None:
@@ -176,9 +175,9 @@ class QSwipeGestureRecognizer(QGestureRecognizer):
     """
     #  QSwipeGestureRecognizer::QSwipeGestureRecognizer(const
     #      QSwipeGestureRecognizer &other)
-    self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN23QSwipeGestureRecognizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QSwipeGestureRecognizerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

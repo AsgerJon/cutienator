@@ -125,10 +125,9 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
     """
     #  QString QQuickTimelineAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickTimelineAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN23QQuickTimelineAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,10 +366,9 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTimelineAnimation::QQuickTimelineAnimation(QObject *parent)
-    self._noteCreation(QQuickTimelineAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickTimelineAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTimelineAnimation, lambda: Rituals.callFrom(
+        'QtQuickTimeline', 'ritual_ZN23QQuickTimelineAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

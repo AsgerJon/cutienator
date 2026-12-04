@@ -288,9 +288,8 @@ class QPaintEvent(QEvent):
       Python's own.
     """
     #  QPaintEvent::QPaintEvent(const QPaintEvent &a0)
-    self._noteCreation(QPaintEvent, lambda: Rituals.call(
-        'ritual_ZN11QPaintEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QPaintEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPaintEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QRegion)
   def __init__(self, paintRegion: QRegion) -> None:
@@ -308,9 +307,9 @@ class QPaintEvent(QEvent):
       own.
     """
     #  QPaintEvent::QPaintEvent(const QRegion &paintRegion)
-    self._noteCreation(QPaintEvent, lambda: Rituals.call(
-        'ritual_ZN11QPaintEventC1ERK7QRegion', self._valueOf(paintRegion),
-    ))
+    self._noteCreation(QPaintEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPaintEventC1ERK7QRegion',
+        self._valueOf(paintRegion)))
 
   @overload(QRect)
   def __init__(self, paintRect: QRect) -> None:
@@ -327,9 +326,9 @@ class QPaintEvent(QEvent):
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  QPaintEvent::QPaintEvent(const QRect &paintRect)
-    self._noteCreation(QPaintEvent, lambda: Rituals.call(
-        'ritual_ZN11QPaintEventC1ERK5QRect', self._valueOf(paintRect),
-    ))
+    self._noteCreation(QPaintEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPaintEventC1ERK5QRect',
+        self._valueOf(paintRect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

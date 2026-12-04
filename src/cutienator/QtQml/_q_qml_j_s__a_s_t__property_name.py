@@ -245,9 +245,9 @@ class PropertyName(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::PropertyName::PropertyName()
-    self._noteCreation(PropertyName, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12PropertyNameC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(PropertyName, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12PropertyNameC1Ev',
+        self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

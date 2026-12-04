@@ -198,10 +198,9 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     """
     #  QString QQuick3DCustomMaterial::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuick3DCustomMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DCustomMaterial2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(THIS, Dirty)
@@ -225,10 +224,10 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     """
     #  void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial &that,
     #      QQuick3DCustomMaterial::Dirty type)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DCustomMaterial9markDirtyERS_NS_5DirtyE',
-        CuteMixin._addressOf(that), type.value,
-    )
+        CuteMixin._addressOf(that), type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1168,10 +1167,9 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DCustomMaterial::QQuick3DCustomMaterial(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DCustomMaterial, lambda: Rituals.call(
-        'ritual_ZN22QQuick3DCustomMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DCustomMaterial, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DCustomMaterialC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,10 +131,9 @@ class QKeyEventTransition(QEventTransition):
       The text Qt gave back.
     """
     #  QString QKeyEventTransition::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QKeyEventTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN19QKeyEventTransition2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,10 +290,9 @@ class QKeyEventTransition(QEventTransition):
       object. May be left out, as in Qt: it is then None.
     """
     #  QKeyEventTransition::QKeyEventTransition(QState *sourceState)
-    self._noteCreation(QKeyEventTransition, lambda: Rituals.call(
-        'ritual_ZN19QKeyEventTransitionC1EP6QState',
-        self._addressOf(sourceState),
-    ))
+    self._noteCreation(QKeyEventTransition, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN19QKeyEventTransitionC1EP6QState',
+        self._addressOf(sourceState)))
 
   @overload(QObject, QEvent.Type, int)
   @overload(NoneType, QEvent.Type, int)
@@ -336,11 +334,11 @@ class QKeyEventTransition(QEventTransition):
     """
     #  QKeyEventTransition::QKeyEventTransition(QObject *object, QEvent::Type
     #      type, int key, QState *sourceState)
-    self._noteCreation(QKeyEventTransition, lambda: Rituals.call(
+    self._noteCreation(QKeyEventTransition, lambda: Rituals.callFrom(
+        'QtStateMachine',
         'ritual_ZN19QKeyEventTransitionC1EP7QObjectN6QEvent4TypeEiP6QState',
         self._addressOf(object, 'QObject'), type.value, key,
-        self._addressOf(sourceState),
-    ))
+        self._addressOf(sourceState)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,10 +116,10 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickFileDialogImplPrivate
     #      *QQuickFileDialogImplPrivate::get(QQuickFileDialogImpl *dialog)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickFileDialogImplPrivate3getEP20QQuickFileDialogImpl',
-        CuteMixin._addressOf(dialog),
-    )
+        CuteMixin._addressOf(dialog))
     return QQuickFileDialogImplPrivate._cuteAt(address)
 
   @staticmethod
@@ -138,9 +138,9 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  QDir::SortFlags QQuickFileDialogImplPrivate::fileListSortFlags()
-    return QDir.SortFlags(Rituals.call(
-        'ritual_ZN27QQuickFileDialogImplPrivate17fileListSortFlagsEv',
-    ))
+    return QDir.SortFlags(Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN27QQuickFileDialogImplPrivate17fileListSortFlagsEv'))
 
   @staticmethod
   @overload(QDir)
@@ -165,10 +165,10 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QFileInfoList QQuickFileDialogImplPrivate::fileList(const QDir &dir)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickFileDialogImplPrivate8fileListERK4QDir',
-        CuteMixin._valueOf(dir),
-    )
+        CuteMixin._valueOf(dir))
     from ..QtCore import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
@@ -593,9 +593,9 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickfiledialogimplprivate.html
     """
     #  QQuickFileDialogImplPrivate::QQuickFileDialogImplPrivate()
-    self._noteCreation(QQuickFileDialogImplPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickFileDialogImplPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickFileDialogImplPrivate, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN27QQuickFileDialogImplPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

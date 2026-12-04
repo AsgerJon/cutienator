@@ -398,9 +398,8 @@ class QSSGRenderPickResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderpickresult.html#QSSGRenderPickResult
     """
     #  QSSGRenderPickResult::QSSGRenderPickResult()
-    self._noteCreation(QSSGRenderPickResult, lambda: Rituals.call(
-        'ritual_ZN20QSSGRenderPickResultC1Ev',
-    ))
+    self._noteCreation(QSSGRenderPickResult, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGRenderPickResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderPickResult) -> None:
@@ -421,9 +420,9 @@ class QSSGRenderPickResult(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderPickResult::QSSGRenderPickResult(const QSSGRenderPickResult
     #      &other)
-    self._noteCreation(QSSGRenderPickResult, lambda: Rituals.call(
-        'ritual_ZN20QSSGRenderPickResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderPickResult, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGRenderPickResultC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -272,9 +272,8 @@ class QStyleOptionTabBarBase(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiontabbarbase.html#QStyleOptionTabBarBase
     """
     #  QStyleOptionTabBarBase::QStyleOptionTabBarBase()
-    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionTabBarBaseC1Ev',
-    ))
+    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionTabBarBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabBarBase) -> None:
@@ -295,9 +294,9 @@ class QStyleOptionTabBarBase(QStyleOption):
     """
     #  QStyleOptionTabBarBase::QStyleOptionTabBarBase(const
     #      QStyleOptionTabBarBase &other)
-    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionTabBarBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionTabBarBaseC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -316,9 +315,8 @@ class QStyleOptionTabBarBase(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionTabBarBase::QStyleOptionTabBarBase(int version)
-    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.call(
-        'ritual_ZN22QStyleOptionTabBarBaseC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QStyleOptionTabBarBaseC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

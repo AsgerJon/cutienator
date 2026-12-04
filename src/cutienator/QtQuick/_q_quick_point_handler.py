@@ -127,10 +127,9 @@ class QQuickPointHandler(QQuickSinglePointHandler):
       The text Qt gave back.
     """
     #  QString QQuickPointHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickPointHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickPointHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,10 +235,9 @@ class QQuickPointHandler(QQuickSinglePointHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPointHandler::QQuickPointHandler(QQuickItem *parent)
-    self._noteCreation(QQuickPointHandler, lambda: Rituals.call(
-        'ritual_ZN18QQuickPointHandlerC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickPointHandler, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickPointHandlerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

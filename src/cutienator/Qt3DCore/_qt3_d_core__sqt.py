@@ -301,9 +301,8 @@ class Sqt(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-sqt.html#Sqt
     """
     #  Qt3DCore::Sqt::Sqt()
-    self._noteCreation(Sqt, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore3SqtC1Ev',
-    ))
+    self._noteCreation(Sqt, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Sqt) -> None:
@@ -321,9 +320,8 @@ class Sqt(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Qt3DCore::Sqt::Sqt(const Qt3DCore::Sqt &other)
-    self._noteCreation(Sqt, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore3SqtC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Sqt, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

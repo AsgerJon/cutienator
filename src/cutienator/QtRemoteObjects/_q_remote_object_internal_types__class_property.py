@@ -278,9 +278,9 @@ class ClassProperty(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectinternaltypes-classproperty.html
     """
     #  QRemoteObjectInternalTypes::ClassProperty::ClassProperty()
-    self._noteCreation(ClassProperty, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1Ev',
-    ))
+    self._noteCreation(ClassProperty, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClassProperty) -> None:
@@ -302,10 +302,10 @@ class ClassProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::ClassProperty::ClassProperty(const
     #      QRemoteObjectInternalTypes::ClassProperty &other)
-    self._noteCreation(ClassProperty, lambda: Rituals.call(
+    self._noteCreation(ClassProperty, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,10 +172,9 @@ class QFileSystemModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QFileSystemModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QFileSystemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QFileSystemModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1401,10 +1400,9 @@ class QFileSystemModel(QAbstractItemModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileSystemModel::QFileSystemModel(QObject *parent)
-    self._noteCreation(QFileSystemModel, lambda: Rituals.call(
-        'ritual_ZN16QFileSystemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QFileSystemModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QFileSystemModelPrivate)
   @overload(QFileSystemModelPrivate, QObject)
@@ -1435,10 +1433,10 @@ class QFileSystemModel(QAbstractItemModel):
     """
     #  QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0,
     #      QObject *parent)
-    self._noteCreation(QFileSystemModel, lambda: Rituals.call(
+    self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

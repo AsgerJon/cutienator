@@ -199,9 +199,9 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
       """
       #  QAbstractOAuth2Private::CallerInfo::CallerInfo()
       self._noteCreation(
-          QAbstractOAuth2Private.CallerInfo, lambda: Rituals.call(
-              'ritual_ZN22QAbstractOAuth2Private10CallerInfoC1Ev',
-          ))
+          QAbstractOAuth2Private.CallerInfo, lambda: Rituals.callFrom(
+              'QtNetworkAuth',
+              'ritual_ZN22QAbstractOAuth2Private10CallerInfoC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,9 +412,9 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
       """
       #  QAbstractOAuth2Private::RequestAndBody::RequestAndBody()
       self._noteCreation(
-          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.call(
-              'ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1Ev',
-          ))
+          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.callFrom(
+              'QtNetworkAuth',
+              'ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QAbstractOAuth2Private.RequestAndBody) -> None:
@@ -437,10 +437,10 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
       #  QAbstractOAuth2Private::RequestAndBody::RequestAndBody(const
       #      QAbstractOAuth2Private::RequestAndBody &other)
       self._noteCreation(
-          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.call(
+          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.callFrom(
+              'QtNetworkAuth',
               'ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,11 +492,10 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     """
     #  QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
     #      &scopeTokens)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN22QAbstractOAuth2Private11joinedScopeERK4QSetI10QByteArra'
-        'yE',
-        CuteMixin._valueOf(scopeTokens),
-    )
+        'yE', CuteMixin._valueOf(scopeTokens))
 
   @staticmethod
   def generateRandomState() -> str:
@@ -513,9 +512,9 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
       The text Qt gave back.
     """
     #  QString QAbstractOAuth2Private::generateRandomState()
-    return Rituals.call(
-        'ritual_ZN22QAbstractOAuth2Private19generateRandomStateEv',
-    )
+    return Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN22QAbstractOAuth2Private19generateRandomStateEv')
 
   @staticmethod
   def generateNonce() -> str:
@@ -532,7 +531,9 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
       The text Qt gave back.
     """
     #  QString QAbstractOAuth2Private::generateNonce()
-    return Rituals.call('ritual_ZN22QAbstractOAuth2Private13generateNonceEv')
+    return Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN22QAbstractOAuth2Private13generateNonceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

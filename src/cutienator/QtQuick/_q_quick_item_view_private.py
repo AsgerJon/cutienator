@@ -486,9 +486,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       """
       #  QQuickItemViewPrivate::ChangeResult::ChangeResult()
       self._noteCreation(
-          QQuickItemViewPrivate.ChangeResult, lambda: Rituals.call(
-              'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1Ev',
-          ))
+          QQuickItemViewPrivate.ChangeResult, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickItemViewPrivate.ChangeResult) -> None:
@@ -511,10 +511,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       #  QQuickItemViewPrivate::ChangeResult::ChangeResult(const
       #      QQuickItemViewPrivate::ChangeResult &other)
       self._noteCreation(
-          QQuickItemViewPrivate.ChangeResult, lambda: Rituals.call(
+          QQuickItemViewPrivate.ChangeResult, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,11 +751,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       #  QQuickItemViewPrivate::MovedItem::MovedItem(FxViewItem *i,
       #      QQmlChangeSet::MoveKey k)
       self._noteCreation(
-          QQuickItemViewPrivate.MovedItem, lambda: Rituals.call(
+          QQuickItemViewPrivate.MovedItem, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate9MovedItemC1EP10FxViewItemN1'
-              '3QQmlChangeSet7MoveKeyE',
-              self._addressOf(i), self._valueOf(k),
-          ))
+              '3QQmlChangeSet7MoveKeyE', self._addressOf(i),
+              self._valueOf(k)))
 
     @overload(THIS)
     def __init__(self, other: QQuickItemViewPrivate.MovedItem) -> None:
@@ -778,10 +778,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       #  QQuickItemViewPrivate::MovedItem::MovedItem(const
       #      QQuickItemViewPrivate::MovedItem &other)
       self._noteCreation(
-          QQuickItemViewPrivate.MovedItem, lambda: Rituals.call(
+          QQuickItemViewPrivate.MovedItem, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate9MovedItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,10 +832,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       no object.
     """
     #  QQuickItemViewPrivate *QQuickItemViewPrivate::get(QQuickItemView *o)
-    address = Rituals.call(
-        'ritual_ZN21QQuickItemViewPrivate3getEP14QQuickItemView',
-        CuteMixin._addressOf(o),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickItemViewPrivate3getEP14QQuickItemView',
+        CuteMixin._addressOf(o))
     return QQuickItemViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

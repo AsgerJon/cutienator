@@ -279,9 +279,9 @@ class QQsbIODeviceCollection(QQsbCollection):
     """
     #  QQsbIODeviceCollection::QQsbIODeviceCollection(const QString
     #      &filePath)
-    self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.call(
-        'ritual_ZN22QQsbIODeviceCollectionC1ERK7QString', filePath,
-    ))
+    self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN22QQsbIODeviceCollectionC1ERK7QString',
+        filePath))
 
   @overload(QIODevice)
   def __init__(self, dev: QIODevice) -> None:
@@ -301,10 +301,9 @@ class QQsbIODeviceCollection(QQsbCollection):
       change: the change is seen in the object.
     """
     #  QQsbIODeviceCollection::QQsbIODeviceCollection(QIODevice &dev)
-    self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.call(
-        'ritual_ZN22QQsbIODeviceCollectionC1ER9QIODevice',
-        self._addressOf(dev),
-    ))
+    self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN22QQsbIODeviceCollectionC1ER9QIODevice',
+        self._addressOf(dev)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,9 +462,9 @@ class QQsbIODeviceCollection(QQsbCollection):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQsbIODeviceCollection::dumpInfo(const QString &device)
-    Rituals.call(
-        'ritual_ZN22QQsbIODeviceCollection8dumpInfoERK7QString', device,
-    )
+    Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN22QQsbIODeviceCollection8dumpInfoERK7QString', device)
 
   @staticmethod
   @overload(QIODevice)
@@ -484,7 +483,7 @@ class QQsbIODeviceCollection(QQsbCollection):
       change: the change is seen in the object.
     """
     #  void QQsbIODeviceCollection::dumpInfo(QIODevice &device)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN22QQsbIODeviceCollection8dumpInfoER9QIODevice',
-        CuteMixin._addressOf(device),
-    )
+        CuteMixin._addressOf(device))

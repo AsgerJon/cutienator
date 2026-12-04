@@ -131,10 +131,9 @@ class QChronoTimer(QObject):
       The text Qt gave back.
     """
     #  QString QChronoTimer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QChronoTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QChronoTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,11 +366,10 @@ class QChronoTimer(QObject):
     """
     #  QChronoTimer::QChronoTimer(std::chrono::nanoseconds nsec, QObject
     #      *parent)
-    self._noteCreation(QChronoTimer, lambda: Rituals.call(
+    self._noteCreation(QChronoTimer, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QChronoTimerC1ENSt6chrono8durationIlSt5ratioILl1ELl1000'
-        '000000EEEEP7QObject',
-        nsec, self._addressOf(parent, 'QObject'),
-    ))
+        '000000EEEEP7QObject', nsec, self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -391,10 +389,9 @@ class QChronoTimer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QChronoTimer::QChronoTimer(QObject *parent)
-    self._noteCreation(QChronoTimer, lambda: Rituals.call(
-        'ritual_ZN12QChronoTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QChronoTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QChronoTimerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

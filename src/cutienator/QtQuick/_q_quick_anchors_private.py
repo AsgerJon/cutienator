@@ -139,10 +139,9 @@ class QQuickAnchorsPrivate(QObjectPrivate):
       no object.
     """
     #  QQuickAnchorsPrivate *QQuickAnchorsPrivate::get(QQuickAnchors *o)
-    address = Rituals.call(
-        'ritual_ZN20QQuickAnchorsPrivate3getEP13QQuickAnchors',
-        CuteMixin._addressOf(o),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickAnchorsPrivate3getEP13QQuickAnchors',
+        CuteMixin._addressOf(o))
     return QQuickAnchorsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1554,10 +1553,9 @@ class QQuickAnchorsPrivate(QObjectPrivate):
       object.
     """
     #  QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)
-    self._noteCreation(QQuickAnchorsPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem',
-        self._addressOf(i),
-    ))
+    self._noteCreation(QQuickAnchorsPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem',
+        self._addressOf(i)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

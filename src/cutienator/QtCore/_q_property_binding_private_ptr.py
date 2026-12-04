@@ -283,10 +283,9 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPropertyBindingPrivatePtr &lhs, const
     #      QPropertyBindingPrivatePtr &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK26QPropertyBindingPrivatePtrS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK26QPropertyBindingPrivatePtrS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -315,10 +314,9 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPropertyBindingPrivatePtr &lhs, const
     #      QPropertyBindingPrivatePtr &rhs)
-    return Rituals.call(
-        'ritual_ZneRK26QPropertyBindingPrivatePtrS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK26QPropertyBindingPrivatePtrS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -344,9 +342,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpropertybindingprivateptr.html
     """
     #  QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr()
-    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.call(
-        'ritual_ZN26QPropertyBindingPrivatePtrC1Ev',
-    ))
+    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QPropertyBindingPrivatePtrC1Ev'))
 
   @overload(THIS)
   def __init__(self, o: QPropertyBindingPrivatePtr) -> None:
@@ -367,9 +364,9 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr(const
     #      QPropertyBindingPrivatePtr &o)
-    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.call(
-        'ritual_ZN26QPropertyBindingPrivatePtrC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QPropertyBindingPrivatePtrC1ERKS_',
+        self._valueOf(o)))
 
   @overload(int)
   @overload(NoneType)
@@ -391,10 +388,10 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
       as no address.
     """
     #  QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr(T *data)
-    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.call(
+    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN26QPropertyBindingPrivatePtrC1EPN9QtPrivate10RefCountedE',
-        data,
-    ))
+        data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

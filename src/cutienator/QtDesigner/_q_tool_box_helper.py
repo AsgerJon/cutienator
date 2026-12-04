@@ -134,10 +134,9 @@ class QToolBoxHelper(QObject):
       The text Qt gave back.
     """
     #  QString QToolBoxHelper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QToolBoxHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14QToolBoxHelper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QToolBox)
@@ -156,10 +155,9 @@ class QToolBoxHelper(QObject):
       object.
     """
     #  void QToolBoxHelper::install(QToolBox *toolbox)
-    Rituals.call(
-        'ritual_ZN14QToolBoxHelper7installEP8QToolBox',
-        CuteMixin._addressOf(toolbox),
-    )
+    Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14QToolBoxHelper7installEP8QToolBox',
+        CuteMixin._addressOf(toolbox))
 
   @staticmethod
   @overload(QToolBox)
@@ -186,10 +184,9 @@ class QToolBoxHelper(QObject):
       no object.
     """
     #  QToolBoxHelper *QToolBoxHelper::helperOf(const QToolBox *toolbox)
-    address = Rituals.call(
-        'ritual_ZN14QToolBoxHelper8helperOfEPK8QToolBox',
-        CuteMixin._addressOf(toolbox),
-    )
+    address = Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14QToolBoxHelper8helperOfEPK8QToolBox',
+        CuteMixin._addressOf(toolbox))
     return QToolBoxHelper._cuteAt(address)
 
   @staticmethod
@@ -228,11 +225,11 @@ class QToolBoxHelper(QObject):
     """
     #  QMenu *QToolBoxHelper::addToolBoxContextMenuActions(const QToolBox
     #      *toolbox, QMenu *popup)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN14QToolBoxHelper28addToolBoxContextMenuActionsEPK8QToolBo'
-        'xP5QMenu',
-        CuteMixin._addressOf(toolbox), CuteMixin._addressOf(popup),
-    )
+        'xP5QMenu', CuteMixin._addressOf(toolbox),
+        CuteMixin._addressOf(popup))
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -571,9 +568,9 @@ class QToolBoxHelper(QObject):
       object.
     """
     #  QToolBoxHelper::QToolBoxHelper(QToolBox *toolbox)
-    self._noteCreation(QToolBoxHelper, lambda: Rituals.call(
-        'ritual_ZN14QToolBoxHelperC1EP8QToolBox', self._addressOf(toolbox),
-    ))
+    self._noteCreation(QToolBoxHelper, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN14QToolBoxHelperC1EP8QToolBox',
+        self._addressOf(toolbox)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -530,10 +530,9 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgCssProperties::QSvgCssProperties(const QXmlStreamAttributes
     #      &attributes)
-    self._noteCreation(QSvgCssProperties, lambda: Rituals.call(
-        'ritual_ZN17QSvgCssPropertiesC1ERK20QXmlStreamAttributes',
-        self._valueOf(attributes),
-    ))
+    self._noteCreation(QSvgCssProperties, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgCssPropertiesC1ERK20QXmlStreamAttributes',
+        self._valueOf(attributes)))
 
   @overload(THIS)
   def __init__(self, other: QSvgCssProperties) -> None:
@@ -553,9 +552,9 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSvgCssProperties::QSvgCssProperties(const QSvgCssProperties &other)
-    self._noteCreation(QSvgCssProperties, lambda: Rituals.call(
-        'ritual_ZN17QSvgCssPropertiesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgCssProperties, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgCssPropertiesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

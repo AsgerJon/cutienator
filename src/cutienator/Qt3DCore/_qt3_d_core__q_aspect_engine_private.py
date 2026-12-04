@@ -112,10 +112,10 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     """
     #  QAspectEnginePrivate
     #      *Qt3DCore::QAspectEnginePrivate::get(QAspectEngine *engine)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore20QAspectEnginePrivate3getEPNS_13QAspectEngineE',
-        CuteMixin._addressOf(engine),
-    )
+        CuteMixin._addressOf(engine))
     return QAspectEnginePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,9 +441,8 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     https://doc.qt.io/qt-6/qt3dcore-qaspectengineprivate.html
     """
     #  Qt3DCore::QAspectEnginePrivate::QAspectEnginePrivate()
-    self._noteCreation(QAspectEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore20QAspectEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QAspectEnginePrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore20QAspectEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

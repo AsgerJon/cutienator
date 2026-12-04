@@ -177,9 +177,8 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginefullscreenrequest.html
     """
     #  QWebEngineFullScreenRequest::QWebEngineFullScreenRequest()
-    self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.call(
-        'ritual_ZN27QWebEngineFullScreenRequestC1Ev',
-    ))
+    self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN27QWebEngineFullScreenRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineFullScreenRequest) -> None:
@@ -200,10 +199,9 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineFullScreenRequest::QWebEngineFullScreenRequest(const
     #      QWebEngineFullScreenRequest &other)
-    self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.call(
-        'ritual_ZN27QWebEngineFullScreenRequestC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN27QWebEngineFullScreenRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -706,9 +706,8 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
     https://doc.qt.io/qt-6/qndefnfcsmartposterrecord.html
     """
     #  QNdefNfcSmartPosterRecord::QNdefNfcSmartPosterRecord()
-    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecordC1Ev',
-    ))
+    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN25QNdefNfcSmartPosterRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNdefNfcSmartPosterRecord) -> None:
@@ -729,9 +728,9 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
     """
     #  QNdefNfcSmartPosterRecord::QNdefNfcSmartPosterRecord(const
     #      QNdefNfcSmartPosterRecord &other)
-    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN25QNdefNfcSmartPosterRecordC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QNdefRecord)
   def __init__(self, other: QNdefRecord) -> None:
@@ -752,10 +751,9 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
     """
     #  QNdefNfcSmartPosterRecord::QNdefNfcSmartPosterRecord(const QNdefRecord
     #      &other)
-    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecordC1ERK11QNdefRecord',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QNdefNfcSmartPosterRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN25QNdefNfcSmartPosterRecordC1ERK11QNdefRecord',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

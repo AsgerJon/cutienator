@@ -260,10 +260,10 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::IdentifierHashData::IdentifierHashData(IdentifierTable *table,
     #      int numBits)
-    self._noteCreation(IdentifierHashData, lambda: Rituals.call(
+    self._noteCreation(IdentifierHashData, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV418IdentifierHashDataC1EPNS_15IdentifierTableEi',
-        self._addressOf(table), numBits,
-    ))
+        self._addressOf(table), numBits))
 
   @overload(THIS)
   @overload(NoneType)
@@ -284,9 +284,9 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::IdentifierHashData::IdentifierHashData(IdentifierHashData *other)
-    self._noteCreation(IdentifierHashData, lambda: Rituals.call(
-        'ritual_ZN3QV418IdentifierHashDataC1EPS0_', self._addressOf(other),
-    ))
+    self._noteCreation(IdentifierHashData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV418IdentifierHashDataC1EPS0_',
+        self._addressOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

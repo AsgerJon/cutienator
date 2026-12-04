@@ -239,11 +239,10 @@ class QSingleShotTimer(QObject):
       #  QSingleShotTimer::StartTimerEvent::StartTimerEvent(QSingleShotTimer
       #      *timer, const QDeadlineTimer &deadline)
       self._noteCreation(
-          QSingleShotTimer.StartTimerEvent, lambda: Rituals.call(
+          QSingleShotTimer.StartTimerEvent, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN16QSingleShotTimer15StartTimerEventC1EPS_RK14QDeadl'
-              'ineTimer',
-              self._addressOf(timer), self._valueOf(deadline),
-          ))
+              'ineTimer', self._addressOf(timer), self._valueOf(deadline)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

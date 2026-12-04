@@ -114,11 +114,10 @@ class QRenderCapabilitiesPrivate(QObjectPrivate):
     #  const QRenderCapabilitiesPrivate
     #      *Qt3DRender::QRenderCapabilitiesPrivate::get(const
     #      QRenderCapabilities *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender26QRenderCapabilitiesPrivate3getEPKNS_19QRend'
-        'erCapabilitiesE',
-        CuteMixin._addressOf(q),
-    )
+        'erCapabilitiesE', CuteMixin._addressOf(q))
     return QRenderCapabilitiesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -958,9 +957,9 @@ class QRenderCapabilitiesPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qt3drender-qrendercapabilitiesprivate.html
     """
     #  Qt3DRender::QRenderCapabilitiesPrivate::QRenderCapabilitiesPrivate()
-    self._noteCreation(QRenderCapabilitiesPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender26QRenderCapabilitiesPrivateC1Ev',
-    ))
+    self._noteCreation(QRenderCapabilitiesPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender26QRenderCapabilitiesPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -566,9 +566,8 @@ class QCoapProtocolPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qcoapprotocolprivate.html#QCoapProtocolPrivate
     """
     #  QCoapProtocolPrivate::QCoapProtocolPrivate()
-    self._noteCreation(QCoapProtocolPrivate, lambda: Rituals.call(
-        'ritual_ZN20QCoapProtocolPrivateC1Ev',
-    ))
+    self._noteCreation(QCoapProtocolPrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN20QCoapProtocolPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,9 +148,9 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDBusError::errorString(ErrorType error)
-    return Rituals.call(
-        'ritual_ZN10QDBusError11errorStringENS_9ErrorTypeE', error.value,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusError11errorStringENS_9ErrorTypeE',
+        error.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,9 +351,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbuserror.html#QDBusError
     """
     #  QDBusError::QDBusError()
-    self._noteCreation(QDBusError, lambda: Rituals.call(
-        'ritual_ZN10QDBusErrorC1Ev',
-    ))
+    self._noteCreation(QDBusError, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusErrorC1Ev'))
 
   @overload(QDBusMessage)
   def __init__(self, msg: QDBusMessage) -> None:
@@ -371,9 +370,9 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusError::QDBusError(const QDBusMessage &msg)
-    self._noteCreation(QDBusError, lambda: Rituals.call(
-        'ritual_ZN10QDBusErrorC1ERK12QDBusMessage', self._valueOf(msg),
-    ))
+    self._noteCreation(QDBusError, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusErrorC1ERK12QDBusMessage',
+        self._valueOf(msg)))
 
   @overload(ErrorType, str)
   def __init__(self, error: ErrorType, message: str) -> None:
@@ -393,10 +392,9 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QDBusError::QDBusError(ErrorType error, const QString &message)
-    self._noteCreation(QDBusError, lambda: Rituals.call(
-        'ritual_ZN10QDBusErrorC1ENS_9ErrorTypeERK7QString',
-        error.value, message,
-    ))
+    self._noteCreation(QDBusError, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusErrorC1ENS_9ErrorTypeERK7QString',
+        error.value, message))
 
   @overload(THIS)
   def __init__(self, other: QDBusError) -> None:
@@ -414,9 +412,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QDBusError::QDBusError(const QDBusError &other)
-    self._noteCreation(QDBusError, lambda: Rituals.call(
-        'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusError, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -435,9 +432,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
       number: an int, passed on as it is. None is passed on as no address.
     """
     #  QDBusError::QDBusError(const DBusError *error)
-    self._noteCreation(QDBusError, lambda: Rituals.call(
-        'ritual_ZN10QDBusErrorC1EPK9DBusError', error,
-    ))
+    self._noteCreation(QDBusError, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN10QDBusErrorC1EPK9DBusError', error))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

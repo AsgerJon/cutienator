@@ -323,9 +323,8 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgmaterial.html#QSGMaterial
     """
     #  QSGMaterial::QSGMaterial()
-    self._noteCreation(QSGMaterial, lambda: Rituals.call(
-        'ritual_ZN11QSGMaterialC1Ev',
-    ))
+    self._noteCreation(QSGMaterial, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

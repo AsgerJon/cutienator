@@ -292,9 +292,8 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qloggingsettingsparser.html#QLoggingSettingsParser
     """
     #  QLoggingSettingsParser::QLoggingSettingsParser()
-    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.call(
-        'ritual_ZN22QLoggingSettingsParserC1Ev',
-    ))
+    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QLoggingSettingsParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLoggingSettingsParser) -> None:
@@ -315,9 +314,9 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingSettingsParser::QLoggingSettingsParser(const
     #      QLoggingSettingsParser &other)
-    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.call(
-        'ritual_ZN22QLoggingSettingsParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QLoggingSettingsParserC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

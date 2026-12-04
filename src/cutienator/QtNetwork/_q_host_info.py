@@ -137,11 +137,11 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  int QHostInfo::lookupHost(const QString &name, const QObject
     #      *receiver, const char *member)
-    return Rituals.call(
-        'ritual_ZN9QHostInfo10lookupHostERK7QStringPK7QObjectPKc',
-        name, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member),
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN9QHostInfo10lookupHostERK7QStringPK7QObjectPKc', name,
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._bytesOf(member))
 
   @staticmethod
   @overload(int)
@@ -158,7 +158,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QHostInfo::abortHostLookup(int lookupId)
-    Rituals.call('ritual_ZN9QHostInfo15abortHostLookupEi', lookupId)
+    Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfo15abortHostLookupEi', lookupId)
 
   @staticmethod
   @overload(str)
@@ -181,7 +182,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       A new cute QHostInfo around the copy Qt gave back. Python owns it.
     """
     #  QHostInfo QHostInfo::fromName(const QString &name)
-    address = Rituals.call('ritual_ZN9QHostInfo8fromNameERK7QString', name)
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfo8fromNameERK7QString', name)
     return QHostInfo._cuteOwning(address)
 
   @staticmethod
@@ -198,7 +200,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QHostInfo::localHostName()
-    return Rituals.call('ritual_ZN9QHostInfo13localHostNameEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfo13localHostNameEv')
 
   @staticmethod
   def localDomainName() -> str:
@@ -214,7 +217,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QHostInfo::localDomainName()
-    return Rituals.call('ritual_ZN9QHostInfo15localDomainNameEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfo15localDomainNameEv')
 
   @staticmethod
   def clearCache() -> None:
@@ -224,7 +228,7 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#clearCache
     """
     #  void QHostInfo::clearCache()
-    Rituals.call('ritual_ZN9QHostInfo10clearCacheEv')
+    Rituals.callFrom('QtNetwork', 'ritual_ZN9QHostInfo10clearCacheEv')
 
   @staticmethod
   @overload(str, QObject, WAIT['QtPrivate.QSlotObjectBase'], str)
@@ -268,13 +272,13 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     #  int QHostInfo::lookupHostImpl(const QString &name, const QObject
     #      *receiver, QtPrivate::QSlotObjectBase *slotObj, const char
     #      *member)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN9QHostInfo14lookupHostImplERK7QStringPK7QObjectPN9QtPriva'
-        'te15QSlotObjectBaseEPKc',
-        name, CuteMixin._addressOf(receiver, 'QObject'),
+        'te15QSlotObjectBaseEPKc', name,
+        CuteMixin._addressOf(receiver, 'QObject'),
         CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        CuteMixin._bytesOf(member),
-    )
+        CuteMixin._bytesOf(member))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,9 +540,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QHostInfo::QHostInfo(int lookupId)
-    self._noteCreation(QHostInfo, lambda: Rituals.call(
-        'ritual_ZN9QHostInfoC1Ei', lookupId,
-    ))
+    self._noteCreation(QHostInfo, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfoC1Ei', lookupId))
 
   @overload(THIS)
   def __init__(self, d: QHostInfo) -> None:
@@ -556,9 +559,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHostInfo::QHostInfo(const QHostInfo &d)
-    self._noteCreation(QHostInfo, lambda: Rituals.call(
-        'ritual_ZN9QHostInfoC1ERKS_', self._valueOf(d),
-    ))
+    self._noteCreation(QHostInfo, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHostInfoC1ERKS_', self._valueOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

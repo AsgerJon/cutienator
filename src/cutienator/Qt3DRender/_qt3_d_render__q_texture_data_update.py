@@ -346,10 +346,10 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QTextureDataUpdate &lhs, const
     #      QTextureDataUpdate &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRendereqERKNS_18QTextureDataUpdateES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -375,9 +375,8 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html
     """
     #  Qt3DRender::QTextureDataUpdate::QTextureDataUpdate()
-    self._noteCreation(QTextureDataUpdate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QTextureDataUpdateC1Ev',
-    ))
+    self._noteCreation(QTextureDataUpdate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextureDataUpdate) -> None:
@@ -398,10 +397,9 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QTextureDataUpdate::QTextureDataUpdate(const
     #      QTextureDataUpdate &other)
-    self._noteCreation(QTextureDataUpdate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QTextureDataUpdateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QTextureDataUpdate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

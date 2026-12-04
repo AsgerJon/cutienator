@@ -127,9 +127,8 @@ class EnumValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-enumvalue.html#EnumValue
     """
     #  QV4::CompiledData::EnumValue::EnumValue()
-    self._noteCreation(EnumValue, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData9EnumValueC1Ev',
-    ))
+    self._noteCreation(EnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData9EnumValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumValue) -> None:
@@ -150,10 +149,9 @@ class EnumValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::EnumValue::EnumValue(const
     #      QV4::CompiledData::EnumValue &other)
-    self._noteCreation(EnumValue, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData9EnumValueC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(EnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData9EnumValueC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

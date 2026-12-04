@@ -117,10 +117,9 @@ class QPlatformInputContextPlugin(QObject):
     """
     #  QString QPlatformInputContextPlugin::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QPlatformInputContextPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformInputContextPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,9 @@ class QPlatformInputContextPlugin(QObject):
     """
     #  QPlatformInputContextPlugin::QPlatformInputContextPlugin(QObject
     #      *parent)
-    self._noteCreation(QPlatformInputContextPlugin, lambda: Rituals.call(
-        'ritual_ZN27QPlatformInputContextPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlatformInputContextPlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformInputContextPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

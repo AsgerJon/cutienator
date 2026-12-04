@@ -122,9 +122,8 @@ class monostate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/q23-monostate.html#monostate
     """
     #  q23::monostate::monostate()
-    self._noteCreation(monostate, lambda: Rituals.call(
-        'ritual_ZN3q239monostateC1Ev',
-    ))
+    self._noteCreation(monostate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q239monostateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: monostate) -> None:
@@ -142,9 +141,8 @@ class monostate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  q23::monostate::monostate(const q23::monostate &other)
-    self._noteCreation(monostate, lambda: Rituals.call(
-        'ritual_ZN3q239monostateC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(monostate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q239monostateC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

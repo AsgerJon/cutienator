@@ -133,9 +133,8 @@ class QEffects(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qeffects.html#QEffects
     """
     #  QEffects::QEffects()
-    self._noteCreation(QEffects, lambda: Rituals.call(
-        'ritual_ZN8QEffectsC1Ev',
-    ))
+    self._noteCreation(QEffects, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QEffectsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEffects) -> None:
@@ -153,9 +152,8 @@ class QEffects(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QEffects::QEffects(const QEffects &other)
-    self._noteCreation(QEffects, lambda: Rituals.call(
-        'ritual_ZN8QEffectsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEffects, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QEffectsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

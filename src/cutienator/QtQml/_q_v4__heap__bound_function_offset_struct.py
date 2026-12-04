@@ -129,9 +129,8 @@ class BoundFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-boundfunctionoffsetstruct.html
     """
     #  QV4::Heap::BoundFunctionOffsetStruct::BoundFunctionOffsetStruct()
-    self._noteCreation(BoundFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25BoundFunctionOffsetStructC1Ev',
-    ))
+    self._noteCreation(BoundFunctionOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25BoundFunctionOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BoundFunctionOffsetStruct) -> None:
@@ -153,10 +152,9 @@ class BoundFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::BoundFunctionOffsetStruct::BoundFunctionOffsetStruct(const
     #      QV4::Heap::BoundFunctionOffsetStruct &other)
-    self._noteCreation(BoundFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25BoundFunctionOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::BoundFunctionOffsetStruct'),
-    ))
+    self._noteCreation(BoundFunctionOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25BoundFunctionOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::BoundFunctionOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

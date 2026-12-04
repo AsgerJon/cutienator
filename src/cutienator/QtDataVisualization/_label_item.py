@@ -227,9 +227,8 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/labelitem.html#LabelItem
     """
     #  LabelItem::LabelItem()
-    self._noteCreation(LabelItem, lambda: Rituals.call(
-        'ritual_ZN9LabelItemC1Ev',
-    ))
+    self._noteCreation(LabelItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN9LabelItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

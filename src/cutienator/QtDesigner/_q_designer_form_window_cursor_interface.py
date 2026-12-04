@@ -511,9 +511,9 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerFormWindowCursorInterface::
     #      QDesignerFormWindowCursorInterface()
     self._noteCreation(
-        QDesignerFormWindowCursorInterface, lambda: Rituals.call(
-            'ritual_ZN34QDesignerFormWindowCursorInterfaceC1Ev',
-        ))
+        QDesignerFormWindowCursorInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN34QDesignerFormWindowCursorInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

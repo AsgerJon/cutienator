@@ -192,10 +192,9 @@ class QDesignerMenu(QMenu):
       The text Qt gave back.
     """
     #  QString QDesignerMenu::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QDesignerMenu2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13QDesignerMenu2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPainter, QRect)
@@ -218,10 +217,10 @@ class QDesignerMenu(QMenu):
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QDesignerMenu::drawSelection(QPainter *p, const QRect &r)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN13QDesignerMenu13drawSelectionEP8QPainterRK5QRect',
-        CuteMixin._addressOf(p), CuteMixin._valueOf(r),
-    )
+        CuteMixin._addressOf(p), CuteMixin._valueOf(r))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -921,9 +920,9 @@ class QDesignerMenu(QMenu):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDesignerMenu::QDesignerMenu(QWidget *parent)
-    self._noteCreation(QDesignerMenu, lambda: Rituals.call(
-        'ritual_ZN13QDesignerMenuC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDesignerMenu, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13QDesignerMenuC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -269,11 +269,11 @@ class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::TaggedTemplate::TaggedTemplate(ExpressionNode *b,
     #      TemplateLiteral *t)
-    self._noteCreation(TaggedTemplate, lambda: Rituals.call(
+    self._noteCreation(TaggedTemplate, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14TaggedTemplateC1EPNS0_14ExpressionNodeEPNS0_'
-        '15TemplateLiteralE',
-        self._addressOf(pool), self._addressOf(b), self._addressOf(t),
-    ))
+        '15TemplateLiteralE', self._addressOf(pool), self._addressOf(b),
+        self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

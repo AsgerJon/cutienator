@@ -127,10 +127,9 @@ class QDial(QAbstractSlider):
       The text Qt gave back.
     """
     #  QString QDial::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN5QDial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN5QDial2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +345,8 @@ class QDial(QAbstractSlider):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDial::QDial(QWidget *parent)
-    self._noteCreation(QDial, lambda: Rituals.call(
-        'ritual_ZN5QDialC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDial, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN5QDialC1EP7QWidget', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

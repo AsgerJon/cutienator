@@ -344,10 +344,10 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
       #  QMessageDialogOptions::CustomButton::CustomButton(const
       #      QMessageDialogOptions::CustomButton &other)
       self._noteCreation(
-          QMessageDialogOptions.CustomButton, lambda: Rituals.call(
+          QMessageDialogOptions.CustomButton, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN21QMessageDialogOptions12CustomButtonC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     @overload()
     @overload(int)
@@ -398,11 +398,11 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
       #      *button)
       button = self._memoryOf(button, None, True)
       self._noteCreation(
-          QMessageDialogOptions.CustomButton, lambda: Rituals.call(
+          QMessageDialogOptions.CustomButton, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN21QMessageDialogOptions12CustomButtonC1EiRK7QString'
-              'N21QPlatformDialogHelper10ButtonRoleEPv',
-              id, label, role.value, button[0],
-          ))
+              'N21QPlatformDialogHelper10ButtonRoleEPv', id, label,
+              role.value, button[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1001,10 +1001,10 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QMessageDialogOptions::QMessageDialogOptions(
     #      QMessageDialogOptionsPrivate *dd)
-    self._noteCreation(QMessageDialogOptions, lambda: Rituals.call(
+    self._noteCreation(QMessageDialogOptions, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QMessageDialogOptionsC1EP28QMessageDialogOptionsPrivate',
-        dd,
-    ))
+        dd))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

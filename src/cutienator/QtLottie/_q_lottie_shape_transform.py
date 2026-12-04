@@ -317,9 +317,9 @@ class QLottieShapeTransform(QLottieBasicTransform):
     """
     #  QLottieShapeTransform::QLottieShapeTransform(const
     #      QLottieShapeTransform &other)
-    self._noteCreation(QLottieShapeTransform, lambda: Rituals.call(
-        'ritual_ZN21QLottieShapeTransformC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieShapeTransform, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN21QLottieShapeTransformC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -341,10 +341,9 @@ class QLottieShapeTransform(QLottieBasicTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieShapeTransform::QLottieShapeTransform(QLottieBase *parent)
-    self._noteCreation(QLottieShapeTransform, lambda: Rituals.call(
-        'ritual_ZN21QLottieShapeTransformC1EP11QLottieBase',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieShapeTransform, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN21QLottieShapeTransformC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -220,9 +220,8 @@ class DomPropertyToolTip(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/dompropertytooltip.html#DomPropertyToolTip
     """
     #  DomPropertyToolTip::DomPropertyToolTip()
-    self._noteCreation(DomPropertyToolTip, lambda: Rituals.call(
-        'ritual_ZN18DomPropertyToolTipC1Ev',
-    ))
+    self._noteCreation(DomPropertyToolTip, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18DomPropertyToolTipC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

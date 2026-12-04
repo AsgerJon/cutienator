@@ -199,9 +199,10 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickUntypedDeferredPointer::DeferredState::DeferredState()
       self._noteCreation(
-          QQuickUntypedDeferredPointer.DeferredState, lambda: Rituals.call(
-              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev',
-          ))
+          QQuickUntypedDeferredPointer.DeferredState,
+          lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
+              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,9 +370,10 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickuntypeddeferredpointer.html
     """
     #  QQuickUntypedDeferredPointer::QQuickUntypedDeferredPointer()
-    self._noteCreation(QQuickUntypedDeferredPointer, lambda: Rituals.call(
-        'ritual_ZN28QQuickUntypedDeferredPointerC1Ev',
-    ))
+    self._noteCreation(
+        QQuickUntypedDeferredPointer, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickUntypedDeferredPointerC1Ev'))
 
   @overload(object)
   def __init__(self, v: object) -> None:
@@ -395,9 +397,10 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickUntypedDeferredPointer::QQuickUntypedDeferredPointer(void *v)
     v = self._memoryOf(v, None, True)
-    self._noteCreation(QQuickUntypedDeferredPointer, lambda: Rituals.call(
-        'ritual_ZN28QQuickUntypedDeferredPointerC1EPv', v[0],
-    ))
+    self._noteCreation(
+        QQuickUntypedDeferredPointer, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickUntypedDeferredPointerC1EPv', v[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

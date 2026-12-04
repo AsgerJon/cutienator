@@ -694,9 +694,10 @@ class QShaderProgramBuilderPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QShaderProgramBuilderPrivate::
     #      QShaderProgramBuilderPrivate()
-    self._noteCreation(QShaderProgramBuilderPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender28QShaderProgramBuilderPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QShaderProgramBuilderPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender28QShaderProgramBuilderPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

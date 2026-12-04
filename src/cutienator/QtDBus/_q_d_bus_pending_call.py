@@ -104,10 +104,9 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QDBusPendingCall QDBusPendingCall::fromError(const QDBusError &error)
-    address = Rituals.call(
-        'ritual_ZN16QDBusPendingCall9fromErrorERK10QDBusError',
-        CuteMixin._valueOf(error),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN16QDBusPendingCall9fromErrorERK10QDBusError',
+        CuteMixin._valueOf(error))
     return QDBusPendingCall._cuteOwning(address)
 
   @staticmethod
@@ -136,10 +135,10 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusPendingCall QDBusPendingCall::fromCompletedCall(const
     #      QDBusMessage &message)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN16QDBusPendingCall17fromCompletedCallERK12QDBusMessage',
-        CuteMixin._valueOf(message),
-    )
+        CuteMixin._valueOf(message))
     return QDBusPendingCall._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,10 +288,9 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusPendingCall::QDBusPendingCall(const QDBusPendingCall &other)
-    self._noteCreation(QDBusPendingCall, lambda: Rituals.call(
-        'ritual_ZN16QDBusPendingCallC1ERKS_',
-        self._valueOf(other, 'QDBusPendingCall'),
-    ))
+    self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN16QDBusPendingCallC1ERKS_',
+        self._valueOf(other, 'QDBusPendingCall')))
 
   @overload(QDBusPendingCallPrivate)
   @overload(NoneType)
@@ -313,10 +311,9 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDBusPendingCall::QDBusPendingCall(QDBusPendingCallPrivate *dd)
-    self._noteCreation(QDBusPendingCall, lambda: Rituals.call(
-        'ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate',
+        self._addressOf(dd)))
 
   @overload()
   def __init__(self) -> None:
@@ -328,9 +325,8 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbuspendingcall.html#QDBusPendingCall
     """
     #  QDBusPendingCall::QDBusPendingCall()
-    self._noteCreation(QDBusPendingCall, lambda: Rituals.call(
-        'ritual_ZN16QDBusPendingCallC1Ev',
-    ))
+    self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN16QDBusPendingCallC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

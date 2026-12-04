@@ -521,9 +521,10 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/capsulegeometry-geometrydata.html#GeometryData
       """
       #  CapsuleGeometry::GeometryData::GeometryData()
-      self._noteCreation(CapsuleGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN15CapsuleGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          CapsuleGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN15CapsuleGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: CapsuleGeometry.GeometryData) -> None:
@@ -545,10 +546,11 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  CapsuleGeometry::GeometryData::GeometryData(const
       #      CapsuleGeometry::GeometryData &other)
-      self._noteCreation(CapsuleGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN15CapsuleGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          CapsuleGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN15CapsuleGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,10 +614,9 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString CapsuleGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15CapsuleGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN15CapsuleGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(bool, bool, int, int, int, float, float, UVProfile)
@@ -676,12 +677,11 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     #      CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
     #      enableUV, int longitudes, int latitudes, int rings, float height,
     #      float diameter, UVProfile uvProfile)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN15CapsuleGeometry23generateCapsuleGeometryEbbiiiffNS_9UVP'
-        'rofileE',
-        enableNormals, enableUV, longitudes, latitudes, rings, height,
-        diameter, uvProfile.value,
-    )
+        'rofileE', enableNormals, enableUV, longitudes, latitudes, rings,
+        height, diameter, uvProfile.value)
     return CapsuleGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1303,10 +1303,9 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  CapsuleGeometry::CapsuleGeometry(QQuick3DObject *parent)
-    self._noteCreation(CapsuleGeometry, lambda: Rituals.call(
-        'ritual_ZN15CapsuleGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(CapsuleGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN15CapsuleGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

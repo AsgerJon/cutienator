@@ -370,9 +370,8 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/conegeometry-geometrydata.html#GeometryData
       """
       #  ConeGeometry::GeometryData::GeometryData()
-      self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN12ConeGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.callFrom(
+          'QtQuick3DHelpers', 'ritual_ZN12ConeGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ConeGeometry.GeometryData) -> None:
@@ -393,10 +392,10 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  ConeGeometry::GeometryData::GeometryData(const
       #      ConeGeometry::GeometryData &other)
-      self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.call(
+      self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.callFrom(
+          'QtQuick3DHelpers',
           'ritual_ZN12ConeGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,10 +459,9 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString ConeGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12ConeGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN12ConeGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, float, float, int, int)
@@ -510,10 +508,10 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
     #  ConeGeometry::GeometryData ConeGeometry::generateConeGeometry(float
     #      topRadius, float bottomRadius, float length, int rings, int
     #      slices)
-    address = Rituals.call(
-        'ritual_ZN12ConeGeometry20generateConeGeometryEfffii',
-        topRadius, bottomRadius, length, rings, slices,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
+        'ritual_ZN12ConeGeometry20generateConeGeometryEfffii', topRadius,
+        bottomRadius, length, rings, slices)
     return ConeGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -969,10 +967,9 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  ConeGeometry::ConeGeometry(QQuick3DObject *parent)
-    self._noteCreation(ConeGeometry, lambda: Rituals.call(
-        'ritual_ZN12ConeGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(ConeGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN12ConeGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

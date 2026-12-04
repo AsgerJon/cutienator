@@ -136,10 +136,9 @@ class QQmlObjectModel(QQmlInstanceModel):
       The text Qt gave back.
     """
     #  QString QQmlObjectModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQmlObjectModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN15QQmlObjectModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -170,10 +169,10 @@ class QQmlObjectModel(QQmlInstanceModel):
     """
     #  QQmlObjectModelAttached
     #      *QQmlObjectModel::qmlAttachedProperties(QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN15QQmlObjectModel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     from . import QQmlObjectModelAttached
     return QQmlObjectModelAttached._cuteAt(address)
 
@@ -375,10 +374,9 @@ class QQmlObjectModel(QQmlInstanceModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlObjectModel::QQmlObjectModel(QObject *parent)
-    self._noteCreation(QQmlObjectModel, lambda: Rituals.call(
-        'ritual_ZN15QQmlObjectModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlObjectModel, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN15QQmlObjectModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

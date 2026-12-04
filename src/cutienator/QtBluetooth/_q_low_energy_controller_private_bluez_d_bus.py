@@ -226,10 +226,11 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
       #      GattCharacteristic()
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic, lambda: Rituals.call(
+          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
-              'eristicC1Ev',
-          ))
+              'eristicC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -258,11 +259,11 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       #      GattCharacteristic(const
       #      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic &other)
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic, lambda: Rituals.call(
+          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
-              'eristicC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'eristicC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,9 +569,10 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       """
       #  QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob()
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattJob, lambda: Rituals.call(
-              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev',
-          ))
+          QLowEnergyControllerPrivateBluezDBus.GattJob,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -597,11 +599,11 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       #  QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob(const
       #      QLowEnergyControllerPrivateBluezDBus::GattJob &other)
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattJob, lambda: Rituals.call(
+          QLowEnergyControllerPrivateBluezDBus.GattJob,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -830,10 +832,11 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       """
       #  QLowEnergyControllerPrivateBluezDBus::GattService::GattService()
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattService, lambda: Rituals.call(
+          QLowEnergyControllerPrivateBluezDBus.GattService,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -860,11 +863,11 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       #  QLowEnergyControllerPrivateBluezDBus::GattService::GattService(const
       #      QLowEnergyControllerPrivateBluezDBus::GattService &other)
       self._noteCreation(
-          QLowEnergyControllerPrivateBluezDBus.GattService, lambda: Rituals.call(
+          QLowEnergyControllerPrivateBluezDBus.GattService,
+          lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

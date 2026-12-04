@@ -264,9 +264,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsettingsgroup.html#QSettingsGroup
     """
     #  QSettingsGroup::QSettingsGroup()
-    self._noteCreation(QSettingsGroup, lambda: Rituals.call(
-        'ritual_ZN14QSettingsGroupC1Ev',
-    ))
+    self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QSettingsGroupC1Ev'))
 
   @overload(builtins.str)
   def __init__(self, s: str) -> None:
@@ -283,9 +282,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QSettingsGroup::QSettingsGroup(const QString &s)
-    self._noteCreation(QSettingsGroup, lambda: Rituals.call(
-        'ritual_ZN14QSettingsGroupC1ERK7QString', s,
-    ))
+    self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QString', s))
 
   @overload(builtins.str, bool)
   def __init__(self, s: str, guessArraySize: bool) -> None:
@@ -305,9 +303,9 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSettingsGroup::QSettingsGroup(const QString &s, bool guessArraySize)
-    self._noteCreation(QSettingsGroup, lambda: Rituals.call(
-        'ritual_ZN14QSettingsGroupC1ERK7QStringb', s, guessArraySize,
-    ))
+    self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QStringb', s,
+        guessArraySize))
 
   @overload(THIS)
   def __init__(self, other: QSettingsGroup) -> None:
@@ -325,9 +323,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSettingsGroup::QSettingsGroup(const QSettingsGroup &other)
-    self._noteCreation(QSettingsGroup, lambda: Rituals.call(
-        'ritual_ZN14QSettingsGroupC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

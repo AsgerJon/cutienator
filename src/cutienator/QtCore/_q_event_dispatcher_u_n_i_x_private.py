@@ -387,9 +387,8 @@ class QEventDispatcherUNIXPrivate(QAbstractEventDispatcherPrivate):
     https://doc.qt.io/qt-6/qeventdispatcherunixprivate.html
     """
     #  QEventDispatcherUNIXPrivate::QEventDispatcherUNIXPrivate()
-    self._noteCreation(QEventDispatcherUNIXPrivate, lambda: Rituals.call(
-        'ritual_ZN27QEventDispatcherUNIXPrivateC1Ev',
-    ))
+    self._noteCreation(QEventDispatcherUNIXPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QEventDispatcherUNIXPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

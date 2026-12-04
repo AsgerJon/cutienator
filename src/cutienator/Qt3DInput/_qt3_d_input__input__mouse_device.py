@@ -418,9 +418,9 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
       https://doc.qt.io/qt-6/qt3dinput-input-mousedevice-mousestate.html
       """
       #  Qt3DInput::Input::MouseDevice::MouseState::MouseState()
-      self._noteCreation(MouseDevice.MouseState, lambda: Rituals.call(
-          'ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1Ev',
-      ))
+      self._noteCreation(MouseDevice.MouseState, lambda: Rituals.callFrom(
+          'Qt3DInput',
+          'ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MouseDevice.MouseState) -> None:
@@ -442,10 +442,10 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
       """
       #  Qt3DInput::Input::MouseDevice::MouseState::MouseState(const
       #      Qt3DInput::Input::MouseDevice::MouseState &other)
-      self._noteCreation(MouseDevice.MouseState, lambda: Rituals.call(
+      self._noteCreation(MouseDevice.MouseState, lambda: Rituals.callFrom(
+          'Qt3DInput',
           'ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,9 +884,8 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-mousedevice.html#MouseDevice
     """
     #  Qt3DInput::Input::MouseDevice::MouseDevice()
-    self._noteCreation(MouseDevice, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input11MouseDeviceC1Ev',
-    ))
+    self._noteCreation(MouseDevice, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input11MouseDeviceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

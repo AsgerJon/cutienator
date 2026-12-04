@@ -233,10 +233,9 @@ class QOpenGLVertexArrayObject(QObject):
       #  QOpenGLVertexArrayObject::Binder::Binder(QOpenGLVertexArrayObject
       #      *v)
       self._noteCreation(
-          QOpenGLVertexArrayObject.Binder, lambda: Rituals.call(
-              'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
-              self._addressOf(v),
-          ))
+          QOpenGLVertexArrayObject.Binder, lambda: Rituals.callFrom(
+              'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
+              self._addressOf(v)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,10 +324,9 @@ class QOpenGLVertexArrayObject(QObject):
     """
     #  QString QOpenGLVertexArrayObject::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QOpenGLVertexArrayObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,10 +435,9 @@ class QOpenGLVertexArrayObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(QObject *parent)
-    self._noteCreation(QOpenGLVertexArrayObject, lambda: Rituals.call(
-        'ritual_ZN24QOpenGLVertexArrayObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpenGLVertexArrayObject, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObjectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

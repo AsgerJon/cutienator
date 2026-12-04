@@ -140,9 +140,8 @@ class QBoundingVolumeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-quick-qboundingvolumeforeign.html
     """
     #  Qt3DCore::Quick::QBoundingVolumeForeign::QBoundingVolumeForeign()
-    self._noteCreation(QBoundingVolumeForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignC1Ev',
-    ))
+    self._noteCreation(QBoundingVolumeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBoundingVolumeForeign) -> None:
@@ -164,10 +163,10 @@ class QBoundingVolumeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QBoundingVolumeForeign::QBoundingVolumeForeign(const
     #      Qt3DCore::Quick::QBoundingVolumeForeign &other)
-    self._noteCreation(QBoundingVolumeForeign, lambda: Rituals.call(
+    self._noteCreation(QBoundingVolumeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

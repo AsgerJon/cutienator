@@ -196,9 +196,8 @@ class QQmlJSAnnotation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsannotation.html#QQmlJSAnnotation
     """
     #  QQmlJSAnnotation::QQmlJSAnnotation()
-    self._noteCreation(QQmlJSAnnotation, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSAnnotationC1Ev',
-    ))
+    self._noteCreation(QQmlJSAnnotation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSAnnotationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAnnotation) -> None:
@@ -217,9 +216,9 @@ class QQmlJSAnnotation(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSAnnotation::QQmlJSAnnotation(const QQmlJSAnnotation &other)
-    self._noteCreation(QQmlJSAnnotation, lambda: Rituals.call(
-        'ritual_ZN16QQmlJSAnnotationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSAnnotation, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSAnnotationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

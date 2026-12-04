@@ -240,9 +240,8 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html
     """
     #  QDesignerSettingsInterface::QDesignerSettingsInterface()
-    self._noteCreation(QDesignerSettingsInterface, lambda: Rituals.call(
-        'ritual_ZN26QDesignerSettingsInterfaceC1Ev',
-    ))
+    self._noteCreation(QDesignerSettingsInterface, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN26QDesignerSettingsInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

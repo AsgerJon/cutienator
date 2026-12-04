@@ -187,10 +187,10 @@ class QSSGBindTarget(QSSGCommand):
       stays Python's own.
     """
     #  QSSGBindTarget::QSSGBindTarget(QSSGRenderTextureFormat inFormat)
-    self._noteCreation(QSSGBindTarget, lambda: Rituals.call(
+    self._noteCreation(QSSGBindTarget, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGBindTargetC1E23QSSGRenderTextureFormat',
-        self._valueOf(inFormat),
-    ))
+        self._valueOf(inFormat)))
 
   @overload(THIS)
   def __init__(self, command: QSSGBindTarget) -> None:
@@ -208,9 +208,9 @@ class QSSGBindTarget(QSSGCommand):
       Python's own.
     """
     #  QSSGBindTarget::QSSGBindTarget(const QSSGBindTarget &command)
-    self._noteCreation(QSSGBindTarget, lambda: Rituals.call(
-        'ritual_ZN14QSSGBindTargetC1ERKS_', self._valueOf(command),
-    ))
+    self._noteCreation(QSSGBindTarget, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGBindTargetC1ERKS_',
+        self._valueOf(command)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

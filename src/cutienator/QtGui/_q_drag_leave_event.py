@@ -164,9 +164,8 @@ class QDragLeaveEvent(QEvent):
       Python's own.
     """
     #  QDragLeaveEvent::QDragLeaveEvent(const QDragLeaveEvent &a0)
-    self._noteCreation(QDragLeaveEvent, lambda: Rituals.call(
-        'ritual_ZN15QDragLeaveEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QDragLeaveEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QDragLeaveEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -178,9 +177,8 @@ class QDragLeaveEvent(QEvent):
     https://doc.qt.io/qt-6/qdragleaveevent.html#QDragLeaveEvent
     """
     #  QDragLeaveEvent::QDragLeaveEvent()
-    self._noteCreation(QDragLeaveEvent, lambda: Rituals.call(
-        'ritual_ZN15QDragLeaveEventC1Ev',
-    ))
+    self._noteCreation(QDragLeaveEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QDragLeaveEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

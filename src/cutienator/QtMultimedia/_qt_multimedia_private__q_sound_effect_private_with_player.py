@@ -155,11 +155,10 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     """
     #  bool QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
     #      formatIsSupported(const QAudioFormat &a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer17for'
-        'matIsSupportedERK12QAudioFormat',
-        CuteMixin._valueOf(fmt),
-    )
+        'matIsSupportedERK12QAudioFormat', CuteMixin._valueOf(fmt))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -941,11 +940,12 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     #  QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
     #      QSoundEffectPrivateWithPlayer(QSoundEffect *q, QAudioDevice
     #      audioDevice)
-    self._noteCreation(QSoundEffectPrivateWithPlayer, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayerC1EP1'
-        '2QSoundEffect12QAudioDevice',
-        self._addressOf(q), self._valueOf(audioDevice),
-    ))
+    self._noteCreation(
+        QSoundEffectPrivateWithPlayer, lambda: Rituals.callFrom(
+            'QtMultimedia',
+            'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayerC1'
+            'EP1' '2QSoundEffect12QAudioDevice', self._addressOf(q),
+            self._valueOf(audioDevice)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

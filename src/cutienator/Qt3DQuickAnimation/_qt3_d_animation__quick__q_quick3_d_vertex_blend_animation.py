@@ -136,11 +136,10 @@ class QQuick3DVertexBlendAnimation(QObject):
     """
     #  QString Qt3DAnimation::Quick::QQuick3DVertexBlendAnimation::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimation2trEPK'
-        'cS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'cS3_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,11 +264,11 @@ class QQuick3DVertexBlendAnimation(QObject):
     """
     #  Qt3DAnimation::Quick::QQuick3DVertexBlendAnimation::
     #      QQuick3DVertexBlendAnimation(QObject *parent)
-    self._noteCreation(QQuick3DVertexBlendAnimation, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimationC1EP7Q'
-        'Object',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DVertexBlendAnimation, lambda: Rituals.callFrom(
+            'Qt3DQuickAnimation',
+            'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimationC1E'
+            'P7Q' 'Object', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

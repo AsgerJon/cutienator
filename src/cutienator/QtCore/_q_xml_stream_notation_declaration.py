@@ -289,10 +289,9 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QXmlStreamNotationDeclaration &lhs, const
     #      QXmlStreamNotationDeclaration &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK29QXmlStreamNotationDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK29QXmlStreamNotationDeclarationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -321,10 +320,9 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QXmlStreamNotationDeclaration &lhs, const
     #      QXmlStreamNotationDeclaration &rhs)
-    return Rituals.call(
-        'ritual_ZneRK29QXmlStreamNotationDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK29QXmlStreamNotationDeclarationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -350,9 +348,9 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamnotationdeclaration.html
     """
     #  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration()
-    self._noteCreation(QXmlStreamNotationDeclaration, lambda: Rituals.call(
-        'ritual_ZN29QXmlStreamNotationDeclarationC1Ev',
-    ))
+    self._noteCreation(
+        QXmlStreamNotationDeclaration, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamNotationDeclaration) -> None:
@@ -373,10 +371,10 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration(const
     #      QXmlStreamNotationDeclaration &other)
-    self._noteCreation(QXmlStreamNotationDeclaration, lambda: Rituals.call(
-        'ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QXmlStreamNotationDeclaration, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

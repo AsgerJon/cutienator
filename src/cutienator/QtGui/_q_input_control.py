@@ -141,10 +141,9 @@ class QInputControl(QObject):
       The text Qt gave back.
     """
     #  QString QInputControl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QInputControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QInputControl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QKeyEvent)
@@ -165,10 +164,10 @@ class QInputControl(QObject):
       object.
     """
     #  bool QInputControl::isCommonTextEditShortcut(const QKeyEvent *ke)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QInputControl24isCommonTextEditShortcutEPK9QKeyEvent',
-        CuteMixin._addressOf(ke),
-    )
+        CuteMixin._addressOf(ke))
 
   @staticmethod
   @overload(QMimeData)
@@ -195,10 +194,9 @@ class QInputControl(QObject):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QInputControl::selectionWrapper(QMimeData *mimeData)
-    address = Rituals.call(
-        'ritual_ZN13QInputControl16selectionWrapperEP9QMimeData',
-        CuteMixin._addressOf(mimeData),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QInputControl16selectionWrapperEP9QMimeData',
+        CuteMixin._addressOf(mimeData))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -231,11 +229,10 @@ class QInputControl(QObject):
     """
     #  QMimeData *QInputControl::mimeDataForInputEvent(QInputMethodEvent
     #      *event)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QInputControl21mimeDataForInputEventEP17QInputMethodEve'
-        'nt',
-        CuteMixin._addressOf(event),
-    )
+        'nt', CuteMixin._addressOf(event))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -353,10 +350,9 @@ class QInputControl(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QInputControl::QInputControl(Type type, QObject *parent)
-    self._noteCreation(QInputControl, lambda: Rituals.call(
-        'ritual_ZN13QInputControlC1ENS_4TypeEP7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QInputControl, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QInputControlC1ENS_4TypeEP7QObject', type.value,
+        self._addressOf(parent, 'QObject')))
 
   @overload(Type, QObjectPrivate)
   @overload(Type, QObjectPrivate, QObject)
@@ -389,11 +385,11 @@ class QInputControl(QObject):
     """
     #  QInputControl::QInputControl(Type type, QObjectPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QInputControl, lambda: Rituals.call(
+    self._noteCreation(QInputControl, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QInputControlC1ENS_4TypeER14QObjectPrivateP7QObject',
         type.value, self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

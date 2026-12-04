@@ -166,14 +166,14 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     #      &sourceRect, const QRectF &innerSourceRect, const QRectF
     #      &subSourceRect, QSGGeometry *geometry, bool mirrorHorizontally,
     #      bool mirrorVertically, bool antialiasing)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QSGBasicInternalImageNode14updateGeometryERK6QRectFS2_S'
-        '2_S2_S2_P11QSGGeometrybbb',
-        CuteMixin._valueOf(targetRect), CuteMixin._valueOf(innerTargetRect),
-        CuteMixin._valueOf(sourceRect), CuteMixin._valueOf(innerSourceRect),
+        '2_S2_S2_P11QSGGeometrybbb', CuteMixin._valueOf(targetRect),
+        CuteMixin._valueOf(innerTargetRect), CuteMixin._valueOf(sourceRect),
+        CuteMixin._valueOf(innerSourceRect),
         CuteMixin._valueOf(subSourceRect), CuteMixin._addressOf(geometry),
-        mirrorHorizontally, mirrorVertically, antialiasing,
-    )
+        mirrorHorizontally, mirrorVertically, antialiasing)
     from . import QSGGeometry
     return QSGGeometry._cuteAt(address)
 
@@ -859,9 +859,8 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html
     """
     #  QSGBasicInternalImageNode::QSGBasicInternalImageNode()
-    self._noteCreation(QSGBasicInternalImageNode, lambda: Rituals.call(
-        'ritual_ZN25QSGBasicInternalImageNodeC1Ev',
-    ))
+    self._noteCreation(QSGBasicInternalImageNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QSGBasicInternalImageNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -162,10 +162,9 @@ class QQuick3DMorphTarget(QQuick3DObject):
       The text Qt gave back.
     """
     #  QString QQuick3DMorphTarget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuick3DMorphTarget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DMorphTarget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,10 +422,9 @@ class QQuick3DMorphTarget(QQuick3DObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DMorphTarget::QQuick3DMorphTarget(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DMorphTarget, lambda: Rituals.call(
-        'ritual_ZN19QQuick3DMorphTargetC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DMorphTarget, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DMorphTargetC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

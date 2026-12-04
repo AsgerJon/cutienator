@@ -184,10 +184,9 @@ class QQuickAccessibleAttached(QObject):
     """
     #  QString QQuickAccessibleAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickAccessibleAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickAccessibleAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -206,9 +205,9 @@ class QQuickAccessibleAttached(QObject):
       no object.
     """
     #  const QMetaObject *QQuickAccessibleAttached::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN24QQuickAccessibleAttached20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN24QQuickAccessibleAttached20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -241,11 +240,10 @@ class QQuickAccessibleAttached(QObject):
     """
     #  QQuickAccessibleAttached
     #      *QQuickAccessibleAttached::qmlAttachedProperties(QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickAccessibleAttached21qmlAttachedPropertiesEP7QObje'
-        'ct',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        'ct', CuteMixin._addressOf(obj, 'QObject'))
     return QQuickAccessibleAttached._cuteAt(address)
 
   @staticmethod
@@ -277,10 +275,10 @@ class QQuickAccessibleAttached(QObject):
     """
     #  QQuickAccessibleAttached
     #      *QQuickAccessibleAttached::attachedProperties(const QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickAccessibleAttached18attachedPropertiesEPK7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     return QQuickAccessibleAttached._cuteAt(address)
 
   @staticmethod
@@ -317,11 +315,11 @@ class QQuickAccessibleAttached(QObject):
     """
     #  QVariant QQuickAccessibleAttached::property(const QObject *object,
     #      const char *propertyName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickAccessibleAttached8propertyEPK7QObjectPKc',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._bytesOf(propertyName),
-    )
+        CuteMixin._bytesOf(propertyName))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -358,12 +356,11 @@ class QQuickAccessibleAttached(QObject):
     """
     #  bool QQuickAccessibleAttached::setProperty(QObject *object, const char
     #      *propertyName, const QVariant &value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickAccessibleAttached11setPropertyEP7QObjectPKcRK8QV'
-        'ariant',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._bytesOf(propertyName), CuteMixin._valueOf(value),
-    )
+        'ariant', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._bytesOf(propertyName), CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(QObject)
@@ -401,11 +398,11 @@ class QQuickAccessibleAttached(QObject):
     """
     #  QObject *QQuickAccessibleAttached::findAccessible(QObject *object,
     #      QAccessible::Role role)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN24QQuickAccessibleAttached14findAccessibleEP7QObjectN11QA'
-        'ccessible4RoleE',
-        CuteMixin._addressOf(object, 'QObject'), role.value,
-    )
+        'ccessible4RoleE', CuteMixin._addressOf(object, 'QObject'),
+        role.value)
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -431,9 +428,9 @@ class QQuickAccessibleAttached(QObject):
       The text Qt gave back.
     """
     #  QString QQuickAccessibleAttached::stripHtml(const QString &html)
-    return Rituals.call(
-        'ritual_ZN24QQuickAccessibleAttached9stripHtmlERK7QString', html,
-    )
+    return Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN24QQuickAccessibleAttached9stripHtmlERK7QString', html)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1445,10 +1442,9 @@ class QQuickAccessibleAttached(QObject):
       object.
     """
     #  QQuickAccessibleAttached::QQuickAccessibleAttached(QObject *parent)
-    self._noteCreation(QQuickAccessibleAttached, lambda: Rituals.call(
-        'ritual_ZN24QQuickAccessibleAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAccessibleAttached, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickAccessibleAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

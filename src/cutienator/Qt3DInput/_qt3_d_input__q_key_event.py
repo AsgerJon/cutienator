@@ -117,10 +117,9 @@ class QKeyEvent(QObject):
       The text Qt gave back.
     """
     #  QString Qt3DInput::QKeyEvent::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput9QKeyEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput9QKeyEvent2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,11 +365,11 @@ class QKeyEvent(QObject):
     #  Qt3DInput::QKeyEvent::QKeyEvent(QEvent::Type type, int key,
     #      Qt::KeyboardModifiers modifiers, const QString &text, bool
     #      autorep, ushort count)
-    self._noteCreation(QKeyEvent, lambda: Rituals.call(
+    self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Qt16Keybo'
-        'ardModifierEERK7QStringbt',
-        type.value, key, modifiers.value, text, autorep, count,
-    ))
+        'ardModifierEERK7QStringbt', type.value, key, modifiers.value, text,
+        autorep, count))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -211,9 +211,8 @@ class QStencilOperationData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qstenciloperationdata.html
     """
     #  Qt3DRender::QStencilOperationData::QStencilOperationData()
-    self._noteCreation(QStencilOperationData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QStencilOperationDataC1Ev',
-    ))
+    self._noteCreation(QStencilOperationData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QStencilOperationDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStencilOperationData) -> None:
@@ -235,10 +234,9 @@ class QStencilOperationData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QStencilOperationData::QStencilOperationData(const
     #      Qt3DRender::QStencilOperationData &other)
-    self._noteCreation(QStencilOperationData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QStencilOperationDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QStencilOperationData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QStencilOperationDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

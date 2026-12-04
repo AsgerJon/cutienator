@@ -322,9 +322,8 @@ class QCanBusDeviceInfoPrivate(QSharedData):
     https://doc.qt.io/qt-6/qcanbusdeviceinfoprivate.html
     """
     #  QCanBusDeviceInfoPrivate::QCanBusDeviceInfoPrivate()
-    self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN24QCanBusDeviceInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN24QCanBusDeviceInfoPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanBusDeviceInfoPrivate) -> None:
@@ -345,9 +344,9 @@ class QCanBusDeviceInfoPrivate(QSharedData):
     """
     #  QCanBusDeviceInfoPrivate::QCanBusDeviceInfoPrivate(const
     #      QCanBusDeviceInfoPrivate &other)
-    self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN24QCanBusDeviceInfoPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN24QCanBusDeviceInfoPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

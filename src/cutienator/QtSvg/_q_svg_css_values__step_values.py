@@ -182,9 +182,8 @@ class StepValues(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgcssvalues-stepvalues.html#StepValues
     """
     #  QSvgCssValues::StepValues::StepValues()
-    self._noteCreation(StepValues, lambda: Rituals.call(
-        'ritual_ZN13QSvgCssValues10StepValuesC1Ev',
-    ))
+    self._noteCreation(StepValues, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgCssValues10StepValuesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StepValues) -> None:
@@ -205,9 +204,9 @@ class StepValues(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgCssValues::StepValues::StepValues(const QSvgCssValues::StepValues
     #      &other)
-    self._noteCreation(StepValues, lambda: Rituals.call(
-        'ritual_ZN13QSvgCssValues10StepValuesC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StepValues, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgCssValues10StepValuesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

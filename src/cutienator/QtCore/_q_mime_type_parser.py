@@ -157,10 +157,9 @@ class QMimeTypeParser(QMimeTypeParserBase):
       change: the change is seen in the object.
     """
     #  QMimeTypeParser::QMimeTypeParser(QMimeXMLProvider &provider)
-    self._noteCreation(QMimeTypeParser, lambda: Rituals.call(
-        'ritual_ZN15QMimeTypeParserC1ER16QMimeXMLProvider',
-        self._addressOf(provider),
-    ))
+    self._noteCreation(QMimeTypeParser, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QMimeTypeParserC1ER16QMimeXMLProvider',
+        self._addressOf(provider)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

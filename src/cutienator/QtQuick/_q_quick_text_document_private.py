@@ -128,10 +128,10 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
     """
     #  QQuickTextDocumentPrivate
     #      *QQuickTextDocumentPrivate::get(QQuickTextDocument *doc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QQuickTextDocumentPrivate3getEP18QQuickTextDocument',
-        CuteMixin._addressOf(doc),
-    )
+        CuteMixin._addressOf(doc))
     return QQuickTextDocumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,9 +422,8 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquicktextdocumentprivate.html
     """
     #  QQuickTextDocumentPrivate::QQuickTextDocumentPrivate()
-    self._noteCreation(QQuickTextDocumentPrivate, lambda: Rituals.call(
-        'ritual_ZN25QQuickTextDocumentPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTextDocumentPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickTextDocumentPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -252,9 +252,8 @@ class QSvgOpacityStyle(QSvgStyleProperty):
       Passed on as it is.
     """
     #  QSvgOpacityStyle::QSvgOpacityStyle(qreal opacity)
-    self._noteCreation(QSvgOpacityStyle, lambda: Rituals.call(
-        'ritual_ZN16QSvgOpacityStyleC1Ed', opacity,
-    ))
+    self._noteCreation(QSvgOpacityStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgOpacityStyleC1Ed', opacity))
 
   @overload(THIS)
   def __init__(self, other: QSvgOpacityStyle) -> None:
@@ -273,9 +272,8 @@ class QSvgOpacityStyle(QSvgStyleProperty):
       Python's own.
     """
     #  QSvgOpacityStyle::QSvgOpacityStyle(const QSvgOpacityStyle &other)
-    self._noteCreation(QSvgOpacityStyle, lambda: Rituals.call(
-        'ritual_ZN16QSvgOpacityStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgOpacityStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgOpacityStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

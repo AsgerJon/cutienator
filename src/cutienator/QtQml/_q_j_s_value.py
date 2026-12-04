@@ -876,9 +876,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       SpecialValue.UndefinedValue.
     """
     #  QJSValue::QJSValue(SpecialValue value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1ENS_12SpecialValueE', value.value,
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1ENS_12SpecialValueE', value.value))
 
   @overload(THIS)
   def __init__(self, other: QJSValue) -> None:
@@ -896,9 +895,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QJSValue::QJSValue(const QJSValue &other)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1ERKS_', self._valueOf(other)))
 
   @overload(bool)
   def __init__(self, value: bool) -> None:
@@ -915,9 +913,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QJSValue::QJSValue(bool value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1Eb', value,
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1Eb', value))
 
   @overload(int)
   def __init__(self, value: int) -> None:
@@ -934,9 +931,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QJSValue::QJSValue(int value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1Ei', value,
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1Ei', value))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -953,9 +949,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QJSValue::QJSValue(double value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1Ed', value,
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1Ed', value))
 
   @overload(str)
   def __init__(self, value: str) -> None:
@@ -972,9 +967,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QJSValue::QJSValue(const QString &value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1ERK7QString', value,
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1ERK7QString', value))
 
   @overload(QLatin1String)
   def __init__(self, value: QLatin1String) -> None:
@@ -992,9 +986,9 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QJSValue::QJSValue(const QLatin1String &value)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1ERK13QLatin1String', self._valueOf(value),
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1ERK13QLatin1String',
+        self._valueOf(value)))
 
   @overload(NoneType)
   def __init__(self, str: Optional[str]) -> None:
@@ -1011,9 +1005,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QJSValue::QJSValue(const char *str)
-    self._noteCreation(QJSValue, lambda: Rituals.call(
-        'ritual_ZN8QJSValueC1EPKc', self._bytesOf(str),
-    ))
+    self._noteCreation(QJSValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QJSValueC1EPKc', self._bytesOf(str)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

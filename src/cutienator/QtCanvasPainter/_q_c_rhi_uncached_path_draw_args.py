@@ -174,9 +174,9 @@ class QCRhiUncachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
     """
     #  QCRhiUncachedPathDrawArgs::QCRhiUncachedPathDrawArgs(const
     #      QCRhiUncachedPathDrawArgs &other)
-    self._noteCreation(QCRhiUncachedPathDrawArgs, lambda: Rituals.call(
-        'ritual_ZN25QCRhiUncachedPathDrawArgsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCRhiUncachedPathDrawArgs, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN25QCRhiUncachedPathDrawArgsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

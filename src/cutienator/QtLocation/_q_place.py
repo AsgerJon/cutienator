@@ -891,10 +891,9 @@ class QPlace(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QPlace &lhs, const QPlace &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QPlaceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK6QPlaceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -920,10 +919,9 @@ class QPlace(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QPlace &lhs, const QPlace &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QPlaceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK6QPlaceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -947,7 +945,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qplace.html#QPlace
     """
     #  QPlace::QPlace()
-    self._noteCreation(QPlace, lambda: Rituals.call('ritual_ZN6QPlaceC1Ev'))
+    self._noteCreation(QPlace, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN6QPlaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlace) -> None:
@@ -965,9 +964,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPlace::QPlace(const QPlace &other)
-    self._noteCreation(QPlace, lambda: Rituals.call(
-        'ritual_ZN6QPlaceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlace, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN6QPlaceC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

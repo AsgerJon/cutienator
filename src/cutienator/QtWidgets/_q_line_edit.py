@@ -188,10 +188,9 @@ class QLineEdit(QWidget):
       The text Qt gave back.
     """
     #  QString QLineEdit::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QLineEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QLineEdit2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1065,9 +1064,9 @@ class QLineEdit(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLineEdit::QLineEdit(QWidget *parent)
-    self._noteCreation(QLineEdit, lambda: Rituals.call(
-        'ritual_ZN9QLineEditC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QLineEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QLineEditC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(str)
   @overload(str, QWidget)
@@ -1094,10 +1093,9 @@ class QLineEdit(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLineEdit::QLineEdit(const QString &a0, QWidget *parent)
-    self._noteCreation(QLineEdit, lambda: Rituals.call(
-        'ritual_ZN9QLineEditC1ERK7QStringP7QWidget',
-        contents, self._addressOf(parent),
-    ))
+    self._noteCreation(QLineEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QLineEditC1ERK7QStringP7QWidget', contents,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

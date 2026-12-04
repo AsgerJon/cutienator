@@ -142,10 +142,9 @@ class QProxyStyle(QCommonStyle):
       The text Qt gave back.
     """
     #  QString QProxyStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QProxyStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QProxyStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -958,9 +957,9 @@ class QProxyStyle(QCommonStyle):
       object. May be left out, as in Qt: it is then None.
     """
     #  QProxyStyle::QProxyStyle(QStyle *style)
-    self._noteCreation(QProxyStyle, lambda: Rituals.call(
-        'ritual_ZN11QProxyStyleC1EP6QStyle', self._addressOf(style),
-    ))
+    self._noteCreation(QProxyStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QProxyStyleC1EP6QStyle',
+        self._addressOf(style)))
 
   @overload(str)
   def __init__(self, key: str) -> None:
@@ -977,9 +976,8 @@ class QProxyStyle(QCommonStyle):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QProxyStyle::QProxyStyle(const QString &key)
-    self._noteCreation(QProxyStyle, lambda: Rituals.call(
-        'ritual_ZN11QProxyStyleC1ERK7QString', key,
-    ))
+    self._noteCreation(QProxyStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QProxyStyleC1ERK7QString', key))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

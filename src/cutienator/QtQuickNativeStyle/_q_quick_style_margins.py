@@ -296,9 +296,8 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstylemargins.html#QQuickStyleMargins
     """
     #  QQuickStyleMargins::QQuickStyleMargins()
-    self._noteCreation(QQuickStyleMargins, lambda: Rituals.call(
-        'ritual_ZN18QQuickStyleMarginsC1Ev',
-    ))
+    self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickStyleMargins) -> None:
@@ -319,9 +318,9 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStyleMargins::QQuickStyleMargins(const QQuickStyleMargins
     #      &other)
-    self._noteCreation(QQuickStyleMargins, lambda: Rituals.call(
-        'ritual_ZN18QQuickStyleMarginsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
@@ -341,10 +340,9 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuickStyleMargins::QQuickStyleMargins(const QMargins &margins)
-    self._noteCreation(QQuickStyleMargins, lambda: Rituals.call(
-        'ritual_ZN18QQuickStyleMarginsC1ERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
-    ))
+    self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERK8QMargins',
+        self._valueOf(margins, 'QMargins')))
 
   @overload(QRect, QRect)
   def __init__(self, outer: QRect, inner: QRect) -> None:
@@ -367,10 +365,9 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStyleMargins::QQuickStyleMargins(const QRect &outer, const QRect
     #      &inner)
-    self._noteCreation(QQuickStyleMargins, lambda: Rituals.call(
-        'ritual_ZN18QQuickStyleMarginsC1ERK5QRectS2_',
-        self._valueOf(outer), self._valueOf(inner),
-    ))
+    self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERK5QRectS2_',
+        self._valueOf(outer), self._valueOf(inner)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

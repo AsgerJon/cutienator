@@ -538,11 +538,10 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     #      QOAuth2DeviceAuthorizationFlowPrivate(QNetworkAccessManager
     #      *manager)
     self._noteCreation(
-        QOAuth2DeviceAuthorizationFlowPrivate, lambda: Rituals.call(
+        QOAuth2DeviceAuthorizationFlowPrivate, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
             'ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivateC1EP21QNetwork'
-            'AccessManager',
-            self._addressOf(manager),
-        ))
+            'AccessManager', self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

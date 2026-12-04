@@ -89,9 +89,8 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QQmlPropertyIndex QQmlPropertyIndex::fromEncoded(qint32 encodedIndex)
-    address = Rituals.call(
-        'ritual_ZN17QQmlPropertyIndex11fromEncodedEi', encodedIndex,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndex11fromEncodedEi', encodedIndex)
     return QQmlPropertyIndex._cuteOwning(address)
 
   @staticmethod
@@ -113,9 +112,9 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  qint32 QQmlPropertyIndex::encode(int coreIndex, int valueTypeIndex)
-    return Rituals.call(
-        'ritual_ZN17QQmlPropertyIndex6encodeEii', coreIndex, valueTypeIndex,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndex6encodeEii', coreIndex,
+        valueTypeIndex)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,9 +324,8 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlpropertyindex.html#QQmlPropertyIndex
     """
     #  QQmlPropertyIndex::QQmlPropertyIndex()
-    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
-        'ritual_ZN17QQmlPropertyIndexC1Ev',
-    ))
+    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndexC1Ev'))
 
   @overload(int)
   def __init__(self, coreIndex: int) -> None:
@@ -345,9 +343,8 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QQmlPropertyIndex::QQmlPropertyIndex(int coreIndex)
-    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
-        'ritual_ZN17QQmlPropertyIndexC1Ei', coreIndex,
-    ))
+    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndexC1Ei', coreIndex))
 
   @overload(int, int)
   def __init__(self, coreIndex: int, valueTypeIndex: int) -> None:
@@ -369,9 +366,9 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyIndex::QQmlPropertyIndex(int coreIndex, int
     #      valueTypeIndex)
-    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
-        'ritual_ZN17QQmlPropertyIndexC1Eii', coreIndex, valueTypeIndex,
-    ))
+    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndexC1Eii', coreIndex,
+        valueTypeIndex))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyIndex) -> None:
@@ -391,9 +388,9 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlPropertyIndex::QQmlPropertyIndex(const QQmlPropertyIndex &other)
-    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
-        'ritual_ZN17QQmlPropertyIndexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyIndexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,9 +172,9 @@ class QAccessibleSlider(QAccessibleAbstractSlider):
       object.
     """
     #  QAccessibleSlider::QAccessibleSlider(QWidget *w)
-    self._noteCreation(QAccessibleSlider, lambda: Rituals.call(
-        'ritual_ZN17QAccessibleSliderC1EP7QWidget', self._addressOf(w),
-    ))
+    self._noteCreation(QAccessibleSlider, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QAccessibleSliderC1EP7QWidget',
+        self._addressOf(w)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

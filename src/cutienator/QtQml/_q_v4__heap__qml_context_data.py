@@ -125,9 +125,8 @@ class QmlContextData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-qmlcontextdata.html#QmlContextData
     """
     #  QV4::Heap::QmlContextData::QmlContextData()
-    self._noteCreation(QmlContextData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap14QmlContextDataC1Ev',
-    ))
+    self._noteCreation(QmlContextData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap14QmlContextDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QmlContextData) -> None:
@@ -148,10 +147,9 @@ class QmlContextData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QmlContextData::QmlContextData(const
     #      QV4::Heap::QmlContextData &other)
-    self._noteCreation(QmlContextData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap14QmlContextDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QmlContextData'),
-    ))
+    self._noteCreation(QmlContextData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap14QmlContextDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::QmlContextData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

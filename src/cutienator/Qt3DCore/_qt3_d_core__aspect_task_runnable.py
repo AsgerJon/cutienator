@@ -428,11 +428,10 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
     """
     #  Qt3DCore::AspectTaskRunnable::AspectTaskRunnable(
     #      QSystemInformationService *service)
-    self._noteCreation(AspectTaskRunnable, lambda: Rituals.call(
+    self._noteCreation(AspectTaskRunnable, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore18AspectTaskRunnableC1EPNS_25QSystemInformationS'
-        'erviceE',
-        self._addressOf(service),
-    ))
+        'erviceE', self._addressOf(service)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

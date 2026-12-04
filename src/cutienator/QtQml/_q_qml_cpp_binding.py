@@ -174,13 +174,14 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     #      qsizetype functionIndex, QObject *bindingTarget, int
     #      metaPropertyIndex, int valueTypePropertyIndex, const QString
     #      &propertyName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlCppBinding24createBindingForBindableEPKN3QV425Execu'
         'tableCompilationUnitEP7QObjectxS5_iiRK7QString',
-        CuteMixin._addressOf(unit), CuteMixin._addressOf(thisObject,
-        'QObject'), functionIndex, CuteMixin._addressOf(bindingTarget,
-        'QObject'), metaPropertyIndex, valueTypePropertyIndex, propertyName,
-    )
+        CuteMixin._addressOf(unit),
+        CuteMixin._addressOf(thisObject, 'QObject'), functionIndex,
+        CuteMixin._addressOf(bindingTarget, 'QObject'), metaPropertyIndex,
+        valueTypePropertyIndex, propertyName)
     from ..QtCore import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -255,13 +256,14 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     #      qsizetype functionIndex, QObject *bindingTarget, int
     #      metaPropertyIndex, int valueTypePropertyIndex, const QString
     #      &propertyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlCppBinding27createBindingForNonBindableEPKN3QV425Ex'
         'ecutableCompilationUnitEP7QObjectxS5_iiRK7QString',
-        CuteMixin._addressOf(unit), CuteMixin._addressOf(thisObject,
-        'QObject'), functionIndex, CuteMixin._addressOf(bindingTarget,
-        'QObject'), metaPropertyIndex, valueTypePropertyIndex, propertyName,
-    )
+        CuteMixin._addressOf(unit),
+        CuteMixin._addressOf(thisObject, 'QObject'), functionIndex,
+        CuteMixin._addressOf(bindingTarget, 'QObject'), metaPropertyIndex,
+        valueTypePropertyIndex, propertyName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,9 +327,8 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlcppbinding.html#QQmlCppBinding
     """
     #  QQmlCppBinding::QQmlCppBinding()
-    self._noteCreation(QQmlCppBinding, lambda: Rituals.call(
-        'ritual_ZN14QQmlCppBindingC1Ev',
-    ))
+    self._noteCreation(QQmlCppBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlCppBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlCppBinding) -> None:
@@ -345,9 +346,8 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlCppBinding::QQmlCppBinding(const QQmlCppBinding &other)
-    self._noteCreation(QQmlCppBinding, lambda: Rituals.call(
-        'ritual_ZN14QQmlCppBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlCppBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlCppBindingC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

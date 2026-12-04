@@ -140,10 +140,9 @@ class QGeoTileFetcher(QObject):
       The text Qt gave back.
     """
     #  QString QGeoTileFetcher::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGeoTileFetcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN15QGeoTileFetcher2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,10 +289,10 @@ class QGeoTileFetcher(QObject):
       object.
     """
     #  QGeoTileFetcher::QGeoTileFetcher(QGeoMappingManagerEngine *parent)
-    self._noteCreation(QGeoTileFetcher, lambda: Rituals.call(
+    self._noteCreation(QGeoTileFetcher, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN15QGeoTileFetcherC1EP24QGeoMappingManagerEngine',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QGeoTileFetcherPrivate, QGeoMappingManagerEngine)
   @overload(QGeoTileFetcherPrivate, NoneType)
@@ -323,11 +322,10 @@ class QGeoTileFetcher(QObject):
     """
     #  QGeoTileFetcher::QGeoTileFetcher(QGeoTileFetcherPrivate &dd,
     #      QGeoMappingManagerEngine *parent)
-    self._noteCreation(QGeoTileFetcher, lambda: Rituals.call(
+    self._noteCreation(QGeoTileFetcher, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN15QGeoTileFetcherC1ER22QGeoTileFetcherPrivateP24QGeoMappi'
-        'ngManagerEngine',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ngManagerEngine', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -250,9 +250,9 @@ class QPointingDevicePrivate(QInputDevicePrivate):
       """
       #  QPointingDevicePrivate::EventPointData::EventPointData()
       self._noteCreation(
-          QPointingDevicePrivate.EventPointData, lambda: Rituals.call(
-              'ritual_ZN22QPointingDevicePrivate14EventPointDataC1Ev',
-          ))
+          QPointingDevicePrivate.EventPointData, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN22QPointingDevicePrivate14EventPointDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPointingDevicePrivate.EventPointData) -> None:
@@ -275,10 +275,10 @@ class QPointingDevicePrivate(QInputDevicePrivate):
       #  QPointingDevicePrivate::EventPointData::EventPointData(const
       #      QPointingDevicePrivate::EventPointData &other)
       self._noteCreation(
-          QPointingDevicePrivate.EventPointData, lambda: Rituals.call(
+          QPointingDevicePrivate.EventPointData, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QPointingDevicePrivate14EventPointDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,12 +343,12 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     """
     #  bool QPointingDevicePrivate::setPassiveGrabberContext(EventPointData
     #      *epd, QObject *grabber, QObject *context)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPointingDevicePrivate24setPassiveGrabberContextEPNS_14'
-        'EventPointDataEP7QObjectS3_',
-        CuteMixin._addressOf(epd), CuteMixin._addressOf(grabber, 'QObject'),
-        CuteMixin._addressOf(context, 'QObject'),
-    )
+        'EventPointDataEP7QObjectS3_', CuteMixin._addressOf(epd),
+        CuteMixin._addressOf(grabber, 'QObject'),
+        CuteMixin._addressOf(context, 'QObject'))
 
   @staticmethod
   @overload(QPointingDevice)
@@ -376,10 +376,9 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     """
     #  QPointingDevicePrivate *QPointingDevicePrivate::get(QPointingDevice
     #      *q)
-    address = Rituals.call(
-        'ritual_ZN22QPointingDevicePrivate3getEP15QPointingDevice',
-        CuteMixin._addressOf(q),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPointingDevicePrivate3getEP15QPointingDevice',
+        CuteMixin._addressOf(q))
     return QPointingDevicePrivate._cuteAt(address)
 
   @staticmethod
@@ -425,12 +424,12 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #      *QPointingDevicePrivate::tabletDevice(QInputDevice::DeviceType
     #      deviceType, QPointingDevice::PointerType pointerType,
     #      QPointingDeviceUniqueId uniqueId)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPointingDevicePrivate12tabletDeviceEN12QInputDevice10D'
         'eviceTypeEN15QPointingDevice11PointerTypeE23QPointingDeviceUniqueI'
-        'd',
-        deviceType.value, pointerType.value, CuteMixin._valueOf(uniqueId),
-    )
+        'd', deviceType.value, pointerType.value,
+        CuteMixin._valueOf(uniqueId))
     return QPointingDevice._cuteAt(address)
 
   @staticmethod
@@ -496,13 +495,13 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #      DeviceType deviceType, QPointingDevice::PointerType pointerType,
     #      QPointingDeviceUniqueId uniqueId, QInputDevice::Capabilities
     #      capabilities, qint64 systemId)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPointingDevicePrivate17queryTabletDeviceEN12QInputDevi'
         'ce10DeviceTypeEN15QPointingDevice11PointerTypeE23QPointingDeviceUn'
-        'iqueId6QFlagsINS0_10CapabilityEEx',
-        deviceType.value, pointerType.value, CuteMixin._valueOf(uniqueId),
-        capabilities.value, systemId,
-    )
+        'iqueId6QFlagsINS0_10CapabilityEEx', deviceType.value,
+        pointerType.value, CuteMixin._valueOf(uniqueId), capabilities.value,
+        systemId)
     return QPointingDevice._cuteAt(address)
 
   @staticmethod
@@ -530,9 +529,9 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     """
     #  const QPointingDevice
     #      *QPointingDevicePrivate::pointingDeviceById(qint64 systemId)
-    address = Rituals.call(
-        'ritual_ZN22QPointingDevicePrivate18pointingDeviceByIdEx', systemId,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPointingDevicePrivate18pointingDeviceByIdEx',
+        systemId)
     return QPointingDevice._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -975,13 +974,13 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     if uniqueId is None:
       from . import QPointingDeviceUniqueId
       uniqueId = QPointingDeviceUniqueId()
-    self._noteCreation(QPointingDevicePrivate, lambda: Rituals.call(
+    self._noteCreation(QPointingDevicePrivate, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QPointingDevicePrivateC1ERK7QStringxN12QInputDevice10De'
         'viceTypeEN15QPointingDevice11PointerTypeE6QFlagsINS3_10CapabilityE'
-        'EiiS2_23QPointingDeviceUniqueId',
-        name, id, type.value, pType.value, caps.value, maxPoints,
-        buttonCount, seatName, self._valueOf(uniqueId),
-    ))
+        'EiiS2_23QPointingDeviceUniqueId', name, id, type.value, pType.value,
+        caps.value, maxPoints, buttonCount, seatName,
+        self._valueOf(uniqueId)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

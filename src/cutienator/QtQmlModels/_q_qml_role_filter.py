@@ -145,10 +145,9 @@ class QQmlRoleFilter(QQmlFilterBase):
       The text Qt gave back.
     """
     #  QString QQmlRoleFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlRoleFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlRoleFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,10 +291,9 @@ class QQmlRoleFilter(QQmlFilterBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlRoleFilter::QQmlRoleFilter(QObject *parent)
-    self._noteCreation(QQmlRoleFilter, lambda: Rituals.call(
-        'ritual_ZN14QQmlRoleFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlRoleFilter, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlRoleFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlFilterBasePrivate)
   @overload(QQmlFilterBasePrivate, QObject)
@@ -327,10 +325,10 @@ class QQmlRoleFilter(QQmlFilterBase):
     """
     #  QQmlRoleFilter::QQmlRoleFilter(QQmlFilterBasePrivate *priv, QObject
     #      *parent)
-    self._noteCreation(QQmlRoleFilter, lambda: Rituals.call(
+    self._noteCreation(QQmlRoleFilter, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN14QQmlRoleFilterC1EP21QQmlFilterBasePrivateP7QObject',
-        self._addressOf(priv), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(priv), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

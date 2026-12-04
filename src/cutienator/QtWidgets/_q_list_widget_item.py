@@ -962,10 +962,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QListWidgetItem::QListWidgetItem(QListWidget *listview, int type)
-    self._noteCreation(QListWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QListWidgetItemC1EP11QListWidgeti',
-        self._addressOf(listview), type,
-    ))
+    self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QListWidgetItemC1EP11QListWidgeti',
+        self._addressOf(listview), type))
 
   @overload(str)
   @overload(str, QListWidget)
@@ -1001,10 +1000,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QListWidgetItem::QListWidgetItem(const QString &text, QListWidget
     #      *listview, int type)
-    self._noteCreation(QListWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti',
-        text, self._addressOf(listview), type,
-    ))
+    self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti', text,
+        self._addressOf(listview), type))
 
   @overload(QIcon, str)
   @overload(QIcon, str, QListWidget)
@@ -1044,10 +1043,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QListWidgetItem::QListWidgetItem(const QIcon &icon, const QString
     #      &text, QListWidget *listview, int type)
-    self._noteCreation(QListWidgetItem, lambda: Rituals.call(
+    self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QListWidgetItemC1ERK5QIconRK7QStringP11QListWidgeti',
-        self._valueOf(icon), text, self._addressOf(listview), type,
-    ))
+        self._valueOf(icon), text, self._addressOf(listview), type))
 
   @overload(THIS)
   def __init__(self, other: QListWidgetItem) -> None:
@@ -1066,9 +1065,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QListWidgetItem::QListWidgetItem(const QListWidgetItem &other)
-    self._noteCreation(QListWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QListWidgetItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QListWidgetItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

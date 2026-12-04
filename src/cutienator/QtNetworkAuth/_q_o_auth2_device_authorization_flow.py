@@ -138,10 +138,10 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     """
     #  QString QOAuth2DeviceAuthorizationFlow::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN30QOAuth2DeviceAuthorizationFlow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,9 +318,10 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     https://doc.qt.io/qt-6/qoauth2deviceauthorizationflow.html
     """
     #  QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow()
-    self._noteCreation(QOAuth2DeviceAuthorizationFlow, lambda: Rituals.call(
-        'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1Ev',
-    ))
+    self._noteCreation(
+        QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1Ev'))
 
   @overload(QNetworkAccessManager)
   @overload(QNetworkAccessManager, QObject)
@@ -354,11 +355,12 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     """
     #  QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow(
     #      QNetworkAccessManager *manager, QObject *parent)
-    self._noteCreation(QOAuth2DeviceAuthorizationFlow, lambda: Rituals.call(
-        'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP21QNetworkAccessManag'
-        'erP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP21QNetworkAccessMa'
+            'nag' 'erP7QObject', self._addressOf(manager),
+            self._addressOf(parent, 'QObject')))
 
   @overload(QObject)
   @overload(NoneType)
@@ -380,10 +382,11 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     """
     #  QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow(QObject
     #      *parent)
-    self._noteCreation(QOAuth2DeviceAuthorizationFlow, lambda: Rituals.call(
-        'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

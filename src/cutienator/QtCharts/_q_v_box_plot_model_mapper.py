@@ -124,10 +124,9 @@ class QVBoxPlotModelMapper(QBoxPlotModelMapper):
       The text Qt gave back.
     """
     #  QString QVBoxPlotModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QVBoxPlotModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QVBoxPlotModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,10 +419,9 @@ class QVBoxPlotModelMapper(QBoxPlotModelMapper):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVBoxPlotModelMapper::QVBoxPlotModelMapper(QObject *parent)
-    self._noteCreation(QVBoxPlotModelMapper, lambda: Rituals.call(
-        'ritual_ZN20QVBoxPlotModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVBoxPlotModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QVBoxPlotModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

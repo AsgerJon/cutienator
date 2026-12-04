@@ -188,10 +188,10 @@ class QSSGBindShader(QSSGCommand):
       own.
     """
     #  QSSGBindShader::QSSGBindShader(const QByteArray &inShaderPathKey)
-    self._noteCreation(QSSGBindShader, lambda: Rituals.call(
+    self._noteCreation(QSSGBindShader, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGBindShaderC1ERK10QByteArray',
-        self._valueOf(inShaderPathKey),
-    ))
+        self._valueOf(inShaderPathKey)))
 
   @overload()
   def __init__(self) -> None:
@@ -202,9 +202,8 @@ class QSSGBindShader(QSSGCommand):
     Qt's own words: https://doc.qt.io/qt-6/qssgbindshader.html#QSSGBindShader
     """
     #  QSSGBindShader::QSSGBindShader()
-    self._noteCreation(QSSGBindShader, lambda: Rituals.call(
-        'ritual_ZN14QSSGBindShaderC1Ev',
-    ))
+    self._noteCreation(QSSGBindShader, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGBindShaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, command: QSSGBindShader) -> None:
@@ -222,9 +221,9 @@ class QSSGBindShader(QSSGCommand):
       Python's own.
     """
     #  QSSGBindShader::QSSGBindShader(const QSSGBindShader &command)
-    self._noteCreation(QSSGBindShader, lambda: Rituals.call(
-        'ritual_ZN14QSSGBindShaderC1ERKS_', self._valueOf(command),
-    ))
+    self._noteCreation(QSSGBindShader, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGBindShaderC1ERKS_',
+        self._valueOf(command)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

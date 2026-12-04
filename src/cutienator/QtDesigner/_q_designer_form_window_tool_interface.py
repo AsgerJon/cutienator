@@ -131,10 +131,10 @@ class QDesignerFormWindowToolInterface(QObject):
     """
     #  QString QDesignerFormWindowToolInterface::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN32QDesignerFormWindowToolInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,10 +365,10 @@ class QDesignerFormWindowToolInterface(QObject):
     #  QDesignerFormWindowToolInterface::
     #      QDesignerFormWindowToolInterface(QObject *parent)
     self._noteCreation(
-        QDesignerFormWindowToolInterface, lambda: Rituals.call(
+        QDesignerFormWindowToolInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN32QDesignerFormWindowToolInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

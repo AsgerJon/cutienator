@@ -498,9 +498,8 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#QMessageLogger
     """
     #  QMessageLogger::QMessageLogger()
-    self._noteCreation(QMessageLogger, lambda: Rituals.call(
-        'ritual_ZN14QMessageLoggerC1Ev',
-    ))
+    self._noteCreation(QMessageLogger, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMessageLoggerC1Ev'))
 
   @overload(str, int, str)
   @overload(str, int, NoneType)
@@ -533,10 +532,9 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QMessageLogger::QMessageLogger(const char *file, int line, const char
     #      *function)
-    self._noteCreation(QMessageLogger, lambda: Rituals.call(
-        'ritual_ZN14QMessageLoggerC1EPKciS1_',
-        self._bytesOf(file), line, self._bytesOf(function),
-    ))
+    self._noteCreation(QMessageLogger, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMessageLoggerC1EPKciS1_', self._bytesOf(file),
+        line, self._bytesOf(function)))
 
   @overload(str, int, str, str)
   @overload(str, int, str, NoneType)
@@ -577,11 +575,10 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QMessageLogger::QMessageLogger(const char *file, int line, const char
     #      *function, const char *category)
-    self._noteCreation(QMessageLogger, lambda: Rituals.call(
-        'ritual_ZN14QMessageLoggerC1EPKciS1_S1_',
+    self._noteCreation(QMessageLogger, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMessageLoggerC1EPKciS1_S1_',
         self._bytesOf(file), line, self._bytesOf(function),
-        self._bytesOf(category),
-    ))
+        self._bytesOf(category)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

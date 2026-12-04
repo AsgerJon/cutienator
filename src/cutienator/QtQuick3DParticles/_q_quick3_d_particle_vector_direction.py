@@ -137,10 +137,10 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
     """
     #  QString QQuick3DParticleVectorDirection::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN31QQuick3DParticleVectorDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,10 +460,11 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
     """
     #  QQuick3DParticleVectorDirection::QQuick3DParticleVectorDirection(
     #      QObject *parent)
-    self._noteCreation(QQuick3DParticleVectorDirection, lambda: Rituals.call(
-        'ritual_ZN31QQuick3DParticleVectorDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuick3DParticleVectorDirection, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN31QQuick3DParticleVectorDirectionC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

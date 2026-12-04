@@ -431,10 +431,9 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsRectItem::QGraphicsRectItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsRectItem, lambda: Rituals.call(
-        'ritual_ZN17QGraphicsRectItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QGraphicsRectItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QRectF)
   @overload(QRectF, QGraphicsItem)
@@ -465,10 +464,10 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsRectItem::QGraphicsRectItem(const QRectF &rect, QGraphicsItem
     #      *parent)
-    self._noteCreation(QGraphicsRectItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QGraphicsRectItemC1ERK6QRectFP13QGraphicsItem',
-        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -510,10 +509,9 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsRectItem::QGraphicsRectItem(qreal x, qreal y, qreal w, qreal
     #      h, QGraphicsItem *parent)
-    self._noteCreation(QGraphicsRectItem, lambda: Rituals.call(
-        'ritual_ZN17QGraphicsRectItemC1EddddP13QGraphicsItem',
-        x, y, w, h, self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QGraphicsRectItemC1EddddP13QGraphicsItem',
+        x, y, w, h, self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

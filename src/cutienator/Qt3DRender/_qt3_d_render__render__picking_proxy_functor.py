@@ -321,11 +321,11 @@ class PickingProxyFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::PickingProxyFunctor::PickingProxyFunctor(
     #      AbstractRenderer *renderer, PickingProxyManager *manager)
-    self._noteCreation(PickingProxyFunctor, lambda: Rituals.call(
+    self._noteCreation(PickingProxyFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19PickingProxyFunctorC1EPNS0_16Abstrac'
-        'tRendererEPNS0_19PickingProxyManagerE',
-        self._addressOf(renderer), self._addressOf(manager),
-    ))
+        'tRendererEPNS0_19PickingProxyManagerE', self._addressOf(renderer),
+        self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: PickingProxyFunctor) -> None:
@@ -347,10 +347,10 @@ class PickingProxyFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::PickingProxyFunctor::PickingProxyFunctor(const
     #      Qt3DRender::Render::PickingProxyFunctor &other)
-    self._noteCreation(PickingProxyFunctor, lambda: Rituals.call(
+    self._noteCreation(PickingProxyFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19PickingProxyFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

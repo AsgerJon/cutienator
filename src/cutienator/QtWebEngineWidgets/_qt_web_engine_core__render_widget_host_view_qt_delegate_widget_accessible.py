@@ -308,11 +308,12 @@ class RenderWidgetHostViewQtDelegateWidgetAccessible(QAccessibleWidget):
     #      RenderWidgetHostViewQtDelegateWidgetAccessible(QWidget *o,
     #      QWebEngineView *view)
     self._noteCreation(
-        RenderWidgetHostViewQtDelegateWidgetAccessible, lambda: Rituals.call(
+        RenderWidgetHostViewQtDelegateWidgetAccessible,
+        lambda: Rituals.callFrom(
+            'QtWebEngineWidgets',
             'ritual_ZN15QtWebEngineCore46RenderWidgetHostViewQtDelegateWidg'
-            'etAccessibleC1EP7QWidgetP14QWebEngineView',
-            self._addressOf(o), self._addressOf(view),
-        ))
+            'etAccessibleC1EP7QWidgetP14QWebEngineView', self._addressOf(o),
+            self._addressOf(view)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

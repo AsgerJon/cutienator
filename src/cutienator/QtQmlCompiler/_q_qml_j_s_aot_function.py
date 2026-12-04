@@ -221,9 +221,8 @@ class QQmlJSAotFunction(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsaotfunction.html#QQmlJSAotFunction
     """
     #  QQmlJSAotFunction::QQmlJSAotFunction()
-    self._noteCreation(QQmlJSAotFunction, lambda: Rituals.call(
-        'ritual_ZN17QQmlJSAotFunctionC1Ev',
-    ))
+    self._noteCreation(QQmlJSAotFunction, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN17QQmlJSAotFunctionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAotFunction) -> None:
@@ -243,9 +242,9 @@ class QQmlJSAotFunction(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSAotFunction::QQmlJSAotFunction(const QQmlJSAotFunction &other)
-    self._noteCreation(QQmlJSAotFunction, lambda: Rituals.call(
-        'ritual_ZN17QQmlJSAotFunctionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSAotFunction, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN17QQmlJSAotFunctionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

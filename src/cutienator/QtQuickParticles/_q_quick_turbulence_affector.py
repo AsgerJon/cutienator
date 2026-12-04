@@ -140,10 +140,9 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
     """
     #  QString QQuickTurbulenceAffector::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickTurbulenceAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN24QQuickTurbulenceAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,10 +434,10 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTurbulenceAffector::QQuickTurbulenceAffector(QQuickItem *parent)
-    self._noteCreation(QQuickTurbulenceAffector, lambda: Rituals.call(
+    self._noteCreation(QQuickTurbulenceAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN24QQuickTurbulenceAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

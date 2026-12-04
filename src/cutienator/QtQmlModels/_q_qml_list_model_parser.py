@@ -123,9 +123,9 @@ class QQmlListModelParser(QQmlCustomParser):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlListModelParser::definesEmptyList(QStringView s)
-    return Rituals.call(
-        'ritual_ZN19QQmlListModelParser16definesEmptyListE11QStringView', s,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels',
+        'ritual_ZN19QQmlListModelParser16definesEmptyListE11QStringView', s)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

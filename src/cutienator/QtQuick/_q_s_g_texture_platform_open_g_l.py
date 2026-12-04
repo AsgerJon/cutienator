@@ -187,10 +187,9 @@ class QSGTexturePlatformOpenGL(QNativeInterface.QSGOpenGLTexture):
       object.
     """
     #  QSGTexturePlatformOpenGL::QSGTexturePlatformOpenGL(QSGTexture *t)
-    self._noteCreation(QSGTexturePlatformOpenGL, lambda: Rituals.call(
-        'ritual_ZN24QSGTexturePlatformOpenGLC1EP10QSGTexture',
-        self._addressOf(t),
-    ))
+    self._noteCreation(QSGTexturePlatformOpenGL, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QSGTexturePlatformOpenGLC1EP10QSGTexture',
+        self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

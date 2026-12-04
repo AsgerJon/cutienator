@@ -70,7 +70,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickStyle::name()
-    return Rituals.call('ritual_ZN11QQuickStyle4nameEv')
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN11QQuickStyle4nameEv')
 
   @staticmethod
   @overload(str)
@@ -87,7 +88,9 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickStyle::setStyle(const QString &style)
-    Rituals.call('ritual_ZN11QQuickStyle8setStyleERK7QString', style)
+    Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN11QQuickStyle8setStyleERK7QString',
+        style)
 
   @staticmethod
   @overload(str)
@@ -104,9 +107,9 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickStyle::setFallbackStyle(const QString &style)
-    Rituals.call(
-        'ritual_ZN11QQuickStyle16setFallbackStyleERK7QString', style,
-    )
+    Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN11QQuickStyle16setFallbackStyleERK7QString', style)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,9 +171,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickstyle.html#QQuickStyle
     """
     #  QQuickStyle::QQuickStyle()
-    self._noteCreation(QQuickStyle, lambda: Rituals.call(
-        'ritual_ZN11QQuickStyleC1Ev',
-    ))
+    self._noteCreation(QQuickStyle, lambda: Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN11QQuickStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickStyle) -> None:
@@ -188,9 +190,9 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickStyle::QQuickStyle(const QQuickStyle &other)
-    self._noteCreation(QQuickStyle, lambda: Rituals.call(
-        'ritual_ZN11QQuickStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStyle, lambda: Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN11QQuickStyleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

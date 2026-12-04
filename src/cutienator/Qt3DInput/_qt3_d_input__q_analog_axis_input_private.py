@@ -138,9 +138,8 @@ class QAnalogAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
     https://doc.qt.io/qt-6/qt3dinput-qanalogaxisinputprivate.html
     """
     #  Qt3DInput::QAnalogAxisInputPrivate::QAnalogAxisInputPrivate()
-    self._noteCreation(QAnalogAxisInputPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput23QAnalogAxisInputPrivateC1Ev',
-    ))
+    self._noteCreation(QAnalogAxisInputPrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput23QAnalogAxisInputPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

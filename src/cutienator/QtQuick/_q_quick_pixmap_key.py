@@ -265,9 +265,8 @@ class QQuickPixmapKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickpixmapkey.html#QQuickPixmapKey
     """
     #  QQuickPixmapKey::QQuickPixmapKey()
-    self._noteCreation(QQuickPixmapKey, lambda: Rituals.call(
-        'ritual_ZN15QQuickPixmapKeyC1Ev',
-    ))
+    self._noteCreation(QQuickPixmapKey, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickPixmapKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickPixmapKey) -> None:
@@ -286,9 +285,9 @@ class QQuickPixmapKey(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickPixmapKey::QQuickPixmapKey(const QQuickPixmapKey &other)
-    self._noteCreation(QQuickPixmapKey, lambda: Rituals.call(
-        'ritual_ZN15QQuickPixmapKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickPixmapKey, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickPixmapKeyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

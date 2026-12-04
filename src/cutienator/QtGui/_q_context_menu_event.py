@@ -365,9 +365,8 @@ class QContextMenuEvent(QInputEvent):
       Python's own.
     """
     #  QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)
-    self._noteCreation(QContextMenuEvent, lambda: Rituals.call(
-        'ritual_ZN17QContextMenuEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QContextMenuEventC1ERKS_', self._valueOf(a0)))
 
   @overload(Reason, QPoint, QPoint)
   @overload(Reason, QPoint, QPoint, Qt.KeyboardModifiers)
@@ -407,12 +406,11 @@ class QContextMenuEvent(QInputEvent):
     """
     #  QContextMenuEvent::QContextMenuEvent(Reason reason, const QPoint &pos,
     #      const QPoint &globalPos, Qt::KeyboardModifiers modifiers)
-    self._noteCreation(QContextMenuEvent, lambda: Rituals.call(
+    self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QContextMenuEventC1ENS_6ReasonERK6QPointS3_6QFlagsIN2Qt'
-        '16KeyboardModifierEE',
-        reason.value, self._valueOf(pos), self._valueOf(globalPos),
-        modifiers.value,
-    ))
+        '16KeyboardModifierEE', reason.value, self._valueOf(pos),
+        self._valueOf(globalPos), modifiers.value))
 
   @overload(Reason, QPoint)
   def __init__(self, reason: Reason, pos: QPoint) -> None:
@@ -435,10 +433,9 @@ class QContextMenuEvent(QInputEvent):
       own.
     """
     #  QContextMenuEvent::QContextMenuEvent(Reason reason, const QPoint &pos)
-    self._noteCreation(QContextMenuEvent, lambda: Rituals.call(
-        'ritual_ZN17QContextMenuEventC1ENS_6ReasonERK6QPoint',
-        reason.value, self._valueOf(pos),
-    ))
+    self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QContextMenuEventC1ENS_6ReasonERK6QPoint',
+        reason.value, self._valueOf(pos)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

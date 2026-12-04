@@ -94,9 +94,8 @@ class QTemporaryFilePrivate(QFilePrivate):
       The text Qt gave back.
     """
     #  QString QTemporaryFilePrivate::defaultTemplateName()
-    return Rituals.call(
-        'ritual_ZN21QTemporaryFilePrivate19defaultTemplateNameEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QTemporaryFilePrivate19defaultTemplateNameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

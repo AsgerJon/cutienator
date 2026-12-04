@@ -2292,9 +2292,8 @@ class NodeManagers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-nodemanagers.html#NodeManagers
     """
     #  Qt3DRender::Render::NodeManagers::NodeManagers()
-    self._noteCreation(NodeManagers, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12NodeManagersC1Ev',
-    ))
+    self._noteCreation(NodeManagers, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12NodeManagersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: NodeManagers) -> None:
@@ -2316,10 +2315,9 @@ class NodeManagers(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::NodeManagers::NodeManagers(const
     #      Qt3DRender::Render::NodeManagers &other)
-    self._noteCreation(NodeManagers, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12NodeManagersC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(NodeManagers, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12NodeManagersC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

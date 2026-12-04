@@ -138,11 +138,10 @@ class Quick3DChannelMapper(QObject):
     #  QString
     #      Qt3DAnimation::Animation::Quick::Quick3DChannelMapper::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation9Animation5Quick20Quick3DChannelMapper2trE'
-        'PKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'PKcS4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,11 +256,10 @@ class Quick3DChannelMapper(QObject):
     """
     #  Qt3DAnimation::Animation::Quick::Quick3DChannelMapper::
     #      Quick3DChannelMapper(QObject *parent)
-    self._noteCreation(Quick3DChannelMapper, lambda: Rituals.call(
+    self._noteCreation(Quick3DChannelMapper, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation9Animation5Quick20Quick3DChannelMapperC1EP'
-        '7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        '7QObject', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

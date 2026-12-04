@@ -408,9 +408,8 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
     https://doc.qt.io/qt-6/qabstractprintdialogprivate.html
     """
     #  QAbstractPrintDialogPrivate::QAbstractPrintDialogPrivate()
-    self._noteCreation(QAbstractPrintDialogPrivate, lambda: Rituals.call(
-        'ritual_ZN27QAbstractPrintDialogPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractPrintDialogPrivate, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN27QAbstractPrintDialogPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

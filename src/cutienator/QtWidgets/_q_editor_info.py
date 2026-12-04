@@ -173,9 +173,9 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QEditorInfo::QEditorInfo(QWidget *e, bool s)
-    self._noteCreation(QEditorInfo, lambda: Rituals.call(
-        'ritual_ZN11QEditorInfoC1EP7QWidgetb', self._addressOf(e), s,
-    ))
+    self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QEditorInfoC1EP7QWidgetb',
+        self._addressOf(e), s))
 
   @overload()
   def __init__(self) -> None:
@@ -186,9 +186,8 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qeditorinfo.html#QEditorInfo
     """
     #  QEditorInfo::QEditorInfo()
-    self._noteCreation(QEditorInfo, lambda: Rituals.call(
-        'ritual_ZN11QEditorInfoC1Ev',
-    ))
+    self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QEditorInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEditorInfo) -> None:
@@ -206,9 +205,8 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QEditorInfo::QEditorInfo(const QEditorInfo &other)
-    self._noteCreation(QEditorInfo, lambda: Rituals.call(
-        'ritual_ZN11QEditorInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QEditorInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

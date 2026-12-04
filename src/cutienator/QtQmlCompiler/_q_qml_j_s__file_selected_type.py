@@ -186,9 +186,8 @@ class FileSelectedType(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-fileselectedtype.html#FileSelectedType
     """
     #  QQmlJS::FileSelectedType::FileSelectedType()
-    self._noteCreation(FileSelectedType, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS16FileSelectedTypeC1Ev',
-    ))
+    self._noteCreation(FileSelectedType, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectedTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FileSelectedType) -> None:
@@ -209,9 +208,9 @@ class FileSelectedType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::FileSelectedType::FileSelectedType(const
     #      QQmlJS::FileSelectedType &other)
-    self._noteCreation(FileSelectedType, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS16FileSelectedTypeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(FileSelectedType, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectedTypeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

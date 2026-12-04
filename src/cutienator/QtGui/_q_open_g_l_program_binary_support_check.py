@@ -183,11 +183,10 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
     #  QOpenGLProgramBinarySupportCheck::
     #      QOpenGLProgramBinarySupportCheck(QOpenGLContext *context)
     self._noteCreation(
-        QOpenGLProgramBinarySupportCheck, lambda: Rituals.call(
+        QOpenGLProgramBinarySupportCheck, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN32QOpenGLProgramBinarySupportCheckC1EP14QOpenGLContex'
-            't',
-            self._addressOf(context),
-        ))
+            't', self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

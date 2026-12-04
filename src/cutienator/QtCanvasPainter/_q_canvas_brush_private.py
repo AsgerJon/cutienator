@@ -107,10 +107,10 @@ class QCanvasBrushPrivate(QSharedData):
     """
     #  QCanvasBrushPrivate *QCanvasBrushPrivate::get(const QCanvasBrush
     #      &brush)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasBrushPrivate3getERK12QCanvasBrush',
-        CuteMixin._valueOf(brush),
-    )
+        CuteMixin._valueOf(brush))
     return QCanvasBrushPrivate._cuteAt(address)
 
   @staticmethod
@@ -137,9 +137,9 @@ class QCanvasBrushPrivate(QSharedData):
       A new cute QCanvasBrush around the copy Qt gave back. Python owns it.
     """
     #  QCanvasBrush QCanvasBrushPrivate::create(QCanvasBrushPrivate *p)
-    address = Rituals.call(
-        'ritual_ZN19QCanvasBrushPrivate6createEPS_', CuteMixin._addressOf(p),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasBrushPrivate6createEPS_',
+        CuteMixin._addressOf(p))
     return QCanvasBrush._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,10 +313,10 @@ class QCanvasBrushPrivate(QSharedData):
       Passed on as its number.
     """
     #  QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType t)
-    self._noteCreation(QCanvasBrushPrivate, lambda: Rituals.call(
+    self._noteCreation(QCanvasBrushPrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasBrushPrivateC1EN12QCanvasBrush9BrushTypeE',
-        t.value,
-    ))
+        t.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -196,9 +196,9 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
     https://doc.qt.io/qt-6/qgeomercatorcoordinateprivate.html
     """
     #  QGeoMercatorCoordinatePrivate::QGeoMercatorCoordinatePrivate()
-    self._noteCreation(QGeoMercatorCoordinatePrivate, lambda: Rituals.call(
-        'ritual_ZN29QGeoMercatorCoordinatePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGeoMercatorCoordinatePrivate, lambda: Rituals.callFrom(
+            'QtPositioning', 'ritual_ZN29QGeoMercatorCoordinatePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoMercatorCoordinatePrivate) -> None:
@@ -219,10 +219,11 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
     """
     #  QGeoMercatorCoordinatePrivate::QGeoMercatorCoordinatePrivate(const
     #      QGeoMercatorCoordinatePrivate &other)
-    self._noteCreation(QGeoMercatorCoordinatePrivate, lambda: Rituals.call(
-        'ritual_ZN29QGeoMercatorCoordinatePrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QGeoMercatorCoordinatePrivate, lambda: Rituals.callFrom(
+            'QtPositioning',
+            'ritual_ZN29QGeoMercatorCoordinatePrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -628,10 +628,10 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder *parent)
-    self._noteCreation(QPlatformMediaRecorder, lambda: Rituals.call(
+    self._noteCreation(QPlatformMediaRecorder, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

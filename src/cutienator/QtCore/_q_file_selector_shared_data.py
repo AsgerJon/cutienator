@@ -203,9 +203,8 @@ class QFileSelectorSharedData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfileselectorshareddata.html
     """
     #  QFileSelectorSharedData::QFileSelectorSharedData()
-    self._noteCreation(QFileSelectorSharedData, lambda: Rituals.call(
-        'ritual_ZN23QFileSelectorSharedDataC1Ev',
-    ))
+    self._noteCreation(QFileSelectorSharedData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QFileSelectorSharedDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFileSelectorSharedData) -> None:
@@ -226,9 +225,9 @@ class QFileSelectorSharedData(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSelectorSharedData::QFileSelectorSharedData(const
     #      QFileSelectorSharedData &other)
-    self._noteCreation(QFileSelectorSharedData, lambda: Rituals.call(
-        'ritual_ZN23QFileSelectorSharedDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFileSelectorSharedData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QFileSelectorSharedDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

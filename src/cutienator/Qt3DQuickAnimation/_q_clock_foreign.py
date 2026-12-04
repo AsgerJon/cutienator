@@ -128,9 +128,8 @@ class QClockForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qclockforeign.html#QClockForeign
     """
     #  QClockForeign::QClockForeign()
-    self._noteCreation(QClockForeign, lambda: Rituals.call(
-        'ritual_ZN13QClockForeignC1Ev',
-    ))
+    self._noteCreation(QClockForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN13QClockForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QClockForeign) -> None:
@@ -148,9 +147,9 @@ class QClockForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QClockForeign::QClockForeign(const QClockForeign &other)
-    self._noteCreation(QClockForeign, lambda: Rituals.call(
-        'ritual_ZN13QClockForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QClockForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN13QClockForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

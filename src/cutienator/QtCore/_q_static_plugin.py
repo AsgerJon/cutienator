@@ -204,9 +204,8 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStaticPlugin::QStaticPlugin(const QStaticPlugin &other)
-    self._noteCreation(QStaticPlugin, lambda: Rituals.call(
-        'ritual_ZN13QStaticPluginC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStaticPlugin, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QStaticPluginC1ERKS_', self._valueOf(other)))
 
   @overload(int, int)
   @overload(int, NoneType)
@@ -234,10 +233,10 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
     #      QtPluginMetaDataFunction m)
-    self._noteCreation(QStaticPlugin, lambda: Rituals.call(
-        'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE',
-        i, m,
-    ))
+    self._noteCreation(QStaticPlugin, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE', i,
+        m))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

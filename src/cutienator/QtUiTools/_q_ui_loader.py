@@ -127,10 +127,9 @@ class QUiLoader(QObject):
       The text Qt gave back.
     """
     #  QString QUiLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QUiLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtUiTools', 'ritual_ZN9QUiLoader2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,10 +408,9 @@ class QUiLoader(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUiLoader::QUiLoader(QObject *parent)
-    self._noteCreation(QUiLoader, lambda: Rituals.call(
-        'ritual_ZN9QUiLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QUiLoader, lambda: Rituals.callFrom(
+        'QtUiTools', 'ritual_ZN9QUiLoaderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

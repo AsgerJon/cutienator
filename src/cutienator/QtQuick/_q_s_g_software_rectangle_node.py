@@ -272,9 +272,8 @@ class QSGSoftwareRectangleNode(QSGRectangleNode):
     https://doc.qt.io/qt-6/qsgsoftwarerectanglenode.html
     """
     #  QSGSoftwareRectangleNode::QSGSoftwareRectangleNode()
-    self._noteCreation(QSGSoftwareRectangleNode, lambda: Rituals.call(
-        'ritual_ZN24QSGSoftwareRectangleNodeC1Ev',
-    ))
+    self._noteCreation(QSGSoftwareRectangleNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QSGSoftwareRectangleNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

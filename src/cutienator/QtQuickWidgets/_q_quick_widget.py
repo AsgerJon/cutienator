@@ -183,10 +183,9 @@ class QQuickWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QQuickWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickWidgets', 'ritual_ZN12QQuickWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -627,9 +626,9 @@ class QQuickWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWidget::QQuickWidget(QWidget *parent)
-    self._noteCreation(QQuickWidget, lambda: Rituals.call(
-        'ritual_ZN12QQuickWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
+        'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QQmlEngine, QWidget)
   @overload(QQmlEngine, NoneType)
@@ -658,10 +657,9 @@ class QQuickWidget(QWidget):
       object.
     """
     #  QQuickWidget::QQuickWidget(QQmlEngine *engine, QWidget *parent)
-    self._noteCreation(QQuickWidget, lambda: Rituals.call(
-        'ritual_ZN12QQuickWidgetC1EP10QQmlEngineP7QWidget',
-        self._addressOf(engine), self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
+        'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1EP10QQmlEngineP7QWidget',
+        self._addressOf(engine), self._addressOf(parent)))
 
   @overload(QUrl)
   @overload(QUrl, QWidget)
@@ -684,10 +682,9 @@ class QQuickWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWidget::QQuickWidget(const QUrl &source, QWidget *parent)
-    self._noteCreation(QQuickWidget, lambda: Rituals.call(
-        'ritual_ZN12QQuickWidgetC1ERK4QUrlP7QWidget',
-        self._valueOf(source), self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
+        'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1ERK4QUrlP7QWidget',
+        self._valueOf(source), self._addressOf(parent)))
 
   @overload(str, str)
   @overload(str, str, QWidget)
@@ -720,10 +717,10 @@ class QQuickWidget(QWidget):
     """
     #  QQuickWidget::QQuickWidget(QAnyStringView uri, QAnyStringView
     #      typeName, QWidget *parent)
-    self._noteCreation(QQuickWidget, lambda: Rituals.call(
-        'ritual_ZN12QQuickWidgetC1E14QAnyStringViewS0_P7QWidget',
-        uri, typeName, self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
+        'QtQuickWidgets',
+        'ritual_ZN12QQuickWidgetC1E14QAnyStringViewS0_P7QWidget', uri,
+        typeName, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

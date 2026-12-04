@@ -203,9 +203,9 @@ class QGraphicsSceneEvent(QEvent):
       Passed on as its number.
     """
     #  QGraphicsSceneEvent::QGraphicsSceneEvent(Type type)
-    self._noteCreation(QGraphicsSceneEvent, lambda: Rituals.call(
-        'ritual_ZN19QGraphicsSceneEventC1EN6QEvent4TypeE', type.value,
-    ))
+    self._noteCreation(QGraphicsSceneEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QGraphicsSceneEventC1EN6QEvent4TypeE',
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

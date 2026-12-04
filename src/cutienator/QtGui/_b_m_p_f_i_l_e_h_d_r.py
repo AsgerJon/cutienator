@@ -209,9 +209,8 @@ class BMP_FILEHDR(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/bmp_filehdr.html#BMP_FILEHDR
     """
     #  BMP_FILEHDR::BMP_FILEHDR()
-    self._noteCreation(BMP_FILEHDR, lambda: Rituals.call(
-        'ritual_ZN11BMP_FILEHDRC1Ev',
-    ))
+    self._noteCreation(BMP_FILEHDR, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11BMP_FILEHDRC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BMP_FILEHDR) -> None:
@@ -229,9 +228,8 @@ class BMP_FILEHDR(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  BMP_FILEHDR::BMP_FILEHDR(const BMP_FILEHDR &other)
-    self._noteCreation(BMP_FILEHDR, lambda: Rituals.call(
-        'ritual_ZN11BMP_FILEHDRC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(BMP_FILEHDR, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11BMP_FILEHDRC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

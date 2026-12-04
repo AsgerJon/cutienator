@@ -124,11 +124,10 @@ class QQuick3DVector3DValueType(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant Qt3DCore::Quick::QQuick3DVector3DValueType::create(const
     #      QJSValue &params)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueType6createERK8QJSV'
-        'alue',
-        CuteMixin._valueOf(params),
-    )
+        'alue', CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -708,9 +707,9 @@ class QQuick3DVector3DValueType(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QQuick3DVector3DValueType::
     #      QQuick3DVector3DValueType()
-    self._noteCreation(QQuick3DVector3DValueType, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuick3DVector3DValueType, lambda: Rituals.callFrom(
+        'Qt3DQuick',
+        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DVector3DValueType) -> None:
@@ -733,10 +732,10 @@ class QQuick3DVector3DValueType(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::Quick::QQuick3DVector3DValueType::
     #      QQuick3DVector3DValueType(const
     #      Qt3DCore::Quick::QQuick3DVector3DValueType &other)
-    self._noteCreation(QQuick3DVector3DValueType, lambda: Rituals.call(
+    self._noteCreation(QQuick3DVector3DValueType, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

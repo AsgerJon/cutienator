@@ -377,10 +377,10 @@ class AxisAnimation(ChartAnimation):
     """
     #  AxisAnimation::AxisAnimation(ChartAxisElement *axis, int duration,
     #      QEasingCurve &curve)
-    self._noteCreation(AxisAnimation, lambda: Rituals.call(
+    self._noteCreation(AxisAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13AxisAnimationC1EP16ChartAxisElementiR12QEasingCurve',
-        self._addressOf(axis), duration, self._addressOf(curve),
-    ))
+        self._addressOf(axis), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

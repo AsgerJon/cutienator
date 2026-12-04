@@ -177,10 +177,9 @@ class QLocalSocket(QIODevice):
       The text Qt gave back.
     """
     #  QString QLocalSocket::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QLocalSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QLocalSocket2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,10 +522,9 @@ class QLocalSocket(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLocalSocket::QLocalSocket(QObject *parent)
-    self._noteCreation(QLocalSocket, lambda: Rituals.call(
-        'ritual_ZN12QLocalSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QLocalSocket, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QLocalSocketC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

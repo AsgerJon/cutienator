@@ -135,10 +135,9 @@ class QQuickToolBar(QQuickPane):
       The text Qt gave back.
     """
     #  QString QQuickToolBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickToolBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickToolBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,9 +291,9 @@ class QQuickToolBar(QQuickPane):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickToolBar::QQuickToolBar(QQuickItem *parent)
-    self._noteCreation(QQuickToolBar, lambda: Rituals.call(
-        'ritual_ZN13QQuickToolBarC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickToolBar, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickToolBarC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

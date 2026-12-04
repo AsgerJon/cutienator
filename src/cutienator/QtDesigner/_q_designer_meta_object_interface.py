@@ -544,9 +544,9 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html
     """
     #  QDesignerMetaObjectInterface::QDesignerMetaObjectInterface()
-    self._noteCreation(QDesignerMetaObjectInterface, lambda: Rituals.call(
-        'ritual_ZN28QDesignerMetaObjectInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QDesignerMetaObjectInterface, lambda: Rituals.callFrom(
+            'QtDesigner', 'ritual_ZN28QDesignerMetaObjectInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

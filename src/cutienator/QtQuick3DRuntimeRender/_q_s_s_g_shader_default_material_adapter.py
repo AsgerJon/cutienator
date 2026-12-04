@@ -195,11 +195,10 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
     #      QSSGShaderDefaultMaterialAdapter(const QSSGRenderDefaultMaterial
     #      &material)
     self._noteCreation(
-        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.call(
+        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGShaderDefaultMaterialAdapterC1ERK25QSSGRenderDe'
-            'faultMaterial',
-            self._addressOf(material),
-        ))
+            'faultMaterial', self._addressOf(material)))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderDefaultMaterialAdapter) -> None:
@@ -223,10 +222,10 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
     #      QSSGShaderDefaultMaterialAdapter(const
     #      QSSGShaderDefaultMaterialAdapter &other)
     self._noteCreation(
-        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.call(
+        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGShaderDefaultMaterialAdapterC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

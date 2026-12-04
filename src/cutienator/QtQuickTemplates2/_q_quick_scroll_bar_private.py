@@ -269,9 +269,9 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
       """
       #  QQuickScrollBarPrivate::VisualArea::VisualArea(qreal pos, qreal sz)
       self._noteCreation(
-          QQuickScrollBarPrivate.VisualArea, lambda: Rituals.call(
-              'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1Edd', pos, sz,
-          ))
+          QQuickScrollBarPrivate.VisualArea, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
+              'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1Edd', pos, sz))
 
     @overload(THIS)
     def __init__(self, other: QQuickScrollBarPrivate.VisualArea) -> None:
@@ -294,10 +294,10 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
       #  QQuickScrollBarPrivate::VisualArea::VisualArea(const
       #      QQuickScrollBarPrivate::VisualArea &other)
       self._noteCreation(
-          QQuickScrollBarPrivate.VisualArea, lambda: Rituals.call(
+          QQuickScrollBarPrivate.VisualArea, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
               'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,10 +351,10 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     """
     #  QQuickScrollBarPrivate *QQuickScrollBarPrivate::get(QQuickScrollBar
     #      *bar)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN22QQuickScrollBarPrivate3getEP15QQuickScrollBar',
-        CuteMixin._addressOf(bar),
-    )
+        CuteMixin._addressOf(bar))
     return QQuickScrollBarPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -911,9 +911,8 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     https://doc.qt.io/qt-6/qquickscrollbarprivate.html#QQuickScrollBarPrivate
     """
     #  QQuickScrollBarPrivate::QQuickScrollBarPrivate()
-    self._noteCreation(QQuickScrollBarPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickScrollBarPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickScrollBarPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN22QQuickScrollBarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

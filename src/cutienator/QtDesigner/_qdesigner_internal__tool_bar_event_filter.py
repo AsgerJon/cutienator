@@ -152,10 +152,10 @@ class ToolBarEventFilter(QObject):
     """
     #  QString qdesigner_internal::ToolBarEventFilter::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QToolBar)
@@ -176,11 +176,10 @@ class ToolBarEventFilter(QObject):
       object.
     """
     #  void qdesigner_internal::ToolBarEventFilter::install(QToolBar *tb)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter7installEP8QToolB'
-        'ar',
-        CuteMixin._addressOf(tb),
-    )
+        'ar', CuteMixin._addressOf(tb))
 
   @staticmethod
   @overload(QToolBar, QPoint)
@@ -214,11 +213,10 @@ class ToolBarEventFilter(QObject):
     """
     #  QAction *qdesigner_internal::ToolBarEventFilter::actionAt(const
     #      QToolBar *tb, const QPoint &pos)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter8actionAtEPK8QToo'
-        'lBarRK6QPoint',
-        CuteMixin._addressOf(tb), CuteMixin._valueOf(pos),
-    )
+        'lBarRK6QPoint', CuteMixin._addressOf(tb), CuteMixin._valueOf(pos))
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
@@ -247,11 +245,11 @@ class ToolBarEventFilter(QObject):
     """
     #  bool qdesigner_internal::ToolBarEventFilter::withinHandleArea(const
     #      QToolBar *tb, const QPoint &pos)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter16withinHandleAre'
-        'aEPK8QToolBarRK6QPoint',
-        CuteMixin._addressOf(tb), CuteMixin._valueOf(pos),
-    )
+        'aEPK8QToolBarRK6QPoint', CuteMixin._addressOf(tb),
+        CuteMixin._valueOf(pos))
 
   @overload(QPoint)
   def withinHandleArea(self, pos: QPoint) -> bool:
@@ -304,11 +302,10 @@ class ToolBarEventFilter(QObject):
     """
     #  QRect qdesigner_internal::ToolBarEventFilter::handleArea(const
     #      QToolBar *tb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter10handleAreaEPK8Q'
-        'ToolBar',
-        CuteMixin._addressOf(tb),
-    )
+        'ToolBar', CuteMixin._addressOf(tb))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -338,11 +335,10 @@ class ToolBarEventFilter(QObject):
     """
     #  QRect qdesigner_internal::ToolBarEventFilter::freeArea(const QToolBar
     #      *tb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter8freeAreaEPK8QToo'
-        'lBar',
-        CuteMixin._addressOf(tb),
-    )
+        'lBar', CuteMixin._addressOf(tb))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -386,11 +382,11 @@ class ToolBarEventFilter(QObject):
     #  QAction *qdesigner_internal::ToolBarEventFilter::createAction(
     #      QDesignerFormWindowInterface *fw, const QString &objectName, bool
     #      separator)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter12createActionEP2'
-        '8QDesignerFormWindowInterfaceRK7QStringb',
-        CuteMixin._addressOf(fw), objectName, separator,
-    )
+        '8QDesignerFormWindowInterfaceRK7QStringb', CuteMixin._addressOf(fw),
+        objectName, separator)
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
@@ -423,11 +419,10 @@ class ToolBarEventFilter(QObject):
     #  ToolBarEventFilter
     #      *qdesigner_internal::ToolBarEventFilter::eventFilterOf(const
     #      QToolBar *tb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilter13eventFilterOfEP'
-        'K8QToolBar',
-        CuteMixin._addressOf(tb),
-    )
+        'K8QToolBar', CuteMixin._addressOf(tb))
     return ToolBarEventFilter._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -645,10 +640,10 @@ class ToolBarEventFilter(QObject):
     """
     #  qdesigner_internal::ToolBarEventFilter::ToolBarEventFilter(QToolBar
     #      *tb)
-    self._noteCreation(ToolBarEventFilter, lambda: Rituals.call(
+    self._noteCreation(ToolBarEventFilter, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18ToolBarEventFilterC1EP8QToolBar',
-        self._addressOf(tb),
-    ))
+        self._addressOf(tb)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

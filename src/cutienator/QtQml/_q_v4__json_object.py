@@ -123,11 +123,11 @@ class JsonObject(QV4.Object):
     """
     #  ReturnedValue QV4::JsonObject::fromJsonValue(ExecutionEngine *engine,
     #      const QJsonValue &value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410JsonObject13fromJsonValueEPNS_15ExecutionEngineERK1'
-        '0QJsonValue',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
-    )
+        '0QJsonValue', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJsonObject)
@@ -155,11 +155,11 @@ class JsonObject(QV4.Object):
     """
     #  ReturnedValue QV4::JsonObject::fromJsonObject(ExecutionEngine *engine,
     #      const QJsonObject &object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410JsonObject14fromJsonObjectEPNS_15ExecutionEngineERK'
-        '11QJsonObject',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
-    )
+        '11QJsonObject', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(object))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJsonArray)
@@ -187,11 +187,11 @@ class JsonObject(QV4.Object):
     """
     #  ReturnedValue QV4::JsonObject::fromJsonArray(ExecutionEngine *engine,
     #      const QJsonArray &array)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410JsonObject13fromJsonArrayEPNS_15ExecutionEngineERK1'
-        '0QJsonArray',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(array),
-    )
+        '0QJsonArray', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(array))
 
   @staticmethod
   @overload(QV4.Value)
@@ -216,10 +216,9 @@ class JsonObject(QV4.Object):
       A new cute QJsonValue around the copy Qt gave back. Python owns it.
     """
     #  QJsonValue QV4::JsonObject::toJsonValue(const QV4::Value &value)
-    address = Rituals.call(
-        'ritual_ZN3QV410JsonObject11toJsonValueERKNS_5ValueE',
-        CuteMixin._valueOf(value),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410JsonObject11toJsonValueERKNS_5ValueE',
+        CuteMixin._valueOf(value))
     from ..QtCore import QJsonValue
     return QJsonValue._cuteOwning(address)
 
@@ -247,10 +246,9 @@ class JsonObject(QV4.Object):
       A new cute QJsonObject around the copy Qt gave back. Python owns it.
     """
     #  QJsonObject QV4::JsonObject::toJsonObject(const QV4::Object *o)
-    address = Rituals.call(
-        'ritual_ZN3QV410JsonObject12toJsonObjectEPKNS_6ObjectE',
-        CuteMixin._addressOf(o),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410JsonObject12toJsonObjectEPKNS_6ObjectE',
+        CuteMixin._addressOf(o))
     from ..QtCore import QJsonObject
     return QJsonObject._cuteOwning(address)
 
@@ -278,10 +276,9 @@ class JsonObject(QV4.Object):
       A new cute QJsonArray around the copy Qt gave back. Python owns it.
     """
     #  QJsonArray QV4::JsonObject::toJsonArray(const QV4::Object *o)
-    address = Rituals.call(
-        'ritual_ZN3QV410JsonObject11toJsonArrayEPKNS_6ObjectE',
-        CuteMixin._addressOf(o),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410JsonObject11toJsonArrayEPKNS_6ObjectE',
+        CuteMixin._addressOf(o))
     from ..QtCore import QJsonArray
     return QJsonArray._cuteOwning(address)
 

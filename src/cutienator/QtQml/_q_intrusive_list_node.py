@@ -185,9 +185,8 @@ class QIntrusiveListNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qintrusivelistnode.html#QIntrusiveListNode
     """
     #  QIntrusiveListNode::QIntrusiveListNode()
-    self._noteCreation(QIntrusiveListNode, lambda: Rituals.call(
-        'ritual_ZN18QIntrusiveListNodeC1Ev',
-    ))
+    self._noteCreation(QIntrusiveListNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QIntrusiveListNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIntrusiveListNode) -> None:
@@ -208,9 +207,9 @@ class QIntrusiveListNode(CuteMixin, metaclass=MetaCute):
     """
     #  QIntrusiveListNode::QIntrusiveListNode(const QIntrusiveListNode
     #      &other)
-    self._noteCreation(QIntrusiveListNode, lambda: Rituals.call(
-        'ritual_ZN18QIntrusiveListNodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIntrusiveListNode, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QIntrusiveListNodeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

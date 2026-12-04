@@ -186,10 +186,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QAbstractPhysicsNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QAbstractPhysicsNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN20QAbstractPhysicsNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QAbstractCollisionShape)
@@ -223,11 +222,11 @@ class QAbstractPhysicsNode(QQuick3DNode):
     #  void QAbstractPhysicsNode::qmlAppendShape(
     #      QQmlListProperty<QAbstractCollisionShape> *list,
     #      QAbstractCollisionShape *shape)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode14qmlAppendShapeEP16QQmlListPropert'
-        'yI23QAbstractCollisionShapeEPS1_',
-        list, CuteMixin._addressOf(shape),
-    )
+        'yI23QAbstractCollisionShapeEPS1_', list,
+        CuteMixin._addressOf(shape))
 
   @staticmethod
   @overload(int, int)
@@ -263,11 +262,10 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     #  QAbstractCollisionShape *QAbstractPhysicsNode::qmlShapeAt(
     #      QQmlListProperty<QAbstractCollisionShape> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode10qmlShapeAtEP16QQmlListPropertyI23'
-        'QAbstractCollisionShapeEx',
-        list, index,
-    )
+        'QAbstractCollisionShapeEx', list, index)
     from . import QAbstractCollisionShape
     return QAbstractCollisionShape._cuteAt(address)
 
@@ -292,11 +290,10 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     #  qsizetype QAbstractPhysicsNode::qmlShapeCount(
     #      QQmlListProperty<QAbstractCollisionShape> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode13qmlShapeCountEP16QQmlListProperty'
-        'I23QAbstractCollisionShapeE',
-        list,
-    )
+        'I23QAbstractCollisionShapeE', list)
 
   @staticmethod
   @overload(int)
@@ -319,11 +316,10 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     #  void QAbstractPhysicsNode::qmlClearShapes(
     #      QQmlListProperty<QAbstractCollisionShape> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode14qmlClearShapesEP16QQmlListPropert'
-        'yI23QAbstractCollisionShapeE',
-        list,
-    )
+        'yI23QAbstractCollisionShapeE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -854,9 +850,8 @@ class QAbstractPhysicsNode(QQuick3DNode):
     https://doc.qt.io/qt-6/qabstractphysicsnode.html#QAbstractPhysicsNode
     """
     #  QAbstractPhysicsNode::QAbstractPhysicsNode()
-    self._noteCreation(QAbstractPhysicsNode, lambda: Rituals.call(
-        'ritual_ZN20QAbstractPhysicsNodeC1Ev',
-    ))
+    self._noteCreation(QAbstractPhysicsNode, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN20QAbstractPhysicsNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

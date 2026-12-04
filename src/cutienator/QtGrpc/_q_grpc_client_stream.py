@@ -201,9 +201,9 @@ class QGrpcClientStream(QGrpcOperation):
       """
       #  QGrpcClientStream::PrivateConstructor::PrivateConstructor()
       self._noteCreation(
-          QGrpcClientStream.PrivateConstructor, lambda: Rituals.call(
-              'ritual_ZN17QGrpcClientStream18PrivateConstructorC1Ev',
-          ))
+          QGrpcClientStream.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc',
+              'ritual_ZN17QGrpcClientStream18PrivateConstructorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGrpcClientStream.PrivateConstructor) -> None:
@@ -226,10 +226,10 @@ class QGrpcClientStream(QGrpcOperation):
       #  QGrpcClientStream::PrivateConstructor::PrivateConstructor(const
       #      QGrpcClientStream::PrivateConstructor &other)
       self._noteCreation(
-          QGrpcClientStream.PrivateConstructor, lambda: Rituals.call(
+          QGrpcClientStream.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc',
               'ritual_ZN17QGrpcClientStream18PrivateConstructorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,10 +293,9 @@ class QGrpcClientStream(QGrpcOperation):
       The text Qt gave back.
     """
     #  QString QGrpcClientStream::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QGrpcClientStream2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN17QGrpcClientStream2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

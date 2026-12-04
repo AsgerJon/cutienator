@@ -122,10 +122,9 @@ class QFlickGesture(QGesture):
       The text Qt gave back.
     """
     #  QString QFlickGesture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QFlickGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QFlickGesture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,11 +220,11 @@ class QFlickGesture(QGesture):
     """
     #  QFlickGesture::QFlickGesture(QObject *receiver, Qt::MouseButton
     #      button, QObject *parent)
-    self._noteCreation(QFlickGesture, lambda: Rituals.call(
+    self._noteCreation(QFlickGesture, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QFlickGestureC1EP7QObjectN2Qt11MouseButtonES1_',
         self._addressOf(receiver, 'QObject'), button.value,
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

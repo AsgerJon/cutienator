@@ -138,10 +138,9 @@ class QScreen(QObject):
       The text Qt gave back.
     """
     #  QString QScreen::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QScreen2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QScreen2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -801,9 +800,9 @@ class QScreen(QObject):
       object.
     """
     #  QScreen::QScreen(QPlatformScreen *screen)
-    self._noteCreation(QScreen, lambda: Rituals.call(
-        'ritual_ZN7QScreenC1EP15QPlatformScreen', self._addressOf(screen),
-    ))
+    self._noteCreation(QScreen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QScreenC1EP15QPlatformScreen',
+        self._addressOf(screen)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

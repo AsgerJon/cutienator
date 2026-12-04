@@ -344,9 +344,8 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
       """
       #  QQuick3DGeometryPrivate::Subset::Subset()
       self._noteCreation(
-          QQuick3DGeometryPrivate.Subset, lambda: Rituals.call(
-              'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1Ev',
-          ))
+          QQuick3DGeometryPrivate.Subset, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometryPrivate.Subset) -> None:
@@ -369,10 +368,10 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
       #  QQuick3DGeometryPrivate::Subset::Subset(const
       #      QQuick3DGeometryPrivate::Subset &other)
       self._noteCreation(
-          QQuick3DGeometryPrivate.Subset, lambda: Rituals.call(
+          QQuick3DGeometryPrivate.Subset, lambda: Rituals.callFrom(
+              'QtQuick3D',
               'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,11 +426,10 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     """
     #  QQuick3DGeometry::Attribute::Semantic
     #      QQuick3DGeometryPrivate::semanticFromName(const QByteArray &name)
-    return QQuick3DGeometry.Attribute.Semantic(Rituals.call(
+    return QQuick3DGeometry.Attribute.Semantic(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DGeometryPrivate16semanticFromNameERK10QByteArra'
-        'y',
-        CuteMixin._valueOf(name),
-    ))
+        'y', CuteMixin._valueOf(name)))
 
   @staticmethod
   @overload(QSSGRenderComponentType)
@@ -463,11 +461,10 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     #  QQuick3DGeometry::Attribute::ComponentType
     #      QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::
     #      ComponentType componentType)
-    return QQuick3DGeometry.Attribute.ComponentType(Rituals.call(
+    return QQuick3DGeometry.Attribute.ComponentType(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DGeometryPrivate15toComponentTypeE23QSSGRenderCo'
-        'mponentType',
-        componentType.value,
-    ))
+        'mponentType', componentType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,9 +901,8 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     https://doc.qt.io/qt-6/qquick3dgeometryprivate.html
     """
     #  QQuick3DGeometryPrivate::QQuick3DGeometryPrivate()
-    self._noteCreation(QQuick3DGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN23QQuick3DGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QQuick3DGeometryPrivate, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

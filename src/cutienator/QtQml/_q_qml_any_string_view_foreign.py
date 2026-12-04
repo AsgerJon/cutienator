@@ -148,9 +148,8 @@ class QQmlAnyStringViewForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlanystringviewforeign.html
     """
     #  QQmlAnyStringViewForeign::QQmlAnyStringViewForeign()
-    self._noteCreation(QQmlAnyStringViewForeign, lambda: Rituals.call(
-        'ritual_ZN24QQmlAnyStringViewForeignC1Ev',
-    ))
+    self._noteCreation(QQmlAnyStringViewForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlAnyStringViewForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlAnyStringViewForeign) -> None:
@@ -171,9 +170,9 @@ class QQmlAnyStringViewForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAnyStringViewForeign::QQmlAnyStringViewForeign(const
     #      QQmlAnyStringViewForeign &other)
-    self._noteCreation(QQmlAnyStringViewForeign, lambda: Rituals.call(
-        'ritual_ZN24QQmlAnyStringViewForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlAnyStringViewForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlAnyStringViewForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

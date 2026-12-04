@@ -244,9 +244,8 @@ class Material(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-material.html#Material
     """
     #  Qt3DRender::Render::Material::Material()
-    self._noteCreation(Material, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render8MaterialC1Ev',
-    ))
+    self._noteCreation(Material, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8MaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

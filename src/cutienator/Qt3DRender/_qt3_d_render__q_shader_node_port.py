@@ -203,9 +203,8 @@ class QShaderNodePort(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qshadernodeport.html#QShaderNodePort
     """
     #  Qt3DRender::QShaderNodePort::QShaderNodePort()
-    self._noteCreation(QShaderNodePort, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender15QShaderNodePortC1Ev',
-    ))
+    self._noteCreation(QShaderNodePort, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QShaderNodePortC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderNodePort) -> None:
@@ -226,10 +225,9 @@ class QShaderNodePort(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNodePort::QShaderNodePort(const
     #      Qt3DRender::QShaderNodePort &other)
-    self._noteCreation(QShaderNodePort, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender15QShaderNodePortC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QShaderNodePort, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QShaderNodePortC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -271,9 +271,8 @@ class Surface3DChangeBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/surface3dchangebitfield.html
     """
     #  Surface3DChangeBitField::Surface3DChangeBitField()
-    self._noteCreation(Surface3DChangeBitField, lambda: Rituals.call(
-        'ritual_ZN23Surface3DChangeBitFieldC1Ev',
-    ))
+    self._noteCreation(Surface3DChangeBitField, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN23Surface3DChangeBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Surface3DChangeBitField) -> None:
@@ -294,9 +293,9 @@ class Surface3DChangeBitField(CuteMixin, metaclass=MetaCute):
     """
     #  Surface3DChangeBitField::Surface3DChangeBitField(const
     #      Surface3DChangeBitField &other)
-    self._noteCreation(Surface3DChangeBitField, lambda: Rituals.call(
-        'ritual_ZN23Surface3DChangeBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Surface3DChangeBitField, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN23Surface3DChangeBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

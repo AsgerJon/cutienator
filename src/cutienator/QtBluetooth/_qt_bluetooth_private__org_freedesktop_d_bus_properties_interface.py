@@ -128,10 +128,10 @@ class OrgFreedesktopDBusPropertiesInterface(CuteMixin, metaclass=MetaCute):
     #  const char
     #      *QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface::
     #      staticInterfaceName()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN18QtBluetoothPrivate37OrgFreedesktopDBusPropertiesInterfa'
-        'ce19staticInterfaceNameEv',
-    )
+        'ce19staticInterfaceNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -232,10 +232,9 @@ class QDockWidgetItem(QWidgetItem):
       object.
     """
     #  QDockWidgetItem::QDockWidgetItem(QDockWidget *dockWidget)
-    self._noteCreation(QDockWidgetItem, lambda: Rituals.call(
-        'ritual_ZN15QDockWidgetItemC1EP11QDockWidget',
-        self._addressOf(dockWidget),
-    ))
+    self._noteCreation(QDockWidgetItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QDockWidgetItemC1EP11QDockWidget',
+        self._addressOf(dockWidget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

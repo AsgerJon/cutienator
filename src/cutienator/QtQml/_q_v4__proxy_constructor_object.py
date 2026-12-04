@@ -113,12 +113,11 @@ class ProxyConstructorObject(QV4.ProxyFunctionObject):
     #  ReturnedValue
     #      QV4::ProxyConstructorObject::virtualCallAsConstructor(const
     #      FunctionObject *f, const Value *argv, int argc, const Value *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422ProxyConstructorObject24virtualCallAsConstructorEPK'
-        'NS_14FunctionObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(newTarget),
-    )
+        'NS_14FunctionObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

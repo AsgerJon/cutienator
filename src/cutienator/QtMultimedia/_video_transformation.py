@@ -206,9 +206,8 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/videotransformation.html#VideoTransformation
     """
     #  VideoTransformation::VideoTransformation()
-    self._noteCreation(VideoTransformation, lambda: Rituals.call(
-        'ritual_ZN19VideoTransformationC1Ev',
-    ))
+    self._noteCreation(VideoTransformation, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19VideoTransformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: VideoTransformation) -> None:
@@ -229,9 +228,9 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
     """
     #  VideoTransformation::VideoTransformation(const VideoTransformation
     #      &other)
-    self._noteCreation(VideoTransformation, lambda: Rituals.call(
-        'ritual_ZN19VideoTransformationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(VideoTransformation, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19VideoTransformationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

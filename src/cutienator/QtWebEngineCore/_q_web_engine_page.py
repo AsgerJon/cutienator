@@ -380,10 +380,9 @@ class QWebEnginePage(QObject):
       The text Qt gave back.
     """
     #  QString QWebEnginePage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWebEnginePage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN14QWebEnginePage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1317,10 +1316,10 @@ class QWebEnginePage(QObject):
     """
     #  QWebEnginePage::QWebEnginePage(QWebEngineProfile *profile, QObject
     #      *parent)
-    self._noteCreation(QWebEnginePage, lambda: Rituals.call(
+    self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN14QWebEnginePageC1EP17QWebEngineProfileP7QObject',
-        self._addressOf(profile), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(profile), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -1340,10 +1339,9 @@ class QWebEnginePage(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebEnginePage::QWebEnginePage(QObject *parent)
-    self._noteCreation(QWebEnginePage, lambda: Rituals.call(
-        'ritual_ZN14QWebEnginePageC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN14QWebEnginePageC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

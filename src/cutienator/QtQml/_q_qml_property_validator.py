@@ -137,11 +137,10 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlPropertyValidator::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN21QQmlPropertyValidator2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlPropertyValidator2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,9 +728,9 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyValidator::QQmlPropertyValidator(const
     #      QQmlPropertyValidator &other)
-    self._noteCreation(QQmlPropertyValidator, lambda: Rituals.call(
-        'ritual_ZN21QQmlPropertyValidatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPropertyValidator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlPropertyValidatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

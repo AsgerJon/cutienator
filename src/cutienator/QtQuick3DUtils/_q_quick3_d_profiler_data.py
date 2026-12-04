@@ -243,9 +243,8 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dprofilerdata.html#QQuick3DProfilerData
     """
     #  QQuick3DProfilerData::QQuick3DProfilerData()
-    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DProfilerDataC1Ev',
-    ))
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Ev'))
 
   @overload(int, int, int, int, int)
   def __init__(
@@ -284,10 +283,9 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
     #      messageType, int detailType, qint64 d1, qint64 d2)
-    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DProfilerDataC1Exiixx',
-        time, messageType, detailType, d1, d2,
-    ))
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Exiixx', time,
+        messageType, detailType, d1, d2))
 
   @overload(int, int, int, int, int, QList[int])
   def __init__(
@@ -334,10 +332,10 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     #  QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
     #      messageType, int detailType, qint64 d1, qint64 d2, const
     #      QList<int> &ids)
-    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DProfilerDataC1ExiixxRK5QListIiE',
-        time, messageType, detailType, d1, d2, self._valueOf(ids),
-    ))
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN20QQuick3DProfilerDataC1ExiixxRK5QListIiE', time,
+        messageType, detailType, d1, d2, self._valueOf(ids)))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DProfilerData) -> None:
@@ -358,9 +356,9 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DProfilerData::QQuick3DProfilerData(const QQuick3DProfilerData
     #      &other)
-    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DProfilerDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

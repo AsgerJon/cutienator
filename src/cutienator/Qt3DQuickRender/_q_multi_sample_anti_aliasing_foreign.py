@@ -135,9 +135,10 @@ class QMultiSampleAntiAliasingForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmultisampleantialiasingforeign.html
     """
     #  QMultiSampleAntiAliasingForeign::QMultiSampleAntiAliasingForeign()
-    self._noteCreation(QMultiSampleAntiAliasingForeign, lambda: Rituals.call(
-        'ritual_ZN31QMultiSampleAntiAliasingForeignC1Ev',
-    ))
+    self._noteCreation(
+        QMultiSampleAntiAliasingForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
+            'ritual_ZN31QMultiSampleAntiAliasingForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMultiSampleAntiAliasingForeign) -> None:
@@ -159,10 +160,11 @@ class QMultiSampleAntiAliasingForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QMultiSampleAntiAliasingForeign::QMultiSampleAntiAliasingForeign(const
     #      QMultiSampleAntiAliasingForeign &other)
-    self._noteCreation(QMultiSampleAntiAliasingForeign, lambda: Rituals.call(
-        'ritual_ZN31QMultiSampleAntiAliasingForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QMultiSampleAntiAliasingForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
+            'ritual_ZN31QMultiSampleAntiAliasingForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

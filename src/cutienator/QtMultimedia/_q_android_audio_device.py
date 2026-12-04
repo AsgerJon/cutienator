@@ -221,12 +221,11 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
     #  QAndroidAudioDevice::QAndroidAudioDevice(QByteArray device, QString
     #      desc, QAudioDevice::Mode mode, QAudioFormat preferredFormat, bool
     #      isBluetoothDevice, bool isDefaultDevice)
-    self._noteCreation(QAndroidAudioDevice, lambda: Rituals.call(
+    self._noteCreation(QAndroidAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QAndroidAudioDeviceC1E10QByteArray7QStringN12QAudioDevi'
-        'ce4ModeE12QAudioFormatbb',
-        self._valueOf(device), desc, mode.value,
-        self._valueOf(preferredFormat), isBluetoothDevice, isDefaultDevice,
-    ))
+        'ce4ModeE12QAudioFormatbb', self._valueOf(device), desc, mode.value,
+        self._valueOf(preferredFormat), isBluetoothDevice, isDefaultDevice))
 
   @overload(THIS)
   def __init__(self, other: QAndroidAudioDevice) -> None:
@@ -247,9 +246,9 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
     """
     #  QAndroidAudioDevice::QAndroidAudioDevice(const QAndroidAudioDevice
     #      &other)
-    self._noteCreation(QAndroidAudioDevice, lambda: Rituals.call(
-        'ritual_ZN19QAndroidAudioDeviceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAndroidAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QAndroidAudioDeviceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

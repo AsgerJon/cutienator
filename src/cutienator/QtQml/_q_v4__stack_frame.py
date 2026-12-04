@@ -211,9 +211,8 @@ class StackFrame(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-stackframe.html#StackFrame
     """
     #  QV4::StackFrame::StackFrame()
-    self._noteCreation(StackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV410StackFrameC1Ev',
-    ))
+    self._noteCreation(StackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410StackFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StackFrame) -> None:
@@ -231,9 +230,8 @@ class StackFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::StackFrame::StackFrame(const QV4::StackFrame &other)
-    self._noteCreation(StackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV410StackFrameC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410StackFrameC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

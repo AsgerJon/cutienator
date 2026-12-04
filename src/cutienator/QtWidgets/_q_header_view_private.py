@@ -315,9 +315,9 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       """
       #  QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem()
       self._noteCreation(
-          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.call(
-              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev',
-          ))
+          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHeaderViewPrivate.LayoutChangeItem) -> None:
@@ -340,10 +340,10 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       #  QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem(const
       #      QHeaderViewPrivate::LayoutChangeItem &other)
       self._noteCreation(
-          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.call(
+          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,9 +637,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       """
       #  QHeaderViewPrivate::SectionItem::SectionItem()
       self._noteCreation(
-          QHeaderViewPrivate.SectionItem, lambda: Rituals.call(
-              'ritual_ZN18QHeaderViewPrivate11SectionItemC1Ev',
-          ))
+          QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN18QHeaderViewPrivate11SectionItemC1Ev'))
 
     @overload(int, QHeaderView.ResizeMode)
     def __init__(self, length: int, mode: QHeaderView.ResizeMode) -> None:
@@ -663,11 +662,10 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       #  QHeaderViewPrivate::SectionItem::SectionItem(int length,
       #      QHeaderView::ResizeMode mode)
       self._noteCreation(
-          QHeaderViewPrivate.SectionItem, lambda: Rituals.call(
+          QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate11SectionItemC1EiN11QHeaderView'
-              '10ResizeModeE',
-              length, mode.value,
-          ))
+              '10ResizeModeE', length, mode.value))
 
     @overload(THIS)
     def __init__(self, other: QHeaderViewPrivate.SectionItem) -> None:
@@ -690,10 +688,10 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       #  QHeaderViewPrivate::SectionItem::SectionItem(const
       #      QHeaderViewPrivate::SectionItem &other)
       self._noteCreation(
-          QHeaderViewPrivate.SectionItem, lambda: Rituals.call(
+          QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate11SectionItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2759,9 +2757,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     https://doc.qt.io/qt-6/qheaderviewprivate.html#QHeaderViewPrivate
     """
     #  QHeaderViewPrivate::QHeaderViewPrivate()
-    self._noteCreation(QHeaderViewPrivate, lambda: Rituals.call(
-        'ritual_ZN18QHeaderViewPrivateC1Ev',
-    ))
+    self._noteCreation(QHeaderViewPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QHeaderViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

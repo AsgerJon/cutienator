@@ -178,10 +178,9 @@ class QWaylandXdgToplevel(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandXdgToplevel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QWaylandXdgToplevel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgToplevel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
@@ -198,7 +197,8 @@ class QWaylandXdgToplevel(QObject):
       no object.
     """
     #  QWaylandSurfaceRole *QWaylandXdgToplevel::role()
-    address = Rituals.call('ritual_ZN19QWaylandXdgToplevel4roleEv')
+    address = Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgToplevel4roleEv')
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
@@ -229,10 +229,10 @@ class QWaylandXdgToplevel(QObject):
     """
     #  QWaylandXdgToplevel *QWaylandXdgToplevel::fromResource(::wl_resource
     #      *resource)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevel12fromResourceEP11wl_resource',
-        resource,
-    )
+        resource)
     return QWaylandXdgToplevel._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -648,11 +648,10 @@ class QWaylandXdgToplevel(QObject):
     """
     #  QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
     #      *xdgSurface, QWaylandResource &resource)
-    self._noteCreation(QWaylandXdgToplevel, lambda: Rituals.call(
+    self._noteCreation(QWaylandXdgToplevel, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevelC1EP18QWaylandXdgSurfaceR16QWaylandR'
-        'esource',
-        self._addressOf(xdgSurface), self._addressOf(resource),
-    ))
+        'esource', self._addressOf(xdgSurface), self._addressOf(resource)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

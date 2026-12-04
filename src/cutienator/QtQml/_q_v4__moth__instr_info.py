@@ -77,9 +77,9 @@ class InstrInfo(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  int QV4::Moth::InstrInfo::size(Instr::Type type)
-    return Rituals.call(
-        'ritual_ZN3QV44Moth9InstrInfo4sizeENS0_5Instr4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9InstrInfo4sizeENS0_5Instr4TypeE',
+        type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,9 +143,8 @@ class InstrInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instrinfo.html#InstrInfo
     """
     #  QV4::Moth::InstrInfo::InstrInfo()
-    self._noteCreation(InstrInfo, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth9InstrInfoC1Ev',
-    ))
+    self._noteCreation(InstrInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9InstrInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: InstrInfo) -> None:
@@ -163,9 +162,9 @@ class InstrInfo(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Moth::InstrInfo::InstrInfo(const QV4::Moth::InstrInfo &other)
-    self._noteCreation(InstrInfo, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth9InstrInfoC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(InstrInfo, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth9InstrInfoC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

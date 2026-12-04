@@ -223,9 +223,9 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dobjectchangelistener.html
     """
     #  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener()
-    self._noteCreation(QQuick3DObjectChangeListener, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DObjectChangeListenerC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DObjectChangeListener, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN28QQuick3DObjectChangeListenerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DObjectChangeListener) -> None:
@@ -246,10 +246,10 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener(const
     #      QQuick3DObjectChangeListener &other)
-    self._noteCreation(QQuick3DObjectChangeListener, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuick3DObjectChangeListener, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

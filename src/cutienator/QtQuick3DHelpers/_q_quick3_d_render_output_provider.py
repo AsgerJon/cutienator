@@ -174,10 +174,10 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuick3DRenderOutputProvider::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN28QQuick3DRenderOutputProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,10 +567,11 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DRenderOutputProvider::QQuick3DRenderOutputProvider(
     #      QQuick3DObject *parent)
-    self._noteCreation(QQuick3DRenderOutputProvider, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DRenderOutputProviderC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DRenderOutputProvider, lambda: Rituals.callFrom(
+            'QtQuick3DHelpers',
+            'ritual_ZN28QQuick3DRenderOutputProviderC1EP14QQuick3DObject',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

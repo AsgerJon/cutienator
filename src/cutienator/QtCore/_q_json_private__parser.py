@@ -257,9 +257,9 @@ class Parser(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QJsonPrivate::Parser::Parser(const QJsonPrivate::Parser &other)
-    self._noteCreation(Parser, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate6ParserC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Parser, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate6ParserC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

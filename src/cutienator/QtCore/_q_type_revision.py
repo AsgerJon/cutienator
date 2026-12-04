@@ -88,7 +88,7 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       A new cute QTypeRevision around the copy Qt gave back. Python owns it.
     """
     #  QTypeRevision QTypeRevision::zero()
-    address = Rituals.call('ritual_ZN13QTypeRevision4zeroEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN13QTypeRevision4zeroEv')
     return QTypeRevision._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,10 +245,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -275,10 +274,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -305,10 +303,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -335,10 +332,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -365,10 +361,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<=(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -395,10 +390,9 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>=(const QTypeRevision &lhs, const QTypeRevision &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QTypeRevisionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QTypeRevisionS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -422,9 +416,8 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtyperevision.html#QTypeRevision
     """
     #  QTypeRevision::QTypeRevision()
-    self._noteCreation(QTypeRevision, lambda: Rituals.call(
-        'ritual_ZN13QTypeRevisionC1Ev',
-    ))
+    self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevisionC1Ev'))
 
   @overload(int, int)
   def __init__(self, major: int, minor: int) -> None:
@@ -444,9 +437,8 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTypeRevision::QTypeRevision(quint8 major, quint8 minor)
-    self._noteCreation(QTypeRevision, lambda: Rituals.call(
-        'ritual_ZN13QTypeRevisionC1Ehh', major, minor,
-    ))
+    self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevisionC1Ehh', major, minor))
 
   @overload(THIS)
   def __init__(self, other: QTypeRevision) -> None:
@@ -464,9 +456,8 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTypeRevision::QTypeRevision(const QTypeRevision &other)
-    self._noteCreation(QTypeRevision, lambda: Rituals.call(
-        'ritual_ZN13QTypeRevisionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevisionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

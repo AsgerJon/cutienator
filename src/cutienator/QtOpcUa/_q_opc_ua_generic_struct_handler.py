@@ -155,10 +155,9 @@ class QOpcUaGenericStructHandler(QObject):
     """
     #  QString QOpcUaGenericStructHandler::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QOpcUaGenericStructHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN26QOpcUaGenericStructHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,10 +560,10 @@ class QOpcUaGenericStructHandler(QObject):
     """
     #  QOpcUaGenericStructHandler::QOpcUaGenericStructHandler(QOpcUaClient
     #      *client, QObject *parent)
-    self._noteCreation(QOpcUaGenericStructHandler, lambda: Rituals.call(
+    self._noteCreation(QOpcUaGenericStructHandler, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN26QOpcUaGenericStructHandlerC1EP12QOpcUaClientP7QObject',
-        self._addressOf(client), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(client), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

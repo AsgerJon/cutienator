@@ -149,10 +149,10 @@ class IconSelector(QWidget):
     """
     #  QString qdesigner_internal::IconSelector::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12IconSelector2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -187,11 +187,11 @@ class IconSelector(QWidget):
     """
     #  bool qdesigner_internal::IconSelector::checkPixmap(const QString
     #      &fileName, CheckMode cm, QString *errorMessage)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12IconSelector11checkPixmapERK7QStrin'
-        'gNS0_9CheckModeEPS1_',
-        fileName, cm.value, CuteMixin._addressOf(errorMessage),
-    )
+        'gNS0_9CheckModeEPS1_', fileName, cm.value,
+        CuteMixin._addressOf(errorMessage))
 
   @staticmethod
   @overload(str, QDesignerDialogGuiInterface, QWidget)
@@ -234,12 +234,11 @@ class IconSelector(QWidget):
     #  QString qdesigner_internal::IconSelector::choosePixmapFile(const
     #      QString &directory, QDesignerDialogGuiInterface *dlgGui, QWidget
     #      *parent)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12IconSelector16choosePixmapFileERK7Q'
-        'StringP27QDesignerDialogGuiInterfaceP7QWidget',
-        directory, CuteMixin._addressOf(dlgGui),
-        CuteMixin._addressOf(parent),
-    )
+        'StringP27QDesignerDialogGuiInterfaceP7QWidget', directory,
+        CuteMixin._addressOf(dlgGui), CuteMixin._addressOf(parent))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QtResourceModel, str, QWidget)
@@ -292,13 +291,13 @@ class IconSelector(QWidget):
     #  QString qdesigner_internal::IconSelector::choosePixmapResource(
     #      QDesignerFormEditorInterface *core, QtResourceModel
     #      *resourceModel, const QString &oldPath, QWidget *parent)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12IconSelector20choosePixmapResourceE'
         'P28QDesignerFormEditorInterfaceP15QtResourceModelRK7QStringP7QWidg'
-        'et',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(resourceModel),
-        oldPath, CuteMixin._addressOf(parent),
-    )
+        'et', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(resourceModel), oldPath,
+        CuteMixin._addressOf(parent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,10 +495,10 @@ class IconSelector(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::IconSelector::IconSelector(QWidget *parent)
-    self._noteCreation(IconSelector, lambda: Rituals.call(
+    self._noteCreation(IconSelector, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal12IconSelectorC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -159,9 +159,8 @@ class QBlendEquationPrivate(Qt3DRender.QRenderStatePrivate):
     https://doc.qt.io/qt-6/qt3drender-qblendequationprivate.html
     """
     #  Qt3DRender::QBlendEquationPrivate::QBlendEquationPrivate()
-    self._noteCreation(QBlendEquationPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender21QBlendEquationPrivateC1Ev',
-    ))
+    self._noteCreation(QBlendEquationPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QBlendEquationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

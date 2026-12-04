@@ -887,11 +887,10 @@ class UiPublicMember(QQmlJS.AST.UiObjectMember):
     """
     #  QQmlJS::AST::UiPublicMember::UiPublicMember(UiQualifiedId *memberType,
     #      QStringView name)
-    self._noteCreation(UiPublicMember, lambda: Rituals.call(
+    self._noteCreation(UiPublicMember, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14UiPublicMemberC1EPNS0_13UiQualifiedIdE11QStr'
-        'ingView',
-        self._addressOf(pool), self._addressOf(memberType), name,
-    ))
+        'ingView', self._addressOf(pool), self._addressOf(memberType), name))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiQualifiedId'], str,
@@ -948,12 +947,11 @@ class UiPublicMember(QQmlJS.AST.UiObjectMember):
     """
     #  QQmlJS::AST::UiPublicMember::UiPublicMember(UiQualifiedId *memberType,
     #      QStringView name, Statement *statement)
-    self._noteCreation(UiPublicMember, lambda: Rituals.call(
+    self._noteCreation(UiPublicMember, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14UiPublicMemberC1EPNS0_13UiQualifiedIdE11QStr'
-        'ingViewPNS0_9StatementE',
-        self._addressOf(pool), self._addressOf(memberType), name,
-        self._addressOf(statement),
-    ))
+        'ingViewPNS0_9StatementE', self._addressOf(pool),
+        self._addressOf(memberType), name, self._addressOf(statement)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

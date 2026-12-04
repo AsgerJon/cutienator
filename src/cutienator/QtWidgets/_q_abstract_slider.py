@@ -167,10 +167,9 @@ class QAbstractSlider(QWidget):
       The text Qt gave back.
     """
     #  QString QAbstractSlider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstractSlider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QAbstractSlider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,9 +655,9 @@ class QAbstractSlider(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractSlider::QAbstractSlider(QWidget *parent)
-    self._noteCreation(QAbstractSlider, lambda: Rituals.call(
-        'ritual_ZN15QAbstractSliderC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QAbstractSlider, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QAbstractSliderC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QAbstractSliderPrivate)
   @overload(QAbstractSliderPrivate, QWidget)
@@ -689,10 +688,10 @@ class QAbstractSlider(QWidget):
     """
     #  QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
     #      *parent)
-    self._noteCreation(QAbstractSlider, lambda: Rituals.call(
+    self._noteCreation(QAbstractSlider, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QAbstractSliderC1ER22QAbstractSliderPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

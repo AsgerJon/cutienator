@@ -203,10 +203,9 @@ class QQuick3DParticle(QQuick3DObject):
       The text Qt gave back.
     """
     #  QString QQuick3DParticle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuick3DParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN16QQuick3DParticle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1345,10 +1344,10 @@ class QQuick3DParticle(QQuick3DObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticle::QQuick3DParticle(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DParticle, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticle, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN16QQuick3DParticleC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, QQuick3DNode)
@@ -1379,11 +1378,10 @@ class QQuick3DParticle(QQuick3DObject):
     """
     #  QQuick3DParticle::QQuick3DParticle(QQuick3DObjectPrivate &dd,
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticle, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticle, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN16QQuick3DParticleC1ER21QQuick3DObjectPrivateP12QQuick3DN'
-        'ode',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ode', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

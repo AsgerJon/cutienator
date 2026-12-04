@@ -102,7 +102,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QCursor::pos()
-    address = Rituals.call('ritual_ZN7QCursor3posEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN7QCursor3posEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -129,9 +129,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QCursor::pos(const QScreen *screen)
-    address = Rituals.call(
-        'ritual_ZN7QCursor3posEPK7QScreen', CuteMixin._addressOf(screen),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursor3posEPK7QScreen',
+        CuteMixin._addressOf(screen))
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -153,7 +153,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QCursor::setPos(int x, int y)
-    Rituals.call('ritual_ZN7QCursor6setPosEii', x, y)
+    Rituals.callFrom('QtGui', 'ritual_ZN7QCursor6setPosEii', x, y)
 
   @staticmethod
   @overload(QScreen, int, int)
@@ -178,10 +178,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QCursor::setPos(QScreen *screen, int x, int y)
-    Rituals.call(
-        'ritual_ZN7QCursor6setPosEP7QScreenii',
-        CuteMixin._addressOf(screen), x, y,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursor6setPosEP7QScreenii',
+        CuteMixin._addressOf(screen), x, y)
 
   @staticmethod
   @overload(QPoint)
@@ -199,7 +198,8 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCursor::setPos(const QPoint &p)
-    Rituals.call('ritual_ZN7QCursor6setPosERK6QPoint', CuteMixin._valueOf(p))
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursor6setPosERK6QPoint', CuteMixin._valueOf(p))
 
   @staticmethod
   @overload(QScreen, QPoint)
@@ -222,10 +222,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCursor::setPos(QScreen *screen, const QPoint &p)
-    Rituals.call(
-        'ritual_ZN7QCursor6setPosEP7QScreenRK6QPoint',
-        CuteMixin._addressOf(screen), CuteMixin._valueOf(p),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursor6setPosEP7QScreenRK6QPoint',
+        CuteMixin._addressOf(screen), CuteMixin._valueOf(p))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,10 +479,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QCursor &lhs, const QCursor &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK7QCursorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK7QCursorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -509,10 +507,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QCursor &lhs, const QCursor &rhs)
-    return Rituals.call(
-        'ritual_ZneRK7QCursorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK7QCursorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -536,9 +533,8 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcursor.html#QCursor
     """
     #  QCursor::QCursor()
-    self._noteCreation(QCursor, lambda: Rituals.call(
-        'ritual_ZN7QCursorC1Ev',
-    ))
+    self._noteCreation(QCursor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursorC1Ev'))
 
   @overload(Qt.CursorShape)
   def __init__(self, shape: Qt.CursorShape) -> None:
@@ -555,9 +551,8 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QCursor::QCursor(Qt::CursorShape shape)
-    self._noteCreation(QCursor, lambda: Rituals.call(
-        'ritual_ZN7QCursorC1EN2Qt11CursorShapeE', shape.value,
-    ))
+    self._noteCreation(QCursor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursorC1EN2Qt11CursorShapeE', shape.value))
 
   @overload(QBitmap, QBitmap)
   @overload(QBitmap, QBitmap, int)
@@ -595,10 +590,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     """
     #  QCursor::QCursor(const QBitmap &bitmap, const QBitmap &mask, int hotX,
     #      int hotY)
-    self._noteCreation(QCursor, lambda: Rituals.call(
-        'ritual_ZN7QCursorC1ERK7QBitmapS2_ii',
-        self._valueOf(bitmap), self._valueOf(mask), hotX, hotY,
-    ))
+    self._noteCreation(QCursor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursorC1ERK7QBitmapS2_ii',
+        self._valueOf(bitmap), self._valueOf(mask), hotX, hotY))
 
   @overload(QPixmap)
   @overload(QPixmap, int)
@@ -629,10 +623,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QCursor::QCursor(const QPixmap &pixmap, int hotX, int hotY)
-    self._noteCreation(QCursor, lambda: Rituals.call(
-        'ritual_ZN7QCursorC1ERK7QPixmapii',
-        self._valueOf(pixmap), hotX, hotY,
-    ))
+    self._noteCreation(QCursor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursorC1ERK7QPixmapii', self._valueOf(pixmap),
+        hotX, hotY))
 
   @overload(THIS)
   def __init__(self, cursor: QCursor) -> None:
@@ -650,9 +643,8 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCursor::QCursor(const QCursor &cursor)
-    self._noteCreation(QCursor, lambda: Rituals.call(
-        'ritual_ZN7QCursorC1ERKS_', self._valueOf(cursor),
-    ))
+    self._noteCreation(QCursor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QCursorC1ERKS_', self._valueOf(cursor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,9 +128,9 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     """
     #  QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort *table)
     table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
-    return Rituals.call(
-        'ritual_ZN12QColorTrcLut16convertWithTableEjPKt', rgb32, table[0],
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorTrcLut16convertWithTableEjPKt', rgb32,
+        table[0])
 
   @staticmethod
   @overload(QRgba64, object)
@@ -164,10 +164,9 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     #  QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const ushort
     #      *table)
     table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
-    address = Rituals.call(
-        'ritual_ZN12QColorTrcLut16convertWithTableE7QRgba64PKt',
-        CuteMixin._valueOf(rgb64), table[0],
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorTrcLut16convertWithTableE7QRgba64PKt',
+        CuteMixin._valueOf(rgb64), table[0])
     from . import QRgba64
     return QRgba64._cuteOwning(address)
 
@@ -631,9 +630,8 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#QColorTrcLut
     """
     #  QColorTrcLut::QColorTrcLut()
-    self._noteCreation(QColorTrcLut, lambda: Rituals.call(
-        'ritual_ZN12QColorTrcLutC1Ev',
-    ))
+    self._noteCreation(QColorTrcLut, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorTrcLutC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

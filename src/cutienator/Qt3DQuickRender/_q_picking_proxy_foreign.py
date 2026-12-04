@@ -132,9 +132,8 @@ class QPickingProxyForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpickingproxyforeign.html#QPickingProxyForeign
     """
     #  QPickingProxyForeign::QPickingProxyForeign()
-    self._noteCreation(QPickingProxyForeign, lambda: Rituals.call(
-        'ritual_ZN20QPickingProxyForeignC1Ev',
-    ))
+    self._noteCreation(QPickingProxyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN20QPickingProxyForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPickingProxyForeign) -> None:
@@ -155,9 +154,9 @@ class QPickingProxyForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPickingProxyForeign::QPickingProxyForeign(const QPickingProxyForeign
     #      &other)
-    self._noteCreation(QPickingProxyForeign, lambda: Rituals.call(
-        'ritual_ZN20QPickingProxyForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPickingProxyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN20QPickingProxyForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

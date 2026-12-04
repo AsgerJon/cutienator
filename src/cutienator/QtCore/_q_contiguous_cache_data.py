@@ -88,9 +88,9 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
     """
     #  QContiguousCacheData *QContiguousCacheData::allocateData(qsizetype
     #      size, qsizetype alignment)
-    address = Rituals.call(
-        'ritual_ZN20QContiguousCacheData12allocateDataExx', size, alignment,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QContiguousCacheData12allocateDataExx', size,
+        alignment)
     return QContiguousCacheData._cuteAt(address)
 
   @staticmethod
@@ -111,10 +111,9 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QContiguousCacheData::freeData(QContiguousCacheData *data)
-    Rituals.call(
-        'ritual_ZN20QContiguousCacheData8freeDataEPS_',
-        CuteMixin._addressOf(data),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QContiguousCacheData8freeDataEPS_',
+        CuteMixin._addressOf(data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +247,8 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcontiguouscachedata.html#QContiguousCacheData
     """
     #  QContiguousCacheData::QContiguousCacheData()
-    self._noteCreation(QContiguousCacheData, lambda: Rituals.call(
-        'ritual_ZN20QContiguousCacheDataC1Ev',
-    ))
+    self._noteCreation(QContiguousCacheData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QContiguousCacheDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

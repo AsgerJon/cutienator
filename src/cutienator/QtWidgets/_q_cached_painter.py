@@ -91,7 +91,8 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcachedpainter.html#cleanupPixmapCache
     """
     #  void QCachedPainter::cleanupPixmapCache()
-    Rituals.call('ritual_ZN14QCachedPainter18cleanupPixmapCacheEv')
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QCachedPainter18cleanupPixmapCacheEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,12 +383,12 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
     if paintRect is None:
       from ..QtCore import QRect
       paintRect = QRect()
-    self._noteCreation(QCachedPainter, lambda: Rituals.call(
+    self._noteCreation(QCachedPainter, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN14QCachedPainterC1EP8QPainterRK7QStringPK12QStyleOption5Q'
-        'Size5QRect',
-        self._addressOf(painter), cachePrefix, self._addressOf(option),
-        self._valueOf(size), self._valueOf(paintRect),
-    ))
+        'Size5QRect', self._addressOf(painter), cachePrefix,
+        self._addressOf(option), self._valueOf(size),
+        self._valueOf(paintRect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

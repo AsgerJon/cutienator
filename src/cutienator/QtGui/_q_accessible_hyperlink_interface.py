@@ -212,9 +212,9 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html
     """
     #  QAccessibleHyperlinkInterface::QAccessibleHyperlinkInterface()
-    self._noteCreation(QAccessibleHyperlinkInterface, lambda: Rituals.call(
-        'ritual_ZN29QAccessibleHyperlinkInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QAccessibleHyperlinkInterface, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN29QAccessibleHyperlinkInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,10 +138,9 @@ class QDesignerPluginManager(QObject):
     """
     #  QString QDesignerPluginManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QDesignerPluginManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN22QDesignerPluginManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultPluginPaths() -> QStringList:
@@ -158,9 +157,9 @@ class QDesignerPluginManager(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QDesignerPluginManager::defaultPluginPaths()
-    address = Rituals.call(
-        'ritual_ZN22QDesignerPluginManager18defaultPluginPathsEv',
-    )
+    address = Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN22QDesignerPluginManager18defaultPluginPathsEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,11 +575,10 @@ class QDesignerPluginManager(QObject):
     """
     #  QDesignerPluginManager::QDesignerPluginManager(
     #      QDesignerFormEditorInterface *core)
-    self._noteCreation(QDesignerPluginManager, lambda: Rituals.call(
+    self._noteCreation(QDesignerPluginManager, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN22QDesignerPluginManagerC1EP28QDesignerFormEditorInterfac'
-        'e',
-        self._addressOf(core),
-    ))
+        'e', self._addressOf(core)))
 
   @overload(QStringList, QDesignerFormEditorInterface)
   @overload(QStringList, NoneType)
@@ -612,11 +610,11 @@ class QDesignerPluginManager(QObject):
     """
     #  QDesignerPluginManager::QDesignerPluginManager(const QStringList
     #      &pluginPaths, QDesignerFormEditorInterface *core)
-    self._noteCreation(QDesignerPluginManager, lambda: Rituals.call(
+    self._noteCreation(QDesignerPluginManager, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN22QDesignerPluginManagerC1ERK5QListI7QStringEP28QDesigner'
-        'FormEditorInterface',
-        self._valueOf(pluginPaths), self._addressOf(core),
-    ))
+        'FormEditorInterface', self._valueOf(pluginPaths),
+        self._addressOf(core)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

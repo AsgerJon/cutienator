@@ -231,9 +231,8 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
     #  QOpcUaX509ExtensionBasicConstraints::
     #      QOpcUaX509ExtensionBasicConstraints()
     self._noteCreation(
-        QOpcUaX509ExtensionBasicConstraints, lambda: Rituals.call(
-            'ritual_ZN35QOpcUaX509ExtensionBasicConstraintsC1Ev',
-        ))
+        QOpcUaX509ExtensionBasicConstraints, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN35QOpcUaX509ExtensionBasicConstraintsC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionBasicConstraints) -> None:
@@ -257,10 +256,10 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
     #      QOpcUaX509ExtensionBasicConstraints(const
     #      QOpcUaX509ExtensionBasicConstraints &a0)
     self._noteCreation(
-        QOpcUaX509ExtensionBasicConstraints, lambda: Rituals.call(
+        QOpcUaX509ExtensionBasicConstraints, lambda: Rituals.callFrom(
+            'QtOpcUa',
             'ritual_ZN35QOpcUaX509ExtensionBasicConstraintsC1ERKS_',
-            self._valueOf(rhs),
-        ))
+            self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

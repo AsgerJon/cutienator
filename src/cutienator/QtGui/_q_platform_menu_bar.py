@@ -120,10 +120,9 @@ class QPlatformMenuBar(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformMenuBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPlatformMenuBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QPlatformMenuBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +315,8 @@ class QPlatformMenuBar(QObject):
     https://doc.qt.io/qt-6/qplatformmenubar.html#QPlatformMenuBar
     """
     #  QPlatformMenuBar::QPlatformMenuBar()
-    self._noteCreation(QPlatformMenuBar, lambda: Rituals.call(
-        'ritual_ZN16QPlatformMenuBarC1Ev',
-    ))
+    self._noteCreation(QPlatformMenuBar, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QPlatformMenuBarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

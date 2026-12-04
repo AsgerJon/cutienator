@@ -97,7 +97,8 @@ class QDashStroker(QStrokerOps):
     Qt's own words: https://doc.qt.io/qt-6/qdashstroker.html#repetitionLimit
     """
     #  int QDashStroker::repetitionLimit()
-    return Rituals.call('ritual_ZN12QDashStroker15repetitionLimitEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDashStroker15repetitionLimitEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,9 +357,9 @@ class QDashStroker(QStrokerOps):
       object.
     """
     #  QDashStroker::QDashStroker(QStroker *stroker)
-    self._noteCreation(QDashStroker, lambda: Rituals.call(
-        'ritual_ZN12QDashStrokerC1EP8QStroker', self._addressOf(stroker),
-    ))
+    self._noteCreation(QDashStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDashStrokerC1EP8QStroker',
+        self._addressOf(stroker)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

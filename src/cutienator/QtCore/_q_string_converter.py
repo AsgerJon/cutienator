@@ -316,9 +316,9 @@ class QStringConverter(QStringConverterBase):
       https://doc.qt.io/qt-6/qstringconverter-interface.html#Interface
       """
       #  QStringConverter::Interface::Interface()
-      self._noteCreation(QStringConverter.Interface, lambda: Rituals.call(
-          'ritual_ZN16QStringConverter9InterfaceC1Ev',
-      ))
+      self._noteCreation(
+          QStringConverter.Interface, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN16QStringConverter9InterfaceC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStringConverter.Interface) -> None:
@@ -339,10 +339,10 @@ class QStringConverter(QStringConverterBase):
       """
       #  QStringConverter::Interface::Interface(const
       #      QStringConverter::Interface &other)
-      self._noteCreation(QStringConverter.Interface, lambda: Rituals.call(
-          'ritual_ZN16QStringConverter9InterfaceC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QStringConverter.Interface, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN16QStringConverter9InterfaceC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,10 +394,10 @@ class QStringConverter(QStringConverterBase):
     """
     #  std::optional<Encoding>
     #      QStringConverter::encodingForName(QAnyStringView name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverter15encodingForNameE14QAnyStringView',
-        name,
-    )
+        name)
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -425,10 +425,10 @@ class QStringConverter(QStringConverterBase):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QStringConverter::nameForEncoding(Encoding e)
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverter15nameForEncodingENS_8EncodingE',
-        e.value,
-    )
+        e.value)
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -467,10 +467,10 @@ class QStringConverter(QStringConverterBase):
     #  std::optional<Encoding>
     #      QStringConverter::encodingForData(QByteArrayView data, char16_t
     #      expectedFirstCharacter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverter15encodingForDataE14QByteArrayViewDs',
-        CuteMixin._valueOf(data), expectedFirstCharacter,
-    )
+        CuteMixin._valueOf(data), expectedFirstCharacter)
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -503,10 +503,10 @@ class QStringConverter(QStringConverterBase):
     """
     #  std::optional<Encoding>
     #      QStringConverter::encodingForHtml(QByteArrayView data)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverter15encodingForHtmlE14QByteArrayView',
-        CuteMixin._valueOf(data),
-    )
+        CuteMixin._valueOf(data))
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -527,7 +527,8 @@ class QStringConverter(QStringConverterBase):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QStringConverter::availableCodecs()
-    address = Rituals.call('ritual_ZN16QStringConverter15availableCodecsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QStringConverter15availableCodecsEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,9 +642,8 @@ class QStringConverter(QStringConverterBase):
     https://doc.qt.io/qt-6/qstringconverter.html#QStringConverter
     """
     #  QStringConverter::QStringConverter()
-    self._noteCreation(QStringConverter, lambda: Rituals.call(
-        'ritual_ZN16QStringConverterC1Ev',
-    ))
+    self._noteCreation(QStringConverter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QStringConverterC1Ev'))
 
   @overload(Encoding, QStringConverterBase.Flags)
   def __init__(
@@ -669,11 +669,10 @@ class QStringConverter(QStringConverterBase):
       Passed on as its number.
     """
     #  QStringConverter::QStringConverter(Encoding encoding, Flags f)
-    self._noteCreation(QStringConverter, lambda: Rituals.call(
+    self._noteCreation(QStringConverter, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverterC1ENS_8EncodingE6QFlagsIN20QStringConve'
-        'rterBase4FlagEE',
-        encoding.value, f.value,
-    ))
+        'rterBase4FlagEE', encoding.value, f.value))
 
   @overload(Interface)
   @overload(NoneType)
@@ -693,9 +692,9 @@ class QStringConverter(QStringConverterBase):
       object.
     """
     #  QStringConverter::QStringConverter(const Interface *i)
-    self._noteCreation(QStringConverter, lambda: Rituals.call(
-        'ritual_ZN16QStringConverterC1EPKNS_9InterfaceE', self._addressOf(i),
-    ))
+    self._noteCreation(QStringConverter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QStringConverterC1EPKNS_9InterfaceE',
+        self._addressOf(i)))
 
   @overload(str, QStringConverterBase.Flags)
   def __init__(self, name: str, f: QStringConverterBase.Flags) -> None:
@@ -717,11 +716,10 @@ class QStringConverter(QStringConverterBase):
       Passed on as its number.
     """
     #  QStringConverter::QStringConverter(QAnyStringView name, Flags f)
-    self._noteCreation(QStringConverter, lambda: Rituals.call(
+    self._noteCreation(QStringConverter, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringConverterC1E14QAnyStringView6QFlagsIN20QStringCo'
-        'nverterBase4FlagEE',
-        name, f.value,
-    ))
+        'nverterBase4FlagEE', name, f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

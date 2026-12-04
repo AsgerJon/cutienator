@@ -330,9 +330,9 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
       """
       #  QSystemLocale::CurrencyToStringArgument::CurrencyToStringArgument()
       self._noteCreation(
-          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.call(
-              'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1Ev',
-          ))
+          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1Ev'))
 
     @overload(QVariant, str)
     def __init__(self, v: QVariant, s: str) -> None:
@@ -358,11 +358,10 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
       #  QSystemLocale::CurrencyToStringArgument::
       #      CurrencyToStringArgument(const QVariant &v, const QString &s)
       self._noteCreation(
-          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.call(
+          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERK8QVar'
-              'iantRK7QString',
-              self._valueOf(v), s,
-          ))
+              'iantRK7QString', self._valueOf(v), s))
 
     @overload(THIS)
     def __init__(
@@ -389,10 +388,10 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
       #      CurrencyToStringArgument(const
       #      QSystemLocale::CurrencyToStringArgument &other)
       self._noteCreation(
-          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.call(
+          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,9 +549,8 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsystemlocale.html#QSystemLocale
     """
     #  QSystemLocale::QSystemLocale()
-    self._noteCreation(QSystemLocale, lambda: Rituals.call(
-        'ritual_ZN13QSystemLocaleC1Ev',
-    ))
+    self._noteCreation(QSystemLocale, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QSystemLocaleC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

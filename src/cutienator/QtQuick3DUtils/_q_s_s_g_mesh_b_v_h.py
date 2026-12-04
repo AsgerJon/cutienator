@@ -183,9 +183,8 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvh.html#QSSGMeshBVH
     """
     #  QSSGMeshBVH::QSSGMeshBVH()
-    self._noteCreation(QSSGMeshBVH, lambda: Rituals.call(
-        'ritual_ZN11QSSGMeshBVHC1Ev',
-    ))
+    self._noteCreation(QSSGMeshBVH, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGMeshBVHC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGMeshBVH) -> None:
@@ -203,9 +202,9 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGMeshBVH::QSSGMeshBVH(const QSSGMeshBVH &other)
-    self._noteCreation(QSSGMeshBVH, lambda: Rituals.call(
-        'ritual_ZN11QSSGMeshBVHC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGMeshBVH, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN11QSSGMeshBVHC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

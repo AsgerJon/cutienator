@@ -461,9 +461,8 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstateaction.html#QQuickStateAction
     """
     #  QQuickStateAction::QQuickStateAction()
-    self._noteCreation(QQuickStateAction, lambda: Rituals.call(
-        'ritual_ZN17QQuickStateActionC1Ev',
-    ))
+    self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickStateActionC1Ev'))
 
   @overload(QObject, str, QVariant)
   @overload(NoneType, str, QVariant)
@@ -497,11 +496,11 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStateAction::QQuickStateAction(QObject *a0, const QString &a1,
     #      const QVariant &a2)
-    self._noteCreation(QQuickStateAction, lambda: Rituals.call(
+    self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK7QStringRK8QVariant',
         self._addressOf(target, 'QObject'), propertyName,
-        self._valueOf(value),
-    ))
+        self._valueOf(value)))
 
   @overload(QObject, QQmlProperty, str, QVariant)
   @overload(NoneType, QQmlProperty, str, QVariant)
@@ -541,12 +540,11 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStateAction::QQuickStateAction(QObject *a0, const QQmlProperty
     #      &property, const QString &a2, const QVariant &a3)
-    self._noteCreation(QQuickStateAction, lambda: Rituals.call(
+    self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK12QQmlPropertyRK7QString'
-        'RK8QVariant',
-        self._addressOf(target, 'QObject'), self._valueOf(property),
-        propertyName, self._valueOf(value),
-    ))
+        'RK8QVariant', self._addressOf(target, 'QObject'),
+        self._valueOf(property), propertyName, self._valueOf(value)))
 
   @overload(THIS)
   def __init__(self, other: QQuickStateAction) -> None:
@@ -566,9 +564,9 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickStateAction::QQuickStateAction(const QQuickStateAction &other)
-    self._noteCreation(QQuickStateAction, lambda: Rituals.call(
-        'ritual_ZN17QQuickStateActionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickStateActionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

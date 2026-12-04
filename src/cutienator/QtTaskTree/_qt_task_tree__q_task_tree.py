@@ -136,10 +136,9 @@ class QTaskTree(QObject):
       The text Qt gave back.
     """
     #  QString QtTaskTree::QTaskTree::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QtTaskTree9QTaskTree2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9QTaskTree2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,9 +295,8 @@ class QTaskTree(QObject):
     https://doc.qt.io/qt-6/qttasktree-qtasktree.html#QTaskTree
     """
     #  QtTaskTree::QTaskTree::QTaskTree()
-    self._noteCreation(QTaskTree, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9QTaskTreeC1Ev',
-    ))
+    self._noteCreation(QTaskTree, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9QTaskTreeC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -318,10 +316,9 @@ class QTaskTree(QObject):
       object.
     """
     #  QtTaskTree::QTaskTree::QTaskTree(QObject *parent)
-    self._noteCreation(QTaskTree, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9QTaskTreeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTaskTree, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9QTaskTreeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(WAIT['QtTaskTree.Group'])
   @overload(WAIT['QtTaskTree.Group'], QObject)
@@ -350,10 +347,10 @@ class QTaskTree(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtTaskTree::QTaskTree::QTaskTree(const Group &recipe, QObject *parent)
-    self._noteCreation(QTaskTree, lambda: Rituals.call(
+    self._noteCreation(QTaskTree, lambda: Rituals.callFrom(
+        'QtTaskTree',
         'ritual_ZN10QtTaskTree9QTaskTreeC1ERKNS_5GroupEP7QObject',
-        self._valueOf(recipe), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(recipe), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,10 +437,10 @@ class QTaskTree(QObject):
       'QtTaskTree.DoneWith(number)' gives.
     """
     #  DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe)
-    return QtTaskTree.DoneWith(Rituals.call(
+    return QtTaskTree.DoneWith(Rituals.callFrom(
+        'QtTaskTree',
         'ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupE',
-        CuteMixin._valueOf(recipe),
-    ))
+        CuteMixin._valueOf(recipe)))
 
   def started(self) -> None:
     """

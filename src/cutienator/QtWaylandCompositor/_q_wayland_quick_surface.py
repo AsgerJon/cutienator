@@ -140,10 +140,9 @@ class QWaylandQuickSurface(QWaylandSurface):
       The text Qt gave back.
     """
     #  QString QWaylandQuickSurface::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QWaylandQuickSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN20QWaylandQuickSurface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -173,11 +172,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     """
     #  void QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject>
     #      *list, QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface14appendFunctionEP16QQmlListPropert'
-        'yI7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
-    )
+        'yI7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -201,11 +199,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     #  qsizetype
     #      QWaylandQuickSurface::countFunction(QQmlListProperty<QObject>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface13countFunctionEP16QQmlListProperty'
-        'I7QObjectE',
-        list,
-    )
+        'I7QObjectE', list)
 
   @staticmethod
   @overload(int, int)
@@ -239,11 +236,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     """
     #  QObject *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface10atFunctionEP16QQmlListPropertyI7Q'
-        'ObjectEx',
-        list, index,
-    )
+        'ObjectEx', list, index)
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -267,11 +263,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     """
     #  void QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface13clearFunctionEP16QQmlListProperty'
-        'I7QObjectE',
-        list,
-    )
+        'I7QObjectE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,9 +416,8 @@ class QWaylandQuickSurface(QWaylandSurface):
     https://doc.qt.io/qt-6/qwaylandquicksurface.html#QWaylandQuickSurface
     """
     #  QWaylandQuickSurface::QWaylandQuickSurface()
-    self._noteCreation(QWaylandQuickSurface, lambda: Rituals.call(
-        'ritual_ZN20QWaylandQuickSurfaceC1Ev',
-    ))
+    self._noteCreation(QWaylandQuickSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN20QWaylandQuickSurfaceC1Ev'))
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
   @overload(QWaylandCompositor, NoneType, int, int)
@@ -464,11 +458,11 @@ class QWaylandQuickSurface(QWaylandSurface):
     """
     #  QWaylandQuickSurface::QWaylandQuickSurface(QWaylandCompositor
     #      *compositor, QWaylandClient *client, quint32 id, int version)
-    self._noteCreation(QWaylandQuickSurface, lambda: Rituals.call(
+    self._noteCreation(QWaylandQuickSurface, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurfaceC1EP18QWaylandCompositorP14QWayland'
-        'Clientji',
-        self._addressOf(compositor), self._addressOf(client), id, version,
-    ))
+        'Clientji', self._addressOf(compositor), self._addressOf(client), id,
+        version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

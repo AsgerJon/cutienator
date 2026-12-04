@@ -159,11 +159,11 @@ class QDesignerFormEditorCommand(QUndoCommand):
     #  qdesigner_internal::QDesignerFormEditorCommand::
     #      QDesignerFormEditorCommand(const QString &description,
     #      QDesignerFormEditorInterface *core)
-    self._noteCreation(QDesignerFormEditorCommand, lambda: Rituals.call(
+    self._noteCreation(QDesignerFormEditorCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormEditorCommandC1ERK7QSt'
-        'ringP28QDesignerFormEditorInterface',
-        description, self._addressOf(core),
-    ))
+        'ringP28QDesignerFormEditorInterface', description,
+        self._addressOf(core)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

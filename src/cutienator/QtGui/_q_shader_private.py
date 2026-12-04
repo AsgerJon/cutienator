@@ -126,9 +126,9 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QShaderPrivate *QShaderPrivate::get(QShader *s)
-    address = Rituals.call(
-        'ritual_ZN14QShaderPrivate3getEP7QShader', CuteMixin._addressOf(s),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderPrivate3getEP7QShader',
+        CuteMixin._addressOf(s))
     return QShaderPrivate._cuteAt(address)
 
   @staticmethod
@@ -156,10 +156,9 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QShaderPrivate::readCount(QDataStream *stream, int *count)
     count = ctypes.c_int()
-    given = Rituals.call(
-        'ritual_ZN14QShaderPrivate9readCountEP11QDataStreamPi',
-        CuteMixin._addressOf(stream), ctypes.addressof(count),
-    )
+    given = Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderPrivate9readCountEP11QDataStreamPi',
+        CuteMixin._addressOf(stream), ctypes.addressof(count))
     return given, count.value
 
   @staticmethod
@@ -180,11 +179,10 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QShaderPrivate::qtQsbVersion(QShader::SerializedFormatVersion
     #      qtVersion)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN14QShaderPrivate12qtQsbVersionEN7QShader23SerializedForma'
-        'tVersionE',
-        qtVersion.value,
-    )
+        'tVersionE', qtVersion.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,9 +348,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshaderprivate.html#QShaderPrivate
     """
     #  QShaderPrivate::QShaderPrivate()
-    self._noteCreation(QShaderPrivate, lambda: Rituals.call(
-        'ritual_ZN14QShaderPrivateC1Ev',
-    ))
+    self._noteCreation(QShaderPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderPrivate) -> None:
@@ -370,9 +367,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QShaderPrivate::QShaderPrivate(const QShaderPrivate &other)
-    self._noteCreation(QShaderPrivate, lambda: Rituals.call(
-        'ritual_ZN14QShaderPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QShaderPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

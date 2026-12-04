@@ -139,9 +139,8 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkinterfacemanager.html
     """
     #  QNetworkInterfaceManager::QNetworkInterfaceManager()
-    self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.call(
-        'ritual_ZN24QNetworkInterfaceManagerC1Ev',
-    ))
+    self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QNetworkInterfaceManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkInterfaceManager) -> None:
@@ -162,9 +161,9 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkInterfaceManager::QNetworkInterfaceManager(const
     #      QNetworkInterfaceManager &other)
-    self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.call(
-        'ritual_ZN24QNetworkInterfaceManagerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QNetworkInterfaceManagerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

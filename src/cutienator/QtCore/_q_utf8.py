@@ -246,9 +246,8 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qutf8-validutf8result.html#ValidUtf8Result
       """
       #  QUtf8::ValidUtf8Result::ValidUtf8Result()
-      self._noteCreation(QUtf8.ValidUtf8Result, lambda: Rituals.call(
-          'ritual_ZN5QUtf815ValidUtf8ResultC1Ev',
-      ))
+      self._noteCreation(QUtf8.ValidUtf8Result, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN5QUtf815ValidUtf8ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QUtf8.ValidUtf8Result) -> None:
@@ -269,9 +268,9 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       """
       #  QUtf8::ValidUtf8Result::ValidUtf8Result(const QUtf8::ValidUtf8Result
       #      &other)
-      self._noteCreation(QUtf8.ValidUtf8Result, lambda: Rituals.call(
-          'ritual_ZN5QUtf815ValidUtf8ResultC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QUtf8.ValidUtf8Result, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN5QUtf815ValidUtf8ResultC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +328,10 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QChar *QUtf8::convertToUnicode(QChar *buffer, QByteArrayView in)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf816convertToUnicodeEP5QChar14QByteArrayView',
-        CuteMixin._addressOf(buffer), CuteMixin._valueOf(in_),
-    )
+        CuteMixin._addressOf(buffer), CuteMixin._valueOf(in_))
     from . import QChar
     return QChar._cuteAt(address)
 
@@ -358,10 +357,9 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QUtf8::convertToUnicode(QByteArrayView in)
-    return Rituals.call(
-        'ritual_ZN5QUtf816convertToUnicodeE14QByteArrayView',
-        CuteMixin._valueOf(in_),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf816convertToUnicodeE14QByteArrayView',
+        CuteMixin._valueOf(in_))
 
   @staticmethod
   @overload(QByteArrayView, int)
@@ -393,11 +391,10 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  QString QUtf8::convertToUnicode(QByteArrayView in,
     #      QStringConverter::State *state)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf816convertToUnicodeE14QByteArrayViewPN20QStringConve'
-        'rterBase5StateE',
-        CuteMixin._valueOf(in_), state,
-    )
+        'rterBase5StateE', CuteMixin._valueOf(in_), state)
 
   @staticmethod
   @overload(QChar, QByteArrayView, int)
@@ -440,11 +437,11 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  QChar *QUtf8::convertToUnicode(QChar *out, QByteArrayView in,
     #      QStringConverter::State *state)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf816convertToUnicodeEP5QChar14QByteArrayViewPN20QStri'
-        'ngConverterBase5StateE',
-        CuteMixin._addressOf(out), CuteMixin._valueOf(in_), state,
-    )
+        'ngConverterBase5StateE', CuteMixin._addressOf(out),
+        CuteMixin._valueOf(in_), state)
     from . import QChar
     return QChar._cuteAt(address)
 
@@ -469,9 +466,8 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QUtf8::convertFromUnicode(QStringView in)
-    address = Rituals.call(
-        'ritual_ZN5QUtf818convertFromUnicodeE11QStringView', in_,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf818convertFromUnicodeE11QStringView', in_)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -505,9 +501,9 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  char *QUtf8::convertFromUnicode(char *dst, QStringView in)
     dst = CuteMixin._memoryOf(dst, ctypes.c_char, True)
-    return Rituals.call(
-        'ritual_ZN5QUtf818convertFromUnicodeEPc11QStringView', dst[0], in_,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf818convertFromUnicodeEPc11QStringView',
+        dst[0], in_)
 
   @staticmethod
   @overload(str, int)
@@ -538,11 +534,10 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QUtf8::convertFromUnicode(QStringView in,
     #      QStringConverter::State *state)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf818convertFromUnicodeE11QStringViewPN20QStringConver'
-        'terBase5StateE',
-        in_, state,
-    )
+        'terBase5StateE', in_, state)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -578,10 +573,9 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  char *QUtf8::convertFromLatin1(char *out, QLatin1StringView in)
     out = CuteMixin._memoryOf(out, ctypes.c_char, True)
-    return Rituals.call(
-        'ritual_ZN5QUtf817convertFromLatin1EPc13QLatin1String',
-        out[0], CuteMixin._valueOf(in_),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf817convertFromLatin1EPc13QLatin1String',
+        out[0], CuteMixin._valueOf(in_))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -606,10 +600,9 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  ValidUtf8Result QUtf8::isValidUtf8(QByteArrayView in)
-    address = Rituals.call(
-        'ritual_ZN5QUtf811isValidUtf8E14QByteArrayView',
-        CuteMixin._valueOf(in_),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf811isValidUtf8E14QByteArrayView',
+        CuteMixin._valueOf(in_))
     return QUtf8.ValidUtf8Result._cuteOwning(address)
 
   @staticmethod
@@ -642,11 +635,10 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  int QUtf8::compareUtf8(QByteArrayView utf8, QStringView utf16,
     #      Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf811compareUtf8E14QByteArrayView11QStringViewN2Qt15Ca'
-        'seSensitivityE',
-        CuteMixin._valueOf(utf8), utf16, cs.value,
-    )
+        'seSensitivityE', CuteMixin._valueOf(utf8), utf16, cs.value)
 
   @staticmethod
   @overload(QByteArrayView, QLatin1String)
@@ -679,11 +671,11 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     """
     #  int QUtf8::compareUtf8(QByteArrayView utf8, QLatin1StringView s,
     #      Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QUtf811compareUtf8E14QByteArrayView13QLatin1StringN2Qt15'
-        'CaseSensitivityE',
-        CuteMixin._valueOf(utf8), CuteMixin._valueOf(s), cs.value,
-    )
+        'CaseSensitivityE', CuteMixin._valueOf(utf8), CuteMixin._valueOf(s),
+        cs.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,7 +737,8 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qutf8.html#QUtf8
     """
     #  QUtf8::QUtf8()
-    self._noteCreation(QUtf8, lambda: Rituals.call('ritual_ZN5QUtf8C1Ev'))
+    self._noteCreation(QUtf8, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf8C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUtf8) -> None:
@@ -762,9 +755,8 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUtf8, which stays Python's own.
     """
     #  QUtf8::QUtf8(const QUtf8 &other)
-    self._noteCreation(QUtf8, lambda: Rituals.call(
-        'ritual_ZN5QUtf8C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUtf8, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUtf8C1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

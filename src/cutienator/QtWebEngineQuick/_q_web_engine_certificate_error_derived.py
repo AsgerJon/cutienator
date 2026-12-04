@@ -139,9 +139,9 @@ class QWebEngineCertificateErrorDerived(QWebEngineCertificateError):
     """
     #  QWebEngineCertificateErrorDerived::QWebEngineCertificateErrorDerived()
     self._noteCreation(
-        QWebEngineCertificateErrorDerived, lambda: Rituals.call(
-            'ritual_ZN33QWebEngineCertificateErrorDerivedC1Ev',
-        ))
+        QWebEngineCertificateErrorDerived, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN33QWebEngineCertificateErrorDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineCertificateErrorDerived) -> None:
@@ -165,10 +165,10 @@ class QWebEngineCertificateErrorDerived(QWebEngineCertificateError):
     #      QWebEngineCertificateErrorDerived(const
     #      QWebEngineCertificateErrorDerived &other)
     self._noteCreation(
-        QWebEngineCertificateErrorDerived, lambda: Rituals.call(
+        QWebEngineCertificateErrorDerived, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN33QWebEngineCertificateErrorDerivedC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

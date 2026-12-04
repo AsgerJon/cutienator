@@ -101,7 +101,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
       A new cute QSystemError around the copy Qt gave back. Python owns it.
     """
     #  QSystemError QSystemError::stdError(int error)
-    address = Rituals.call('ritual_ZN12QSystemError8stdErrorEi', error)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemError8stdErrorEi', error)
     return QSystemError._cuteOwning(address)
 
   @staticmethod
@@ -129,10 +130,9 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSystemError::string(ErrorScope errorScope, int errorCode)
-    return Rituals.call(
-        'ritual_ZN12QSystemError6stringENS_10ErrorScopeEi',
-        errorScope.value, errorCode,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemError6stringENS_10ErrorScopeEi',
+        errorScope.value, errorCode)
 
   @staticmethod
   @overload()
@@ -156,7 +156,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSystemError::stdString(int errorCode)
-    return Rituals.call('ritual_ZN12QSystemError9stdStringEi', errorCode)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemError9stdStringEi', errorCode)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,9 +329,9 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSystemError::QSystemError(int error, ErrorScope scope)
-    self._noteCreation(QSystemError, lambda: Rituals.call(
-        'ritual_ZN12QSystemErrorC1EiNS_10ErrorScopeE', error, scope.value,
-    ))
+    self._noteCreation(QSystemError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemErrorC1EiNS_10ErrorScopeE', error,
+        scope.value))
 
   @overload()
   def __init__(self) -> None:
@@ -341,9 +342,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsystemerror.html#QSystemError
     """
     #  QSystemError::QSystemError()
-    self._noteCreation(QSystemError, lambda: Rituals.call(
-        'ritual_ZN12QSystemErrorC1Ev',
-    ))
+    self._noteCreation(QSystemError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSystemError) -> None:
@@ -361,9 +361,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSystemError::QSystemError(const QSystemError &other)
-    self._noteCreation(QSystemError, lambda: Rituals.call(
-        'ritual_ZN12QSystemErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSystemError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSystemErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

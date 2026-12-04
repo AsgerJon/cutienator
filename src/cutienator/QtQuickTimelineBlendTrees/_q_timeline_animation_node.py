@@ -133,10 +133,10 @@ class QTimelineAnimationNode(QBlendTreeNode):
     """
     #  QString QTimelineAnimationNode::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTimelineBlendTrees',
         'ritual_ZN22QTimelineAnimationNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,10 +516,10 @@ class QTimelineAnimationNode(QBlendTreeNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTimelineAnimationNode::QTimelineAnimationNode(QObject *parent)
-    self._noteCreation(QTimelineAnimationNode, lambda: Rituals.call(
+    self._noteCreation(QTimelineAnimationNode, lambda: Rituals.callFrom(
+        'QtQuickTimelineBlendTrees',
         'ritual_ZN22QTimelineAnimationNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

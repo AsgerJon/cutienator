@@ -207,9 +207,8 @@ class QGles2Buffer(QRhiBuffer):
       https://doc.qt.io/qt-6/qgles2buffer-usagestate.html#UsageState
       """
       #  QGles2Buffer::UsageState::UsageState()
-      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.call(
-          'ritual_ZN12QGles2Buffer10UsageStateC1Ev',
-      ))
+      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN12QGles2Buffer10UsageStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGles2Buffer.UsageState) -> None:
@@ -230,10 +229,9 @@ class QGles2Buffer(QRhiBuffer):
       """
       #  QGles2Buffer::UsageState::UsageState(const QGles2Buffer::UsageState
       #      &other)
-      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.call(
-          'ritual_ZN12QGles2Buffer10UsageStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN12QGles2Buffer10UsageStateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,11 +451,11 @@ class QGles2Buffer(QRhiBuffer):
     """
     #  QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type,
     #      UsageFlags usage, quint32 size)
-    self._noteCreation(QGles2Buffer, lambda: Rituals.call(
+    self._noteCreation(QGles2Buffer, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QGles2BufferC1EP18QRhiImplementationN10QRhiBuffer4TypeE'
-        '6QFlagsINS2_9UsageFlagEEj',
-        self._addressOf(rhi), type.value, usage.value, size,
-    ))
+        '6QFlagsINS2_9UsageFlagEEj', self._addressOf(rhi), type.value,
+        usage.value, size))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

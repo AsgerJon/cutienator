@@ -133,10 +133,10 @@ class Camera(QSSGSceneDesc.Node):
       Passed on as its number.
     """
     #  QSSGSceneDesc::Camera::Camera(RuntimeType rt)
-    self._noteCreation(Camera, lambda: Rituals.call(
+    self._noteCreation(Camera, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc6CameraC1EN21QSSGRenderGraphObject4TypeE',
-        rt.value,
-    ))
+        rt.value))
 
   @overload(THIS)
   def __init__(self, other: Camera) -> None:
@@ -154,9 +154,9 @@ class Camera(QSSGSceneDesc.Node):
       stays Python's own.
     """
     #  QSSGSceneDesc::Camera::Camera(const QSSGSceneDesc::Camera &other)
-    self._noteCreation(Camera, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc6CameraC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Camera, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc6CameraC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

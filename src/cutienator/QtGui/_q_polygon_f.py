@@ -354,9 +354,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
     """
     #  QPolygonF::QPolygonF()
-    self._noteCreation(QPolygonF, lambda: Rituals.call(
-        'ritual_ZN9QPolygonFC1Ev',
-    ))
+    self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPolygonFC1Ev'))
 
   @overload(QList[QPointF])
   def __init__(self, v: QList[QPointF]) -> None:
@@ -375,9 +374,9 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  QPolygonF::QPolygonF(const QList<QPointF> &v)
-    self._noteCreation(QPolygonF, lambda: Rituals.call(
-        'ritual_ZN9QPolygonFC1ERK5QListI7QPointFE', self._valueOf(v),
-    ))
+    self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPolygonFC1ERK5QListI7QPointFE',
+        self._valueOf(v)))
 
   @overload(QRectF)
   def __init__(self, r: QRectF) -> None:
@@ -395,9 +394,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPolygonF::QPolygonF(const QRectF &r)
-    self._noteCreation(QPolygonF, lambda: Rituals.call(
-        'ritual_ZN9QPolygonFC1ERK6QRectF', self._valueOf(r),
-    ))
+    self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPolygonFC1ERK6QRectF', self._valueOf(r)))
 
   @overload(QPolygon)
   def __init__(self, a: QPolygon) -> None:
@@ -415,9 +413,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPolygonF::QPolygonF(const QPolygon &a)
-    self._noteCreation(QPolygonF, lambda: Rituals.call(
-        'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a),
-    ))
+    self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a)))
 
   @overload(THIS)
   def __init__(self, other: QPolygonF) -> None:
@@ -435,9 +432,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPolygonF::QPolygonF(const QPolygonF &other)
-    self._noteCreation(QPolygonF, lambda: Rituals.call(
-        'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

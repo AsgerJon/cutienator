@@ -306,10 +306,9 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QHstsPolicy &lhs, const QHstsPolicy &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QHstsPolicyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZeqRK11QHstsPolicyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -336,10 +335,9 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QHstsPolicy &lhs, const QHstsPolicy &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QHstsPolicyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZneRK11QHstsPolicyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -363,9 +361,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhstspolicy.html#QHstsPolicy
     """
     #  QHstsPolicy::QHstsPolicy()
-    self._noteCreation(QHstsPolicy, lambda: Rituals.call(
-        'ritual_ZN11QHstsPolicyC1Ev',
-    ))
+    self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QHstsPolicyC1Ev'))
 
   @overload(QDateTime, PolicyFlags, str)
   @overload(QDateTime, PolicyFlags, str, QUrl.ParsingMode)
@@ -402,11 +399,11 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsPolicy::QHstsPolicy(const QDateTime &expiry, PolicyFlags flags,
     #      const QString &host, QUrl::ParsingMode mode)
-    self._noteCreation(QHstsPolicy, lambda: Rituals.call(
+    self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QHstsPolicyC1ERK9QDateTime6QFlagsINS_10PolicyFlagEERK7Q'
-        'StringN4QUrl11ParsingModeE',
-        self._valueOf(expiry), flags.value, host, mode.value,
-    ))
+        'StringN4QUrl11ParsingModeE', self._valueOf(expiry), flags.value,
+        host, mode.value))
 
   @overload(THIS)
   def __init__(self, rhs: QHstsPolicy) -> None:
@@ -424,9 +421,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHstsPolicy::QHstsPolicy(const QHstsPolicy &rhs)
-    self._noteCreation(QHstsPolicy, lambda: Rituals.call(
-        'ritual_ZN11QHstsPolicyC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QHstsPolicyC1ERKS_', self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,11 +118,11 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QKeySequencePrivate::encodeString(QKeyCombination
     #      keyCombination, QKeySequence::SequenceFormat format)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QKeySequencePrivate12encodeStringE15QKeyCombinationN12Q'
-        'KeySequence14SequenceFormatE',
-        CuteMixin._valueOf(keyCombination), format.value,
-    )
+        'KeySequence14SequenceFormatE', CuteMixin._valueOf(keyCombination),
+        format.value)
 
   @staticmethod
   @overload(Qt.Key, QKeySequence.SequenceFormat)
@@ -150,11 +150,10 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QKeySequencePrivate::keyName(Qt::Key key,
     #      QKeySequence::SequenceFormat format)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QKeySequencePrivate7keyNameEN2Qt3KeyEN12QKeySequence14S'
-        'equenceFormatE',
-        key.value, format.value,
-    )
+        'equenceFormatE', key.value, format.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +252,8 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qkeysequenceprivate.html#QKeySequencePrivate
     """
     #  QKeySequencePrivate::QKeySequencePrivate()
-    self._noteCreation(QKeySequencePrivate, lambda: Rituals.call(
-        'ritual_ZN19QKeySequencePrivateC1Ev',
-    ))
+    self._noteCreation(QKeySequencePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QKeySequencePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, copy: QKeySequencePrivate) -> None:
@@ -276,9 +274,9 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequencePrivate::QKeySequencePrivate(const QKeySequencePrivate
     #      &copy)
-    self._noteCreation(QKeySequencePrivate, lambda: Rituals.call(
-        'ritual_ZN19QKeySequencePrivateC1ERKS_', self._valueOf(copy),
-    ))
+    self._noteCreation(QKeySequencePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QKeySequencePrivateC1ERKS_',
+        self._valueOf(copy)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

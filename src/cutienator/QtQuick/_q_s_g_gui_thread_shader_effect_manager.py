@@ -450,10 +450,11 @@ class QSGGuiThreadShaderEffectManager(QObject):
         """
         #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::Variable()
         self._noteCreation(
-            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable, lambda: Rituals.call(
+            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable,
+            lambda: Rituals.callFrom(
+                'QtQuick',
                 'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
-                'iableC1Ev',
-            ))
+                'iableC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -481,11 +482,11 @@ class QSGGuiThreadShaderEffectManager(QObject):
         #      Variable(const
         #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable &other)
         self._noteCreation(
-            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable, lambda: Rituals.call(
+            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable,
+            lambda: Rituals.callFrom(
+                'QtQuick',
                 'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
-                'iableC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'iableC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,9 +739,10 @@ class QSGGuiThreadShaderEffectManager(QObject):
       """
       #  QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo()
       self._noteCreation(
-          QSGGuiThreadShaderEffectManager.ShaderInfo, lambda: Rituals.call(
-              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev',
-          ))
+          QSGGuiThreadShaderEffectManager.ShaderInfo,
+          lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -767,11 +769,11 @@ class QSGGuiThreadShaderEffectManager(QObject):
       #  QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo(const
       #      QSGGuiThreadShaderEffectManager::ShaderInfo &other)
       self._noteCreation(
-          QSGGuiThreadShaderEffectManager.ShaderInfo, lambda: Rituals.call(
+          QSGGuiThreadShaderEffectManager.ShaderInfo,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -837,10 +839,9 @@ class QSGGuiThreadShaderEffectManager(QObject):
     """
     #  QString QSGGuiThreadShaderEffectManager::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN31QSGGuiThreadShaderEffectManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN31QSGGuiThreadShaderEffectManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1005,9 +1006,9 @@ class QSGGuiThreadShaderEffectManager(QObject):
     https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager.html
     """
     #  QSGGuiThreadShaderEffectManager::QSGGuiThreadShaderEffectManager()
-    self._noteCreation(QSGGuiThreadShaderEffectManager, lambda: Rituals.call(
-        'ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev',
-    ))
+    self._noteCreation(
+        QSGGuiThreadShaderEffectManager, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

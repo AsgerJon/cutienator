@@ -320,9 +320,8 @@ class QMenuPrivate(QWidgetPrivate):
       https://doc.qt.io/qt-6/qmenuprivate-delaystate.html#DelayState
       """
       #  QMenuPrivate::DelayState::DelayState()
-      self._noteCreation(QMenuPrivate.DelayState, lambda: Rituals.call(
-          'ritual_ZN12QMenuPrivate10DelayStateC1Ev',
-      ))
+      self._noteCreation(QMenuPrivate.DelayState, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN12QMenuPrivate10DelayStateC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,9 +507,8 @@ class QMenuPrivate(QWidgetPrivate):
       https://doc.qt.io/qt-6/qmenuprivate-qmenucaused.html#QMenuCaused
       """
       #  QMenuPrivate::QMenuCaused::QMenuCaused()
-      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.call(
-          'ritual_ZN12QMenuPrivate11QMenuCausedC1Ev',
-      ))
+      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN12QMenuPrivate11QMenuCausedC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMenuPrivate.QMenuCaused) -> None:
@@ -531,10 +529,9 @@ class QMenuPrivate(QWidgetPrivate):
       """
       #  QMenuPrivate::QMenuCaused::QMenuCaused(const
       #      QMenuPrivate::QMenuCaused &other)
-      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.call(
-          'ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,9 +749,9 @@ class QMenuPrivate(QWidgetPrivate):
       https://doc.qt.io/qt-6/qmenuprivate-qmenuscroller.html#QMenuScroller
       """
       #  QMenuPrivate::QMenuScroller::QMenuScroller()
-      self._noteCreation(QMenuPrivate.QMenuScroller, lambda: Rituals.call(
-          'ritual_ZN12QMenuPrivate13QMenuScrollerC1Ev',
-      ))
+      self._noteCreation(
+          QMenuPrivate.QMenuScroller, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN12QMenuPrivate13QMenuScrollerC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -985,12 +982,11 @@ class QMenuPrivate(QWidgetPrivate):
       #  QMenuPrivate::ScrollerTearOffItem::ScrollerTearOffItem(Type type,
       #      QMenuPrivate *mPrivate, QWidget *parent, Qt::WindowFlags f)
       self._noteCreation(
-          QMenuPrivate.ScrollerTearOffItem, lambda: Rituals.call(
+          QMenuPrivate.ScrollerTearOffItem, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN12QMenuPrivate19ScrollerTearOffItemC1ENS0_4TypeEPS_'
-              'P7QWidget6QFlagsIN2Qt10WindowTypeEE',
-              type.value, self._addressOf(mPrivate), self._addressOf(parent),
-              f.value,
-          ))
+              'P7QWidget6QFlagsIN2Qt10WindowTypeEE', type.value,
+              self._addressOf(mPrivate), self._addressOf(parent), f.value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1092,9 +1088,9 @@ class QMenuPrivate(QWidgetPrivate):
       no object.
     """
     #  QMenuPrivate *QMenuPrivate::get(QMenu *m)
-    address = Rituals.call(
-        'ritual_ZN12QMenuPrivate3getEP5QMenu', CuteMixin._addressOf(m),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QMenuPrivate3getEP5QMenu',
+        CuteMixin._addressOf(m))
     return QMenuPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

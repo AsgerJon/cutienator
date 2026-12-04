@@ -185,9 +185,8 @@ class Binding(QV4.CompiledData.Binding):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-binding.html#Binding
     """
     #  QmlIR::Binding::Binding()
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN5QmlIR7BindingC1Ev',
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR7BindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Binding) -> None:
@@ -205,9 +204,8 @@ class Binding(QV4.CompiledData.Binding):
       Python's own.
     """
     #  QmlIR::Binding::Binding(const QmlIR::Binding &other)
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN5QmlIR7BindingC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR7BindingC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

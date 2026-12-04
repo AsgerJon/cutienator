@@ -142,9 +142,8 @@ class QGles2SwapChainTimestamps(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgles2swapchaintimestamps.html
     """
     #  QGles2SwapChainTimestamps::QGles2SwapChainTimestamps()
-    self._noteCreation(QGles2SwapChainTimestamps, lambda: Rituals.call(
-        'ritual_ZN25QGles2SwapChainTimestampsC1Ev',
-    ))
+    self._noteCreation(QGles2SwapChainTimestamps, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QGles2SwapChainTimestampsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGles2SwapChainTimestamps) -> None:
@@ -165,9 +164,9 @@ class QGles2SwapChainTimestamps(CuteMixin, metaclass=MetaCute):
     """
     #  QGles2SwapChainTimestamps::QGles2SwapChainTimestamps(const
     #      QGles2SwapChainTimestamps &other)
-    self._noteCreation(QGles2SwapChainTimestamps, lambda: Rituals.call(
-        'ritual_ZN25QGles2SwapChainTimestampsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGles2SwapChainTimestamps, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QGles2SwapChainTimestampsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

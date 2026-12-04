@@ -143,10 +143,9 @@ class QAbstractSeriesPrivate(QObject):
     """
     #  QString QAbstractSeriesPrivate::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QAbstractSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN22QAbstractSeriesPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,10 +709,9 @@ class QAbstractSeriesPrivate(QObject):
       object.
     """
     #  QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries *q)
-    self._noteCreation(QAbstractSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN22QAbstractSeriesPrivateC1EP15QAbstractSeries',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QAbstractSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN22QAbstractSeriesPrivateC1EP15QAbstractSeries',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

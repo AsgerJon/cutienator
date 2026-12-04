@@ -206,11 +206,10 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
     """
     #  QOpenGLSharedResourceGuard::QOpenGLSharedResourceGuard(QOpenGLContext
     #      *context, GLuint id, FreeResourceFunc func)
-    self._noteCreation(QOpenGLSharedResourceGuard, lambda: Rituals.call(
+    self._noteCreation(QOpenGLSharedResourceGuard, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QOpenGLSharedResourceGuardC1EP14QOpenGLContextjPFvP16QO'
-        'penGLFunctionsjE',
-        self._addressOf(context), id, func,
-    ))
+        'penGLFunctionsjE', self._addressOf(context), id, func))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

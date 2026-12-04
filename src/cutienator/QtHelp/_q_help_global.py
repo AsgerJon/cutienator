@@ -88,10 +88,10 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     #  QString QHelpGlobal::uniquifyConnectionName(const QString &name, void
     #      *pointer)
     pointer = CuteMixin._memoryOf(pointer, None, True)
-    return Rituals.call(
-        'ritual_ZN11QHelpGlobal22uniquifyConnectionNameERK7QStringPv',
-        name, pointer[0],
-    )
+    return Rituals.callFrom(
+        'QtHelp',
+        'ritual_ZN11QHelpGlobal22uniquifyConnectionNameERK7QStringPv', name,
+        pointer[0])
 
   @staticmethod
   @overload(str)
@@ -114,9 +114,9 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QHelpGlobal::documentTitle(const QString &content)
-    return Rituals.call(
-        'ritual_ZN11QHelpGlobal13documentTitleERK7QString', content,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN11QHelpGlobal13documentTitleERK7QString',
+        content)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,9 +178,8 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhelpglobal.html#QHelpGlobal
     """
     #  QHelpGlobal::QHelpGlobal()
-    self._noteCreation(QHelpGlobal, lambda: Rituals.call(
-        'ritual_ZN11QHelpGlobalC1Ev',
-    ))
+    self._noteCreation(QHelpGlobal, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN11QHelpGlobalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHelpGlobal) -> None:
@@ -198,9 +197,8 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHelpGlobal::QHelpGlobal(const QHelpGlobal &other)
-    self._noteCreation(QHelpGlobal, lambda: Rituals.call(
-        'ritual_ZN11QHelpGlobalC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHelpGlobal, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN11QHelpGlobalC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

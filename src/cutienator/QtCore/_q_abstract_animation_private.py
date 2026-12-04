@@ -106,10 +106,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     """
     #  QAbstractAnimationPrivate
     #      *QAbstractAnimationPrivate::get(QAbstractAnimation *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractAnimationPrivate3getEP18QAbstractAnimation',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QAbstractAnimationPrivate._cuteAt(address)
 
   @staticmethod
@@ -122,9 +122,9 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractanimationprivate.html
     """
     #  size_t QAbstractAnimationPrivate::_qt_property_state_offset()
-    return Rituals.call(
-        'ritual_ZN25QAbstractAnimationPrivate25_qt_property_state_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN25QAbstractAnimationPrivate25_qt_property_state_offsetEv')
 
   @staticmethod
   def _qt_property_direction_offset() -> int:
@@ -136,10 +136,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractanimationprivate.html
     """
     #  size_t QAbstractAnimationPrivate::_qt_property_direction_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractAnimationPrivate29_qt_property_direction_offse'
-        'tEv',
-    )
+        'tEv')
 
   @staticmethod
   def _qt_property_totalCurrentTime_offset() -> int:
@@ -152,10 +152,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     """
     #  size_t
     #      QAbstractAnimationPrivate::_qt_property_totalCurrentTime_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractAnimationPrivate36_qt_property_totalCurrentTim'
-        'e_offsetEv',
-    )
+        'e_offsetEv')
 
   @staticmethod
   def _qt_property_loopCount_offset() -> int:
@@ -167,10 +167,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractanimationprivate.html
     """
     #  size_t QAbstractAnimationPrivate::_qt_property_loopCount_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractAnimationPrivate29_qt_property_loopCount_offse'
-        'tEv',
-    )
+        'tEv')
 
   @staticmethod
   def _qt_property_currentLoop_offset() -> int:
@@ -182,10 +182,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractanimationprivate.html
     """
     #  size_t QAbstractAnimationPrivate::_qt_property_currentLoop_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractAnimationPrivate31_qt_property_currentLoop_off'
-        'setEv',
-    )
+        'setEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,9 +470,8 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractanimationprivate.html
     """
     #  QAbstractAnimationPrivate::QAbstractAnimationPrivate()
-    self._noteCreation(QAbstractAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN25QAbstractAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractAnimationPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QAbstractAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

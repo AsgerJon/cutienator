@@ -326,9 +326,8 @@ class QSSGRhiParticleData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhiparticledata.html#QSSGRhiParticleData
     """
     #  QSSGRhiParticleData::QSSGRhiParticleData()
-    self._noteCreation(QSSGRhiParticleData, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiParticleDataC1Ev',
-    ))
+    self._noteCreation(QSSGRhiParticleData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiParticleDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiParticleData) -> None:
@@ -349,9 +348,9 @@ class QSSGRhiParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiParticleData::QSSGRhiParticleData(const QSSGRhiParticleData
     #      &other)
-    self._noteCreation(QSSGRhiParticleData, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiParticleDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiParticleData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiParticleDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

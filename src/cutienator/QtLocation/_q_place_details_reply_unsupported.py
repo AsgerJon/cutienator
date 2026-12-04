@@ -126,10 +126,9 @@ class QPlaceDetailsReplyUnsupported(QPlaceDetailsReply):
     """
     #  QString QPlaceDetailsReplyUnsupported::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QPlaceDetailsReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN29QPlaceDetailsReplyUnsupported2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,11 @@ class QPlaceDetailsReplyUnsupported(QPlaceDetailsReply):
     """
     #  QPlaceDetailsReplyUnsupported::QPlaceDetailsReplyUnsupported(
     #      QPlaceManagerEngine *parent)
-    self._noteCreation(QPlaceDetailsReplyUnsupported, lambda: Rituals.call(
-        'ritual_ZN29QPlaceDetailsReplyUnsupportedC1EP19QPlaceManagerEngine',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QPlaceDetailsReplyUnsupported, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN29QPlaceDetailsReplyUnsupportedC1EP19QPlaceManagerEngi'
+            'ne', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

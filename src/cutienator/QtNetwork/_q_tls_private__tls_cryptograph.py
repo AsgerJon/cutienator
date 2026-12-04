@@ -116,11 +116,10 @@ class TlsCryptograph(QObject):
     """
     #  bool QTlsPrivate::TlsCryptograph::isMatchingHostname(const
     #      QSslCertificate &cert, const QString &peerName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN11QTlsPrivate14TlsCryptograph18isMatchingHostnameERK15QSs'
-        'lCertificateRK7QString',
-        CuteMixin._valueOf(cert), peerName,
-    )
+        'lCertificateRK7QString', CuteMixin._valueOf(cert), peerName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,9 +404,8 @@ class TlsCryptograph(QObject):
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#TlsCryptograph
     """
     #  QTlsPrivate::TlsCryptograph::TlsCryptograph()
-    self._noteCreation(TlsCryptograph, lambda: Rituals.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptographC1Ev',
-    ))
+    self._noteCreation(TlsCryptograph, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QTlsPrivate14TlsCryptographC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

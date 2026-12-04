@@ -172,9 +172,8 @@ class QProcessTaskAdapter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-qprocesstaskadapter.html
     """
     #  QtTaskTree::QProcessTaskAdapter::QProcessTaskAdapter()
-    self._noteCreation(QProcessTaskAdapter, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree19QProcessTaskAdapterC1Ev',
-    ))
+    self._noteCreation(QProcessTaskAdapter, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskAdapterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QProcessTaskAdapter) -> None:
@@ -196,10 +195,9 @@ class QProcessTaskAdapter(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QProcessTaskAdapter::QProcessTaskAdapter(const
     #      QtTaskTree::QProcessTaskAdapter &other)
-    self._noteCreation(QProcessTaskAdapter, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree19QProcessTaskAdapterC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QProcessTaskAdapter, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskAdapterC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

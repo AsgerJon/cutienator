@@ -129,10 +129,9 @@ class QAccessibleDialogButtonBox(QAccessibleWidgetV2):
     """
     #  QAccessibleDialogButtonBox::QAccessibleDialogButtonBox(QWidget
     #      *widget)
-    self._noteCreation(QAccessibleDialogButtonBox, lambda: Rituals.call(
-        'ritual_ZN26QAccessibleDialogButtonBoxC1EP7QWidget',
-        self._addressOf(widget),
-    ))
+    self._noteCreation(QAccessibleDialogButtonBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QAccessibleDialogButtonBoxC1EP7QWidget',
+        self._addressOf(widget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

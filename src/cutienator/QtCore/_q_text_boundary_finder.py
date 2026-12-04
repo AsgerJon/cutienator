@@ -423,9 +423,8 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextboundaryfinder.html#QTextBoundaryFinder
     """
     #  QTextBoundaryFinder::QTextBoundaryFinder()
-    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.call(
-        'ritual_ZN19QTextBoundaryFinderC1Ev',
-    ))
+    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QTextBoundaryFinderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextBoundaryFinder) -> None:
@@ -446,9 +445,9 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBoundaryFinder::QTextBoundaryFinder(const QTextBoundaryFinder
     #      &other)
-    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.call(
-        'ritual_ZN19QTextBoundaryFinderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QTextBoundaryFinderC1ERKS_',
+        self._valueOf(other)))
 
   @overload(BoundaryType, str)
   def __init__(self, type: BoundaryType, string: str) -> None:
@@ -471,10 +470,10 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type, const
     #      QString &string)
-    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.call(
+    self._noteCreation(QTextBoundaryFinder, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QTextBoundaryFinderC1ENS_12BoundaryTypeERK7QString',
-        type.value, string,
-    ))
+        type.value, string))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

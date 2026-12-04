@@ -141,10 +141,9 @@ class Layout(QObject):
     """
     #  QString qdesigner_internal::Layout::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal6Layout2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal6Layout2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(
@@ -227,13 +226,13 @@ class Layout(QObject):
     #  Layout *qdesigner_internal::Layout::createLayout(const QWidgetList
     #      &widgets, QWidget *parentWidget, QDesignerFormWindowInterface *fw,
     #      QWidget *layoutBase, LayoutInfo::Type layoutType)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal6Layout12createLayoutERK5QListIP7QWid'
         'getES3_P28QDesignerFormWindowInterfaceS3_NS_10LayoutInfo4TypeE',
         CuteMixin._valueOf(widgets), CuteMixin._addressOf(parentWidget),
         CuteMixin._addressOf(fw), CuteMixin._addressOf(layoutBase),
-        layoutType.value,
-    )
+        layoutType.value)
     return Layout._cuteAt(address)
 
   @overload(int)
@@ -826,12 +825,12 @@ class Layout(QObject):
     #  qdesigner_internal::Layout::Layout(const QWidgetList &wl, QWidget *p,
     #      QDesignerFormWindowInterface *fw, QWidget *lb, LayoutInfo::Type
     #      layoutType)
-    self._noteCreation(Layout, lambda: Rituals.call(
+    self._noteCreation(Layout, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal6LayoutC1ERK5QListIP7QWidgetES3_P28QD'
         'esignerFormWindowInterfaceS3_NS_10LayoutInfo4TypeE',
         self._valueOf(wl), self._addressOf(p), self._addressOf(fw),
-        self._addressOf(lb), layoutType.value,
-    ))
+        self._addressOf(lb), layoutType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

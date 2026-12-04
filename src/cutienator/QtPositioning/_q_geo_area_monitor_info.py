@@ -110,10 +110,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGeoAreaMonitorInfo::equals(const QGeoAreaMonitorInfo &lhs, const
     #      QGeoAreaMonitorInfo &rhs)
-    return Rituals.call(
-        'ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   @staticmethod
   @overload(QDataStream, THIS)
@@ -148,10 +147,10 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds, const
     #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN19QGeoAreaMonitorInfo13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(ds), CuteMixin._valueOf(monitor),
-    )
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(monitor))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -188,10 +187,10 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
     #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN19QGeoAreaMonitorInfo12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(ds), CuteMixin._addressOf(monitor),
-    )
+        CuteMixin._addressOf(ds), CuteMixin._addressOf(monitor))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -224,10 +223,10 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QGeoAreaMonitorInfo::debugStreaming(QDebug dbg, const
     #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN19QGeoAreaMonitorInfo14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(monitor),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(monitor))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -518,10 +517,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoAreaMonitorInfo &lhs, const
     #      QGeoAreaMonitorInfo &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QGeoAreaMonitorInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZeqRK19QGeoAreaMonitorInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -550,10 +548,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoAreaMonitorInfo &lhs, const
     #      QGeoAreaMonitorInfo &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QGeoAreaMonitorInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZneRK19QGeoAreaMonitorInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -589,10 +586,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &ds, const QGeoAreaMonitorInfo
     #      &monitor)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK19QGeoAreaMonitorInfo',
-        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK19QGeoAreaMonitorInfo',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -619,10 +615,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QGeoAreaMonitorInfo &monitor)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QGeoAreaMonitorInfo',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_Zls6QDebugRK19QGeoAreaMonitorInfo',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -658,9 +653,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QGeoAreaMonitorInfo::QGeoAreaMonitorInfo(const QString &name)
-    self._noteCreation(QGeoAreaMonitorInfo, lambda: Rituals.call(
-        'ritual_ZN19QGeoAreaMonitorInfoC1ERK7QString', name,
-    ))
+    self._noteCreation(QGeoAreaMonitorInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN19QGeoAreaMonitorInfoC1ERK7QString',
+        name))
 
   @overload(THIS)
   def __init__(self, other: QGeoAreaMonitorInfo) -> None:
@@ -681,9 +676,9 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoAreaMonitorInfo::QGeoAreaMonitorInfo(const QGeoAreaMonitorInfo
     #      &other)
-    self._noteCreation(QGeoAreaMonitorInfo, lambda: Rituals.call(
-        'ritual_ZN19QGeoAreaMonitorInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoAreaMonitorInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN19QGeoAreaMonitorInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

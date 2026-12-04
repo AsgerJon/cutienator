@@ -670,9 +670,8 @@ class QSGDefaultImageNode(QSGImageNode):
     https://doc.qt.io/qt-6/qsgdefaultimagenode.html#QSGDefaultImageNode
     """
     #  QSGDefaultImageNode::QSGDefaultImageNode()
-    self._noteCreation(QSGDefaultImageNode, lambda: Rituals.call(
-        'ritual_ZN19QSGDefaultImageNodeC1Ev',
-    ))
+    self._noteCreation(QSGDefaultImageNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QSGDefaultImageNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

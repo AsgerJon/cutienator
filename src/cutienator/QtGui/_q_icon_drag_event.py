@@ -163,9 +163,8 @@ class QIconDragEvent(QEvent):
       Python's own.
     """
     #  QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)
-    self._noteCreation(QIconDragEvent, lambda: Rituals.call(
-        'ritual_ZN14QIconDragEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QIconDragEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QIconDragEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -176,9 +175,8 @@ class QIconDragEvent(QEvent):
     Qt's own words: https://doc.qt.io/qt-6/qicondragevent.html#QIconDragEvent
     """
     #  QIconDragEvent::QIconDragEvent()
-    self._noteCreation(QIconDragEvent, lambda: Rituals.call(
-        'ritual_ZN14QIconDragEventC1Ev',
-    ))
+    self._noteCreation(QIconDragEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QIconDragEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

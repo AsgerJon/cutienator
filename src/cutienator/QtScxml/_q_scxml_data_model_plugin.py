@@ -118,10 +118,9 @@ class QScxmlDataModelPlugin(QObject):
       The text Qt gave back.
     """
     #  QString QScxmlDataModelPlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QScxmlDataModelPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN21QScxmlDataModelPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,9 +232,8 @@ class QScxmlDataModelPlugin(QObject):
     https://doc.qt.io/qt-6/qscxmldatamodelplugin.html#QScxmlDataModelPlugin
     """
     #  QScxmlDataModelPlugin::QScxmlDataModelPlugin()
-    self._noteCreation(QScxmlDataModelPlugin, lambda: Rituals.call(
-        'ritual_ZN21QScxmlDataModelPluginC1Ev',
-    ))
+    self._noteCreation(QScxmlDataModelPlugin, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN21QScxmlDataModelPluginC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

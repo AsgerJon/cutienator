@@ -296,9 +296,8 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlscriptstring.html#QQmlScriptString
     """
     #  QQmlScriptString::QQmlScriptString()
-    self._noteCreation(QQmlScriptString, lambda: Rituals.call(
-        'ritual_ZN16QQmlScriptStringC1Ev',
-    ))
+    self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlScriptStringC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlScriptString) -> None:
@@ -317,9 +316,8 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlScriptString::QQmlScriptString(const QQmlScriptString &a0)
-    self._noteCreation(QQmlScriptString, lambda: Rituals.call(
-        'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(other)))
 
   @overload(str, QQmlContext, QObject)
   @overload(str, QQmlContext, NoneType)
@@ -355,10 +353,10 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlScriptString::QQmlScriptString(const QString &script, QQmlContext
     #      *context, QObject *scope)
-    self._noteCreation(QQmlScriptString, lambda: Rituals.call(
+    self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN16QQmlScriptStringC1ERK7QStringP11QQmlContextP7QObject',
-        script, self._addressOf(context), self._addressOf(scope, 'QObject'),
-    ))
+        script, self._addressOf(context), self._addressOf(scope, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

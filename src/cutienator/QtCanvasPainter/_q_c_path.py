@@ -332,7 +332,8 @@ class QCPath(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcpath.html#QCPath
     """
     #  QCPath::QCPath()
-    self._noteCreation(QCPath, lambda: Rituals.call('ritual_ZN6QCPathC1Ev'))
+    self._noteCreation(QCPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN6QCPathC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCPath) -> None:
@@ -350,9 +351,8 @@ class QCPath(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCPath::QCPath(const QCPath &other)
-    self._noteCreation(QCPath, lambda: Rituals.call(
-        'ritual_ZN6QCPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN6QCPathC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

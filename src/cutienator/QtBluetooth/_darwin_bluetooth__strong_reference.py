@@ -151,9 +151,8 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/darwinbluetooth-strongreference.html
     """
     #  DarwinBluetooth::StrongReference::StrongReference()
-    self._noteCreation(StrongReference, lambda: Rituals.call(
-        'ritual_ZN15DarwinBluetooth15StrongReferenceC1Ev',
-    ))
+    self._noteCreation(StrongReference, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN15DarwinBluetooth15StrongReferenceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

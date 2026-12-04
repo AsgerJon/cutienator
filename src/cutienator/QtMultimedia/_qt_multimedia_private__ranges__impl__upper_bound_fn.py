@@ -140,9 +140,9 @@ class upper_bound_fn(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-upper_bound_fn.html
     """
     #  QtMultimediaPrivate::ranges::impl::upper_bound_fn::upper_bound_fn()
-    self._noteCreation(upper_bound_fn, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl14upper_bound_fnC1Ev',
-    ))
+    self._noteCreation(upper_bound_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl14upper_bound_fnC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: upper_bound_fn) -> None:
@@ -165,10 +165,10 @@ class upper_bound_fn(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::ranges::impl::upper_bound_fn::upper_bound_fn(
     #      const QtMultimediaPrivate::ranges::impl::upper_bound_fn &other)
-    self._noteCreation(upper_bound_fn, lambda: Rituals.call(
+    self._noteCreation(upper_bound_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl14upper_bound_fnC1ERKS2_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

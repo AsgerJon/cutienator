@@ -128,10 +128,10 @@ class QDesignerObjectInspectorInterface(QWidget):
     """
     #  QString QDesignerObjectInspectorInterface::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN33QDesignerObjectInspectorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,11 +300,10 @@ class QDesignerObjectInspectorInterface(QWidget):
     #      QDesignerObjectInspectorInterface(QWidget *parent, Qt::WindowFlags
     #      flags)
     self._noteCreation(
-        QDesignerObjectInspectorInterface, lambda: Rituals.call(
+        QDesignerObjectInspectorInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN33QDesignerObjectInspectorInterfaceC1EP7QWidget6QFlag'
-            'sIN2Qt10WindowTypeEE',
-            self._addressOf(parent), flags.value,
-        ))
+            'sIN2Qt10WindowTypeEE', self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

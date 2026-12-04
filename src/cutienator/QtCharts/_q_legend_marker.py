@@ -146,10 +146,9 @@ class QLegendMarker(QObject):
       The text Qt gave back.
     """
     #  QString QLegendMarker::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QLegendMarker2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,10 +497,10 @@ class QLegendMarker(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)
-    self._noteCreation(QLegendMarker, lambda: Rituals.call(
+    self._noteCreation(QLegendMarker, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

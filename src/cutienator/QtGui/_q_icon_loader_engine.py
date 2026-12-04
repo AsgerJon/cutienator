@@ -125,11 +125,10 @@ class QIconLoaderEngine(QIconEngine):
     """
     #  QIconLoaderEngineEntry *QIconLoaderEngine::entryForSize(const
     #      QThemeIconInfo &info, const QSize &size, int scale)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QIconLoaderEngine12entryForSizeERK14QThemeIconInfoRK5QS'
-        'izei',
-        CuteMixin._valueOf(info), CuteMixin._valueOf(size), scale,
-    )
+        'izei', CuteMixin._valueOf(info), CuteMixin._valueOf(size), scale)
     from . import QIconLoaderEngineEntry
     return QIconLoaderEngineEntry._cuteAt(address)
 
@@ -285,9 +284,8 @@ class QIconLoaderEngine(QIconEngine):
       out, as in Qt: it is then ''.
     """
     #  QIconLoaderEngine::QIconLoaderEngine(const QString &iconName)
-    self._noteCreation(QIconLoaderEngine, lambda: Rituals.call(
-        'ritual_ZN17QIconLoaderEngineC1ERK7QString', iconName,
-    ))
+    self._noteCreation(QIconLoaderEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QIconLoaderEngineC1ERK7QString', iconName))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

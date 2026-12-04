@@ -157,10 +157,9 @@ class QQuick3DProfiler(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DProfiler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuick3DProfiler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN16QQuick3DProfiler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -179,10 +178,10 @@ class QQuick3DProfiler(QObject):
       object.
     """
     #  void QQuick3DProfiler::initialize(QObject *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler10initializeEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
 
   @staticmethod
   @overload(QObject)
@@ -202,10 +201,10 @@ class QQuick3DProfiler(QObject):
       object.
     """
     #  int QQuick3DProfiler::registerObject(const QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler14registerObjectEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QByteArray)
@@ -225,10 +224,10 @@ class QQuick3DProfiler(QObject):
       own.
     """
     #  int QQuick3DProfiler::registerString(const QByteArray &string)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler14registerStringERK10QByteArray',
-        CuteMixin._valueOf(string),
-    )
+        CuteMixin._valueOf(string))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +409,9 @@ class QQuick3DProfiler(QObject):
       object.
     """
     #  QQuick3DProfiler::QQuick3DProfiler(QObject *parent)
-    self._noteCreation(QQuick3DProfiler, lambda: Rituals.call(
-        'ritual_ZN16QQuick3DProfilerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DProfiler, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN16QQuick3DProfilerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

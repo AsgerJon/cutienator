@@ -140,9 +140,9 @@ class max_element_fn(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-max_element_fn.html
     """
     #  QtMultimediaPrivate::ranges::impl::max_element_fn::max_element_fn()
-    self._noteCreation(max_element_fn, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl14max_element_fnC1Ev',
-    ))
+    self._noteCreation(max_element_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl14max_element_fnC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: max_element_fn) -> None:
@@ -165,10 +165,10 @@ class max_element_fn(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::ranges::impl::max_element_fn::max_element_fn(
     #      const QtMultimediaPrivate::ranges::impl::max_element_fn &other)
-    self._noteCreation(max_element_fn, lambda: Rituals.call(
+    self._noteCreation(max_element_fn, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl14max_element_fnC1ERKS2_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

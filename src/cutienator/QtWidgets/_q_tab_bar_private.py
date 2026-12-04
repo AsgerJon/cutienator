@@ -887,10 +887,9 @@ class QTabBarPrivate(QWidgetPrivate):
         Passed on as it is: a QString is made of it for the call.
       """
       #  QTabBarPrivate::Tab::Tab(const QIcon &ico, const QString &txt)
-      self._noteCreation(QTabBarPrivate.Tab, lambda: Rituals.call(
-          'ritual_ZN14QTabBarPrivate3TabC1ERK5QIconRK7QString',
-          self._valueOf(ico), txt,
-      ))
+      self._noteCreation(QTabBarPrivate.Tab, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN14QTabBarPrivate3TabC1ERK5QIconRK7QString',
+          self._valueOf(ico), txt))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -993,12 +992,11 @@ class QTabBarPrivate(QWidgetPrivate):
     """
     #  void QTabBarPrivate::initStyleBaseOption(QStyleOptionTabBarBase
     #      *optTabBase, QTabBar *tabbar, QSize size)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN14QTabBarPrivate19initStyleBaseOptionEP22QStyleOptionTabB'
-        'arBaseP7QTabBar5QSize',
-        CuteMixin._addressOf(optTabBase), CuteMixin._addressOf(tabbar),
-        CuteMixin._valueOf(size),
-    )
+        'arBaseP7QTabBar5QSize', CuteMixin._addressOf(optTabBase),
+        CuteMixin._addressOf(tabbar), CuteMixin._valueOf(size))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2019,9 +2017,8 @@ class QTabBarPrivate(QWidgetPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qtabbarprivate.html#QTabBarPrivate
     """
     #  QTabBarPrivate::QTabBarPrivate()
-    self._noteCreation(QTabBarPrivate, lambda: Rituals.call(
-        'ritual_ZN14QTabBarPrivateC1Ev',
-    ))
+    self._noteCreation(QTabBarPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QTabBarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

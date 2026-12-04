@@ -128,9 +128,8 @@ class CppQValueAxis(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/cppqvalueaxis.html#CppQValueAxis
     """
     #  CppQValueAxis::CppQValueAxis()
-    self._noteCreation(CppQValueAxis, lambda: Rituals.call(
-        'ritual_ZN13CppQValueAxisC1Ev',
-    ))
+    self._noteCreation(CppQValueAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN13CppQValueAxisC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQValueAxis) -> None:
@@ -148,9 +147,9 @@ class CppQValueAxis(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CppQValueAxis::CppQValueAxis(const CppQValueAxis &other)
-    self._noteCreation(CppQValueAxis, lambda: Rituals.call(
-        'ritual_ZN13CppQValueAxisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQValueAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN13CppQValueAxisC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

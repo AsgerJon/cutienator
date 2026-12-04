@@ -155,10 +155,10 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     """
     #  QString qdesigner_internal::NewFormWidget::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13NewFormWidget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(
@@ -210,12 +210,12 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     #  QImage qdesigner_internal::NewFormWidget::grabForm(
     #      QDesignerFormEditorInterface *core, QIODevice &file, const QString
     #      &workingDir, const qdesigner_internal::DeviceProfile &dp)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13NewFormWidget8grabFormEP28QDesigner'
         'FormEditorInterfaceR9QIODeviceRK7QStringRKNS_13DeviceProfileE',
         CuteMixin._addressOf(core), CuteMixin._addressOf(file), workingDir,
-        CuteMixin._valueOf(dp),
-    )
+        CuteMixin._valueOf(dp))
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -703,11 +703,11 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     """
     #  qdesigner_internal::NewFormWidget::NewFormWidget(
     #      QDesignerFormEditorInterface *core, QWidget *parentWidget)
-    self._noteCreation(NewFormWidget, lambda: Rituals.call(
+    self._noteCreation(NewFormWidget, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13NewFormWidgetC1EP28QDesignerFormEdi'
-        'torInterfaceP7QWidget',
-        self._addressOf(core), self._addressOf(parentWidget),
-    ))
+        'torInterfaceP7QWidget', self._addressOf(core),
+        self._addressOf(parentWidget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

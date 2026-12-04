@@ -147,10 +147,9 @@ class QQuickToolTipAttached(QtPrivate.QQuickAttachedPropertyPropagator, QQmlPars
       The text Qt gave back.
     """
     #  QString QQuickToolTipAttached::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickToolTipAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickToolTipAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,10 +423,9 @@ class QQuickToolTipAttached(QtPrivate.QQuickAttachedPropertyPropagator, QQmlPars
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickToolTipAttached::QQuickToolTipAttached(QObject *parent)
-    self._noteCreation(QQuickToolTipAttached, lambda: Rituals.call(
-        'ritual_ZN21QQuickToolTipAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickToolTipAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickToolTipAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

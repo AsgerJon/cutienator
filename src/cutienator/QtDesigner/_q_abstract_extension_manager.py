@@ -190,9 +190,8 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractextensionmanager.html
     """
     #  QAbstractExtensionManager::QAbstractExtensionManager()
-    self._noteCreation(QAbstractExtensionManager, lambda: Rituals.call(
-        'ritual_ZN25QAbstractExtensionManagerC1Ev',
-    ))
+    self._noteCreation(QAbstractExtensionManager, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QAbstractExtensionManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

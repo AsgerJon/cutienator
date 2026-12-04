@@ -134,9 +134,10 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::CodeOffsetToLineAndStatement::
     #      CodeOffsetToLineAndStatement()
-    self._noteCreation(CodeOffsetToLineAndStatement, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev',
-    ))
+    self._noteCreation(
+        CodeOffsetToLineAndStatement, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CodeOffsetToLineAndStatement) -> None:
@@ -161,10 +162,11 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::CodeOffsetToLineAndStatement::
     #      CodeOffsetToLineAndStatement(const
     #      QV4::CompiledData::CodeOffsetToLineAndStatement &other)
-    self._noteCreation(CodeOffsetToLineAndStatement, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        CodeOffsetToLineAndStatement, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERKS'
+            '1_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

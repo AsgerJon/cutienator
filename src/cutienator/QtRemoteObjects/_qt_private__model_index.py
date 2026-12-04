@@ -234,9 +234,8 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-modelindex.html#ModelIndex
     """
     #  QtPrivate::ModelIndex::ModelIndex()
-    self._noteCreation(ModelIndex, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10ModelIndexC1Ev',
-    ))
+    self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Ev'))
 
   @overload(int, int)
   def __init__(self, row_: int, column_: int) -> None:
@@ -257,9 +256,9 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QtPrivate::ModelIndex::ModelIndex(int row_, int column_)
-    self._noteCreation(ModelIndex, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10ModelIndexC1Eii', row_, column_,
-    ))
+    self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Eii', row_,
+        column_))
 
   @overload(THIS)
   def __init__(self, other: ModelIndex) -> None:
@@ -278,9 +277,9 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtPrivate::ModelIndex::ModelIndex(const QtPrivate::ModelIndex &other)
-    self._noteCreation(ModelIndex, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10ModelIndexC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

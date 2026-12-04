@@ -394,9 +394,10 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
       """
       #  QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds()
       self._noteCreation(
-          QQStyleKitPropertyResolver.PropertyPathIds, lambda: Rituals.call(
-              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev',
-          ))
+          QQStyleKitPropertyResolver.PropertyPathIds,
+          lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
+              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -423,11 +424,11 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
       #  QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds(const
       #      QQStyleKitPropertyResolver::PropertyPathIds &other)
       self._noteCreation(
-          QQStyleKitPropertyResolver.PropertyPathIds, lambda: Rituals.call(
+          QQStyleKitPropertyResolver.PropertyPathIds,
+          lambda: Rituals.callFrom(
+              'QtLabsStyleKit',
               'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,12 +497,12 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     #  void QQStyleKitPropertyResolver::addVariationToReader(QQStyleKitReader
     #      *styleReader, QQStyleKitStyleAndThemeBase *styleOrTheme,
     #      QQStyleKitVariation *variation)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN26QQStyleKitPropertyResolver20addVariationToReaderEP16QQS'
         'tyleKitReaderP27QQStyleKitStyleAndThemeBaseP19QQStyleKitVariation',
         CuteMixin._addressOf(styleReader),
-        CuteMixin._addressOf(styleOrTheme), CuteMixin._addressOf(variation),
-    )
+        CuteMixin._addressOf(styleOrTheme), CuteMixin._addressOf(variation))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,9 +568,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqstylekitpropertyresolver.html
     """
     #  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver()
-    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.call(
-        'ritual_ZN26QQStyleKitPropertyResolverC1Ev',
-    ))
+    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN26QQStyleKitPropertyResolverC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQStyleKitPropertyResolver) -> None:
@@ -590,9 +590,9 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     #  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver(const
     #      QQStyleKitPropertyResolver &other)
-    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.call(
-        'ritual_ZN26QQStyleKitPropertyResolverC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN26QQStyleKitPropertyResolverC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -89,9 +89,9 @@ class QRendererPluginFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DRender::Render::QRendererPluginFactory::keys()
-    address = Rituals.call(
-        'ritual_ZN10Qt3DRender6Render22QRendererPluginFactory4keysEv',
-    )
+    address = Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render22QRendererPluginFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -121,11 +121,10 @@ class QRendererPluginFactory(CuteMixin, metaclass=MetaCute):
     #  AbstractRenderer
     #      *Qt3DRender::Render::QRendererPluginFactory::create(const QString
     #      &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRendererPluginFactory6createERK7QSt'
-        'ring',
-        name,
-    )
+        'ring', name)
     return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +193,9 @@ class QRendererPluginFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-qrendererpluginfactory.html
     """
     #  Qt3DRender::Render::QRendererPluginFactory::QRendererPluginFactory()
-    self._noteCreation(QRendererPluginFactory, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render22QRendererPluginFactoryC1Ev',
-    ))
+    self._noteCreation(QRendererPluginFactory, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render22QRendererPluginFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRendererPluginFactory) -> None:
@@ -219,10 +218,10 @@ class QRendererPluginFactory(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::QRendererPluginFactory::
     #      QRendererPluginFactory(const
     #      Qt3DRender::Render::QRendererPluginFactory &other)
-    self._noteCreation(QRendererPluginFactory, lambda: Rituals.call(
+    self._noteCreation(QRendererPluginFactory, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRendererPluginFactoryC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

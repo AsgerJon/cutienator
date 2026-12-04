@@ -125,9 +125,8 @@ class Model(QSSGSceneDesc.Node):
     Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-model.html#Model
     """
     #  QSSGSceneDesc::Model::Model()
-    self._noteCreation(Model, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5ModelC1Ev',
-    ))
+    self._noteCreation(Model, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5ModelC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Model) -> None:
@@ -145,9 +144,9 @@ class Model(QSSGSceneDesc.Node):
       stays Python's own.
     """
     #  QSSGSceneDesc::Model::Model(const QSSGSceneDesc::Model &other)
-    self._noteCreation(Model, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5ModelC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Model, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5ModelC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

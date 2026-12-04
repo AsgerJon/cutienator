@@ -405,9 +405,8 @@ class QGeoMapTypePrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeomaptypeprivate.html#QGeoMapTypePrivate
     """
     #  QGeoMapTypePrivate::QGeoMapTypePrivate()
-    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.call(
-        'ritual_ZN18QGeoMapTypePrivateC1Ev',
-    ))
+    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QGeoMapTypePrivateC1Ev'))
 
   @overload(
       QGeoMapType.MapStyle, str, str, bool, bool, int, QByteArray,
@@ -475,14 +474,13 @@ class QGeoMapTypePrivate(QSharedData):
     #      night, int mapId, const QByteArray &pluginName, const
     #      QGeoCameraCapabilities &cameraCapabilities, const QVariantMap
     #      &metadata)
-    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN18QGeoMapTypePrivateC1EN11QGeoMapType8MapStyleERK7QString'
         'S4_bbiRK10QByteArrayRK22QGeoCameraCapabilitiesRK4QMapIS2_8QVariant'
-        'E',
-        style.value, name, description, mobile, night, mapId,
+        'E', style.value, name, description, mobile, night, mapId,
         self._valueOf(pluginName), self._valueOf(cameraCapabilities),
-        self._valueOf(metadata),
-    ))
+        self._valueOf(metadata)))
 
   @overload(THIS)
   def __init__(self, other: QGeoMapTypePrivate) -> None:
@@ -503,9 +501,9 @@ class QGeoMapTypePrivate(QSharedData):
     """
     #  QGeoMapTypePrivate::QGeoMapTypePrivate(const QGeoMapTypePrivate
     #      &other)
-    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.call(
-        'ritual_ZN18QGeoMapTypePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QGeoMapTypePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

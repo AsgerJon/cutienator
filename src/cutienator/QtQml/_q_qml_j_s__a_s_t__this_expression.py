@@ -218,9 +218,9 @@ class ThisExpression(QQmlJS.AST.LeftHandSideExpression):
       object.
     """
     #  QQmlJS::AST::ThisExpression::ThisExpression()
-    self._noteCreation(ThisExpression, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14ThisExpressionC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(ThisExpression, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14ThisExpressionC1Ev',
+        self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

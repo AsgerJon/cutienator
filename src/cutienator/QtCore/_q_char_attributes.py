@@ -301,9 +301,8 @@ class QCharAttributes(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcharattributes.html#QCharAttributes
     """
     #  QCharAttributes::QCharAttributes()
-    self._noteCreation(QCharAttributes, lambda: Rituals.call(
-        'ritual_ZN15QCharAttributesC1Ev',
-    ))
+    self._noteCreation(QCharAttributes, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QCharAttributesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCharAttributes) -> None:
@@ -322,9 +321,8 @@ class QCharAttributes(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCharAttributes::QCharAttributes(const QCharAttributes &other)
-    self._noteCreation(QCharAttributes, lambda: Rituals.call(
-        'ritual_ZN15QCharAttributesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCharAttributes, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QCharAttributesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -184,9 +184,9 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qsgvulkantexture-typeinfo.html
       """
       #  QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo()
-      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGVulkanTexture.TypeInfo) -> None:
@@ -209,10 +209,10 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo(const
       #      QNativeInterface::QSGVulkanTexture::TypeInfo &other)
-      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

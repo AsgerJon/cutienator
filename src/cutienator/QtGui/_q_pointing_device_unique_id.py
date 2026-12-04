@@ -92,9 +92,8 @@ class QPointingDeviceUniqueId(CuteMixin, metaclass=MetaCute):
     """
     #  QPointingDeviceUniqueId QPointingDeviceUniqueId::fromNumericId(qint64
     #      id)
-    address = Rituals.call(
-        'ritual_ZN23QPointingDeviceUniqueId13fromNumericIdEx', id,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPointingDeviceUniqueId13fromNumericIdEx', id)
     return QPointingDeviceUniqueId._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,10 +216,9 @@ class QPointingDeviceUniqueId(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QPointingDeviceUniqueId lhs, QPointingDeviceUniqueId
     #      rhs)
-    return Rituals.call(
-        'ritual_Zeq23QPointingDeviceUniqueIdS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zeq23QPointingDeviceUniqueIdS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -249,10 +247,9 @@ class QPointingDeviceUniqueId(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QPointingDeviceUniqueId lhs, QPointingDeviceUniqueId
     #      rhs)
-    return Rituals.call(
-        'ritual_Zne23QPointingDeviceUniqueIdS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zne23QPointingDeviceUniqueIdS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -278,9 +275,8 @@ class QPointingDeviceUniqueId(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpointingdeviceuniqueid.html
     """
     #  QPointingDeviceUniqueId::QPointingDeviceUniqueId()
-    self._noteCreation(QPointingDeviceUniqueId, lambda: Rituals.call(
-        'ritual_ZN23QPointingDeviceUniqueIdC1Ev',
-    ))
+    self._noteCreation(QPointingDeviceUniqueId, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPointingDeviceUniqueIdC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPointingDeviceUniqueId) -> None:
@@ -301,9 +297,9 @@ class QPointingDeviceUniqueId(CuteMixin, metaclass=MetaCute):
     """
     #  QPointingDeviceUniqueId::QPointingDeviceUniqueId(const
     #      QPointingDeviceUniqueId &other)
-    self._noteCreation(QPointingDeviceUniqueId, lambda: Rituals.call(
-        'ritual_ZN23QPointingDeviceUniqueIdC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPointingDeviceUniqueId, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPointingDeviceUniqueIdC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

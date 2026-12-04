@@ -392,9 +392,8 @@ class QLottieRoot(QLottieBase):
     Qt's own words: https://doc.qt.io/qt-6/qlottieroot.html#QLottieRoot
     """
     #  QLottieRoot::QLottieRoot()
-    self._noteCreation(QLottieRoot, lambda: Rituals.call(
-        'ritual_ZN11QLottieRootC1Ev',
-    ))
+    self._noteCreation(QLottieRoot, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieRootC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieRoot) -> None:
@@ -412,9 +411,8 @@ class QLottieRoot(QLottieBase):
       Python's own.
     """
     #  QLottieRoot::QLottieRoot(const QLottieRoot &other)
-    self._noteCreation(QLottieRoot, lambda: Rituals.call(
-        'ritual_ZN11QLottieRootC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieRoot, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieRootC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

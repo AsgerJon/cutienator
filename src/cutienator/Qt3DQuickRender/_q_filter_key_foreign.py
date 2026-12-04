@@ -130,9 +130,8 @@ class QFilterKeyForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfilterkeyforeign.html#QFilterKeyForeign
     """
     #  QFilterKeyForeign::QFilterKeyForeign()
-    self._noteCreation(QFilterKeyForeign, lambda: Rituals.call(
-        'ritual_ZN17QFilterKeyForeignC1Ev',
-    ))
+    self._noteCreation(QFilterKeyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QFilterKeyForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFilterKeyForeign) -> None:
@@ -152,9 +151,9 @@ class QFilterKeyForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFilterKeyForeign::QFilterKeyForeign(const QFilterKeyForeign &other)
-    self._noteCreation(QFilterKeyForeign, lambda: Rituals.call(
-        'ritual_ZN17QFilterKeyForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFilterKeyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QFilterKeyForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

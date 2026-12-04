@@ -140,9 +140,9 @@ class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatforeign.html
     """
     #  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign()
-    self._noteCreation(QMediaFormatForeign, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1Ev',
-    ))
+    self._noteCreation(QMediaFormatForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaFormatForeign) -> None:
@@ -164,10 +164,10 @@ class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign(const
     #      QtMultimediaPrivate::QMediaFormatForeign &other)
-    self._noteCreation(QMediaFormatForeign, lambda: Rituals.call(
+    self._noteCreation(QMediaFormatForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

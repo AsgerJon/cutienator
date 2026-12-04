@@ -319,11 +319,11 @@ class RenderShaderDataFunctor(Qt3DCore.QBackendNodeMapper):
     #  Qt3DRender::Render::RenderShaderDataFunctor::
     #      RenderShaderDataFunctor(AbstractRenderer *renderer, NodeManagers
     #      *managers)
-    self._noteCreation(RenderShaderDataFunctor, lambda: Rituals.call(
+    self._noteCreation(RenderShaderDataFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render23RenderShaderDataFunctorC1EPNS0_16Abs'
-        'tractRendererEPNS0_12NodeManagersE',
-        self._addressOf(renderer), self._addressOf(managers),
-    ))
+        'tractRendererEPNS0_12NodeManagersE', self._addressOf(renderer),
+        self._addressOf(managers)))
 
   @overload(THIS)
   def __init__(self, other: RenderShaderDataFunctor) -> None:
@@ -346,10 +346,10 @@ class RenderShaderDataFunctor(Qt3DCore.QBackendNodeMapper):
     #  Qt3DRender::Render::RenderShaderDataFunctor::
     #      RenderShaderDataFunctor(const
     #      Qt3DRender::Render::RenderShaderDataFunctor &other)
-    self._noteCreation(RenderShaderDataFunctor, lambda: Rituals.call(
+    self._noteCreation(RenderShaderDataFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render23RenderShaderDataFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

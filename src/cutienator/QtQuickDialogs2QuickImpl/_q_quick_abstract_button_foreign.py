@@ -150,9 +150,9 @@ class QQuickAbstractButtonForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickabstractbuttonforeign.html
     """
     #  QQuickAbstractButtonForeign::QQuickAbstractButtonForeign()
-    self._noteCreation(QQuickAbstractButtonForeign, lambda: Rituals.call(
-        'ritual_ZN27QQuickAbstractButtonForeignC1Ev',
-    ))
+    self._noteCreation(QQuickAbstractButtonForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN27QQuickAbstractButtonForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickAbstractButtonForeign) -> None:
@@ -173,10 +173,10 @@ class QQuickAbstractButtonForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickAbstractButtonForeign::QQuickAbstractButtonForeign(const
     #      QQuickAbstractButtonForeign &other)
-    self._noteCreation(QQuickAbstractButtonForeign, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractButtonForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickAbstractButtonForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

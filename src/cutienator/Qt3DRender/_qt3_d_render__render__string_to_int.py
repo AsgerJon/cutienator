@@ -89,9 +89,9 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int Qt3DRender::Render::StringToInt::lookupId(const QString &str)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StringToInt8lookupIdERK7QString', str,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render11StringToInt8lookupIdERK7QString', str)
 
   @staticmethod
   @overload(QLatin1String)
@@ -111,10 +111,10 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  int Qt3DRender::Render::StringToInt::lookupId(QLatin1String str)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render11StringToInt8lookupIdE13QLatin1String',
-        CuteMixin._valueOf(str),
-    )
+        CuteMixin._valueOf(str))
 
   @staticmethod
   @overload(int)
@@ -139,9 +139,9 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString Qt3DRender::Render::StringToInt::lookupString(int idx)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StringToInt12lookupStringEi', idx,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render11StringToInt12lookupStringEi', idx)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,9 +207,8 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-stringtoint.html#StringToInt
     """
     #  Qt3DRender::Render::StringToInt::StringToInt()
-    self._noteCreation(StringToInt, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StringToIntC1Ev',
-    ))
+    self._noteCreation(StringToInt, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11StringToIntC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StringToInt) -> None:
@@ -231,10 +230,9 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::StringToInt::StringToInt(const
     #      Qt3DRender::Render::StringToInt &other)
-    self._noteCreation(StringToInt, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11StringToIntC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StringToInt, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11StringToIntC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

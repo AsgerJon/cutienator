@@ -124,10 +124,9 @@ class QAbstractAnimationTimer(QObject):
     """
     #  QString QAbstractAnimationTimer::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QAbstractAnimationTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QAbstractAnimationTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +315,8 @@ class QAbstractAnimationTimer(QObject):
     https://doc.qt.io/qt-6/qabstractanimationtimer.html
     """
     #  QAbstractAnimationTimer::QAbstractAnimationTimer()
-    self._noteCreation(QAbstractAnimationTimer, lambda: Rituals.call(
-        'ritual_ZN23QAbstractAnimationTimerC1Ev',
-    ))
+    self._noteCreation(QAbstractAnimationTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QAbstractAnimationTimerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

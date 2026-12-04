@@ -134,10 +134,10 @@ class QStackedWidgetPreviewEventFilter(QObject):
     """
     #  QString QStackedWidgetPreviewEventFilter::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN32QStackedWidgetPreviewEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QStackedWidget)
@@ -159,11 +159,10 @@ class QStackedWidgetPreviewEventFilter(QObject):
     """
     #  void QStackedWidgetPreviewEventFilter::install(QStackedWidget
     #      *stackedWidget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN32QStackedWidgetPreviewEventFilter7installEP14QStackedWid'
-        'get',
-        CuteMixin._addressOf(stackedWidget),
-    )
+        'get', CuteMixin._addressOf(stackedWidget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,11 +449,10 @@ class QStackedWidgetPreviewEventFilter(QObject):
     #  QStackedWidgetPreviewEventFilter::
     #      QStackedWidgetPreviewEventFilter(QStackedWidget *parent)
     self._noteCreation(
-        QStackedWidgetPreviewEventFilter, lambda: Rituals.call(
+        QStackedWidgetPreviewEventFilter, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN32QStackedWidgetPreviewEventFilterC1EP14QStackedWidge'
-            't',
-            self._addressOf(parent),
-        ))
+            't', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

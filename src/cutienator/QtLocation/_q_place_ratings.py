@@ -236,10 +236,9 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QPlaceRatingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK13QPlaceRatingsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -266,10 +265,9 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QPlaceRatingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK13QPlaceRatingsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -293,9 +291,8 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qplaceratings.html#QPlaceRatings
     """
     #  QPlaceRatings::QPlaceRatings()
-    self._noteCreation(QPlaceRatings, lambda: Rituals.call(
-        'ritual_ZN13QPlaceRatingsC1Ev',
-    ))
+    self._noteCreation(QPlaceRatings, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QPlaceRatingsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceRatings) -> None:
@@ -313,9 +310,9 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPlaceRatings::QPlaceRatings(const QPlaceRatings &other)
-    self._noteCreation(QPlaceRatings, lambda: Rituals.call(
-        'ritual_ZN13QPlaceRatingsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceRatings, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QPlaceRatingsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -70,7 +70,7 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlvme.html#enableComponentComplete
     """
     #  void QQmlVME::enableComponentComplete()
-    Rituals.call('ritual_ZN7QQmlVME23enableComponentCompleteEv')
+    Rituals.callFrom('QtQml', 'ritual_ZN7QQmlVME23enableComponentCompleteEv')
 
   @staticmethod
   def disableComponentComplete() -> None:
@@ -81,7 +81,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlvme.html#disableComponentComplete
     """
     #  void QQmlVME::disableComponentComplete()
-    Rituals.call('ritual_ZN7QQmlVME24disableComponentCompleteEv')
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN7QQmlVME24disableComponentCompleteEv')
 
   @staticmethod
   def componentCompleteEnabled() -> bool:
@@ -92,7 +93,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlvme.html#componentCompleteEnabled
     """
     #  bool QQmlVME::componentCompleteEnabled()
-    return Rituals.call('ritual_ZN7QQmlVME24componentCompleteEnabledEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN7QQmlVME24componentCompleteEnabledEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,9 +156,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlvme.html#QQmlVME
     """
     #  QQmlVME::QQmlVME()
-    self._noteCreation(QQmlVME, lambda: Rituals.call(
-        'ritual_ZN7QQmlVMEC1Ev',
-    ))
+    self._noteCreation(QQmlVME, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN7QQmlVMEC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlVME) -> None:
@@ -174,9 +175,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQmlVME::QQmlVME(const QQmlVME &other)
-    self._noteCreation(QQmlVME, lambda: Rituals.call(
-        'ritual_ZN7QQmlVMEC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlVME, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN7QQmlVMEC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

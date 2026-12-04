@@ -501,9 +501,8 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html
     """
     #  QSGInternalRectangleNode::QSGInternalRectangleNode()
-    self._noteCreation(QSGInternalRectangleNode, lambda: Rituals.call(
-        'ritual_ZN24QSGInternalRectangleNodeC1Ev',
-    ))
+    self._noteCreation(QSGInternalRectangleNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QSGInternalRectangleNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

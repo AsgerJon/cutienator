@@ -143,10 +143,9 @@ class QLottieLiteral(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLottieLiteral::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QLottieLiteral2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLottie', 'ritual_ZN14QLottieLiteral2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,10 +224,9 @@ class QLottieLiteral(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieLiteral::QLottieLiteral(QObject *parent)
-    self._noteCreation(QLottieLiteral, lambda: Rituals.call(
-        'ritual_ZN14QLottieLiteralC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QLottieLiteral, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN14QLottieLiteralC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

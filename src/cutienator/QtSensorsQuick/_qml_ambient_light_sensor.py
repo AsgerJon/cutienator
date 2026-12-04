@@ -125,10 +125,9 @@ class QmlAmbientLightSensor(QmlSensor):
       The text Qt gave back.
     """
     #  QString QmlAmbientLightSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QmlAmbientLightSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN21QmlAmbientLightSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,10 +293,9 @@ class QmlAmbientLightSensor(QmlSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QmlAmbientLightSensor::QmlAmbientLightSensor(QObject *parent)
-    self._noteCreation(QmlAmbientLightSensor, lambda: Rituals.call(
-        'ritual_ZN21QmlAmbientLightSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QmlAmbientLightSensor, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN21QmlAmbientLightSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

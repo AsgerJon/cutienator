@@ -231,9 +231,8 @@ class Action(Qt3DInput.Input.BackendNode):
     Qt's own words: https://doc.qt.io/qt-6/qt3dinput-input-action.html#Action
     """
     #  Qt3DInput::Input::Action::Action()
-    self._noteCreation(Action, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input6ActionC1Ev',
-    ))
+    self._noteCreation(Action, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input6ActionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

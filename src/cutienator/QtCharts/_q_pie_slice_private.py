@@ -137,10 +137,9 @@ class QPieSlicePrivate(QObject):
       The text Qt gave back.
     """
     #  QString QPieSlicePrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPieSlicePrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QPieSlicePrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPieSlice)
@@ -167,10 +166,9 @@ class QPieSlicePrivate(QObject):
       no object.
     """
     #  QPieSlicePrivate *QPieSlicePrivate::fromSlice(QPieSlice *slice)
-    address = Rituals.call(
-        'ritual_ZN16QPieSlicePrivate9fromSliceEP9QPieSlice',
-        CuteMixin._addressOf(slice),
-    )
+    address = Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QPieSlicePrivate9fromSliceEP9QPieSlice',
+        CuteMixin._addressOf(slice))
     return QPieSlicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,9 +480,9 @@ class QPieSlicePrivate(QObject):
       object.
     """
     #  QPieSlicePrivate::QPieSlicePrivate(QPieSlice *parent)
-    self._noteCreation(QPieSlicePrivate, lambda: Rituals.call(
-        'ritual_ZN16QPieSlicePrivateC1EP9QPieSlice', self._addressOf(parent),
-    ))
+    self._noteCreation(QPieSlicePrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QPieSlicePrivateC1EP9QPieSlice',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

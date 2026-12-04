@@ -126,10 +126,9 @@ class QColorAxis(QAbstractAxis):
       The text Qt gave back.
     """
     #  QString QColorAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QColorAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QColorAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,10 +424,9 @@ class QColorAxis(QAbstractAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColorAxis::QColorAxis(QColorAxisPrivate &d, QObject *parent)
-    self._noteCreation(QColorAxis, lambda: Rituals.call(
-        'ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QColorAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -448,10 +446,9 @@ class QColorAxis(QAbstractAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColorAxis::QColorAxis(QObject *parent)
-    self._noteCreation(QColorAxis, lambda: Rituals.call(
-        'ritual_ZN10QColorAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QColorAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QColorAxisC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

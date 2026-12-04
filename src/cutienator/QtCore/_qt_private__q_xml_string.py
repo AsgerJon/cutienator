@@ -154,10 +154,9 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const QXmlString &lhs, const QXmlString &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateeqERKNS_10QXmlStringES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateeqERKNS_10QXmlStringES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -185,10 +184,9 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const QXmlString &lhs, const QXmlString &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateneERKNS_10QXmlStringES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateneERKNS_10QXmlStringES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -219,9 +217,8 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QtPrivate::QXmlString::QXmlString(const QString &s)
-    self._noteCreation(QXmlString, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10QXmlStringC1ERK7QString', s,
-    ))
+    self._noteCreation(QXmlString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate10QXmlStringC1ERK7QString', s))
 
   @overload()
   def __init__(self) -> None:
@@ -233,9 +230,8 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qxmlstring.html#QXmlString
     """
     #  QtPrivate::QXmlString::QXmlString()
-    self._noteCreation(QXmlString, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10QXmlStringC1Ev',
-    ))
+    self._noteCreation(QXmlString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate10QXmlStringC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXmlString) -> None:
@@ -254,9 +250,9 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtPrivate::QXmlString::QXmlString(const QtPrivate::QXmlString &other)
-    self._noteCreation(QXmlString, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate10QXmlStringC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate10QXmlStringC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

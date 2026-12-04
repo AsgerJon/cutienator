@@ -126,9 +126,9 @@ class QGrpcInitialMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpcinitialmetadatainterceptor.html
     """
     #  QGrpcInitialMetadataInterceptor::QGrpcInitialMetadataInterceptor()
-    self._noteCreation(QGrpcInitialMetadataInterceptor, lambda: Rituals.call(
-        'ritual_ZN31QGrpcInitialMetadataInterceptorC1Ev',
-    ))
+    self._noteCreation(
+        QGrpcInitialMetadataInterceptor, lambda: Rituals.callFrom(
+            'QtGrpc', 'ritual_ZN31QGrpcInitialMetadataInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

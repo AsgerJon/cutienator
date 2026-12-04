@@ -301,9 +301,8 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     https://doc.qt.io/qt-6/qstubreplicaimplementation.html
     """
     #  QStubReplicaImplementation::QStubReplicaImplementation()
-    self._noteCreation(QStubReplicaImplementation, lambda: Rituals.call(
-        'ritual_ZN26QStubReplicaImplementationC1Ev',
-    ))
+    self._noteCreation(QStubReplicaImplementation, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN26QStubReplicaImplementationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStubReplicaImplementation) -> None:
@@ -324,9 +323,9 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     """
     #  QStubReplicaImplementation::QStubReplicaImplementation(const
     #      QStubReplicaImplementation &other)
-    self._noteCreation(QStubReplicaImplementation, lambda: Rituals.call(
-        'ritual_ZN26QStubReplicaImplementationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStubReplicaImplementation, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN26QStubReplicaImplementationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

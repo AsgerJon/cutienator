@@ -123,10 +123,9 @@ class QHBarModelMapper(QBarModelMapper):
       The text Qt gave back.
     """
     #  QString QHBarModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QHBarModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QHBarModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,10 +412,9 @@ class QHBarModelMapper(QBarModelMapper):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHBarModelMapper::QHBarModelMapper(QObject *parent)
-    self._noteCreation(QHBarModelMapper, lambda: Rituals.call(
-        'ritual_ZN16QHBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHBarModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QHBarModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

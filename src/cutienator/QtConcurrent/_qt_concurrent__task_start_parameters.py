@@ -195,9 +195,8 @@ class TaskStartParameters(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtconcurrent-taskstartparameters.html
     """
     #  QtConcurrent::TaskStartParameters::TaskStartParameters()
-    self._noteCreation(TaskStartParameters, lambda: Rituals.call(
-        'ritual_ZN12QtConcurrent19TaskStartParametersC1Ev',
-    ))
+    self._noteCreation(TaskStartParameters, lambda: Rituals.callFrom(
+        'QtConcurrent', 'ritual_ZN12QtConcurrent19TaskStartParametersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TaskStartParameters) -> None:
@@ -219,10 +218,10 @@ class TaskStartParameters(CuteMixin, metaclass=MetaCute):
     """
     #  QtConcurrent::TaskStartParameters::TaskStartParameters(const
     #      QtConcurrent::TaskStartParameters &other)
-    self._noteCreation(TaskStartParameters, lambda: Rituals.call(
+    self._noteCreation(TaskStartParameters, lambda: Rituals.callFrom(
+        'QtConcurrent',
         'ritual_ZN12QtConcurrent19TaskStartParametersC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

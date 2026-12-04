@@ -358,9 +358,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       """
       #  QQuickGraphsSurface::ChangeItem::ChangeItem()
       self._noteCreation(
-          QQuickGraphsSurface.ChangeItem, lambda: Rituals.call(
-              'ritual_ZN19QQuickGraphsSurface10ChangeItemC1Ev',
-          ))
+          QQuickGraphsSurface.ChangeItem, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface10ChangeItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.ChangeItem) -> None:
@@ -383,10 +382,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::ChangeItem::ChangeItem(const
       #      QQuickGraphsSurface::ChangeItem &other)
       self._noteCreation(
-          QQuickGraphsSurface.ChangeItem, lambda: Rituals.call(
+          QQuickGraphsSurface.ChangeItem, lambda: Rituals.callFrom(
+              'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface10ChangeItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,9 +591,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       https://doc.qt.io/qt-6/qquickgraphssurface-changerow.html#ChangeRow
       """
       #  QQuickGraphsSurface::ChangeRow::ChangeRow()
-      self._noteCreation(QQuickGraphsSurface.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev',
-      ))
+      self._noteCreation(
+          QQuickGraphsSurface.ChangeRow, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.ChangeRow) -> None:
@@ -616,10 +615,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       """
       #  QQuickGraphsSurface::ChangeRow::ChangeRow(const
       #      QQuickGraphsSurface::ChangeRow &other)
-      self._noteCreation(QQuickGraphsSurface.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN19QQuickGraphsSurface9ChangeRowC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickGraphsSurface.ChangeRow, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface9ChangeRowC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1459,9 +1458,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       """
       #  QQuickGraphsSurface::SurfaceModel::SurfaceModel()
       self._noteCreation(
-          QQuickGraphsSurface.SurfaceModel, lambda: Rituals.call(
-              'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1Ev',
-          ))
+          QQuickGraphsSurface.SurfaceModel, lambda: Rituals.callFrom(
+              'QtGraphs',
+              'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.SurfaceModel) -> None:
@@ -1484,10 +1483,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::SurfaceModel::SurfaceModel(const
       #      QQuickGraphsSurface::SurfaceModel &other)
       self._noteCreation(
-          QQuickGraphsSurface.SurfaceModel, lambda: Rituals.call(
+          QQuickGraphsSurface.SurfaceModel, lambda: Rituals.callFrom(
+              'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1742,9 +1741,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       """
       #  QQuickGraphsSurface::SurfaceVertex::SurfaceVertex()
       self._noteCreation(
-          QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.call(
-              'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1Ev',
-          ))
+          QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.callFrom(
+              'QtGraphs',
+              'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.SurfaceVertex) -> None:
@@ -1767,10 +1766,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::SurfaceVertex::SurfaceVertex(const
       #      QQuickGraphsSurface::SurfaceVertex &other)
       self._noteCreation(
-          QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.call(
+          QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.callFrom(
+              'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1847,10 +1846,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       The text Qt gave back.
     """
     #  QString QQuickGraphsSurface::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickGraphsSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN19QQuickGraphsSurface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QSurface3DSeries)
@@ -1884,11 +1882,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  void QQuickGraphsSurface::appendSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries
     #      *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface16appendSeriesFuncEP16QQmlListProper'
-        'tyI16QSurface3DSeriesEPS1_',
-        list, CuteMixin._addressOf(series),
-    )
+        'tyI16QSurface3DSeriesEPS1_', list, CuteMixin._addressOf(series))
 
   @staticmethod
   @overload(int)
@@ -1912,11 +1909,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     """
     #  qsizetype QQuickGraphsSurface::countSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface15countSeriesFuncEP16QQmlListPropert'
-        'yI16QSurface3DSeriesE',
-        list,
-    )
+        'yI16QSurface3DSeriesE', list)
 
   @staticmethod
   @overload(int, int)
@@ -1953,11 +1949,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     """
     #  QSurface3DSeries *QQuickGraphsSurface::atSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface12atSeriesFuncEP16QQmlListPropertyI1'
-        '6QSurface3DSeriesEx',
-        list, index,
-    )
+        '6QSurface3DSeriesEx', list, index)
     from . import QSurface3DSeries
     return QSurface3DSeries._cuteAt(address)
 
@@ -1983,11 +1978,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     """
     #  void QQuickGraphsSurface::clearSeriesFunc(
     #      QQmlListProperty<QSurface3DSeries> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface15clearSeriesFuncEP16QQmlListPropert'
-        'yI16QSurface3DSeriesE',
-        list,
-    )
+        'yI16QSurface3DSeriesE', list)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -2004,9 +1998,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QQuickGraphsSurface::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN19QQuickGraphsSurface24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtGraphs',
+        'ritual_ZN19QQuickGraphsSurface24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -3187,10 +3181,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsSurface::QQuickGraphsSurface(QQuickItem *parent)
-    self._noteCreation(QQuickGraphsSurface, lambda: Rituals.call(
-        'ritual_ZN19QQuickGraphsSurfaceC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsSurface, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN19QQuickGraphsSurfaceC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

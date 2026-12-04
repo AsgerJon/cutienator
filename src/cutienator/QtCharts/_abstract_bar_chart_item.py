@@ -154,10 +154,9 @@ class AbstractBarChartItem(ChartItem):
       The text Qt gave back.
     """
     #  QString AbstractBarChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20AbstractBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20AbstractBarChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -785,11 +784,11 @@ class AbstractBarChartItem(ChartItem):
     """
     #  AbstractBarChartItem::AbstractBarChartItem(QAbstractBarSeries *series,
     #      QGraphicsItem *item)
-    self._noteCreation(AbstractBarChartItem, lambda: Rituals.call(
+    self._noteCreation(AbstractBarChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN20AbstractBarChartItemC1EP18QAbstractBarSeriesP13QGraphic'
-        'sItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        'sItem', self._addressOf(series),
+        self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -151,10 +151,9 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     """
     #  QString QGeoTiledMappingManagerEngine::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QGeoTiledMappingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN29QGeoTiledMappingManagerEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,10 +531,11 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     """
     #  QGeoTiledMappingManagerEngine::QGeoTiledMappingManagerEngine(QObject
     #      *parent)
-    self._noteCreation(QGeoTiledMappingManagerEngine, lambda: Rituals.call(
-        'ritual_ZN29QGeoTiledMappingManagerEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QGeoTiledMappingManagerEngine, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN29QGeoTiledMappingManagerEngineC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

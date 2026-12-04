@@ -129,10 +129,9 @@ class QScrollArea(QAbstractScrollArea):
       The text Qt gave back.
     """
     #  QString QScrollArea::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QScrollArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QScrollArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +358,9 @@ class QScrollArea(QAbstractScrollArea):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScrollArea::QScrollArea(QWidget *parent)
-    self._noteCreation(QScrollArea, lambda: Rituals.call(
-        'ritual_ZN11QScrollAreaC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QScrollArea, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QScrollAreaC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QScrollAreaPrivate)
   @overload(QScrollAreaPrivate, QWidget)
@@ -390,10 +389,10 @@ class QScrollArea(QAbstractScrollArea):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScrollArea::QScrollArea(QScrollAreaPrivate &dd, QWidget *parent)
-    self._noteCreation(QScrollArea, lambda: Rituals.call(
+    self._noteCreation(QScrollArea, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QScrollAreaC1ER18QScrollAreaPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

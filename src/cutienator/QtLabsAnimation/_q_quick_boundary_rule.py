@@ -149,10 +149,9 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickBoundaryRule::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickBoundaryRule2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsAnimation', 'ritual_ZN18QQuickBoundaryRule2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -580,10 +579,9 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickBoundaryRule::QQuickBoundaryRule(QObject *parent)
-    self._noteCreation(QQuickBoundaryRule, lambda: Rituals.call(
-        'ritual_ZN18QQuickBoundaryRuleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickBoundaryRule, lambda: Rituals.callFrom(
+        'QtLabsAnimation', 'ritual_ZN18QQuickBoundaryRuleC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

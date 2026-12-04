@@ -146,10 +146,9 @@ class QUnifiedTimer(QObject):
       The text Qt gave back.
     """
     #  QString QUnifiedTimer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QUnifiedTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnifiedTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -167,7 +166,8 @@ class QUnifiedTimer(QObject):
       no object.
     """
     #  QUnifiedTimer *QUnifiedTimer::instance()
-    address = Rituals.call('ritual_ZN13QUnifiedTimer8instanceEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnifiedTimer8instanceEv')
     return QUnifiedTimer._cuteAt(address)
 
   @staticmethod
@@ -192,7 +192,8 @@ class QUnifiedTimer(QObject):
       no object.
     """
     #  QUnifiedTimer *QUnifiedTimer::instance(bool create)
-    address = Rituals.call('ritual_ZN13QUnifiedTimer8instanceEb', create)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnifiedTimer8instanceEb', create)
     return QUnifiedTimer._cuteAt(address)
 
   @staticmethod
@@ -215,11 +216,10 @@ class QUnifiedTimer(QObject):
     """
     #  void QUnifiedTimer::startAnimationTimer(QAbstractAnimationTimer
     #      *timer)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QUnifiedTimer19startAnimationTimerEP23QAbstractAnimatio'
-        'nTimer',
-        CuteMixin._addressOf(timer),
-    )
+        'nTimer', CuteMixin._addressOf(timer))
 
   @staticmethod
   @overload(QAbstractAnimationTimer)
@@ -240,11 +240,10 @@ class QUnifiedTimer(QObject):
       object.
     """
     #  void QUnifiedTimer::stopAnimationTimer(QAbstractAnimationTimer *timer)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QUnifiedTimer18stopAnimationTimerEP23QAbstractAnimation'
-        'Timer',
-        CuteMixin._addressOf(timer),
-    )
+        'Timer', CuteMixin._addressOf(timer))
 
   @staticmethod
   @overload(QAbstractAnimationTimer, int)
@@ -273,11 +272,10 @@ class QUnifiedTimer(QObject):
     """
     #  void QUnifiedTimer::pauseAnimationTimer(QAbstractAnimationTimer
     #      *timer, int duration)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QUnifiedTimer19pauseAnimationTimerEP23QAbstractAnimatio'
-        'nTimeri',
-        CuteMixin._addressOf(timer), duration,
-    )
+        'nTimeri', CuteMixin._addressOf(timer), duration)
 
   @staticmethod
   @overload(QAbstractAnimationTimer)
@@ -299,11 +297,10 @@ class QUnifiedTimer(QObject):
     """
     #  void QUnifiedTimer::resumeAnimationTimer(QAbstractAnimationTimer
     #      *timer)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QUnifiedTimer20resumeAnimationTimerEP23QAbstractAnimati'
-        'onTimer',
-        CuteMixin._addressOf(timer),
-    )
+        'onTimer', CuteMixin._addressOf(timer))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,9 +896,8 @@ class QUnifiedTimer(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qunifiedtimer.html#QUnifiedTimer
     """
     #  QUnifiedTimer::QUnifiedTimer()
-    self._noteCreation(QUnifiedTimer, lambda: Rituals.call(
-        'ritual_ZN13QUnifiedTimerC1Ev',
-    ))
+    self._noteCreation(QUnifiedTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnifiedTimerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

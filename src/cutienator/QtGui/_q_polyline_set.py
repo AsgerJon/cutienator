@@ -185,9 +185,8 @@ class QPolylineSet(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpolylineset.html#QPolylineSet
     """
     #  QPolylineSet::QPolylineSet()
-    self._noteCreation(QPolylineSet, lambda: Rituals.call(
-        'ritual_ZN12QPolylineSetC1Ev',
-    ))
+    self._noteCreation(QPolylineSet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPolylineSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPolylineSet) -> None:
@@ -205,9 +204,8 @@ class QPolylineSet(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPolylineSet::QPolylineSet(const QPolylineSet &other)
-    self._noteCreation(QPolylineSet, lambda: Rituals.call(
-        'ritual_ZN12QPolylineSetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPolylineSet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPolylineSetC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

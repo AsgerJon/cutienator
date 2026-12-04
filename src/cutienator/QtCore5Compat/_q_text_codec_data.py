@@ -174,9 +174,8 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextcodecdata.html#QTextCodecData
     """
     #  QTextCodecData::QTextCodecData()
-    self._noteCreation(QTextCodecData, lambda: Rituals.call(
-        'ritual_ZN14QTextCodecDataC1Ev',
-    ))
+    self._noteCreation(QTextCodecData, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN14QTextCodecDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextCodecData) -> None:
@@ -194,9 +193,9 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextCodecData::QTextCodecData(const QTextCodecData &other)
-    self._noteCreation(QTextCodecData, lambda: Rituals.call(
-        'ritual_ZN14QTextCodecDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextCodecData, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN14QTextCodecDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -478,9 +478,8 @@ class QSvgGenerator(QPaintDevice):
     Qt's own words: https://doc.qt.io/qt-6/qsvggenerator.html#QSvgGenerator
     """
     #  QSvgGenerator::QSvgGenerator()
-    self._noteCreation(QSvgGenerator, lambda: Rituals.call(
-        'ritual_ZN13QSvgGeneratorC1Ev',
-    ))
+    self._noteCreation(QSvgGenerator, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgGeneratorC1Ev'))
 
   @overload(SvgVersion)
   def __init__(self, version: SvgVersion) -> None:
@@ -497,9 +496,9 @@ class QSvgGenerator(QPaintDevice):
       Passed on as its number.
     """
     #  QSvgGenerator::QSvgGenerator(SvgVersion version)
-    self._noteCreation(QSvgGenerator, lambda: Rituals.call(
-        'ritual_ZN13QSvgGeneratorC1ENS_10SvgVersionE', version.value,
-    ))
+    self._noteCreation(QSvgGenerator, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgGeneratorC1ENS_10SvgVersionE',
+        version.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

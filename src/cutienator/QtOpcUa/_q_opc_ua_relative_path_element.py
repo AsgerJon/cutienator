@@ -322,10 +322,9 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaRelativePathElement &lhs, const
     #      QOpcUaRelativePathElement &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK25QOpcUaRelativePathElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK25QOpcUaRelativePathElementS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -354,10 +353,9 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaRelativePathElement &lhs, const
     #      QOpcUaRelativePathElement &rhs)
-    return Rituals.call(
-        'ritual_ZneRK25QOpcUaRelativePathElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK25QOpcUaRelativePathElementS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -383,9 +381,8 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuarelativepathelement.html
     """
     #  QOpcUaRelativePathElement::QOpcUaRelativePathElement()
-    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaRelativePathElementC1Ev',
-    ))
+    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaRelativePathElementC1Ev'))
 
   @overload(QOpcUaQualifiedName, str)
   def __init__(self, target: QOpcUaQualifiedName, refType: str) -> None:
@@ -410,11 +407,10 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
     #      QOpcUaQualifiedName &target, const QString &refType)
-    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.call(
+    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN25QOpcUaRelativePathElementC1ERK19QOpcUaQualifiedNameRK7Q'
-        'String',
-        self._valueOf(target), refType,
-    ))
+        'String', self._valueOf(target), refType))
 
   @overload(QOpcUaQualifiedName, QOpcUa.ReferenceTypeId)
   def __init__(
@@ -443,11 +439,10 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
     #      QOpcUaQualifiedName &target, QOpcUa::ReferenceTypeId refType)
-    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.call(
+    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN25QOpcUaRelativePathElementC1ERK19QOpcUaQualifiedNameN6QO'
-        'pcUa15ReferenceTypeIdE',
-        self._valueOf(target), refType.value,
-    ))
+        'pcUa15ReferenceTypeIdE', self._valueOf(target), refType.value))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaRelativePathElement) -> None:
@@ -468,9 +463,9 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
     #      QOpcUaRelativePathElement &a0)
-    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaRelativePathElementC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN25QOpcUaRelativePathElementC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

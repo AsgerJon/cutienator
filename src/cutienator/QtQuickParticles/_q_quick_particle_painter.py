@@ -156,10 +156,9 @@ class QQuickParticlePainter(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickParticlePainter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickParticlePainter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN21QQuickParticlePainter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,10 +612,10 @@ class QQuickParticlePainter(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickParticlePainter::QQuickParticlePainter(QQuickItem *parent)
-    self._noteCreation(QQuickParticlePainter, lambda: Rituals.call(
+    self._noteCreation(QQuickParticlePainter, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN21QQuickParticlePainterC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

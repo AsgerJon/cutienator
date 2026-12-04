@@ -120,11 +120,10 @@ class QQStyleKitVariation(QQStyleKitControls):
     """
     #  void QQStyleKitVariation::resetVariationsForStyle(QQStyleKitStyle
     #      *style)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN19QQStyleKitVariation23resetVariationsForStyleEP15QQStyle'
-        'KitStyle',
-        CuteMixin._addressOf(style),
-    )
+        'KitStyle', CuteMixin._addressOf(style))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

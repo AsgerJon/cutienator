@@ -141,10 +141,9 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     """
     #  QString Qt3DCore::QSkeletonLoader::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore15QSkeletonLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QSkeletonLoader2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,10 +372,9 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(Qt3DCore::QNode *parent)
-    self._noteCreation(QSkeletonLoader, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore15QSkeletonLoaderC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QSkeletonLoaderC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   @overload(QUrl)
   @overload(QUrl, Qt3DCore.QNode)
@@ -406,10 +404,10 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     """
     #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(const QUrl &source,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSkeletonLoader, lambda: Rituals.call(
+    self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERK4QUrlPNS_5QNodeE',
-        self._valueOf(source), self._addressOf(parent),
-    ))
+        self._valueOf(source), self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'])
   @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], Qt3DCore.QNode)
@@ -440,11 +438,10 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     """
     #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSkeletonLoader, lambda: Rituals.call(
+    self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivate'
-        'EPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'EPNS_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

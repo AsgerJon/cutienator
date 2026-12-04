@@ -103,11 +103,10 @@ class QUntypedBindablePrivate(CuteMixin, metaclass=MetaCute):
     #  const QtPrivate::QBindableInterface
     #      *QUntypedBindablePrivate::getInterface(const QUntypedBindable
     #      &bindable)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QUntypedBindablePrivate12getInterfaceERK16QUntypedBinda'
-        'ble',
-        CuteMixin._valueOf(bindable),
-    )
+        'ble', CuteMixin._valueOf(bindable))
     return QtPrivate.QBindableInterface._cuteAt(address)
 
   @staticmethod
@@ -139,11 +138,10 @@ class QUntypedBindablePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedPropertyData *QUntypedBindablePrivate::getPropertyData(const
     #      QUntypedBindable &bindable)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QUntypedBindablePrivate15getPropertyDataERK16QUntypedBi'
-        'ndable',
-        CuteMixin._valueOf(bindable),
-    )
+        'ndable', CuteMixin._valueOf(bindable))
     from . import QUntypedPropertyData
     return QUntypedPropertyData._cuteAt(address)
 
@@ -211,9 +209,8 @@ class QUntypedBindablePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/quntypedbindableprivate.html
     """
     #  QUntypedBindablePrivate::QUntypedBindablePrivate()
-    self._noteCreation(QUntypedBindablePrivate, lambda: Rituals.call(
-        'ritual_ZN23QUntypedBindablePrivateC1Ev',
-    ))
+    self._noteCreation(QUntypedBindablePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QUntypedBindablePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUntypedBindablePrivate) -> None:
@@ -234,9 +231,9 @@ class QUntypedBindablePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindablePrivate::QUntypedBindablePrivate(const
     #      QUntypedBindablePrivate &other)
-    self._noteCreation(QUntypedBindablePrivate, lambda: Rituals.call(
-        'ritual_ZN23QUntypedBindablePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUntypedBindablePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QUntypedBindablePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

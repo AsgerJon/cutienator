@@ -149,10 +149,9 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickContextMenu::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickContextMenu2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickContextMenu2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -183,10 +182,10 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
     """
     #  QQuickContextMenu *QQuickContextMenu::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN17QQuickContextMenu21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     return QQuickContextMenu._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,10 +314,9 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickContextMenu::QQuickContextMenu(QObject *parent)
-    self._noteCreation(QQuickContextMenu, lambda: Rituals.call(
-        'ritual_ZN17QQuickContextMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickContextMenu, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickContextMenuC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

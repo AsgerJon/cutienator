@@ -439,9 +439,8 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtexttablecell.html#QTextTableCell
     """
     #  QTextTableCell::QTextTableCell()
-    self._noteCreation(QTextTableCell, lambda: Rituals.call(
-        'ritual_ZN14QTextTableCellC1Ev',
-    ))
+    self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextTableCellC1Ev'))
 
   @overload(THIS)
   def __init__(self, o: QTextTableCell) -> None:
@@ -459,9 +458,8 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextTableCell::QTextTableCell(const QTextTableCell &o)
-    self._noteCreation(QTextTableCell, lambda: Rituals.call(
-        'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o)))
 
   @overload(QTextTable, int)
   @overload(NoneType, int)
@@ -483,9 +481,9 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTextTableCell::QTextTableCell(const QTextTable *t, int f)
-    self._noteCreation(QTextTableCell, lambda: Rituals.call(
-        'ritual_ZN14QTextTableCellC1EPK10QTextTablei', self._addressOf(t), f,
-    ))
+    self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextTableCellC1EPK10QTextTablei',
+        self._addressOf(t), f))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

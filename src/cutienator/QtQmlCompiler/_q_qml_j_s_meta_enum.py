@@ -631,10 +631,9 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QQmlJSMetaEnum &a, const QQmlJSMetaEnum &b)
-    return Rituals.call(
-        'ritual_ZeqRK14QQmlJSMetaEnumS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZeqRK14QQmlJSMetaEnumS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -661,10 +660,9 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QQmlJSMetaEnum &a, const QQmlJSMetaEnum &b)
-    return Rituals.call(
-        'ritual_ZneRK14QQmlJSMetaEnumS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZneRK14QQmlJSMetaEnumS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -688,9 +686,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljsmetaenum.html#QQmlJSMetaEnum
     """
     #  QQmlJSMetaEnum::QQmlJSMetaEnum()
-    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.call(
-        'ritual_ZN14QQmlJSMetaEnumC1Ev',
-    ))
+    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -707,9 +704,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJSMetaEnum::QQmlJSMetaEnum(QString name)
-    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.call(
-        'ritual_ZN14QQmlJSMetaEnumC1E7QString', name,
-    ))
+    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1E7QString', name))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaEnum) -> None:
@@ -727,9 +723,9 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSMetaEnum::QQmlJSMetaEnum(const QQmlJSMetaEnum &other)
-    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.call(
-        'ritual_ZN14QQmlJSMetaEnumC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

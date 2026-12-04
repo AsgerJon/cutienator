@@ -433,9 +433,9 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
     """
     #  QMainWindowLayoutState::QMainWindowLayoutState(const
     #      QMainWindowLayoutState &other)
-    self._noteCreation(QMainWindowLayoutState, lambda: Rituals.call(
-        'ritual_ZN22QMainWindowLayoutStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMainWindowLayoutState, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QMainWindowLayoutStateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

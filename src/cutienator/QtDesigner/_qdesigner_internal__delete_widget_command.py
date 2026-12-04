@@ -575,11 +575,10 @@ class DeleteWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::DeleteWidgetCommand::DeleteWidgetCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(DeleteWidgetCommand, lambda: Rituals.call(
+    self._noteCreation(DeleteWidgetCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19DeleteWidgetCommandC1EP28QDesignerF'
-        'ormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'ormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

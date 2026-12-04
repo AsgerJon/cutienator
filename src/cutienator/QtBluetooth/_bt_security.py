@@ -168,9 +168,8 @@ class bt_security(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/bt_security.html#bt_security
     """
     #  bt_security::bt_security()
-    self._noteCreation(bt_security, lambda: Rituals.call(
-        'ritual_ZN11bt_securityC1Ev',
-    ))
+    self._noteCreation(bt_security, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11bt_securityC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: bt_security) -> None:
@@ -188,9 +187,9 @@ class bt_security(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bt_security::bt_security(const bt_security &other)
-    self._noteCreation(bt_security, lambda: Rituals.call(
-        'ritual_ZN11bt_securityC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(bt_security, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN11bt_securityC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

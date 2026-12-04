@@ -345,12 +345,12 @@ class QQmlSortFilterProxyModelGreaterThan(CuteMixin, metaclass=MetaCute):
     #      &parent, const QAbstractItemModel *source, const
     #      QSortFilterProxyModelHelper *helper)
     self._noteCreation(
-        QQmlSortFilterProxyModelGreaterThan, lambda: Rituals.call(
+        QQmlSortFilterProxyModelGreaterThan, lambda: Rituals.callFrom(
+            'QtQmlModels',
             'ritual_ZN35QQmlSortFilterProxyModelGreaterThanC1EiRK11QModelIn'
             'dexPK18QAbstractItemModelPK27QSortFilterProxyModelHelper',
             column, self._valueOf(parent), self._addressOf(source),
-            self._addressOf(helper, 'QSortFilterProxyModelHelper'),
-        ))
+            self._addressOf(helper, 'QSortFilterProxyModelHelper')))
 
   @overload(THIS)
   def __init__(self, other: QQmlSortFilterProxyModelGreaterThan) -> None:
@@ -374,10 +374,10 @@ class QQmlSortFilterProxyModelGreaterThan(CuteMixin, metaclass=MetaCute):
     #      QQmlSortFilterProxyModelGreaterThan(const
     #      QQmlSortFilterProxyModelGreaterThan &other)
     self._noteCreation(
-        QQmlSortFilterProxyModelGreaterThan, lambda: Rituals.call(
+        QQmlSortFilterProxyModelGreaterThan, lambda: Rituals.callFrom(
+            'QtQmlModels',
             'ritual_ZN35QQmlSortFilterProxyModelGreaterThanC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

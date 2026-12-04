@@ -281,9 +281,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qndeffilter-record.html#Record
       """
       #  QNdefFilter::Record::Record()
-      self._noteCreation(QNdefFilter.Record, lambda: Rituals.call(
-          'ritual_ZN11QNdefFilter6RecordC1Ev',
-      ))
+      self._noteCreation(QNdefFilter.Record, lambda: Rituals.callFrom(
+          'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QNdefFilter.Record) -> None:
@@ -301,9 +300,9 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QNdefFilter::Record::Record(const QNdefFilter::Record &other)
-      self._noteCreation(QNdefFilter.Record, lambda: Rituals.call(
-          'ritual_ZN11QNdefFilter6RecordC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QNdefFilter.Record, lambda: Rituals.callFrom(
+          'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,9 +466,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qndeffilter.html#QNdefFilter
     """
     #  QNdefFilter::QNdefFilter()
-    self._noteCreation(QNdefFilter, lambda: Rituals.call(
-        'ritual_ZN11QNdefFilterC1Ev',
-    ))
+    self._noteCreation(QNdefFilter, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN11QNdefFilterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNdefFilter) -> None:
@@ -487,9 +485,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNdefFilter::QNdefFilter(const QNdefFilter &other)
-    self._noteCreation(QNdefFilter, lambda: Rituals.call(
-        'ritual_ZN11QNdefFilterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNdefFilter, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN11QNdefFilterC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

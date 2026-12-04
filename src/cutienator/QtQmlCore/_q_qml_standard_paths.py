@@ -135,10 +135,9 @@ class QQmlStandardPaths(QObject):
       The text Qt gave back.
     """
     #  QString QQmlStandardPaths::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQmlStandardPaths2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlCore', 'ritual_ZN17QQmlStandardPaths2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -157,9 +156,8 @@ class QQmlStandardPaths(QObject):
       no object.
     """
     #  const QMetaObject *QQmlStandardPaths::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN17QQmlStandardPaths20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQmlCore', 'ritual_ZN17QQmlStandardPaths20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -482,10 +480,9 @@ class QQmlStandardPaths(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlStandardPaths::QQmlStandardPaths(QObject *parent)
-    self._noteCreation(QQmlStandardPaths, lambda: Rituals.call(
-        'ritual_ZN17QQmlStandardPathsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlStandardPaths, lambda: Rituals.callFrom(
+        'QtQmlCore', 'ritual_ZN17QQmlStandardPathsC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

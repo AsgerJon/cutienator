@@ -155,10 +155,9 @@ class QWebEngineUrlRequestJob(QObject):
     """
     #  QString QWebEngineUrlRequestJob::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QWebEngineUrlRequestJob2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN23QWebEngineUrlRequestJob2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,11 +340,10 @@ class QWebEngineUrlRequestJob(QObject):
     """
     #  QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(
     #      QtWebEngineCore::URLRequestCustomJobDelegate *a0)
-    self._noteCreation(QWebEngineUrlRequestJob, lambda: Rituals.call(
+    self._noteCreation(QWebEngineUrlRequestJob, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN23QWebEngineUrlRequestJobC1EPN15QtWebEngineCore27URLReque'
-        'stCustomJobDelegateE',
-        p,
-    ))
+        'stCustomJobDelegateE', p))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

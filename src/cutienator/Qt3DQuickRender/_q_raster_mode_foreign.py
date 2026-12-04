@@ -131,9 +131,8 @@ class QRasterModeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrastermodeforeign.html#QRasterModeForeign
     """
     #  QRasterModeForeign::QRasterModeForeign()
-    self._noteCreation(QRasterModeForeign, lambda: Rituals.call(
-        'ritual_ZN18QRasterModeForeignC1Ev',
-    ))
+    self._noteCreation(QRasterModeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QRasterModeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRasterModeForeign) -> None:
@@ -154,9 +153,9 @@ class QRasterModeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRasterModeForeign::QRasterModeForeign(const QRasterModeForeign
     #      &other)
-    self._noteCreation(QRasterModeForeign, lambda: Rituals.call(
-        'ritual_ZN18QRasterModeForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRasterModeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QRasterModeForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

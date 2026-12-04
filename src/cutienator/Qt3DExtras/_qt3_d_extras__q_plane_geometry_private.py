@@ -520,9 +520,8 @@ class QPlaneGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qplanegeometryprivate.html
     """
     #  Qt3DExtras::QPlaneGeometryPrivate::QPlaneGeometryPrivate()
-    self._noteCreation(QPlaneGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras21QPlaneGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QPlaneGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras21QPlaneGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

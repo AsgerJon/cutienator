@@ -124,9 +124,8 @@ class no_init_t(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/q23-detail-no_init_t.html#no_init_t
     """
     #  q23::detail::no_init_t::no_init_t()
-    self._noteCreation(no_init_t, lambda: Rituals.call(
-        'ritual_ZN3q236detail9no_init_tC1Ev',
-    ))
+    self._noteCreation(no_init_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q236detail9no_init_tC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: no_init_t) -> None:
@@ -145,9 +144,9 @@ class no_init_t(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  q23::detail::no_init_t::no_init_t(const q23::detail::no_init_t &other)
-    self._noteCreation(no_init_t, lambda: Rituals.call(
-        'ritual_ZN3q236detail9no_init_tC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(no_init_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q236detail9no_init_tC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

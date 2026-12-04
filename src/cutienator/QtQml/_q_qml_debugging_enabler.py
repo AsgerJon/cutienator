@@ -101,9 +101,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QQmlDebuggingEnabler::enableDebugging(bool printWarning)
-    Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnabler15enableDebuggingEb', printWarning,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler15enableDebuggingEb',
+        printWarning)
 
   @staticmethod
   def debuggerServices() -> QStringList:
@@ -120,9 +120,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQmlDebuggingEnabler::debuggerServices()
-    address = Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnabler16debuggerServicesEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16debuggerServicesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -140,9 +139,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQmlDebuggingEnabler::inspectorServices()
-    address = Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnabler17inspectorServicesEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler17inspectorServicesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -160,9 +158,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQmlDebuggingEnabler::profilerServices()
-    address = Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnabler16profilerServicesEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16profilerServicesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -180,9 +177,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQmlDebuggingEnabler::nativeDebuggerServices()
-    address = Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnabler22nativeDebuggerServicesEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler22nativeDebuggerServicesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -204,10 +200,10 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QQmlDebuggingEnabler::setServices(const QStringList &services)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler11setServicesERK5QListI7QStringE',
-        CuteMixin._valueOf(services),
-    )
+        CuteMixin._valueOf(services))
 
   @staticmethod
   @overload(int)
@@ -241,11 +237,10 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlDebuggingEnabler::startTcpDebugServer(int port, StartMode
     #      mode, const QString &hostName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler19startTcpDebugServerEiNS_9StartMod'
-        'eERK7QString',
-        port, mode.value, hostName,
-    )
+        'eERK7QString', port, mode.value, hostName)
 
   @staticmethod
   @overload(str)
@@ -273,11 +268,10 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlDebuggingEnabler::connectToLocalDebugger(const QString
     #      &socketFileName, StartMode mode)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler22connectToLocalDebuggerERK7QString'
-        'NS_9StartModeE',
-        socketFileName, mode.value,
-    )
+        'NS_9StartModeE', socketFileName, mode.value)
 
   @staticmethod
   @overload(str)
@@ -310,11 +304,10 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     if configuration is None:
       from ..QtCore import QVariant
       configuration = QHash[str, QVariant]()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler19startDebugConnectorERK7QStringRK5'
-        'QHashIS0_8QVariantE',
-        pluginName, CuteMixin._valueOf(configuration),
-    )
+        'QHashIS0_8QVariantE', pluginName, CuteMixin._valueOf(configuration))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,9 +380,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  QQmlDebuggingEnabler::QQmlDebuggingEnabler(bool printWarning)
-    self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnablerC1Eb', printWarning,
-    ))
+    self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1Eb', printWarning))
 
   @overload(THIS)
   def __init__(self, other: QQmlDebuggingEnabler) -> None:
@@ -410,9 +402,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
     #      &other)
-    self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebuggingEnablerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

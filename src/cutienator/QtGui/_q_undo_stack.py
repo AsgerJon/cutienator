@@ -125,10 +125,9 @@ class QUndoStack(QObject):
       The text Qt gave back.
     """
     #  QString QUndoStack::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QUndoStack2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QUndoStack2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,10 +503,9 @@ class QUndoStack(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUndoStack::QUndoStack(QObject *parent)
-    self._noteCreation(QUndoStack, lambda: Rituals.call(
-        'ritual_ZN10QUndoStackC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QUndoStack, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QUndoStackC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -265,9 +265,10 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectsourcelocationinfo.html
     """
     #  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo()
-    self._noteCreation(QRemoteObjectSourceLocationInfo, lambda: Rituals.call(
-        'ritual_ZN31QRemoteObjectSourceLocationInfoC1Ev',
-    ))
+    self._noteCreation(
+        QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
+            'QtRemoteObjects',
+            'ritual_ZN31QRemoteObjectSourceLocationInfoC1Ev'))
 
   @overload(str, QUrl)
   def __init__(self, typeName_: str, hostUrl_: QUrl) -> None:
@@ -291,10 +292,11 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
     #      QString &typeName_, const QUrl &hostUrl_)
-    self._noteCreation(QRemoteObjectSourceLocationInfo, lambda: Rituals.call(
-        'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERK7QStringRK4QUrl',
-        typeName_, self._valueOf(hostUrl_),
-    ))
+    self._noteCreation(
+        QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
+            'QtRemoteObjects',
+            'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERK7QStringRK4QUrl',
+            typeName_, self._valueOf(hostUrl_)))
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectSourceLocationInfo) -> None:
@@ -316,10 +318,11 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
     #      QRemoteObjectSourceLocationInfo &other)
-    self._noteCreation(QRemoteObjectSourceLocationInfo, lambda: Rituals.call(
-        'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
+            'QtRemoteObjects',
+            'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

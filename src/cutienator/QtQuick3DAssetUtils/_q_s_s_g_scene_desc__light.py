@@ -132,10 +132,10 @@ class Light(QSSGSceneDesc.Node):
       Passed on as its number.
     """
     #  QSSGSceneDesc::Light::Light(RuntimeType rt)
-    self._noteCreation(Light, lambda: Rituals.call(
+    self._noteCreation(Light, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc5LightC1EN21QSSGRenderGraphObject4TypeE',
-        rt.value,
-    ))
+        rt.value))
 
   @overload(THIS)
   def __init__(self, other: Light) -> None:
@@ -153,9 +153,9 @@ class Light(QSSGSceneDesc.Node):
       stays Python's own.
     """
     #  QSSGSceneDesc::Light::Light(const QSSGSceneDesc::Light &other)
-    self._noteCreation(Light, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5LightC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Light, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5LightC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

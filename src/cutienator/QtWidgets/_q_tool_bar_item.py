@@ -198,9 +198,9 @@ class QToolBarItem(QWidgetItem):
       object.
     """
     #  QToolBarItem::QToolBarItem(QWidget *widget)
-    self._noteCreation(QToolBarItem, lambda: Rituals.call(
-        'ritual_ZN12QToolBarItemC1EP7QWidget', self._addressOf(widget),
-    ))
+    self._noteCreation(QToolBarItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QToolBarItemC1EP7QWidget',
+        self._addressOf(widget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

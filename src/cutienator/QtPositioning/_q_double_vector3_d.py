@@ -100,10 +100,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  double QDoubleVector3D::dotProduct(const QDoubleVector3D &v1, const
     #      QDoubleVector3D &v2)
-    return Rituals.call(
-        'ritual_ZN15QDoubleVector3D10dotProductERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3D10dotProductERKS_S1_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -137,10 +136,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector3D QDoubleVector3D::crossProduct(const QDoubleVector3D
     #      &v1, const QDoubleVector3D &v2)
-    address = Rituals.call(
-        'ritual_ZN15QDoubleVector3D12crossProductERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3D12crossProductERKS_S1_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
     return QDoubleVector3D._cuteOwning(address)
 
   @staticmethod
@@ -172,10 +170,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector3D QDoubleVector3D::normal(const QDoubleVector3D &v1,
     #      const QDoubleVector3D &v2)
-    address = Rituals.call(
-        'ritual_ZN15QDoubleVector3D6normalERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3D6normalERKS_S1_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
     return QDoubleVector3D._cuteOwning(address)
 
   @staticmethod
@@ -215,11 +212,10 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector3D QDoubleVector3D::normal(const QDoubleVector3D &v1,
     #      const QDoubleVector3D &v2, const QDoubleVector3D &v3)
-    address = Rituals.call(
-        'ritual_ZN15QDoubleVector3D6normalERKS_S1_S1_',
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3D6normalERKS_S1_S1_',
         CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-        CuteMixin._valueOf(v3),
-    )
+        CuteMixin._valueOf(v3))
     return QDoubleVector3D._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -748,10 +744,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QDoubleVector3D &v1, const QDoubleVector3D &v2)
-    return Rituals.call(
-        'ritual_ZeqRK15QDoubleVector3DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZeqRK15QDoubleVector3DS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -778,10 +773,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QDoubleVector3D &v1, const QDoubleVector3D &v2)
-    return Rituals.call(
-        'ritual_ZneRK15QDoubleVector3DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZneRK15QDoubleVector3DS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -816,10 +810,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator+(const QDoubleVector3D &v1, const
     #      QDoubleVector3D &v2)
-    address = Rituals.call(
-        'ritual_ZplRK15QDoubleVector3DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZplRK15QDoubleVector3DS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
     return QDoubleVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -855,10 +848,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator-(const QDoubleVector3D &v1, const
     #      QDoubleVector3D &v2)
-    address = Rituals.call(
-        'ritual_ZmiRK15QDoubleVector3DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZmiRK15QDoubleVector3DS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
     return QDoubleVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -893,9 +885,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator*(double factor, const QDoubleVector3D
     #      &vector)
-    address = Rituals.call(
-        'ritual_ZmldRK15QDoubleVector3D', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZmldRK15QDoubleVector3D', factor,
+        CuteMixin._valueOf(self))
     return QDoubleVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -930,9 +922,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator*(const QDoubleVector3D &vector, double
     #      factor)
-    address = Rituals.call(
-        'ritual_ZmlRK15QDoubleVector3Dd', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZmlRK15QDoubleVector3Dd',
+        CuteMixin._valueOf(self), factor)
     return QDoubleVector3D._cuteOwning(address)
 
   @overload(THIS)
@@ -959,10 +951,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator*(const QDoubleVector3D &v1, const
     #      QDoubleVector3D &v2)
-    address = Rituals.call(
-        'ritual_ZmlRK15QDoubleVector3DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZmlRK15QDoubleVector3DS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
     return QDoubleVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -989,9 +980,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  const QDoubleVector3D operator-(const QDoubleVector3D &vector)
-    address = Rituals.call(
-        'ritual_ZngRK15QDoubleVector3D', CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZngRK15QDoubleVector3D',
+        CuteMixin._valueOf(self))
     return QDoubleVector3D._cuteOwning(address)
 
   @overload(float)
@@ -1017,9 +1008,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  const QDoubleVector3D operator/(const QDoubleVector3D &vector, double
     #      divisor)
-    address = Rituals.call(
-        'ritual_ZdvRK15QDoubleVector3Dd', CuteMixin._valueOf(self), divisor,
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZdvRK15QDoubleVector3Dd',
+        CuteMixin._valueOf(self), divisor)
     return QDoubleVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -1045,9 +1036,8 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdoublevector3d.html#QDoubleVector3D
     """
     #  QDoubleVector3D::QDoubleVector3D()
-    self._noteCreation(QDoubleVector3D, lambda: Rituals.call(
-        'ritual_ZN15QDoubleVector3DC1Ev',
-    ))
+    self._noteCreation(QDoubleVector3D, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3DC1Ev'))
 
   @overload(float, float, float)
   def __init__(self, xpos: float, ypos: float, zpos: float) -> None:
@@ -1072,9 +1062,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector3D::QDoubleVector3D(double xpos, double ypos, double
     #      zpos)
-    self._noteCreation(QDoubleVector3D, lambda: Rituals.call(
-        'ritual_ZN15QDoubleVector3DC1Eddd', xpos, ypos, zpos,
-    ))
+    self._noteCreation(QDoubleVector3D, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3DC1Eddd', xpos, ypos,
+        zpos))
 
   @overload(QDoubleVector2D)
   def __init__(self, vector: QDoubleVector2D) -> None:
@@ -1093,10 +1083,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDoubleVector3D::QDoubleVector3D(const QDoubleVector2D &vector)
-    self._noteCreation(QDoubleVector3D, lambda: Rituals.call(
-        'ritual_ZN15QDoubleVector3DC1ERK15QDoubleVector2D',
-        self._valueOf(vector),
-    ))
+    self._noteCreation(QDoubleVector3D, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3DC1ERK15QDoubleVector2D',
+        self._valueOf(vector)))
 
   @overload(QDoubleVector2D, float)
   def __init__(self, vector: QDoubleVector2D, zpos: float) -> None:
@@ -1119,10 +1108,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector3D::QDoubleVector3D(const QDoubleVector2D &vector, double
     #      zpos)
-    self._noteCreation(QDoubleVector3D, lambda: Rituals.call(
-        'ritual_ZN15QDoubleVector3DC1ERK15QDoubleVector2Dd',
-        self._valueOf(vector), zpos,
-    ))
+    self._noteCreation(QDoubleVector3D, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3DC1ERK15QDoubleVector2Dd',
+        self._valueOf(vector), zpos))
 
   @overload(THIS)
   def __init__(self, other: QDoubleVector3D) -> None:
@@ -1141,9 +1129,9 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDoubleVector3D::QDoubleVector3D(const QDoubleVector3D &other)
-    self._noteCreation(QDoubleVector3D, lambda: Rituals.call(
-        'ritual_ZN15QDoubleVector3DC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDoubleVector3D, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN15QDoubleVector3DC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

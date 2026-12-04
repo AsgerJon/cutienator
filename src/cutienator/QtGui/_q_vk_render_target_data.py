@@ -397,9 +397,8 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvkrendertargetdata.html#QVkRenderTargetData
     """
     #  QVkRenderTargetData::QVkRenderTargetData()
-    self._noteCreation(QVkRenderTargetData, lambda: Rituals.call(
-        'ritual_ZN19QVkRenderTargetDataC1Ev',
-    ))
+    self._noteCreation(QVkRenderTargetData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QVkRenderTargetDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVkRenderTargetData) -> None:
@@ -420,9 +419,9 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
     """
     #  QVkRenderTargetData::QVkRenderTargetData(const QVkRenderTargetData
     #      &other)
-    self._noteCreation(QVkRenderTargetData, lambda: Rituals.call(
-        'ritual_ZN19QVkRenderTargetDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVkRenderTargetData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QVkRenderTargetDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

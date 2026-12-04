@@ -252,10 +252,10 @@ class VoidExpression(QQmlJS.AST.ExpressionNode):
       object.
     """
     #  QQmlJS::AST::VoidExpression::VoidExpression(ExpressionNode *e)
-    self._noteCreation(VoidExpression, lambda: Rituals.call(
+    self._noteCreation(VoidExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14VoidExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e),
-    ))
+        self._addressOf(pool), self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

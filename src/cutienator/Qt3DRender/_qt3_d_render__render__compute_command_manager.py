@@ -97,9 +97,9 @@ class ComputeCommandManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-computecommandmanager.html
     """
     #  Qt3DRender::Render::ComputeCommandManager::ComputeCommandManager()
-    self._noteCreation(ComputeCommandManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render21ComputeCommandManagerC1Ev',
-    ))
+    self._noteCreation(ComputeCommandManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render21ComputeCommandManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

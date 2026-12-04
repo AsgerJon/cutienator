@@ -136,10 +136,9 @@ class QScxmlScxmlService(QScxmlInvokableService):
       The text Qt gave back.
     """
     #  QString QScxmlScxmlService::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QScxmlScxmlService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN18QScxmlScxmlService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,12 +340,11 @@ class QScxmlScxmlService(QScxmlInvokableService):
     #  QScxmlScxmlService::QScxmlScxmlService(QScxmlStateMachine
     #      *stateMachine, QScxmlStateMachine *parentStateMachine,
     #      QScxmlInvokableServiceFactory *parent)
-    self._noteCreation(QScxmlScxmlService, lambda: Rituals.call(
+    self._noteCreation(QScxmlScxmlService, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN18QScxmlScxmlServiceC1EP18QScxmlStateMachineS1_P29QScxmlI'
-        'nvokableServiceFactory',
-        self._addressOf(stateMachine), self._addressOf(parentStateMachine),
-        self._addressOf(parent),
-    ))
+        'nvokableServiceFactory', self._addressOf(stateMachine),
+        self._addressOf(parentStateMachine), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -193,10 +193,10 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerRouterPrivate::QHttpServerRouterPrivate(QAbstractHttpServer
     #      *server)
-    self._noteCreation(QHttpServerRouterPrivate, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRouterPrivate, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN24QHttpServerRouterPrivateC1EP19QAbstractHttpServer',
-        self._addressOf(server),
-    ))
+        self._addressOf(server)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

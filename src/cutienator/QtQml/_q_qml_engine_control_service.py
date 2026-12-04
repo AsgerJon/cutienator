@@ -121,10 +121,9 @@ class QQmlEngineControlService(QQmlDebugService):
     """
     #  QString QQmlEngineControlService::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQmlEngineControlService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlEngineControlService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,10 +222,9 @@ class QQmlEngineControlService(QQmlDebugService):
     """
     #  QQmlEngineControlService::QQmlEngineControlService(float version,
     #      QObject *parent)
-    self._noteCreation(QQmlEngineControlService, lambda: Rituals.call(
-        'ritual_ZN24QQmlEngineControlServiceC1EfP7QObject',
-        version, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlEngineControlService, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlEngineControlServiceC1EfP7QObject', version,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

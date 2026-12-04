@@ -140,9 +140,8 @@ class QSkeletonLoaderForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-quick-qskeletonloaderforeign.html
     """
     #  Qt3DCore::Quick::QSkeletonLoaderForeign::QSkeletonLoaderForeign()
-    self._noteCreation(QSkeletonLoaderForeign, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1Ev',
-    ))
+    self._noteCreation(QSkeletonLoaderForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSkeletonLoaderForeign) -> None:
@@ -164,10 +163,10 @@ class QSkeletonLoaderForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QSkeletonLoaderForeign::QSkeletonLoaderForeign(const
     #      Qt3DCore::Quick::QSkeletonLoaderForeign &other)
-    self._noteCreation(QSkeletonLoaderForeign, lambda: Rituals.call(
+    self._noteCreation(QSkeletonLoaderForeign, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

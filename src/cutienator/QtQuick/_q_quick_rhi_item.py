@@ -153,10 +153,9 @@ class QQuickRhiItem(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickRhiItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickRhiItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickRhiItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,9 +526,9 @@ class QQuickRhiItem(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRhiItem::QQuickRhiItem(QQuickItem *parent)
-    self._noteCreation(QQuickRhiItem, lambda: Rituals.call(
-        'ritual_ZN13QQuickRhiItemC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRhiItem, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QQuickRhiItemC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickRhiItemPrivate)
   @overload(QQuickRhiItemPrivate, QQuickItem)
@@ -559,10 +558,10 @@ class QQuickRhiItem(QQuickItem):
     """
     #  QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
     #      *parent)
-    self._noteCreation(QQuickRhiItem, lambda: Rituals.call(
+    self._noteCreation(QQuickRhiItem, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN13QQuickRhiItemC1ER20QQuickRhiItemPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

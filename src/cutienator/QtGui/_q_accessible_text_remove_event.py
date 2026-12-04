@@ -231,10 +231,10 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
     """
     #  QAccessibleTextRemoveEvent::QAccessibleTextRemoveEvent(QObject *obj,
     #      int position, const QString &text)
-    self._noteCreation(QAccessibleTextRemoveEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleTextRemoveEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QAccessibleTextRemoveEventC1EP7QObjectiRK7QString',
-        self._addressOf(obj, 'QObject'), position, text,
-    ))
+        self._addressOf(obj, 'QObject'), position, text))
 
   @overload(QAccessibleInterface, int, str)
   def __init__(
@@ -267,11 +267,11 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
     """
     #  QAccessibleTextRemoveEvent::QAccessibleTextRemoveEvent(
     #      QAccessibleInterface *iface, int position, const QString &text)
-    self._noteCreation(QAccessibleTextRemoveEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleTextRemoveEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QAccessibleTextRemoveEventC1EP20QAccessibleInterfaceiRK'
-        '7QString',
-        self._addressOf(iface, 'QAccessibleInterface'), position, text,
-    ))
+        '7QString', self._addressOf(iface, 'QAccessibleInterface'), position,
+        text))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

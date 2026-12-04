@@ -333,9 +333,11 @@ class QSGInternalTextNode(QSGTextNode):
         """
         #  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode()
         self._noteCreation(
-            QSGInternalTextNode.RecycleBin.UnusedNode, lambda: Rituals.call(
-                'ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1Ev',
-            ))
+            QSGInternalTextNode.RecycleBin.UnusedNode,
+            lambda: Rituals.callFrom(
+                'QtQuick',
+                'ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1E'
+                'v'))
 
       @overload(THIS)
       def __init__(
@@ -362,11 +364,11 @@ class QSGInternalTextNode(QSGTextNode):
         #  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode(const
         #      QSGInternalTextNode::RecycleBin::UnusedNode &other)
         self._noteCreation(
-            QSGInternalTextNode.RecycleBin.UnusedNode, lambda: Rituals.call(
+            QSGInternalTextNode.RecycleBin.UnusedNode,
+            lambda: Rituals.callFrom(
+                'QtQuick',
                 'ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1ER'
-                'KS1_',
-                self._valueOf(other),
-            ))
+                'KS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,9 +542,8 @@ class QSGInternalTextNode(QSGTextNode):
       """
       #  QSGInternalTextNode::RecycleBin::RecycleBin()
       self._noteCreation(
-          QSGInternalTextNode.RecycleBin, lambda: Rituals.call(
-              'ritual_ZN19QSGInternalTextNode10RecycleBinC1Ev',
-          ))
+          QSGInternalTextNode.RecycleBin, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN19QSGInternalTextNode10RecycleBinC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1744,10 +1745,9 @@ class QSGInternalTextNode(QSGTextNode):
     """
     #  QSGInternalTextNode::QSGInternalTextNode(QSGRenderContext
     #      *renderContext)
-    self._noteCreation(QSGInternalTextNode, lambda: Rituals.call(
-        'ritual_ZN19QSGInternalTextNodeC1EP16QSGRenderContext',
-        self._addressOf(renderContext),
-    ))
+    self._noteCreation(QSGInternalTextNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QSGInternalTextNodeC1EP16QSGRenderContext',
+        self._addressOf(renderContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

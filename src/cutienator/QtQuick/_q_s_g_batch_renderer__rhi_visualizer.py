@@ -371,9 +371,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-batchvis.html
       """
       #  QSGBatchRenderer::RhiVisualizer::BatchVis::BatchVis()
-      self._noteCreation(RhiVisualizer.BatchVis, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.BatchVis, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.BatchVis) -> None:
@@ -395,10 +395,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::BatchVis::BatchVis(const
       #      QSGBatchRenderer::RhiVisualizer::BatchVis &other)
-      self._noteCreation(RhiVisualizer.BatchVis, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.BatchVis, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,9 +802,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-changevis.html
       """
       #  QSGBatchRenderer::RhiVisualizer::ChangeVis::ChangeVis()
-      self._noteCreation(RhiVisualizer.ChangeVis, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer9ChangeVisC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.ChangeVis, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer9ChangeVisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.ChangeVis) -> None:
@@ -826,10 +826,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::ChangeVis::ChangeVis(const
       #      QSGBatchRenderer::RhiVisualizer::ChangeVis &other)
-      self._noteCreation(RhiVisualizer.ChangeVis, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.ChangeVis, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer9ChangeVisC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1227,9 +1227,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-clipvis.html
       """
       #  QSGBatchRenderer::RhiVisualizer::ClipVis::ClipVis()
-      self._noteCreation(RhiVisualizer.ClipVis, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.ClipVis, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.ClipVis) -> None:
@@ -1251,10 +1251,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::ClipVis::ClipVis(const
       #      QSGBatchRenderer::RhiVisualizer::ClipVis &other)
-      self._noteCreation(RhiVisualizer.ClipVis, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.ClipVis, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1462,9 +1462,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-drawcall.html
       """
       #  QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall()
-      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8DrawCallC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8DrawCallC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.DrawCall) -> None:
@@ -1486,10 +1486,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall(const
       #      QSGBatchRenderer::RhiVisualizer::DrawCall &other)
-      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer8DrawCallC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1812,9 +1812,8 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-fade.html#Fade
       """
       #  QSGBatchRenderer::RhiVisualizer::Fade::Fade()
-      self._noteCreation(RhiVisualizer.Fade, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer4FadeC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.Fade, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN16QSGBatchRenderer13RhiVisualizer4FadeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.Fade) -> None:
@@ -1836,10 +1835,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::Fade::Fade(const
       #      QSGBatchRenderer::RhiVisualizer::Fade &other)
-      self._noteCreation(RhiVisualizer.Fade, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.Fade, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer4FadeC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2342,9 +2341,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-overdrawvis.html
       """
       #  QSGBatchRenderer::RhiVisualizer::OverdrawVis::OverdrawVis()
-      self._noteCreation(RhiVisualizer.OverdrawVis, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisC1Ev',
-      ))
+      self._noteCreation(RhiVisualizer.OverdrawVis, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.OverdrawVis) -> None:
@@ -2367,10 +2366,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::OverdrawVis::OverdrawVis(const
       #      QSGBatchRenderer::RhiVisualizer::OverdrawVis &other)
-      self._noteCreation(RhiVisualizer.OverdrawVis, lambda: Rituals.call(
+      self._noteCreation(RhiVisualizer.OverdrawVis, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2787,10 +2786,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
         #  QSGBatchRenderer::RhiVisualizer::PipelineCache::Pipeline::
         #      Pipeline()
         self._noteCreation(
-            RhiVisualizer.PipelineCache.Pipeline, lambda: Rituals.call(
+            RhiVisualizer.PipelineCache.Pipeline, lambda: Rituals.callFrom(
+                'QtQuick',
                 'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCache8'
-                'PipelineC1Ev',
-            ))
+                'PipelineC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -2819,11 +2818,10 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
         #      QSGBatchRenderer::RhiVisualizer::PipelineCache::Pipeline
         #      &other)
         self._noteCreation(
-            RhiVisualizer.PipelineCache.Pipeline, lambda: Rituals.call(
+            RhiVisualizer.PipelineCache.Pipeline, lambda: Rituals.callFrom(
+                'QtQuick',
                 'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCache8'
-                'PipelineC1ERKS2_',
-                self._valueOf(other),
-            ))
+                'PipelineC1ERKS2_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2915,9 +2913,11 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-pipelinecache.html
       """
       #  QSGBatchRenderer::RhiVisualizer::PipelineCache::PipelineCache()
-      self._noteCreation(RhiVisualizer.PipelineCache, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1Ev',
-      ))
+      self._noteCreation(
+          RhiVisualizer.PipelineCache, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(self, other: RhiVisualizer.PipelineCache) -> None:
@@ -2940,11 +2940,11 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
       """
       #  QSGBatchRenderer::RhiVisualizer::PipelineCache::PipelineCache(const
       #      QSGBatchRenderer::RhiVisualizer::PipelineCache &other)
-      self._noteCreation(RhiVisualizer.PipelineCache, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1ERKS1'
-          '_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          RhiVisualizer.PipelineCache, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1ER'
+              'KS1' '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

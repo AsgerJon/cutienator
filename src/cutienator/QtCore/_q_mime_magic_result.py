@@ -182,9 +182,8 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmimemagicresult.html#QMimeMagicResult
     """
     #  QMimeMagicResult::QMimeMagicResult()
-    self._noteCreation(QMimeMagicResult, lambda: Rituals.call(
-        'ritual_ZN16QMimeMagicResultC1Ev',
-    ))
+    self._noteCreation(QMimeMagicResult, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeMagicResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMimeMagicResult) -> None:
@@ -203,9 +202,9 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMimeMagicResult::QMimeMagicResult(const QMimeMagicResult &other)
-    self._noteCreation(QMimeMagicResult, lambda: Rituals.call(
-        'ritual_ZN16QMimeMagicResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeMagicResult, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeMagicResultC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

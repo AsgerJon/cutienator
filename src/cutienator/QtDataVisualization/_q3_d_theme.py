@@ -170,10 +170,9 @@ class Q3DTheme(QObject):
       The text Qt gave back.
     """
     #  QString Q3DTheme::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Q3DTheme2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DTheme2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1034,9 +1033,9 @@ class Q3DTheme(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DTheme::Q3DTheme(QObject *parent)
-    self._noteCreation(Q3DTheme, lambda: Rituals.call(
-        'ritual_ZN8Q3DThemeC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DThemeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(Theme)
   @overload(Theme, QObject)
@@ -1063,10 +1062,9 @@ class Q3DTheme(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DTheme::Q3DTheme(Theme themeType, QObject *parent)
-    self._noteCreation(Q3DTheme, lambda: Rituals.call(
-        'ritual_ZN8Q3DThemeC1ENS_5ThemeEP7QObject',
-        themeType.value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DThemeC1ENS_5ThemeEP7QObject',
+        themeType.value, self._addressOf(parent, 'QObject')))
 
   @overload(Q3DThemePrivate, Theme)
   @overload(NoneType, Theme)
@@ -1102,11 +1100,11 @@ class Q3DTheme(QObject):
     """
     #  Q3DTheme::Q3DTheme(Q3DThemePrivate *d, Theme themeType, QObject
     #      *parent)
-    self._noteCreation(Q3DTheme, lambda: Rituals.call(
+    self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN8Q3DThemeC1EP15Q3DThemePrivateNS_5ThemeEP7QObject',
-        self._addressOf(d), themeType.value, self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(d), themeType.value,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

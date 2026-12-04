@@ -223,9 +223,11 @@ class UpdateShaderDataTransformJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::UpdateShaderDataTransformJob::
     #      UpdateShaderDataTransformJob()
-    self._noteCreation(UpdateShaderDataTransformJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render28UpdateShaderDataTransformJobC1Ev',
-    ))
+    self._noteCreation(
+        UpdateShaderDataTransformJob, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender6Render28UpdateShaderDataTransformJobC1E'
+            'v'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

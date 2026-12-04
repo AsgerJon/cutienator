@@ -221,9 +221,8 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtexttospeechplugin.html#QTextToSpeechPlugin
     """
     #  QTextToSpeechPlugin::QTextToSpeechPlugin()
-    self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.call(
-        'ritual_ZN19QTextToSpeechPluginC1Ev',
-    ))
+    self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN19QTextToSpeechPluginC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextToSpeechPlugin) -> None:
@@ -244,9 +243,9 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  QTextToSpeechPlugin::QTextToSpeechPlugin(const QTextToSpeechPlugin
     #      &other)
-    self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.call(
-        'ritual_ZN19QTextToSpeechPluginC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN19QTextToSpeechPluginC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

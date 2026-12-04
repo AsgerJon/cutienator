@@ -96,9 +96,8 @@ class ParameterManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-parametermanager.html
     """
     #  Qt3DRender::Render::ParameterManager::ParameterManager()
-    self._noteCreation(ParameterManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render16ParameterManagerC1Ev',
-    ))
+    self._noteCreation(ParameterManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16ParameterManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

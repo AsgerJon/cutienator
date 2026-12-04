@@ -214,10 +214,9 @@ class QQuickWebEngineSettings(QObject):
     """
     #  QString QQuickWebEngineSettings::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickWebEngineSettings2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23QQuickWebEngineSettings2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1772,10 +1771,9 @@ class QQuickWebEngineSettings(QObject):
     """
     #  QQuickWebEngineSettings::QQuickWebEngineSettings(
     #      QQuickWebEngineSettings *parentSettings)
-    self._noteCreation(QQuickWebEngineSettings, lambda: Rituals.call(
-        'ritual_ZN23QQuickWebEngineSettingsC1EPS_',
-        self._addressOf(parentSettings),
-    ))
+    self._noteCreation(QQuickWebEngineSettings, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN23QQuickWebEngineSettingsC1EPS_',
+        self._addressOf(parentSettings)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -196,10 +196,10 @@ class QWebEngineWebAuthUxRequest(QObject):
     """
     #  QString QWebEngineWebAuthUxRequest::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineWebAuthUxRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,11 +433,10 @@ class QWebEngineWebAuthUxRequest(QObject):
     """
     #  QWebEngineWebAuthUxRequest::QWebEngineWebAuthUxRequest(
     #      QWebEngineWebAuthUxRequestPrivate *a0)
-    self._noteCreation(QWebEngineWebAuthUxRequest, lambda: Rituals.call(
+    self._noteCreation(QWebEngineWebAuthUxRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineWebAuthUxRequestC1EP33QWebEngineWebAuthUxRequ'
-        'estPrivate',
-        self._addressOf(p),
-    ))
+        'estPrivate', self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

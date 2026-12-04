@@ -233,9 +233,8 @@ class Elision(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::Elision::Elision()
-    self._noteCreation(Elision, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST7ElisionC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(Elision, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST7ElisionC1Ev', self._addressOf(pool)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS)
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -264,10 +263,9 @@ class Elision(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::Elision::Elision(Elision *previous)
-    self._noteCreation(Elision, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST7ElisionC1EPS1_',
-        self._addressOf(pool), self._addressOf(previous),
-    ))
+    self._noteCreation(Elision, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST7ElisionC1EPS1_',
+        self._addressOf(pool), self._addressOf(previous)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

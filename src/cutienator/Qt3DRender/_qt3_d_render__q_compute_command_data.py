@@ -267,9 +267,8 @@ class QComputeCommandData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qcomputecommanddata.html
     """
     #  Qt3DRender::QComputeCommandData::QComputeCommandData()
-    self._noteCreation(QComputeCommandData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QComputeCommandDataC1Ev',
-    ))
+    self._noteCreation(QComputeCommandData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QComputeCommandDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QComputeCommandData) -> None:
@@ -291,10 +290,9 @@ class QComputeCommandData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QComputeCommandData::QComputeCommandData(const
     #      Qt3DRender::QComputeCommandData &other)
-    self._noteCreation(QComputeCommandData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QComputeCommandDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QComputeCommandData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QComputeCommandDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,10 +145,10 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSSGRhiContextPrivate *QSSGRhiContextPrivate::get(QSSGRhiContext *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRhiContextPrivate3getEP14QSSGRhiContext',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QSSGRhiContextPrivate._cuteAt(address)
 
   @staticmethod
@@ -160,9 +160,9 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhicontextprivate.html#shaderDebuggingEnabled
     """
     #  bool QSSGRhiContextPrivate::shaderDebuggingEnabled()
-    return Rituals.call(
-        'ritual_ZN21QSSGRhiContextPrivate22shaderDebuggingEnabledEv',
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRhiContextPrivate22shaderDebuggingEnabledEv')
 
   @staticmethod
   def editorMode() -> bool:
@@ -173,7 +173,9 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhicontextprivate.html#editorMode
     """
     #  bool QSSGRhiContextPrivate::editorMode()
-    return Rituals.call('ritual_ZN21QSSGRhiContextPrivate10editorModeEv')
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRhiContextPrivate10editorModeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -657,10 +659,10 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext &rhiCtx,
     #      QRhi *rhi_)
-    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.call(
+    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRhiContextPrivateC1ER14QSSGRhiContextP4QRhi',
-        self._addressOf(rhiCtx), self._addressOf(rhi_),
-    ))
+        self._addressOf(rhiCtx), self._addressOf(rhi_)))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiContextPrivate) -> None:
@@ -681,9 +683,9 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiContextPrivate::QSSGRhiContextPrivate(const
     #      QSSGRhiContextPrivate &other)
-    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.call(
-        'ritual_ZN21QSSGRhiContextPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRhiContextPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

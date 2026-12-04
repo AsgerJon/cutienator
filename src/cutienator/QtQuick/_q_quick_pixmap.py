@@ -164,11 +164,10 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickPixmap::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickPixmap2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickPixmap2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   def purgeCache() -> None:
@@ -178,7 +177,7 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickpixmap.html#purgeCache
     """
     #  void QQuickPixmap::purgeCache()
-    Rituals.call('ritual_ZN12QQuickPixmap10purgeCacheEv')
+    Rituals.callFrom('QtQuick', 'ritual_ZN12QQuickPixmap10purgeCacheEv')
 
   @staticmethod
   @overload(QUrl, QRect, QSize, int, QQuickImageProviderOptions)
@@ -218,12 +217,12 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #  bool QQuickPixmap::isCached(const QUrl &url, const QRect
     #      &requestRegion, const QSize &requestSize, const int frame, const
     #      QQuickImageProviderOptions &options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickPixmap8isCachedERK4QUrlRK5QRectRK5QSizeiRK26QQuic'
-        'kImageProviderOptions',
-        CuteMixin._valueOf(url), CuteMixin._valueOf(requestRegion),
-        CuteMixin._valueOf(requestSize), frame, CuteMixin._valueOf(options),
-    )
+        'kImageProviderOptions', CuteMixin._valueOf(url),
+        CuteMixin._valueOf(requestRegion), CuteMixin._valueOf(requestSize),
+        frame, CuteMixin._valueOf(options))
 
   @staticmethod
   @overload(QUrl)
@@ -241,10 +240,9 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool QQuickPixmap::isScalableImageFormat(const QUrl &url)
-    return Rituals.call(
-        'ritual_ZN12QQuickPixmap21isScalableImageFormatERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickPixmap21isScalableImageFormatERK4QUrl',
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,9 +597,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickpixmap.html#QQuickPixmap
     """
     #  QQuickPixmap::QQuickPixmap()
-    self._noteCreation(QQuickPixmap, lambda: Rituals.call(
-        'ritual_ZN12QQuickPixmapC1Ev',
-    ))
+    self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickPixmapC1Ev'))
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
@@ -623,10 +620,9 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QQuickPixmap::QQuickPixmap(QQmlEngine *a0, const QUrl &a1)
-    self._noteCreation(QQuickPixmap, lambda: Rituals.call(
-        'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl',
-        self._addressOf(a0), self._valueOf(a1),
-    ))
+    self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl',
+        self._addressOf(a0), self._valueOf(a1)))
 
   @overload(QQmlEngine, QUrl, Options)
   @overload(NoneType, QUrl, Options)
@@ -657,10 +653,10 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPixmap::QQuickPixmap(QQmlEngine *a0, const QUrl &a1, Options
     #      options)
-    self._noteCreation(QQuickPixmap, lambda: Rituals.call(
+    self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl6QFlagsINS_6OptionEE',
-        self._addressOf(engine), self._valueOf(url), options.value,
-    ))
+        self._addressOf(engine), self._valueOf(url), options.value))
 
   @overload(QQmlEngine, QUrl, QRect, QSize)
   @overload(NoneType, QUrl, QRect, QSize)
@@ -696,11 +692,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPixmap::QQuickPixmap(QQmlEngine *a0, const QUrl &a1, const QRect
     #      &region, const QSize &a3)
-    self._noteCreation(QQuickPixmap, lambda: Rituals.call(
+    self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrlRK5QRectRK5QSize',
         self._addressOf(engine), self._valueOf(url), self._valueOf(region),
-        self._valueOf(size),
-    ))
+        self._valueOf(size)))
 
   @overload(QUrl, QImage)
   def __init__(self, a0: QUrl, image: QImage) -> None:
@@ -721,10 +717,9 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuickPixmap::QQuickPixmap(const QUrl &a0, const QImage &image)
-    self._noteCreation(QQuickPixmap, lambda: Rituals.call(
-        'ritual_ZN12QQuickPixmapC1ERK4QUrlRK6QImage',
-        self._valueOf(a0), self._valueOf(image),
-    ))
+    self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickPixmapC1ERK4QUrlRK6QImage',
+        self._valueOf(a0), self._valueOf(image)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

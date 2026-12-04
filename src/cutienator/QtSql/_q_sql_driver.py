@@ -206,10 +206,9 @@ class QSqlDriver(QObject):
       The text Qt gave back.
     """
     #  QString QSqlDriver::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QSqlDriver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN10QSqlDriver2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1022,10 +1021,9 @@ class QSqlDriver(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSqlDriver::QSqlDriver(QObject *parent)
-    self._noteCreation(QSqlDriver, lambda: Rituals.call(
-        'ritual_ZN10QSqlDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN10QSqlDriverC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSqlDriverPrivate)
   @overload(QSqlDriverPrivate, QObject)
@@ -1053,10 +1051,9 @@ class QSqlDriver(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSqlDriver::QSqlDriver(QSqlDriverPrivate &dd, QObject *parent)
-    self._noteCreation(QSqlDriver, lambda: Rituals.call(
-        'ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

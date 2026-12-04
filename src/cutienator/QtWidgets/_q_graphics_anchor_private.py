@@ -119,10 +119,10 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
     """
     #  QGraphicsAnchorPrivate *QGraphicsAnchorPrivate::get(QGraphicsAnchor
     #      *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QGraphicsAnchorPrivate3getEP15QGraphicsAnchor',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QGraphicsAnchorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

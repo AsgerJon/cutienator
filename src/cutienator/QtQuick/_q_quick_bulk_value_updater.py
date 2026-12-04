@@ -156,9 +156,8 @@ class QQuickBulkValueUpdater(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickbulkvalueupdater.html#QQuickBulkValueUpdater
     """
     #  QQuickBulkValueUpdater::QQuickBulkValueUpdater()
-    self._noteCreation(QQuickBulkValueUpdater, lambda: Rituals.call(
-        'ritual_ZN22QQuickBulkValueUpdaterC1Ev',
-    ))
+    self._noteCreation(QQuickBulkValueUpdater, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickBulkValueUpdaterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

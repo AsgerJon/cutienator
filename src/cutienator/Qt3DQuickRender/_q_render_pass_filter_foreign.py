@@ -134,9 +134,8 @@ class QRenderPassFilterForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrenderpassfilterforeign.html
     """
     #  QRenderPassFilterForeign::QRenderPassFilterForeign()
-    self._noteCreation(QRenderPassFilterForeign, lambda: Rituals.call(
-        'ritual_ZN24QRenderPassFilterForeignC1Ev',
-    ))
+    self._noteCreation(QRenderPassFilterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN24QRenderPassFilterForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRenderPassFilterForeign) -> None:
@@ -157,9 +156,9 @@ class QRenderPassFilterForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRenderPassFilterForeign::QRenderPassFilterForeign(const
     #      QRenderPassFilterForeign &other)
-    self._noteCreation(QRenderPassFilterForeign, lambda: Rituals.call(
-        'ritual_ZN24QRenderPassFilterForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRenderPassFilterForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN24QRenderPassFilterForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

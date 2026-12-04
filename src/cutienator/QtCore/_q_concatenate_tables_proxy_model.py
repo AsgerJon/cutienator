@@ -134,10 +134,9 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     """
     #  QString QConcatenateTablesProxyModel::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QConcatenateTablesProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN28QConcatenateTablesProxyModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -850,10 +849,10 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     """
     #  QConcatenateTablesProxyModel::QConcatenateTablesProxyModel(QObject
     #      *parent)
-    self._noteCreation(QConcatenateTablesProxyModel, lambda: Rituals.call(
-        'ritual_ZN28QConcatenateTablesProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QConcatenateTablesProxyModel, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN28QConcatenateTablesProxyModelC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

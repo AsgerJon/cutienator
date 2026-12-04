@@ -3089,9 +3089,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     https://doc.qt.io/qt-6/qabstractitemviewprivate.html
     """
     #  QAbstractItemViewPrivate::QAbstractItemViewPrivate()
-    self._noteCreation(QAbstractItemViewPrivate, lambda: Rituals.call(
-        'ritual_ZN24QAbstractItemViewPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractItemViewPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QAbstractItemViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

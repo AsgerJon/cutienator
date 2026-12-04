@@ -185,10 +185,9 @@ class QHeaderView(QAbstractItemView):
       The text Qt gave back.
     """
     #  QString QHeaderView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QHeaderView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QHeaderView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1491,10 +1490,9 @@ class QHeaderView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHeaderView::QHeaderView(Qt::Orientation orientation, QWidget *parent)
-    self._noteCreation(QHeaderView, lambda: Rituals.call(
-        'ritual_ZN11QHeaderViewC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QHeaderView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QHeaderViewC1EN2Qt11OrientationEP7QWidget',
+        orientation.value, self._addressOf(parent)))
 
   @overload(QHeaderViewPrivate, Qt.Orientation)
   @overload(QHeaderViewPrivate, Qt.Orientation, QWidget)
@@ -1528,11 +1526,11 @@ class QHeaderView(QAbstractItemView):
     """
     #  QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
     #      orientation, QWidget *parent)
-    self._noteCreation(QHeaderView, lambda: Rituals.call(
+    self._noteCreation(QHeaderView, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7'
-        'QWidget',
-        self._addressOf(dd), orientation.value, self._addressOf(parent),
-    ))
+        'QWidget', self._addressOf(dd), orientation.value,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

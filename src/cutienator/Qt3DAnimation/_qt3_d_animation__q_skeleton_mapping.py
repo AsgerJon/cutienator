@@ -122,10 +122,10 @@ class QSkeletonMapping(Qt3DAnimation.QAbstractChannelMapping):
     """
     #  QString Qt3DAnimation::QSkeletonMapping::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QSkeletonMapping2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,10 +272,10 @@ class QSkeletonMapping(Qt3DAnimation.QAbstractChannelMapping):
     """
     #  Qt3DAnimation::QSkeletonMapping::QSkeletonMapping(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QSkeletonMapping, lambda: Rituals.call(
+    self._noteCreation(QSkeletonMapping, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QSkeletonMappingC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QSkeletonMappingPrivate'])
   @overload(WAIT['Qt3DAnimation.QSkeletonMappingPrivate'], Qt3DCore.QNode)
@@ -307,11 +307,11 @@ class QSkeletonMapping(Qt3DAnimation.QAbstractChannelMapping):
     """
     #  Qt3DAnimation::QSkeletonMapping::QSkeletonMapping(
     #      QSkeletonMappingPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QSkeletonMapping, lambda: Rituals.call(
+    self._noteCreation(QSkeletonMapping, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QSkeletonMappingC1ERNS_23QSkeletonMappin'
-        'gPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'gPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

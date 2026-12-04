@@ -169,9 +169,8 @@ class QPageRangesPrivate(QSharedData):
     https://doc.qt.io/qt-6/qpagerangesprivate.html#QPageRangesPrivate
     """
     #  QPageRangesPrivate::QPageRangesPrivate()
-    self._noteCreation(QPageRangesPrivate, lambda: Rituals.call(
-        'ritual_ZN18QPageRangesPrivateC1Ev',
-    ))
+    self._noteCreation(QPageRangesPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPageRangesPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPageRangesPrivate) -> None:
@@ -192,9 +191,9 @@ class QPageRangesPrivate(QSharedData):
     """
     #  QPageRangesPrivate::QPageRangesPrivate(const QPageRangesPrivate
     #      &other)
-    self._noteCreation(QPageRangesPrivate, lambda: Rituals.call(
-        'ritual_ZN18QPageRangesPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPageRangesPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPageRangesPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

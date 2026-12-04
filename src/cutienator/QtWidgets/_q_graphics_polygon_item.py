@@ -442,10 +442,9 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsPolygonItem::QGraphicsPolygonItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsPolygonItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsPolygonItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QPolygonF)
   @overload(QPolygonF, QGraphicsItem)
@@ -476,10 +475,10 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsPolygonItem::QGraphicsPolygonItem(const QPolygonF &polygon,
     #      QGraphicsItem *parent)
-    self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsPolygonItemC1ERK9QPolygonFP13QGraphicsItem',
-        self._valueOf(polygon), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._valueOf(polygon), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

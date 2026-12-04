@@ -172,9 +172,8 @@ class QQuickItemDelegatePrivate(QQuickAbstractButtonPrivate):
     https://doc.qt.io/qt-6/qquickitemdelegateprivate.html
     """
     #  QQuickItemDelegatePrivate::QQuickItemDelegatePrivate()
-    self._noteCreation(QQuickItemDelegatePrivate, lambda: Rituals.call(
-        'ritual_ZN25QQuickItemDelegatePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickItemDelegatePrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN25QQuickItemDelegatePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

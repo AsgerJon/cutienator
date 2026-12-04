@@ -118,10 +118,10 @@ class QSSGAssetImporterPlugin(QObject):
     """
     #  QString QSSGAssetImporterPlugin::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DAssetImport',
         'ritual_ZN23QSSGAssetImporterPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,9 +212,8 @@ class QSSGAssetImporterPlugin(QObject):
     https://doc.qt.io/qt-6/qssgassetimporterplugin.html
     """
     #  QSSGAssetImporterPlugin::QSSGAssetImporterPlugin()
-    self._noteCreation(QSSGAssetImporterPlugin, lambda: Rituals.call(
-        'ritual_ZN23QSSGAssetImporterPluginC1Ev',
-    ))
+    self._noteCreation(QSSGAssetImporterPlugin, lambda: Rituals.callFrom(
+        'QtQuick3DAssetImport', 'ritual_ZN23QSSGAssetImporterPluginC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

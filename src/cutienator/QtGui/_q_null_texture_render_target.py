@@ -245,12 +245,11 @@ class QNullTextureRenderTarget(QRhiTextureRenderTarget):
     """
     #  QNullTextureRenderTarget::QNullTextureRenderTarget(QRhiImplementation
     #      *rhi, const QRhiTextureRenderTargetDescription &desc, Flags flags)
-    self._noteCreation(QNullTextureRenderTarget, lambda: Rituals.call(
+    self._noteCreation(QNullTextureRenderTarget, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QNullTextureRenderTargetC1EP18QRhiImplementationRK34QRh'
         'iTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4'
-        'FlagEE',
-        self._addressOf(rhi), self._valueOf(desc), flags.value,
-    ))
+        'FlagEE', self._addressOf(rhi), self._valueOf(desc), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

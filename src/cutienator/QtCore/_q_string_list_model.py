@@ -123,10 +123,9 @@ class QStringListModel(QAbstractListModel):
       The text Qt gave back.
     """
     #  QString QStringListModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QStringListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QStringListModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,10 +527,9 @@ class QStringListModel(QAbstractListModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QStringListModel::QStringListModel(QObject *parent)
-    self._noteCreation(QStringListModel, lambda: Rituals.call(
-        'ritual_ZN16QStringListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QStringListModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QStringList)
   @overload(QStringList, QObject)
@@ -563,10 +561,10 @@ class QStringListModel(QAbstractListModel):
     """
     #  QStringListModel::QStringListModel(const QStringList &strings, QObject
     #      *parent)
-    self._noteCreation(QStringListModel, lambda: Rituals.call(
+    self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QStringListModelC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(strings), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(strings), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

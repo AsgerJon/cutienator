@@ -384,10 +384,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
         object.
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DObject *v)
-      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
-          self._addressOf(v),
-      ))
+      self._noteCreation(
+          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
+              self._addressOf(v)))
 
     @overload(QQuick3DSceneManager)
     def __init__(self, v: Optional[QQuick3DSceneManager]) -> None:
@@ -408,11 +408,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DSceneManager
       #      *v)
-      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DSceneMana'
-          'ger',
-          self._addressOf(v),
-      ))
+      self._noteCreation(
+          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
+              'QtQuick3D',
+              'ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DSceneM'
+              'ana' 'ger', self._addressOf(v)))
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -431,9 +431,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
         Passed on as it is.
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(qreal v)
-      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DObject14ItemChangeDataC1Ed', v,
-      ))
+      self._noteCreation(
+          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Ed',
+              v))
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -452,9 +453,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
         Passed on as it is.
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(bool v)
-      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb', v,
-      ))
+      self._noteCreation(
+          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb',
+              v))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DObject.ItemChangeData) -> None:
@@ -476,10 +478,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(const
       #      QQuick3DObject::ItemChangeData &other)
-      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
+              'QtQuick3D',
+              'ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,10 +546,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuick3DObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuick3DObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN14QQuick3DObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,9 +775,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DObject::QQuick3DObject(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DObject, lambda: Rituals.call(
-        'ritual_ZN14QQuick3DObjectC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DObject, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN14QQuick3DObjectC1EPS_',
+        self._addressOf(parent)))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, THIS)
@@ -805,10 +807,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     """
     #  QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd,
     #      QQuick3DObject *parent)
-    self._noteCreation(QQuick3DObject, lambda: Rituals.call(
+    self._noteCreation(QQuick3DObject, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

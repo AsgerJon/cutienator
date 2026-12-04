@@ -127,13 +127,13 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
     #      &originalSize, const QSize &requestedSize, const QByteArray
     #      &format, const QQuickImageProviderOptions &options, qreal
     #      devicePixelRatio)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN30QQuickImageProviderWithOptions8loadSizeERK5QSizeS2_RK10'
         'QByteArrayRK26QQuickImageProviderOptionsd',
         CuteMixin._valueOf(originalSize), CuteMixin._valueOf(requestedSize),
         CuteMixin._valueOf(format), CuteMixin._valueOf(options),
-        devicePixelRatio,
-    )
+        devicePixelRatio)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -168,11 +168,10 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
     #  QQuickImageProviderWithOptions
     #      *QQuickImageProviderWithOptions::checkedCast(QQuickImageProvider
     #      *provider)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN30QQuickImageProviderWithOptions11checkedCastEP19QQuickIm'
-        'ageProvider',
-        CuteMixin._addressOf(provider),
-    )
+        'ageProvider', CuteMixin._addressOf(provider))
     return QQuickImageProviderWithOptions._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,11 +299,12 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
     """
     #  QQuickImageProviderWithOptions::QQuickImageProviderWithOptions(
     #      ImageType type, Flags flags)
-    self._noteCreation(QQuickImageProviderWithOptions, lambda: Rituals.call(
-        'ritual_ZN30QQuickImageProviderWithOptionsC1EN21QQmlImageProviderBa'
-        'se9ImageTypeE6QFlagsINS0_4FlagEE',
-        type.value, flags.value,
-    ))
+    self._noteCreation(
+        QQuickImageProviderWithOptions, lambda: Rituals.callFrom(
+            'QtQuick',
+            'ritual_ZN30QQuickImageProviderWithOptionsC1EN21QQmlImageProvide'
+            'rBa' 'se9ImageTypeE6QFlagsINS0_4FlagEE', type.value,
+            flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

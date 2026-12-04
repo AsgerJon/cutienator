@@ -135,10 +135,9 @@ class MorphMenu(QObject):
     """
     #  QString qdesigner_internal::MorphMenu::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal9MorphMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9MorphMenu2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +347,9 @@ class MorphMenu(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::MorphMenu::MorphMenu(QObject *parent)
-    self._noteCreation(MorphMenu, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal9MorphMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(MorphMenu, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9MorphMenuC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

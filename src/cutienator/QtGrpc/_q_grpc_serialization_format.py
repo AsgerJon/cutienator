@@ -180,10 +180,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGrpcSerializationFormat &lhs, const
     #      QGrpcSerializationFormat &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK24QGrpcSerializationFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZeqRK24QGrpcSerializationFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -212,10 +211,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGrpcSerializationFormat &lhs, const
     #      QGrpcSerializationFormat &rhs)
-    return Rituals.call(
-        'ritual_ZneRK24QGrpcSerializationFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZneRK24QGrpcSerializationFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -249,10 +247,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QGrpcSerializationFormat &sfmt)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK24QGrpcSerializationFormat',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGrpc', 'ritual_Zls6QDebugRK24QGrpcSerializationFormat',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -287,11 +284,10 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcSerializationFormat::QGrpcSerializationFormat(QtGrpc::
     #      SerializationFormat format)
-    self._noteCreation(QGrpcSerializationFormat, lambda: Rituals.call(
+    self._noteCreation(QGrpcSerializationFormat, lambda: Rituals.callFrom(
+        'QtGrpc',
         'ritual_ZN24QGrpcSerializationFormatC1EN6QtGrpc19SerializationForma'
-        'tE',
-        format.value,
-    ))
+        'tE', format.value))
 
   @overload(THIS)
   def __init__(self, a0: QGrpcSerializationFormat) -> None:
@@ -312,9 +308,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcSerializationFormat::QGrpcSerializationFormat(const
     #      QGrpcSerializationFormat &a0)
-    self._noteCreation(QGrpcSerializationFormat, lambda: Rituals.call(
-        'ritual_ZN24QGrpcSerializationFormatC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QGrpcSerializationFormat, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN24QGrpcSerializationFormatC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

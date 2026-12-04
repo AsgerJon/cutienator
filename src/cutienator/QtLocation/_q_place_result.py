@@ -241,9 +241,8 @@ class QPlaceResult(QPlaceSearchResult):
     Qt's own words: https://doc.qt.io/qt-6/qplaceresult.html#QPlaceResult
     """
     #  QPlaceResult::QPlaceResult()
-    self._noteCreation(QPlaceResult, lambda: Rituals.call(
-        'ritual_ZN12QPlaceResultC1Ev',
-    ))
+    self._noteCreation(QPlaceResult, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QPlaceResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceResult) -> None:
@@ -261,9 +260,9 @@ class QPlaceResult(QPlaceSearchResult):
       Python's own.
     """
     #  QPlaceResult::QPlaceResult(const QPlaceResult &other)
-    self._noteCreation(QPlaceResult, lambda: Rituals.call(
-        'ritual_ZN12QPlaceResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceResult, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QPlaceResultC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QPlaceSearchResult)
   def __init__(self, other: QPlaceSearchResult) -> None:
@@ -281,10 +280,9 @@ class QPlaceResult(QPlaceSearchResult):
       Python's own.
     """
     #  QPlaceResult::QPlaceResult(const QPlaceSearchResult &other)
-    self._noteCreation(QPlaceResult, lambda: Rituals.call(
-        'ritual_ZN12QPlaceResultC1ERK18QPlaceSearchResult',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceResult, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN12QPlaceResultC1ERK18QPlaceSearchResult',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

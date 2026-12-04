@@ -366,10 +366,9 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaConnectionSettings &lhs, const
     #      QOpcUaConnectionSettings &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK24QOpcUaConnectionSettingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK24QOpcUaConnectionSettingsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -398,10 +397,9 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaConnectionSettings &lhs, const
     #      QOpcUaConnectionSettings &rhs)
-    return Rituals.call(
-        'ritual_ZneRK24QOpcUaConnectionSettingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK24QOpcUaConnectionSettingsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -427,9 +425,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaconnectionsettings.html
     """
     #  QOpcUaConnectionSettings::QOpcUaConnectionSettings()
-    self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaConnectionSettingsC1Ev',
-    ))
+    self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaConnectionSettingsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaConnectionSettings) -> None:
@@ -450,9 +447,9 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaConnectionSettings::QOpcUaConnectionSettings(const
     #      QOpcUaConnectionSettings &other)
-    self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaConnectionSettingsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaConnectionSettingsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

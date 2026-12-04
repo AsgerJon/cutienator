@@ -291,10 +291,10 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode
     #      *expression)
-    self._noteCreation(NestedExpression, lambda: Rituals.call(
+    self._noteCreation(NestedExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16NestedExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(expression),
-    ))
+        self._addressOf(pool), self._addressOf(expression)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

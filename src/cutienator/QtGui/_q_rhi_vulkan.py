@@ -492,9 +492,8 @@ class QRhiVulkan(QRhiImplementation):
       https://doc.qt.io/qt-6/qrhivulkan-bufferreadback.html#BufferReadback
       """
       #  QRhiVulkan::BufferReadback::BufferReadback()
-      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan14BufferReadbackC1Ev',
-      ))
+      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QRhiVulkan14BufferReadbackC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiVulkan.BufferReadback) -> None:
@@ -515,10 +514,9 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::BufferReadback::BufferReadback(const
       #      QRhiVulkan::BufferReadback &other)
-      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan14BufferReadbackC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QRhiVulkan14BufferReadbackC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,9 +732,8 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry()
       self._noteCreation(
-          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.call(
-              'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1Ev',
-          ))
+          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiVulkan.DeferredReleaseEntry) -> None:
@@ -759,10 +756,9 @@ class QRhiVulkan(QRhiImplementation):
       #  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry(const
       #      QRhiVulkan::DeferredReleaseEntry &other)
       self._noteCreation(
-          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.call(
-              'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -980,9 +976,9 @@ class QRhiVulkan(QRhiImplementation):
       https://doc.qt.io/qt-6/qrhivulkan-descriptorpooldata.html
       """
       #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData()
-      self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1Ev',
-      ))
+      self._noteCreation(
+          QRhiVulkan.DescriptorPoolData, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiVulkan.DescriptorPoolData) -> None:
@@ -1004,10 +1000,10 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData(const
       #      QRhiVulkan::DescriptorPoolData &other)
-      self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRhiVulkan.DescriptorPoolData, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1ERKS0_',
+              self._valueOf(other)))
 
     @overload(int)
     @overload(NoneType)
@@ -1030,11 +1026,11 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData(VkDescriptorPool
       #      pool_)
-      self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1EP18VkDescriptorPool_'
-          'T',
-          pool_,
-      ))
+      self._noteCreation(
+          QRhiVulkan.DescriptorPoolData, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1EP18VkDescriptorPo'
+              'ol_' 'T', pool_))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,10 +1210,10 @@ class QRhiVulkan(QRhiImplementation):
         object.
       """
       #  QRhiVulkan::OffscreenFrame::OffscreenFrame(QRhiImplementation *rhi)
-      self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.call(
+      self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN10QRhiVulkan14OffscreenFrameC1EP18QRhiImplementation',
-          self._addressOf(rhi),
-      ))
+          self._addressOf(rhi)))
 
     @overload(THIS)
     def __init__(self, other: QRhiVulkan.OffscreenFrame) -> None:
@@ -1238,10 +1234,9 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::OffscreenFrame::OffscreenFrame(const
       #      QRhiVulkan::OffscreenFrame &other)
-      self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan14OffscreenFrameC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QRhiVulkan14OffscreenFrameC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1588,9 +1583,9 @@ class QRhiVulkan(QRhiImplementation):
       https://doc.qt.io/qt-6/qrhivulkan-texturereadback.html#TextureReadback
       """
       #  QRhiVulkan::TextureReadback::TextureReadback()
-      self._noteCreation(QRhiVulkan.TextureReadback, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan15TextureReadbackC1Ev',
-      ))
+      self._noteCreation(
+          QRhiVulkan.TextureReadback, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan15TextureReadbackC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiVulkan.TextureReadback) -> None:
@@ -1611,10 +1606,10 @@ class QRhiVulkan(QRhiImplementation):
       """
       #  QRhiVulkan::TextureReadback::TextureReadback(const
       #      QRhiVulkan::TextureReadback &other)
-      self._noteCreation(QRhiVulkan.TextureReadback, lambda: Rituals.call(
-          'ritual_ZN10QRhiVulkan15TextureReadbackC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRhiVulkan.TextureReadback, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QRhiVulkan15TextureReadbackC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -987,10 +987,9 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItem *parent,
     #      bool isLayout)
-    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.call(
-        'ritual_ZN19QGraphicsLayoutItemC1EPS_b',
-        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
-    ))
+    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QGraphicsLayoutItemC1EPS_b',
+        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout))
 
   @overload(QGraphicsLayoutItemPrivate)
   def __init__(self, dd: QGraphicsLayoutItemPrivate) -> None:
@@ -1011,10 +1010,10 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
     #      &dd)
-    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QGraphicsLayoutItemC1ER26QGraphicsLayoutItemPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

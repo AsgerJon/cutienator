@@ -190,10 +190,9 @@ class QSslSocket(QTcpSocket):
       The text Qt gave back.
     """
     #  QString QSslSocket::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QSslSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportsSsl() -> bool:
@@ -203,7 +202,8 @@ class QSslSocket(QTcpSocket):
     Qt's own words: https://doc.qt.io/qt-6/qsslsocket.html#supportsSsl
     """
     #  bool QSslSocket::supportsSsl()
-    return Rituals.call('ritual_ZN10QSslSocket11supportsSslEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket11supportsSslEv')
 
   @staticmethod
   def sslLibraryVersionNumber() -> int:
@@ -214,7 +214,8 @@ class QSslSocket(QTcpSocket):
     https://doc.qt.io/qt-6/qsslsocket.html#sslLibraryVersionNumber
     """
     #  long QSslSocket::sslLibraryVersionNumber()
-    return Rituals.call('ritual_ZN10QSslSocket23sslLibraryVersionNumberEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket23sslLibraryVersionNumberEv')
 
   @staticmethod
   def sslLibraryVersionString() -> str:
@@ -231,7 +232,8 @@ class QSslSocket(QTcpSocket):
       The text Qt gave back.
     """
     #  QString QSslSocket::sslLibraryVersionString()
-    return Rituals.call('ritual_ZN10QSslSocket23sslLibraryVersionStringEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket23sslLibraryVersionStringEv')
 
   @staticmethod
   def sslLibraryBuildVersionNumber() -> int:
@@ -242,9 +244,8 @@ class QSslSocket(QTcpSocket):
     https://doc.qt.io/qt-6/qsslsocket.html#sslLibraryBuildVersionNumber
     """
     #  long QSslSocket::sslLibraryBuildVersionNumber()
-    return Rituals.call(
-        'ritual_ZN10QSslSocket28sslLibraryBuildVersionNumberEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket28sslLibraryBuildVersionNumberEv')
 
   @staticmethod
   def sslLibraryBuildVersionString() -> str:
@@ -261,9 +262,8 @@ class QSslSocket(QTcpSocket):
       The text Qt gave back.
     """
     #  QString QSslSocket::sslLibraryBuildVersionString()
-    return Rituals.call(
-        'ritual_ZN10QSslSocket28sslLibraryBuildVersionStringEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket28sslLibraryBuildVersionStringEv')
 
   @staticmethod
   def availableBackends() -> QStringList:
@@ -279,7 +279,8 @@ class QSslSocket(QTcpSocket):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QString> QSslSocket::availableBackends()
-    address = Rituals.call('ritual_ZN10QSslSocket17availableBackendsEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket17availableBackendsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -296,7 +297,8 @@ class QSslSocket(QTcpSocket):
       The text Qt gave back.
     """
     #  QString QSslSocket::activeBackend()
-    return Rituals.call('ritual_ZN10QSslSocket13activeBackendEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket13activeBackendEv')
 
   @staticmethod
   @overload(str)
@@ -314,9 +316,9 @@ class QSslSocket(QTcpSocket):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QSslSocket::setActiveBackend(const QString &backendName)
-    return Rituals.call(
-        'ritual_ZN10QSslSocket16setActiveBackendERK7QString', backendName,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocket16setActiveBackendERK7QString',
+        backendName)
 
   @staticmethod
   @overload(QSsl.SslProtocol)
@@ -344,11 +346,10 @@ class QSslSocket(QTcpSocket):
     """
     #  bool QSslSocket::isProtocolSupported(QSsl::SslProtocol protocol, const
     #      QString &backendName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN10QSslSocket19isProtocolSupportedEN4QSsl11SslProtocolERK7'
-        'QString',
-        protocol.value, backendName,
-    )
+        'QString', protocol.value, backendName)
 
   @staticmethod
   @overload(QSsl.ImplementedClass)
@@ -375,11 +376,10 @@ class QSslSocket(QTcpSocket):
     """
     #  bool QSslSocket::isClassImplemented(QSsl::ImplementedClass cl, const
     #      QString &backendName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN10QSslSocket18isClassImplementedEN4QSsl16ImplementedClass'
-        'ERK7QString',
-        cl.value, backendName,
-    )
+        'ERK7QString', cl.value, backendName)
 
   @staticmethod
   @overload(QSsl.SupportedFeature)
@@ -406,11 +406,10 @@ class QSslSocket(QTcpSocket):
     """
     #  bool QSslSocket::isFeatureSupported(QSsl::SupportedFeature feat, const
     #      QString &backendName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN10QSslSocket18isFeatureSupportedEN4QSsl16SupportedFeature'
-        'ERK7QString',
-        feat.value, backendName,
-    )
+        'ERK7QString', feat.value, backendName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1191,10 +1190,9 @@ class QSslSocket(QTcpSocket):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSslSocket::QSslSocket(QObject *parent)
-    self._noteCreation(QSslSocket, lambda: Rituals.call(
-        'ritual_ZN10QSslSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSslSocket, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslSocketC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

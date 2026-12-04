@@ -255,9 +255,8 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-weakvalue.html#WeakValue
     """
     #  QV4::WeakValue::WeakValue()
-    self._noteCreation(WeakValue, lambda: Rituals.call(
-        'ritual_ZN3QV49WeakValueC1Ev',
-    ))
+    self._noteCreation(WeakValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49WeakValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: WeakValue) -> None:
@@ -275,9 +274,8 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::WeakValue::WeakValue(const WeakValue &other)
-    self._noteCreation(WeakValue, lambda: Rituals.call(
-        'ritual_ZN3QV49WeakValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(WeakValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49WeakValueC1ERKS0_', self._valueOf(other)))
 
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
   @overload(NoneType, WAIT['QV4.Value'])
@@ -304,10 +302,10 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QV4::WeakValue::WeakValue(ExecutionEngine *engine, const Value &value)
-    self._noteCreation(WeakValue, lambda: Rituals.call(
+    self._noteCreation(WeakValue, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV49WeakValueC1EPNS_15ExecutionEngineERKNS_5ValueE',
-        self._addressOf(engine), self._valueOf(value),
-    ))
+        self._addressOf(engine), self._valueOf(value)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -158,10 +158,10 @@ class QQuickEllipseShape(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickEllipseShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickEllipseShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
+        'ritual_ZN18QQuickEllipseShape2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,10 +865,10 @@ class QQuickEllipseShape(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickEllipseShape::QQuickEllipseShape(QQuickItem *parent)
-    self._noteCreation(QQuickEllipseShape, lambda: Rituals.call(
+    self._noteCreation(QQuickEllipseShape, lambda: Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
         'ritual_ZN18QQuickEllipseShapeC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

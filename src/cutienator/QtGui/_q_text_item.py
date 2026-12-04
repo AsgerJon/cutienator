@@ -211,9 +211,8 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextitem.html#QTextItem
     """
     #  QTextItem::QTextItem()
-    self._noteCreation(QTextItem, lambda: Rituals.call(
-        'ritual_ZN9QTextItemC1Ev',
-    ))
+    self._noteCreation(QTextItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QTextItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextItem) -> None:
@@ -231,9 +230,8 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTextItem::QTextItem(const QTextItem &other)
-    self._noteCreation(QTextItem, lambda: Rituals.call(
-        'ritual_ZN9QTextItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QTextItemC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

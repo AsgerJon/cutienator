@@ -161,11 +161,10 @@ class QObjectRegistry(QObject):
       """
       #  void QObjectRegistry::TargetGuard::objectDestroyedImpl(QQmlGuardImpl
       #      *guard)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQmlDesignSupport',
           'ritual_ZN15QObjectRegistry11TargetGuard19objectDestroyedImplEP13'
-          'QQmlGuardImpl',
-          CuteMixin._addressOf(guard),
-      )
+          'QQmlGuardImpl', CuteMixin._addressOf(guard))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,10 +274,11 @@ class QObjectRegistry(QObject):
         object.
       """
       #  QObjectRegistry::TargetGuard::TargetGuard(QObjectRegistry *owner)
-      self._noteCreation(QObjectRegistry.TargetGuard, lambda: Rituals.call(
-          'ritual_ZN15QObjectRegistry11TargetGuardC1EPS_',
-          self._addressOf(owner),
-      ))
+      self._noteCreation(
+          QObjectRegistry.TargetGuard, lambda: Rituals.callFrom(
+              'QtQmlDesignSupport',
+              'ritual_ZN15QObjectRegistry11TargetGuardC1EPS_',
+              self._addressOf(owner)))
 
     @overload(THIS)
     def __init__(self, other: QObjectRegistry.TargetGuard) -> None:
@@ -300,10 +300,11 @@ class QObjectRegistry(QObject):
       """
       #  QObjectRegistry::TargetGuard::TargetGuard(const
       #      QObjectRegistry::TargetGuard &other)
-      self._noteCreation(QObjectRegistry.TargetGuard, lambda: Rituals.call(
-          'ritual_ZN15QObjectRegistry11TargetGuardC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QObjectRegistry.TargetGuard, lambda: Rituals.callFrom(
+              'QtQmlDesignSupport',
+              'ritual_ZN15QObjectRegistry11TargetGuardC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,10 +368,9 @@ class QObjectRegistry(QObject):
       The text Qt gave back.
     """
     #  QString QObjectRegistry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QObjectRegistry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlDesignSupport', 'ritual_ZN15QObjectRegistry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -401,10 +401,10 @@ class QObjectRegistry(QObject):
     """
     #  QObjectRegistryAttachedType
     #      *QObjectRegistry::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN15QObjectRegistry21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QObjectRegistryAttachedType
     return QObjectRegistryAttachedType._cuteAt(address)
 
@@ -616,10 +616,9 @@ class QObjectRegistry(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QObjectRegistry::QObjectRegistry(QObject *parent)
-    self._noteCreation(QObjectRegistry, lambda: Rituals.call(
-        'ritual_ZN15QObjectRegistryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QObjectRegistry, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport', 'ritual_ZN15QObjectRegistryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -167,9 +167,8 @@ class QActionData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qactiondata.html#QActionData
     """
     #  Qt3DInput::QActionData::QActionData()
-    self._noteCreation(QActionData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput11QActionDataC1Ev',
-    ))
+    self._noteCreation(QActionData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput11QActionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QActionData) -> None:
@@ -189,9 +188,9 @@ class QActionData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QActionData::QActionData(const Qt3DInput::QActionData
     #      &other)
-    self._noteCreation(QActionData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput11QActionDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QActionData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput11QActionDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,10 +116,9 @@ class QQuickCheckLabel(QQuickText):
       The text Qt gave back.
     """
     #  QString QQuickCheckLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickCheckLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN16QQuickCheckLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,10 +201,10 @@ class QQuickCheckLabel(QQuickText):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickCheckLabel::QQuickCheckLabel(QQuickItem *parent)
-    self._noteCreation(QQuickCheckLabel, lambda: Rituals.call(
+    self._noteCreation(QQuickCheckLabel, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN16QQuickCheckLabelC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

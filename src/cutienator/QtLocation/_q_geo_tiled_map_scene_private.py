@@ -758,9 +758,8 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html
     """
     #  QGeoTiledMapScenePrivate::QGeoTiledMapScenePrivate()
-    self._noteCreation(QGeoTiledMapScenePrivate, lambda: Rituals.call(
-        'ritual_ZN24QGeoTiledMapScenePrivateC1Ev',
-    ))
+    self._noteCreation(QGeoTiledMapScenePrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QGeoTiledMapScenePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

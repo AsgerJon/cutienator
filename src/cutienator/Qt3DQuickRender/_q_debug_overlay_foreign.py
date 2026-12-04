@@ -132,9 +132,8 @@ class QDebugOverlayForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdebugoverlayforeign.html#QDebugOverlayForeign
     """
     #  QDebugOverlayForeign::QDebugOverlayForeign()
-    self._noteCreation(QDebugOverlayForeign, lambda: Rituals.call(
-        'ritual_ZN20QDebugOverlayForeignC1Ev',
-    ))
+    self._noteCreation(QDebugOverlayForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN20QDebugOverlayForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDebugOverlayForeign) -> None:
@@ -155,9 +154,9 @@ class QDebugOverlayForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDebugOverlayForeign::QDebugOverlayForeign(const QDebugOverlayForeign
     #      &other)
-    self._noteCreation(QDebugOverlayForeign, lambda: Rituals.call(
-        'ritual_ZN20QDebugOverlayForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDebugOverlayForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN20QDebugOverlayForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

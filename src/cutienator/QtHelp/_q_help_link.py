@@ -168,9 +168,8 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhelplink.html#QHelpLink
     """
     #  QHelpLink::QHelpLink()
-    self._noteCreation(QHelpLink, lambda: Rituals.call(
-        'ritual_ZN9QHelpLinkC1Ev',
-    ))
+    self._noteCreation(QHelpLink, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN9QHelpLinkC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHelpLink) -> None:
@@ -188,9 +187,8 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHelpLink::QHelpLink(const QHelpLink &other)
-    self._noteCreation(QHelpLink, lambda: Rituals.call(
-        'ritual_ZN9QHelpLinkC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHelpLink, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN9QHelpLinkC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

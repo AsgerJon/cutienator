@@ -97,11 +97,10 @@ class ReferenceErrorCtor(QV4.ErrorCtor):
     #  QV4::Object
     #      *QV4::ReferenceErrorCtor::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV418ReferenceErrorCtor16defaultPrototypeEPNS_15Executio'
-        'nEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'nEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

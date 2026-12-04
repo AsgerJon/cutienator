@@ -467,9 +467,9 @@ class QVulkanWindowPrivate(QWindowPrivate):
       """
       #  QVulkanWindowPrivate::FrameResources::FrameResources()
       self._noteCreation(
-          QVulkanWindowPrivate.FrameResources, lambda: Rituals.call(
-              'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1Ev',
-          ))
+          QVulkanWindowPrivate.FrameResources, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVulkanWindowPrivate.FrameResources) -> None:
@@ -492,10 +492,10 @@ class QVulkanWindowPrivate(QWindowPrivate):
       #  QVulkanWindowPrivate::FrameResources::FrameResources(const
       #      QVulkanWindowPrivate::FrameResources &other)
       self._noteCreation(
-          QVulkanWindowPrivate.FrameResources, lambda: Rituals.call(
+          QVulkanWindowPrivate.FrameResources, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -732,9 +732,9 @@ class QVulkanWindowPrivate(QWindowPrivate):
       """
       #  QVulkanWindowPrivate::ImageResources::ImageResources()
       self._noteCreation(
-          QVulkanWindowPrivate.ImageResources, lambda: Rituals.call(
-              'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1Ev',
-          ))
+          QVulkanWindowPrivate.ImageResources, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVulkanWindowPrivate.ImageResources) -> None:
@@ -757,10 +757,10 @@ class QVulkanWindowPrivate(QWindowPrivate):
       #  QVulkanWindowPrivate::ImageResources::ImageResources(const
       #      QVulkanWindowPrivate::ImageResources &other)
       self._noteCreation(
-          QVulkanWindowPrivate.ImageResources, lambda: Rituals.call(
+          QVulkanWindowPrivate.ImageResources, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1654,9 +1654,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
     https://doc.qt.io/qt-6/qvulkanwindowprivate.html#QVulkanWindowPrivate
     """
     #  QVulkanWindowPrivate::QVulkanWindowPrivate()
-    self._noteCreation(QVulkanWindowPrivate, lambda: Rituals.call(
-        'ritual_ZN20QVulkanWindowPrivateC1Ev',
-    ))
+    self._noteCreation(QVulkanWindowPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QVulkanWindowPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -366,12 +366,12 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
     #  Qt3DRender::Render::SkeletonFunctor::SkeletonFunctor(AbstractRenderer
     #      *renderer, SkeletonManager *skeletonManager, JointManager
     #      *jointManager)
-    self._noteCreation(SkeletonFunctor, lambda: Rituals.call(
+    self._noteCreation(SkeletonFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SkeletonFunctorC1EPNS0_16AbstractRen'
         'dererEPNS0_15SkeletonManagerEPNS0_12JointManagerE',
         self._addressOf(renderer), self._addressOf(skeletonManager),
-        self._addressOf(jointManager),
-    ))
+        self._addressOf(jointManager)))
 
   @overload(THIS)
   def __init__(self, other: SkeletonFunctor) -> None:
@@ -393,10 +393,10 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::SkeletonFunctor::SkeletonFunctor(const
     #      Qt3DRender::Render::SkeletonFunctor &other)
-    self._noteCreation(SkeletonFunctor, lambda: Rituals.call(
+    self._noteCreation(SkeletonFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SkeletonFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

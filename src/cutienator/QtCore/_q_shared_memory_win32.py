@@ -88,9 +88,8 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemorywin32.html#runtimeSupportCheck
     """
     #  bool QSharedMemoryWin32::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN18QSharedMemoryWin3219runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryWin3219runtimeSupportCheckEv')
 
   @staticmethod
   @overload(QNativeIpcKey.Type)
@@ -107,10 +106,10 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSharedMemoryWin32::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QSharedMemoryWin328supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +189,8 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsharedmemorywin32.html#QSharedMemoryWin32
     """
     #  QSharedMemoryWin32::QSharedMemoryWin32()
-    self._noteCreation(QSharedMemoryWin32, lambda: Rituals.call(
-        'ritual_ZN18QSharedMemoryWin32C1Ev',
-    ))
+    self._noteCreation(QSharedMemoryWin32, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryWin32C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSharedMemoryWin32) -> None:
@@ -213,9 +211,9 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedMemoryWin32::QSharedMemoryWin32(const QSharedMemoryWin32
     #      &other)
-    self._noteCreation(QSharedMemoryWin32, lambda: Rituals.call(
-        'ritual_ZN18QSharedMemoryWin32C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSharedMemoryWin32, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QSharedMemoryWin32C1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

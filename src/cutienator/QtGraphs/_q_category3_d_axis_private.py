@@ -184,9 +184,8 @@ class QCategory3DAxisPrivate(QAbstract3DAxisPrivate):
     https://doc.qt.io/qt-6/qcategory3daxisprivate.html#QCategory3DAxisPrivate
     """
     #  QCategory3DAxisPrivate::QCategory3DAxisPrivate()
-    self._noteCreation(QCategory3DAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN22QCategory3DAxisPrivateC1Ev',
-    ))
+    self._noteCreation(QCategory3DAxisPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22QCategory3DAxisPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

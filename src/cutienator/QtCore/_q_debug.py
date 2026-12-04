@@ -396,9 +396,9 @@ class QDebug(QIODeviceBase):
         object.
       """
       #  QDebug::Stream::Stream(QIODevice *device)
-      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
-          'ritual_ZN6QDebug6StreamC1EP9QIODevice', self._addressOf(device),
-      ))
+      self._noteCreation(QDebug.Stream, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QDebug6StreamC1EP9QIODevice',
+          self._addressOf(device)))
 
     @overload(QString)
     def __init__(self, string: Optional[QString]) -> None:
@@ -416,9 +416,9 @@ class QDebug(QIODeviceBase):
         object.
       """
       #  QDebug::Stream::Stream(QString *string)
-      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
-          'ritual_ZN6QDebug6StreamC1EP7QString', self._addressOf(string),
-      ))
+      self._noteCreation(QDebug.Stream, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QDebug6StreamC1EP7QString',
+          self._addressOf(string)))
 
     @overload(QByteArray)
     def __init__(self, ba: Optional[QByteArray]) -> None:
@@ -436,9 +436,9 @@ class QDebug(QIODeviceBase):
         object.
       """
       #  QDebug::Stream::Stream(QByteArray *ba)
-      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
-          'ritual_ZN6QDebug6StreamC1EP10QByteArray', self._addressOf(ba),
-      ))
+      self._noteCreation(QDebug.Stream, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QDebug6StreamC1EP10QByteArray',
+          self._addressOf(ba)))
 
     @overload(QtMsgType)
     def __init__(self, t: QtMsgType) -> None:
@@ -455,9 +455,8 @@ class QDebug(QIODeviceBase):
         Passed on as its number.
       """
       #  QDebug::Stream::Stream(QtMsgType t)
-      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
-          'ritual_ZN6QDebug6StreamC1E9QtMsgType', t.value,
-      ))
+      self._noteCreation(QDebug.Stream, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QDebug6StreamC1E9QtMsgType', t.value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,9 +514,8 @@ class QDebug(QIODeviceBase):
     """
     #  QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)
     obj = CuteMixin._memoryOf(obj, None, False)
-    return Rituals.call(
-        'ritual_ZN6QDebug12toStringImplEPFvRS_PKvES2_', s, obj[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebug12toStringImplEPFvRS_PKvES2_', s, obj[0])
 
   @staticmethod
   @overload(int, object)
@@ -551,9 +549,8 @@ class QDebug(QIODeviceBase):
     """
     #  QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void *obj)
     obj = CuteMixin._memoryOf(obj, None, False)
-    address = Rituals.call(
-        'ritual_ZN6QDebug11toBytesImplEPFvRS_PKvES2_', s, obj[0],
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebug11toBytesImplEPFvRS_PKvES2_', s, obj[0])
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1025,9 +1022,8 @@ class QDebug(QIODeviceBase):
       object.
     """
     #  QDebug::QDebug(QIODevice *device)
-    self._noteCreation(QDebug, lambda: Rituals.call(
-        'ritual_ZN6QDebugC1EP9QIODevice', self._addressOf(device),
-    ))
+    self._noteCreation(QDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebugC1EP9QIODevice', self._addressOf(device)))
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
@@ -1045,9 +1041,8 @@ class QDebug(QIODeviceBase):
       object.
     """
     #  QDebug::QDebug(QString *string)
-    self._noteCreation(QDebug, lambda: Rituals.call(
-        'ritual_ZN6QDebugC1EP7QString', self._addressOf(string),
-    ))
+    self._noteCreation(QDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebugC1EP7QString', self._addressOf(string)))
 
   @overload(QByteArray)
   def __init__(self, bytes: Optional[QByteArray]) -> None:
@@ -1065,9 +1060,9 @@ class QDebug(QIODeviceBase):
       object.
     """
     #  QDebug::QDebug(QByteArray *bytes)
-    self._noteCreation(QDebug, lambda: Rituals.call(
-        'ritual_ZN6QDebugC1EP10QByteArray', self._addressOf(bytes),
-    ))
+    self._noteCreation(QDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebugC1EP10QByteArray',
+        self._addressOf(bytes)))
 
   @overload(QtMsgType)
   def __init__(self, t: QtMsgType) -> None:
@@ -1084,9 +1079,8 @@ class QDebug(QIODeviceBase):
       Passed on as its number.
     """
     #  QDebug::QDebug(QtMsgType t)
-    self._noteCreation(QDebug, lambda: Rituals.call(
-        'ritual_ZN6QDebugC1E9QtMsgType', t.value,
-    ))
+    self._noteCreation(QDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebugC1E9QtMsgType', t.value))
 
   @overload(THIS)
   def __init__(self, o: QDebug) -> None:
@@ -1104,9 +1098,8 @@ class QDebug(QIODeviceBase):
       own.
     """
     #  QDebug::QDebug(const QDebug &o)
-    self._noteCreation(QDebug, lambda: Rituals.call(
-        'ritual_ZN6QDebugC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QDebug, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QDebugC1ERKS_', self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

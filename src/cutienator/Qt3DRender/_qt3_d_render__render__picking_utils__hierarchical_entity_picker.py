@@ -451,11 +451,11 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
     #      HierarchicalEntityPicker(const RayCasting::QRay3D &ray, bool
     #      requireObjectPicker)
-    self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.call(
+    self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPick'
-        'erC1ERKNS_10RayCasting6QRay3DEb',
-        self._valueOf(ray), requireObjectPicker,
-    ))
+        'erC1ERKNS_10RayCasting6QRay3DEb', self._valueOf(ray),
+        requireObjectPicker))
 
   @overload(THIS)
   def __init__(self, other: HierarchicalEntityPicker) -> None:
@@ -480,11 +480,10 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
     #      HierarchicalEntityPicker(const
     #      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker &other)
-    self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.call(
+    self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPick'
-        'erC1ERKS2_',
-        self._valueOf(other),
-    ))
+        'erC1ERKS2_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -413,10 +413,10 @@ class QPagedPaintDevice(QPaintDevice):
       object.
     """
     #  QPagedPaintDevice::QPagedPaintDevice(QPagedPaintDevicePrivate *dd)
-    self._noteCreation(QPagedPaintDevice, lambda: Rituals.call(
+    self._noteCreation(QPagedPaintDevice, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QPagedPaintDeviceC1EP24QPagedPaintDevicePrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

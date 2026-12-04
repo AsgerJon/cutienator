@@ -226,10 +226,9 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(const
     #      QQmltcObjectCreationHelper *base, qsizetype localOffset)
-    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
-        'ritual_ZN26QQmltcObjectCreationHelperC1EPKS_x',
-        self._addressOf(base), localOffset,
-    ))
+    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1EPKS_x',
+        self._addressOf(base), localOffset))
 
   @overload(THIS)
   def __init__(self, other: QQmltcObjectCreationHelper) -> None:
@@ -250,9 +249,9 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(const
     #      QQmltcObjectCreationHelper &other)
-    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
-        'ritual_ZN26QQmltcObjectCreationHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1ERKS_',
+        self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, data: object, size: int) -> None:
@@ -280,9 +279,9 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     #  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(QObject **data,
     #      qsizetype size)
     data = self._memoryOf(data, ctypes.c_void_p, True)
-    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
-        'ritual_ZN26QQmltcObjectCreationHelperC1EPP7QObjectx', data[0], size,
-    ))
+    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1EPP7QObjectx',
+        data[0], size))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

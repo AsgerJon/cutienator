@@ -127,9 +127,8 @@ class MemberFunctionData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-memberfunctiondata.html
     """
     #  QV4::Heap::MemberFunctionData::MemberFunctionData()
-    self._noteCreation(MemberFunctionData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap18MemberFunctionDataC1Ev',
-    ))
+    self._noteCreation(MemberFunctionData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap18MemberFunctionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MemberFunctionData) -> None:
@@ -150,10 +149,9 @@ class MemberFunctionData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::MemberFunctionData::MemberFunctionData(const
     #      QV4::Heap::MemberFunctionData &other)
-    self._noteCreation(MemberFunctionData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap18MemberFunctionDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::MemberFunctionData'),
-    ))
+    self._noteCreation(MemberFunctionData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap18MemberFunctionDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::MemberFunctionData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

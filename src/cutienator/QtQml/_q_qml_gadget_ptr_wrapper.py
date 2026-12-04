@@ -140,10 +140,9 @@ class QQmlGadgetPtrWrapper(QObject):
       The text Qt gave back.
     """
     #  QString QQmlGadgetPtrWrapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQmlGadgetPtrWrapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlGadgetPtrWrapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQmlEngine, QMetaType)
@@ -178,10 +177,10 @@ class QQmlGadgetPtrWrapper(QObject):
     """
     #  QQmlGadgetPtrWrapper *QQmlGadgetPtrWrapper::instance(QQmlEngine
     #      *engine, QMetaType type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlGadgetPtrWrapper8instanceEP10QQmlEngine9QMetaType',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
-    )
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type))
     return QQmlGadgetPtrWrapper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,10 +434,10 @@ class QQmlGadgetPtrWrapper(QObject):
     """
     #  QQmlGadgetPtrWrapper::QQmlGadgetPtrWrapper(QQmlValueType *valueType,
     #      QObject *parent)
-    self._noteCreation(QQmlGadgetPtrWrapper, lambda: Rituals.call(
+    self._noteCreation(QQmlGadgetPtrWrapper, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlGadgetPtrWrapperC1EP13QQmlValueTypeP7QObject',
-        self._addressOf(valueType), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(valueType), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -409,10 +409,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCanvasImagePattern &lhs, const
     #      QCanvasImagePattern &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QCanvasImagePatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK19QCanvasImagePatternS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -441,10 +440,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCanvasImagePattern &lhs, const
     #      QCanvasImagePattern &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QCanvasImagePatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK19QCanvasImagePatternS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -480,10 +478,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasImagePattern
     #      &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK19QCanvasImagePattern',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK19QCanvasImagePattern',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -509,10 +506,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCanvasImagePattern &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QCanvasImagePattern',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK19QCanvasImagePattern',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -540,9 +536,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
     """
     #  QCanvasImagePattern::QCanvasImagePattern()
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImagePatternC1Ev',
-    ))
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1Ev'))
 
   @overload(QCanvasImage)
   def __init__(self, image: QCanvasImage) -> None:
@@ -562,10 +557,10 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage',
-        self._valueOf(image),
-    ))
+        self._valueOf(image)))
 
   @overload(QCanvasImage, QPointF, QSizeF)
   def __init__(
@@ -600,11 +595,11 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image,
     #      QPointF startPosition, QSizeF imageSize)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage7QPointF6QSizeF',
         self._valueOf(image), self._valueOf(startPosition, 'QPointF'),
-        self._valueOf(imageSize),
-    ))
+        self._valueOf(imageSize)))
 
   @overload(QCanvasImage, float, float, float, float)
   def __init__(
@@ -645,10 +640,10 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image,
     #      qreal startX, qreal startY, qreal imageWidth, qreal imageHeight)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImagedddd',
-        self._valueOf(image), startX, startY, imageWidth, imageHeight,
-    ))
+        self._valueOf(image), startX, startY, imageWidth, imageHeight))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasImagePattern) -> None:
@@ -669,9 +664,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImagePattern::QCanvasImagePattern(const QCanvasImagePattern
     #      &a0)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImagePatternC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QCanvasImagePatternPrivate)
   @overload(NoneType)
@@ -693,10 +688,10 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImagePattern::QCanvasImagePattern(QCanvasImagePatternPrivate
     #      *p)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.call(
+    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1EP26QCanvasImagePatternPrivate',
-        self._addressOf(p),
-    ))
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,9 +153,9 @@ class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign()
     self._noteCreation(
-        QQuickSplitHandleAttachedForeign, lambda: Rituals.call(
-            'ritual_ZN32QQuickSplitHandleAttachedForeignC1Ev',
-        ))
+        QQuickSplitHandleAttachedForeign, lambda: Rituals.callFrom(
+            'QtQuickControls2Basic',
+            'ritual_ZN32QQuickSplitHandleAttachedForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickSplitHandleAttachedForeign) -> None:
@@ -179,10 +179,10 @@ class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
     #      QQuickSplitHandleAttachedForeign(const
     #      QQuickSplitHandleAttachedForeign &other)
     self._noteCreation(
-        QQuickSplitHandleAttachedForeign, lambda: Rituals.call(
+        QQuickSplitHandleAttachedForeign, lambda: Rituals.callFrom(
+            'QtQuickControls2Basic',
             'ritual_ZN32QQuickSplitHandleAttachedForeignC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -215,9 +215,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-value.html#Value
     """
     #  QCss::Value::Value()
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN4QCss5ValueC1Ev',
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss5ValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -235,9 +234,8 @@ class Value(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Value::Value(const QCss::Value &other)
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN4QCss5ValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss5ValueC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

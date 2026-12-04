@@ -146,9 +146,8 @@ class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickpopupforeign.html#QQuickPopupForeign
     """
     #  QQuickPopupForeign::QQuickPopupForeign()
-    self._noteCreation(QQuickPopupForeign, lambda: Rituals.call(
-        'ritual_ZN18QQuickPopupForeignC1Ev',
-    ))
+    self._noteCreation(QQuickPopupForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN18QQuickPopupForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickPopupForeign) -> None:
@@ -169,9 +168,9 @@ class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPopupForeign::QQuickPopupForeign(const QQuickPopupForeign
     #      &other)
-    self._noteCreation(QQuickPopupForeign, lambda: Rituals.call(
-        'ritual_ZN18QQuickPopupForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickPopupForeign, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN18QQuickPopupForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -206,9 +206,10 @@ class MapIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::MapIteratorObjectOffsetStruct::
     #      MapIteratorObjectOffsetStruct()
-    self._noteCreation(MapIteratorObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(
+        MapIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MapIteratorObjectOffsetStruct) -> None:
@@ -231,10 +232,11 @@ class MapIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::MapIteratorObjectOffsetStruct::
     #      MapIteratorObjectOffsetStruct(const
     #      QV4::Heap::MapIteratorObjectOffsetStruct &other)
-    self._noteCreation(MapIteratorObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::MapIteratorObjectOffsetStruct'),
-    ))
+    self._noteCreation(
+        MapIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1ERKS1_',
+            self._valueOf(other, 'QV4::Heap::MapIteratorObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

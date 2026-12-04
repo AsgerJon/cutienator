@@ -178,10 +178,9 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCapturableWindow &lhs, const QCapturableWindow
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK17QCapturableWindowS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZeqRK17QCapturableWindowS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -209,10 +208,9 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCapturableWindow &lhs, const QCapturableWindow
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK17QCapturableWindowS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZneRK17QCapturableWindowS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -244,10 +242,9 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCapturableWindow &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK17QCapturableWindow',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_Zls6QDebugRK17QCapturableWindow',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -274,9 +271,8 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcapturablewindow.html#QCapturableWindow
     """
     #  QCapturableWindow::QCapturableWindow()
-    self._noteCreation(QCapturableWindow, lambda: Rituals.call(
-        'ritual_ZN17QCapturableWindowC1Ev',
-    ))
+    self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QCapturableWindowC1Ev'))
 
   @overload(QWindow)
   @overload(NoneType)
@@ -297,9 +293,9 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCapturableWindow::QCapturableWindow(QWindow *window)
-    self._noteCreation(QCapturableWindow, lambda: Rituals.call(
-        'ritual_ZN17QCapturableWindowC1EP7QWindow', self._addressOf(window),
-    ))
+    self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QCapturableWindowC1EP7QWindow',
+        self._addressOf(window)))
 
   @overload(THIS)
   def __init__(self, other: QCapturableWindow) -> None:
@@ -319,9 +315,9 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCapturableWindow::QCapturableWindow(const QCapturableWindow &other)
-    self._noteCreation(QCapturableWindow, lambda: Rituals.call(
-        'ritual_ZN17QCapturableWindowC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QCapturableWindowC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QCapturableWindowPrivate)
   def __init__(
@@ -345,10 +341,10 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     """
     #  QCapturableWindow::QCapturableWindow(QCapturableWindowPrivate
     #      *capturablePrivate)
-    self._noteCreation(QCapturableWindow, lambda: Rituals.call(
+    self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN17QCapturableWindowC1EP24QCapturableWindowPrivate',
-        self._addressOf(capturablePrivate),
-    ))
+        self._addressOf(capturablePrivate)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

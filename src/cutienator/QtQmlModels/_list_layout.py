@@ -340,9 +340,8 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/listlayout-role.html#Role
       """
       #  ListLayout::Role::Role()
-      self._noteCreation(ListLayout.Role, lambda: Rituals.call(
-          'ritual_ZN10ListLayout4RoleC1Ev',
-      ))
+      self._noteCreation(ListLayout.Role, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN10ListLayout4RoleC1Ev'))
 
     @overload(THIS)
     @overload(NoneType)
@@ -361,9 +360,9 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  ListLayout::Role::Role(const Role *other)
-      self._noteCreation(ListLayout.Role, lambda: Rituals.call(
-          'ritual_ZN10ListLayout4RoleC1EPKS0_', self._addressOf(other),
-      ))
+      self._noteCreation(ListLayout.Role, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN10ListLayout4RoleC1EPKS0_',
+          self._addressOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,10 +423,9 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void ListLayout::sync(ListLayout *src, ListLayout *target)
-    Rituals.call(
-        'ritual_ZN10ListLayout4syncEPS_S0_',
-        CuteMixin._addressOf(src), CuteMixin._addressOf(target),
-    )
+    Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN10ListLayout4syncEPS_S0_',
+        CuteMixin._addressOf(src), CuteMixin._addressOf(target))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,9 +639,8 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/listlayout.html#ListLayout
     """
     #  ListLayout::ListLayout()
-    self._noteCreation(ListLayout, lambda: Rituals.call(
-        'ritual_ZN10ListLayoutC1Ev',
-    ))
+    self._noteCreation(ListLayout, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN10ListLayoutC1Ev'))
 
   @overload(THIS)
   @overload(NoneType)
@@ -662,9 +659,9 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  ListLayout::ListLayout(const ListLayout *other)
-    self._noteCreation(ListLayout, lambda: Rituals.call(
-        'ritual_ZN10ListLayoutC1EPKS_', self._addressOf(other),
-    ))
+    self._noteCreation(ListLayout, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN10ListLayoutC1EPKS_',
+        self._addressOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

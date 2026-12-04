@@ -760,9 +760,8 @@ class QGeoManeuverPrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeomaneuverprivate.html#QGeoManeuverPrivate
     """
     #  QGeoManeuverPrivate::QGeoManeuverPrivate()
-    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.call(
-        'ritual_ZN19QGeoManeuverPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoManeuverPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoManeuverPrivate) -> None:
@@ -783,9 +782,9 @@ class QGeoManeuverPrivate(QSharedData):
     """
     #  QGeoManeuverPrivate::QGeoManeuverPrivate(const QGeoManeuverPrivate
     #      &other)
-    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.call(
-        'ritual_ZN19QGeoManeuverPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoManeuverPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

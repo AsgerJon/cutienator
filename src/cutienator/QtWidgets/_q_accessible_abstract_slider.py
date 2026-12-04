@@ -346,11 +346,10 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
     """
     #  QAccessibleAbstractSlider::QAccessibleAbstractSlider(QWidget *w,
     #      QAccessible::Role r)
-    self._noteCreation(QAccessibleAbstractSlider, lambda: Rituals.call(
+    self._noteCreation(QAccessibleAbstractSlider, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN25QAccessibleAbstractSliderC1EP7QWidgetN11QAccessible4Rol'
-        'eE',
-        self._addressOf(w), r.value,
-    ))
+        'eE', self._addressOf(w), r.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

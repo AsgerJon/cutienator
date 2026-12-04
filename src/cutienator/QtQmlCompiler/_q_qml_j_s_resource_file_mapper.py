@@ -279,9 +279,9 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSResourceFileMapper::Entry::Entry()
       self._noteCreation(
-          QQmlJSResourceFileMapper.Entry, lambda: Rituals.call(
-              'ritual_ZN24QQmlJSResourceFileMapper5EntryC1Ev',
-          ))
+          QQmlJSResourceFileMapper.Entry, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN24QQmlJSResourceFileMapper5EntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSResourceFileMapper.Entry) -> None:
@@ -304,10 +304,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       #  QQmlJSResourceFileMapper::Entry::Entry(const
       #      QQmlJSResourceFileMapper::Entry &other)
       self._noteCreation(
-          QQmlJSResourceFileMapper.Entry, lambda: Rituals.call(
+          QQmlJSResourceFileMapper.Entry, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN24QQmlJSResourceFileMapper5EntryC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,9 +523,9 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSResourceFileMapper::Filter::Filter()
       self._noteCreation(
-          QQmlJSResourceFileMapper.Filter, lambda: Rituals.call(
-              'ritual_ZN24QQmlJSResourceFileMapper6FilterC1Ev',
-          ))
+          QQmlJSResourceFileMapper.Filter, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN24QQmlJSResourceFileMapper6FilterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSResourceFileMapper.Filter) -> None:
@@ -548,10 +548,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       #  QQmlJSResourceFileMapper::Filter::Filter(const
       #      QQmlJSResourceFileMapper::Filter &other)
       self._noteCreation(
-          QQmlJSResourceFileMapper.Filter, lambda: Rituals.call(
+          QQmlJSResourceFileMapper.Filter, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN24QQmlJSResourceFileMapper6FilterC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,9 +593,9 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       back. Python owns it.
     """
     #  Filter QQmlJSResourceFileMapper::allQmlJSFilter()
-    address = Rituals.call(
-        'ritual_ZN24QQmlJSResourceFileMapper14allQmlJSFilterEv',
-    )
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN24QQmlJSResourceFileMapper14allQmlJSFilterEv')
     return QQmlJSResourceFileMapper.Filter._cuteOwning(address)
 
   @staticmethod
@@ -622,10 +622,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
       back. Python owns it.
     """
     #  Filter QQmlJSResourceFileMapper::localFileFilter(const QString &file)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN24QQmlJSResourceFileMapper15localFileFilterERK7QString',
-        file,
-    )
+        file)
     return QQmlJSResourceFileMapper.Filter._cuteOwning(address)
 
   @staticmethod
@@ -653,10 +653,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     """
     #  Filter QQmlJSResourceFileMapper::resourceFileFilter(const QString
     #      &file)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN24QQmlJSResourceFileMapper18resourceFileFilterERK7QString',
-        file,
-    )
+        file)
     return QQmlJSResourceFileMapper.Filter._cuteOwning(address)
 
   @staticmethod
@@ -685,11 +685,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     """
     #  Filter QQmlJSResourceFileMapper::resourceQmlDirectoryFilter(const
     #      QString &directory)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN24QQmlJSResourceFileMapper26resourceQmlDirectoryFilterERK'
-        '7QString',
-        directory,
-    )
+        '7QString', directory)
     return QQmlJSResourceFileMapper.Filter._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,10 +958,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSResourceFileMapper::QQmlJSResourceFileMapper(const QStringList
     #      &resourceFiles)
-    self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.call(
+    self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN24QQmlJSResourceFileMapperC1ERK5QListI7QStringE',
-        self._valueOf(resourceFiles),
-    ))
+        self._valueOf(resourceFiles)))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSResourceFileMapper) -> None:
@@ -983,9 +982,9 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSResourceFileMapper::QQmlJSResourceFileMapper(const
     #      QQmlJSResourceFileMapper &other)
-    self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.call(
-        'ritual_ZN24QQmlJSResourceFileMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN24QQmlJSResourceFileMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

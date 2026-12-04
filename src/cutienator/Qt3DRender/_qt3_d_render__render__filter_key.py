@@ -256,9 +256,8 @@ class FilterKey(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-filterkey.html#FilterKey
     """
     #  Qt3DRender::Render::FilterKey::FilterKey()
-    self._noteCreation(FilterKey, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9FilterKeyC1Ev',
-    ))
+    self._noteCreation(FilterKey, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9FilterKeyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

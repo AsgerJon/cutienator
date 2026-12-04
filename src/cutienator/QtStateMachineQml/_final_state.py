@@ -130,10 +130,9 @@ class FinalState(QFinalState):
       The text Qt gave back.
     """
     #  QString FinalState::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10FinalState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN10FinalState2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_childrenComputedProperty_offset() -> int:
@@ -145,10 +144,10 @@ class FinalState(QFinalState):
     https://doc.qt.io/qt-6/finalstate.html
     """
     #  size_t FinalState::_qt_property_m_childrenComputedProperty_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtStateMachineQml',
         'ritual_ZN10FinalState46_qt_property_m_childrenComputedProperty_off'
-        'setEv',
-    )
+        'setEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,9 +224,9 @@ class FinalState(QFinalState):
       object. May be left out, as in Qt: it is then None.
     """
     #  FinalState::FinalState(QState *parent)
-    self._noteCreation(FinalState, lambda: Rituals.call(
-        'ritual_ZN10FinalStateC1EP6QState', self._addressOf(parent),
-    ))
+    self._noteCreation(FinalState, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN10FinalStateC1EP6QState',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

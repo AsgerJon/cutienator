@@ -193,10 +193,10 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
       object.
     """
     #  qdesigner_internal::CECommand::CECommand(ConnectionEdit *edit)
-    self._noteCreation(CECommand, lambda: Rituals.call(
+    self._noteCreation(CECommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal9CECommandC1EPNS_14ConnectionEditE',
-        self._addressOf(edit),
-    ))
+        self._addressOf(edit)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

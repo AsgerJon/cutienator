@@ -296,10 +296,10 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::EntityVisitor::EntityVisitor(NodeManagers
     #      *manager)
-    self._noteCreation(EntityVisitor, lambda: Rituals.call(
+    self._noteCreation(EntityVisitor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13EntityVisitorC1EPNS0_12NodeManagersE',
-        self._addressOf(manager),
-    ))
+        self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: EntityVisitor) -> None:
@@ -321,10 +321,9 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::EntityVisitor::EntityVisitor(const
     #      Qt3DRender::Render::EntityVisitor &other)
-    self._noteCreation(EntityVisitor, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13EntityVisitorC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(EntityVisitor, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EntityVisitorC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

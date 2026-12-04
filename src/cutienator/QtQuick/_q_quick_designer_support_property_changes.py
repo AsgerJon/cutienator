@@ -105,11 +105,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportPropertyChanges::detachFromState(QObject
     #      *propertyChanges)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges15detachFromStateEP'
-        '7QObject',
-        CuteMixin._addressOf(propertyChanges, 'QObject'),
-    )
+        '7QObject', CuteMixin._addressOf(propertyChanges, 'QObject'))
 
   @staticmethod
   @overload(QObject)
@@ -132,11 +131,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportPropertyChanges::attachToState(QObject
     #      *propertyChanges)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges13attachToStateEP7Q'
-        'Object',
-        CuteMixin._addressOf(propertyChanges, 'QObject'),
-    )
+        'Object', CuteMixin._addressOf(propertyChanges, 'QObject'))
 
   @staticmethod
   @overload(QObject)
@@ -166,11 +164,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QQuickDesignerSupportPropertyChanges::targetObject(QObject
     #      *propertyChanges)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges12targetObjectEP7QO'
-        'bject',
-        CuteMixin._addressOf(propertyChanges, 'QObject'),
-    )
+        'bject', CuteMixin._addressOf(propertyChanges, 'QObject'))
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -204,12 +201,12 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportPropertyChanges::removeProperty(QObject
     #      *propertyChanges, const QQuickDesignerSupport::PropertyName
     #      &propertyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges14removePropertyEP7'
         'QObjectRK10QByteArray',
         CuteMixin._addressOf(propertyChanges, 'QObject'),
-        CuteMixin._valueOf(propertyName),
-    )
+        CuteMixin._valueOf(propertyName))
 
   @staticmethod
   @overload(QObject, QByteArray)
@@ -247,12 +244,12 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #  QVariant QQuickDesignerSupportPropertyChanges::getProperty(QObject
     #      *propertyChanges, const QQuickDesignerSupport::PropertyName
     #      &propertyName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges11getPropertyEP7QOb'
         'jectRK10QByteArray',
         CuteMixin._addressOf(propertyChanges, 'QObject'),
-        CuteMixin._valueOf(propertyName),
-    )
+        CuteMixin._valueOf(propertyName))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -291,12 +288,12 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportPropertyChanges::changeValue(QObject
     #      *propertyChanges, const QQuickDesignerSupport::PropertyName
     #      &propertyName, const QVariant &value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges11changeValueEP7QOb'
         'jectRK10QByteArrayRK8QVariant',
         CuteMixin._addressOf(propertyChanges, 'QObject'),
-        CuteMixin._valueOf(propertyName), CuteMixin._valueOf(value),
-    )
+        CuteMixin._valueOf(propertyName), CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(QObject, QByteArray, str)
@@ -332,12 +329,12 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportPropertyChanges::changeExpression(QObject
     #      *propertyChanges, const QQuickDesignerSupport::PropertyName
     #      &propertyName, const QString &expression)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges16changeExpressionE'
         'P7QObjectRK10QByteArrayRK7QString',
         CuteMixin._addressOf(propertyChanges, 'QObject'),
-        CuteMixin._valueOf(propertyName), expression,
-    )
+        CuteMixin._valueOf(propertyName), expression)
 
   @staticmethod
   @overload(QObject)
@@ -367,11 +364,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QQuickDesignerSupportPropertyChanges::stateObject(QObject
     #      *propertyChanges)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges11stateObjectEP7QOb'
-        'ject',
-        CuteMixin._addressOf(propertyChanges, 'QObject'),
-    )
+        'ject', CuteMixin._addressOf(propertyChanges, 'QObject'))
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -395,11 +391,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickDesignerSupportPropertyChanges::isNormalProperty(const
     #      QQuickDesignerSupport::PropertyName &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN36QQuickDesignerSupportPropertyChanges16isNormalPropertyE'
-        'RK10QByteArray',
-        CuteMixin._valueOf(propertyName),
-    )
+        'RK10QByteArray', CuteMixin._valueOf(propertyName))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,9 +462,9 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #  QQuickDesignerSupportPropertyChanges::
     #      QQuickDesignerSupportPropertyChanges()
     self._noteCreation(
-        QQuickDesignerSupportPropertyChanges, lambda: Rituals.call(
-            'ritual_ZN36QQuickDesignerSupportPropertyChangesC1Ev',
-        ))
+        QQuickDesignerSupportPropertyChanges, lambda: Rituals.callFrom(
+            'QtQuick',
+            'ritual_ZN36QQuickDesignerSupportPropertyChangesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupportPropertyChanges) -> None:
@@ -493,10 +488,10 @@ class QQuickDesignerSupportPropertyChanges(CuteMixin, metaclass=MetaCute):
     #      QQuickDesignerSupportPropertyChanges(const
     #      QQuickDesignerSupportPropertyChanges &other)
     self._noteCreation(
-        QQuickDesignerSupportPropertyChanges, lambda: Rituals.call(
+        QQuickDesignerSupportPropertyChanges, lambda: Rituals.callFrom(
+            'QtQuick',
             'ritual_ZN36QQuickDesignerSupportPropertyChangesC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

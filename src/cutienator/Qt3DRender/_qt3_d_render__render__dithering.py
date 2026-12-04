@@ -127,9 +127,8 @@ class Dithering(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-dithering.html#Dithering
     """
     #  Qt3DRender::Render::Dithering::Dithering()
-    self._noteCreation(Dithering, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9DitheringC1Ev',
-    ))
+    self._noteCreation(Dithering, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9DitheringC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Dithering) -> None:
@@ -150,10 +149,9 @@ class Dithering(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::Dithering::Dithering(const
     #      Qt3DRender::Render::Dithering &other)
-    self._noteCreation(Dithering, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9DitheringC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Dithering, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9DitheringC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

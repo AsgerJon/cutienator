@@ -116,10 +116,9 @@ class QTextureBuffer(Qt3DRender.QAbstractTexture):
     """
     #  QString Qt3DRender::QTextureBuffer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QTextureBuffer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QTextureBuffer2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,10 +203,10 @@ class QTextureBuffer(Qt3DRender.QAbstractTexture):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QTextureBuffer::QTextureBuffer(Qt3DCore::QNode *parent)
-    self._noteCreation(QTextureBuffer, lambda: Rituals.call(
+    self._noteCreation(QTextureBuffer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QTextureBufferC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -287,9 +287,8 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     https://doc.qt.io/qt-6/qgeopathprivateeager.html#QGeoPathPrivateEager
     """
     #  QGeoPathPrivateEager::QGeoPathPrivateEager()
-    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.call(
-        'ritual_ZN20QGeoPathPrivateEagerC1Ev',
-    ))
+    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoPathPrivateEagerC1Ev'))
 
   @overload(QList[QGeoCoordinate])
   @overload(QList[QGeoCoordinate], float)
@@ -319,10 +318,10 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     """
     #  QGeoPathPrivateEager::QGeoPathPrivateEager(const QList<QGeoCoordinate>
     #      &path, const qreal width)
-    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.call(
+    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN20QGeoPathPrivateEagerC1ERK5QListI14QGeoCoordinateEd',
-        self._valueOf(path), width,
-    ))
+        self._valueOf(path), width))
 
   @overload(THIS)
   def __init__(self, other: QGeoPathPrivateEager) -> None:
@@ -343,9 +342,9 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     """
     #  QGeoPathPrivateEager::QGeoPathPrivateEager(const QGeoPathPrivateEager
     #      &other)
-    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.call(
-        'ritual_ZN20QGeoPathPrivateEagerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoPathPrivateEagerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

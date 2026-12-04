@@ -128,9 +128,9 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpcwritemessageinterceptor.html
     """
     #  QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()
-    self._noteCreation(QGrpcWriteMessageInterceptor, lambda: Rituals.call(
-        'ritual_ZN28QGrpcWriteMessageInterceptorC1Ev',
-    ))
+    self._noteCreation(
+        QGrpcWriteMessageInterceptor, lambda: Rituals.callFrom(
+            'QtGrpc', 'ritual_ZN28QGrpcWriteMessageInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

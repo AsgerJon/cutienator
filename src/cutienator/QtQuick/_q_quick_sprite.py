@@ -143,10 +143,9 @@ class QQuickSprite(QQuickStochasticState):
       The text Qt gave back.
     """
     #  QString QQuickSprite::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickSprite2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickSprite2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -983,10 +982,9 @@ class QQuickSprite(QQuickStochasticState):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSprite::QQuickSprite(QObject *parent)
-    self._noteCreation(QQuickSprite, lambda: Rituals.call(
-        'ritual_ZN12QQuickSpriteC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickSprite, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickSpriteC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

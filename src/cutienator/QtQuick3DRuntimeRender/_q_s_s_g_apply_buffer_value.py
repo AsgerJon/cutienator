@@ -226,10 +226,10 @@ class QSSGApplyBufferValue(QSSGCommand):
     """
     #  QSSGApplyBufferValue::QSSGApplyBufferValue(const QByteArray
     #      &bufferName, const QByteArray &shaderSampler)
-    self._noteCreation(QSSGApplyBufferValue, lambda: Rituals.call(
+    self._noteCreation(QSSGApplyBufferValue, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGApplyBufferValueC1ERK10QByteArrayS2_',
-        self._valueOf(bufferName), self._valueOf(shaderSampler),
-    ))
+        self._valueOf(bufferName), self._valueOf(shaderSampler)))
 
   @overload(THIS)
   def __init__(self, command: QSSGApplyBufferValue) -> None:
@@ -250,9 +250,9 @@ class QSSGApplyBufferValue(QSSGCommand):
     """
     #  QSSGApplyBufferValue::QSSGApplyBufferValue(const QSSGApplyBufferValue
     #      &command)
-    self._noteCreation(QSSGApplyBufferValue, lambda: Rituals.call(
-        'ritual_ZN20QSSGApplyBufferValueC1ERKS_', self._valueOf(command),
-    ))
+    self._noteCreation(QSSGApplyBufferValue, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGApplyBufferValueC1ERKS_',
+        self._valueOf(command)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

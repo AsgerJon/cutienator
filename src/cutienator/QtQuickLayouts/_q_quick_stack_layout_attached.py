@@ -129,10 +129,9 @@ class QQuickStackLayoutAttached(QObject):
     """
     #  QString QQuickStackLayoutAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuickStackLayoutAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN25QQuickStackLayoutAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,10 +415,9 @@ class QQuickStackLayoutAttached(QObject):
       object.
     """
     #  QQuickStackLayoutAttached::QQuickStackLayoutAttached(QObject *object)
-    self._noteCreation(QQuickStackLayoutAttached, lambda: Rituals.call(
-        'ritual_ZN25QQuickStackLayoutAttachedC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+    self._noteCreation(QQuickStackLayoutAttached, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN25QQuickStackLayoutAttachedC1EP7QObject',
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,10 +19,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
 class CuteMap(CuteMixin, metaclass=MetaCute):
   """
-  The maps of Qt: QMap and QHash, each standing for a value at each of
-  its keys. Qt has one class of map for each kind of key and value, and
-  so has cutienator: 'QMap[int, QVariant]' is the class of the maps
-  from a number to a QVariant, which C++ writes 'QMap<int, QVariant>'.
+  The maps of Qt: QMap, QHash, QMultiMap and QMultiHash, each standing
+  for a value at each of its keys, or, in a QMultiMap and a QMultiHash,
+  for one or more values at each. Qt has one class of map for each template
+  class of key and value, and so has cutienator: 'QMap[int, QVariant]' is the
+  class of the maps from a number to a QVariant, which C++ writes
+  'QMap<int, QVariant>'.
 
     roles = QMap[int, QVariant]({1: QVariant('a')})
     len(roles), roles[1], 1 in roles
@@ -36,32 +38,36 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   Terms
   -----
 
-  - A kind is one class of map: the QMaps from a number to a QVariant
-    are one kind, the QHashes from a number to a QByteArray another.
-    C++ has compiled code for the kinds its own functions hand around,
-    and for no others.
-  - A root is 'QMap' or 'QHash' itself, which is of no kind.
+  - A specialization is one class of map: the QMaps from a number to a
+    QVariant are one specialization, the QHashes from a number to a
+    QByteArray another. C++ has compiled code for the specializations its
+    own functions hand around, and for no others.
+  - A root is 'QMap', 'QHash', 'QMultiMap' or 'QMultiHash' itself,
+    which is of no specialization.
 
   What to expect
   --------------
 
-  - A key is an 'int' or a 'str', as its kind says, and a value is of
-    the class its kind holds. Anything else is refused with
-    'TypeError', on the line that hands it over.
+  - A key and a value are each what its specialization says: text, a 'str'; a
+    number, an 'int' or a 'float' (Qt's 'int' and 'qreal'), or a number
+    Qt names otherwise, named so, as "QHash[int, 'qsizetype']"; a member
+    of an enum of Qt; or an object of a class of Qt, as 'QByteArray'.
+    Anything else is refused with 'TypeError', on the line that hands it
+    over.
   - 'QMap[...]' with what Qt has no map of raises 'TypeError'.
   - A function of Qt that takes a map takes a dict of Python as well:
     the map of Qt is made from it, every key and value checked, and the
     call is refused when one does not fit.
   - A function of Qt that gives a map gives an object of the class of
-    its kind. It reads as a dict of Python reads: 'len', '[key]', 'in'
-    and 'for', which goes through the keys. It is a copy, which Python
+    its specialization. It reads as a dict of Python reads: 'len', '[key]',
+    'in' and 'for', which goes through the keys. It is a copy, which Python
     owns: changing it changes nothing in Qt.
   - '[key]' raises 'KeyError' for a key the map does not have. Qt's
     own 'value(key)' gives a value made from nothing for such a key,
     and so does 'value' here.
-  - A map never waits for the class of its values. 'QMap[int,
-    QVariant]' is the class of that kind from the line that names it,
-    also where QVariant is still a 'WAIT', and brings the file of
+  - A map never waits for the class of its keys or values. 'QMap[int,
+    QVariant]' is the class of that specialization from the line that names
+    it, also where QVariant is still a 'WAIT', and brings the file of
     QVariant in itself the first time it needs it. So an empty dict
     goes through a function that takes such a map whether or not the
     program ever made a QVariant.
@@ -71,27 +77,104 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _findSideName(side: Any) -> Optional[str]:
+    """
+    Gives the name one side of a specialization, its keys or its values, is
+    kept under: 'str' for text; for a number the name of its specialization,
+    'int' for Python's 'int', 'qreal' for 'float', or the name Qt writes it
+    by, as 'qsizetype' (see 'QList'); the name Qt has for a class or an enum,
+    with dots for '::', as 'QFont.Tag'; the name of a 'WAIT', as it
+    waits. None for what is no side of a map.
+    """
+    if isinstance(side, str):
+      from ..QtCore import QList
+      return QList.__number_names__.get(side, None)
+    if isinstance(side, WAIT):
+      return side.getWaitingName()
+    if not isinstance(side, type):
+      return None
+    if side is str:
+      return 'str'
+    if side in CuteMap.__python_numbers__:
+      return CuteMap.__python_numbers__[side]
+    qtClass = side.__dict__.get('__qt_class__', None)
+    if isinstance(qtClass, str):
+      #  A class whose name another part of Qt has too is named with its
+      #  part first, as a 'WAIT' for it names it: 'QtGraphs:QBarSet'.
+      qtPart = side.__dict__.get('__qt_part__', None)
+      if isinstance(qtPart, str):
+        return '%s:%s' % (qtPart, qtClass.replace('::', '.'))
+      return qtClass.replace('::', '.')
+    if side.__module__ != 'builtins':
+      return side.__qualname__
+    return None
+
+  @staticmethod
+  def _findSideCrossing(side: Any, name: str) -> Optional[str]:
+    """Gives how one side of a specialization crosses where Python can tell
+    it by the side alone: 'text', 'number' or 'enum'. None for a class of Qt,
+    which crosses as a value or by its address, as its specialization
+    says."""
+    from ._cute_num import CuteNum
+    from ._cute_flags import CuteFlags
+    if side is str:
+      return 'text'
+    if isinstance(side, str) or name in CuteMap.__python_numbers__.values():
+      return 'number'
+    if isinstance(side, type) and issubclass(side, (CuteNum, CuteFlags)):
+      return 'enum'
+    return None
+
+  @staticmethod
+  def _findSideClass(side: Any, name: str) -> Any:
+    """Gives the class of Python one side of a specialization is: 'str' for
+    text, 'int', 'float' or 'bool' for a number, else the class given."""
+    if side is str or isinstance(side, type):
+      if side in (int, float, bool, str):
+        return side
+      if CuteMap._findSideCrossing(side, name) == 'number':
+        return CuteMap.__number_classes__.get(name, int)
+      return side
+    return CuteMap.__number_classes__.get(name, int)
+
+  @staticmethod
+  def _cppOf(name: str) -> str:
+    """Gives how C++ writes one side of a specialization, by its name:
+    'QString' for text, 'QFont::Tag' for 'QFont.Tag'."""
+    return 'QString' if name == 'str' else name.replace('.', '::')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  #  In a root: the class of Qt it stands for, 'QMap' or 'QHash'. The
-  #  class that names it in its own body is a root.
+  #  In a root: the class of Qt it stands for, 'QMap', 'QHash',
+  #  'QMultiMap' or 'QMultiHash'. The class that names it in its own body
+  #  is a root.
   __map_pattern__: Optional[str] = None
-  #  In a root: the class of each kind collected so far, under the name
-  #  of its key class and the name of its value class.
+  #  In a root: the class of each specialization collected so far, under the
+  #  name of its keys and the name of its values; see '_findSideName'.
   __map_kinds__: Optional[Dict[Tuple[str, str], type]] = None
-  #  In the class of a kind: the class of its keys, 'int' or 'str'; the
-  #  name of the class of its values, as 'QVariant'; that class, once
-  #  its file is brought in; how one value crosses to C++ ('value' or
-  #  'address'); and the rituals of the map, under 'make', 'put',
-  #  'size', 'key', 'value', 'has', 'get' and 'drop'.
+  #  In the specialization: for its keys and for its values, the name,
+  #  as 'QVariant', 'str' or 'qsizetype'; the class of Python each is,
+  #  once its file is brought in; and how one crosses to C++ ('text',
+  #  'number', 'enum', 'value' or 'address'). And the rituals of the
+  #  map, under 'make', 'put', 'size', 'key', 'value', 'has', 'get' and
+  #  'drop'.
+  __key_name__: Optional[str] = None
   __key_class__: Optional[type] = None
+  __key_crossing__: Optional[str] = None
   __value_name__: Optional[str] = None
   __value_class__: Optional[type] = None
   __value_crossing__: Optional[str] = None
   __map_rituals__: Optional[Dict[str, str]] = None
+
+  #  The numbers Python has its own class for, under the name of the
+  #  type of number; and the class of Python of the kinds of
+  #  number that are no 'int'.
+  __python_numbers__ = {int: 'int', float: 'qreal', bool: 'bool'}
+  __number_classes__ = {'qreal': float, 'float': float, 'bool': bool}
 
   #  Fallback Variables
 
@@ -122,13 +205,13 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       if one.__dict__.get('__map_pattern__', None) is not None:
         return one
     infoSpec = """'%s' stands for no class of Qt. The maps of Qt are
-    'QMap' and 'QHash'."""
+    'QMap', 'QHash', 'QMultiMap' and 'QMultiHash'."""
     raise TypeError(' '.join((infoSpec % cls.__name__).split()))
 
   @classmethod
   def _getKinds(cls) -> Dict[Tuple[str, str], type]:
-    """Gives the classes of the kinds of one root collected so far.
-    Kept on the root itself: 'QMap' and 'QHash' have a table each."""
+    """Gives the classes of the specializations of one root collected so
+    far. Kept on the root itself: 'QMap' and 'QHash' have a table each."""
     root = cls._getRoot()
     if root.__dict__.get('__map_kinds__', None) is None:
       type.__setattr__(root, '__map_kinds__', dict())
@@ -137,14 +220,14 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   @classmethod
   def _getKind(cls) -> type:
     """
-    Gives the class of the kind a class of maps is of: the class
-    itself, or the class of a kind it is built on.
+    Gives the specialization a class of maps is of: the class
+    itself, or the specialization it is built on.
 
     Raises
     ------
 
     TypeError
-      The class is a root, which is of no kind.
+      The class is a root, which is of no specialization.
     """
     for one in cls.__mro__:
       if one.__dict__.get('__value_name__', None) is not None:
@@ -156,28 +239,31 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   @classmethod
   def _getMadeKind(cls) -> type:
     """
-    Gives the class of the kind a class of maps is of, completed: it
+    Gives the specialization a class of maps is of, completed: it
     knows the class of its values and its rituals.
 
-    A kind a class body named before the class of its values was
+    A specialization a class body named before the class of its values was
     brought in knows only the name of that class. The file of the class
     is brought in here, and ends with 'createKind', which completes the
-    kind.
+    specialization.
 
     Raises
     ------
 
     TypeError
       The class is a root. Or no part of Qt has a class of the name, or
-      its file completes no such kind: Qt has no map of it.
+      its file completes no such specialization: Qt has no map of it.
     """
     kind = cls._getKind()
-    if kind.__value_class__ is None:
-      name = kind.__value_name__
-      for partName in Rituals.getComponents():
+    for name in (kind.__value_name__, kind.__key_name__):
+      if kind.__value_class__ is not None:
+        break
+      partName, _, name = name.rpartition(':')
+      top = name.partition('.')[0]
+      for partName in (partName,) if partName else Rituals.getComponents():
         package = importlib.import_module('..%s' % partName, __package__)
-        if name in package.__class_files__:
-          getattr(package, name)
+        if top in package.__class_files__:
+          getattr(package, top)
           break
     if kind.__value_class__ is None:
       infoSpec = """Qt has no '%s' that cutienator knows."""
@@ -199,74 +285,74 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   @classmethod
   def __class_getitem__(cls, pair: Any) -> Any:
     """
-    Gives the class of the maps of one kind: 'QMap[int, QVariant]'.
+    Gives the class of the maps of one specialization: 'QMap[int, QVariant]'.
 
     Parameters
     ----------
 
     pair : Any
-      The class of the keys, 'int' or 'str', and the class of the
-      values: a cute class, or a 'WAIT' for one that is not brought in
-      yet. The class of the kind is then given by the name alone, and
-      completed later.
+      The keys and the values, each 'str' for text, 'int' or 'float'
+      for Qt's 'int' and 'qreal', the name Qt writes another number by,
+      as 'qsizetype', a cute class or enum, or a 'WAIT' for one that is
+      not brought in yet. The class of the specialization is then given by
+      the names alone, and completed later.
 
     Raises
     ------
 
     TypeError
       Qt has no such map that cutienator knows, or the class
-      subscripted is the class of a kind already.
+      subscripted is the specialization already.
     """
     root = cls._getRoot()
     if cls is not root:
-      infoSpec = """'%s' is the class of one kind of map already."""
+      infoSpec = """'%s' is one specialization of a map already."""
       raise TypeError(infoSpec % cls.__name__)
     infoSpec = """Qt has no '%s[%s]' that cutienator knows."""
     if not isinstance(pair, tuple) or len(pair) != 2:
       raise TypeError(infoSpec % (cls.__name__, pair))
     key, value = pair
-    late = isinstance(value, WAIT)
-    if late:
-      valueName = value.getWaitingName()
-    else:
-      valueName = getattr(value, '__name__', None)
-    keyName = getattr(key, '__name__', None)
-    shown = '%s, %s' % (keyName, valueName)
-    if key is not int and key is not str:
-      raise TypeError(infoSpec % (cls.__name__, shown))
-    if not isinstance(valueName, str):
-      raise TypeError(infoSpec % (cls.__name__, shown))
-    if not late and not isinstance(value, type):
+    late = isinstance(key, WAIT) or isinstance(value, WAIT)
+    keyName = cls._findSideName(key)
+    valueName = cls._findSideName(value)
+    shown = '%s, %s' % (keyName or key, valueName or value)
+    if keyName is None or valueName is None:
       raise TypeError(infoSpec % (cls.__name__, shown))
     kinds = cls._getKinds()
     if (keyName, valueName) not in kinds and late:
-      kinds[keyName, valueName] = cls._createNamedKind(key, valueName)
+      kinds[keyName, valueName] = cls._createNamedKind(keyName, valueName)
     try:
       kind = kinds[keyName, valueName]
     except KeyError:
       raise TypeError(infoSpec % (cls.__name__, shown)) from None
-    if not late and kind.__value_class__ is not value:
-      #  Another class of the same name, as one of a program.
-      raise TypeError(infoSpec % (cls.__name__, shown))
+    for side, held in ((key, kind.__key_class__),
+                       (value, kind.__value_class__)):
+      if late or not isinstance(side, type) or held is None:
+        continue
+      if side not in (int, float, bool, str) and held is not side:
+        #  Another class of the same name, as one of a program.
+        raise TypeError(infoSpec % (cls.__name__, shown))
     return kind
 
   @classmethod
   def __cast_as__(cls, value: Any) -> Any:
     """
-    Says what a signature naming one kind of map takes in the place of
-    a map of that kind: a dict of Python whose every key and value
-    fits. worktoy asks this when a call hands a function something
-    else than a map of the kind.
+    Says what a signature naming one specialization of a map takes in the
+    place of a map of that specialization: a dict of Python whose every key
+    and value fits, or a list or tuple of such pairs. worktoy asks this when
+    a call hands a function something else than a map of the
+    specialization.
 
     Returns
     -------
 
     Any
-      A new map of the kind made of the dict, or 'NotImplemented' for
-      anything else, and for a dict with a key or a value the kind does
-      not hold.
+      A new map of the specialization made of the dict, or 'NotImplemented'
+      for anything else, and for a dict with a key or a value the template
+      class does not hold.
     """
-    if cls.__value_name__ is None or not isinstance(value, dict):
+    if cls.__value_name__ is None or not isinstance(
+        value, (dict, list, tuple)):
       return NotImplemented
     try:
       return cls(value)
@@ -278,8 +364,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     return self.size()
 
   def __contains__(self, key: Any) -> bool:
-    """Says whether the map has a key. What is no key of the kind is in
-    no map of it."""
+    """Says whether the map has a key. What is no key of the specialization
+    is in no map of it."""
     try:
       return self.contains(key)
     except TypeError:
@@ -304,7 +390,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     yield from self.keys()
 
   def __str__(self) -> str:
-    """Shows the map as it is made: its kind, its keys and values."""
+    """Shows the map as it is made: its specialization, its keys and
+    values."""
     shown = ', '.join('%r: %s' % pair for pair in self.items())
     return '%s({%s})' % (self._getKind().__name__, shown)
 
@@ -315,50 +402,58 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def _createNamedKind(cls, key: type, valueName: str) -> type:
-    """Makes the class of the maps of one kind by its key class and the
-    name of its value class alone. 'createKind' completes it."""
+  def _createNamedKind(cls, keyName: str, valueName: str) -> type:
+    """Makes the class of the maps of one specialization by the names of its
+    keys and its values alone. 'createKind' completes it."""
     root = cls._getRoot()
     pattern = root.__dict__['__map_pattern__']
-    keyName = dict(int='int', str='QString')[key.__name__]
     space = dict(
-        __qt_class__='%s<%s, %s>' % (pattern, keyName, valueName),
-        __key_class__=key, __value_name__=valueName,
+        __qt_class__='%s<%s, %s>' % (
+            pattern, cls._cppOf(keyName), cls._cppOf(valueName)),
+        __key_name__=keyName, __value_name__=valueName,
     )
-    kindName = '%s[%s, %s]' % (root.__name__, key.__name__, valueName)
+    kindName = '%s[%s, %s]' % (root.__name__, keyName, valueName)
     return type(root)(kindName, (root,), space)
 
   @classmethod
   def createKind(
       cls,
-      keyClass: type,
-      valueClass: type,
+      keyClass: Any,
+      valueClass: Any,
       crossing: str,
       name: Optional[str] = None,
+      keyCrossing: Optional[str] = None,
       **rituals: str,
   ) -> type:
     """
-    Completes the class of the maps of one kind, making it first when
-    no class body named it yet. The class files the dev tooling writes
-    call this at their end, on 'QMap' or on 'QHash', for a class some
-    map of Qt holds as its values.
+    Completes the class of the maps of one specialization, making it first
+    when no class body named it yet. The class files the dev tooling writes
+    call this at their end, on the root, for a specialization whose rituals
+    the class of the file has; QtCore's maps call it for the template
+    classes of text and numbers alone.
 
     Parameters
     ----------
 
-    keyClass : type
-      The class of the keys: 'int' or 'str'.
+    keyClass : Any
+      The keys: 'str' for text, 'int' or 'float' for Qt's 'int' and
+      'qreal', the name Qt writes another number by, as 'qsizetype', or
+      a cute class or enum.
 
-    valueClass : type
-      The cute class of the values.
+    valueClass : Any
+      The values, as the keys are given.
 
     crossing : str
-      How one value crosses to C++: 'value' for a copy, 'address' for
-      the address of an object.
+      How one value crosses to C++: 'text', 'number', 'enum', 'value'
+      for a copy, 'address' for the address of an object.
 
     name : Optional[str]
-      The name Qt has for the kind, as 'QVariantMap'. Without one the
-      class is named as it is asked for: 'QMap[int, QVariant]'.
+      The name Qt has for the specialization, as 'QVariantMap'. Without one
+      the class is named as it is asked for: 'QMap[int, QVariant]'.
+
+    keyCrossing : Optional[str]
+      How one key crosses to C++, as 'crossing' says it of a value. Left
+      out for text, a number and an enum, which the key says itself.
 
     **rituals : str
       The rituals of the map: 'make', 'put', 'size', 'key', 'value',
@@ -369,16 +464,31 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     -------
 
     type
-      The class of the kind, which 'QMap[keyClass, valueClass]' gives.
+      The class of the specialization, which 'QMap[keyClass, valueClass]'
+      gives.
     """
     kinds = cls._getKinds()
-    names = (keyClass.__name__, valueClass.__name__)
+    keyName = cls._findSideName(keyClass)
+    valueName = cls._findSideName(valueClass)
+    if keyName is None or valueName is None:
+      infoSpec = """A map of '%s' to '%s' cannot be made."""
+      raise TypeError(infoSpec % (keyClass, valueClass))
+    if keyCrossing is None:
+      keyCrossing = cls._findSideCrossing(keyClass, keyName)
+    if keyCrossing is None:
+      infoSpec = """A map of '%s' to '%s' needs to be told how its keys
+      cross: 'value' or 'address'."""
+      raise TypeError(' '.join((infoSpec % (keyName, valueName)).split()))
     try:
-      kind = kinds[names]
+      kind = kinds[keyName, valueName]
     except KeyError:
-      kind = cls._createNamedKind(keyClass, valueClass.__name__)
-      kinds[names] = kind
-    type.__setattr__(kind, '__value_class__', valueClass)
+      kind = cls._createNamedKind(keyName, valueName)
+      kinds[keyName, valueName] = kind
+    type.__setattr__(kind, '__key_class__',
+                     cls._findSideClass(keyClass, keyName))
+    type.__setattr__(kind, '__key_crossing__', keyCrossing)
+    type.__setattr__(kind, '__value_class__',
+                     cls._findSideClass(valueClass, valueName))
     type.__setattr__(kind, '__value_crossing__', crossing)
     type.__setattr__(kind, '__map_rituals__', rituals)
     type.__setattr__(kind, '__delete_ritual__', rituals['drop'])
@@ -388,9 +498,27 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     return kind
 
   @classmethod
+  def _getPartName(cls) -> Optional[str]:
+    """
+    Gives the part of Qt the rituals of the specialization are run from:
+    the part of the class that writes them, as 'MapExpert' of the dev
+    tooling chooses it: that of its values where they are of a class
+    or an enum, else that of its keys; QtCore for text and numbers
+    alone, written by hand there. Of a root, QtCore.
+    """
+    if cls.__value_name__ is None:
+      return super()._getPartName()
+    kind = cls._getMadeKind()
+    for held, crossing in ((kind.__value_class__, kind.__value_crossing__),
+                           (kind.__key_class__, kind.__key_crossing__)):
+      if crossing not in (None, 'text', 'number'):
+        return CuteMixin._findPartOf(held)
+    return 'QtCore'
+
+  @classmethod
   def _cuteOwning(cls, address: int) -> Any:
     """Gives a new map around a C++ map a ritual made for Python, as
-    'CuteMixin._cuteOwning' does, completing the kind first if need
+    'CuteMixin._cuteOwning' does, completing the specialization first if need
     be."""
     cls._getMadeKind()
     return super()._cuteOwning(address)
@@ -400,7 +528,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """Makes an empty map. The C++ map is made at the first use."""
     kind = self._getMadeKind()
     make = kind.__map_rituals__['make']
-    self._noteCreation(kind, lambda: Rituals.call(make))
+    self._noteCreation(
+        kind, lambda: Rituals.callFrom(kind._getPartName(), make))
 
   @overload(dict)
   def __init__(self, pairs: dict) -> None:
@@ -413,85 +542,130 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     ------
 
     TypeError
-      A key or a value is not of what the kind holds.
+      A key or a value is not of what the specialization holds.
     """
+    self._makeOf([*pairs.items()])
+
+  @overload(list)
+  @overload(tuple)
+  def __init__(self, pairs: Any) -> None:
+    """
+    Makes a map of a list or tuple of pairs, each a key and its value,
+    in that order, for a key a dict of Python cannot hold, as a
+    QByteArray, and for the values a QMultiMap or a QMultiHash holds at
+    one key:
+
+      QHash[QByteArray, QByteArray]([(QByteArray(b'k'), QByteArray(b'v'))])
+
+    Each is checked here, on the line that makes the map. The C++ map is
+    made at the first use.
+
+    Raises
+    ------
+
+    TypeError
+      An entry is no pair, or a key or a value is not of what the
+      specialization holds.
+    """
+    for pair in pairs:
+      if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+        infoSpec = """A map is made of pairs, each a key and its value,
+        and '%r' is no pair."""
+        raise TypeError(' '.join((infoSpec % (pair,)).split()))
+    self._makeOf([(key, value) for key, value in pairs])
+
+  def _makeOf(self, pairs: list) -> None:
+    """Notes the making of the C++ map of the pairs, each checked
+    here."""
     kind = self._getMadeKind()
     rituals = kind.__map_rituals__
     handed = [
         (self._handKey(key), self._handValue(value))
-        for key, value in pairs.items()
+        for key, value in pairs
     ]
 
     def create() -> int:
       """Makes the C++ map and puts each pair in."""
-      address = Rituals.call(rituals['make'])
+      partName = kind._getPartName()
+      address = Rituals.callFrom(partName, rituals['make'])
       for key, value in handed:
-        Rituals.call(rituals['put'], address, key, value)
+        Rituals.callFrom(partName, rituals['put'], address, key, value)
       self.__kept_pairs__ = None
       return address
 
-    #  What was handed over for a value is the address of its C++
-    #  object, so the pairs are kept until the C++ map is made.
-    self.__kept_pairs__ = [*pairs.items()]
+    #  What was handed over for a key or a value may be the address of
+    #  its C++ object, so the pairs are kept until the C++ map is made.
+    self.__kept_pairs__ = pairs
     self._noteCreation(kind, create)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _handKey(self, key: Any) -> Any:
+  def _handSide(self, side: str, given: Any) -> Any:
     """
-    Gives a key as the rituals of the map take it, and refuses one the
-    kind does not have.
+    Turns a key or a value, as 'side' says ('key' or 'value'), into
+    what the rituals of the map take in its place, and refuses one the
+    specialization does not hold.
 
     Raises
     ------
 
     TypeError
-      The key is not of the class of the keys. A 'bool' is no 'int'
-      here.
-    """
-    kind = self._getKind()
-    wanted = kind.__key_class__
-    if isinstance(key, wanted) and not isinstance(key, bool):
-      return key
-    infoSpec = """A '%s' has '%s' for its keys and nothing else, but
-    was handed '%s'."""
-    info = infoSpec % (kind.__name__, wanted.__name__, type(key).__name__)
-    raise TypeError(' '.join(info.split()))
-
-  def _handValue(self, value: Any) -> Any:
-    """
-    Turns a value into what the rituals of the map take in its place,
-    and refuses one the kind does not hold.
-
-    Raises
-    ------
-
-    TypeError
-      The value is not of what the kind holds.
+      It is not of what the specialization holds. A 'bool' is no 'int' here.
     """
     kind = self._getMadeKind()
-    wanted, crossing = kind.__value_class__, kind.__value_crossing__
-    if not isinstance(value, wanted):
-      infoSpec = """A '%s' holds '%s' and nothing else, but was handed
-      '%s'."""
-      info = infoSpec % (
-          kind.__name__, wanted.__name__, type(value).__name__)
+    wanted = getattr(kind, '__%s_class__' % side)
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    if wanted is float and isinstance(given, int) and not isinstance(
+        given, bool):
+      given = float(given)
+    fits = isinstance(given, wanted)
+    if wanted is not bool and isinstance(given, bool):
+      fits = False
+    if not fits:
+      infoSpec = """A '%s' holds '%s' for its %ss and nothing else, but
+      was handed '%s'."""
+      info = infoSpec % (kind.__name__, wanted.__name__, side,
+                         type(given).__name__)
       raise TypeError(' '.join(info.split()))
     if crossing == 'value':
-      return CuteMixin._valueOf(value)
-    return CuteMixin._addressOf(value)
+      return CuteMixin._valueOf(given)
+    if crossing == 'address':
+      return CuteMixin._addressOf(given)
+    if crossing == 'enum':
+      return given.value
+    return given
+
+  def _takeSide(self, side: str, given: Any) -> Any:
+    """Turns what a ritual of the map gives for a key or a value, as
+    'side' says, into it: a new cute object around a copy, the cute
+    object standing for an address, the member of an enum, or the text
+    or number as it is."""
+    kind = self._getMadeKind()
+    wanted = getattr(kind, '__%s_class__' % side)
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    if crossing == 'value':
+      return wanted._cuteOwning(given)
+    if crossing == 'address':
+      return wanted._cuteAt(given)
+    if crossing == 'enum':
+      return wanted(given)
+    return given
+
+  def _handKey(self, key: Any) -> Any:
+    """Gives a key as the rituals of the map take it; see
+    '_handSide'."""
+    return self._handSide('key', key)
+
+  def _handValue(self, value: Any) -> Any:
+    """Gives a value as the rituals of the map take it; see
+    '_handSide'."""
+    return self._handSide('value', value)
 
   def _takeValue(self, given: Any) -> Any:
-    """Turns what a ritual of the map gives for a value into the value:
-    a new cute object around a copy, or the cute object standing for
-    an address."""
-    kind = self._getMadeKind()
-    wanted = kind.__value_class__
-    if kind.__value_crossing__ == 'value':
-      return wanted._cuteOwning(given)
-    return wanted._cuteAt(given)
+    """Gives the value a ritual of the map gave; see '_takeSide'."""
+    return self._takeSide('value', given)
 
   def _call(self, role: str, *args: Any) -> Any:
     """Runs one ritual of the map on the C++ map."""
@@ -547,20 +721,24 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   def insert(self, key: Any, value: Any) -> None:
     """
     Calls Qt's 'insert(const Key &key, const T &value)': puts a value
-    at a key, in the place of the one that was there.
+    at a key, in the place of the one that was there; in a QMultiMap
+    and a QMultiHash, beside it.
 
     Raises
     ------
 
     TypeError
-      The key or the value is not of what the kind holds.
+      The key or the value is not of what the specialization holds.
     """
     self._call('put', self._handKey(key), self._handValue(value))
 
   def keys(self) -> List[Any]:
     """Gives the keys as a list of Python, in the order Qt keeps
     them."""
-    return [self._call('key', place) for place in range(self.size())]
+    return [
+        self._takeSide('key', self._call('key', place))
+        for place in range(self.size())
+    ]
 
   def values(self) -> List[Any]:
     """Gives the values as a list of Python, in the order of 'keys'."""

@@ -369,10 +369,11 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
       """
       #  QOpcUaGenericStructHandlerPrivate::EnumMapEntry::EnumMapEntry()
       self._noteCreation(
-          QOpcUaGenericStructHandlerPrivate.EnumMapEntry, lambda: Rituals.call(
+          QOpcUaGenericStructHandlerPrivate.EnumMapEntry,
+          lambda: Rituals.callFrom(
+              'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -399,11 +400,11 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
       #  QOpcUaGenericStructHandlerPrivate::EnumMapEntry::EnumMapEntry(const
       #      QOpcUaGenericStructHandlerPrivate::EnumMapEntry &other)
       self._noteCreation(
-          QOpcUaGenericStructHandlerPrivate.EnumMapEntry, lambda: Rituals.call(
+          QOpcUaGenericStructHandlerPrivate.EnumMapEntry,
+          lambda: Rituals.callFrom(
+              'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,10 +687,11 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
       """
       #  QOpcUaGenericStructHandlerPrivate::StructMapEntry::StructMapEntry()
       self._noteCreation(
-          QOpcUaGenericStructHandlerPrivate.StructMapEntry, lambda: Rituals.call(
+          QOpcUaGenericStructHandlerPrivate.StructMapEntry,
+          lambda: Rituals.callFrom(
+              'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntry'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -717,11 +719,11 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
       #      StructMapEntry(const
       #      QOpcUaGenericStructHandlerPrivate::StructMapEntry &other)
       self._noteCreation(
-          QOpcUaGenericStructHandlerPrivate.StructMapEntry, lambda: Rituals.call(
+          QOpcUaGenericStructHandlerPrivate.StructMapEntry,
+          lambda: Rituals.callFrom(
+              'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntry'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1383,10 +1385,10 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
     #  QOpcUaGenericStructHandlerPrivate::
     #      QOpcUaGenericStructHandlerPrivate(QOpcUaClient *client)
     self._noteCreation(
-        QOpcUaGenericStructHandlerPrivate, lambda: Rituals.call(
+        QOpcUaGenericStructHandlerPrivate, lambda: Rituals.callFrom(
+            'QtOpcUa',
             'ritual_ZN33QOpcUaGenericStructHandlerPrivateC1EP12QOpcUaClient',
-            self._addressOf(client),
-        ))
+            self._addressOf(client)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

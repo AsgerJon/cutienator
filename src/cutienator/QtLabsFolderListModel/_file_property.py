@@ -553,9 +553,9 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
     if info is None:
       from ..QtCore import QFileInfo
       info = QFileInfo()
-    self._noteCreation(FileProperty, lambda: Rituals.call(
-        'ritual_ZN12FilePropertyC1ERK9QFileInfo', self._valueOf(info),
-    ))
+    self._noteCreation(FileProperty, lambda: Rituals.callFrom(
+        'QtLabsFolderListModel', 'ritual_ZN12FilePropertyC1ERK9QFileInfo',
+        self._valueOf(info)))
 
   @overload(THIS)
   def __init__(self, other: FileProperty) -> None:
@@ -573,9 +573,9 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  FileProperty::FileProperty(const FileProperty &other)
-    self._noteCreation(FileProperty, lambda: Rituals.call(
-        'ritual_ZN12FilePropertyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(FileProperty, lambda: Rituals.callFrom(
+        'QtLabsFolderListModel', 'ritual_ZN12FilePropertyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

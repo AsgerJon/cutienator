@@ -310,9 +310,9 @@ class QFileDialogArgs(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFileDialogArgs::QFileDialogArgs(const QFileDialogArgs &other)
-    self._noteCreation(QFileDialogArgs, lambda: Rituals.call(
-        'ritual_ZN15QFileDialogArgsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFileDialogArgs, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QFileDialogArgsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,11 +116,10 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
     #  QQuickScrollBarAttachedPrivate
     #      *QQuickScrollBarAttachedPrivate::get(QQuickScrollBarAttached
     #      *attached)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN30QQuickScrollBarAttachedPrivate3getEP23QQuickScrollBarAt'
-        'tached',
-        CuteMixin._addressOf(attached),
-    )
+        'tached', CuteMixin._addressOf(attached))
     return QQuickScrollBarAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,9 +342,10 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickscrollbarattachedprivate.html
     """
     #  QQuickScrollBarAttachedPrivate::QQuickScrollBarAttachedPrivate()
-    self._noteCreation(QQuickScrollBarAttachedPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickScrollBarAttachedPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -395,9 +395,8 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qzipreader-fileinfo.html#FileInfo
       """
       #  QZipReader::FileInfo::FileInfo()
-      self._noteCreation(QZipReader.FileInfo, lambda: Rituals.call(
-          'ritual_ZN10QZipReader8FileInfoC1Ev',
-      ))
+      self._noteCreation(QZipReader.FileInfo, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QZipReader8FileInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QZipReader.FileInfo) -> None:
@@ -416,9 +415,9 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QZipReader::FileInfo::FileInfo(const QZipReader::FileInfo &other)
-      self._noteCreation(QZipReader.FileInfo, lambda: Rituals.call(
-          'ritual_ZN10QZipReader8FileInfoC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QZipReader.FileInfo, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QZipReader8FileInfoC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,11 +681,10 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     """
     #  QZipReader::QZipReader(const QString &fileName, QIODevice::OpenMode
     #      mode)
-    self._noteCreation(QZipReader, lambda: Rituals.call(
+    self._noteCreation(QZipReader, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QZipReaderC1ERK7QString6QFlagsIN13QIODeviceBase12OpenMo'
-        'deFlagEE',
-        fileName, mode.value,
-    ))
+        'deFlagEE', fileName, mode.value))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -705,9 +703,9 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QZipReader::QZipReader(QIODevice *device)
-    self._noteCreation(QZipReader, lambda: Rituals.call(
-        'ritual_ZN10QZipReaderC1EP9QIODevice', self._addressOf(device),
-    ))
+    self._noteCreation(QZipReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QZipReaderC1EP9QIODevice',
+        self._addressOf(device)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

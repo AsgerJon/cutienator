@@ -147,10 +147,9 @@ class QBlitFramebuffer(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QBlitFramebuffer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender16QBlitFramebuffer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QBlitFramebuffer2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,10 +578,10 @@ class QBlitFramebuffer(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QBlitFramebuffer::QBlitFramebuffer(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QBlitFramebuffer, lambda: Rituals.call(
+    self._noteCreation(QBlitFramebuffer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QBlitFramebufferC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QBlitFramebufferPrivate'])
   @overload(WAIT['Qt3DRender.QBlitFramebufferPrivate'], Qt3DCore.QNode)
@@ -613,11 +612,11 @@ class QBlitFramebuffer(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QBlitFramebuffer::QBlitFramebuffer(QBlitFramebufferPrivate
     #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QBlitFramebuffer, lambda: Rituals.call(
+    self._noteCreation(QBlitFramebuffer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QBlitFramebufferC1ERNS_23QBlitFramebufferPr'
-        'ivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

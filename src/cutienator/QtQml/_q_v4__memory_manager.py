@@ -429,9 +429,9 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::MemoryManager::CollectorStatistics::CollectorStatistics()
       self._noteCreation(
-          MemoryManager.CollectorStatistics, lambda: Rituals.call(
-              'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1Ev',
-          ))
+          MemoryManager.CollectorStatistics, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MemoryManager.CollectorStatistics) -> None:
@@ -454,10 +454,10 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       #  QV4::MemoryManager::CollectorStatistics::CollectorStatistics(const
       #      QV4::MemoryManager::CollectorStatistics &other)
       self._noteCreation(
-          MemoryManager.CollectorStatistics, lambda: Rituals.call(
+          MemoryManager.CollectorStatistics, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,9 +647,9 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       #  QV4::MemoryManager::ObjectsForCompilationUnit::
       #      ObjectsForCompilationUnit()
       self._noteCreation(
-          MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.call(
-              'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1Ev',
-          ))
+          MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -678,11 +678,10 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       #      ObjectsForCompilationUnit(const
       #      QV4::MemoryManager::ObjectsForCompilationUnit &other)
       self._noteCreation(
-          MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.call(
+          MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1ERK'
-              'S1_',
-              self._valueOf(other),
-          ))
+              'S1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -906,9 +905,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-memorymanager-statistics.html#Statistics
       """
       #  QV4::MemoryManager::Statistics::Statistics()
-      self._noteCreation(MemoryManager.Statistics, lambda: Rituals.call(
-          'ritual_ZN3QV413MemoryManager10StatisticsC1Ev',
-      ))
+      self._noteCreation(MemoryManager.Statistics, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV413MemoryManager10StatisticsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MemoryManager.Statistics) -> None:
@@ -930,10 +928,9 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::MemoryManager::Statistics::Statistics(const
       #      QV4::MemoryManager::Statistics &other)
-      self._noteCreation(MemoryManager.Statistics, lambda: Rituals.call(
-          'ritual_ZN3QV413MemoryManager10StatisticsC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(MemoryManager.Statistics, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV413MemoryManager10StatisticsC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,7 +971,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  std::size_t QV4::MemoryManager::align(std::size_t size)
-    return Rituals.call('ritual_ZN3QV413MemoryManager5alignEm', size)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV413MemoryManager5alignEm', size)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1620,10 +1618,9 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::MemoryManager::MemoryManager(ExecutionEngine *engine)
-    self._noteCreation(MemoryManager, lambda: Rituals.call(
-        'ritual_ZN3QV413MemoryManagerC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(MemoryManager, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV413MemoryManagerC1EPNS_15ExecutionEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

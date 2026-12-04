@@ -213,9 +213,8 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmatchdata.html#QMatchData
     """
     #  QMatchData::QMatchData()
-    self._noteCreation(QMatchData, lambda: Rituals.call(
-        'ritual_ZN10QMatchDataC1Ev',
-    ))
+    self._noteCreation(QMatchData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QMatchDataC1Ev'))
 
   @overload(QIndexMapper, int, bool)
   def __init__(self, indices: QIndexMapper, em: int, p: bool) -> None:
@@ -239,10 +238,9 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMatchData::QMatchData(const QIndexMapper &indices, int em, bool p)
-    self._noteCreation(QMatchData, lambda: Rituals.call(
-        'ritual_ZN10QMatchDataC1ERK12QIndexMapperib',
-        self._valueOf(indices), em, p,
-    ))
+    self._noteCreation(QMatchData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QMatchDataC1ERK12QIndexMapperib',
+        self._valueOf(indices), em, p))
 
   @overload(THIS)
   def __init__(self, other: QMatchData) -> None:
@@ -260,9 +258,8 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMatchData::QMatchData(const QMatchData &other)
-    self._noteCreation(QMatchData, lambda: Rituals.call(
-        'ritual_ZN10QMatchDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMatchData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QMatchDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

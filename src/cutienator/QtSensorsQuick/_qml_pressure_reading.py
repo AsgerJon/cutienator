@@ -152,10 +152,9 @@ class QmlPressureReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlPressureReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QmlPressureReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN18QmlPressureReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_pressure_offset() -> int:
@@ -166,9 +165,9 @@ class QmlPressureReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlpressurereading.html
     """
     #  size_t QmlPressureReading::_qt_property_m_pressure_offset()
-    return Rituals.call(
-        'ritual_ZN18QmlPressureReading30_qt_property_m_pressure_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN18QmlPressureReading30_qt_property_m_pressure_offsetEv')
 
   @staticmethod
   def _qt_property_m_temperature_offset() -> int:
@@ -180,9 +179,9 @@ class QmlPressureReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlpressurereading.html
     """
     #  size_t QmlPressureReading::_qt_property_m_temperature_offset()
-    return Rituals.call(
-        'ritual_ZN18QmlPressureReading33_qt_property_m_temperature_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN18QmlPressureReading33_qt_property_m_temperature_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +338,10 @@ class QmlPressureReading(QmlSensorReading):
       object.
     """
     #  QmlPressureReading::QmlPressureReading(QPressureSensor *sensor)
-    self._noteCreation(QmlPressureReading, lambda: Rituals.call(
+    self._noteCreation(QmlPressureReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN18QmlPressureReadingC1EP15QPressureSensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

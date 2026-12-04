@@ -328,9 +328,9 @@ class QLottieEllipse(QLottieShape):
       Python's own.
     """
     #  QLottieEllipse::QLottieEllipse(const QLottieEllipse &other)
-    self._noteCreation(QLottieEllipse, lambda: Rituals.call(
-        'ritual_ZN14QLottieEllipseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieEllipse, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN14QLottieEllipseC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -351,10 +351,9 @@ class QLottieEllipse(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieEllipse::QLottieEllipse(QLottieBase *parent)
-    self._noteCreation(QLottieEllipse, lambda: Rituals.call(
-        'ritual_ZN14QLottieEllipseC1EP11QLottieBase',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieEllipse, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN14QLottieEllipseC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

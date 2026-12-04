@@ -125,10 +125,9 @@ class DeclarativeCandlestickSet(QCandlestickSet):
     """
     #  QString DeclarativeCandlestickSet::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25DeclarativeCandlestickSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN25DeclarativeCandlestickSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,10 +323,9 @@ class DeclarativeCandlestickSet(QCandlestickSet):
     """
     #  DeclarativeCandlestickSet::DeclarativeCandlestickSet(qreal timestamp,
     #      QObject *parent)
-    self._noteCreation(DeclarativeCandlestickSet, lambda: Rituals.call(
-        'ritual_ZN25DeclarativeCandlestickSetC1EdP7QObject',
-        timestamp, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeCandlestickSet, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN25DeclarativeCandlestickSetC1EdP7QObject',
+        timestamp, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

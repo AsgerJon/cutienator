@@ -80,9 +80,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
     #  QSurfaceFormat QQuick3D::idealSurfaceFormat(int samples)
-    address = Rituals.call(
-        'ritual_ZN8QQuick3D18idealSurfaceFormatEi', samples,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN8QQuick3D18idealSurfaceFormatEi', samples)
     from ..QtGui import QSurfaceFormat
     return QSurfaceFormat._cuteOwning(address)
 
@@ -146,9 +145,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquick3d.html#QQuick3D
     """
     #  QQuick3D::QQuick3D()
-    self._noteCreation(QQuick3D, lambda: Rituals.call(
-        'ritual_ZN8QQuick3DC1Ev',
-    ))
+    self._noteCreation(QQuick3D, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN8QQuick3DC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3D) -> None:
@@ -166,9 +164,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuick3D::QQuick3D(const QQuick3D &other)
-    self._noteCreation(QQuick3D, lambda: Rituals.call(
-        'ritual_ZN8QQuick3DC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3D, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN8QQuick3DC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

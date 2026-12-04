@@ -130,10 +130,10 @@ class QQuickSelectionRectangleAttached(QObject):
     """
     #  QString QQuickSelectionRectangleAttached::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN32QQuickSelectionRectangleAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,10 +340,10 @@ class QQuickSelectionRectangleAttached(QObject):
     #  QQuickSelectionRectangleAttached::
     #      QQuickSelectionRectangleAttached(QObject *parent)
     self._noteCreation(
-        QQuickSelectionRectangleAttached, lambda: Rituals.call(
+        QQuickSelectionRectangleAttached, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
             'ritual_ZN32QQuickSelectionRectangleAttachedC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

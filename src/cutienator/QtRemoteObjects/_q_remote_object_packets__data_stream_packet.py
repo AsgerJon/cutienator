@@ -246,9 +246,9 @@ class DataStreamPacket(QDataStream):
       Passed on as it is. May be left out, as in Qt: it is then 6.
     """
     #  QRemoteObjectPackets::DataStreamPacket::DataStreamPacket(quint16 id)
-    self._noteCreation(DataStreamPacket, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets16DataStreamPacketC1Et', id,
-    ))
+    self._noteCreation(DataStreamPacket, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN20QRemoteObjectPackets16DataStreamPacketC1Et', id))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

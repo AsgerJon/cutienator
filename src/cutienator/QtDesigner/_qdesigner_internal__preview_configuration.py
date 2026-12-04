@@ -288,10 +288,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -320,10 +320,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -352,10 +352,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalltERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -384,10 +384,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalgtERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -416,10 +416,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalleERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -448,10 +448,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const PreviewConfiguration &lhs, const
     #      PreviewConfiguration &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalgeERKNS_20PreviewConfigurationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -477,9 +477,9 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-previewconfiguration.html
     """
     #  qdesigner_internal::PreviewConfiguration::PreviewConfiguration()
-    self._noteCreation(PreviewConfiguration, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal20PreviewConfigurationC1Ev',
-    ))
+    self._noteCreation(PreviewConfiguration, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal20PreviewConfigurationC1Ev'))
 
   @overload(str)
   @overload(str, str)
@@ -516,11 +516,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PreviewConfiguration::PreviewConfiguration(const
     #      QString &style, const QString &applicationStyleSheet, const
     #      QString &deviceSkin)
-    self._noteCreation(PreviewConfiguration, lambda: Rituals.call(
+    self._noteCreation(PreviewConfiguration, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20PreviewConfigurationC1ERK7QStringS3'
-        '_S3_',
-        style, applicationStyleSheet, deviceSkin,
-    ))
+        '_S3_', style, applicationStyleSheet, deviceSkin))
 
   @overload(THIS)
   def __init__(self, o: PreviewConfiguration) -> None:
@@ -541,10 +540,10 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PreviewConfiguration::PreviewConfiguration(const
     #      PreviewConfiguration &a0)
-    self._noteCreation(PreviewConfiguration, lambda: Rituals.call(
+    self._noteCreation(PreviewConfiguration, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal20PreviewConfigurationC1ERKS0_',
-        self._valueOf(o),
-    ))
+        self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

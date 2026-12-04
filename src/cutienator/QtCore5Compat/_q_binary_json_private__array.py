@@ -167,9 +167,8 @@ class Array(QBinaryJsonPrivate.Base):
     https://doc.qt.io/qt-6/qbinaryjsonprivate-array.html#Array
     """
     #  QBinaryJsonPrivate::Array::Array()
-    self._noteCreation(Array, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5ArrayC1Ev',
-    ))
+    self._noteCreation(Array, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ArrayC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Array) -> None:
@@ -189,9 +188,9 @@ class Array(QBinaryJsonPrivate.Base):
     """
     #  QBinaryJsonPrivate::Array::Array(const QBinaryJsonPrivate::Array
     #      &other)
-    self._noteCreation(Array, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Array, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

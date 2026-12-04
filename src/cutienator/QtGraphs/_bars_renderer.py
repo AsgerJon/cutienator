@@ -336,9 +336,9 @@ class BarsRenderer(QQuickItem):
       https://doc.qt.io/qt-6/barsrenderer-barselectionrect.html
       """
       #  BarsRenderer::BarSelectionRect::BarSelectionRect()
-      self._noteCreation(BarsRenderer.BarSelectionRect, lambda: Rituals.call(
-          'ritual_ZN12BarsRenderer16BarSelectionRectC1Ev',
-      ))
+      self._noteCreation(
+          BarsRenderer.BarSelectionRect, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN12BarsRenderer16BarSelectionRectC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: BarsRenderer.BarSelectionRect) -> None:
@@ -360,10 +360,11 @@ class BarsRenderer(QQuickItem):
       """
       #  BarsRenderer::BarSelectionRect::BarSelectionRect(const
       #      BarsRenderer::BarSelectionRect &other)
-      self._noteCreation(BarsRenderer.BarSelectionRect, lambda: Rituals.call(
-          'ritual_ZN12BarsRenderer16BarSelectionRectC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          BarsRenderer.BarSelectionRect, lambda: Rituals.callFrom(
+              'QtGraphs',
+              'ritual_ZN12BarsRenderer16BarSelectionRectC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,9 +729,9 @@ class BarsRenderer(QQuickItem):
       https://doc.qt.io/qt-6/barsrenderer-barseriesdata.html#BarSeriesData
       """
       #  BarsRenderer::BarSeriesData::BarSeriesData()
-      self._noteCreation(BarsRenderer.BarSeriesData, lambda: Rituals.call(
-          'ritual_ZN12BarsRenderer13BarSeriesDataC1Ev',
-      ))
+      self._noteCreation(
+          BarsRenderer.BarSeriesData, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN12BarsRenderer13BarSeriesDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: BarsRenderer.BarSeriesData) -> None:
@@ -751,10 +752,10 @@ class BarsRenderer(QQuickItem):
       """
       #  BarsRenderer::BarSeriesData::BarSeriesData(const
       #      BarsRenderer::BarSeriesData &other)
-      self._noteCreation(BarsRenderer.BarSeriesData, lambda: Rituals.call(
-          'ritual_ZN12BarsRenderer13BarSeriesDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          BarsRenderer.BarSeriesData, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN12BarsRenderer13BarSeriesDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

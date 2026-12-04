@@ -118,9 +118,8 @@ class QDirectionalLightPrivate(Qt3DRender.QAbstractLightPrivate):
     https://doc.qt.io/qt-6/qt3drender-qdirectionallightprivate.html
     """
     #  Qt3DRender::QDirectionalLightPrivate::QDirectionalLightPrivate()
-    self._noteCreation(QDirectionalLightPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender24QDirectionalLightPrivateC1Ev',
-    ))
+    self._noteCreation(QDirectionalLightPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QDirectionalLightPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

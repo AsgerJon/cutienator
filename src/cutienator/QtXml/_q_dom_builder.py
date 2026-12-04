@@ -362,11 +362,11 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QDomBuilder::QDomBuilder(QDomDocumentPrivate *d, QXmlStreamReader *r,
     #      QDomDocument::ParseOptions options)
-    self._noteCreation(QDomBuilder, lambda: Rituals.call(
+    self._noteCreation(QDomBuilder, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN11QDomBuilderC1EP19QDomDocumentPrivateP16QXmlStreamReader'
-        '6QFlagsIN12QDomDocument11ParseOptionEE',
-        self._addressOf(d), self._addressOf(r), options.value,
-    ))
+        '6QFlagsIN12QDomDocument11ParseOptionEE', self._addressOf(d),
+        self._addressOf(r), options.value))
 
   @overload(THIS)
   def __init__(self, other: QDomBuilder) -> None:
@@ -384,9 +384,8 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDomBuilder::QDomBuilder(const QDomBuilder &other)
-    self._noteCreation(QDomBuilder, lambda: Rituals.call(
-        'ritual_ZN11QDomBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomBuilder, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN11QDomBuilderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

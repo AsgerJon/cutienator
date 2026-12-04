@@ -208,9 +208,8 @@ class QStatusTipEvent(QEvent):
       Python's own.
     """
     #  QStatusTipEvent::QStatusTipEvent(const QStatusTipEvent &a0)
-    self._noteCreation(QStatusTipEvent, lambda: Rituals.call(
-        'ritual_ZN15QStatusTipEventC1ERKS_', self._valueOf(tip),
-    ))
+    self._noteCreation(QStatusTipEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QStatusTipEventC1ERKS_', self._valueOf(tip)))
 
   @overload(str)
   def __init__(self, tip: str) -> None:
@@ -228,9 +227,8 @@ class QStatusTipEvent(QEvent):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QStatusTipEvent::QStatusTipEvent(const QString &tip)
-    self._noteCreation(QStatusTipEvent, lambda: Rituals.call(
-        'ritual_ZN15QStatusTipEventC1ERK7QString', tip,
-    ))
+    self._noteCreation(QStatusTipEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QStatusTipEventC1ERK7QString', tip))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

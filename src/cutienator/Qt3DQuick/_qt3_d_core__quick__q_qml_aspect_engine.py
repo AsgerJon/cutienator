@@ -147,10 +147,9 @@ class QQmlAspectEngine(QObject):
     """
     #  QString Qt3DCore::Quick::QQmlAspectEngine::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngine2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngine2trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,10 +321,10 @@ class QQmlAspectEngine(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::Quick::QQmlAspectEngine::QQmlAspectEngine(QObject *parent)
-    self._noteCreation(QQmlAspectEngine, lambda: Rituals.call(
+    self._noteCreation(QQmlAspectEngine, lambda: Rituals.callFrom(
+        'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

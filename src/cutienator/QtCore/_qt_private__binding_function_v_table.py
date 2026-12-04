@@ -163,10 +163,9 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::BindingFunctionVTable::BindingFunctionVTable(const
     #      QtPrivate::BindingFunctionVTable &other)
-    self._noteCreation(BindingFunctionVTable, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate21BindingFunctionVTableC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(BindingFunctionVTable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate21BindingFunctionVTableC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

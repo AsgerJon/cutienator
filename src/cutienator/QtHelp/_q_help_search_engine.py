@@ -136,10 +136,9 @@ class QHelpSearchEngine(QObject):
       The text Qt gave back.
     """
     #  QString QHelpSearchEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QHelpSearchEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN17QHelpSearchEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +347,10 @@ class QHelpSearchEngine(QObject):
     """
     #  QHelpSearchEngine::QHelpSearchEngine(QHelpEngineCore *helpEngine,
     #      QObject *parent)
-    self._noteCreation(QHelpSearchEngine, lambda: Rituals.call(
+    self._noteCreation(QHelpSearchEngine, lambda: Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN17QHelpSearchEngineC1EP15QHelpEngineCoreP7QObject',
-        self._addressOf(helpEngine), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(helpEngine), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

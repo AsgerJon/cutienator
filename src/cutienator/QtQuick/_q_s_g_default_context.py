@@ -468,10 +468,9 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSGDefaultContext::QSGDefaultContext(QObject *parent)
-    self._noteCreation(QSGDefaultContext, lambda: Rituals.call(
-        'ritual_ZN17QSGDefaultContextC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSGDefaultContext, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGDefaultContextC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,10 +148,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     """
     #  QString QQuick3DShaderUtilsRenderPass::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QQuick3DShaderUtilsRenderPass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN29QQuick3DShaderUtilsRenderPass2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsRenderCommand)
@@ -185,11 +184,11 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #  void QQuick3DShaderUtilsRenderPass::qmlAppendCommand(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
     #      QQuick3DShaderUtilsRenderCommand *command)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass16qmlAppendCommandEP16QQml'
-        'ListPropertyI32QQuick3DShaderUtilsRenderCommandEPS1_',
-        list, CuteMixin._addressOf(command),
-    )
+        'ListPropertyI32QQuick3DShaderUtilsRenderCommandEPS1_', list,
+        CuteMixin._addressOf(command))
 
   @staticmethod
   @overload(int, int)
@@ -229,11 +228,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #      *QQuick3DShaderUtilsRenderPass::qmlCommandAt(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
     #      qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass12qmlCommandAtEP16QQmlList'
-        'PropertyI32QQuick3DShaderUtilsRenderCommandEx',
-        list, index,
-    )
+        'PropertyI32QQuick3DShaderUtilsRenderCommandEx', list, index)
     from . import QQuick3DShaderUtilsRenderCommand
     return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
 
@@ -258,11 +256,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     """
     #  qsizetype QQuick3DShaderUtilsRenderPass::qmlCommandCount(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandCountEP16QQmlL'
-        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
-        list,
-    )
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE', list)
 
   @staticmethod
   @overload(int)
@@ -285,11 +282,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     """
     #  void QQuick3DShaderUtilsRenderPass::qmlCommandClear(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandClearEP16QQmlL'
-        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
-        list,
-    )
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE', list)
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsShader)
@@ -323,11 +319,11 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #  void QQuick3DShaderUtilsRenderPass::qmlAppendShader(
     #      QQmlListProperty<QQuick3DShaderUtilsShader> *list,
     #      QQuick3DShaderUtilsShader *shader)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlAppendShaderEP16QQmlL'
-        'istPropertyI25QQuick3DShaderUtilsShaderEPS1_',
-        list, CuteMixin._addressOf(shader),
-    )
+        'istPropertyI25QQuick3DShaderUtilsShaderEPS1_', list,
+        CuteMixin._addressOf(shader))
 
   @staticmethod
   @overload(int, int)
@@ -365,11 +361,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #  QQuick3DShaderUtilsShader *QQuick3DShaderUtilsRenderPass::qmlShaderAt(
     #      QQmlListProperty<QQuick3DShaderUtilsShader> *list, qsizetype
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass11qmlShaderAtEP16QQmlListP'
-        'ropertyI25QQuick3DShaderUtilsShaderEx',
-        list, index,
-    )
+        'ropertyI25QQuick3DShaderUtilsShaderEx', list, index)
     from . import QQuick3DShaderUtilsShader
     return QQuick3DShaderUtilsShader._cuteAt(address)
 
@@ -394,11 +389,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     """
     #  qsizetype QQuick3DShaderUtilsRenderPass::qmlShaderCount(
     #      QQmlListProperty<QQuick3DShaderUtilsShader> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderCountEP16QQmlLi'
-        'stPropertyI25QQuick3DShaderUtilsShaderE',
-        list,
-    )
+        'stPropertyI25QQuick3DShaderUtilsShaderE', list)
 
   @staticmethod
   @overload(int)
@@ -421,11 +415,10 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     """
     #  void QQuick3DShaderUtilsRenderPass::qmlShaderClear(
     #      QQmlListProperty<QQuick3DShaderUtilsShader> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderClearEP16QQmlLi'
-        'stPropertyI25QQuick3DShaderUtilsShaderE',
-        list,
-    )
+        'stPropertyI25QQuick3DShaderUtilsShaderE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,9 +535,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html
     """
     #  QQuick3DShaderUtilsRenderPass::QQuick3DShaderUtilsRenderPass()
-    self._noteCreation(QQuick3DShaderUtilsRenderPass, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DShaderUtilsRenderPassC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DShaderUtilsRenderPass, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN29QQuick3DShaderUtilsRenderPassC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

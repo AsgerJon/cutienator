@@ -135,9 +135,8 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractanimationaction.html
     """
     #  QAbstractAnimationAction::QAbstractAnimationAction()
-    self._noteCreation(QAbstractAnimationAction, lambda: Rituals.call(
-        'ritual_ZN24QAbstractAnimationActionC1Ev',
-    ))
+    self._noteCreation(QAbstractAnimationAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QAbstractAnimationActionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

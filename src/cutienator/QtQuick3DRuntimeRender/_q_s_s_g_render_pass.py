@@ -180,9 +180,8 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderpass.html#QSSGRenderPass
     """
     #  QSSGRenderPass::QSSGRenderPass()
-    self._noteCreation(QSSGRenderPass, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderPassC1Ev',
-    ))
+    self._noteCreation(QSSGRenderPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPassC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class Managed(QV4.Value, QV4.VTableBase):
       no object.
     """
     #  const QV4::VTable *QV4::Managed::staticVTable()
-    address = Rituals.call('ritual_ZN3QV47Managed12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47Managed12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -159,9 +160,8 @@ class Managed(QV4.Value, QV4.VTableBase):
       The text Qt gave back.
     """
     #  QString QV4::Managed::typeToString(Type a0)
-    return Rituals.call(
-        'ritual_ZN3QV47Managed12typeToStringENS0_4TypeE', t.value,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47Managed12typeToStringENS0_4TypeE', t.value)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -190,10 +190,9 @@ class Managed(QV4.Value, QV4.VTableBase):
       object.
     """
     #  bool QV4::Managed::virtualIsEqualTo(Managed *m, Managed *other)
-    return Rituals.call(
-        'ritual_ZN3QV47Managed16virtualIsEqualToEPS0_S1_',
-        CuteMixin._addressOf(m), CuteMixin._addressOf(other),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47Managed16virtualIsEqualToEPS0_S1_',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(other))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

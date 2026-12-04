@@ -138,10 +138,9 @@ class QColumnView(QAbstractItemView):
       The text Qt gave back.
     """
     #  QString QColumnView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QColumnView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QColumnView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,9 +638,9 @@ class QColumnView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColumnView::QColumnView(QWidget *parent)
-    self._noteCreation(QColumnView, lambda: Rituals.call(
-        'ritual_ZN11QColumnViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QColumnView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QColumnViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QColumnViewPrivate)
   @overload(QColumnViewPrivate, QWidget)
@@ -670,10 +669,10 @@ class QColumnView(QAbstractItemView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)
-    self._noteCreation(QColumnView, lambda: Rituals.call(
+    self._noteCreation(QColumnView, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QColumnViewC1ER18QColumnViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

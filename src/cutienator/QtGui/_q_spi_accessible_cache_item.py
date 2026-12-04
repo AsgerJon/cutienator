@@ -411,9 +411,9 @@ class QSpiAccessibleCacheItem(CuteMixin, metaclass=MetaCute):
     """
     #  QSpiAccessibleCacheItem::QSpiAccessibleCacheItem(const
     #      QSpiAccessibleCacheItem &other)
-    self._noteCreation(QSpiAccessibleCacheItem, lambda: Rituals.call(
-        'ritual_ZN23QSpiAccessibleCacheItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpiAccessibleCacheItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QSpiAccessibleCacheItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

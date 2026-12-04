@@ -97,11 +97,10 @@ class MemberData(QV4.Heap.Base, QV4.Heap.MemberDataData):
     """
     #  void QV4::Heap::MemberData::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap10MemberData11markObjectsEPNS0_4BaseEPNS_9MarkSt'
-        'ackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'ackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

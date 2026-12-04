@@ -101,9 +101,8 @@ class QCanDbcFileParser(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  QCanUniqueIdDescription QCanDbcFileParser::uniqueIdDescription()
-    address = Rituals.call(
-        'ritual_ZN17QCanDbcFileParser19uniqueIdDescriptionEv',
-    )
+    address = Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN17QCanDbcFileParser19uniqueIdDescriptionEv')
     from . import QCanUniqueIdDescription
     return QCanUniqueIdDescription._cuteOwning(address)
 
@@ -224,9 +223,8 @@ class QCanDbcFileParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcandbcfileparser.html#QCanDbcFileParser
     """
     #  QCanDbcFileParser::QCanDbcFileParser()
-    self._noteCreation(QCanDbcFileParser, lambda: Rituals.call(
-        'ritual_ZN17QCanDbcFileParserC1Ev',
-    ))
+    self._noteCreation(QCanDbcFileParser, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN17QCanDbcFileParserC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

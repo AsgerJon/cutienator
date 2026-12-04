@@ -105,10 +105,10 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     """
     #  QCoreAspectPrivate *Qt3DCore::QCoreAspectPrivate::get(QCoreAspect
     #      *aspect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore18QCoreAspectPrivate3getEPNS_11QCoreAspectE',
-        CuteMixin._addressOf(aspect),
-    )
+        CuteMixin._addressOf(aspect))
     return QCoreAspectPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,9 +224,8 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     https://doc.qt.io/qt-6/qt3dcore-qcoreaspectprivate.html
     """
     #  Qt3DCore::QCoreAspectPrivate::QCoreAspectPrivate()
-    self._noteCreation(QCoreAspectPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore18QCoreAspectPrivateC1Ev',
-    ))
+    self._noteCreation(QCoreAspectPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore18QCoreAspectPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

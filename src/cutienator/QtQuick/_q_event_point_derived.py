@@ -132,9 +132,8 @@ class QEventPointDerived(QEventPoint):
     https://doc.qt.io/qt-6/qeventpointderived.html#QEventPointDerived
     """
     #  QEventPointDerived::QEventPointDerived()
-    self._noteCreation(QEventPointDerived, lambda: Rituals.call(
-        'ritual_ZN18QEventPointDerivedC1Ev',
-    ))
+    self._noteCreation(QEventPointDerived, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QEventPointDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEventPointDerived) -> None:
@@ -155,9 +154,9 @@ class QEventPointDerived(QEventPoint):
     """
     #  QEventPointDerived::QEventPointDerived(const QEventPointDerived
     #      &other)
-    self._noteCreation(QEventPointDerived, lambda: Rituals.call(
-        'ritual_ZN18QEventPointDerivedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEventPointDerived, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QEventPointDerivedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

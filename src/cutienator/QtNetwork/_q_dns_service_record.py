@@ -192,9 +192,8 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdnsservicerecord.html#QDnsServiceRecord
     """
     #  QDnsServiceRecord::QDnsServiceRecord()
-    self._noteCreation(QDnsServiceRecord, lambda: Rituals.call(
-        'ritual_ZN17QDnsServiceRecordC1Ev',
-    ))
+    self._noteCreation(QDnsServiceRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QDnsServiceRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsServiceRecord) -> None:
@@ -214,9 +213,9 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDnsServiceRecord::QDnsServiceRecord(const QDnsServiceRecord &other)
-    self._noteCreation(QDnsServiceRecord, lambda: Rituals.call(
-        'ritual_ZN17QDnsServiceRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsServiceRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QDnsServiceRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

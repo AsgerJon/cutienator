@@ -323,9 +323,8 @@ class QIndexMapper(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qindexmapper.html#QIndexMapper
     """
     #  QIndexMapper::QIndexMapper()
-    self._noteCreation(QIndexMapper, lambda: Rituals.call(
-        'ritual_ZN12QIndexMapperC1Ev',
-    ))
+    self._noteCreation(QIndexMapper, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QIndexMapperC1Ev'))
 
   @overload(int, int)
   def __init__(self, f: int, t: int) -> None:
@@ -345,9 +344,8 @@ class QIndexMapper(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QIndexMapper::QIndexMapper(int f, int t)
-    self._noteCreation(QIndexMapper, lambda: Rituals.call(
-        'ritual_ZN12QIndexMapperC1Eii', f, t,
-    ))
+    self._noteCreation(QIndexMapper, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QIndexMapperC1Eii', f, t))
 
   @overload(QList[int])
   def __init__(self, vec: QList[int]) -> None:
@@ -366,9 +364,9 @@ class QIndexMapper(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  QIndexMapper::QIndexMapper(const QList<int> &vec)
-    self._noteCreation(QIndexMapper, lambda: Rituals.call(
-        'ritual_ZN12QIndexMapperC1ERK5QListIiE', self._valueOf(vec),
-    ))
+    self._noteCreation(QIndexMapper, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QIndexMapperC1ERK5QListIiE',
+        self._valueOf(vec)))
 
   @overload(THIS)
   def __init__(self, other: QIndexMapper) -> None:
@@ -386,9 +384,8 @@ class QIndexMapper(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIndexMapper::QIndexMapper(const QIndexMapper &other)
-    self._noteCreation(QIndexMapper, lambda: Rituals.call(
-        'ritual_ZN12QIndexMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIndexMapper, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QIndexMapperC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

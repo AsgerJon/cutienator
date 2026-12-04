@@ -199,11 +199,10 @@ class QAbstractLightPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QAbstractLightPrivate::QAbstractLightPrivate(
     #      QAbstractLight::Type type)
-    self._noteCreation(QAbstractLightPrivate, lambda: Rituals.call(
+    self._noteCreation(QAbstractLightPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QAbstractLightPrivateC1ENS_14QAbstractLight'
-        '4TypeE',
-        type.value,
-    ))
+        '4TypeE', type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

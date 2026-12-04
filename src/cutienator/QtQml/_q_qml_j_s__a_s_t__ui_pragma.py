@@ -365,11 +365,10 @@ class UiPragma(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiPragma::UiPragma(QStringView name, UiPragmaValueList
     #      *values)
-    self._noteCreation(UiPragma, lambda: Rituals.call(
+    self._noteCreation(UiPragma, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST8UiPragmaC1E11QStringViewPNS0_17UiPragmaValueL'
-        'istE',
-        self._addressOf(pool), name, self._addressOf(values),
-    ))
+        'istE', self._addressOf(pool), name, self._addressOf(values)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -210,10 +210,9 @@ class QWebEngineProfile(QObject):
       The text Qt gave back.
     """
     #  QString QWebEngineProfile::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QWebEngineProfile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN17QWebEngineProfile2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultProfile() -> Optional[QWebEngineProfile]:
@@ -231,7 +230,8 @@ class QWebEngineProfile(QObject):
       no object.
     """
     #  QWebEngineProfile *QWebEngineProfile::defaultProfile()
-    address = Rituals.call('ritual_ZN17QWebEngineProfile14defaultProfileEv')
+    address = Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN17QWebEngineProfile14defaultProfileEv')
     return QWebEngineProfile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1131,10 +1131,9 @@ class QWebEngineProfile(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebEngineProfile::QWebEngineProfile(QObject *parent)
-    self._noteCreation(QWebEngineProfile, lambda: Rituals.call(
-        'ritual_ZN17QWebEngineProfileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN17QWebEngineProfileC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -1160,10 +1159,10 @@ class QWebEngineProfile(QObject):
     """
     #  QWebEngineProfile::QWebEngineProfile(const QString &name, QObject
     #      *parent)
-    self._noteCreation(QWebEngineProfile, lambda: Rituals.call(
-        'ritual_ZN17QWebEngineProfileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
+        'ritual_ZN17QWebEngineProfileC1ERK7QStringP7QObject', name,
+        self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -1197,11 +1196,10 @@ class QWebEngineProfile(QObject):
     """
     #  QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
     #      QObject *parent)
-    self._noteCreation(QWebEngineProfile, lambda: Rituals.call(
+    self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN17QWebEngineProfileC1EP24QWebEngineProfilePrivateP7QObjec'
-        't',
-        a0, self._addressOf(parent, 'QObject'),
-    ))
+        't', a0, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

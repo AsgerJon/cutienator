@@ -244,9 +244,9 @@ class ShaderBuilderUpdate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-shaderbuilderupdate.html
     """
     #  Qt3DRender::Render::ShaderBuilderUpdate::ShaderBuilderUpdate()
-    self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1Ev',
-    ))
+    self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ShaderBuilderUpdate) -> None:
@@ -268,10 +268,10 @@ class ShaderBuilderUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ShaderBuilderUpdate::ShaderBuilderUpdate(const
     #      Qt3DRender::Render::ShaderBuilderUpdate &other)
-    self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.call(
+    self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

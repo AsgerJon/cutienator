@@ -180,9 +180,8 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsimplexvariable.html#QSimplexVariable
     """
     #  QSimplexVariable::QSimplexVariable()
-    self._noteCreation(QSimplexVariable, lambda: Rituals.call(
-        'ritual_ZN16QSimplexVariableC1Ev',
-    ))
+    self._noteCreation(QSimplexVariable, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QSimplexVariableC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QSimplexVariable) -> None:
@@ -201,9 +200,9 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSimplexVariable::QSimplexVariable(const QSimplexVariable &a0)
-    self._noteCreation(QSimplexVariable, lambda: Rituals.call(
-        'ritual_ZN16QSimplexVariableC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QSimplexVariable, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QSimplexVariableC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

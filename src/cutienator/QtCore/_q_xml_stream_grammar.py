@@ -210,9 +210,8 @@ class QXmlStreamGrammar(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamgrammar.html#QXmlStreamGrammar
     """
     #  QXmlStreamGrammar::QXmlStreamGrammar()
-    self._noteCreation(QXmlStreamGrammar, lambda: Rituals.call(
-        'ritual_ZN17QXmlStreamGrammarC1Ev',
-    ))
+    self._noteCreation(QXmlStreamGrammar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QXmlStreamGrammarC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamGrammar) -> None:
@@ -232,9 +231,9 @@ class QXmlStreamGrammar(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QXmlStreamGrammar::QXmlStreamGrammar(const QXmlStreamGrammar &other)
-    self._noteCreation(QXmlStreamGrammar, lambda: Rituals.call(
-        'ritual_ZN17QXmlStreamGrammarC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlStreamGrammar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QXmlStreamGrammarC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

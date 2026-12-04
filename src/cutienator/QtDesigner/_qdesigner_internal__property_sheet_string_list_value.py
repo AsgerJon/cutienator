@@ -244,11 +244,10 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     """
     #  bool operator==(const PropertySheetStringListValue &lhs, const
     #      PropertySheetStringListValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_28PropertySheetStringListValu'
-        'eES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'eES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -278,11 +277,10 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     """
     #  bool operator!=(const PropertySheetStringListValue &lhs, const
     #      PropertySheetStringListValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_28PropertySheetStringListValu'
-        'eES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'eES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -345,11 +343,12 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     #      &comment)
     if value is None:
       value = QStringList()
-    self._noteCreation(PropertySheetStringListValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal28PropertySheetStringListValueC1ERK5Q'
-        'ListI7QStringEbRKS2_S7_',
-        self._valueOf(value), translatable, disambiguation, comment,
-    ))
+    self._noteCreation(
+        PropertySheetStringListValue, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal28PropertySheetStringListValueC1ER'
+            'K5Q' 'ListI7QStringEbRKS2_S7_', self._valueOf(value),
+            translatable, disambiguation, comment))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetStringListValue) -> None:
@@ -374,11 +373,11 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     #  qdesigner_internal::PropertySheetStringListValue::
     #      PropertySheetStringListValue(const
     #      qdesigner_internal::PropertySheetStringListValue &other)
-    self._noteCreation(PropertySheetStringListValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal28PropertySheetStringListValueC1ERKS0'
-        '_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        PropertySheetStringListValue, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal28PropertySheetStringListValueC1ER'
+            'KS0' '_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

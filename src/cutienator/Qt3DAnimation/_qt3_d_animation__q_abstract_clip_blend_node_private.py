@@ -172,9 +172,10 @@ class QAbstractClipBlendNodePrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DAnimation::QAbstractClipBlendNodePrivate::
     #      QAbstractClipBlendNodePrivate()
-    self._noteCreation(QAbstractClipBlendNodePrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation29QAbstractClipBlendNodePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractClipBlendNodePrivate, lambda: Rituals.callFrom(
+            'Qt3DAnimation',
+            'ritual_ZN13Qt3DAnimation29QAbstractClipBlendNodePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,11 +101,11 @@ class UrlSearchParamsObject(QV4.Heap.Object, QV4.Heap.UrlSearchParamsObjectData)
     """
     #  void QV4::Heap::UrlSearchParamsObject::markObjects(Heap::Base *b,
     #      MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap21UrlSearchParamsObject11markObjectsEPNS0_4BaseE'
-        'PNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'PNS_9MarkStackE', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

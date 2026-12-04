@@ -127,10 +127,9 @@ class QBar3DSeries(QAbstract3DSeries):
       The text Qt gave back.
     """
     #  QString QBar3DSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QBar3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBar3DSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -147,9 +146,9 @@ class QBar3DSeries(QAbstract3DSeries):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QBar3DSeries::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtDataVisualization',
+        'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -406,10 +405,10 @@ class QBar3DSeries(QAbstract3DSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject *parent)
-    self._noteCreation(QBar3DSeries, lambda: Rituals.call(
+    self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -429,10 +428,9 @@ class QBar3DSeries(QAbstract3DSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBar3DSeries::QBar3DSeries(QObject *parent)
-    self._noteCreation(QBar3DSeries, lambda: Rituals.call(
-        'ritual_ZN12QBar3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN12QBar3DSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

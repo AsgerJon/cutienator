@@ -136,10 +136,9 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
       The text Qt gave back.
     """
     #  QString QColorAxisPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QColorAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QColorAxisPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,9 +443,9 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
       object.
     """
     #  QColorAxisPrivate::QColorAxisPrivate(QColorAxis *q)
-    self._noteCreation(QColorAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN17QColorAxisPrivateC1EP10QColorAxis', self._addressOf(q),
-    ))
+    self._noteCreation(QColorAxisPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QColorAxisPrivateC1EP10QColorAxis',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

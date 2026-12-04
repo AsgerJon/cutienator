@@ -285,10 +285,10 @@ class QAccessibleDisplay(QAccessibleWidgetV2, QAccessibleImageInterface):
     """
     #  QAccessibleDisplay::QAccessibleDisplay(QWidget *w, QAccessible::Role
     #      role)
-    self._noteCreation(QAccessibleDisplay, lambda: Rituals.call(
+    self._noteCreation(QAccessibleDisplay, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN18QAccessibleDisplayC1EP7QWidgetN11QAccessible4RoleE',
-        self._addressOf(w), role.value,
-    ))
+        self._addressOf(w), role.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

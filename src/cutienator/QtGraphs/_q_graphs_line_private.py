@@ -284,9 +284,10 @@ class QGraphsLinePrivate(QSharedData):
       """
       #  QGraphsLinePrivate::QGraphsLineCustomField::QGraphsLineCustomField()
       self._noteCreation(
-          QGraphsLinePrivate.QGraphsLineCustomField, lambda: Rituals.call(
-              'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev',
-          ))
+          QGraphsLinePrivate.QGraphsLineCustomField,
+          lambda: Rituals.callFrom(
+              'QtGraphs',
+              'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -313,11 +314,11 @@ class QGraphsLinePrivate(QSharedData):
       #      QGraphsLineCustomField(const
       #      QGraphsLinePrivate::QGraphsLineCustomField &other)
       self._noteCreation(
-          QGraphsLinePrivate.QGraphsLineCustomField, lambda: Rituals.call(
+          QGraphsLinePrivate.QGraphsLineCustomField,
+          lambda: Rituals.callFrom(
+              'QtGraphs',
               'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -670,10 +671,9 @@ class QGraphsLinePrivate(QSharedData):
     """
     #  bool operator==(const QGraphsLinePrivate &lhs, const
     #      QGraphsLinePrivate &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QGraphsLinePrivateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZeqRK18QGraphsLinePrivateS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -701,10 +701,9 @@ class QGraphsLinePrivate(QSharedData):
     """
     #  bool operator!=(const QGraphsLinePrivate &lhs, const
     #      QGraphsLinePrivate &rhs)
-    return Rituals.call(
-        'ritual_ZneRK18QGraphsLinePrivateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZneRK18QGraphsLinePrivateS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -730,9 +729,8 @@ class QGraphsLinePrivate(QSharedData):
     https://doc.qt.io/qt-6/qgraphslineprivate.html#QGraphsLinePrivate
     """
     #  QGraphsLinePrivate::QGraphsLinePrivate()
-    self._noteCreation(QGraphsLinePrivate, lambda: Rituals.call(
-        'ritual_ZN18QGraphsLinePrivateC1Ev',
-    ))
+    self._noteCreation(QGraphsLinePrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN18QGraphsLinePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphsLinePrivate) -> None:
@@ -753,9 +751,9 @@ class QGraphsLinePrivate(QSharedData):
     """
     #  QGraphsLinePrivate::QGraphsLinePrivate(const QGraphsLinePrivate
     #      &other)
-    self._noteCreation(QGraphsLinePrivate, lambda: Rituals.call(
-        'ritual_ZN18QGraphsLinePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphsLinePrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN18QGraphsLinePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

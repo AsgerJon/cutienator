@@ -201,10 +201,9 @@ class QAbstractSpinBox(QWidget):
       The text Qt gave back.
     """
     #  QString QAbstractSpinBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QAbstractSpinBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QAbstractSpinBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,9 +865,9 @@ class QAbstractSpinBox(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractSpinBox::QAbstractSpinBox(QWidget *parent)
-    self._noteCreation(QAbstractSpinBox, lambda: Rituals.call(
-        'ritual_ZN16QAbstractSpinBoxC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QAbstractSpinBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QAbstractSpinBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QAbstractSpinBoxPrivate)
   @overload(QAbstractSpinBoxPrivate, QWidget)
@@ -899,10 +898,10 @@ class QAbstractSpinBox(QWidget):
     """
     #  QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd,
     #      QWidget *parent)
-    self._noteCreation(QAbstractSpinBox, lambda: Rituals.call(
+    self._noteCreation(QAbstractSpinBox, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

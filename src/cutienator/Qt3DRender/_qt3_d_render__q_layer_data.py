@@ -157,9 +157,8 @@ class QLayerData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qlayerdata.html#QLayerData
     """
     #  Qt3DRender::QLayerData::QLayerData()
-    self._noteCreation(QLayerData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10QLayerDataC1Ev',
-    ))
+    self._noteCreation(QLayerData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QLayerDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLayerData) -> None:
@@ -179,9 +178,9 @@ class QLayerData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QLayerData::QLayerData(const Qt3DRender::QLayerData
     #      &other)
-    self._noteCreation(QLayerData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10QLayerDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QLayerData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QLayerDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

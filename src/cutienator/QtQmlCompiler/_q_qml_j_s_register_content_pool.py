@@ -254,9 +254,9 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSRegisterContentPool::Deleter::Deleter()
       self._noteCreation(
-          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.call(
-              'ritual_ZN25QQmlJSRegisterContentPool7DeleterC1Ev',
-          ))
+          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN25QQmlJSRegisterContentPool7DeleterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSRegisterContentPool.Deleter) -> None:
@@ -279,10 +279,10 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
       #  QQmlJSRegisterContentPool::Deleter::Deleter(const
       #      QQmlJSRegisterContentPool::Deleter &other)
       self._noteCreation(
-          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.call(
+          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN25QQmlJSRegisterContentPool7DeleterC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,9 +410,8 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsregistercontentpool.html
     """
     #  QQmlJSRegisterContentPool::QQmlJSRegisterContentPool()
-    self._noteCreation(QQmlJSRegisterContentPool, lambda: Rituals.call(
-        'ritual_ZN25QQmlJSRegisterContentPoolC1Ev',
-    ))
+    self._noteCreation(QQmlJSRegisterContentPool, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN25QQmlJSRegisterContentPoolC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

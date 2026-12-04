@@ -123,11 +123,10 @@ class QOpenGLContextPrivate(QObjectPrivate):
     """
     #  QOpenGLContext
     #      *QOpenGLContextPrivate::setCurrentContext(QOpenGLContext *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QOpenGLContextPrivate17setCurrentContextEP14QOpenGLCont'
-        'ext',
-        CuteMixin._addressOf(context),
-    )
+        'ext', CuteMixin._addressOf(context))
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -159,10 +158,9 @@ class QOpenGLContextPrivate(QObjectPrivate):
     """
     #  QOpenGLContextPrivate *QOpenGLContextPrivate::get(QOpenGLContext
     #      *context)
-    address = Rituals.call(
-        'ritual_ZN21QOpenGLContextPrivate3getEP14QOpenGLContext',
-        CuteMixin._addressOf(context),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QOpenGLContextPrivate3getEP14QOpenGLContext',
+        CuteMixin._addressOf(context))
     return QOpenGLContextPrivate._cuteAt(address)
 
   @staticmethod
@@ -192,11 +190,10 @@ class QOpenGLContextPrivate(QObjectPrivate):
     """
     #  bool QOpenGLContextPrivate::toggleMakeCurrentTracker(QOpenGLContext
     #      *context, bool value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QOpenGLContextPrivate24toggleMakeCurrentTrackerEP14QOpe'
-        'nGLContextb',
-        CuteMixin._addressOf(context), value,
-    )
+        'nGLContextb', CuteMixin._addressOf(context), value)
 
   @staticmethod
   @overload(QOpenGLContext)
@@ -218,11 +215,10 @@ class QOpenGLContextPrivate(QObjectPrivate):
     """
     #  void QOpenGLContextPrivate::cleanMakeCurrentTracker(QOpenGLContext
     #      *context)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QOpenGLContextPrivate23cleanMakeCurrentTrackerEP14QOpen'
-        'GLContext',
-        CuteMixin._addressOf(context),
-    )
+        'GLContext', CuteMixin._addressOf(context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,9 +881,8 @@ class QOpenGLContextPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qopenglcontextprivate.html#QOpenGLContextPrivate
     """
     #  QOpenGLContextPrivate::QOpenGLContextPrivate()
-    self._noteCreation(QOpenGLContextPrivate, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLContextPrivateC1Ev',
-    ))
+    self._noteCreation(QOpenGLContextPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QOpenGLContextPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

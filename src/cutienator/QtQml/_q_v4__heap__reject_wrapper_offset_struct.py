@@ -129,9 +129,8 @@ class RejectWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-rejectwrapperoffsetstruct.html
     """
     #  QV4::Heap::RejectWrapperOffsetStruct::RejectWrapperOffsetStruct()
-    self._noteCreation(RejectWrapperOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25RejectWrapperOffsetStructC1Ev',
-    ))
+    self._noteCreation(RejectWrapperOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25RejectWrapperOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RejectWrapperOffsetStruct) -> None:
@@ -153,10 +152,9 @@ class RejectWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::RejectWrapperOffsetStruct::RejectWrapperOffsetStruct(const
     #      QV4::Heap::RejectWrapperOffsetStruct &other)
-    self._noteCreation(RejectWrapperOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25RejectWrapperOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::RejectWrapperOffsetStruct'),
-    ))
+    self._noteCreation(RejectWrapperOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25RejectWrapperOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::RejectWrapperOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -667,10 +667,11 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
       #  QSGSoftwareRenderableNode::RenderableNodeHandle::
       #      RenderableNodeHandle()
       self._noteCreation(
-          QSGSoftwareRenderableNode.RenderableNodeHandle, lambda: Rituals.call(
+          QSGSoftwareRenderableNode.RenderableNodeHandle,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
-              'Ev',
-          ))
+              'Ev'))
 
     @overload(THIS)
     def __init__(
@@ -698,11 +699,11 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
       #      RenderableNodeHandle(const
       #      QSGSoftwareRenderableNode::RenderableNodeHandle &other)
       self._noteCreation(
-          QSGSoftwareRenderableNode.RenderableNodeHandle, lambda: Rituals.call(
+          QSGSoftwareRenderableNode.RenderableNodeHandle,
+          lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
-              'ERKS0_',
-              self._valueOf(other),
-          ))
+              'ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1445,10 +1446,10 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSoftwareRenderableNode::QSGSoftwareRenderableNode(NodeType type,
     #      QSGNode *node)
-    self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.call(
+    self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QSGSoftwareRenderableNodeC1ENS_8NodeTypeEP7QSGNode',
-        type.value, self._addressOf(node, 'QSGNode'),
-    ))
+        type.value, self._addressOf(node, 'QSGNode')))
 
   @overload(THIS)
   def __init__(self, other: QSGSoftwareRenderableNode) -> None:
@@ -1469,9 +1470,9 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSoftwareRenderableNode::QSGSoftwareRenderableNode(const
     #      QSGSoftwareRenderableNode &other)
-    self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.call(
-        'ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

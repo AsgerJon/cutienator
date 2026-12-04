@@ -110,9 +110,8 @@ class QPlatformCursor(QObject):
       The value standing for the combination Qt gave back.
     """
     #  Capabilities QPlatformCursor::capabilities()
-    return QPlatformCursor.Capabilities(Rituals.call(
-        'ritual_ZN15QPlatformCursor12capabilitiesEv',
-    ))
+    return QPlatformCursor.Capabilities(Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformCursor12capabilitiesEv'))
 
   @staticmethod
   @overload(Capabilities)
@@ -130,11 +129,10 @@ class QPlatformCursor(QObject):
       Passed on as its number.
     """
     #  void QPlatformCursor::setCapabilities(Capabilities c)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformCursor15setCapabilitiesE6QFlagsINS_10Capabilit'
-        'yEE',
-        c.value,
-    )
+        'yEE', c.value)
 
   @staticmethod
   @overload(Capability)
@@ -151,10 +149,10 @@ class QPlatformCursor(QObject):
       Passed on as its number.
     """
     #  void QPlatformCursor::setCapability(Capability c)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformCursor13setCapabilityENS_10CapabilityE',
-        c.value,
-    )
+        c.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

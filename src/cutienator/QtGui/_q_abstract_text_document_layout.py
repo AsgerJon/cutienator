@@ -334,9 +334,9 @@ class QAbstractTextDocumentLayout(QObject):
       """
       #  QAbstractTextDocumentLayout::PaintContext::PaintContext()
       self._noteCreation(
-          QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.call(
-              'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1Ev',
-          ))
+          QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -362,10 +362,10 @@ class QAbstractTextDocumentLayout(QObject):
       #  QAbstractTextDocumentLayout::PaintContext::PaintContext(const
       #      QAbstractTextDocumentLayout::PaintContext &other)
       self._noteCreation(
-          QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.call(
+          QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,9 +576,9 @@ class QAbstractTextDocumentLayout(QObject):
       """
       #  QAbstractTextDocumentLayout::Selection::Selection()
       self._noteCreation(
-          QAbstractTextDocumentLayout.Selection, lambda: Rituals.call(
-              'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1Ev',
-          ))
+          QAbstractTextDocumentLayout.Selection, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QAbstractTextDocumentLayout.Selection) -> None:
@@ -601,10 +601,10 @@ class QAbstractTextDocumentLayout(QObject):
       #  QAbstractTextDocumentLayout::Selection::Selection(const
       #      QAbstractTextDocumentLayout::Selection &other)
       self._noteCreation(
-          QAbstractTextDocumentLayout.Selection, lambda: Rituals.call(
+          QAbstractTextDocumentLayout.Selection, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -683,10 +683,9 @@ class QAbstractTextDocumentLayout(QObject):
     """
     #  QString QAbstractTextDocumentLayout::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QAbstractTextDocumentLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QAbstractTextDocumentLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1202,10 +1201,9 @@ class QAbstractTextDocumentLayout(QObject):
     """
     #  QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(QTextDocument
     #      *doc)
-    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.call(
-        'ritual_ZN27QAbstractTextDocumentLayoutC1EP13QTextDocument',
-        self._addressOf(doc),
-    ))
+    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QAbstractTextDocumentLayoutC1EP13QTextDocument',
+        self._addressOf(doc)))
 
   @overload(QAbstractTextDocumentLayoutPrivate, QTextDocument)
   @overload(QAbstractTextDocumentLayoutPrivate, NoneType)
@@ -1236,11 +1234,11 @@ class QAbstractTextDocumentLayout(QObject):
     """
     #  QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
     #      QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)
-    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.call(
+    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QAbstractTextDocumentLayoutC1ER34QAbstractTextDocumentL'
-        'ayoutPrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(document),
-    ))
+        'ayoutPrivateP13QTextDocument', self._addressOf(p),
+        self._addressOf(document)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

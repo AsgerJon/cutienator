@@ -126,7 +126,8 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QStringHashBase::toQString(const QString &s)
-    return Rituals.call('ritual_ZN15QStringHashBase9toQStringERK7QString', s)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase9toQStringERK7QString', s)
 
   @staticmethod
   @overload(QHashedString)
@@ -151,10 +152,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString &QStringHashBase::toQString(const QHashedString &s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase9toQStringERK13QHashedString',
-        CuteMixin._valueOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase9toQStringERK13QHashedString',
+        CuteMixin._valueOf(s))
 
   @staticmethod
   @overload(WAIT['QV4.String'])
@@ -179,10 +179,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStringHashBase::toQString(const QV4::String *s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase9toQStringEPKN3QV46StringE',
-        CuteMixin._addressOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase9toQStringEPKN3QV46StringE',
+        CuteMixin._addressOf(s))
 
   @staticmethod
   @overload(QHashedStringRef)
@@ -207,10 +206,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStringHashBase::toQString(const QHashedStringRef &s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase9toQStringERK16QHashedStringRef',
-        CuteMixin._valueOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase9toQStringERK16QHashedStringRef',
+        CuteMixin._valueOf(s))
 
   @staticmethod
   @overload(QLatin1String)
@@ -234,10 +232,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStringHashBase::toQString(const QLatin1String &s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase9toQStringERK13QLatin1String',
-        CuteMixin._valueOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase9toQStringERK13QLatin1String',
+        CuteMixin._valueOf(s))
 
   @staticmethod
   @overload(QHashedCStringRef)
@@ -262,10 +259,10 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStringHashBase::toQString(const QHashedCStringRef &s)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QStringHashBase9toQStringERK17QHashedCStringRef',
-        CuteMixin._valueOf(s),
-    )
+        CuteMixin._valueOf(s))
 
   @staticmethod
   @overload(QHashedStringRef)
@@ -283,10 +280,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  quint32 QStringHashBase::hashOf(const QHashedStringRef &s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase6hashOfERK16QHashedStringRef',
-        CuteMixin._valueOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase6hashOfERK16QHashedStringRef',
+        CuteMixin._valueOf(s))
 
   @staticmethod
   @overload(WAIT['QV4.String'])
@@ -305,10 +301,9 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  quint32 QStringHashBase::hashOf(QV4::String *s)
-    return Rituals.call(
-        'ritual_ZN15QStringHashBase6hashOfEPN3QV46StringE',
-        CuteMixin._addressOf(s),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBase6hashOfEPN3QV46StringE',
+        CuteMixin._addressOf(s))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,9 +368,8 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstringhashbase.html#QStringHashBase
     """
     #  QStringHashBase::QStringHashBase()
-    self._noteCreation(QStringHashBase, lambda: Rituals.call(
-        'ritual_ZN15QStringHashBaseC1Ev',
-    ))
+    self._noteCreation(QStringHashBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStringHashBase) -> None:
@@ -394,9 +388,8 @@ class QStringHashBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringHashBase::QStringHashBase(const QStringHashBase &other)
-    self._noteCreation(QStringHashBase, lambda: Rituals.call(
-        'ritual_ZN15QStringHashBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStringHashBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QStringHashBaseC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

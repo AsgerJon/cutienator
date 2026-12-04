@@ -163,10 +163,9 @@ class QQuickDialogButtonBox(QQuickContainer):
       The text Qt gave back.
     """
     #  QString QQuickDialogButtonBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickDialogButtonBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickDialogButtonBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -185,9 +184,9 @@ class QQuickDialogButtonBox(QQuickContainer):
       no object.
     """
     #  const QMetaObject *QQuickDialogButtonBox::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN21QQuickDialogButtonBox20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
+        'ritual_ZN21QQuickDialogButtonBox20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -220,10 +219,10 @@ class QQuickDialogButtonBox(QQuickContainer):
     """
     #  QQuickDialogButtonBoxAttached
     #      *QQuickDialogButtonBox::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN21QQuickDialogButtonBox21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickDialogButtonBoxAttached
     return QQuickDialogButtonBoxAttached._cuteAt(address)
 
@@ -716,10 +715,10 @@ class QQuickDialogButtonBox(QQuickContainer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDialogButtonBox::QQuickDialogButtonBox(QQuickItem *parent)
-    self._noteCreation(QQuickDialogButtonBox, lambda: Rituals.call(
+    self._noteCreation(QQuickDialogButtonBox, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN21QQuickDialogButtonBoxC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

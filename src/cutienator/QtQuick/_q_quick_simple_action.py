@@ -572,10 +572,10 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickSimpleAction::QQuickSimpleAction(const QQuickStateAction &a,
     #      State state)
-    self._noteCreation(QQuickSimpleAction, lambda: Rituals.call(
+    self._noteCreation(QQuickSimpleAction, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickSimpleActionC1ERK17QQuickStateActionNS_5StateE',
-        self._valueOf(a), state.value,
-    ))
+        self._valueOf(a), state.value))
 
   @overload(THIS)
   def __init__(self, other: QQuickSimpleAction) -> None:
@@ -596,9 +596,9 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickSimpleAction::QQuickSimpleAction(const QQuickSimpleAction
     #      &other)
-    self._noteCreation(QQuickSimpleAction, lambda: Rituals.call(
-        'ritual_ZN18QQuickSimpleActionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickSimpleAction, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickSimpleActionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

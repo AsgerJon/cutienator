@@ -428,9 +428,9 @@ class QOpenGL2PaintEngineState(QPainterState):
     """
     #  QOpenGL2PaintEngineState::QOpenGL2PaintEngineState(const
     #      QOpenGL2PaintEngineState &other)
-    self._noteCreation(QOpenGL2PaintEngineState, lambda: Rituals.call(
-        'ritual_ZN24QOpenGL2PaintEngineStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGL2PaintEngineState, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN24QOpenGL2PaintEngineStateC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   def __init__(self) -> None:
@@ -443,9 +443,8 @@ class QOpenGL2PaintEngineState(QPainterState):
     https://doc.qt.io/qt-6/qopengl2paintenginestate.html
     """
     #  QOpenGL2PaintEngineState::QOpenGL2PaintEngineState()
-    self._noteCreation(QOpenGL2PaintEngineState, lambda: Rituals.call(
-        'ritual_ZN24QOpenGL2PaintEngineStateC1Ev',
-    ))
+    self._noteCreation(QOpenGL2PaintEngineState, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN24QOpenGL2PaintEngineStateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -296,10 +296,9 @@ class QChannel(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const QChannel &a0, const QChannel &a1)
-    return Rituals.call(
-        'ritual_ZN13Qt3DAnimationeqERKNS_8QChannelES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimationeqERKNS_8QChannelES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -326,10 +325,9 @@ class QChannel(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const QChannel &a0, const QChannel &a1)
-    return Rituals.call(
-        'ritual_ZN13Qt3DAnimationneERKNS_8QChannelES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimationneERKNS_8QChannelES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -354,9 +352,8 @@ class QChannel(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qchannel.html#QChannel
     """
     #  Qt3DAnimation::QChannel::QChannel()
-    self._noteCreation(QChannel, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation8QChannelC1Ev',
-    ))
+    self._noteCreation(QChannel, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation8QChannelC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -374,9 +371,9 @@ class QChannel(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  Qt3DAnimation::QChannel::QChannel(const QString &name)
-    self._noteCreation(QChannel, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation8QChannelC1ERK7QString', name,
-    ))
+    self._noteCreation(QChannel, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation8QChannelC1ERK7QString',
+        name))
 
   @overload(THIS)
   def __init__(self, a0: QChannel) -> None:
@@ -395,9 +392,9 @@ class QChannel(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  Qt3DAnimation::QChannel::QChannel(const QChannel &a0)
-    self._noteCreation(QChannel, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation8QChannelC1ERKS0_', self._valueOf(a0),
-    ))
+    self._noteCreation(QChannel, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation8QChannelC1ERKS0_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

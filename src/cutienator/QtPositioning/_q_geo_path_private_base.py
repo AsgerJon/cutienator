@@ -553,9 +553,8 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
     https://doc.qt.io/qt-6/qgeopathprivatebase.html#QGeoPathPrivateBase
     """
     #  QGeoPathPrivateBase::QGeoPathPrivateBase()
-    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.call(
-        'ritual_ZN19QGeoPathPrivateBaseC1Ev',
-    ))
+    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN19QGeoPathPrivateBaseC1Ev'))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -577,10 +576,10 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
     """
     #  QGeoPathPrivateBase::QGeoPathPrivateBase(const QList<QGeoCoordinate>
     #      &path)
-    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.call(
+    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN19QGeoPathPrivateBaseC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path),
-    ))
+        self._valueOf(path)))
 
   @overload(THIS)
   def __init__(self, other: QGeoPathPrivateBase) -> None:
@@ -601,9 +600,9 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
     """
     #  QGeoPathPrivateBase::QGeoPathPrivateBase(const QGeoPathPrivateBase
     #      &other)
-    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.call(
-        'ritual_ZN19QGeoPathPrivateBaseC1ERKS_', self._addressOf(other),
-    ))
+    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN19QGeoPathPrivateBaseC1ERKS_',
+        self._addressOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

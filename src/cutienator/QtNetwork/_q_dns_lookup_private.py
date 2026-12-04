@@ -88,9 +88,9 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html#_qt_property_name_offset
     """
     #  size_t QDnsLookupPrivate::_qt_property_name_offset()
-    return Rituals.call(
-        'ritual_ZN17QDnsLookupPrivate24_qt_property_name_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QDnsLookupPrivate24_qt_property_name_offsetEv')
 
   @staticmethod
   def _qt_property_nameserver_offset() -> int:
@@ -101,9 +101,9 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html
     """
     #  size_t QDnsLookupPrivate::_qt_property_nameserver_offset()
-    return Rituals.call(
-        'ritual_ZN17QDnsLookupPrivate30_qt_property_nameserver_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QDnsLookupPrivate30_qt_property_nameserver_offsetEv')
 
   @staticmethod
   def _qt_property_type_offset() -> int:
@@ -114,9 +114,9 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html#_qt_property_type_offset
     """
     #  size_t QDnsLookupPrivate::_qt_property_type_offset()
-    return Rituals.call(
-        'ritual_ZN17QDnsLookupPrivate24_qt_property_type_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QDnsLookupPrivate24_qt_property_type_offsetEv')
 
   @staticmethod
   def _qt_property_port_offset() -> int:
@@ -127,9 +127,9 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html#_qt_property_port_offset
     """
     #  size_t QDnsLookupPrivate::_qt_property_port_offset()
-    return Rituals.call(
-        'ritual_ZN17QDnsLookupPrivate24_qt_property_port_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QDnsLookupPrivate24_qt_property_port_offsetEv')
 
   @staticmethod
   def _qt_property_protocol_offset() -> int:
@@ -140,9 +140,9 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html
     """
     #  size_t QDnsLookupPrivate::_qt_property_protocol_offset()
-    return Rituals.call(
-        'ritual_ZN17QDnsLookupPrivate28_qt_property_protocol_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QDnsLookupPrivate28_qt_property_protocol_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,9 +293,8 @@ class QDnsLookupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qdnslookupprivate.html#QDnsLookupPrivate
     """
     #  QDnsLookupPrivate::QDnsLookupPrivate()
-    self._noteCreation(QDnsLookupPrivate, lambda: Rituals.call(
-        'ritual_ZN17QDnsLookupPrivateC1Ev',
-    ))
+    self._noteCreation(QDnsLookupPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QDnsLookupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

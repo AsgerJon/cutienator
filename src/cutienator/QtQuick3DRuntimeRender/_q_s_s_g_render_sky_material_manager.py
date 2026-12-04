@@ -1056,10 +1056,11 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderSkyMaterialManager::PrefilterResourceCache::
       #      PrefilterResourceCache()
       self._noteCreation(
-          QSSGRenderSkyMaterialManager.PrefilterResourceCache, lambda: Rituals.call(
+          QSSGRenderSkyMaterialManager.PrefilterResourceCache,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
-              'cheC1Ev',
-          ))
+              'cheC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1088,11 +1089,11 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
       #      PrefilterResourceCache(const
       #      QSSGRenderSkyMaterialManager::PrefilterResourceCache &other)
       self._noteCreation(
-          QSSGRenderSkyMaterialManager.PrefilterResourceCache, lambda: Rituals.call(
+          QSSGRenderSkyMaterialManager.PrefilterResourceCache,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
-              'cheC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'cheC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1610,11 +1611,11 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const
     #      QSSGRenderContextInterface &inContext)
-    self._noteCreation(QSSGRenderSkyMaterialManager, lambda: Rituals.call(
-        'ritual_ZN28QSSGRenderSkyMaterialManagerC1ERK26QSSGRenderContextInt'
-        'erface',
-        self._addressOf(inContext),
-    ))
+    self._noteCreation(
+        QSSGRenderSkyMaterialManager, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGRenderSkyMaterialManagerC1ERK26QSSGRenderContext'
+            'Int' 'erface', self._addressOf(inContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

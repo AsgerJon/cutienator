@@ -426,10 +426,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QColorTrc &lhs, const QColorTrc &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QColorTrcS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK9QColorTrcS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -455,10 +454,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QColorTrc &lhs, const QColorTrc &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QColorTrcS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK9QColorTrcS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -482,9 +480,8 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolortrc.html#QColorTrc
     """
     #  QColorTrc::QColorTrc()
-    self._noteCreation(QColorTrc, lambda: Rituals.call(
-        'ritual_ZN9QColorTrcC1Ev',
-    ))
+    self._noteCreation(QColorTrc, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QColorTrcC1Ev'))
 
   @overload(QColorTransferFunction)
   def __init__(self, fun: QColorTransferFunction) -> None:
@@ -502,10 +499,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QColorTrc::QColorTrc(const QColorTransferFunction &fun)
-    self._noteCreation(QColorTrc, lambda: Rituals.call(
-        'ritual_ZN9QColorTrcC1ERK22QColorTransferFunction',
-        self._valueOf(fun),
-    ))
+    self._noteCreation(QColorTrc, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QColorTrcC1ERK22QColorTransferFunction',
+        self._valueOf(fun)))
 
   @overload(QColorTransferTable)
   def __init__(self, table: QColorTransferTable) -> None:
@@ -523,10 +519,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QColorTrc::QColorTrc(const QColorTransferTable &table)
-    self._noteCreation(QColorTrc, lambda: Rituals.call(
-        'ritual_ZN9QColorTrcC1ERK19QColorTransferTable',
-        self._valueOf(table),
-    ))
+    self._noteCreation(QColorTrc, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QColorTrcC1ERK19QColorTransferTable',
+        self._valueOf(table)))
 
   @overload(QColorTransferGenericFunction)
   def __init__(self, hdr: QColorTransferGenericFunction) -> None:
@@ -544,10 +539,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QColorTrc::QColorTrc(const QColorTransferGenericFunction &hdr)
-    self._noteCreation(QColorTrc, lambda: Rituals.call(
-        'ritual_ZN9QColorTrcC1ERK29QColorTransferGenericFunction',
-        self._valueOf(hdr),
-    ))
+    self._noteCreation(QColorTrc, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QColorTrcC1ERK29QColorTransferGenericFunction',
+        self._valueOf(hdr)))
 
   @overload(THIS)
   def __init__(self, other: QColorTrc) -> None:
@@ -565,9 +559,8 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QColorTrc::QColorTrc(const QColorTrc &other)
-    self._noteCreation(QColorTrc, lambda: Rituals.call(
-        'ritual_ZN9QColorTrcC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColorTrc, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QColorTrcC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

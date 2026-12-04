@@ -137,10 +137,9 @@ class Q3DBars(QAbstract3DGraph):
       The text Qt gave back.
     """
     #  QString Q3DBars::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7Q3DBars2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN7Q3DBars2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,10 +642,10 @@ class Q3DBars(QAbstract3DGraph):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DBars::Q3DBars(const QSurfaceFormat *format, QWindow *parent)
-    self._noteCreation(Q3DBars, lambda: Rituals.call(
+    self._noteCreation(Q3DBars, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN7Q3DBarsC1EPK14QSurfaceFormatP7QWindow',
-        self._addressOf(format), self._addressOf(parent),
-    ))
+        self._addressOf(format), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

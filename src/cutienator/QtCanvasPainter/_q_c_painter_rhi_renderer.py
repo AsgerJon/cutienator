@@ -172,12 +172,12 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     bpl = ctypes.c_uint()
     byteSize = ctypes.c_uint()
     bytesPerPixel = ctypes.c_uint()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN20QCPainterRhiRenderer17textureFormatInfoEN11QRhiTexture6'
-        'FormatE5QSizePjS3_S3_',
-        format.value, CuteMixin._valueOf(size), ctypes.addressof(bpl),
-        ctypes.addressof(byteSize), ctypes.addressof(bytesPerPixel),
-    )
+        'FormatE5QSizePjS3_S3_', format.value, CuteMixin._valueOf(size),
+        ctypes.addressof(bpl), ctypes.addressof(byteSize),
+        ctypes.addressof(bytesPerPixel))
     return bpl.value, byteSize.value, bytesPerPixel.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,9 +500,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcpainterrhirenderer.html#QCPainterRhiRenderer
     """
     #  QCPainterRhiRenderer::QCPainterRhiRenderer()
-    self._noteCreation(QCPainterRhiRenderer, lambda: Rituals.call(
-        'ritual_ZN20QCPainterRhiRendererC1Ev',
-    ))
+    self._noteCreation(QCPainterRhiRenderer, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN20QCPainterRhiRendererC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

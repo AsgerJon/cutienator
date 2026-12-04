@@ -192,10 +192,9 @@ class QSGTexturePlatformMetal(QNativeInterface.QSGMetalTexture):
       object.
     """
     #  QSGTexturePlatformMetal::QSGTexturePlatformMetal(QSGTexture *t)
-    self._noteCreation(QSGTexturePlatformMetal, lambda: Rituals.call(
-        'ritual_ZN23QSGTexturePlatformMetalC1EP10QSGTexture',
-        self._addressOf(t),
-    ))
+    self._noteCreation(QSGTexturePlatformMetal, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QSGTexturePlatformMetalC1EP10QSGTexture',
+        self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

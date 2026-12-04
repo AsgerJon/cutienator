@@ -128,10 +128,9 @@ class ValueAxisLabel(EditableAxisLabel):
       The text Qt gave back.
     """
     #  QString ValueAxisLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14ValueAxisLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ValueAxisLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,10 +306,9 @@ class ValueAxisLabel(EditableAxisLabel):
       object. May be left out, as in Qt: it is then None.
     """
     #  ValueAxisLabel::ValueAxisLabel(QGraphicsItem *parent)
-    self._noteCreation(ValueAxisLabel, lambda: Rituals.call(
-        'ritual_ZN14ValueAxisLabelC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(ValueAxisLabel, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ValueAxisLabelC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,10 +148,9 @@ class QQuickApplicationWindow(QQuickWindowQmlImpl):
     """
     #  QString QQuickApplicationWindow::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickApplicationWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickApplicationWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -182,11 +181,10 @@ class QQuickApplicationWindow(QQuickWindowQmlImpl):
     """
     #  QQuickApplicationWindowAttached
     #      *QQuickApplicationWindow::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickApplicationWindow21qmlAttachedPropertiesEP7QObjec'
-        't',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        't', CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickApplicationWindowAttached
     return QQuickApplicationWindowAttached._cuteAt(address)
 
@@ -591,10 +589,10 @@ class QQuickApplicationWindow(QQuickWindowQmlImpl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickApplicationWindow::QQuickApplicationWindow(QWindow *parent)
-    self._noteCreation(QQuickApplicationWindow, lambda: Rituals.call(
+    self._noteCreation(QQuickApplicationWindow, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickApplicationWindowC1EP7QWindow',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

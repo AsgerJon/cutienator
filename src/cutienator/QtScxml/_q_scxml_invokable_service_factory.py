@@ -139,10 +139,9 @@ class QScxmlInvokableServiceFactory(QObject):
     """
     #  QString QScxmlInvokableServiceFactory::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QScxmlInvokableServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN29QScxmlInvokableServiceFactory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,11 +292,12 @@ class QScxmlInvokableServiceFactory(QObject):
     """
     #  QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(
     #      QScxmlInvokableServiceFactoryPrivate &dd, QObject *parent)
-    self._noteCreation(QScxmlInvokableServiceFactory, lambda: Rituals.call(
-        'ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableServi'
-        'ceFactoryPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QScxmlInvokableServiceFactory, lambda: Rituals.callFrom(
+            'QtScxml',
+            'ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableSe'
+            'rvi' 'ceFactoryPrivateP7QObject', self._addressOf(dd),
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

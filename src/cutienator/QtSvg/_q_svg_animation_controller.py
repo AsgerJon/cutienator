@@ -132,9 +132,8 @@ class QSvgAnimationController(QSvgAbstractAnimator):
     https://doc.qt.io/qt-6/qsvganimationcontroller.html
     """
     #  QSvgAnimationController::QSvgAnimationController()
-    self._noteCreation(QSvgAnimationController, lambda: Rituals.call(
-        'ritual_ZN23QSvgAnimationControllerC1Ev',
-    ))
+    self._noteCreation(QSvgAnimationController, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN23QSvgAnimationControllerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

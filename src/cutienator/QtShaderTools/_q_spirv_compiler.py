@@ -353,9 +353,8 @@ class QSpirvCompiler(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspirvcompiler.html#QSpirvCompiler
     """
     #  QSpirvCompiler::QSpirvCompiler()
-    self._noteCreation(QSpirvCompiler, lambda: Rituals.call(
-        'ritual_ZN14QSpirvCompilerC1Ev',
-    ))
+    self._noteCreation(QSpirvCompiler, lambda: Rituals.callFrom(
+        'QtShaderTools', 'ritual_ZN14QSpirvCompilerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

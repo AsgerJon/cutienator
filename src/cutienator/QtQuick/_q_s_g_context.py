@@ -159,10 +159,9 @@ class QSGContext(QObject):
       The text Qt gave back.
     """
     #  QString QSGContext::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QSGContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGContext2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def createDefaultContext() -> Optional[QSGContext]:
@@ -180,7 +179,8 @@ class QSGContext(QObject):
       no object.
     """
     #  QSGContext *QSGContext::createDefaultContext()
-    address = Rituals.call('ritual_ZN10QSGContext20createDefaultContextEv')
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGContext20createDefaultContextEv')
     return QSGContext._cuteAt(address)
 
   @staticmethod
@@ -211,10 +211,10 @@ class QSGContext(QObject):
     """
     #  QQuickTextureFactory *QSGContext::createTextureFactoryFromImage(const
     #      QImage &image)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QSGContext29createTextureFactoryFromImageERK6QImage',
-        CuteMixin._valueOf(image),
-    )
+        CuteMixin._valueOf(image))
     from . import QQuickTextureFactory
     return QQuickTextureFactory._cuteAt(address)
 
@@ -234,7 +234,8 @@ class QSGContext(QObject):
       no object.
     """
     #  QSGRenderLoop *QSGContext::createWindowManager()
-    address = Rituals.call('ritual_ZN10QSGContext19createWindowManagerEv')
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGContext19createWindowManagerEv')
     from . import QSGRenderLoop
     return QSGRenderLoop._cuteAt(address)
 
@@ -253,7 +254,8 @@ class QSGContext(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QSGContext::setBackend(const QString &backend)
-    Rituals.call('ritual_ZN10QSGContext10setBackendERK7QString', backend)
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGContext10setBackendERK7QString', backend)
 
   @staticmethod
   def backend() -> str:
@@ -269,7 +271,7 @@ class QSGContext(QObject):
       The text Qt gave back.
     """
     #  QString QSGContext::backend()
-    return Rituals.call('ritual_ZN10QSGContext7backendEv')
+    return Rituals.callFrom('QtQuick', 'ritual_ZN10QSGContext7backendEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,10 +542,9 @@ class QSGContext(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSGContext::QSGContext(QObject *parent)
-    self._noteCreation(QSGContext, lambda: Rituals.call(
-        'ritual_ZN10QSGContextC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSGContext, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGContextC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

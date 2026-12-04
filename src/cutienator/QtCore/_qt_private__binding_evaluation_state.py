@@ -253,11 +253,11 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::BindingEvaluationState::BindingEvaluationState(
     #      QPropertyBindingPrivate *binding, QBindingStatus *status)
-    self._noteCreation(BindingEvaluationState, lambda: Rituals.call(
+    self._noteCreation(BindingEvaluationState, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate22BindingEvaluationStateC1EP23QPropertyBindingP'
-        'rivateP14QBindingStatus',
-        self._addressOf(binding), self._addressOf(status),
-    ))
+        'rivateP14QBindingStatus', self._addressOf(binding),
+        self._addressOf(status)))
 
   @overload(THIS)
   def __init__(self, other: BindingEvaluationState) -> None:
@@ -279,10 +279,9 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::BindingEvaluationState::BindingEvaluationState(const
     #      QtPrivate::BindingEvaluationState &other)
-    self._noteCreation(BindingEvaluationState, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate22BindingEvaluationStateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(BindingEvaluationState, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate22BindingEvaluationStateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

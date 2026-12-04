@@ -143,11 +143,10 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphicsConfigurationPrivate
     #      *QQuickGraphicsConfigurationPrivate::get(
     #      QQuickGraphicsConfiguration *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN34QQuickGraphicsConfigurationPrivate3getEP27QQuickGraphic'
-        'sConfiguration',
-        CuteMixin._addressOf(p),
-    )
+        'sConfiguration', CuteMixin._addressOf(p))
     return QQuickGraphicsConfigurationPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,9 +381,8 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphicsConfigurationPrivate::
     #      QQuickGraphicsConfigurationPrivate()
     self._noteCreation(
-        QQuickGraphicsConfigurationPrivate, lambda: Rituals.call(
-            'ritual_ZN34QQuickGraphicsConfigurationPrivateC1Ev',
-        ))
+        QQuickGraphicsConfigurationPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN34QQuickGraphicsConfigurationPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsConfigurationPrivate) -> None:
@@ -408,10 +406,10 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
     #      QQuickGraphicsConfigurationPrivate(const
     #      QQuickGraphicsConfigurationPrivate &other)
     self._noteCreation(
-        QQuickGraphicsConfigurationPrivate, lambda: Rituals.call(
+        QQuickGraphicsConfigurationPrivate, lambda: Rituals.callFrom(
+            'QtQuick',
             'ritual_ZN34QQuickGraphicsConfigurationPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

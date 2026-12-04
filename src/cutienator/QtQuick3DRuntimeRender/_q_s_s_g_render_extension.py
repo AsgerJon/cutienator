@@ -228,9 +228,8 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrenderextension.html#QSSGRenderExtension
     """
     #  QSSGRenderExtension::QSSGRenderExtension()
-    self._noteCreation(QSSGRenderExtension, lambda: Rituals.call(
-        'ritual_ZN19QSSGRenderExtensionC1Ev',
-    ))
+    self._noteCreation(QSSGRenderExtension, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderExtensionC1Ev'))
 
   @overload(QSSGRenderGraphObject.Type, int)
   def __init__(
@@ -256,10 +255,10 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       Passed on as it is.
     """
     #  QSSGRenderExtension::QSSGRenderExtension(Type inType, FlagT inFlags)
-    self._noteCreation(QSSGRenderExtension, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderExtension, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRenderExtensionC1EN21QSSGRenderGraphObject4TypeEj',
-        inType.value, inFlags,
-    ))
+        inType.value, inFlags))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -442,9 +442,9 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
       """
       #  QGraphicsWidgetPrivate::WindowData::WindowData()
       self._noteCreation(
-          QGraphicsWidgetPrivate.WindowData, lambda: Rituals.call(
-              'ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1Ev',
-          ))
+          QGraphicsWidgetPrivate.WindowData, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsWidgetPrivate.WindowData) -> None:
@@ -467,10 +467,10 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
       #  QGraphicsWidgetPrivate::WindowData::WindowData(const
       #      QGraphicsWidgetPrivate::WindowData &other)
       self._noteCreation(
-          QGraphicsWidgetPrivate.WindowData, lambda: Rituals.call(
+          QGraphicsWidgetPrivate.WindowData, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1315,9 +1315,8 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     https://doc.qt.io/qt-6/qgraphicswidgetprivate.html#QGraphicsWidgetPrivate
     """
     #  QGraphicsWidgetPrivate::QGraphicsWidgetPrivate()
-    self._noteCreation(QGraphicsWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN22QGraphicsWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QGraphicsWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

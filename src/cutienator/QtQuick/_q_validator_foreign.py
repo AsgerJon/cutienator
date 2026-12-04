@@ -145,9 +145,8 @@ class QValidatorForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvalidatorforeign.html#QValidatorForeign
     """
     #  QValidatorForeign::QValidatorForeign()
-    self._noteCreation(QValidatorForeign, lambda: Rituals.call(
-        'ritual_ZN17QValidatorForeignC1Ev',
-    ))
+    self._noteCreation(QValidatorForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QValidatorForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QValidatorForeign) -> None:
@@ -167,9 +166,9 @@ class QValidatorForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QValidatorForeign::QValidatorForeign(const QValidatorForeign &other)
-    self._noteCreation(QValidatorForeign, lambda: Rituals.call(
-        'ritual_ZN17QValidatorForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QValidatorForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QValidatorForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

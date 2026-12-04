@@ -121,10 +121,10 @@ class QWebEngineUrlSchemeHandler(QObject):
     """
     #  QString QWebEngineUrlSchemeHandler::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineUrlSchemeHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,10 +233,10 @@ class QWebEngineUrlSchemeHandler(QObject):
     """
     #  QWebEngineUrlSchemeHandler::QWebEngineUrlSchemeHandler(QObject
     #      *parent)
-    self._noteCreation(QWebEngineUrlSchemeHandler, lambda: Rituals.call(
+    self._noteCreation(QWebEngineUrlSchemeHandler, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineUrlSchemeHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

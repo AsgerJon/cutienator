@@ -123,10 +123,9 @@ class QProgressStyleAnimation(QStyleAnimation):
     """
     #  QString QProgressStyleAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QProgressStyleAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QProgressStyleAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +325,9 @@ class QProgressStyleAnimation(QStyleAnimation):
     """
     #  QProgressStyleAnimation::QProgressStyleAnimation(int speed, QObject
     #      *target)
-    self._noteCreation(QProgressStyleAnimation, lambda: Rituals.call(
-        'ritual_ZN23QProgressStyleAnimationC1EiP7QObject',
-        speed, self._addressOf(target, 'QObject'),
-    ))
+    self._noteCreation(QProgressStyleAnimation, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QProgressStyleAnimationC1EiP7QObject',
+        speed, self._addressOf(target, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -238,10 +238,9 @@ class QGeoServiceProvider(QObject):
       The text Qt gave back.
     """
     #  QString QGeoServiceProvider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QGeoServiceProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoServiceProvider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def availableServiceProviders() -> QStringList:
@@ -259,9 +258,9 @@ class QGeoServiceProvider(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGeoServiceProvider::availableServiceProviders()
-    address = Rituals.call(
-        'ritual_ZN19QGeoServiceProvider25availableServiceProvidersEv',
-    )
+    address = Rituals.callFrom(
+        'QtLocation',
+        'ritual_ZN19QGeoServiceProvider25availableServiceProvidersEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -892,10 +891,10 @@ class QGeoServiceProvider(QObject):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
-    self._noteCreation(QGeoServiceProvider, lambda: Rituals.call(
+    self._noteCreation(QGeoServiceProvider, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN19QGeoServiceProviderC1ERK7QStringRK4QMapIS0_8QVariantEb',
-        providerName, self._valueOf(parameters), allowExperimental,
-    ))
+        providerName, self._valueOf(parameters), allowExperimental))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

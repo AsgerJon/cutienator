@@ -130,9 +130,8 @@ class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlregexpforeign.html#QQmlRegexpForeign
     """
     #  QQmlRegexpForeign::QQmlRegexpForeign()
-    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlRegexpForeignC1Ev',
-    ))
+    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRegexpForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlRegexpForeign) -> None:
@@ -152,9 +151,9 @@ class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlRegexpForeign::QQmlRegexpForeign(const QQmlRegexpForeign &other)
-    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.call(
-        'ritual_ZN17QQmlRegexpForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRegexpForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

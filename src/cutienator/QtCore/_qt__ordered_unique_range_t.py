@@ -125,9 +125,8 @@ class OrderedUniqueRange_t(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt-ordereduniquerange_t.html#OrderedUniqueRange_t
     """
     #  Qt::OrderedUniqueRange_t::OrderedUniqueRange_t()
-    self._noteCreation(OrderedUniqueRange_t, lambda: Rituals.call(
-        'ritual_ZN2Qt20OrderedUniqueRange_tC1Ev',
-    ))
+    self._noteCreation(OrderedUniqueRange_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN2Qt20OrderedUniqueRange_tC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: OrderedUniqueRange_t) -> None:
@@ -148,9 +147,9 @@ class OrderedUniqueRange_t(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::OrderedUniqueRange_t::OrderedUniqueRange_t(const
     #      Qt::OrderedUniqueRange_t &other)
-    self._noteCreation(OrderedUniqueRange_t, lambda: Rituals.call(
-        'ritual_ZN2Qt20OrderedUniqueRange_tC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(OrderedUniqueRange_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN2Qt20OrderedUniqueRange_tC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

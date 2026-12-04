@@ -198,9 +198,8 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-heapitem.html#HeapItem
     """
     #  QV4::HeapItem::HeapItem()
-    self._noteCreation(HeapItem, lambda: Rituals.call(
-        'ritual_ZN3QV48HeapItemC1Ev',
-    ))
+    self._noteCreation(HeapItem, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48HeapItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: HeapItem) -> None:
@@ -218,9 +217,8 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::HeapItem::HeapItem(const QV4::HeapItem &other)
-    self._noteCreation(HeapItem, lambda: Rituals.call(
-        'ritual_ZN3QV48HeapItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(HeapItem, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48HeapItemC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

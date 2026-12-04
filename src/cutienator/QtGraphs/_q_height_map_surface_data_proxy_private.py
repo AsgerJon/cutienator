@@ -587,9 +587,8 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
     """
     #  QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()
     self._noteCreation(
-        QHeightMapSurfaceDataProxyPrivate, lambda: Rituals.call(
-            'ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev',
-        ))
+        QHeightMapSurfaceDataProxyPrivate, lambda: Rituals.callFrom(
+            'QtGraphs', 'ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -644,9 +644,8 @@ class QSGTextNode(QSGTransformNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#QSGTextNode
     """
     #  QSGTextNode::QSGTextNode()
-    self._noteCreation(QSGTextNode, lambda: Rituals.call(
-        'ritual_ZN11QSGTextNodeC1Ev',
-    ))
+    self._noteCreation(QSGTextNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGTextNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

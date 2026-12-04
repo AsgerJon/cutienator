@@ -337,9 +337,8 @@ class QProcess(QIODevice):
       """
       #  QProcess::UnixProcessParameters::UnixProcessParameters()
       self._noteCreation(
-          QProcess.UnixProcessParameters, lambda: Rituals.call(
-              'ritual_ZN8QProcess21UnixProcessParametersC1Ev',
-          ))
+          QProcess.UnixProcessParameters, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QProcess.UnixProcessParameters) -> None:
@@ -362,10 +361,9 @@ class QProcess(QIODevice):
       #  QProcess::UnixProcessParameters::UnixProcessParameters(const
       #      QProcess::UnixProcessParameters &other)
       self._noteCreation(
-          QProcess.UnixProcessParameters, lambda: Rituals.call(
-              'ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QProcess.UnixProcessParameters, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,9 +498,10 @@ class QProcess(QIODevice):
       #  QProcess::Use_setChildProcessModifier_Instead::
       #      Use_setChildProcessModifier_Instead()
       self._noteCreation(
-          QProcess.Use_setChildProcessModifier_Instead, lambda: Rituals.call(
-              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev',
-          ))
+          QProcess.Use_setChildProcessModifier_Instead,
+          lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -531,11 +530,11 @@ class QProcess(QIODevice):
       #      Use_setChildProcessModifier_Instead(const
       #      QProcess::Use_setChildProcessModifier_Instead &other)
       self._noteCreation(
-          QProcess.Use_setChildProcessModifier_Instead, lambda: Rituals.call(
+          QProcess.Use_setChildProcessModifier_Instead,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,10 +597,9 @@ class QProcess(QIODevice):
       The text Qt gave back.
     """
     #  QString QProcess::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QProcess2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QProcess2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -629,10 +627,9 @@ class QProcess(QIODevice):
     #      &arguments)
     if arguments is None:
       arguments = QStringList()
-    return Rituals.call(
-        'ritual_ZN8QProcess7executeERK7QStringRK5QListIS0_E',
-        program, CuteMixin._valueOf(arguments),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QProcess7executeERK7QStringRK5QListIS0_E',
+        program, CuteMixin._valueOf(arguments))
 
   @staticmethod
   def systemEnvironment() -> QStringList:
@@ -648,7 +645,8 @@ class QProcess(QIODevice):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QProcess::systemEnvironment()
-    address = Rituals.call('ritual_ZN8QProcess17systemEnvironmentEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QProcess17systemEnvironmentEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -665,7 +663,7 @@ class QProcess(QIODevice):
       The text Qt gave back.
     """
     #  QString QProcess::nullDevice()
-    return Rituals.call('ritual_ZN8QProcess10nullDeviceEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QProcess10nullDeviceEv')
 
   @staticmethod
   @overload(str)
@@ -688,9 +686,8 @@ class QProcess(QIODevice):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QProcess::splitCommand(QStringView command)
-    address = Rituals.call(
-        'ritual_ZN8QProcess12splitCommandE11QStringView', command,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QProcess12splitCommandE11QStringView', command)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1378,9 +1375,9 @@ class QProcess(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QProcess::QProcess(QObject *parent)
-    self._noteCreation(QProcess, lambda: Rituals.call(
-        'ritual_ZN8QProcessC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QProcess, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QProcessC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1559,11 +1556,11 @@ class QProcess(QIODevice):
     if arguments is None:
       arguments = QStringList()
     pid = ctypes.c_longlong()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN8QProcess13startDetachedERK7QStringRK5QListIS0_ES2_Px',
         program, CuteMixin._valueOf(arguments), workingDirectory,
-        ctypes.addressof(pid),
-    )
+        ctypes.addressof(pid))
     return given, pid.value
 
   @overload()

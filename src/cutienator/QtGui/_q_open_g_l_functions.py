@@ -168,11 +168,10 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QOpenGLFunctions::isInitialized(const QOpenGLFunctionsPrivate *d)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QOpenGLFunctions13isInitializedEPK23QOpenGLFunctionsPri'
-        'vate',
-        CuteMixin._addressOf(d),
-    )
+        'vate', CuteMixin._addressOf(d))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,9 +318,8 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglfunctions.html#QOpenGLFunctions
     """
     #  QOpenGLFunctions::QOpenGLFunctions()
-    self._noteCreation(QOpenGLFunctions, lambda: Rituals.call(
-        'ritual_ZN16QOpenGLFunctionsC1Ev',
-    ))
+    self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QOpenGLFunctionsC1Ev'))
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -342,10 +340,9 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QOpenGLFunctions::QOpenGLFunctions(QOpenGLContext *context)
-    self._noteCreation(QOpenGLFunctions, lambda: Rituals.call(
-        'ritual_ZN16QOpenGLFunctionsC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QOpenGLFunctionsC1EP14QOpenGLContext',
+        self._addressOf(context)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLFunctions) -> None:
@@ -364,10 +361,9 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpenGLFunctions::QOpenGLFunctions(const QOpenGLFunctions &other)
-    self._noteCreation(QOpenGLFunctions, lambda: Rituals.call(
-        'ritual_ZN16QOpenGLFunctionsC1ERKS_',
-        self._valueOf(other, 'QOpenGLFunctions'),
-    ))
+    self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QOpenGLFunctionsC1ERKS_',
+        self._valueOf(other, 'QOpenGLFunctions')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

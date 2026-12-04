@@ -119,10 +119,10 @@ class QCylinderGeometryView(Qt3DCore.QGeometryView):
     """
     #  QString Qt3DExtras::QCylinderGeometryView::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras21QCylinderGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,10 +341,10 @@ class QCylinderGeometryView(Qt3DCore.QGeometryView):
     """
     #  Qt3DExtras::QCylinderGeometryView::QCylinderGeometryView(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QCylinderGeometryView, lambda: Rituals.call(
+    self._noteCreation(QCylinderGeometryView, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras21QCylinderGeometryViewC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -89,9 +89,8 @@ class JavaScriptFunctionObject(QV4.FunctionObject):
       no object.
     """
     #  const QV4::VTable *QV4::JavaScriptFunctionObject::staticVTable()
-    address = Rituals.call(
-        'ritual_ZN3QV424JavaScriptFunctionObject12staticVTableEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV424JavaScriptFunctionObject12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -113,11 +112,10 @@ class JavaScriptFunctionObject(QV4.FunctionObject):
       object.
     """
     #  void QV4::JavaScriptFunctionObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV424JavaScriptFunctionObject14virtualDestroyEPNS_4Heap4'
-        'BaseE',
-        CuteMixin._addressOf(b),
-    )
+        'BaseE', CuteMixin._addressOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

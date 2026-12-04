@@ -204,9 +204,8 @@ class QLegendData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlegenddata.html#QLegendData
     """
     #  QLegendData::QLegendData()
-    self._noteCreation(QLegendData, lambda: Rituals.call(
-        'ritual_ZN11QLegendDataC1Ev',
-    ))
+    self._noteCreation(QLegendData, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QLegendDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLegendData) -> None:
@@ -224,9 +223,8 @@ class QLegendData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLegendData::QLegendData(const QLegendData &other)
-    self._noteCreation(QLegendData, lambda: Rituals.call(
-        'ritual_ZN11QLegendDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLegendData, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QLegendDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

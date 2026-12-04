@@ -265,9 +265,8 @@ class QDomDocumentType(QDomNode):
     https://doc.qt.io/qt-6/qdomdocumenttype.html#QDomDocumentType
     """
     #  QDomDocumentType::QDomDocumentType()
-    self._noteCreation(QDomDocumentType, lambda: Rituals.call(
-        'ritual_ZN16QDomDocumentTypeC1Ev',
-    ))
+    self._noteCreation(QDomDocumentType, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomDocumentTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, documentType: QDomDocumentType) -> None:
@@ -287,9 +286,9 @@ class QDomDocumentType(QDomNode):
     """
     #  QDomDocumentType::QDomDocumentType(const QDomDocumentType
     #      &documentType)
-    self._noteCreation(QDomDocumentType, lambda: Rituals.call(
-        'ritual_ZN16QDomDocumentTypeC1ERKS_', self._valueOf(documentType),
-    ))
+    self._noteCreation(QDomDocumentType, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomDocumentTypeC1ERKS_',
+        self._valueOf(documentType)))
 
   @overload(QDomDocumentTypePrivate)
   @overload(NoneType)
@@ -310,10 +309,9 @@ class QDomDocumentType(QDomNode):
       object.
     """
     #  QDomDocumentType::QDomDocumentType(QDomDocumentTypePrivate *a0)
-    self._noteCreation(QDomDocumentType, lambda: Rituals.call(
-        'ritual_ZN16QDomDocumentTypeC1EP23QDomDocumentTypePrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomDocumentType, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomDocumentTypeC1EP23QDomDocumentTypePrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

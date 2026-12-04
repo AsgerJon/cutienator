@@ -412,9 +412,8 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
     https://doc.qt.io/qt-6/qblittableplatformpixmap.html
     """
     #  QBlittablePlatformPixmap::QBlittablePlatformPixmap()
-    self._noteCreation(QBlittablePlatformPixmap, lambda: Rituals.call(
-        'ritual_ZN24QBlittablePlatformPixmapC1Ev',
-    ))
+    self._noteCreation(QBlittablePlatformPixmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QBlittablePlatformPixmapC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

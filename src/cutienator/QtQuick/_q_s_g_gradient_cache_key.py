@@ -202,9 +202,9 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSGGradientCacheKey::QSGGradientCacheKey(const QSGGradientCacheKey
     #      &other)
-    self._noteCreation(QSGGradientCacheKey, lambda: Rituals.call(
-        'ritual_ZN19QSGGradientCacheKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGGradientCacheKey, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QSGGradientCacheKeyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

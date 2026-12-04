@@ -578,9 +578,8 @@ class QDropEvent(QEvent):
       own.
     """
     #  QDropEvent::QDropEvent(const QDropEvent &a0)
-    self._noteCreation(QDropEvent, lambda: Rituals.call(
-        'ritual_ZN10QDropEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QDropEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QDropEventC1ERKS_', self._valueOf(a0)))
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -642,13 +641,12 @@ class QDropEvent(QEvent):
     #  QDropEvent::QDropEvent(const QPointF &pos, Qt::DropActions actions,
     #      const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers, Type type)
-    self._noteCreation(QDropEvent, lambda: Rituals.call(
+    self._noteCreation(QDropEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QDropEventC1ERK7QPointF6QFlagsIN2Qt10DropActionEEPK9QMi'
         'meDataS3_INS4_11MouseButtonEES3_INS4_16KeyboardModifierEEN6QEvent4'
-        'TypeE',
-        self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
-        buttons.value, modifiers.value, type.value,
-    ))
+        'TypeE', self._valueOf(pos, 'QPointF'), actions.value,
+        self._addressOf(data), buttons.value, modifiers.value, type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

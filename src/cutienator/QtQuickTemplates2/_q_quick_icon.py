@@ -449,9 +449,8 @@ class QQuickIcon(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickicon.html#QQuickIcon
     """
     #  QQuickIcon::QQuickIcon()
-    self._noteCreation(QQuickIcon, lambda: Rituals.call(
-        'ritual_ZN10QQuickIconC1Ev',
-    ))
+    self._noteCreation(QQuickIcon, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickIconC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickIcon) -> None:
@@ -469,9 +468,9 @@ class QQuickIcon(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQuickIcon::QQuickIcon(const QQuickIcon &other)
-    self._noteCreation(QQuickIcon, lambda: Rituals.call(
-        'ritual_ZN10QQuickIconC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickIcon, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickIconC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

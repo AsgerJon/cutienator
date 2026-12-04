@@ -158,10 +158,9 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
       The text Qt gave back.
     """
     #  QString QQuickSafeArea::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickSafeArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickSafeArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -192,10 +191,10 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     """
     #  QQuickSafeArea *QQuickSafeArea::qmlAttachedProperties(QObject
     #      *attachee)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QQuickSafeArea21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(attachee, 'QObject'),
-    )
+        CuteMixin._addressOf(attachee, 'QObject'))
     return QQuickSafeArea._cuteAt(address)
 
   @staticmethod
@@ -217,11 +216,10 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
       object.
     """
     #  void QQuickSafeArea::updateSafeAreasRecursively(QQuickItem *fromItem)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QQuickSafeArea26updateSafeAreasRecursivelyEP10QQuickIte'
-        'm',
-        CuteMixin._addressOf(fromItem),
-    )
+        'm', CuteMixin._addressOf(fromItem))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,10 +494,9 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSafeArea::QQuickSafeArea(QQuickItem *attachee)
-    self._noteCreation(QQuickSafeArea, lambda: Rituals.call(
-        'ritual_ZN14QQuickSafeAreaC1EP10QQuickItem',
-        self._addressOf(attachee),
-    ))
+    self._noteCreation(QQuickSafeArea, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickSafeAreaC1EP10QQuickItem',
+        self._addressOf(attachee)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

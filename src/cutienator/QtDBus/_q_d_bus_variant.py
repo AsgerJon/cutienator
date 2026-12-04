@@ -200,9 +200,8 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusvariant.html#QDBusVariant
     """
     #  QDBusVariant::QDBusVariant()
-    self._noteCreation(QDBusVariant, lambda: Rituals.call(
-        'ritual_ZN12QDBusVariantC1Ev',
-    ))
+    self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusVariantC1Ev'))
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
@@ -220,9 +219,9 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QDBusVariant::QDBusVariant(const QVariant &variant)
-    self._noteCreation(QDBusVariant, lambda: Rituals.call(
-        'ritual_ZN12QDBusVariantC1ERK8QVariant', self._valueOf(variant),
-    ))
+    self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusVariantC1ERK8QVariant',
+        self._valueOf(variant)))
 
   @overload(THIS)
   def __init__(self, other: QDBusVariant) -> None:
@@ -240,9 +239,8 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusVariant::QDBusVariant(const QDBusVariant &other)
-    self._noteCreation(QDBusVariant, lambda: Rituals.call(
-        'ritual_ZN12QDBusVariantC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusVariantC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

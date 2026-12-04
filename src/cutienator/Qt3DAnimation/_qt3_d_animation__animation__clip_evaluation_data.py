@@ -266,9 +266,9 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-clipevaluationdata.html
     """
     #  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData()
-    self._noteCreation(ClipEvaluationData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1Ev',
-    ))
+    self._noteCreation(ClipEvaluationData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ClipEvaluationData) -> None:
@@ -290,10 +290,10 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData(const
     #      Qt3DAnimation::Animation::ClipEvaluationData &other)
-    self._noteCreation(ClipEvaluationData, lambda: Rituals.call(
+    self._noteCreation(ClipEvaluationData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

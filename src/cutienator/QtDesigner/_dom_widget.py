@@ -1234,9 +1234,8 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domwidget.html#DomWidget
     """
     #  DomWidget::DomWidget()
-    self._noteCreation(DomWidget, lambda: Rituals.call(
-        'ritual_ZN9DomWidgetC1Ev',
-    ))
+    self._noteCreation(DomWidget, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomWidgetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

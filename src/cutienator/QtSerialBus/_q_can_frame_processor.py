@@ -251,9 +251,9 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
       """
       #  QCanFrameProcessor::ParseResult::ParseResult()
       self._noteCreation(
-          QCanFrameProcessor.ParseResult, lambda: Rituals.call(
-              'ritual_ZN18QCanFrameProcessor11ParseResultC1Ev',
-          ))
+          QCanFrameProcessor.ParseResult, lambda: Rituals.callFrom(
+              'QtSerialBus',
+              'ritual_ZN18QCanFrameProcessor11ParseResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCanFrameProcessor.ParseResult) -> None:
@@ -276,10 +276,10 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
       #  QCanFrameProcessor::ParseResult::ParseResult(const
       #      QCanFrameProcessor::ParseResult &other)
       self._noteCreation(
-          QCanFrameProcessor.ParseResult, lambda: Rituals.call(
+          QCanFrameProcessor.ParseResult, lambda: Rituals.callFrom(
+              'QtSerialBus',
               'ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,9 +504,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanframeprocessor.html#QCanFrameProcessor
     """
     #  QCanFrameProcessor::QCanFrameProcessor()
-    self._noteCreation(QCanFrameProcessor, lambda: Rituals.call(
-        'ritual_ZN18QCanFrameProcessorC1Ev',
-    ))
+    self._noteCreation(QCanFrameProcessor, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN18QCanFrameProcessorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

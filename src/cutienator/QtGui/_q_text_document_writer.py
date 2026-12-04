@@ -97,9 +97,9 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QTextDocumentWriter::supportedDocumentFormats()
-    address = Rituals.call(
-        'ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -278,9 +278,8 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextdocumentwriter.html#QTextDocumentWriter
     """
     #  QTextDocumentWriter::QTextDocumentWriter()
-    self._noteCreation(QTextDocumentWriter, lambda: Rituals.call(
-        'ritual_ZN19QTextDocumentWriterC1Ev',
-    ))
+    self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextDocumentWriterC1Ev'))
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
@@ -310,10 +309,10 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextDocumentWriter::QTextDocumentWriter(QIODevice *device, const
     #      QByteArray &format)
-    self._noteCreation(QTextDocumentWriter, lambda: Rituals.call(
+    self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QTextDocumentWriterC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
-    ))
+        self._addressOf(device), self._valueOf(format)))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -345,10 +344,9 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     if format is None:
       from ..QtCore import QByteArray
       format = QByteArray()
-    self._noteCreation(QTextDocumentWriter, lambda: Rituals.call(
-        'ritual_ZN19QTextDocumentWriterC1ERK7QStringRK10QByteArray',
-        fileName, self._valueOf(format),
-    ))
+    self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextDocumentWriterC1ERK7QStringRK10QByteArray',
+        fileName, self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

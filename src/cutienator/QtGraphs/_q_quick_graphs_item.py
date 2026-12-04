@@ -604,9 +604,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qquickgraphsitem-multiaxis.html#MultiAxis
       """
       #  QQuickGraphsItem::MultiAxis::MultiAxis()
-      self._noteCreation(QQuickGraphsItem.MultiAxis, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev',
-      ))
+      self._noteCreation(
+          QQuickGraphsItem.MultiAxis, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsItem.MultiAxis) -> None:
@@ -627,10 +627,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphsItem::MultiAxis::MultiAxis(const
       #      QQuickGraphsItem::MultiAxis &other)
-      self._noteCreation(QQuickGraphsItem.MultiAxis, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsItem9MultiAxisC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickGraphsItem.MultiAxis, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN16QQuickGraphsItem9MultiAxisC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1207,9 +1207,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qquickgraphsitem-volume.html#Volume
       """
       #  QQuickGraphsItem::Volume::Volume()
-      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsItem6VolumeC1Ev',
-      ))
+      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN16QQuickGraphsItem6VolumeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsItem.Volume) -> None:
@@ -1229,9 +1228,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphsItem::Volume::Volume(const QQuickGraphsItem::Volume
       #      &other)
-      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.call(
-          'ritual_ZN16QQuickGraphsItem6VolumeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN16QQuickGraphsItem6VolumeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1295,10 +1294,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickGraphsItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickGraphsItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QQuickGraphsItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QCustom3DItem)
@@ -1331,11 +1329,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickGraphsItem::appendCustomItemFunc(
     #      QQmlListProperty<QCustom3DItem> *list, QCustom3DItem *item)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsItem20appendCustomItemFuncEP16QQmlListPrope'
-        'rtyI13QCustom3DItemEPS1_',
-        list, CuteMixin._addressOf(item),
-    )
+        'rtyI13QCustom3DItemEPS1_', list, CuteMixin._addressOf(item))
 
   @staticmethod
   @overload(int)
@@ -1359,11 +1356,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QQuickGraphsItem::countCustomItemFunc(
     #      QQmlListProperty<QCustom3DItem> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsItem19countCustomItemFuncEP16QQmlListProper'
-        'tyI13QCustom3DItemE',
-        list,
-    )
+        'tyI13QCustom3DItemE', list)
 
   @staticmethod
   @overload(int, int)
@@ -1400,11 +1396,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     """
     #  QCustom3DItem *QQuickGraphsItem::atCustomItemFunc(
     #      QQmlListProperty<QCustom3DItem> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsItem16atCustomItemFuncEP16QQmlListPropertyI'
-        '13QCustom3DItemEx',
-        list, index,
-    )
+        '13QCustom3DItemEx', list, index)
     from . import QCustom3DItem
     return QCustom3DItem._cuteAt(address)
 
@@ -1430,11 +1425,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickGraphsItem::clearCustomItemFunc(
     #      QQmlListProperty<QCustom3DItem> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QQuickGraphsItem19clearCustomItemFuncEP16QQmlListProper'
-        'tyI13QCustom3DItemE',
-        list,
-    )
+        'tyI13QCustom3DItemE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8495,10 +8489,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsItem::QQuickGraphsItem(QQuickItem *parent)
-    self._noteCreation(QQuickGraphsItem, lambda: Rituals.call(
-        'ritual_ZN16QQuickGraphsItemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsItem, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QQuickGraphsItemC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

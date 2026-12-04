@@ -236,9 +236,8 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhidriverinfo.html#QRhiDriverInfo
     """
     #  QRhiDriverInfo::QRhiDriverInfo()
-    self._noteCreation(QRhiDriverInfo, lambda: Rituals.call(
-        'ritual_ZN14QRhiDriverInfoC1Ev',
-    ))
+    self._noteCreation(QRhiDriverInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiDriverInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiDriverInfo) -> None:
@@ -256,9 +255,8 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRhiDriverInfo::QRhiDriverInfo(const QRhiDriverInfo &other)
-    self._noteCreation(QRhiDriverInfo, lambda: Rituals.call(
-        'ritual_ZN14QRhiDriverInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiDriverInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiDriverInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

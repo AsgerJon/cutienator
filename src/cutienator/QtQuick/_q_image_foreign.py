@@ -143,9 +143,8 @@ class QImageForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qimageforeign.html#QImageForeign
     """
     #  QImageForeign::QImageForeign()
-    self._noteCreation(QImageForeign, lambda: Rituals.call(
-        'ritual_ZN13QImageForeignC1Ev',
-    ))
+    self._noteCreation(QImageForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QImageForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QImageForeign) -> None:
@@ -163,9 +162,8 @@ class QImageForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QImageForeign::QImageForeign(const QImageForeign &other)
-    self._noteCreation(QImageForeign, lambda: Rituals.call(
-        'ritual_ZN13QImageForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QImageForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QImageForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

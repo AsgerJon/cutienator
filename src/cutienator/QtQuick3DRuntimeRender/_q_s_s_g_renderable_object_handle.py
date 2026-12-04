@@ -246,9 +246,9 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderableobjecthandle.html
     """
     #  QSSGRenderableObjectHandle::QSSGRenderableObjectHandle()
-    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.call(
-        'ritual_ZN26QSSGRenderableObjectHandleC1Ev',
-    ))
+    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGRenderableObjectHandleC1Ev'))
 
   @overload(QSSGRenderableObject, float, QSSGRenderFlag)
   @overload(NoneType, float, QSSGRenderFlag)
@@ -283,11 +283,10 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableObjectHandle::QSSGRenderableObjectHandle(
     #      QSSGRenderableObject *o, float camDistSq, QSSGRenderNodeTag tag)
-    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderableObjectHandleC1EP20QSSGRenderableObjectf14'
-        'QSSGRenderFlag',
-        self._addressOf(o), camDistSq, self._valueOf(tag),
-    ))
+        'QSSGRenderFlag', self._addressOf(o), camDistSq, self._valueOf(tag)))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderableObjectHandle) -> None:
@@ -308,9 +307,10 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableObjectHandle::QSSGRenderableObjectHandle(const
     #      QSSGRenderableObjectHandle &other)
-    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.call(
-        'ritual_ZN26QSSGRenderableObjectHandleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGRenderableObjectHandleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

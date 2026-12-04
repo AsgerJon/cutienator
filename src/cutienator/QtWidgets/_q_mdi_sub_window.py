@@ -165,10 +165,9 @@ class QMdiSubWindow(QWidget):
       The text Qt gave back.
     """
     #  QString QMdiSubWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QMdiSubWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QMdiSubWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,10 +555,10 @@ class QMdiSubWindow(QWidget):
       Qt.WindowFlags().
     """
     #  QMdiSubWindow::QMdiSubWindow(QWidget *parent, Qt::WindowFlags flags)
-    self._noteCreation(QMdiSubWindow, lambda: Rituals.call(
+    self._noteCreation(QMdiSubWindow, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QMdiSubWindowC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value,
-    ))
+        self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

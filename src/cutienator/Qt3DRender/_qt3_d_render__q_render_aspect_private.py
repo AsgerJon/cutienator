@@ -145,11 +145,10 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     #  QRenderAspectPrivate
     #      *Qt3DRender::QRenderAspectPrivate::findPrivate(Qt3DCore::
     #      QAspectEngine *engine)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate11findPrivateEPN8Qt3DCo'
-        're13QAspectEngineE',
-        CuteMixin._addressOf(engine),
-    )
+        're13QAspectEngineE', CuteMixin._addressOf(engine))
     return QRenderAspectPrivate._cuteAt(address)
 
   @staticmethod
@@ -181,11 +180,10 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     """
     #  QRenderAspectPrivate
     #      *Qt3DRender::QRenderAspectPrivate::get(QRenderAspect *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate3getEPNS_13QRenderAspec'
-        'tE',
-        CuteMixin._addressOf(q),
-    )
+        'tE', CuteMixin._addressOf(q))
     return QRenderAspectPrivate._cuteAt(address)
 
   @staticmethod
@@ -206,11 +204,10 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     """
     #  void Qt3DRender::QRenderAspectPrivate::configurePlugin(const QString
     #      &plugin)
-    Rituals.call(
+    Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate15configurePluginERK7QS'
-        'tring',
-        plugin,
-    )
+        'tring', plugin)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,11 +638,10 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     """
     #  Qt3DRender::QRenderAspectPrivate::QRenderAspectPrivate(
     #      QRenderAspect::SubmissionType submissionType)
-    self._noteCreation(QRenderAspectPrivate, lambda: Rituals.call(
+    self._noteCreation(QRenderAspectPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivateC1ENS_13QRenderAspect14'
-        'SubmissionTypeE',
-        submissionType.value,
-    ))
+        'SubmissionTypeE', submissionType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -316,9 +316,10 @@ class QAbstractClipAnimatorPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DAnimation::QAbstractClipAnimatorPrivate::
     #      QAbstractClipAnimatorPrivate()
-    self._noteCreation(QAbstractClipAnimatorPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation28QAbstractClipAnimatorPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractClipAnimatorPrivate, lambda: Rituals.callFrom(
+            'Qt3DAnimation',
+            'ritual_ZN13Qt3DAnimation28QAbstractClipAnimatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

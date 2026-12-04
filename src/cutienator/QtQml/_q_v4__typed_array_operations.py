@@ -264,9 +264,8 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-typedarrayoperations.html#TypedArrayOperations
     """
     #  QV4::TypedArrayOperations::TypedArrayOperations()
-    self._noteCreation(TypedArrayOperations, lambda: Rituals.call(
-        'ritual_ZN3QV420TypedArrayOperationsC1Ev',
-    ))
+    self._noteCreation(TypedArrayOperations, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV420TypedArrayOperationsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TypedArrayOperations) -> None:
@@ -287,9 +286,9 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::TypedArrayOperations::TypedArrayOperations(const
     #      QV4::TypedArrayOperations &other)
-    self._noteCreation(TypedArrayOperations, lambda: Rituals.call(
-        'ritual_ZN3QV420TypedArrayOperationsC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(TypedArrayOperations, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV420TypedArrayOperationsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -516,9 +516,8 @@ class QSphereGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qspheregeometryprivate.html
     """
     #  Qt3DExtras::QSphereGeometryPrivate::QSphereGeometryPrivate()
-    self._noteCreation(QSphereGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras22QSphereGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QSphereGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras22QSphereGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

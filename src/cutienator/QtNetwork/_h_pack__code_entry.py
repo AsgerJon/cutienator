@@ -191,9 +191,8 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/hpack-codeentry.html#CodeEntry
     """
     #  HPack::CodeEntry::CodeEntry()
-    self._noteCreation(CodeEntry, lambda: Rituals.call(
-        'ritual_ZN5HPack9CodeEntryC1Ev',
-    ))
+    self._noteCreation(CodeEntry, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack9CodeEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CodeEntry) -> None:
@@ -211,9 +210,9 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  HPack::CodeEntry::CodeEntry(const HPack::CodeEntry &other)
-    self._noteCreation(CodeEntry, lambda: Rituals.call(
-        'ritual_ZN5HPack9CodeEntryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(CodeEntry, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack9CodeEntryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

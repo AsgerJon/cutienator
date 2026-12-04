@@ -205,9 +205,8 @@ class QLottieShapeLayer(QLottieLayer):
     https://doc.qt.io/qt-6/qlottieshapelayer.html#QLottieShapeLayer
     """
     #  QLottieShapeLayer::QLottieShapeLayer()
-    self._noteCreation(QLottieShapeLayer, lambda: Rituals.call(
-        'ritual_ZN17QLottieShapeLayerC1Ev',
-    ))
+    self._noteCreation(QLottieShapeLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieShapeLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieShapeLayer) -> None:
@@ -227,9 +226,9 @@ class QLottieShapeLayer(QLottieLayer):
       Python's own.
     """
     #  QLottieShapeLayer::QLottieShapeLayer(const QLottieShapeLayer &other)
-    self._noteCreation(QLottieShapeLayer, lambda: Rituals.call(
-        'ritual_ZN17QLottieShapeLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieShapeLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieShapeLayerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

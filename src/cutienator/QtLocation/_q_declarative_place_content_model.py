@@ -170,10 +170,9 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
     """
     #  QString QDeclarativePlaceContentModel::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QDeclarativePlaceContentModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN29QDeclarativePlaceContentModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,11 +799,12 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
     """
     #  QDeclarativePlaceContentModel::QDeclarativePlaceContentModel(
     #      QPlaceContent::Type type, QObject *parent)
-    self._noteCreation(QDeclarativePlaceContentModel, lambda: Rituals.call(
-        'ritual_ZN29QDeclarativePlaceContentModelC1EN13QPlaceContent4TypeEP'
-        '7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QDeclarativePlaceContentModel, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN29QDeclarativePlaceContentModelC1EN13QPlaceContent4Typ'
+            'eEP' '7QObject', type.value,
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

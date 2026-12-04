@@ -384,9 +384,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey()
       self._noteCreation(
-          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.call(
-              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev',
-          ))
+          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.CustomImageCacheKey) -> None:
@@ -409,10 +409,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       #  QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey(const
       #      QSSGBufferManager::CustomImageCacheKey &other)
       self._noteCreation(
-          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.call(
+          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,9 +658,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGBufferManager::ImageCacheKey::ImageCacheKey()
       self._noteCreation(
-          QSSGBufferManager.ImageCacheKey, lambda: Rituals.call(
-              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev',
-          ))
+          QSSGBufferManager.ImageCacheKey, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.ImageCacheKey) -> None:
@@ -683,10 +683,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       #  QSSGBufferManager::ImageCacheKey::ImageCacheKey(const
       #      QSSGBufferManager::ImageCacheKey &other)
       self._noteCreation(
-          QSSGBufferManager.ImageCacheKey, lambda: Rituals.call(
+          QSSGBufferManager.ImageCacheKey, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,9 +884,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgbuffermanager-imagedata.html#ImageData
       """
       #  QSSGBufferManager::ImageData::ImageData()
-      self._noteCreation(QSSGBufferManager.ImageData, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager9ImageDataC1Ev',
-      ))
+      self._noteCreation(
+          QSSGBufferManager.ImageData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager9ImageDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.ImageData) -> None:
@@ -908,10 +909,11 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGBufferManager::ImageData::ImageData(const
       #      QSSGBufferManager::ImageData &other)
-      self._noteCreation(QSSGBufferManager.ImageData, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager9ImageDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGBufferManager.ImageData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager9ImageDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,9 +1106,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgbuffermanager-memorystats.html#MemoryStats
       """
       #  QSSGBufferManager::MemoryStats::MemoryStats()
-      self._noteCreation(QSSGBufferManager.MemoryStats, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev',
-      ))
+      self._noteCreation(
+          QSSGBufferManager.MemoryStats, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.MemoryStats) -> None:
@@ -1128,10 +1131,11 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGBufferManager::MemoryStats::MemoryStats(const
       #      QSSGBufferManager::MemoryStats &other)
-      self._noteCreation(QSSGBufferManager.MemoryStats, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGBufferManager.MemoryStats, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1361,9 +1365,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgbuffermanager-meshdata.html#MeshData
       """
       #  QSSGBufferManager::MeshData::MeshData()
-      self._noteCreation(QSSGBufferManager.MeshData, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager8MeshDataC1Ev',
-      ))
+      self._noteCreation(
+          QSSGBufferManager.MeshData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager8MeshDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.MeshData) -> None:
@@ -1384,10 +1389,11 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGBufferManager::MeshData::MeshData(const
       #      QSSGBufferManager::MeshData &other)
-      self._noteCreation(QSSGBufferManager.MeshData, lambda: Rituals.call(
-          'ritual_ZN17QSSGBufferManager8MeshDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSSGBufferManager.MeshData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN17QSSGBufferManager8MeshDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1438,10 +1444,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::Mesh QSSGBufferManager::loadMeshData(const QSSGRenderPath
     #      &inSourcePath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager12loadMeshDataERK14QSSGRenderPath',
-        CuteMixin._valueOf(inSourcePath),
-    )
+        CuteMixin._valueOf(inSourcePath))
     return QSSGMesh.Mesh._cuteOwning(address)
 
   @overload(QSSGRenderGeometry)
@@ -1504,11 +1510,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTexture::Format QSSGBufferManager::toRhiFormat(const
     #      QSSGRenderTextureFormat format)
-    return QRhiTexture.Format(Rituals.call(
+    return QRhiTexture.Format(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager11toRhiFormatE23QSSGRenderTextureForma'
-        't',
-        CuteMixin._valueOf(format),
-    ))
+        't', CuteMixin._valueOf(format)))
 
   @staticmethod
   @overload(str)
@@ -1527,10 +1532,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QSSGBufferManager::unregisterMeshData(const QString &assetId)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager18unregisterMeshDataERK7QString',
-        assetId,
-    )
+        assetId)
 
   @staticmethod
   @overload(str, int)
@@ -1559,10 +1564,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSSGBufferManager::runtimeMeshSourceName(const QString
     #      &assetId, qsizetype meshId)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager21runtimeMeshSourceNameERK7QStringx',
-        assetId, meshId,
-    )
+        assetId, meshId)
 
   @staticmethod
   @overload(str)
@@ -1587,9 +1592,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSSGBufferManager::primitivePath(const QString &primitive)
-    return Rituals.call(
-        'ritual_ZN17QSSGBufferManager13primitivePathERK7QString', primitive,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGBufferManager13primitivePathERK7QString', primitive)
 
   @staticmethod
   @overload(str)
@@ -1615,10 +1620,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::Mesh QSSGBufferManager::loadPrimitive(const QString
     #      &inRelativePath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager13loadPrimitiveERK7QString',
-        inRelativePath,
-    )
+        inRelativePath)
     return QSSGMesh.Mesh._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2119,9 +2124,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgbuffermanager.html#QSSGBufferManager
     """
     #  QSSGBufferManager::QSSGBufferManager()
-    self._noteCreation(QSSGBufferManager, lambda: Rituals.call(
-        'ritual_ZN17QSSGBufferManagerC1Ev',
-    ))
+    self._noteCreation(QSSGBufferManager, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGBufferManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

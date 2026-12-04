@@ -1,0 +1,64 @@
+{
+  "about": [
+    "Written by hand: the rituals of Qt's maps of text and numbers",
+    "alone. See q_map_of_numbers_and_text.cpp."
+  ],
+  "sigils": {
+    "ritual_map_make_QHash_int_int": ["address"],
+    "ritual_map_put_QHash_int_int": ["nothing", "address", "int", "int"],
+    "ritual_map_size_QHash_int_int": ["long long", "address"],
+    "ritual_map_key_QHash_int_int": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_int": ["int", "address", "long long"],
+    "ritual_map_has_QHash_int_int": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_int": ["int", "address", "int"],
+    "ritual_map_drop_QHash_int_int": ["nothing", "address"],
+    "ritual_map_make_QHash_int_QString": ["address"],
+    "ritual_map_put_QHash_int_QString": ["nothing", "address", "int", "text"],
+    "ritual_map_size_QHash_int_QString": ["long long", "address"],
+    "ritual_map_key_QHash_int_QString": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_QString": ["text", "address", "long long"],
+    "ritual_map_has_QHash_int_QString": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_QString": ["text", "address", "int"],
+    "ritual_map_drop_QHash_int_QString": ["nothing", "address"],
+    "ritual_map_make_QHash_qsizetype_qsizetype": ["address"],
+    "ritual_map_put_QHash_qsizetype_qsizetype": [
+      "nothing", "address", "long long", "long long"
+    ],
+    "ritual_map_size_QHash_qsizetype_qsizetype": ["long long", "address"],
+    "ritual_map_key_QHash_qsizetype_qsizetype": [
+      "long long", "address", "long long"
+    ],
+    "ritual_map_value_QHash_qsizetype_qsizetype": [
+      "long long", "address", "long long"
+    ],
+    "ritual_map_has_QHash_qsizetype_qsizetype": [
+      "bool", "address", "long long"
+    ],
+    "ritual_map_get_QHash_qsizetype_qsizetype": [
+      "long long", "address", "long long"
+    ],
+    "ritual_map_drop_QHash_qsizetype_qsizetype": ["nothing", "address"],
+    "ritual_map_make_QMap_QString_QString": ["address"],
+    "ritual_map_put_QMap_QString_QString": [
+      "nothing", "address", "text", "text"
+    ],
+    "ritual_map_size_QMap_QString_QString": ["long long", "address"],
+    "ritual_map_key_QMap_QString_QString": ["text", "address", "long long"],
+    "ritual_map_value_QMap_QString_QString": ["text", "address", "long long"],
+    "ritual_map_has_QMap_QString_QString": ["bool", "address", "text"],
+    "ritual_map_get_QMap_QString_QString": ["text", "address", "text"],
+    "ritual_map_drop_QMap_QString_QString": ["nothing", "address"],
+    "ritual_map_make_QMultiMap_int_QString": ["address"],
+    "ritual_map_put_QMultiMap_int_QString": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_map_size_QMultiMap_int_QString": ["long long", "address"],
+    "ritual_map_key_QMultiMap_int_QString": ["int", "address", "long long"],
+    "ritual_map_value_QMultiMap_int_QString": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_has_QMultiMap_int_QString": ["bool", "address", "int"],
+    "ritual_map_get_QMultiMap_int_QString": ["text", "address", "int"],
+    "ritual_map_drop_QMultiMap_int_QString": ["nothing", "address"]
+  }
+}

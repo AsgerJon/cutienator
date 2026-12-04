@@ -124,11 +124,10 @@ class CurrentCompatPropertyThief(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::CurrentCompatPropertyThief::CurrentCompatPropertyThief(
     #      QBindingStatus *status)
-    self._noteCreation(CurrentCompatPropertyThief, lambda: Rituals.call(
+    self._noteCreation(CurrentCompatPropertyThief, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate26CurrentCompatPropertyThiefC1EP14QBindingStatu'
-        's',
-        self._addressOf(status),
-    ))
+        's', self._addressOf(status)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

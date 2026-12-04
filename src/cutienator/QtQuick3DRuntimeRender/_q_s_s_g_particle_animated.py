@@ -318,9 +318,8 @@ class QSSGParticleAnimated(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgparticleanimated.html#QSSGParticleAnimated
     """
     #  QSSGParticleAnimated::QSSGParticleAnimated()
-    self._noteCreation(QSSGParticleAnimated, lambda: Rituals.call(
-        'ritual_ZN20QSSGParticleAnimatedC1Ev',
-    ))
+    self._noteCreation(QSSGParticleAnimated, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGParticleAnimatedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGParticleAnimated) -> None:
@@ -341,9 +340,9 @@ class QSSGParticleAnimated(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGParticleAnimated::QSSGParticleAnimated(const QSSGParticleAnimated
     #      &other)
-    self._noteCreation(QSSGParticleAnimated, lambda: Rituals.call(
-        'ritual_ZN20QSSGParticleAnimatedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGParticleAnimated, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGParticleAnimatedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

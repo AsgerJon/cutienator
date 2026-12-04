@@ -549,9 +549,8 @@ class QStyleOptionTab(QQC2.QStyleOption):
     https://doc.qt.io/qt-6/qqc2-qstyleoptiontab.html#QStyleOptionTab
     """
     #  QQC2::QStyleOptionTab::QStyleOptionTab()
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN4QQC215QStyleOptionTabC1Ev',
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC215QStyleOptionTabC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTab) -> None:
@@ -571,9 +570,9 @@ class QStyleOptionTab(QQC2.QStyleOption):
       stays Python's own.
     """
     #  QQC2::QStyleOptionTab::QStyleOptionTab(const QStyleOptionTab &other)
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN4QQC215QStyleOptionTabC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC215QStyleOptionTabC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -592,9 +591,9 @@ class QStyleOptionTab(QQC2.QStyleOption):
       Passed on as it is.
     """
     #  QQC2::QStyleOptionTab::QStyleOptionTab(int version)
-    self._noteCreation(QStyleOptionTab, lambda: Rituals.call(
-        'ritual_ZN4QQC215QStyleOptionTabC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC215QStyleOptionTabC1Ei',
+        version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

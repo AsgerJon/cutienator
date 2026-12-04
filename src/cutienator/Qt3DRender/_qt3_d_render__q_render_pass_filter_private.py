@@ -231,9 +231,8 @@ class QRenderPassFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qrenderpassfilterprivate.html
     """
     #  Qt3DRender::QRenderPassFilterPrivate::QRenderPassFilterPrivate()
-    self._noteCreation(QRenderPassFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender24QRenderPassFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QRenderPassFilterPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QRenderPassFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

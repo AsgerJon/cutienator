@@ -133,11 +133,10 @@ class CreateStatusBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::CreateStatusBarCommand::
     #      CreateStatusBarCommand(QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(CreateStatusBarCommand, lambda: Rituals.call(
+    self._noteCreation(CreateStatusBarCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22CreateStatusBarCommandC1EP28QDesign'
-        'erFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'erFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -96,9 +96,8 @@ class HandlerManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dlogic-logic-handlermanager.html#HandlerManager
     """
     #  Qt3DLogic::Logic::HandlerManager::HandlerManager()
-    self._noteCreation(HandlerManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev',
-    ))
+    self._noteCreation(HandlerManager, lambda: Rituals.callFrom(
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

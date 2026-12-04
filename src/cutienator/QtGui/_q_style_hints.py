@@ -139,10 +139,9 @@ class QStyleHints(QObject):
       The text Qt gave back.
     """
     #  QString QStyleHints::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QStyleHints2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QStyleHints2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,9 +903,8 @@ class QStyleHints(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qstylehints.html#QStyleHints
     """
     #  QStyleHints::QStyleHints()
-    self._noteCreation(QStyleHints, lambda: Rituals.call(
-        'ritual_ZN11QStyleHintsC1Ev',
-    ))
+    self._noteCreation(QStyleHints, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QStyleHintsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,9 @@ class QHelpEngineCore(QObject):
       The text Qt gave back.
     """
     #  QString QHelpEngineCore::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QHelpEngineCore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpEngineCore2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -184,10 +183,9 @@ class QHelpEngineCore(QObject):
     """
     #  QString QHelpEngineCore::namespaceName(const QString
     #      &documentationFileName)
-    return Rituals.call(
-        'ritual_ZN15QHelpEngineCore13namespaceNameERK7QString',
-        documentationFileName,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpEngineCore13namespaceNameERK7QString',
+        documentationFileName)
 
   @staticmethod
   @overload(str, str)
@@ -215,10 +213,9 @@ class QHelpEngineCore(QObject):
     """
     #  QVariant QHelpEngineCore::metaData(const QString
     #      &documentationFileName, const QString &name)
-    address = Rituals.call(
-        'ritual_ZN15QHelpEngineCore8metaDataERK7QStringS2_',
-        documentationFileName, name,
-    )
+    address = Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpEngineCore8metaDataERK7QStringS2_',
+        documentationFileName, name)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -865,10 +862,9 @@ class QHelpEngineCore(QObject):
     """
     #  QHelpEngineCore::QHelpEngineCore(const QString &collectionFile,
     #      QObject *parent)
-    self._noteCreation(QHelpEngineCore, lambda: Rituals.call(
-        'ritual_ZN15QHelpEngineCoreC1ERK7QStringP7QObject',
-        collectionFile, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpEngineCoreC1ERK7QStringP7QObject',
+        collectionFile, self._addressOf(parent, 'QObject')))
 
   @overload(int, QObject)
   @overload(int, NoneType)
@@ -902,10 +898,10 @@ class QHelpEngineCore(QObject):
     """
     #  QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
     #      *helpEngineCorePrivate, QObject *parent)
-    self._noteCreation(QHelpEngineCore, lambda: Rituals.call(
+    self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN15QHelpEngineCoreC1EP22QHelpEngineCorePrivateP7QObject',
-        helpEngineCorePrivate, self._addressOf(parent, 'QObject'),
-    ))
+        helpEngineCorePrivate, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

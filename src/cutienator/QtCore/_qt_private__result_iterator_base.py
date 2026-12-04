@@ -255,10 +255,9 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const ResultIteratorBase &lhs, const
     #      ResultIteratorBase &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateeqERKNS_18ResultIteratorBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateeqERKNS_18ResultIteratorBaseES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -287,10 +286,9 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const ResultIteratorBase &lhs, const
     #      ResultIteratorBase &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateneERKNS_18ResultIteratorBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateneERKNS_18ResultIteratorBaseES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -316,9 +314,8 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-resultiteratorbase.html
     """
     #  QtPrivate::ResultIteratorBase::ResultIteratorBase()
-    self._noteCreation(ResultIteratorBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18ResultIteratorBaseC1Ev',
-    ))
+    self._noteCreation(ResultIteratorBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate18ResultIteratorBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ResultIteratorBase) -> None:
@@ -339,10 +336,9 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ResultIteratorBase::ResultIteratorBase(const
     #      QtPrivate::ResultIteratorBase &other)
-    self._noteCreation(ResultIteratorBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ResultIteratorBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

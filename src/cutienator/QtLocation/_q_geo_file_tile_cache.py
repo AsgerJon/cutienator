@@ -160,10 +160,9 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
       The text Qt gave back.
     """
     #  QString QGeoFileTileCache::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QGeoFileTileCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN17QGeoFileTileCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QGeoCachedTileDisk)
@@ -184,11 +183,10 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
       object.
     """
     #  void QGeoFileTileCache::evictFromDiskCache(QGeoCachedTileDisk *td)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoFileTileCache18evictFromDiskCacheEP18QGeoCachedTile'
-        'Disk',
-        CuteMixin._addressOf(td),
-    )
+        'Disk', CuteMixin._addressOf(td))
 
   @staticmethod
   @overload(int)
@@ -210,11 +208,10 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
       address.
     """
     #  void QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory *tm)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoFileTileCache20evictFromMemoryCacheEP20QGeoCachedTi'
-        'leMemory',
-        tm,
-    )
+        'leMemory', tm)
 
   @staticmethod
   @overload(QGeoTileSpec, str, str)
@@ -252,11 +249,10 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     #  QString QGeoFileTileCache::tileSpecToFilenameDefault(const
     #      QGeoTileSpec &spec, const QString &format, const QString
     #      &directory)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoFileTileCache25tileSpecToFilenameDefaultERK12QGeoTi'
-        'leSpecRK7QStringS5_',
-        CuteMixin._valueOf(spec), format, directory,
-    )
+        'leSpecRK7QStringS5_', CuteMixin._valueOf(spec), format, directory)
 
   @staticmethod
   @overload(str)
@@ -282,10 +278,10 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     """
     #  QGeoTileSpec QGeoFileTileCache::filenameToTileSpecDefault(const
     #      QString &filename)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QGeoFileTileCache25filenameToTileSpecDefaultERK7QString',
-        filename,
-    )
+        filename)
     from . import QGeoTileSpec
     return QGeoTileSpec._cuteOwning(address)
 
@@ -1091,10 +1087,9 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     """
     #  QGeoFileTileCache::QGeoFileTileCache(const QString &directory, QObject
     #      *parent)
-    self._noteCreation(QGeoFileTileCache, lambda: Rituals.call(
-        'ritual_ZN17QGeoFileTileCacheC1ERK7QStringP7QObject',
-        directory, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoFileTileCache, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN17QGeoFileTileCacheC1ERK7QStringP7QObject',
+        directory, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -228,9 +228,9 @@ class QSvgSwitch(QSvgStructureNode):
       object.
     """
     #  QSvgSwitch::QSvgSwitch(QSvgNode *parent)
-    self._noteCreation(QSvgSwitch, lambda: Rituals.call(
-        'ritual_ZN10QSvgSwitchC1EP8QSvgNode', self._addressOf(parent),
-    ))
+    self._noteCreation(QSvgSwitch, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN10QSvgSwitchC1EP8QSvgNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

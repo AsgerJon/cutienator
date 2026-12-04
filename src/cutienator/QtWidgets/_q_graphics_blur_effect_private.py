@@ -165,9 +165,8 @@ class QGraphicsBlurEffectPrivate(QGraphicsEffectPrivate):
     https://doc.qt.io/qt-6/qgraphicsblureffectprivate.html
     """
     #  QGraphicsBlurEffectPrivate::QGraphicsBlurEffectPrivate()
-    self._noteCreation(QGraphicsBlurEffectPrivate, lambda: Rituals.call(
-        'ritual_ZN26QGraphicsBlurEffectPrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsBlurEffectPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QGraphicsBlurEffectPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

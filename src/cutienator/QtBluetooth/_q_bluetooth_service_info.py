@@ -236,9 +236,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QBluetoothServiceInfo::Alternative::Alternative()
       self._noteCreation(
-          QBluetoothServiceInfo.Alternative, lambda: Rituals.call(
-              'ritual_ZN21QBluetoothServiceInfo11AlternativeC1Ev',
-          ))
+          QBluetoothServiceInfo.Alternative, lambda: Rituals.callFrom(
+              'QtBluetooth',
+              'ritual_ZN21QBluetoothServiceInfo11AlternativeC1Ev'))
 
     @overload(QList[QVariant])
     def __init__(self, list: QList[QVariant]) -> None:
@@ -261,11 +261,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       #  QBluetoothServiceInfo::Alternative::Alternative(const
       #      QList<QVariant> &list)
       self._noteCreation(
-          QBluetoothServiceInfo.Alternative, lambda: Rituals.call(
+          QBluetoothServiceInfo.Alternative, lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERK5QListI8QV'
-              'ariantE',
-              self._valueOf(list),
-          ))
+              'ariantE', self._valueOf(list)))
 
     @overload(THIS)
     def __init__(self, other: QBluetoothServiceInfo.Alternative) -> None:
@@ -288,10 +287,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       #  QBluetoothServiceInfo::Alternative::Alternative(const
       #      QBluetoothServiceInfo::Alternative &other)
       self._noteCreation(
-          QBluetoothServiceInfo.Alternative, lambda: Rituals.call(
+          QBluetoothServiceInfo.Alternative, lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,9 +425,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QBluetoothServiceInfo::Sequence::Sequence()
       self._noteCreation(
-          QBluetoothServiceInfo.Sequence, lambda: Rituals.call(
-              'ritual_ZN21QBluetoothServiceInfo8SequenceC1Ev',
-          ))
+          QBluetoothServiceInfo.Sequence, lambda: Rituals.callFrom(
+              'QtBluetooth',
+              'ritual_ZN21QBluetoothServiceInfo8SequenceC1Ev'))
 
     @overload(QList[QVariant])
     def __init__(self, list: QList[QVariant]) -> None:
@@ -451,11 +450,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       #  QBluetoothServiceInfo::Sequence::Sequence(const QList<QVariant>
       #      &list)
       self._noteCreation(
-          QBluetoothServiceInfo.Sequence, lambda: Rituals.call(
+          QBluetoothServiceInfo.Sequence, lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN21QBluetoothServiceInfo8SequenceC1ERK5QListI8QVaria'
-              'ntE',
-              self._valueOf(list),
-          ))
+              'ntE', self._valueOf(list)))
 
     @overload(THIS)
     def __init__(self, other: QBluetoothServiceInfo.Sequence) -> None:
@@ -478,10 +476,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       #  QBluetoothServiceInfo::Sequence::Sequence(const
       #      QBluetoothServiceInfo::Sequence &other)
       self._noteCreation(
-          QBluetoothServiceInfo.Sequence, lambda: Rituals.call(
+          QBluetoothServiceInfo.Sequence, lambda: Rituals.callFrom(
+              'QtBluetooth',
               'ritual_ZN21QBluetoothServiceInfo8SequenceC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,10 +534,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QBluetoothServiceInfo::streamingOperator(QDebug a0, const
     #      QBluetoothServiceInfo &a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN21QBluetoothServiceInfo17streamingOperatorE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1159,10 +1157,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug d, const QBluetoothServiceInfo &i)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK21QBluetoothServiceInfo',
-        CuteMixin._valueOf(d), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtBluetooth', 'ritual_Zls6QDebugRK21QBluetoothServiceInfo',
+        CuteMixin._valueOf(d), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1190,9 +1187,8 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbluetoothserviceinfo.html#QBluetoothServiceInfo
     """
     #  QBluetoothServiceInfo::QBluetoothServiceInfo()
-    self._noteCreation(QBluetoothServiceInfo, lambda: Rituals.call(
-        'ritual_ZN21QBluetoothServiceInfoC1Ev',
-    ))
+    self._noteCreation(QBluetoothServiceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN21QBluetoothServiceInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothServiceInfo) -> None:
@@ -1213,9 +1209,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothServiceInfo::QBluetoothServiceInfo(const
     #      QBluetoothServiceInfo &other)
-    self._noteCreation(QBluetoothServiceInfo, lambda: Rituals.call(
-        'ritual_ZN21QBluetoothServiceInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBluetoothServiceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN21QBluetoothServiceInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

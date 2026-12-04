@@ -145,9 +145,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QSslConfiguration::supportedCiphers()
-    address = Rituals.call(
-        'ritual_ZN17QSslConfiguration16supportedCiphersEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslConfiguration16supportedCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -167,9 +166,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCertificate> QSslConfiguration::systemCaCertificates()
-    address = Rituals.call(
-        'ritual_ZN17QSslConfiguration20systemCaCertificatesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslConfiguration20systemCaCertificatesEv')
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -188,9 +186,9 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslEllipticCurve> QSslConfiguration::supportedEllipticCurves()
-    address = Rituals.call(
-        'ritual_ZN17QSslConfiguration23supportedEllipticCurvesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslConfiguration23supportedEllipticCurvesEv')
     from . import QSslEllipticCurve
     return QList[QSslEllipticCurve]._cuteOwning(address)
 
@@ -210,9 +208,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QSslConfiguration QSslConfiguration::defaultConfiguration()
-    address = Rituals.call(
-        'ritual_ZN17QSslConfiguration20defaultConfigurationEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslConfiguration20defaultConfigurationEv')
     return QSslConfiguration._cuteOwning(address)
 
   @staticmethod
@@ -234,10 +231,10 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslConfiguration::setDefaultConfiguration(const
     #      QSslConfiguration &configuration)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslConfiguration23setDefaultConfigurationERKS_',
-        CuteMixin._valueOf(configuration),
-    )
+        CuteMixin._valueOf(configuration))
 
   @staticmethod
   def defaultDtlsConfiguration() -> QSslConfiguration:
@@ -256,9 +253,9 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QSslConfiguration QSslConfiguration::defaultDtlsConfiguration()
-    address = Rituals.call(
-        'ritual_ZN17QSslConfiguration24defaultDtlsConfigurationEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslConfiguration24defaultDtlsConfigurationEv')
     return QSslConfiguration._cuteOwning(address)
 
   @staticmethod
@@ -280,10 +277,10 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslConfiguration::setDefaultDtlsConfiguration(const
     #      QSslConfiguration &configuration)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslConfiguration27setDefaultDtlsConfigurationERKS_',
-        CuteMixin._valueOf(configuration),
-    )
+        CuteMixin._valueOf(configuration))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1398,9 +1395,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsslconfiguration.html#QSslConfiguration
     """
     #  QSslConfiguration::QSslConfiguration()
-    self._noteCreation(QSslConfiguration, lambda: Rituals.call(
-        'ritual_ZN17QSslConfigurationC1Ev',
-    ))
+    self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSslConfiguration) -> None:
@@ -1420,9 +1416,9 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSslConfiguration::QSslConfiguration(const QSslConfiguration &other)
-    self._noteCreation(QSslConfiguration, lambda: Rituals.call(
-        'ritual_ZN17QSslConfigurationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QSslConfigurationPrivate)
   @overload(NoneType)
@@ -1443,10 +1439,10 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSslConfiguration::QSslConfiguration(QSslConfigurationPrivate *dd)
-    self._noteCreation(QSslConfiguration, lambda: Rituals.call(
+    self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslConfigurationC1EP24QSslConfigurationPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -168,9 +168,8 @@ class ScalableEntry(QIconLoaderEngineEntry):
     Qt's own words: https://doc.qt.io/qt-6/scalableentry.html#ScalableEntry
     """
     #  ScalableEntry::ScalableEntry()
-    self._noteCreation(ScalableEntry, lambda: Rituals.call(
-        'ritual_ZN13ScalableEntryC1Ev',
-    ))
+    self._noteCreation(ScalableEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13ScalableEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ScalableEntry) -> None:
@@ -188,9 +187,8 @@ class ScalableEntry(QIconLoaderEngineEntry):
       Python's own.
     """
     #  ScalableEntry::ScalableEntry(const ScalableEntry &other)
-    self._noteCreation(ScalableEntry, lambda: Rituals.call(
-        'ritual_ZN13ScalableEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ScalableEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13ScalableEntryC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

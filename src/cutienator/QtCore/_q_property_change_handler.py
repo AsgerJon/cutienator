@@ -149,7 +149,7 @@ class QPropertyChangeHandler(BaseObject):
     when this handler goes."""
     cls = type(self)
     handler = ctypes.cast(cls._getHandlerFunction(), ctypes.c_void_p)
-    address = Rituals.call(OBSERVER_NEW, handler.value)
+    address = Rituals.callFrom('QtCore', OBSERVER_NEW, handler.value)
     with cls.__observed_lock__:
       cls.__observed_functions__[address] = function
     self.__observer_address__ = address
@@ -162,7 +162,7 @@ class QPropertyChangeHandler(BaseObject):
     and lets go of its function."""
     with cls.__observed_lock__:
       cls.__observed_functions__.pop(address, None)
-    Rituals.call(OBSERVER_DELETE, address)
+    Rituals.callFrom('QtCore', OBSERVER_DELETE, address)
 
   @classmethod
   def _changed(cls, observer: Optional[int], _: Optional[int]) -> None:

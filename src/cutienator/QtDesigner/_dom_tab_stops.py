@@ -219,9 +219,8 @@ class DomTabStops(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domtabstops.html#DomTabStops
     """
     #  DomTabStops::DomTabStops()
-    self._noteCreation(DomTabStops, lambda: Rituals.call(
-        'ritual_ZN11DomTabStopsC1Ev',
-    ))
+    self._noteCreation(DomTabStops, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN11DomTabStopsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

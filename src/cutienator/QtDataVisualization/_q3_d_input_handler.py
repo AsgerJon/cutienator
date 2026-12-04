@@ -130,10 +130,9 @@ class Q3DInputHandler(QAbstract3DInputHandler):
       The text Qt gave back.
     """
     #  QString Q3DInputHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15Q3DInputHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15Q3DInputHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,10 +339,9 @@ class Q3DInputHandler(QAbstract3DInputHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DInputHandler::Q3DInputHandler(QObject *parent)
-    self._noteCreation(Q3DInputHandler, lambda: Rituals.call(
-        'ritual_ZN15Q3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DInputHandler, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15Q3DInputHandlerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

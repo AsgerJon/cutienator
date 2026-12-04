@@ -142,10 +142,9 @@ class QGraphicsVideoItem(QGraphicsObject):
       The text Qt gave back.
     """
     #  QString QGraphicsVideoItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QGraphicsVideoItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimediaWidgets', 'ritual_ZN18QGraphicsVideoItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,10 +435,10 @@ class QGraphicsVideoItem(QGraphicsObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsVideoItem::QGraphicsVideoItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsVideoItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsVideoItem, lambda: Rituals.callFrom(
+        'QtMultimediaWidgets',
         'ritual_ZN18QGraphicsVideoItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

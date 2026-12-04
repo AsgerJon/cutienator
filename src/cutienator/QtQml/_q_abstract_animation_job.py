@@ -345,10 +345,10 @@ class QAbstractAnimationJob(QInheritedListNode):
       #  QAbstractAnimationJob::ChangeListener::ChangeListener(const
       #      QAbstractAnimationJob::ChangeListener &other)
       self._noteCreation(
-          QAbstractAnimationJob.ChangeListener, lambda: Rituals.call(
+          QAbstractAnimationJob.ChangeListener, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN21QAbstractAnimationJob14ChangeListenerC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1332,9 +1332,8 @@ class QAbstractAnimationJob(QInheritedListNode):
     https://doc.qt.io/qt-6/qabstractanimationjob.html#QAbstractAnimationJob
     """
     #  QAbstractAnimationJob::QAbstractAnimationJob()
-    self._noteCreation(QAbstractAnimationJob, lambda: Rituals.call(
-        'ritual_ZN21QAbstractAnimationJobC1Ev',
-    ))
+    self._noteCreation(QAbstractAnimationJob, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QAbstractAnimationJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

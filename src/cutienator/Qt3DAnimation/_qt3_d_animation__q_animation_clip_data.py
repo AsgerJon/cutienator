@@ -305,10 +305,10 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QAnimationClipData &a0, const QAnimationClipData
     #      &a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationeqERKNS_18QAnimationClipDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -337,10 +337,10 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QAnimationClipData &a0, const QAnimationClipData
     #      &a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationneERKNS_18QAnimationClipDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -366,9 +366,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html
     """
     #  Qt3DAnimation::QAnimationClipData::QAnimationClipData()
-    self._noteCreation(QAnimationClipData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1Ev',
-    ))
+    self._noteCreation(QAnimationClipData, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QAnimationClipData) -> None:
@@ -389,10 +388,10 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QAnimationClipData::QAnimationClipData(const
     #      QAnimationClipData &a0)
-    self._noteCreation(QAnimationClipData, lambda: Rituals.call(
+    self._noteCreation(QAnimationClipData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1ERKS0_',
-        self._valueOf(rhs),
-    ))
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

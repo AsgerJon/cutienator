@@ -221,9 +221,8 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitor.html#QSGNodeVisitor
     """
     #  QSGNodeVisitor::QSGNodeVisitor()
-    self._noteCreation(QSGNodeVisitor, lambda: Rituals.call(
-        'ritual_ZN14QSGNodeVisitorC1Ev',
-    ))
+    self._noteCreation(QSGNodeVisitor, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodeVisitorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGNodeVisitor) -> None:
@@ -241,9 +240,8 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGNodeVisitor::QSGNodeVisitor(const QSGNodeVisitor &other)
-    self._noteCreation(QSGNodeVisitor, lambda: Rituals.call(
-        'ritual_ZN14QSGNodeVisitorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGNodeVisitor, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QSGNodeVisitorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

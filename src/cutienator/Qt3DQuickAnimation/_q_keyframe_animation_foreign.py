@@ -134,9 +134,8 @@ class QKeyframeAnimationForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qkeyframeanimationforeign.html
     """
     #  QKeyframeAnimationForeign::QKeyframeAnimationForeign()
-    self._noteCreation(QKeyframeAnimationForeign, lambda: Rituals.call(
-        'ritual_ZN25QKeyframeAnimationForeignC1Ev',
-    ))
+    self._noteCreation(QKeyframeAnimationForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN25QKeyframeAnimationForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QKeyframeAnimationForeign) -> None:
@@ -157,9 +156,9 @@ class QKeyframeAnimationForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QKeyframeAnimationForeign::QKeyframeAnimationForeign(const
     #      QKeyframeAnimationForeign &other)
-    self._noteCreation(QKeyframeAnimationForeign, lambda: Rituals.call(
-        'ritual_ZN25QKeyframeAnimationForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QKeyframeAnimationForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN25QKeyframeAnimationForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

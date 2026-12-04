@@ -1003,13 +1003,13 @@ class QGraphicsItemPaintInfo(CuteMixin, metaclass=MetaCute):
     #      xform1, const QTransform *const xform2, const QTransform *const
     #      xform3, QRegion *r, QWidget *w, QStyleOptionGraphicsItem *opt,
     #      QPainter *p, qreal o, bool b1, bool b2)
-    self._noteCreation(QGraphicsItemPaintInfo, lambda: Rituals.call(
+    self._noteCreation(QGraphicsItemPaintInfo, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QGraphicsItemPaintInfoC1EPK10QTransformS2_S2_P7QRegionP'
         '7QWidgetP24QStyleOptionGraphicsItemP8QPainterdbb',
         self._addressOf(xform1), self._addressOf(xform2),
         self._addressOf(xform3), self._addressOf(r), self._addressOf(w),
-        self._addressOf(opt), self._addressOf(p), o, b1, b2,
-    ))
+        self._addressOf(opt), self._addressOf(p), o, b1, b2))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsItemPaintInfo) -> None:
@@ -1030,9 +1030,9 @@ class QGraphicsItemPaintInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsItemPaintInfo::QGraphicsItemPaintInfo(const
     #      QGraphicsItemPaintInfo &other)
-    self._noteCreation(QGraphicsItemPaintInfo, lambda: Rituals.call(
-        'ritual_ZN22QGraphicsItemPaintInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsItemPaintInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QGraphicsItemPaintInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

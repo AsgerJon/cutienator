@@ -287,9 +287,9 @@ class Surface3DController(Abstract3DController):
       """
       #  Surface3DController::ChangeItem::ChangeItem()
       self._noteCreation(
-          Surface3DController.ChangeItem, lambda: Rituals.call(
-              'ritual_ZN19Surface3DController10ChangeItemC1Ev',
-          ))
+          Surface3DController.ChangeItem, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN19Surface3DController10ChangeItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Surface3DController.ChangeItem) -> None:
@@ -312,10 +312,10 @@ class Surface3DController(Abstract3DController):
       #  Surface3DController::ChangeItem::ChangeItem(const
       #      Surface3DController::ChangeItem &other)
       self._noteCreation(
-          Surface3DController.ChangeItem, lambda: Rituals.call(
+          Surface3DController.ChangeItem, lambda: Rituals.callFrom(
+              'QtDataVisualization',
               'ritual_ZN19Surface3DController10ChangeItemC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,9 +520,10 @@ class Surface3DController(Abstract3DController):
       https://doc.qt.io/qt-6/surface3dcontroller-changerow.html#ChangeRow
       """
       #  Surface3DController::ChangeRow::ChangeRow()
-      self._noteCreation(Surface3DController.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN19Surface3DController9ChangeRowC1Ev',
-      ))
+      self._noteCreation(
+          Surface3DController.ChangeRow, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN19Surface3DController9ChangeRowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Surface3DController.ChangeRow) -> None:
@@ -544,10 +545,11 @@ class Surface3DController(Abstract3DController):
       """
       #  Surface3DController::ChangeRow::ChangeRow(const
       #      Surface3DController::ChangeRow &other)
-      self._noteCreation(Surface3DController.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN19Surface3DController9ChangeRowC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Surface3DController.ChangeRow, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN19Surface3DController9ChangeRowC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,10 +626,9 @@ class Surface3DController(Abstract3DController):
       The text Qt gave back.
     """
     #  QString Surface3DController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19Surface3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN19Surface3DController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -644,9 +645,9 @@ class Surface3DController(Abstract3DController):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint Surface3DController::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN19Surface3DController24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtDataVisualization',
+        'ritual_ZN19Surface3DController24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1160,10 +1161,10 @@ class Surface3DController(Abstract3DController):
       object. May be left out, as in Qt: it is then None.
     """
     #  Surface3DController::Surface3DController(QRect rect, Q3DScene *scene)
-    self._noteCreation(Surface3DController, lambda: Rituals.call(
+    self._noteCreation(Surface3DController, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN19Surface3DControllerC1E5QRectP8Q3DScene',
-        self._valueOf(rect), self._addressOf(scene),
-    ))
+        self._valueOf(rect), self._addressOf(scene)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

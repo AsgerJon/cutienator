@@ -129,10 +129,10 @@ class DesignerIconCache(QObject):
     """
     #  QString qdesigner_internal::DesignerIconCache::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17DesignerIconCache2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,11 +303,11 @@ class DesignerIconCache(QObject):
     """
     #  qdesigner_internal::DesignerIconCache::DesignerIconCache(
     #      DesignerPixmapCache *pixmapCache, QObject *parent)
-    self._noteCreation(DesignerIconCache, lambda: Rituals.call(
+    self._noteCreation(DesignerIconCache, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17DesignerIconCacheC1EPNS_19DesignerP'
-        'ixmapCacheEP7QObject',
-        self._addressOf(pixmapCache), self._addressOf(parent, 'QObject'),
-    ))
+        'ixmapCacheEP7QObject', self._addressOf(pixmapCache),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

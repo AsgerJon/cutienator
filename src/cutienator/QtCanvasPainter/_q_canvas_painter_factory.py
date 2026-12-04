@@ -99,10 +99,10 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainterFactory *QCanvasPainterFactory::sharedInstance(QRhi
     #      *rhi)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN21QCanvasPainterFactory14sharedInstanceEP4QRhi',
-        CuteMixin._addressOf(rhi),
-    )
+        CuteMixin._addressOf(rhi))
     return QCanvasPainterFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,9 +161,8 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvaspainterfactory.html#QCanvasPainterFactory
     """
     #  QCanvasPainterFactory::QCanvasPainterFactory()
-    self._noteCreation(QCanvasPainterFactory, lambda: Rituals.call(
-        'ritual_ZN21QCanvasPainterFactoryC1Ev',
-    ))
+    self._noteCreation(QCanvasPainterFactory, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasPainterFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -223,7 +223,8 @@ class DomRow(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domrow.html#DomRow
     """
     #  DomRow::DomRow()
-    self._noteCreation(DomRow, lambda: Rituals.call('ritual_ZN6DomRowC1Ev'))
+    self._noteCreation(DomRow, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN6DomRowC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

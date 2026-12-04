@@ -127,9 +127,8 @@ class PushBackWrapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-pushbackwrapper.html#PushBackWrapper
     """
     #  QtPrivate::PushBackWrapper::PushBackWrapper()
-    self._noteCreation(PushBackWrapper, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15PushBackWrapperC1Ev',
-    ))
+    self._noteCreation(PushBackWrapper, lambda: Rituals.callFrom(
+        'QtConcurrent', 'ritual_ZN9QtPrivate15PushBackWrapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PushBackWrapper) -> None:
@@ -150,9 +149,9 @@ class PushBackWrapper(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::PushBackWrapper::PushBackWrapper(const
     #      QtPrivate::PushBackWrapper &other)
-    self._noteCreation(PushBackWrapper, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15PushBackWrapperC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PushBackWrapper, lambda: Rituals.callFrom(
+        'QtConcurrent', 'ritual_ZN9QtPrivate15PushBackWrapperC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

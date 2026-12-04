@@ -232,10 +232,10 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetItemPrivate::QTableWidgetItemPrivate(QTableWidgetItem
     #      *item)
-    self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.call(
+    self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN23QTableWidgetItemPrivateC1EP16QTableWidgetItem',
-        self._addressOf(item),
-    ))
+        self._addressOf(item)))
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetItemPrivate) -> None:
@@ -256,9 +256,9 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetItemPrivate::QTableWidgetItemPrivate(const
     #      QTableWidgetItemPrivate &other)
-    self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.call(
-        'ritual_ZN23QTableWidgetItemPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QTableWidgetItemPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

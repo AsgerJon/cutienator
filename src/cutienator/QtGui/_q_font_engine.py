@@ -348,9 +348,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qfontengine-facedata.html#FaceData
       """
       #  QFontEngine::FaceData::FaceData()
-      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine8FaceDataC1Ev',
-      ))
+      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine8FaceDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFontEngine.FaceData) -> None:
@@ -369,9 +368,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QFontEngine::FaceData::FaceData(const QFontEngine::FaceData &other)
-      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine8FaceDataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine8FaceDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,9 +622,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qfontengine-faceid.html#FaceId
       """
       #  QFontEngine::FaceId::FaceId()
-      self._noteCreation(QFontEngine.FaceId, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine6FaceIdC1Ev',
-      ))
+      self._noteCreation(QFontEngine.FaceId, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine6FaceIdC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFontEngine.FaceId) -> None:
@@ -643,9 +641,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QFontEngine::FaceId::FaceId(const QFontEngine::FaceId &other)
-      self._noteCreation(QFontEngine.FaceId, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine6FaceIdC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontEngine.FaceId, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine6FaceIdC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -902,9 +900,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qfontengine-glyph.html#Glyph
       """
       #  QFontEngine::Glyph::Glyph()
-      self._noteCreation(QFontEngine.Glyph, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine5GlyphC1Ev',
-      ))
+      self._noteCreation(QFontEngine.Glyph, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine5GlyphC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1067,9 +1064,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qfontengine-glyphcacheentry.html#GlyphCacheEntry
       """
       #  QFontEngine::GlyphCacheEntry::GlyphCacheEntry()
-      self._noteCreation(QFontEngine.GlyphCacheEntry, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine15GlyphCacheEntryC1Ev',
-      ))
+      self._noteCreation(
+          QFontEngine.GlyphCacheEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN11QFontEngine15GlyphCacheEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, o: QFontEngine.GlyphCacheEntry) -> None:
@@ -1090,10 +1087,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QFontEngine::GlyphCacheEntry::GlyphCacheEntry(const GlyphCacheEntry
       #      &a0)
-      self._noteCreation(QFontEngine.GlyphCacheEntry, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine15GlyphCacheEntryC1ERKS0_',
-          self._valueOf(o),
-      ))
+      self._noteCreation(
+          QFontEngine.GlyphCacheEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN11QFontEngine15GlyphCacheEntryC1ERKS0_',
+              self._valueOf(o)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1272,9 +1269,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qfontengine-holder.html#Holder
       """
       #  QFontEngine::Holder::Holder()
-      self._noteCreation(QFontEngine.Holder, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine6HolderC1Ev',
-      ))
+      self._noteCreation(QFontEngine.Holder, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine6HolderC1Ev'))
 
     @overload(object, int)
     @overload(object, NoneType)
@@ -1302,9 +1298,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QFontEngine::Holder::Holder(void *p, qt_destroy_func_t d)
       p = self._memoryOf(p, None, True)
-      self._noteCreation(QFontEngine.Holder, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine6HolderC1EPvPFvS1_E', p[0], d,
-      ))
+      self._noteCreation(QFontEngine.Holder, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine6HolderC1EPvPFvS1_E', p[0], d))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1565,9 +1560,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qfontengine-kernpair.html#KernPair
       """
       #  QFontEngine::KernPair::KernPair()
-      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine8KernPairC1Ev',
-      ))
+      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine8KernPairC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFontEngine.KernPair) -> None:
@@ -1586,9 +1580,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QFontEngine::KernPair::KernPair(const QFontEngine::KernPair &other)
-      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine8KernPairC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine8KernPairC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2049,9 +2043,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qfontengine-properties.html#Properties
       """
       #  QFontEngine::Properties::Properties()
-      self._noteCreation(QFontEngine.Properties, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine10PropertiesC1Ev',
-      ))
+      self._noteCreation(QFontEngine.Properties, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine10PropertiesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFontEngine.Properties) -> None:
@@ -2072,9 +2065,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QFontEngine::Properties::Properties(const QFontEngine::Properties
       #      &other)
-      self._noteCreation(QFontEngine.Properties, lambda: Rituals.call(
-          'ritual_ZN11QFontEngine10PropertiesC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontEngine.Properties, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QFontEngine10PropertiesC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2115,7 +2108,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QFontEngine::isIgnorableChar(char32_t ucs4)
-    return Rituals.call('ritual_ZN11QFontEngine15isIgnorableCharEDi', ucs4)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine15isIgnorableCharEDi', ucs4)
 
   @staticmethod
   def maxCachedGlyphSize() -> int:
@@ -2126,7 +2120,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfontengine.html#maxCachedGlyphSize
     """
     #  int QFontEngine::maxCachedGlyphSize()
-    return Rituals.call('ritual_ZN11QFontEngine18maxCachedGlyphSizeEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine18maxCachedGlyphSizeEv')
 
   @staticmethod
   @overload(float, float, float)
@@ -2156,10 +2151,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFontEngine::glyphBoundingBoxExceedsLimit(qreal glyphWidth, qreal
     #      glyphHeight, qreal effectivePixelSizeSquared)
-    return Rituals.call(
-        'ritual_ZN11QFontEngine28glyphBoundingBoxExceedsLimitEddd',
-        glyphWidth, glyphHeight, effectivePixelSizeSquared,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine28glyphBoundingBoxExceedsLimitEddd',
+        glyphWidth, glyphHeight, effectivePixelSizeSquared)
 
   @staticmethod
   @overload(QChar.Script)
@@ -2178,10 +2172,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QFontEngine::scriptRequiresOpenType(QChar::Script script)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QFontEngine22scriptRequiresOpenTypeEN5QChar6ScriptE',
-        script.value,
-    )
+        script.value)
 
   @staticmethod
   @overload(object, int)
@@ -2221,11 +2215,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     table = CuteMixin._memoryOf(table, ctypes.c_ubyte, False)
     isSymbolFont = ctypes.c_bool()
     cmapSize = ctypes.c_int()
-    given = Rituals.call(
-        'ritual_ZN11QFontEngine7getCMapEPKhjPbPi',
-        table[0], tableSize, ctypes.addressof(isSymbolFont),
-        ctypes.addressof(cmapSize),
-    )
+    given = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine7getCMapEPKhjPbPi', table[0],
+        tableSize, ctypes.addressof(isSymbolFont),
+        ctypes.addressof(cmapSize))
     return given, isSymbolFont.value, cmapSize.value
 
   @staticmethod
@@ -2261,10 +2254,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int
     #      cmapSize, uint unicode)
     cmap = CuteMixin._memoryOf(cmap, ctypes.c_ubyte, False)
-    return Rituals.call(
-        'ritual_ZN11QFontEngine21getTrueTypeGlyphIndexEPKhij',
-        cmap[0], cmapSize, unicode,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine21getTrueTypeGlyphIndexEPKhij',
+        cmap[0], cmapSize, unicode)
 
   @staticmethod
   @overload(QByteArray)
@@ -2294,11 +2286,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QFontEngine::convertToPostscriptFontFamilyName(const
     #      QByteArray &fontFamily)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QFontEngine33convertToPostscriptFontFamilyNameERK10QByt'
-        'eArray',
-        CuteMixin._valueOf(fontFamily),
-    )
+        'eArray', CuteMixin._valueOf(fontFamily))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -2311,7 +2302,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfontengine.html#disableEmojiSegmenter
     """
     #  bool QFontEngine::disableEmojiSegmenter()
-    return Rituals.call('ritual_ZN11QFontEngine21disableEmojiSegmenterEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngine21disableEmojiSegmenterEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

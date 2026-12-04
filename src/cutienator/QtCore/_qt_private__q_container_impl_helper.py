@@ -106,11 +106,10 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
     #      originalLength, qsizetype *_position, qsizetype *_length)
     _position = ctypes.c_longlong()
     _length = ctypes.c_longlong()
-    given = QContainerImplHelper.CutResult(Rituals.call(
-        'ritual_ZN9QtPrivate20QContainerImplHelper3midExPxS1_',
+    given = QContainerImplHelper.CutResult(Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate20QContainerImplHelper3midExPxS1_',
         originalLength, ctypes.addressof(_position),
-        ctypes.addressof(_length),
-    ))
+        ctypes.addressof(_length)))
     return given, _position.value, _length.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +176,8 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qcontainerimplhelper.html
     """
     #  QtPrivate::QContainerImplHelper::QContainerImplHelper()
-    self._noteCreation(QContainerImplHelper, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate20QContainerImplHelperC1Ev',
-    ))
+    self._noteCreation(QContainerImplHelper, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate20QContainerImplHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QContainerImplHelper) -> None:
@@ -201,10 +199,9 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QContainerImplHelper::QContainerImplHelper(const
     #      QtPrivate::QContainerImplHelper &other)
-    self._noteCreation(QContainerImplHelper, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate20QContainerImplHelperC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QContainerImplHelper, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate20QContainerImplHelperC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

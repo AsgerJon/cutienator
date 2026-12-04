@@ -594,9 +594,8 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
     https://doc.qt.io/qt-6/qquickanimatorjob.html#QQuickAnimatorJob
     """
     #  QQuickAnimatorJob::QQuickAnimatorJob()
-    self._noteCreation(QQuickAnimatorJob, lambda: Rituals.call(
-        'ritual_ZN17QQuickAnimatorJobC1Ev',
-    ))
+    self._noteCreation(QQuickAnimatorJob, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickAnimatorJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -163,9 +163,9 @@ class BlendEquationArguments(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-blendequationarguments.html
     """
     #  Qt3DRender::Render::BlendEquationArguments::BlendEquationArguments()
-    self._noteCreation(BlendEquationArguments, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1Ev',
-    ))
+    self._noteCreation(BlendEquationArguments, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BlendEquationArguments) -> None:
@@ -188,10 +188,10 @@ class BlendEquationArguments(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::BlendEquationArguments::
     #      BlendEquationArguments(const
     #      Qt3DRender::Render::BlendEquationArguments &other)
-    self._noteCreation(BlendEquationArguments, lambda: Rituals.call(
+    self._noteCreation(BlendEquationArguments, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

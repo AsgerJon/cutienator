@@ -96,10 +96,10 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  const QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const
     #      QGeoCodeReply &reply)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN20QGeoCodeReplyPrivate3getERK13QGeoCodeReply',
-        CuteMixin._addressOf(reply),
-    )
+        CuteMixin._addressOf(reply))
     return QGeoCodeReplyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,9 +334,8 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeocodereplyprivate.html#QGeoCodeReplyPrivate
     """
     #  QGeoCodeReplyPrivate::QGeoCodeReplyPrivate()
-    self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN20QGeoCodeReplyPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QGeoCodeReplyPrivateC1Ev'))
 
   @overload(QGeoCodeReply.Error, str)
   def __init__(self, error: QGeoCodeReply.Error, errorString: str) -> None:
@@ -359,11 +358,10 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCodeReplyPrivate::QGeoCodeReplyPrivate(QGeoCodeReply::Error error,
     #      const QString &errorString)
-    self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN20QGeoCodeReplyPrivateC1EN13QGeoCodeReply5ErrorERK7QStrin'
-        'g',
-        error.value, errorString,
-    ))
+        'g', error.value, errorString))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

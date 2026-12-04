@@ -580,10 +580,9 @@ class QPen(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QPen &lhs, const QColor &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK4QPenRK6QColor',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK4QPenRK6QColor', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -625,10 +624,9 @@ class QPen(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QPen &lhs, const QColor &rhs)
-    return Rituals.call(
-        'ritual_ZneRK4QPenRK6QColor',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK4QPenRK6QColor', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -661,10 +659,9 @@ class QPen(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QPen &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK4QPen',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK4QPen', CuteMixin._addressOf(a0),
+        CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -690,7 +687,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#QPen
     """
     #  QPen::QPen()
-    self._noteCreation(QPen, lambda: Rituals.call('ritual_ZN4QPenC1Ev'))
+    self._noteCreation(QPen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPenC1Ev'))
 
   @overload(Qt.PenStyle)
   def __init__(self, a0: Qt.PenStyle) -> None:
@@ -707,9 +705,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QPen::QPen(Qt::PenStyle a0)
-    self._noteCreation(QPen, lambda: Rituals.call(
-        'ritual_ZN4QPenC1EN2Qt8PenStyleE', a0.value,
-    ))
+    self._noteCreation(QPen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPenC1EN2Qt8PenStyleE', a0.value))
 
   @overload(QColor)
   def __init__(self, color: QColor) -> None:
@@ -727,9 +724,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPen::QPen(const QColor &color)
-    self._noteCreation(QPen, lambda: Rituals.call(
-        'ritual_ZN4QPenC1ERK6QColor', self._valueOf(color),
-    ))
+    self._noteCreation(QPen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPenC1ERK6QColor', self._valueOf(color)))
 
   @overload(QBrush, float)
   @overload(QBrush, float, Qt.PenStyle)
@@ -774,11 +770,11 @@ class QPen(CuteMixin, metaclass=MetaCute):
     """
     #  QPen::QPen(const QBrush &brush, qreal width, Qt::PenStyle s,
     #      Qt::PenCapStyle c, Qt::PenJoinStyle j)
-    self._noteCreation(QPen, lambda: Rituals.call(
+    self._noteCreation(QPen, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QPenC1ERK6QBrushdN2Qt8PenStyleENS3_11PenCapStyleENS3_12P'
-        'enJoinStyleE',
-        self._valueOf(brush), width, s.value, c.value, j.value,
-    ))
+        'enJoinStyleE', self._valueOf(brush), width, s.value, c.value,
+        j.value))
 
   @overload(THIS)
   def __init__(self, pen: QPen) -> None:
@@ -795,9 +791,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
     #  QPen::QPen(const QPen &pen)
-    self._noteCreation(QPen, lambda: Rituals.call(
-        'ritual_ZN4QPenC1ERKS_', self._valueOf(pen),
-    ))
+    self._noteCreation(QPen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPenC1ERKS_', self._valueOf(pen)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

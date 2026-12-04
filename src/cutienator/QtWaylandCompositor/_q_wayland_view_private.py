@@ -116,10 +116,10 @@ class QWaylandViewPrivate(QObjectPrivate):
       no object.
     """
     #  QWaylandViewPrivate *QWaylandViewPrivate::get(QWaylandView *view)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandViewPrivate3getEP12QWaylandView',
-        CuteMixin._addressOf(view),
-    )
+        CuteMixin._addressOf(view))
     return QWaylandViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,9 +575,8 @@ class QWaylandViewPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qwaylandviewprivate.html#QWaylandViewPrivate
     """
     #  QWaylandViewPrivate::QWaylandViewPrivate()
-    self._noteCreation(QWaylandViewPrivate, lambda: Rituals.call(
-        'ritual_ZN19QWaylandViewPrivateC1Ev',
-    ))
+    self._noteCreation(QWaylandViewPrivate, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

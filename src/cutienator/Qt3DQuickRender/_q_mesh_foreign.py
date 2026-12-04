@@ -127,9 +127,8 @@ class QMeshForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmeshforeign.html#QMeshForeign
     """
     #  QMeshForeign::QMeshForeign()
-    self._noteCreation(QMeshForeign, lambda: Rituals.call(
-        'ritual_ZN12QMeshForeignC1Ev',
-    ))
+    self._noteCreation(QMeshForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN12QMeshForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMeshForeign) -> None:
@@ -147,9 +146,9 @@ class QMeshForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMeshForeign::QMeshForeign(const QMeshForeign &other)
-    self._noteCreation(QMeshForeign, lambda: Rituals.call(
-        'ritual_ZN12QMeshForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMeshForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN12QMeshForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

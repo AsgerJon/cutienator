@@ -264,11 +264,10 @@ class VariableStatement(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::VariableStatement::VariableStatement(
     #      VariableDeclarationList *vlist)
-    self._noteCreation(VariableStatement, lambda: Rituals.call(
+    self._noteCreation(VariableStatement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST17VariableStatementC1EPNS0_23VariableDeclarati'
-        'onListE',
-        self._addressOf(pool), self._addressOf(vlist),
-    ))
+        'onListE', self._addressOf(pool), self._addressOf(vlist)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

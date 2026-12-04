@@ -151,9 +151,8 @@ class QWindowSystemEventHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwindowsystemeventhandler.html
     """
     #  QWindowSystemEventHandler::QWindowSystemEventHandler()
-    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.call(
-        'ritual_ZN25QWindowSystemEventHandlerC1Ev',
-    ))
+    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QWindowSystemEventHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWindowSystemEventHandler) -> None:
@@ -174,9 +173,9 @@ class QWindowSystemEventHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QWindowSystemEventHandler::QWindowSystemEventHandler(const
     #      QWindowSystemEventHandler &other)
-    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.call(
-        'ritual_ZN25QWindowSystemEventHandlerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QWindowSystemEventHandlerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

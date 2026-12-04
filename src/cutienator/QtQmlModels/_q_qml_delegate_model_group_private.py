@@ -125,11 +125,10 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
     """
     #  QQmlDelegateModelGroupPrivate
     #      *QQmlDelegateModelGroupPrivate::get(QQmlDelegateModelGroup *group)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN29QQmlDelegateModelGroupPrivate3getEP22QQmlDelegateModelG'
-        'roup',
-        CuteMixin._addressOf(group),
-    )
+        'roup', CuteMixin._addressOf(group))
     return QQmlDelegateModelGroupPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,9 +275,9 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqmldelegatemodelgroupprivate.html
     """
     #  QQmlDelegateModelGroupPrivate::QQmlDelegateModelGroupPrivate()
-    self._noteCreation(QQmlDelegateModelGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN29QQmlDelegateModelGroupPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQmlDelegateModelGroupPrivate, lambda: Rituals.callFrom(
+            'QtQmlModels', 'ritual_ZN29QQmlDelegateModelGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

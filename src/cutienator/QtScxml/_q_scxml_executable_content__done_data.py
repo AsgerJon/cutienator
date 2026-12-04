@@ -90,9 +90,8 @@ class DoneData(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::DoneData::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent8DoneData4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent8DoneData4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,9 +246,8 @@ class DoneData(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-donedata.html#DoneData
     """
     #  QScxmlExecutableContent::DoneData::DoneData()
-    self._noteCreation(DoneData, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent8DoneDataC1Ev',
-    ))
+    self._noteCreation(DoneData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent8DoneDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DoneData) -> None:
@@ -271,10 +269,9 @@ class DoneData(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::DoneData::DoneData(const
     #      QScxmlExecutableContent::DoneData &other)
-    self._noteCreation(DoneData, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent8DoneDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(DoneData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent8DoneDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

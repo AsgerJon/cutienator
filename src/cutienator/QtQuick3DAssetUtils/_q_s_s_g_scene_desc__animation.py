@@ -316,9 +316,9 @@ class Animation(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgscenedesc-animation-channel.html#Channel
       """
       #  QSSGSceneDesc::Animation::Channel::Channel()
-      self._noteCreation(Animation.Channel, lambda: Rituals.call(
-          'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1Ev',
-      ))
+      self._noteCreation(Animation.Channel, lambda: Rituals.callFrom(
+          'QtQuick3DAssetUtils',
+          'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Animation.Channel) -> None:
@@ -340,10 +340,10 @@ class Animation(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGSceneDesc::Animation::Channel::Channel(const
       #      QSSGSceneDesc::Animation::Channel &other)
-      self._noteCreation(Animation.Channel, lambda: Rituals.call(
+      self._noteCreation(Animation.Channel, lambda: Rituals.callFrom(
+          'QtQuick3DAssetUtils',
           'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,9 +690,9 @@ class Animation(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgscenedesc-animation-keyposition.html
       """
       #  QSSGSceneDesc::Animation::KeyPosition::KeyPosition()
-      self._noteCreation(Animation.KeyPosition, lambda: Rituals.call(
-          'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev',
-      ))
+      self._noteCreation(Animation.KeyPosition, lambda: Rituals.callFrom(
+          'QtQuick3DAssetUtils',
+          'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Animation.KeyPosition) -> None:
@@ -714,10 +714,10 @@ class Animation(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGSceneDesc::Animation::KeyPosition::KeyPosition(const
       #      QSSGSceneDesc::Animation::KeyPosition &other)
-      self._noteCreation(Animation.KeyPosition, lambda: Rituals.call(
+      self._noteCreation(Animation.KeyPosition, lambda: Rituals.callFrom(
+          'QtQuick3DAssetUtils',
           'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,9 +884,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgscenedesc-animation.html#Animation
     """
     #  QSSGSceneDesc::Animation::Animation()
-    self._noteCreation(Animation, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc9AnimationC1Ev',
-    ))
+    self._noteCreation(Animation, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc9AnimationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Animation) -> None:
@@ -906,9 +905,9 @@ class Animation(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Animation::Animation(const QSSGSceneDesc::Animation
     #      &other)
-    self._noteCreation(Animation, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc9AnimationC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Animation, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc9AnimationC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

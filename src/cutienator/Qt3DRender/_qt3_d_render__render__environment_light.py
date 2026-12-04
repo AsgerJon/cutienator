@@ -175,9 +175,8 @@ class EnvironmentLight(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-environmentlight.html
     """
     #  Qt3DRender::Render::EnvironmentLight::EnvironmentLight()
-    self._noteCreation(EnvironmentLight, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render16EnvironmentLightC1Ev',
-    ))
+    self._noteCreation(EnvironmentLight, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16EnvironmentLightC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

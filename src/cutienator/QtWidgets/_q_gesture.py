@@ -135,10 +135,9 @@ class QGesture(QObject):
       The text Qt gave back.
     """
     #  QString QGesture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QGesture2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,9 +339,9 @@ class QGesture(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGesture::QGesture(QObject *parent)
-    self._noteCreation(QGesture, lambda: Rituals.call(
-        'ritual_ZN8QGestureC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGesture, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QGestureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGesturePrivate, QObject)
   @overload(QGesturePrivate, NoneType)
@@ -365,10 +364,9 @@ class QGesture(QObject):
       object.
     """
     #  QGesture::QGesture(QGesturePrivate &dd, QObject *parent)
-    self._noteCreation(QGesture, lambda: Rituals.call(
-        'ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGesture, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,11 +138,11 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     #  PixmapSource
     #      qdesigner_internal::PropertySheetPixmapValue::getPixmapSource(
     #      QDesignerFormEditorInterface *core, const QString &path)
-    return PropertySheetPixmapValue.PixmapSource(Rituals.call(
+    return PropertySheetPixmapValue.PixmapSource(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24PropertySheetPixmapValue15getPixmap'
         'SourceEP28QDesignerFormEditorInterfaceRK7QString',
-        CuteMixin._addressOf(core), path,
-    ))
+        CuteMixin._addressOf(core), path))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,11 +337,10 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const PropertySheetPixmapValue &lhs, const
     #      PropertySheetPixmapValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_24PropertySheetPixmapValueES2'
-        '_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        '_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -370,11 +369,10 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const PropertySheetPixmapValue &lhs, const
     #      PropertySheetPixmapValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_24PropertySheetPixmapValueES2'
-        '_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        '_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -407,11 +405,10 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PropertySheetPixmapValue::
     #      PropertySheetPixmapValue(const QString &path)
-    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1ERK7QStri'
-        'ng',
-        path,
-    ))
+        'ng', path))
 
   @overload()
   def __init__(self) -> None:
@@ -425,9 +422,9 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PropertySheetPixmapValue::
     #      PropertySheetPixmapValue()
-    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1Ev',
-    ))
+    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetPixmapValue) -> None:
@@ -450,10 +447,10 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetPixmapValue::
     #      PropertySheetPixmapValue(const
     #      qdesigner_internal::PropertySheetPixmapValue &other)
-    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,10 +108,9 @@ class QMediaPlayerPrivate(QObjectPrivate):
       no object.
     """
     #  QMediaPlayerPrivate *QMediaPlayerPrivate::get(QMediaPlayer *session)
-    address = Rituals.call(
-        'ritual_ZN19QMediaPlayerPrivate3getEP12QMediaPlayer',
-        CuteMixin._addressOf(session),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QMediaPlayerPrivate3getEP12QMediaPlayer',
+        CuteMixin._addressOf(session))
     return QMediaPlayerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,9 +493,8 @@ class QMediaPlayerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qmediaplayerprivate.html#QMediaPlayerPrivate
     """
     #  QMediaPlayerPrivate::QMediaPlayerPrivate()
-    self._noteCreation(QMediaPlayerPrivate, lambda: Rituals.call(
-        'ritual_ZN19QMediaPlayerPrivateC1Ev',
-    ))
+    self._noteCreation(QMediaPlayerPrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QMediaPlayerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

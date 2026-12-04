@@ -134,9 +134,8 @@ class QGeoSatelliteInfoDerived(QGeoSatelliteInfo):
     https://doc.qt.io/qt-6/qgeosatelliteinfoderived.html
     """
     #  QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived()
-    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.call(
-        'ritual_ZN24QGeoSatelliteInfoDerivedC1Ev',
-    ))
+    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN24QGeoSatelliteInfoDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoSatelliteInfoDerived) -> None:
@@ -157,9 +156,9 @@ class QGeoSatelliteInfoDerived(QGeoSatelliteInfo):
     """
     #  QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived(const
     #      QGeoSatelliteInfoDerived &other)
-    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.call(
-        'ritual_ZN24QGeoSatelliteInfoDerivedC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN24QGeoSatelliteInfoDerivedC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

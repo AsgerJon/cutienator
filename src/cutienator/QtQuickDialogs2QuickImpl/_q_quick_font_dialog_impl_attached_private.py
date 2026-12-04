@@ -128,9 +128,9 @@ class QQuickFontDialogImplAttachedPrivate(QObjectPrivate):
     #  QQuickFontDialogImplAttachedPrivate::
     #      QQuickFontDialogImplAttachedPrivate()
     self._noteCreation(
-        QQuickFontDialogImplAttachedPrivate, lambda: Rituals.call(
-            'ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev',
-        ))
+        QQuickFontDialogImplAttachedPrivate, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
+            'ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

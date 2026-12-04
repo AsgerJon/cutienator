@@ -143,10 +143,10 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QString QtVirtualKeyboard::InputMethod::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard11InputMethod2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,10 +321,10 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtVirtualKeyboard::InputMethod::InputMethod(QObject *parent)
-    self._noteCreation(InputMethod, lambda: Rituals.call(
+    self._noteCreation(InputMethod, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard11InputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

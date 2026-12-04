@@ -141,10 +141,9 @@ class QmlSensorReading(QObject):
       The text Qt gave back.
     """
     #  QString QmlSensorReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QmlSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN16QmlSensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_timestamp_offset() -> int:
@@ -155,9 +154,9 @@ class QmlSensorReading(QObject):
     https://doc.qt.io/qt-6/qmlsensorreading.html
     """
     #  size_t QmlSensorReading::_qt_property_m_timestamp_offset()
-    return Rituals.call(
-        'ritual_ZN16QmlSensorReading31_qt_property_m_timestamp_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN16QmlSensorReading31_qt_property_m_timestamp_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,9 +276,8 @@ class QmlSensorReading(QObject):
     https://doc.qt.io/qt-6/qmlsensorreading.html#QmlSensorReading
     """
     #  QmlSensorReading::QmlSensorReading()
-    self._noteCreation(QmlSensorReading, lambda: Rituals.call(
-        'ritual_ZN16QmlSensorReadingC1Ev',
-    ))
+    self._noteCreation(QmlSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN16QmlSensorReadingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

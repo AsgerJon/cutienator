@@ -227,11 +227,11 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
     #      QQmlTranslationPropertyTranslationDataFunctor(const
     #      QQmlTranslationPropertyTranslationDataFunctor &other)
     self._noteCreation(
-        QQmlTranslationPropertyTranslationDataFunctor, lambda: Rituals.call(
+        QQmlTranslationPropertyTranslationDataFunctor,
+        lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorC1ERKS'
-            '_',
-            self._valueOf(other),
-        ))
+            '_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

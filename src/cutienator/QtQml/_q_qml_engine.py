@@ -149,10 +149,9 @@ class QQmlEngine(QJSEngine):
       The text Qt gave back.
     """
     #  QString QQmlEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQmlEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEngine2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -179,10 +178,9 @@ class QQmlEngine(QJSEngine):
       no object.
     """
     #  QQmlContext *QQmlEngine::contextForObject(const QObject *a0)
-    address = Rituals.call(
-        'ritual_ZN10QQmlEngine16contextForObjectEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEngine16contextForObjectEPK7QObject',
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
@@ -214,11 +212,11 @@ class QQmlEngine(QJSEngine):
       object.
     """
     #  void QQmlEngine::setContextForObject(QObject *a0, QQmlContext *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QQmlEngine19setContextForObjectEP7QObjectP11QQmlContext',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context),
-    )
+        CuteMixin._addressOf(context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,9 +809,9 @@ class QQmlEngine(QJSEngine):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlEngine::QQmlEngine(QObject *p)
-    self._noteCreation(QQmlEngine, lambda: Rituals.call(
-        'ritual_ZN10QQmlEngineC1EP7QObject', self._addressOf(p, 'QObject'),
-    ))
+    self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEngineC1EP7QObject',
+        self._addressOf(p, 'QObject')))
 
   @overload(QQmlEnginePrivate, QObject)
   @overload(QQmlEnginePrivate, NoneType)
@@ -836,10 +834,9 @@ class QQmlEngine(QJSEngine):
       object.
     """
     #  QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)
-    self._noteCreation(QQmlEngine, lambda: Rituals.call(
-        'ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(p, 'QObject'),
-    ))
+    self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(p, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

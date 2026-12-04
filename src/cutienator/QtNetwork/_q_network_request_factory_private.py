@@ -459,9 +459,9 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     https://doc.qt.io/qt-6/qnetworkrequestfactoryprivate.html
     """
     #  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate()
-    self._noteCreation(QNetworkRequestFactoryPrivate, lambda: Rituals.call(
-        'ritual_ZN29QNetworkRequestFactoryPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN29QNetworkRequestFactoryPrivateC1Ev'))
 
   @overload(QUrl)
   def __init__(self, baseUrl: QUrl) -> None:
@@ -481,10 +481,11 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     """
     #  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate(const
     #      QUrl &baseUrl)
-    self._noteCreation(QNetworkRequestFactoryPrivate, lambda: Rituals.call(
-        'ritual_ZN29QNetworkRequestFactoryPrivateC1ERK4QUrl',
-        self._valueOf(baseUrl),
-    ))
+    self._noteCreation(
+        QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
+            'QtNetwork',
+            'ritual_ZN29QNetworkRequestFactoryPrivateC1ERK4QUrl',
+            self._valueOf(baseUrl)))
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequestFactoryPrivate) -> None:
@@ -505,10 +506,10 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     """
     #  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate(const
     #      QNetworkRequestFactoryPrivate &other)
-    self._noteCreation(QNetworkRequestFactoryPrivate, lambda: Rituals.call(
-        'ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

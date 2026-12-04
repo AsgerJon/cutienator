@@ -426,9 +426,8 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qedidparser.html#QEdidParser
     """
     #  QEdidParser::QEdidParser()
-    self._noteCreation(QEdidParser, lambda: Rituals.call(
-        'ritual_ZN11QEdidParserC1Ev',
-    ))
+    self._noteCreation(QEdidParser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEdidParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEdidParser) -> None:
@@ -446,9 +445,8 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QEdidParser::QEdidParser(const QEdidParser &other)
-    self._noteCreation(QEdidParser, lambda: Rituals.call(
-        'ritual_ZN11QEdidParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEdidParser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QEdidParserC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

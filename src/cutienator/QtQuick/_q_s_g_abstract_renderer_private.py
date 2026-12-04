@@ -119,10 +119,10 @@ class QSGAbstractRendererPrivate(QObjectPrivate):
     """
     #  const QSGAbstractRendererPrivate
     #      *QSGAbstractRendererPrivate::get(const QSGAbstractRenderer *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QSGAbstractRendererPrivate3getEPK19QSGAbstractRenderer',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QSGAbstractRendererPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,9 +341,8 @@ class QSGAbstractRendererPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qsgabstractrendererprivate.html
     """
     #  QSGAbstractRendererPrivate::QSGAbstractRendererPrivate()
-    self._noteCreation(QSGAbstractRendererPrivate, lambda: Rituals.call(
-        'ritual_ZN26QSGAbstractRendererPrivateC1Ev',
-    ))
+    self._noteCreation(QSGAbstractRendererPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QSGAbstractRendererPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

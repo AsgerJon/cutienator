@@ -167,11 +167,11 @@ class QQmlHandlingSignalProfiler(QQmlProfilerHelper):
     """
     #  QQmlHandlingSignalProfiler::QQmlHandlingSignalProfiler(QQmlProfiler
     #      *profiler, QQmlBoundSignalExpression *expression)
-    self._noteCreation(QQmlHandlingSignalProfiler, lambda: Rituals.call(
+    self._noteCreation(QQmlHandlingSignalProfiler, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN26QQmlHandlingSignalProfilerC1EP12QQmlProfilerP25QQmlBoun'
-        'dSignalExpression',
-        self._addressOf(profiler), self._addressOf(expression),
-    ))
+        'dSignalExpression', self._addressOf(profiler),
+        self._addressOf(expression)))
 
   @overload(THIS)
   def __init__(self, other: QQmlHandlingSignalProfiler) -> None:
@@ -192,9 +192,9 @@ class QQmlHandlingSignalProfiler(QQmlProfilerHelper):
     """
     #  QQmlHandlingSignalProfiler::QQmlHandlingSignalProfiler(const
     #      QQmlHandlingSignalProfiler &other)
-    self._noteCreation(QQmlHandlingSignalProfiler, lambda: Rituals.call(
-        'ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlHandlingSignalProfiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

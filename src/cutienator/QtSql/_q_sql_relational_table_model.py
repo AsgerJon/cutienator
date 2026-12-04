@@ -146,10 +146,9 @@ class QSqlRelationalTableModel(QSqlTableModel):
     """
     #  QString QSqlRelationalTableModel::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QSqlRelationalTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN24QSqlRelationalTableModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,10 +516,10 @@ class QSqlRelationalTableModel(QSqlTableModel):
     if db is None:
       from . import QSqlDatabase
       db = QSqlDatabase()
-    self._noteCreation(QSqlRelationalTableModel, lambda: Rituals.call(
+    self._noteCreation(QSqlRelationalTableModel, lambda: Rituals.callFrom(
+        'QtSql',
         'ritual_ZN24QSqlRelationalTableModelC1EP7QObjectRK12QSqlDatabase',
-        self._addressOf(parent, 'QObject'), self._valueOf(db),
-    ))
+        self._addressOf(parent, 'QObject'), self._valueOf(db)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

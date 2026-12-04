@@ -149,9 +149,8 @@ class QQmlRefCount(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlrefcount.html#QQmlRefCount
     """
     #  QQmlRefCount::QQmlRefCount()
-    self._noteCreation(QQmlRefCount, lambda: Rituals.call(
-        'ritual_ZN12QQmlRefCountC1Ev',
-    ))
+    self._noteCreation(QQmlRefCount, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlRefCountC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

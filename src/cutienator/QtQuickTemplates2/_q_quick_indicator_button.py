@@ -147,10 +147,9 @@ class QQuickIndicatorButton(QObject):
       The text Qt gave back.
     """
     #  QString QQuickIndicatorButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickIndicatorButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickIndicatorButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,10 +370,9 @@ class QQuickIndicatorButton(QObject):
       object.
     """
     #  QQuickIndicatorButton::QQuickIndicatorButton(QObject *parent)
-    self._noteCreation(QQuickIndicatorButton, lambda: Rituals.call(
-        'ritual_ZN21QQuickIndicatorButtonC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickIndicatorButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickIndicatorButtonC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

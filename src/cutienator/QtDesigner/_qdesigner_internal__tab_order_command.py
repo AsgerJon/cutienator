@@ -296,11 +296,10 @@ class TabOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::TabOrderCommand::TabOrderCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(TabOrderCommand, lambda: Rituals.call(
+    self._noteCreation(TabOrderCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal15TabOrderCommandC1EP28QDesignerFormW'
-        'indowInterface',
-        self._addressOf(formWindow),
-    ))
+        'indowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

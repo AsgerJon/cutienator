@@ -287,9 +287,9 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       """
       #  QQuick3DPropertyChangedTracker::Tracked::Tracked()
       self._noteCreation(
-          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.call(
-              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev',
-          ))
+          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.callFrom(
+              'QtQuick3D',
+              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -315,10 +315,10 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       #  QQuick3DPropertyChangedTracker::Tracked::Tracked(const
       #      QQuick3DPropertyChangedTracker::Tracked &other)
       self._noteCreation(
-          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.call(
+          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.callFrom(
+              'QtQuick3D',
               'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

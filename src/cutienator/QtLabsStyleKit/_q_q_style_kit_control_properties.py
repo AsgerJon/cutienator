@@ -167,10 +167,10 @@ class QQStyleKitControlProperties(QQStyleKitPropertyGroup):
     """
     #  QString QQStyleKitControlProperties::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN27QQStyleKitControlProperties2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,11 +832,10 @@ class QQStyleKitControlProperties(QQStyleKitPropertyGroup):
     """
     #  QQStyleKitControlProperties::QQStyleKitControlProperties(QQSK::
     #      PropertyGroup group, QObject *parent)
-    self._noteCreation(QQStyleKitControlProperties, lambda: Rituals.call(
+    self._noteCreation(QQStyleKitControlProperties, lambda: Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN27QQStyleKitControlPropertiesC1EN4QQSK13PropertyGroupEP7Q'
-        'Object',
-        group.value, self._addressOf(parent, 'QObject'),
-    ))
+        'Object', group.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

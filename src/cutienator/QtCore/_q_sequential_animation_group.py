@@ -135,10 +135,9 @@ class QSequentialAnimationGroup(QAnimationGroup):
     """
     #  QString QSequentialAnimationGroup::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QSequentialAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QSequentialAnimationGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,10 +266,9 @@ class QSequentialAnimationGroup(QAnimationGroup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSequentialAnimationGroup::QSequentialAnimationGroup(QObject *parent)
-    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.call(
-        'ritual_ZN25QSequentialAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QSequentialAnimationGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSequentialAnimationGroupPrivate, QObject)
   @overload(QSequentialAnimationGroupPrivate, NoneType)
@@ -301,11 +299,11 @@ class QSequentialAnimationGroup(QAnimationGroup):
     """
     #  QSequentialAnimationGroup::QSequentialAnimationGroup(
     #      QSequentialAnimationGroupPrivate &dd, QObject *parent)
-    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.call(
+    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGrou'
-        'pPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'pPrivateP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

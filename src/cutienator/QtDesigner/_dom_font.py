@@ -872,9 +872,8 @@ class DomFont(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domfont.html#DomFont
     """
     #  DomFont::DomFont()
-    self._noteCreation(DomFont, lambda: Rituals.call(
-        'ritual_ZN7DomFontC1Ev',
-    ))
+    self._noteCreation(DomFont, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomFontC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

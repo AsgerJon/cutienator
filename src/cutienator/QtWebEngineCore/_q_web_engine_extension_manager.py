@@ -131,10 +131,10 @@ class QWebEngineExtensionManager(QObject):
     """
     #  QString QWebEngineExtensionManager::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineExtensionManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,11 +315,10 @@ class QWebEngineExtensionManager(QObject):
     """
     #  QWebEngineExtensionManager::QWebEngineExtensionManager(
     #      QtWebEngineCore::ExtensionManager *d)
-    self._noteCreation(QWebEngineExtensionManager, lambda: Rituals.call(
+    self._noteCreation(QWebEngineExtensionManager, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN26QWebEngineExtensionManagerC1EPN15QtWebEngineCore16Exten'
-        'sionManagerE',
-        d,
-    ))
+        'sionManagerE', d))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

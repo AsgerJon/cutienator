@@ -175,10 +175,10 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QtMetaContainerPrivate::AssociativeIterator::AssociativeIterator(const
     #      QtMetaContainerPrivate::AssociativeIterator &other)
-    self._noteCreation(AssociativeIterator, lambda: Rituals.call(
+    self._noteCreation(AssociativeIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

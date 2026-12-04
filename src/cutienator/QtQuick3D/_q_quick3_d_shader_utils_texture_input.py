@@ -136,10 +136,9 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
     """
     #  QString QQuick3DShaderUtilsTextureInput::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN31QQuick3DShaderUtilsTextureInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN31QQuick3DShaderUtilsTextureInput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,10 +368,11 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
     """
     #  QQuick3DShaderUtilsTextureInput::QQuick3DShaderUtilsTextureInput(
     #      QQuick3DObject *p)
-    self._noteCreation(QQuick3DShaderUtilsTextureInput, lambda: Rituals.call(
-        'ritual_ZN31QQuick3DShaderUtilsTextureInputC1EP14QQuick3DObject',
-        self._addressOf(p),
-    ))
+    self._noteCreation(
+        QQuick3DShaderUtilsTextureInput, lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN31QQuick3DShaderUtilsTextureInputC1EP14QQuick3DObject',
+            self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

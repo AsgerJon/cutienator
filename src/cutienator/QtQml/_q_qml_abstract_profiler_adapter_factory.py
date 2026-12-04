@@ -122,10 +122,9 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
     """
     #  QString QQmlAbstractProfilerAdapterFactory::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
-        'ritual_ZN34QQmlAbstractProfilerAdapterFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN34QQmlAbstractProfilerAdapterFactory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,9 +217,8 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
     #  QQmlAbstractProfilerAdapterFactory::
     #      QQmlAbstractProfilerAdapterFactory()
     self._noteCreation(
-        QQmlAbstractProfilerAdapterFactory, lambda: Rituals.call(
-            'ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev',
-        ))
+        QQmlAbstractProfilerAdapterFactory, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

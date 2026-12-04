@@ -272,10 +272,9 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpContentItem::QHelpContentItem(const QString &name, const QUrl
     #      &link, QHelpContentItem *parent)
-    self._noteCreation(QHelpContentItem, lambda: Rituals.call(
-        'ritual_ZN16QHelpContentItemC1ERK7QStringRK4QUrlPS_',
-        name, self._valueOf(link), self._addressOf(parent),
-    ))
+    self._noteCreation(QHelpContentItem, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN16QHelpContentItemC1ERK7QStringRK4QUrlPS_', name,
+        self._valueOf(link), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

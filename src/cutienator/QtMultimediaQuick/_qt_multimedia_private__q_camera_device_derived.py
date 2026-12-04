@@ -142,9 +142,9 @@ class QCameraDeviceDerived(QCameraDevice):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradevicederived.html
     """
     #  QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived()
-    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceDerivedC1Ev',
-    ))
+    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraDeviceDerived) -> None:
@@ -166,10 +166,10 @@ class QCameraDeviceDerived(QCameraDevice):
     """
     #  QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived(const
     #      QtMultimediaPrivate::QCameraDeviceDerived &other)
-    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.call(
+    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate20QCameraDeviceDerivedC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

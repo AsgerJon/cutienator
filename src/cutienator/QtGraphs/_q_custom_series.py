@@ -133,10 +133,9 @@ class QCustomSeries(QAbstractSeries):
       The text Qt gave back.
     """
     #  QString QCustomSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QCustomSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13QCustomSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,10 +337,9 @@ class QCustomSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCustomSeries::QCustomSeries(QObject *parent)
-    self._noteCreation(QCustomSeries, lambda: Rituals.call(
-        'ritual_ZN13QCustomSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCustomSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13QCustomSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

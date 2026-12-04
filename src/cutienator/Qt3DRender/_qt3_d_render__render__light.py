@@ -169,9 +169,8 @@ class Light(Qt3DRender.Render.BackendNode):
     Qt's own words: https://doc.qt.io/qt-6/qt3drender-render-light.html#Light
     """
     #  Qt3DRender::Render::Light::Light()
-    self._noteCreation(Light, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render5LightC1Ev',
-    ))
+    self._noteCreation(Light, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LightC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

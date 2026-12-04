@@ -425,11 +425,10 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
       #  QMdiSubWindowPrivate::OperationInfo::OperationInfo(uint changeFlags,
       #      Qt::CursorShape cursorShape, bool hover)
       self._noteCreation(
-          QMdiSubWindowPrivate.OperationInfo, lambda: Rituals.call(
+          QMdiSubWindowPrivate.OperationInfo, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN20QMdiSubWindowPrivate13OperationInfoC1EjN2Qt11Curs'
-              'orShapeEb',
-              changeFlags, cursorShape.value, hover,
-          ))
+              'orShapeEb', changeFlags, cursorShape.value, hover))
 
     @overload(THIS)
     def __init__(self, other: QMdiSubWindowPrivate.OperationInfo) -> None:
@@ -452,10 +451,10 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
       #  QMdiSubWindowPrivate::OperationInfo::OperationInfo(const
       #      QMdiSubWindowPrivate::OperationInfo &other)
       self._noteCreation(
-          QMdiSubWindowPrivate.OperationInfo, lambda: Rituals.call(
+          QMdiSubWindowPrivate.OperationInfo, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN20QMdiSubWindowPrivate13OperationInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

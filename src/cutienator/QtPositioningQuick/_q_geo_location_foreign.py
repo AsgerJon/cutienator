@@ -132,9 +132,8 @@ class QGeoLocationForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeolocationforeign.html#QGeoLocationForeign
     """
     #  QGeoLocationForeign::QGeoLocationForeign()
-    self._noteCreation(QGeoLocationForeign, lambda: Rituals.call(
-        'ritual_ZN19QGeoLocationForeignC1Ev',
-    ))
+    self._noteCreation(QGeoLocationForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN19QGeoLocationForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoLocationForeign) -> None:
@@ -155,9 +154,9 @@ class QGeoLocationForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoLocationForeign::QGeoLocationForeign(const QGeoLocationForeign
     #      &other)
-    self._noteCreation(QGeoLocationForeign, lambda: Rituals.call(
-        'ritual_ZN19QGeoLocationForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoLocationForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN19QGeoLocationForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,10 +144,9 @@ class QSGPlainTexture(QSGTexture):
       The text Qt gave back.
     """
     #  QString QSGPlainTexture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QSGPlainTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGPlainTexture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QImage)
@@ -173,10 +172,9 @@ class QSGPlainTexture(QSGTexture):
       no object.
     """
     #  QSGPlainTexture *QSGPlainTexture::fromImage(const QImage &image)
-    address = Rituals.call(
-        'ritual_ZN15QSGPlainTexture9fromImageERK6QImage',
-        CuteMixin._valueOf(image),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGPlainTexture9fromImageERK6QImage',
+        CuteMixin._valueOf(image))
     return QSGPlainTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,9 +774,8 @@ class QSGPlainTexture(QSGTexture):
     https://doc.qt.io/qt-6/qsgplaintexture.html#QSGPlainTexture
     """
     #  QSGPlainTexture::QSGPlainTexture()
-    self._noteCreation(QSGPlainTexture, lambda: Rituals.call(
-        'ritual_ZN15QSGPlainTextureC1Ev',
-    ))
+    self._noteCreation(QSGPlainTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGPlainTextureC1Ev'))
 
   @overload(QSGPlainTexturePrivate)
   def __init__(self, dd: QSGPlainTexturePrivate) -> None:
@@ -798,10 +795,9 @@ class QSGPlainTexture(QSGTexture):
       change: the change is seen in the object.
     """
     #  QSGPlainTexture::QSGPlainTexture(QSGPlainTexturePrivate &dd)
-    self._noteCreation(QSGPlainTexture, lambda: Rituals.call(
-        'ritual_ZN15QSGPlainTextureC1ER22QSGPlainTexturePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QSGPlainTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGPlainTextureC1ER22QSGPlainTexturePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

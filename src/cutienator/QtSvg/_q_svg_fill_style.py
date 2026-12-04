@@ -557,9 +557,8 @@ class QSvgFillStyle(QSvgStyleProperty):
     Qt's own words: https://doc.qt.io/qt-6/qsvgfillstyle.html#QSvgFillStyle
     """
     #  QSvgFillStyle::QSvgFillStyle()
-    self._noteCreation(QSvgFillStyle, lambda: Rituals.call(
-        'ritual_ZN13QSvgFillStyleC1Ev',
-    ))
+    self._noteCreation(QSvgFillStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgFillStyleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgFillStyle) -> None:
@@ -577,9 +576,8 @@ class QSvgFillStyle(QSvgStyleProperty):
       Python's own.
     """
     #  QSvgFillStyle::QSvgFillStyle(const QSvgFillStyle &other)
-    self._noteCreation(QSvgFillStyle, lambda: Rituals.call(
-        'ritual_ZN13QSvgFillStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgFillStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgFillStyleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -430,9 +430,8 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       https://doc.qt.io/qt-6/qphysicsworld-bodycontact.html#BodyContact
       """
       #  QPhysicsWorld::BodyContact::BodyContact()
-      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.call(
-          'ritual_ZN13QPhysicsWorld11BodyContactC1Ev',
-      ))
+      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.callFrom(
+          'QtQuick3DPhysics', 'ritual_ZN13QPhysicsWorld11BodyContactC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPhysicsWorld.BodyContact) -> None:
@@ -453,10 +452,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       """
       #  QPhysicsWorld::BodyContact::BodyContact(const
       #      QPhysicsWorld::BodyContact &other)
-      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.call(
+      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.callFrom(
+          'QtQuick3DPhysics',
           'ritual_ZN13QPhysicsWorld11BodyContactC1ERKS0_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1035,9 +1034,9 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       """
       #  QPhysicsWorld::DebugModelHolder::DebugModelHolder()
       self._noteCreation(
-          QPhysicsWorld.DebugModelHolder, lambda: Rituals.call(
-              'ritual_ZN13QPhysicsWorld16DebugModelHolderC1Ev',
-          ))
+          QPhysicsWorld.DebugModelHolder, lambda: Rituals.callFrom(
+              'QtQuick3DPhysics',
+              'ritual_ZN13QPhysicsWorld16DebugModelHolderC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPhysicsWorld.DebugModelHolder) -> None:
@@ -1060,10 +1059,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       #  QPhysicsWorld::DebugModelHolder::DebugModelHolder(const
       #      QPhysicsWorld::DebugModelHolder &other)
       self._noteCreation(
-          QPhysicsWorld.DebugModelHolder, lambda: Rituals.call(
+          QPhysicsWorld.DebugModelHolder, lambda: Rituals.callFrom(
+              'QtQuick3DPhysics',
               'ritual_ZN13QPhysicsWorld16DebugModelHolderC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1206,10 +1205,9 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QPhysicsWorld::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QPhysicsWorld2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsWorld2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQuick3DNode)
@@ -1235,10 +1233,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       no object.
     """
     #  QPhysicsWorld *QPhysicsWorld::getWorld(QQuick3DNode *node)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld8getWorldEP12QQuick3DNode',
-        CuteMixin._addressOf(node),
-    )
+        CuteMixin._addressOf(node))
     return QPhysicsWorld._cuteAt(address)
 
   @staticmethod
@@ -1265,10 +1263,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       no object.
     """
     #  QPhysicsWorld *QPhysicsWorld::getWorld(QPhysicsJoint *joint)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld8getWorldEP13QPhysicsJoint',
-        CuteMixin._addressOf(joint),
-    )
+        CuteMixin._addressOf(joint))
     return QPhysicsWorld._cuteAt(address)
 
   @staticmethod
@@ -1289,10 +1287,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       object.
     """
     #  void QPhysicsWorld::registerNode(QAbstractPhysicsNode *physicsNode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld12registerNodeEP20QAbstractPhysicsNode',
-        CuteMixin._addressOf(physicsNode),
-    )
+        CuteMixin._addressOf(physicsNode))
 
   @staticmethod
   @overload(QAbstractPhysicsNode)
@@ -1312,10 +1310,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       object.
     """
     #  void QPhysicsWorld::deregisterNode(QAbstractPhysicsNode *physicsNode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld14deregisterNodeEP20QAbstractPhysicsNode',
-        CuteMixin._addressOf(physicsNode),
-    )
+        CuteMixin._addressOf(physicsNode))
 
   @staticmethod
   @overload(QPhysicsJoint)
@@ -1334,10 +1332,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       object.
     """
     #  void QPhysicsWorld::registerJoint(QPhysicsJoint *joint)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld13registerJointEP13QPhysicsJoint',
-        CuteMixin._addressOf(joint),
-    )
+        CuteMixin._addressOf(joint))
 
   @staticmethod
   @overload(QPhysicsJoint)
@@ -1356,10 +1354,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       object.
     """
     #  void QPhysicsWorld::deregisterJoint(QPhysicsJoint *joint)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DPhysics',
         'ritual_ZN13QPhysicsWorld15deregisterJointEP13QPhysicsJoint',
-        CuteMixin._addressOf(joint),
-    )
+        CuteMixin._addressOf(joint))
 
   @staticmethod
   def getPhysics() -> Optional[int]:
@@ -1376,7 +1374,8 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       when Qt gave back no address.
     """
     #  physx::PxPhysics *QPhysicsWorld::getPhysics()
-    return Rituals.call('ritual_ZN13QPhysicsWorld10getPhysicsEv')
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsWorld10getPhysicsEv')
 
   @staticmethod
   def getCooking() -> Optional[int]:
@@ -1393,7 +1392,8 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       when Qt gave back no address.
     """
     #  physx::PxCooking *QPhysicsWorld::getCooking()
-    return Rituals.call('ritual_ZN13QPhysicsWorld10getCookingEv')
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsWorld10getCookingEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2602,10 +2602,9 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPhysicsWorld::QPhysicsWorld(QObject *parent)
-    self._noteCreation(QPhysicsWorld, lambda: Rituals.call(
-        'ritual_ZN13QPhysicsWorldC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPhysicsWorld, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsWorldC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

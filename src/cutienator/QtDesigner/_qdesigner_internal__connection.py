@@ -1198,10 +1198,10 @@ class Connection(qdesigner_internal.CETypes):
       object.
     """
     #  qdesigner_internal::Connection::Connection(ConnectionEdit *edit)
-    self._noteCreation(Connection, lambda: Rituals.call(
+    self._noteCreation(Connection, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10ConnectionC1EPNS_14ConnectionEditE',
-        self._addressOf(edit),
-    ))
+        self._addressOf(edit)))
 
   @overload(WAIT['qdesigner_internal.ConnectionEdit'], QObject, QObject)
   @overload(WAIT['qdesigner_internal.ConnectionEdit'], QObject, NoneType)
@@ -1242,12 +1242,12 @@ class Connection(qdesigner_internal.CETypes):
     """
     #  qdesigner_internal::Connection::Connection(ConnectionEdit *edit,
     #      QObject *source, QObject *target)
-    self._noteCreation(Connection, lambda: Rituals.call(
+    self._noteCreation(Connection, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10ConnectionC1EPNS_14ConnectionEditEP'
-        '7QObjectS4_',
-        self._addressOf(edit), self._addressOf(source, 'QObject'),
-        self._addressOf(target, 'QObject'),
-    ))
+        '7QObjectS4_', self._addressOf(edit),
+        self._addressOf(source, 'QObject'),
+        self._addressOf(target, 'QObject')))
 
   @overload(THIS)
   def __init__(self, other: Connection) -> None:
@@ -1269,10 +1269,9 @@ class Connection(qdesigner_internal.CETypes):
     """
     #  qdesigner_internal::Connection::Connection(const
     #      qdesigner_internal::Connection &other)
-    self._noteCreation(Connection, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal10ConnectionC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Connection, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10ConnectionC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

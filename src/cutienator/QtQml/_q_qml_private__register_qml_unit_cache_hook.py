@@ -183,9 +183,8 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-registerqmlunitcachehook.html
     """
     #  QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook()
-    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1Ev',
-    ))
+    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterQmlUnitCacheHook) -> None:
@@ -207,10 +206,9 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook(const
     #      QQmlPrivate::RegisterQmlUnitCacheHook &other)
-    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

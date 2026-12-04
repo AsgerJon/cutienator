@@ -736,9 +736,8 @@ class QSGSoftwareImageNode(QSGImageNode):
     https://doc.qt.io/qt-6/qsgsoftwareimagenode.html#QSGSoftwareImageNode
     """
     #  QSGSoftwareImageNode::QSGSoftwareImageNode()
-    self._noteCreation(QSGSoftwareImageNode, lambda: Rituals.call(
-        'ritual_ZN20QSGSoftwareImageNodeC1Ev',
-    ))
+    self._noteCreation(QSGSoftwareImageNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QSGSoftwareImageNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

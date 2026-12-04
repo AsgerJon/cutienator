@@ -128,10 +128,9 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     """
     #  QString Qt3DRender::QPickTriangleEvent::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender18QPickTriangleEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QPickTriangleEvent2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,9 +274,8 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     https://doc.qt.io/qt-6/qt3drender-qpicktriangleevent.html
     """
     #  Qt3DRender::QPickTriangleEvent::QPickTriangleEvent()
-    self._noteCreation(QPickTriangleEvent, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QPickTriangleEventC1Ev',
-    ))
+    self._noteCreation(QPickTriangleEvent, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QPickTriangleEventC1Ev'))
 
   @overload(QPointF, QVector3D, QVector3D, float, int, int, int, int)
   def __init__(
@@ -336,13 +334,12 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     #      &position, const QVector3D &worldIntersection, const QVector3D
     #      &localIntersection, float distance, uint triangleIndex, uint
     #      vertex1Index, uint vertex2Index, uint vertex3Index)
-    self._noteCreation(QPickTriangleEvent, lambda: Rituals.call(
+    self._noteCreation(QPickTriangleEvent, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender18QPickTriangleEventC1ERK7QPointFRK9QVector3D'
-        'S6_fjjjj',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
-        self._valueOf(localIntersection), distance, triangleIndex,
-        vertex1Index, vertex2Index, vertex3Index,
-    ))
+        'S6_fjjjj', self._valueOf(position, 'QPointF'),
+        self._valueOf(worldIntersection), self._valueOf(localIntersection),
+        distance, triangleIndex, vertex1Index, vertex2Index, vertex3Index))
 
   @overload(
       QPointF, QVector3D, QVector3D, float, int, int, int, int,
@@ -423,14 +420,14 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     #      &localIntersection, float distance, uint triangleIndex, uint
     #      vertex1Index, uint vertex2Index, uint vertex3Index, Buttons
     #      button, int buttons, int modifiers, const QVector3D &uvw)
-    self._noteCreation(QPickTriangleEvent, lambda: Rituals.call(
+    self._noteCreation(QPickTriangleEvent, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender18QPickTriangleEventC1ERK7QPointFRK9QVector3D'
         'S6_fjjjjNS_10QPickEvent7ButtonsEiiS6_',
         self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, triangleIndex,
         vertex1Index, vertex2Index, vertex3Index, button.value, buttons,
-        modifiers, self._valueOf(uvw),
-    ))
+        modifiers, self._valueOf(uvw)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -113,11 +113,11 @@ class QPixmapStylePrivate(QCommonStylePrivate):
     """
     #  QPixmap QPixmapStylePrivate::scale(int w, int h, const QPixmap
     #      &pixmap, const QPixmapStyleDescriptor &desc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QPixmapStylePrivate5scaleEiiRK7QPixmapRK22QPixmapStyleD'
-        'escriptor',
-        w, h, CuteMixin._valueOf(pixmap), CuteMixin._valueOf(desc),
-    )
+        'escriptor', w, h, CuteMixin._valueOf(pixmap),
+        CuteMixin._valueOf(desc))
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -261,9 +261,8 @@ class QPixmapStylePrivate(QCommonStylePrivate):
     https://doc.qt.io/qt-6/qpixmapstyleprivate.html#QPixmapStylePrivate
     """
     #  QPixmapStylePrivate::QPixmapStylePrivate()
-    self._noteCreation(QPixmapStylePrivate, lambda: Rituals.call(
-        'ritual_ZN19QPixmapStylePrivateC1Ev',
-    ))
+    self._noteCreation(QPixmapStylePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QPixmapStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

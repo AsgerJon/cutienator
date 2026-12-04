@@ -240,9 +240,9 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolume.html
     """
     #  Qt3DRender::RayCasting::QBoundingVolume::QBoundingVolume()
-    self._noteCreation(QBoundingVolume, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting15QBoundingVolumeC1Ev',
-    ))
+    self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender10RayCasting15QBoundingVolumeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

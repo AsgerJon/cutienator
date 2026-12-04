@@ -138,13 +138,12 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiGraphicsPipelineState &state, const
     #      QRhiRenderPassDescriptor *rpDesc, const QRhiShaderResourceBindings
     #      *srb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN28QSSGGraphicsPipelineStateKey6createERK28QSSGRhiGraphics'
         'PipelineStatePK24QRhiRenderPassDescriptorPK26QRhiShaderResourceBin'
-        'dings',
-        CuteMixin._valueOf(state), CuteMixin._addressOf(rpDesc),
-        CuteMixin._addressOf(srb),
-    )
+        'dings', CuteMixin._valueOf(state), CuteMixin._addressOf(rpDesc),
+        CuteMixin._addressOf(srb))
     return QSSGGraphicsPipelineStateKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,9 +320,10 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssggraphicspipelinestatekey.html
     """
     #  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey()
-    self._noteCreation(QSSGGraphicsPipelineStateKey, lambda: Rituals.call(
-        'ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev',
-    ))
+    self._noteCreation(
+        QSSGGraphicsPipelineStateKey, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGGraphicsPipelineStateKey) -> None:
@@ -344,10 +344,11 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey(const
     #      QSSGGraphicsPipelineStateKey &other)
-    self._noteCreation(QSSGGraphicsPipelineStateKey, lambda: Rituals.call(
-        'ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGGraphicsPipelineStateKey, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

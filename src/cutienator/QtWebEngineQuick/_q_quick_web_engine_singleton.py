@@ -136,10 +136,9 @@ class QQuickWebEngineSingleton(QObject):
     """
     #  QString QQuickWebEngineSingleton::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickWebEngineSingleton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN24QQuickWebEngineSingleton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,9 +280,8 @@ class QQuickWebEngineSingleton(QObject):
     https://doc.qt.io/qt-6/qquickwebenginesingleton.html
     """
     #  QQuickWebEngineSingleton::QQuickWebEngineSingleton()
-    self._noteCreation(QQuickWebEngineSingleton, lambda: Rituals.call(
-        'ritual_ZN24QQuickWebEngineSingletonC1Ev',
-    ))
+    self._noteCreation(QQuickWebEngineSingleton, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN24QQuickWebEngineSingletonC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

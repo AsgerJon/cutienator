@@ -219,9 +219,8 @@ class QDBusMenuEvent(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusmenuevent.html#QDBusMenuEvent
     """
     #  QDBusMenuEvent::QDBusMenuEvent()
-    self._noteCreation(QDBusMenuEvent, lambda: Rituals.call(
-        'ritual_ZN14QDBusMenuEventC1Ev',
-    ))
+    self._noteCreation(QDBusMenuEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDBusMenuEventC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuEvent) -> None:
@@ -239,9 +238,8 @@ class QDBusMenuEvent(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusMenuEvent::QDBusMenuEvent(const QDBusMenuEvent &other)
-    self._noteCreation(QDBusMenuEvent, lambda: Rituals.call(
-        'ritual_ZN14QDBusMenuEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMenuEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDBusMenuEventC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

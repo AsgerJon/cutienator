@@ -132,10 +132,9 @@ class QWebChannel(QObject):
       The text Qt gave back.
     """
     #  QString QWebChannel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QWebChannel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebChannel', 'ritual_ZN11QWebChannel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,10 +297,9 @@ class QWebChannel(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebChannel::QWebChannel(QObject *parent)
-    self._noteCreation(QWebChannel, lambda: Rituals.call(
-        'ritual_ZN11QWebChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWebChannel, lambda: Rituals.callFrom(
+        'QtWebChannel', 'ritual_ZN11QWebChannelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QWebChannelPrivate)
   @overload(QWebChannelPrivate, QObject)
@@ -330,10 +328,10 @@ class QWebChannel(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)
-    self._noteCreation(QWebChannel, lambda: Rituals.call(
+    self._noteCreation(QWebChannel, lambda: Rituals.callFrom(
+        'QtWebChannel',
         'ritual_ZN11QWebChannelC1ER18QWebChannelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

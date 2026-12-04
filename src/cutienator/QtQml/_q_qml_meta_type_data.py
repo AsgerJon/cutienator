@@ -299,9 +299,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes()
       self._noteCreation(
-          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.call(
-              'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev',
-          ))
+          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.CompositeMetaTypes) -> None:
@@ -324,10 +324,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes(const
       #      QQmlMetaTypeData::CompositeMetaTypes &other)
       self._noteCreation(
-          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.call(
+          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,9 +485,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqmlmetatypedata-type.html#Type
       """
       #  QQmlMetaTypeData::Type::Type()
-      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.call(
-          'ritual_ZN16QQmlMetaTypeData4TypeC1Ev',
-      ))
+      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN16QQmlMetaTypeData4TypeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.Type) -> None:
@@ -505,9 +504,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlMetaTypeData::Type::Type(const QQmlMetaTypeData::Type &other)
-      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.call(
-          'ritual_ZN16QQmlMetaTypeData4TypeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN16QQmlMetaTypeData4TypeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -719,10 +718,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
         QQmlMetaTypeData::VersionedUri, which stays Python's own.
       """
       #  bool operator==(const VersionedUri &a, const VersionedUri &b)
-      return Rituals.call(
-          'ritual_ZeqRKN16QQmlMetaTypeData12VersionedUriES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZeqRKN16QQmlMetaTypeData12VersionedUriES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -751,10 +749,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator<(const QQmlMetaTypeData::VersionedUri &a, const
       #      QQmlMetaTypeData::VersionedUri &b)
-      return Rituals.call(
-          'ritual_ZltRKN16QQmlMetaTypeData12VersionedUriES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-      )
+      return Rituals.callFrom(
+          'QtQml', 'ritual_ZltRKN16QQmlMetaTypeData12VersionedUriES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -780,9 +777,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlmetatypedata-versioneduri.html#VersionedUri
       """
       #  QQmlMetaTypeData::VersionedUri::VersionedUri()
-      self._noteCreation(QQmlMetaTypeData.VersionedUri, lambda: Rituals.call(
-          'ritual_ZN16QQmlMetaTypeData12VersionedUriC1Ev',
-      ))
+      self._noteCreation(
+          QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN16QQmlMetaTypeData12VersionedUriC1Ev'))
 
     @overload(str, QTypeRevision)
     def __init__(self, uri: str, version: QTypeRevision) -> None:
@@ -806,11 +803,11 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlMetaTypeData::VersionedUri::VersionedUri(const QString &uri,
       #      QTypeRevision version)
-      self._noteCreation(QQmlMetaTypeData.VersionedUri, lambda: Rituals.call(
-          'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERK7QString13QTypeRev'
-          'ision',
-          uri, self._valueOf(version),
-      ))
+      self._noteCreation(
+          QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERK7QString13QType'
+              'Rev' 'ision', uri, self._valueOf(version)))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.VersionedUri) -> None:
@@ -832,10 +829,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlMetaTypeData::VersionedUri::VersionedUri(const
       #      QQmlMetaTypeData::VersionedUri &other)
-      self._noteCreation(QQmlMetaTypeData.VersionedUri, lambda: Rituals.call(
-          'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1210,9 +1207,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlmetatypedata.html#QQmlMetaTypeData
     """
     #  QQmlMetaTypeData::QQmlMetaTypeData()
-    self._noteCreation(QQmlMetaTypeData, lambda: Rituals.call(
-        'ritual_ZN16QQmlMetaTypeDataC1Ev',
-    ))
+    self._noteCreation(QQmlMetaTypeData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlMetaTypeDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

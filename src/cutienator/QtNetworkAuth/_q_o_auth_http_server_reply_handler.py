@@ -133,10 +133,10 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     """
     #  QString QOAuthHttpServerReplyHandler::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN28QOAuthHttpServerReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,10 +388,11 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     """
     #  QOAuthHttpServerReplyHandler::QOAuthHttpServerReplyHandler(QObject
     #      *parent)
-    self._noteCreation(QOAuthHttpServerReplyHandler, lambda: Rituals.call(
-        'ritual_ZN28QOAuthHttpServerReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuthHttpServerReplyHandlerC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -417,10 +418,11 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     """
     #  QOAuthHttpServerReplyHandler::QOAuthHttpServerReplyHandler(quint16
     #      port, QObject *parent)
-    self._noteCreation(QOAuthHttpServerReplyHandler, lambda: Rituals.call(
-        'ritual_ZN28QOAuthHttpServerReplyHandlerC1EtP7QObject',
-        port, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuthHttpServerReplyHandlerC1EtP7QObject', port,
+            self._addressOf(parent, 'QObject')))
 
   @overload(QHostAddress, int)
   @overload(QHostAddress, int, QObject)
@@ -456,11 +458,12 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     """
     #  QOAuthHttpServerReplyHandler::QOAuthHttpServerReplyHandler(const
     #      QHostAddress &address, quint16 port, QObject *parent)
-    self._noteCreation(QOAuthHttpServerReplyHandler, lambda: Rituals.call(
-        'ritual_ZN28QOAuthHttpServerReplyHandlerC1ERK12QHostAddresstP7QObje'
-        'ct',
-        self._valueOf(address), port, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuthHttpServerReplyHandlerC1ERK12QHostAddresstP7QO'
+            'bje' 'ct', self._valueOf(address), port,
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

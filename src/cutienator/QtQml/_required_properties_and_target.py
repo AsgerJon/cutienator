@@ -208,10 +208,9 @@ class RequiredPropertiesAndTarget(RequiredProperties):
     """
     #  RequiredPropertiesAndTarget::RequiredPropertiesAndTarget(QObject
     #      *target)
-    self._noteCreation(RequiredPropertiesAndTarget, lambda: Rituals.call(
-        'ritual_ZN27RequiredPropertiesAndTargetC1EP7QObject',
-        self._addressOf(target, 'QObject'),
-    ))
+    self._noteCreation(RequiredPropertiesAndTarget, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN27RequiredPropertiesAndTargetC1EP7QObject',
+        self._addressOf(target, 'QObject')))
 
   @overload(THIS)
   def __init__(self, a0: RequiredPropertiesAndTarget) -> None:
@@ -232,9 +231,9 @@ class RequiredPropertiesAndTarget(RequiredProperties):
     """
     #  RequiredPropertiesAndTarget::RequiredPropertiesAndTarget(const
     #      RequiredPropertiesAndTarget &a0)
-    self._noteCreation(RequiredPropertiesAndTarget, lambda: Rituals.call(
-        'ritual_ZN27RequiredPropertiesAndTargetC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(RequiredPropertiesAndTarget, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN27RequiredPropertiesAndTargetC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

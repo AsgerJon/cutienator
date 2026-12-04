@@ -184,10 +184,9 @@ class QChart(QGraphicsWidget):
       The text Qt gave back.
     """
     #  QString QChart::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QChart2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN6QChart2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1146,10 +1145,10 @@ class QChart(QGraphicsWidget):
       Qt.WindowFlags().
     """
     #  QChart::QChart(QGraphicsItem *parent, Qt::WindowFlags wFlags)
-    self._noteCreation(QChart, lambda: Rituals.call(
+    self._noteCreation(QChart, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN6QChartC1EP13QGraphicsItem6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
 
   @overload(ChartType, QGraphicsItem, Qt.WindowFlags)
   @overload(ChartType, NoneType, Qt.WindowFlags)
@@ -1181,11 +1180,11 @@ class QChart(QGraphicsWidget):
     """
     #  QChart::QChart(QChart::ChartType type, QGraphicsItem *parent,
     #      Qt::WindowFlags wFlags)
-    self._noteCreation(QChart, lambda: Rituals.call(
+    self._noteCreation(QChart, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN6QChartC1ENS_9ChartTypeEP13QGraphicsItem6QFlagsIN2Qt10Win'
-        'dowTypeEE',
-        type.value, self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        'dowTypeEE', type.value, self._addressOf(parent, 'QGraphicsItem'),
+        wFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

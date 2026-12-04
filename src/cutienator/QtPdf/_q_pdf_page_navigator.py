@@ -124,10 +124,9 @@ class QPdfPageNavigator(QObject):
       The text Qt gave back.
     """
     #  QString QPdfPageNavigator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QPdfPageNavigator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfPageNavigator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,9 +286,8 @@ class QPdfPageNavigator(QObject):
     https://doc.qt.io/qt-6/qpdfpagenavigator.html#QPdfPageNavigator
     """
     #  QPdfPageNavigator::QPdfPageNavigator()
-    self._noteCreation(QPdfPageNavigator, lambda: Rituals.call(
-        'ritual_ZN17QPdfPageNavigatorC1Ev',
-    ))
+    self._noteCreation(QPdfPageNavigator, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfPageNavigatorC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -310,10 +308,9 @@ class QPdfPageNavigator(QObject):
       object.
     """
     #  QPdfPageNavigator::QPdfPageNavigator(QObject *parent)
-    self._noteCreation(QPdfPageNavigator, lambda: Rituals.call(
-        'ritual_ZN17QPdfPageNavigatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPdfPageNavigator, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfPageNavigatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

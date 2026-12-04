@@ -77,9 +77,9 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkproxyfactory.html#usesSystemConfiguration
     """
     #  bool QNetworkProxyFactory::usesSystemConfiguration()
-    return Rituals.call(
-        'ritual_ZN20QNetworkProxyFactory23usesSystemConfigurationEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN20QNetworkProxyFactory23usesSystemConfigurationEv')
 
   @staticmethod
   @overload(bool)
@@ -98,10 +98,10 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QNetworkProxyFactory::setUseSystemConfiguration(bool enable)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory25setUseSystemConfigurationEb',
-        enable,
-    )
+        enable)
 
   @staticmethod
   @overload(THIS)
@@ -126,10 +126,10 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkProxyFactory::setApplicationProxyFactory(
     #      QNetworkProxyFactory *factory)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory26setApplicationProxyFactoryEPS_',
-        CuteMixin._addressOf(factory),
-    )
+        CuteMixin._addressOf(factory))
 
   @staticmethod
   @overload(QNetworkProxyQuery)
@@ -156,11 +156,10 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QNetworkProxy> QNetworkProxyFactory::proxyForQuery(const
     #      QNetworkProxyQuery &query)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory13proxyForQueryERK18QNetworkProxyQu'
-        'ery',
-        CuteMixin._valueOf(query),
-    )
+        'ery', CuteMixin._valueOf(query))
     from . import QNetworkProxy
     return QList[QNetworkProxy]._cuteOwning(address)
 
@@ -197,11 +196,10 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     if query is None:
       from . import QNetworkProxyQuery
       query = QNetworkProxyQuery()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory19systemProxyForQueryERK18QNetworkP'
-        'roxyQuery',
-        CuteMixin._valueOf(query),
-    )
+        'roxyQuery', CuteMixin._valueOf(query))
     from . import QNetworkProxy
     return QList[QNetworkProxy]._cuteOwning(address)
 
@@ -271,9 +269,8 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkproxyfactory.html#QNetworkProxyFactory
     """
     #  QNetworkProxyFactory::QNetworkProxyFactory()
-    self._noteCreation(QNetworkProxyFactory, lambda: Rituals.call(
-        'ritual_ZN20QNetworkProxyFactoryC1Ev',
-    ))
+    self._noteCreation(QNetworkProxyFactory, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QNetworkProxyFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

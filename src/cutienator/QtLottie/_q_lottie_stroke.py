@@ -406,9 +406,8 @@ class QLottieStroke(QLottieShape):
       Python's own.
     """
     #  QLottieStroke::QLottieStroke(const QLottieStroke &other)
-    self._noteCreation(QLottieStroke, lambda: Rituals.call(
-        'ritual_ZN13QLottieStrokeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieStroke, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN13QLottieStrokeC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -428,9 +427,9 @@ class QLottieStroke(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieStroke::QLottieStroke(QLottieBase *parent)
-    self._noteCreation(QLottieStroke, lambda: Rituals.call(
-        'ritual_ZN13QLottieStrokeC1EP11QLottieBase', self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieStroke, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN13QLottieStrokeC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

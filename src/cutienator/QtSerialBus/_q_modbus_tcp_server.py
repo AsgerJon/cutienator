@@ -129,10 +129,9 @@ class QModbusTcpServer(QModbusServer):
       The text Qt gave back.
     """
     #  QString QModbusTcpServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QModbusTcpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusTcpServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,10 +223,9 @@ class QModbusTcpServer(QModbusServer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QModbusTcpServer::QModbusTcpServer(QObject *parent)
-    self._noteCreation(QModbusTcpServer, lambda: Rituals.call(
-        'ritual_ZN16QModbusTcpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QModbusTcpServer, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusTcpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QModbusTcpServerPrivate)
   @overload(QModbusTcpServerPrivate, QObject)
@@ -258,10 +256,10 @@ class QModbusTcpServer(QModbusServer):
     """
     #  QModbusTcpServer::QModbusTcpServer(QModbusTcpServerPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QModbusTcpServer, lambda: Rituals.call(
+    self._noteCreation(QModbusTcpServer, lambda: Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN16QModbusTcpServerC1ER23QModbusTcpServerPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

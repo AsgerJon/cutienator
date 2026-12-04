@@ -504,9 +504,9 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmldatablob-sourcecodedata.html#SourceCodeData
       """
       #  QQmlDataBlob::SourceCodeData::SourceCodeData()
-      self._noteCreation(QQmlDataBlob.SourceCodeData, lambda: Rituals.call(
-          'ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev',
-      ))
+      self._noteCreation(
+          QQmlDataBlob.SourceCodeData, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlDataBlob.SourceCodeData) -> None:
@@ -528,10 +528,10 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDataBlob::SourceCodeData::SourceCodeData(const
       #      QQmlDataBlob::SourceCodeData &other)
-      self._noteCreation(QQmlDataBlob.SourceCodeData, lambda: Rituals.call(
-          'ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlDataBlob.SourceCodeData, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,9 +769,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#ThreadData
       """
       #  QQmlDataBlob::ThreadData::ThreadData()
-      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.call(
-          'ritual_ZN12QQmlDataBlob10ThreadDataC1Ev',
-      ))
+      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlDataBlob10ThreadDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlDataBlob.ThreadData) -> None:
@@ -792,10 +791,9 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDataBlob::ThreadData::ThreadData(const QQmlDataBlob::ThreadData
       #      &other)
-      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.call(
-          'ritual_ZN12QQmlDataBlob10ThreadDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN12QQmlDataBlob10ThreadDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1619,10 +1617,10 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDataBlob::QQmlDataBlob(const QUrl &a0, Type a1, QQmlTypeLoader
     #      *manager)
-    self._noteCreation(QQmlDataBlob, lambda: Rituals.call(
+    self._noteCreation(QQmlDataBlob, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlDataBlobC1ERK4QUrlNS_4TypeEP14QQmlTypeLoader',
-        self._valueOf(url), type.value, self._addressOf(manager),
-    ))
+        self._valueOf(url), type.value, self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -707,9 +707,8 @@ class QAbstractAxisPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractaxisprivate.html#QAbstractAxisPrivate
     """
     #  QAbstractAxisPrivate::QAbstractAxisPrivate()
-    self._noteCreation(QAbstractAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN20QAbstractAxisPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractAxisPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QAbstractAxisPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

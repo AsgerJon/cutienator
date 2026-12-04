@@ -105,10 +105,9 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QThreadData *QThreadData::get2(QThread *thread)
-    address = Rituals.call(
-        'ritual_ZN11QThreadData4get2EP7QThread',
-        CuteMixin._addressOf(thread),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadData4get2EP7QThread',
+        CuteMixin._addressOf(thread))
     return QThreadData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,9 +334,8 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 1.
     """
     #  QThreadData::QThreadData(int initialRefCount)
-    self._noteCreation(QThreadData, lambda: Rituals.call(
-        'ritual_ZN11QThreadDataC1Ei', initialRefCount,
-    ))
+    self._noteCreation(QThreadData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadDataC1Ei', initialRefCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

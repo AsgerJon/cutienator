@@ -234,9 +234,8 @@ class GradientHolder(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/gradientholder.html#GradientHolder
     """
     #  GradientHolder::GradientHolder()
-    self._noteCreation(GradientHolder, lambda: Rituals.call(
-        'ritual_ZN14GradientHolderC1Ev',
-    ))
+    self._noteCreation(GradientHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14GradientHolderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GradientHolder) -> None:
@@ -254,9 +253,9 @@ class GradientHolder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  GradientHolder::GradientHolder(const GradientHolder &other)
-    self._noteCreation(GradientHolder, lambda: Rituals.call(
-        'ritual_ZN14GradientHolderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(GradientHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14GradientHolderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

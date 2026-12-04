@@ -148,9 +148,8 @@ class QSignalTransitionForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsignaltransitionforeign.html
     """
     #  QSignalTransitionForeign::QSignalTransitionForeign()
-    self._noteCreation(QSignalTransitionForeign, lambda: Rituals.call(
-        'ritual_ZN24QSignalTransitionForeignC1Ev',
-    ))
+    self._noteCreation(QSignalTransitionForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN24QSignalTransitionForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSignalTransitionForeign) -> None:
@@ -171,9 +170,9 @@ class QSignalTransitionForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSignalTransitionForeign::QSignalTransitionForeign(const
     #      QSignalTransitionForeign &other)
-    self._noteCreation(QSignalTransitionForeign, lambda: Rituals.call(
-        'ritual_ZN24QSignalTransitionForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSignalTransitionForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN24QSignalTransitionForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

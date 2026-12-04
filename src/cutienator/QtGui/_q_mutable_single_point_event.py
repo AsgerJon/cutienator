@@ -188,11 +188,10 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     """
     #  void QMutableSinglePointEvent::setDoubleClick(QSinglePointEvent *ev,
     #      bool d)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QMutableSinglePointEvent14setDoubleClickEP17QSinglePoin'
-        'tEventb',
-        CuteMixin._addressOf(ev), d,
-    )
+        'tEventb', CuteMixin._addressOf(ev), d)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,9 +236,9 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     """
     #  QMutableSinglePointEvent::QMutableSinglePointEvent(const
     #      QMutableSinglePointEvent &other)
-    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
-        'ritual_ZN24QMutableSinglePointEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QMutableSinglePointEventC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QSinglePointEvent)
   def __init__(self, other: QSinglePointEvent) -> None:
@@ -260,10 +259,10 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     """
     #  QMutableSinglePointEvent::QMutableSinglePointEvent(const
     #      QSinglePointEvent &other)
-    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
+    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QMutableSinglePointEventC1ERK17QSinglePointEvent',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   @overload(QEvent.Type, QPointingDevice, QEventPoint)
   @overload(QEvent.Type, NoneType, QEventPoint)
@@ -347,13 +346,13 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     #      QPointingDevice *device, const QEventPoint &point, Qt::MouseButton
     #      button, Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers,
     #      Qt::MouseEventSource source)
-    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
+    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QMutableSinglePointEventC1EN6QEvent4TypeEPK15QPointingD'
         'eviceRK11QEventPointN2Qt11MouseButtonE6QFlagsIS9_ESA_INS8_16Keyboa'
-        'rdModifierEENS8_16MouseEventSourceE',
-        type.value, self._addressOf(device), self._valueOf(point),
-        button.value, buttons.value, modifiers.value, source.value,
-    ))
+        'rdModifierEENS8_16MouseEventSourceE', type.value,
+        self._addressOf(device), self._valueOf(point), button.value,
+        buttons.value, modifiers.value, source.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,8 +407,7 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     """
     #  bool QMutableSinglePointEvent::isDoubleClick(const QSinglePointEvent
     #      *ev)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN24QMutableSinglePointEvent13isDoubleClickEPK17QSinglePoin'
-        'tEvent',
-        CuteMixin._addressOf(ev),
-    )
+        'tEvent', CuteMixin._addressOf(ev))

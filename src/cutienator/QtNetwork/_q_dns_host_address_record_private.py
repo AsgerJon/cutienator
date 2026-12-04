@@ -173,9 +173,9 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
     https://doc.qt.io/qt-6/qdnshostaddressrecordprivate.html
     """
     #  QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate()
-    self._noteCreation(QDnsHostAddressRecordPrivate, lambda: Rituals.call(
-        'ritual_ZN28QDnsHostAddressRecordPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QDnsHostAddressRecordPrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN28QDnsHostAddressRecordPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsHostAddressRecordPrivate) -> None:
@@ -196,10 +196,10 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
     """
     #  QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate(const
     #      QDnsHostAddressRecordPrivate &other)
-    self._noteCreation(QDnsHostAddressRecordPrivate, lambda: Rituals.call(
-        'ritual_ZN28QDnsHostAddressRecordPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QDnsHostAddressRecordPrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN28QDnsHostAddressRecordPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

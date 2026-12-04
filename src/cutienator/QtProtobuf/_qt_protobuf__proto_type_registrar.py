@@ -137,10 +137,9 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     """
     #  QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(const
     #      QtProtobuf::ProtoTypeRegistrar &other)
-    self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.call(
-        'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -162,9 +161,9 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     """
     #  QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(QtProtobuf::
     #      RegisterFunction initializer)
-    self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.call(
-        'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1EPFvvE', initializer,
-    ))
+    self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1EPFvvE',
+        initializer))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

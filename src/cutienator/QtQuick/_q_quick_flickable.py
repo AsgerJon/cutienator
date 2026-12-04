@@ -243,10 +243,9 @@ class QQuickFlickable(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickFlickable::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickFlickable2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickFlickable2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1369,10 +1368,9 @@ class QQuickFlickable(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFlickable::QQuickFlickable(QQuickItem *parent)
-    self._noteCreation(QQuickFlickable, lambda: Rituals.call(
-        'ritual_ZN15QQuickFlickableC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickFlickable, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QQuickFlickableC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickFlickablePrivate, QQuickItem)
   @overload(QQuickFlickablePrivate, NoneType)
@@ -1402,11 +1400,10 @@ class QQuickFlickable(QQuickItem):
     """
     #  QQuickFlickable::QQuickFlickable(QQuickFlickablePrivate &dd,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickFlickable, lambda: Rituals.call(
+    self._noteCreation(QQuickFlickable, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QQuickFlickableC1ER22QQuickFlickablePrivateP10QQuickIte'
-        'm',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'm', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

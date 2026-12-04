@@ -346,9 +346,9 @@ class QDateTimePrivate(QSharedData):
         Passed on as it is.
       """
       #  QDateTimePrivate::ZoneState::ZoneState(qint64 local)
-      self._noteCreation(QDateTimePrivate.ZoneState, lambda: Rituals.call(
-          'ritual_ZN16QDateTimePrivate9ZoneStateC1Ex', local,
-      ))
+      self._noteCreation(
+          QDateTimePrivate.ZoneState, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN16QDateTimePrivate9ZoneStateC1Ex', local))
 
     @overload(THIS)
     def __init__(self, other: QDateTimePrivate.ZoneState) -> None:
@@ -369,10 +369,10 @@ class QDateTimePrivate(QSharedData):
       """
       #  QDateTimePrivate::ZoneState::ZoneState(const
       #      QDateTimePrivate::ZoneState &other)
-      self._noteCreation(QDateTimePrivate.ZoneState, lambda: Rituals.call(
-          'ritual_ZN16QDateTimePrivate9ZoneStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QDateTimePrivate.ZoneState, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN16QDateTimePrivate9ZoneStateC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,9 +562,8 @@ class QDateTimePrivate(QSharedData):
     https://doc.qt.io/qt-6/qdatetimeprivate.html#QDateTimePrivate
     """
     #  QDateTimePrivate::QDateTimePrivate()
-    self._noteCreation(QDateTimePrivate, lambda: Rituals.call(
-        'ritual_ZN16QDateTimePrivateC1Ev',
-    ))
+    self._noteCreation(QDateTimePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QDateTimePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDateTimePrivate) -> None:
@@ -583,9 +582,9 @@ class QDateTimePrivate(QSharedData):
       Python's own.
     """
     #  QDateTimePrivate::QDateTimePrivate(const QDateTimePrivate &other)
-    self._noteCreation(QDateTimePrivate, lambda: Rituals.call(
-        'ritual_ZN16QDateTimePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDateTimePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QDateTimePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,10 +140,9 @@ class QQuickDropArea(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickDropArea::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickDropArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickDropArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,9 +279,9 @@ class QQuickDropArea(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDropArea::QQuickDropArea(QQuickItem *parent)
-    self._noteCreation(QQuickDropArea, lambda: Rituals.call(
-        'ritual_ZN14QQuickDropAreaC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickDropArea, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickDropAreaC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

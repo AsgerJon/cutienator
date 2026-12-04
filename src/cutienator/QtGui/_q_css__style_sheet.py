@@ -327,9 +327,8 @@ class StyleSheet(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-stylesheet.html#StyleSheet
     """
     #  QCss::StyleSheet::StyleSheet()
-    self._noteCreation(StyleSheet, lambda: Rituals.call(
-        'ritual_ZN4QCss10StyleSheetC1Ev',
-    ))
+    self._noteCreation(StyleSheet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10StyleSheetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StyleSheet) -> None:
@@ -347,9 +346,8 @@ class StyleSheet(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::StyleSheet::StyleSheet(const QCss::StyleSheet &other)
-    self._noteCreation(StyleSheet, lambda: Rituals.call(
-        'ritual_ZN4QCss10StyleSheetC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StyleSheet, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10StyleSheetC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

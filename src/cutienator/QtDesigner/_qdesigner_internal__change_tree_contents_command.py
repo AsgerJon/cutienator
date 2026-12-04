@@ -277,11 +277,10 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  qdesigner_internal::ChangeTreeContentsCommand::
     #      ChangeTreeContentsCommand(QDesignerFormWindowInterface
     #      *formWindow)
-    self._noteCreation(ChangeTreeContentsCommand, lambda: Rituals.call(
+    self._noteCreation(ChangeTreeContentsCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal25ChangeTreeContentsCommandC1EP28QDes'
-        'ignerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'ignerFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

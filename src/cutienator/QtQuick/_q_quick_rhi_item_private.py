@@ -98,10 +98,9 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
       no object.
     """
     #  QQuickRhiItemPrivate *QQuickRhiItemPrivate::get(QQuickRhiItem *item)
-    address = Rituals.call(
-        'ritual_ZN20QQuickRhiItemPrivate3getEP13QQuickRhiItem',
-        CuteMixin._addressOf(item),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickRhiItemPrivate3getEP13QQuickRhiItem',
+        CuteMixin._addressOf(item))
     return QQuickRhiItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,9 +414,8 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickrhiitemprivate.html#QQuickRhiItemPrivate
     """
     #  QQuickRhiItemPrivate::QQuickRhiItemPrivate()
-    self._noteCreation(QQuickRhiItemPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickRhiItemPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickRhiItemPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickRhiItemPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

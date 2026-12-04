@@ -126,10 +126,9 @@ class QGraphicsScale(QGraphicsTransform):
       The text Qt gave back.
     """
     #  QString QGraphicsScale::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QGraphicsScale2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsScale2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,10 +331,9 @@ class QGraphicsScale(QGraphicsTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsScale::QGraphicsScale(QObject *parent)
-    self._noteCreation(QGraphicsScale, lambda: Rituals.call(
-        'ritual_ZN14QGraphicsScaleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsScale, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsScaleC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

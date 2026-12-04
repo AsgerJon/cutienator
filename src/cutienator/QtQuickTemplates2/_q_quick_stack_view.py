@@ -191,10 +191,9 @@ class QQuickStackView(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickStackView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickStackView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickStackView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -225,10 +224,10 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickStackViewAttached
     #      *QQuickStackView::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN15QQuickStackView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickStackViewAttached
     return QQuickStackViewAttached._cuteAt(address)
 
@@ -667,10 +666,9 @@ class QQuickStackView(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStackView::QQuickStackView(QQuickItem *parent)
-    self._noteCreation(QQuickStackView, lambda: Rituals.call(
-        'ritual_ZN15QQuickStackViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickStackView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickStackViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

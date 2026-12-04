@@ -1304,9 +1304,8 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domgradient.html#DomGradient
     """
     #  DomGradient::DomGradient()
-    self._noteCreation(DomGradient, lambda: Rituals.call(
-        'ritual_ZN11DomGradientC1Ev',
-    ))
+    self._noteCreation(DomGradient, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN11DomGradientC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

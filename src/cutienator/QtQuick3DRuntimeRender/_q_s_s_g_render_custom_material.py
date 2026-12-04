@@ -408,9 +408,9 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       """
       #  QSSGRenderCustomMaterial::Property::Property()
       self._noteCreation(
-          QSSGRenderCustomMaterial.Property, lambda: Rituals.call(
-              'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1Ev',
-          ))
+          QSSGRenderCustomMaterial.Property, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1Ev'))
 
     @overload(QByteArray, QVariant, QSSGRenderShaderValue.Type)
     @overload(QByteArray, QVariant, QSSGRenderShaderValue.Type, int)
@@ -451,12 +451,12 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       #      const QVariant &value, QSSGRenderShaderValue::Type
       #      shaderDataType, int pid)
       self._noteCreation(
-          QSSGRenderCustomMaterial.Property, lambda: Rituals.call(
+          QSSGRenderCustomMaterial.Property, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERK10QByteArra'
               'yRK8QVariantN21QSSGRenderShaderValue4TypeEi',
               self._valueOf(name), self._valueOf(value),
-              shaderDataType.value, pid,
-          ))
+              shaderDataType.value, pid))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderCustomMaterial.Property) -> None:
@@ -479,10 +479,10 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       #  QSSGRenderCustomMaterial::Property::Property(const
       #      QSSGRenderCustomMaterial::Property &other)
       self._noteCreation(
-          QSSGRenderCustomMaterial.Property, lambda: Rituals.call(
+          QSSGRenderCustomMaterial.Property, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1229,9 +1229,9 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       """
       #  QSSGRenderCustomMaterial::TextureProperty::TextureProperty()
       self._noteCreation(
-          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.call(
-              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev',
-          ))
+          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1257,10 +1257,10 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       #  QSSGRenderCustomMaterial::TextureProperty::TextureProperty(const
       #      QSSGRenderCustomMaterial::TextureProperty &other)
       self._noteCreation(
-          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.call(
+          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1902,9 +1902,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrendercustommaterial.html
     """
     #  QSSGRenderCustomMaterial::QSSGRenderCustomMaterial()
-    self._noteCreation(QSSGRenderCustomMaterial, lambda: Rituals.call(
-        'ritual_ZN24QSSGRenderCustomMaterialC1Ev',
-    ))
+    self._noteCreation(QSSGRenderCustomMaterial, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderCustomMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

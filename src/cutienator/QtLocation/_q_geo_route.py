@@ -624,10 +624,9 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QGeoRoute &lhs, const QGeoRoute &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QGeoRouteS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK9QGeoRouteS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -653,10 +652,9 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QGeoRoute &lhs, const QGeoRoute &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QGeoRouteS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK9QGeoRouteS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -680,9 +678,8 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeoroute.html#QGeoRoute
     """
     #  QGeoRoute::QGeoRoute()
-    self._noteCreation(QGeoRoute, lambda: Rituals.call(
-        'ritual_ZN9QGeoRouteC1Ev',
-    ))
+    self._noteCreation(QGeoRoute, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN9QGeoRouteC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoRoute) -> None:
@@ -700,9 +697,8 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QGeoRoute::QGeoRoute(const QGeoRoute &other)
-    self._noteCreation(QGeoRoute, lambda: Rituals.call(
-        'ritual_ZN9QGeoRouteC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRoute, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN9QGeoRouteC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

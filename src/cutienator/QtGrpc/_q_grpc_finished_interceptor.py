@@ -127,9 +127,8 @@ class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpcfinishedinterceptor.html
     """
     #  QGrpcFinishedInterceptor::QGrpcFinishedInterceptor()
-    self._noteCreation(QGrpcFinishedInterceptor, lambda: Rituals.call(
-        'ritual_ZN24QGrpcFinishedInterceptorC1Ev',
-    ))
+    self._noteCreation(QGrpcFinishedInterceptor, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN24QGrpcFinishedInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

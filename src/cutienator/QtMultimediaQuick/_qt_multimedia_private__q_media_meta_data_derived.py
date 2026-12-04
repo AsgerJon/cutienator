@@ -142,9 +142,9 @@ class QMediaMetaDataDerived(QMediaMetaData):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qmediametadataderived.html
     """
     #  QtMultimediaPrivate::QMediaMetaDataDerived::QMediaMetaDataDerived()
-    self._noteCreation(QMediaMetaDataDerived, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedC1Ev',
-    ))
+    self._noteCreation(QMediaMetaDataDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaMetaDataDerived) -> None:
@@ -166,10 +166,10 @@ class QMediaMetaDataDerived(QMediaMetaData):
     """
     #  QtMultimediaPrivate::QMediaMetaDataDerived::QMediaMetaDataDerived(
     #      const QtMultimediaPrivate::QMediaMetaDataDerived &other)
-    self._noteCreation(QMediaMetaDataDerived, lambda: Rituals.call(
+    self._noteCreation(QMediaMetaDataDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

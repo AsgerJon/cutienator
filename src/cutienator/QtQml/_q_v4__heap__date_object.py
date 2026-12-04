@@ -116,11 +116,10 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
     """
     #  void QV4::Heap::DateObject::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap10DateObject11markObjectsEPNS0_4BaseEPNS_9MarkSt'
-        'ackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'ackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

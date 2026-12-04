@@ -175,9 +175,9 @@ class ObjectItem(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::ObjectItem::ObjectItem(const QV4::Object *o)
-    self._noteCreation(ObjectItem, lambda: Rituals.call(
-        'ritual_ZN3QV410ObjectItemC1EPKNS_6ObjectE', self._addressOf(o),
-    ))
+    self._noteCreation(ObjectItem, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410ObjectItemC1EPKNS_6ObjectE',
+        self._addressOf(o)))
 
   @overload(THIS)
   def __init__(self, other: ObjectItem) -> None:
@@ -195,9 +195,8 @@ class ObjectItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::ObjectItem::ObjectItem(const QV4::ObjectItem &other)
-    self._noteCreation(ObjectItem, lambda: Rituals.call(
-        'ritual_ZN3QV410ObjectItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ObjectItem, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410ObjectItemC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

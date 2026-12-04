@@ -133,10 +133,10 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
     """
     #  QString QQuickHorizontalHeaderView::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN26QQuickHorizontalHeaderView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,10 +266,10 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
     """
     #  QQuickHorizontalHeaderView::QQuickHorizontalHeaderView(QQuickItem
     #      *parent)
-    self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.call(
+    self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN26QQuickHorizontalHeaderViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QQuickHorizontalHeaderViewPrivate, QQuickItem)
   @overload(QQuickHorizontalHeaderViewPrivate, NoneType)
@@ -300,11 +300,11 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
     """
     #  QQuickHorizontalHeaderView::QQuickHorizontalHeaderView(
     #      QQuickHorizontalHeaderViewPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.call(
+    self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN26QQuickHorizontalHeaderViewC1ER33QQuickHorizontalHeaderV'
-        'iewPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'iewPrivateP10QQuickItem', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

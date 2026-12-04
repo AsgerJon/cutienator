@@ -97,9 +97,8 @@ class QPropertyNotifier(QPropertyObserver):
     https://doc.qt.io/qt-6/qpropertynotifier.html#QPropertyNotifier
     """
     #  QPropertyNotifier::QPropertyNotifier()
-    self._noteCreation(QPropertyNotifier, lambda: Rituals.call(
-        'ritual_ZN17QPropertyNotifierC1Ev',
-    ))
+    self._noteCreation(QPropertyNotifier, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QPropertyNotifierC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

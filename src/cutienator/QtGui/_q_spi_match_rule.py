@@ -321,9 +321,8 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspimatchrule.html#QSpiMatchRule
     """
     #  QSpiMatchRule::QSpiMatchRule()
-    self._noteCreation(QSpiMatchRule, lambda: Rituals.call(
-        'ritual_ZN13QSpiMatchRuleC1Ev',
-    ))
+    self._noteCreation(QSpiMatchRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QSpiMatchRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSpiMatchRule) -> None:
@@ -341,9 +340,8 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSpiMatchRule::QSpiMatchRule(const QSpiMatchRule &other)
-    self._noteCreation(QSpiMatchRule, lambda: Rituals.call(
-        'ritual_ZN13QSpiMatchRuleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpiMatchRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QSpiMatchRuleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

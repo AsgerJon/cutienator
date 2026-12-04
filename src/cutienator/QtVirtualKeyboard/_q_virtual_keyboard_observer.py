@@ -118,10 +118,10 @@ class QVirtualKeyboardObserver(QObject):
     """
     #  QString QVirtualKeyboardObserver::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN24QVirtualKeyboardObserver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,10 +204,10 @@ class QVirtualKeyboardObserver(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVirtualKeyboardObserver::QVirtualKeyboardObserver(QObject *parent)
-    self._noteCreation(QVirtualKeyboardObserver, lambda: Rituals.call(
+    self._noteCreation(QVirtualKeyboardObserver, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN24QVirtualKeyboardObserverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

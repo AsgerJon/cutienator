@@ -580,9 +580,8 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
     https://doc.qt.io/qt-6/qgraphicsproxywidgetprivate.html
     """
     #  QGraphicsProxyWidgetPrivate::QGraphicsProxyWidgetPrivate()
-    self._noteCreation(QGraphicsProxyWidgetPrivate, lambda: Rituals.call(
-        'ritual_ZN27QGraphicsProxyWidgetPrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsProxyWidgetPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN27QGraphicsProxyWidgetPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

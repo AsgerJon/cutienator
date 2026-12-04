@@ -209,9 +209,10 @@ class QRenderTargetSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QRenderTargetSelectorPrivate::
     #      QRenderTargetSelectorPrivate()
-    self._noteCreation(QRenderTargetSelectorPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender28QRenderTargetSelectorPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QRenderTargetSelectorPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender28QRenderTargetSelectorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

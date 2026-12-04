@@ -102,9 +102,9 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
     https://doc.qt.io/qt-6/qabstractproxymodelprivate.html
     """
     #  size_t QAbstractProxyModelPrivate::_qt_property_model_offset()
-    return Rituals.call(
-        'ritual_ZN26QAbstractProxyModelPrivate25_qt_property_model_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN26QAbstractProxyModelPrivate25_qt_property_model_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +342,8 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
     https://doc.qt.io/qt-6/qabstractproxymodelprivate.html
     """
     #  QAbstractProxyModelPrivate::QAbstractProxyModelPrivate()
-    self._noteCreation(QAbstractProxyModelPrivate, lambda: Rituals.call(
-        'ritual_ZN26QAbstractProxyModelPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractProxyModelPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractProxyModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

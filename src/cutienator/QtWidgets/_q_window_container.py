@@ -132,10 +132,9 @@ class QWindowContainer(QWidget):
       The text Qt gave back.
     """
     #  QString QWindowContainer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QWindowContainer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QWindowContainer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWidget)
@@ -156,10 +155,10 @@ class QWindowContainer(QWidget):
       object.
     """
     #  void QWindowContainer::toplevelAboutToBeDestroyed(QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QWindowContainer26toplevelAboutToBeDestroyedEP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(parent))
 
   @staticmethod
   @overload(QWidget)
@@ -179,10 +178,10 @@ class QWindowContainer(QWidget):
       object.
     """
     #  void QWindowContainer::parentWasChanged(QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QWindowContainer16parentWasChangedEP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(parent))
 
   @staticmethod
   @overload(QWidget)
@@ -202,10 +201,9 @@ class QWindowContainer(QWidget):
       object.
     """
     #  void QWindowContainer::parentWasMoved(QWidget *parent)
-    Rituals.call(
-        'ritual_ZN16QWindowContainer14parentWasMovedEP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QWindowContainer14parentWasMovedEP7QWidget',
+        CuteMixin._addressOf(parent))
 
   @staticmethod
   @overload(QWidget)
@@ -225,10 +223,10 @@ class QWindowContainer(QWidget):
       object.
     """
     #  void QWindowContainer::parentWasRaised(QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QWindowContainer15parentWasRaisedEP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(parent))
 
   @staticmethod
   @overload(QWidget)
@@ -248,10 +246,10 @@ class QWindowContainer(QWidget):
       object.
     """
     #  void QWindowContainer::parentWasLowered(QWidget *parent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QWindowContainer16parentWasLoweredEP7QWidget',
-        CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(parent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,11 +395,11 @@ class QWindowContainer(QWidget):
     """
     #  QWindowContainer::QWindowContainer(QWindow *embeddedWindow, QWidget
     #      *parent, Qt::WindowFlags f)
-    self._noteCreation(QWindowContainer, lambda: Rituals.call(
+    self._noteCreation(QWindowContainer, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QWindowContainerC1EP7QWindowP7QWidget6QFlagsIN2Qt10Wind'
-        'owTypeEE',
-        self._addressOf(embeddedWindow), self._addressOf(parent), f.value,
-    ))
+        'owTypeEE', self._addressOf(embeddedWindow), self._addressOf(parent),
+        f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

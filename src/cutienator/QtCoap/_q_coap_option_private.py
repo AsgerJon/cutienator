@@ -200,9 +200,8 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcoapoptionprivate.html#QCoapOptionPrivate
     """
     #  QCoapOptionPrivate::QCoapOptionPrivate()
-    self._noteCreation(QCoapOptionPrivate, lambda: Rituals.call(
-        'ritual_ZN18QCoapOptionPrivateC1Ev',
-    ))
+    self._noteCreation(QCoapOptionPrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN18QCoapOptionPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCoapOptionPrivate) -> None:
@@ -223,9 +222,9 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapOptionPrivate::QCoapOptionPrivate(const QCoapOptionPrivate
     #      &other)
-    self._noteCreation(QCoapOptionPrivate, lambda: Rituals.call(
-        'ritual_ZN18QCoapOptionPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapOptionPrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN18QCoapOptionPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

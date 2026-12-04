@@ -159,11 +159,10 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     """
     #  void QGraphicsViewPrivate::translateTouchEvent(QGraphicsViewPrivate
     #      *d, QTouchEvent *touchEvent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsViewPrivate19translateTouchEventEPS_P11QTouchE'
-        'vent',
-        CuteMixin._addressOf(d), CuteMixin._addressOf(touchEvent),
-    )
+        'vent', CuteMixin._addressOf(d), CuteMixin._addressOf(touchEvent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2277,9 +2276,8 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     https://doc.qt.io/qt-6/qgraphicsviewprivate.html#QGraphicsViewPrivate
     """
     #  QGraphicsViewPrivate::QGraphicsViewPrivate()
-    self._noteCreation(QGraphicsViewPrivate, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsViewPrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsViewPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

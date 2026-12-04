@@ -135,10 +135,9 @@ class QKeySequenceEdit(QWidget):
       The text Qt gave back.
     """
     #  QString QKeySequenceEdit::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QKeySequenceEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QKeySequenceEdit2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,9 +377,9 @@ class QKeySequenceEdit(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QKeySequenceEdit::QKeySequenceEdit(QWidget *parent)
-    self._noteCreation(QKeySequenceEdit, lambda: Rituals.call(
-        'ritual_ZN16QKeySequenceEditC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QKeySequenceEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QKeySequenceEditC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QKeySequence)
   @overload(QKeySequence, QWidget)
@@ -411,10 +410,10 @@ class QKeySequenceEdit(QWidget):
     """
     #  QKeySequenceEdit::QKeySequenceEdit(const QKeySequence &keySequence,
     #      QWidget *parent)
-    self._noteCreation(QKeySequenceEdit, lambda: Rituals.call(
+    self._noteCreation(QKeySequenceEdit, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QKeySequenceEditC1ERK12QKeySequenceP7QWidget',
-        self._valueOf(keySequence), self._addressOf(parent),
-    ))
+        self._valueOf(keySequence), self._addressOf(parent)))
 
   @overload(QKeySequenceEditPrivate, QWidget, Qt.WindowFlags)
   @overload(QKeySequenceEditPrivate, NoneType, Qt.WindowFlags)
@@ -448,11 +447,11 @@ class QKeySequenceEdit(QWidget):
     """
     #  QKeySequenceEdit::QKeySequenceEdit(QKeySequenceEditPrivate &d, QWidget
     #      *parent, Qt::WindowFlags f)
-    self._noteCreation(QKeySequenceEdit, lambda: Rituals.call(
+    self._noteCreation(QKeySequenceEdit, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QKeySequenceEditC1ER23QKeySequenceEditPrivateP7QWidget6'
-        'QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(d), self._addressOf(parent), f.value,
-    ))
+        'QFlagsIN2Qt10WindowTypeEE', self._addressOf(d),
+        self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

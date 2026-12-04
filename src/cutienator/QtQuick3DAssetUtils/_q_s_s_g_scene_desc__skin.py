@@ -125,9 +125,8 @@ class Skin(QSSGSceneDesc.Node):
     Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-skin.html#Skin
     """
     #  QSSGSceneDesc::Skin::Skin()
-    self._noteCreation(Skin, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc4SkinC1Ev',
-    ))
+    self._noteCreation(Skin, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4SkinC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Skin) -> None:
@@ -145,9 +144,9 @@ class Skin(QSSGSceneDesc.Node):
       Python's own.
     """
     #  QSSGSceneDesc::Skin::Skin(const QSSGSceneDesc::Skin &other)
-    self._noteCreation(Skin, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc4SkinC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Skin, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4SkinC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

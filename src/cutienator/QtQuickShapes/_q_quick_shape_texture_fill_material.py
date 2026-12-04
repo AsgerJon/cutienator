@@ -383,11 +383,11 @@ class QQuickShapeTextureFillMaterial(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapeTextureFillMaterial::QQuickShapeTextureFillMaterial(
     #      QQuickShapeGenericStrokeFillNode *node)
-    self._noteCreation(QQuickShapeTextureFillMaterial, lambda: Rituals.call(
-        'ritual_ZN30QQuickShapeTextureFillMaterialC1EP32QQuickShapeGenericS'
-        'trokeFillNode',
-        self._addressOf(node),
-    ))
+    self._noteCreation(
+        QQuickShapeTextureFillMaterial, lambda: Rituals.callFrom(
+            'QtQuickShapes',
+            'ritual_ZN30QQuickShapeTextureFillMaterialC1EP32QQuickShapeGener'
+            'icS' 'trokeFillNode', self._addressOf(node)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

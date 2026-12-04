@@ -120,11 +120,10 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickFileDialogDelegatePrivate
     #      *QQuickFileDialogDelegatePrivate::get(QQuickFileDialogDelegate
     #      *delegate)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN31QQuickFileDialogDelegatePrivate3getEP24QQuickFileDialog'
-        'Delegate',
-        CuteMixin._addressOf(delegate),
-    )
+        'Delegate', CuteMixin._addressOf(delegate))
     return QQuickFileDialogDelegatePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,9 +371,10 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickfiledialogdelegateprivate.html
     """
     #  QQuickFileDialogDelegatePrivate::QQuickFileDialogDelegatePrivate()
-    self._noteCreation(QQuickFileDialogDelegatePrivate, lambda: Rituals.call(
-        'ritual_ZN31QQuickFileDialogDelegatePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickFileDialogDelegatePrivate, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
+            'ritual_ZN31QQuickFileDialogDelegatePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

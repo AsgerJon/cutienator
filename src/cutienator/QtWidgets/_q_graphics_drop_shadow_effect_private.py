@@ -169,9 +169,8 @@ class QGraphicsDropShadowEffectPrivate(QGraphicsEffectPrivate):
     """
     #  QGraphicsDropShadowEffectPrivate::QGraphicsDropShadowEffectPrivate()
     self._noteCreation(
-        QGraphicsDropShadowEffectPrivate, lambda: Rituals.call(
-            'ritual_ZN32QGraphicsDropShadowEffectPrivateC1Ev',
-        ))
+        QGraphicsDropShadowEffectPrivate, lambda: Rituals.callFrom(
+            'QtWidgets', 'ritual_ZN32QGraphicsDropShadowEffectPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,9 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
       The text Qt gave back.
     """
     #  QString QQuick3DParticleShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DParticleShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN21QQuick3DParticleShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,10 +570,9 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleShape::QQuick3DParticleShape(QObject *parent)
-    self._noteCreation(QQuick3DParticleShape, lambda: Rituals.call(
-        'ritual_ZN21QQuick3DParticleShapeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DParticleShape, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN21QQuick3DParticleShapeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

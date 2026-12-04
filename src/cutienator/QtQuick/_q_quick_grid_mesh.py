@@ -132,10 +132,9 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
       The text Qt gave back.
     """
     #  QString QQuickGridMesh::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickGridMesh2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickGridMesh2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,10 +323,9 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGridMesh::QQuickGridMesh(QObject *parent)
-    self._noteCreation(QQuickGridMesh, lambda: Rituals.call(
-        'ritual_ZN14QQuickGridMeshC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickGridMesh, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickGridMeshC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

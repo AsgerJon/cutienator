@@ -765,10 +765,10 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
       QAccessible.Role.Table.
     """
     #  QAccessibleTable::QAccessibleTable(QWidget *w, QAccessible::Role role)
-    self._noteCreation(QAccessibleTable, lambda: Rituals.call(
+    self._noteCreation(QAccessibleTable, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QAccessibleTableC1EP7QWidgetN11QAccessible4RoleE',
-        self._addressOf(w), role.value,
-    ))
+        self._addressOf(w), role.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

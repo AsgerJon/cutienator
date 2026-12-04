@@ -351,10 +351,9 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(QLayoutItem *item)
-    self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.call(
-        'ritual_ZN22QToolBarAreaLayoutItemC1EP11QLayoutItem',
-        self._addressOf(item, 'QLayoutItem'),
-    ))
+    self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutItemC1EP11QLayoutItem',
+        self._addressOf(item, 'QLayoutItem')))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayoutItem) -> None:
@@ -375,9 +374,9 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(const
     #      QToolBarAreaLayoutItem &other)
-    self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.call(
-        'ritual_ZN22QToolBarAreaLayoutItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

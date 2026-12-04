@@ -142,10 +142,9 @@ class QWebEngineHistoryModel(QAbstractListModel):
     """
     #  QString QWebEngineHistoryModel::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QWebEngineHistoryModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN22QWebEngineHistoryModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,11 +314,10 @@ class QWebEngineHistoryModel(QAbstractListModel):
     """
     #  QWebEngineHistoryModel::QWebEngineHistoryModel(
     #      QWebEngineHistoryModelPrivate *a0)
-    self._noteCreation(QWebEngineHistoryModel, lambda: Rituals.call(
+    self._noteCreation(QWebEngineHistoryModel, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN22QWebEngineHistoryModelC1EP29QWebEngineHistoryModelPriva'
-        'te',
-        self._addressOf(d),
-    ))
+        'te', self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

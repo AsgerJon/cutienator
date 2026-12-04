@@ -211,9 +211,9 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
     """
     #  QWebSocketHandshakeOptionsPrivate::QWebSocketHandshakeOptionsPrivate()
     self._noteCreation(
-        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.call(
-            'ritual_ZN33QWebSocketHandshakeOptionsPrivateC1Ev',
-        ))
+        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.callFrom(
+            'QtWebSockets',
+            'ritual_ZN33QWebSocketHandshakeOptionsPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebSocketHandshakeOptionsPrivate) -> None:
@@ -237,10 +237,10 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
     #      QWebSocketHandshakeOptionsPrivate(const
     #      QWebSocketHandshakeOptionsPrivate &other)
     self._noteCreation(
-        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.call(
+        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.callFrom(
+            'QtWebSockets',
             'ritual_ZN33QWebSocketHandshakeOptionsPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

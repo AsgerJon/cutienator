@@ -154,10 +154,9 @@ class QQuickDialog(QQuickPopup):
       The text Qt gave back.
     """
     #  QString QQuickDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN12QQuickDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -175,7 +174,9 @@ class QQuickDialog(QQuickPopup):
       no object.
     """
     #  const QMetaObject *QQuickDialog::qmlExtendedNamespace()
-    address = Rituals.call('ritual_ZN12QQuickDialog20qmlExtendedNamespaceEv')
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
+        'ritual_ZN12QQuickDialog20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -590,10 +591,9 @@ class QQuickDialog(QQuickPopup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDialog::QQuickDialog(QObject *parent)
-    self._noteCreation(QQuickDialog, lambda: Rituals.call(
-        'ritual_ZN12QQuickDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickDialog, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN12QQuickDialogC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickDialogPrivate, QObject)
   @overload(QQuickDialogPrivate, NoneType)
@@ -621,10 +621,10 @@ class QQuickDialog(QQuickPopup):
       object.
     """
     #  QQuickDialog::QQuickDialog(QQuickDialogPrivate &dd, QObject *parent)
-    self._noteCreation(QQuickDialog, lambda: Rituals.call(
+    self._noteCreation(QQuickDialog, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN12QQuickDialogC1ER19QQuickDialogPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

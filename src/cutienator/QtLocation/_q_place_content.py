@@ -456,9 +456,8 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
       Type.NoType.
     """
     #  QPlaceContent::QPlaceContent(Type type)
-    self._noteCreation(QPlaceContent, lambda: Rituals.call(
-        'ritual_ZN13QPlaceContentC1ENS_4TypeE', type.value,
-    ))
+    self._noteCreation(QPlaceContent, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QPlaceContentC1ENS_4TypeE', type.value))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContent) -> None:
@@ -476,9 +475,9 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPlaceContent::QPlaceContent(const QPlaceContent &other)
-    self._noteCreation(QPlaceContent, lambda: Rituals.call(
-        'ritual_ZN13QPlaceContentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceContent, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN13QPlaceContentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

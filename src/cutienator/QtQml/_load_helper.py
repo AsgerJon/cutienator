@@ -367,11 +367,10 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
     """
     #  LoadHelper::LoadHelper(QQmlTypeLoader *loader, QAnyStringView uri,
     #      QAnyStringView typeName, QQmlTypeLoader::Mode mode)
-    self._noteCreation(LoadHelper, lambda: Rituals.call(
+    self._noteCreation(LoadHelper, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10LoadHelperC1EP14QQmlTypeLoader14QAnyStringViewS2_NS0_4M'
-        'odeE',
-        self._addressOf(loader), uri, typeName, mode.value,
-    ))
+        'odeE', self._addressOf(loader), uri, typeName, mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

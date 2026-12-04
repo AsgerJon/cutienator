@@ -249,9 +249,9 @@ class QGrpcOperationContext(QObject):
       """
       #  QGrpcOperationContext::PrivateConstructor::PrivateConstructor()
       self._noteCreation(
-          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.call(
-              'ritual_ZN21QGrpcOperationContext18PrivateConstructorC1Ev',
-          ))
+          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc',
+              'ritual_ZN21QGrpcOperationContext18PrivateConstructorC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -277,10 +277,10 @@ class QGrpcOperationContext(QObject):
       #  QGrpcOperationContext::PrivateConstructor::PrivateConstructor(const
       #      QGrpcOperationContext::PrivateConstructor &other)
       self._noteCreation(
-          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.call(
+          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc',
               'ritual_ZN21QGrpcOperationContext18PrivateConstructorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,10 +344,9 @@ class QGrpcOperationContext(QObject):
       The text Qt gave back.
     """
     #  QString QGrpcOperationContext::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QGrpcOperationContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN21QGrpcOperationContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

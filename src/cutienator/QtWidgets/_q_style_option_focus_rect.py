@@ -193,9 +193,8 @@ class QStyleOptionFocusRect(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptionfocusrect.html#QStyleOptionFocusRect
     """
     #  QStyleOptionFocusRect::QStyleOptionFocusRect()
-    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.call(
-        'ritual_ZN21QStyleOptionFocusRectC1Ev',
-    ))
+    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QStyleOptionFocusRectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionFocusRect) -> None:
@@ -216,9 +215,9 @@ class QStyleOptionFocusRect(QStyleOption):
     """
     #  QStyleOptionFocusRect::QStyleOptionFocusRect(const
     #      QStyleOptionFocusRect &other)
-    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.call(
-        'ritual_ZN21QStyleOptionFocusRectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QStyleOptionFocusRectC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -237,9 +236,8 @@ class QStyleOptionFocusRect(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionFocusRect::QStyleOptionFocusRect(int version)
-    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.call(
-        'ritual_ZN21QStyleOptionFocusRectC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionFocusRect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QStyleOptionFocusRectC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

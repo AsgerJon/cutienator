@@ -201,9 +201,8 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrasterizer.html#QRasterizer
     """
     #  QRasterizer::QRasterizer()
-    self._noteCreation(QRasterizer, lambda: Rituals.call(
-        'ritual_ZN11QRasterizerC1Ev',
-    ))
+    self._noteCreation(QRasterizer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRasterizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRasterizer) -> None:
@@ -221,9 +220,8 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRasterizer::QRasterizer(const QRasterizer &other)
-    self._noteCreation(QRasterizer, lambda: Rituals.call(
-        'ritual_ZN11QRasterizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRasterizer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QRasterizerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

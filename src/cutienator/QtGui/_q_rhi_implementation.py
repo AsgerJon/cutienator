@@ -194,11 +194,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     #  const QRhiShaderResourceBinding::Data
     #      *QRhiImplementation::shaderResourceBindingData(const
     #      QRhiShaderResourceBinding &binding)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QRhiImplementation25shaderResourceBindingDataERK25QRhiS'
-        'haderResourceBinding',
-        CuteMixin._valueOf(binding),
-    )
+        'haderResourceBinding', CuteMixin._valueOf(binding))
     return QRhiShaderResourceBinding.Data._cuteAt(address)
 
   @staticmethod
@@ -227,11 +226,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  bool QRhiImplementation::sortedBindingLessThan(const
     #      QRhiShaderResourceBinding &a, const QRhiShaderResourceBinding &b)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QRhiImplementation21sortedBindingLessThanERK25QRhiShade'
-        'rResourceBindingS2_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+        'rResourceBindingS2_', CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,11 +99,10 @@ class GeneratorObject(QV4.Object):
     """
     #  Heap::InternalClass
     #      *QV4::GeneratorObject::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415GeneratorObject20defaultInternalClassEPNS_10EngineB'
-        'aseE',
-        CuteMixin._addressOf(e),
-    )
+        'aseE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -135,11 +134,10 @@ class GeneratorObject(QV4.Object):
     """
     #  QV4::Object
     #      *QV4::GeneratorObject::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415GeneratorObject16defaultPrototypeEPNS_15ExecutionEn'
-        'gineE',
-        CuteMixin._addressOf(e),
-    )
+        'gineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

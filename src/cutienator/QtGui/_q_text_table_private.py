@@ -139,12 +139,11 @@ class QTextTablePrivate(QTextFramePrivate):
     """
     #  QTextTable *QTextTablePrivate::createTable(QTextDocumentPrivate *a0,
     #      int pos, int rows, int cols, const QTextTableFormat &tableFormat)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QTextTablePrivate11createTableEP20QTextDocumentPrivatei'
-        'iiRK16QTextTableFormat',
-        CuteMixin._addressOf(pieceTable), pos, rows, cols,
-        CuteMixin._valueOf(tableFormat),
-    )
+        'iiRK16QTextTableFormat', CuteMixin._addressOf(pieceTable), pos,
+        rows, cols, CuteMixin._valueOf(tableFormat))
     from . import QTextTable
     return QTextTable._cuteAt(address)
 

@@ -137,9 +137,8 @@ class QXmlLocator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qxmllocator.html#QXmlLocator
     """
     #  QXmlLocator::QXmlLocator()
-    self._noteCreation(QXmlLocator, lambda: Rituals.call(
-        'ritual_ZN11QXmlLocatorC1Ev',
-    ))
+    self._noteCreation(QXmlLocator, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QXmlLocatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -293,9 +293,8 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-aotstatsentry.html#AotStatsEntry
     """
     #  QQmlJS::AotStatsEntry::AotStatsEntry()
-    self._noteCreation(AotStatsEntry, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS13AotStatsEntryC1Ev',
-    ))
+    self._noteCreation(AotStatsEntry, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS13AotStatsEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AotStatsEntry) -> None:
@@ -316,9 +315,9 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::AotStatsEntry::AotStatsEntry(const QQmlJS::AotStatsEntry
     #      &other)
-    self._noteCreation(AotStatsEntry, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS13AotStatsEntryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AotStatsEntry, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS13AotStatsEntryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

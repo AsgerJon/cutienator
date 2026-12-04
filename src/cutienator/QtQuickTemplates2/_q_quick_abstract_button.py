@@ -184,10 +184,9 @@ class QQuickAbstractButton(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickAbstractButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickAbstractButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickAbstractButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -837,10 +836,10 @@ class QQuickAbstractButton(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAbstractButton::QQuickAbstractButton(QQuickItem *parent)
-    self._noteCreation(QQuickAbstractButton, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickAbstractButtonC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QQuickAbstractButtonPrivate, QQuickItem)
   @overload(QQuickAbstractButtonPrivate, NoneType)
@@ -870,11 +869,10 @@ class QQuickAbstractButton(QQuickControl):
     """
     #  QQuickAbstractButton::QQuickAbstractButton(QQuickAbstractButtonPrivate
     #      &dd, QQuickItem *parent)
-    self._noteCreation(QQuickAbstractButton, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickAbstractButtonC1ER27QQuickAbstractButtonPrivateP1'
-        '0QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '0QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

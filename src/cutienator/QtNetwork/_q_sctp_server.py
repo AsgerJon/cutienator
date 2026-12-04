@@ -119,10 +119,9 @@ class QSctpServer(QTcpServer):
       The text Qt gave back.
     """
     #  QString QSctpServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QSctpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QSctpServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,10 +231,9 @@ class QSctpServer(QTcpServer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSctpServer::QSctpServer(QObject *parent)
-    self._noteCreation(QSctpServer, lambda: Rituals.call(
-        'ritual_ZN11QSctpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSctpServer, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN11QSctpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

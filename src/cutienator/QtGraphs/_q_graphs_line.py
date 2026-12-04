@@ -104,10 +104,9 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QGraphsLine::create(const QJSValue &params)
-    address = Rituals.call(
-        'ritual_ZN11QGraphsLine6createERK8QJSValue',
-        CuteMixin._valueOf(params),
-    )
+    address = Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QGraphsLine6createERK8QJSValue',
+        CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -335,10 +334,9 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGraphsLine &lhs, const QGraphsLine &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QGraphsLineS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZeqRK11QGraphsLineS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -365,10 +363,9 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGraphsLine &lhs, const QGraphsLine &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QGraphsLineS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZneRK11QGraphsLineS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -392,9 +389,8 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgraphsline.html#QGraphsLine
     """
     #  QGraphsLine::QGraphsLine()
-    self._noteCreation(QGraphsLine, lambda: Rituals.call(
-        'ritual_ZN11QGraphsLineC1Ev',
-    ))
+    self._noteCreation(QGraphsLine, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QGraphsLineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphsLine) -> None:
@@ -412,9 +408,8 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGraphsLine::QGraphsLine(const QGraphsLine &other)
-    self._noteCreation(QGraphsLine, lambda: Rituals.call(
-        'ritual_ZN11QGraphsLineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphsLine, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QGraphsLineC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,10 +127,9 @@ class QQuickGroupBox(QQuickFrame):
       The text Qt gave back.
     """
     #  QString QQuickGroupBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickGroupBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN14QQuickGroupBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,9 +349,9 @@ class QQuickGroupBox(QQuickFrame):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGroupBox::QQuickGroupBox(QQuickItem *parent)
-    self._noteCreation(QQuickGroupBox, lambda: Rituals.call(
-        'ritual_ZN14QQuickGroupBoxC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGroupBox, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN14QQuickGroupBoxC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

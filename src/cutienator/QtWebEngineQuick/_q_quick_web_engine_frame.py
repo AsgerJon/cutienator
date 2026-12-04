@@ -160,9 +160,9 @@ class QQuickWebEngineFrame(QWebEngineFrame):
     """
     #  QQuickWebEngineFrame::QQuickWebEngineFrame(const QQuickWebEngineFrame
     #      &other)
-    self._noteCreation(QQuickWebEngineFrame, lambda: Rituals.call(
-        'ritual_ZN20QQuickWebEngineFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickWebEngineFrame, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN20QQuickWebEngineFrameC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

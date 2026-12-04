@@ -168,9 +168,9 @@ class QWaylandScreen(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qwaylandscreen-typeinfo.html
       """
       #  QNativeInterface::QWaylandScreen::TypeInfo::TypeInfo()
-      self._noteCreation(QWaylandScreen.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QWaylandScreen.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
+          'ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QWaylandScreen.TypeInfo) -> None:
@@ -192,10 +192,10 @@ class QWaylandScreen(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QWaylandScreen::TypeInfo::TypeInfo(const
       #      QNativeInterface::QWaylandScreen::TypeInfo &other)
-      self._noteCreation(QWaylandScreen.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QWaylandScreen.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,9 +303,8 @@ class QWaylandScreen(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandscreen.html
     """
     #  QNativeInterface::QWaylandScreen::QWaylandScreen()
-    self._noteCreation(QWaylandScreen, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface14QWaylandScreenC1Ev',
-    ))
+    self._noteCreation(QWaylandScreen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QNativeInterface14QWaylandScreenC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

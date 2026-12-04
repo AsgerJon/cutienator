@@ -340,11 +340,10 @@ class QWaylandInputMethodControlPrivate(QObjectPrivate):
     #  QWaylandInputMethodControlPrivate::
     #      QWaylandInputMethodControlPrivate(QWaylandSurface *surface)
     self._noteCreation(
-        QWaylandInputMethodControlPrivate, lambda: Rituals.call(
+        QWaylandInputMethodControlPrivate, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
             'ritual_ZN33QWaylandInputMethodControlPrivateC1EP15QWaylandSurf'
-            'ace',
-            self._addressOf(surface),
-        ))
+            'ace', self._addressOf(surface)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

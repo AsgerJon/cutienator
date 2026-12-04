@@ -143,10 +143,9 @@ class QChartView(QGraphicsView):
       The text Qt gave back.
     """
     #  QString QChartView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QChartView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QChartView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,9 +279,9 @@ class QChartView(QGraphicsView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QChartView::QChartView(QWidget *parent)
-    self._noteCreation(QChartView, lambda: Rituals.call(
-        'ritual_ZN10QChartViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QChartView, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QChartViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QChart)
   @overload(QChart, QWidget)
@@ -312,10 +311,9 @@ class QChartView(QGraphicsView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QChartView::QChartView(QChart *chart, QWidget *parent)
-    self._noteCreation(QChartView, lambda: Rituals.call(
-        'ritual_ZN10QChartViewC1EP6QChartP7QWidget',
-        self._addressOf(chart), self._addressOf(parent),
-    ))
+    self._noteCreation(QChartView, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QChartViewC1EP6QChartP7QWidget',
+        self._addressOf(chart), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

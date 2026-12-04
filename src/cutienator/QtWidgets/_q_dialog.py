@@ -145,10 +145,9 @@ class QDialog(QWidget):
       The text Qt gave back.
     """
     #  QString QDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN7QDialog2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,10 +398,10 @@ class QDialog(QWidget):
       Qt.WindowFlags().
     """
     #  QDialog::QDialog(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QDialog, lambda: Rituals.call(
+    self._noteCreation(QDialog, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   @overload(QDialogPrivate, QWidget)
   @overload(QDialogPrivate, NoneType)
@@ -437,11 +436,10 @@ class QDialog(QWidget):
     """
     #  QDialog::QDialog(QDialogPrivate &a0, QWidget *parent, Qt::WindowFlags
     #      f)
-    self._noteCreation(QDialog, lambda: Rituals.call(
+    self._noteCreation(QDialog, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10Window'
-        'TypeEE',
-        self._addressOf(dd), self._addressOf(parent), f.value,
-    ))
+        'TypeEE', self._addressOf(dd), self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

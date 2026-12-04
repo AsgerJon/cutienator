@@ -161,10 +161,9 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     """
     #  QString Qt3DRender::QGeometryRenderer::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender17QGeometryRenderer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QGeometryRenderer2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,10 +723,10 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     """
     #  Qt3DRender::QGeometryRenderer::QGeometryRenderer(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QGeometryRenderer, lambda: Rituals.call(
+    self._noteCreation(QGeometryRenderer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QGeometryRendererC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'])
   @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'], Qt3DCore.QNode)
@@ -759,11 +758,11 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     """
     #  Qt3DRender::QGeometryRenderer::QGeometryRenderer(
     #      QGeometryRendererPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QGeometryRenderer, lambda: Rituals.call(
+    self._noteCreation(QGeometryRenderer, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QGeometryRendererC1ERNS_24QGeometryRenderer'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

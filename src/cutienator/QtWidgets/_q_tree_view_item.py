@@ -319,9 +319,8 @@ class QTreeViewItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtreeviewitem.html#QTreeViewItem
     """
     #  QTreeViewItem::QTreeViewItem()
-    self._noteCreation(QTreeViewItem, lambda: Rituals.call(
-        'ritual_ZN13QTreeViewItemC1Ev',
-    ))
+    self._noteCreation(QTreeViewItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QTreeViewItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTreeViewItem) -> None:
@@ -339,9 +338,9 @@ class QTreeViewItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTreeViewItem::QTreeViewItem(const QTreeViewItem &other)
-    self._noteCreation(QTreeViewItem, lambda: Rituals.call(
-        'ritual_ZN13QTreeViewItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTreeViewItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QTreeViewItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,10 +218,9 @@ class QQuick3DAbstractLight(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DAbstractLight::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DAbstractLight2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DAbstractLight2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1237,11 +1236,10 @@ class QQuick3DAbstractLight(QQuick3DNode):
     """
     #  QQuick3DAbstractLight::QQuick3DAbstractLight(QQuick3DNodePrivate &dd,
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DAbstractLight, lambda: Rituals.call(
+    self._noteCreation(QQuick3DAbstractLight, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN21QQuick3DAbstractLightC1ER19QQuick3DNodePrivateP12QQuick'
-        '3DNode',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '3DNode', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

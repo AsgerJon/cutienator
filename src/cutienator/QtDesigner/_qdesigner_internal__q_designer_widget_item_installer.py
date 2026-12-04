@@ -112,9 +112,11 @@ class QDesignerWidgetItemInstaller(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::QDesignerWidgetItemInstaller::
     #      QDesignerWidgetItemInstaller()
-    self._noteCreation(QDesignerWidgetItemInstaller, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal28QDesignerWidgetItemInstallerC1Ev',
-    ))
+    self._noteCreation(
+        QDesignerWidgetItemInstaller, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal28QDesignerWidgetItemInstallerC1E'
+            'v'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

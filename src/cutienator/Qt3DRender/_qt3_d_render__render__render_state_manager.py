@@ -97,9 +97,9 @@ class RenderStateManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-renderstatemanager.html
     """
     #  Qt3DRender::Render::RenderStateManager::RenderStateManager()
-    self._noteCreation(RenderStateManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render18RenderStateManagerC1Ev',
-    ))
+    self._noteCreation(RenderStateManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render18RenderStateManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -252,10 +252,9 @@ class UiHeaderItemList(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::UiHeaderItemList::UiHeaderItemList(UiImport *import)
-    self._noteCreation(UiHeaderItemList, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPNS0_8UiImportE',
-        self._addressOf(pool), self._addressOf(import_),
-    ))
+    self._noteCreation(UiHeaderItemList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPNS0_8UiImportE',
+        self._addressOf(pool), self._addressOf(import_)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiPragma'])
   @overload(NoneType, WAIT['QQmlJS.AST.UiPragma'])
@@ -284,10 +283,9 @@ class UiHeaderItemList(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::UiHeaderItemList::UiHeaderItemList(UiPragma *pragma)
-    self._noteCreation(UiHeaderItemList, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPNS0_8UiPragmaE',
-        self._addressOf(pool), self._addressOf(pragma),
-    ))
+    self._noteCreation(UiHeaderItemList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPNS0_8UiPragmaE',
+        self._addressOf(pool), self._addressOf(pragma)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.UiImport'])
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType)
@@ -328,11 +326,11 @@ class UiHeaderItemList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiHeaderItemList::UiHeaderItemList(UiHeaderItemList
     #      *previous, UiImport *import)
-    self._noteCreation(UiHeaderItemList, lambda: Rituals.call(
+    self._noteCreation(UiHeaderItemList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPS1_PNS0_8UiImportE',
         self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(import_),
-    ))
+        self._addressOf(import_)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.UiPragma'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.UiPragma'])
@@ -369,11 +367,11 @@ class UiHeaderItemList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiHeaderItemList::UiHeaderItemList(UiHeaderItemList
     #      *previous, UiPragma *pragma)
-    self._noteCreation(UiHeaderItemList, lambda: Rituals.call(
+    self._noteCreation(UiHeaderItemList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiHeaderItemListC1EPS1_PNS0_8UiPragmaE',
         self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(pragma),
-    ))
+        self._addressOf(pragma)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

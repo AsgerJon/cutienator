@@ -151,10 +151,9 @@ class QQuickAnimator(QQuickAbstractAnimation):
       The text Qt gave back.
     """
     #  QString QQuickAnimator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickAnimator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickAnimator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,10 +477,10 @@ class QQuickAnimator(QQuickAbstractAnimation):
     """
     #  QQuickAnimator::QQuickAnimator(QQuickAnimatorPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QQuickAnimator, lambda: Rituals.call(
+    self._noteCreation(QQuickAnimator, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QQuickAnimatorC1ER21QQuickAnimatorPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -501,10 +500,9 @@ class QQuickAnimator(QQuickAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAnimator::QQuickAnimator(QObject *parent)
-    self._noteCreation(QQuickAnimator, lambda: Rituals.call(
-        'ritual_ZN14QQuickAnimatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickAnimator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickAnimatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

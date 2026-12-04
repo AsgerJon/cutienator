@@ -143,10 +143,9 @@ class QQuickWebViewLoadRequest(QObject):
     """
     #  QString QQuickWebViewLoadRequest::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuickWebViewLoadRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebViewQuick', 'ritual_ZN24QQuickWebViewLoadRequest2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,10 +287,10 @@ class QQuickWebViewLoadRequest(QObject):
     """
     #  QQuickWebViewLoadRequest::QQuickWebViewLoadRequest(const
     #      QWebViewLoadingInfo &d)
-    self._noteCreation(QQuickWebViewLoadRequest, lambda: Rituals.call(
+    self._noteCreation(QQuickWebViewLoadRequest, lambda: Rituals.callFrom(
+        'QtWebViewQuick',
         'ritual_ZN24QQuickWebViewLoadRequestC1ERK19QWebViewLoadingInfo',
-        self._valueOf(d),
-    ))
+        self._valueOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

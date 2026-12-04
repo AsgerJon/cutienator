@@ -120,10 +120,9 @@ class QDBusVirtualObject(QObject):
       The text Qt gave back.
     """
     #  QString QDBusVirtualObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QDBusVirtualObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN18QDBusVirtualObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QDBusVirtualObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDBusVirtualObject::QDBusVirtualObject(QObject *parent)
-    self._noteCreation(QDBusVirtualObject, lambda: Rituals.call(
-        'ritual_ZN18QDBusVirtualObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDBusVirtualObject, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN18QDBusVirtualObjectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

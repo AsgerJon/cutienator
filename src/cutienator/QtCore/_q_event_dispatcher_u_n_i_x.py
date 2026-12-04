@@ -132,10 +132,9 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
       The text Qt gave back.
     """
     #  QString QEventDispatcherUNIX::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QEventDispatcherUNIX2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QEventDispatcherUNIX2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,10 +287,9 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
       object. May be left out, as in Qt: it is then None.
     """
     #  QEventDispatcherUNIX::QEventDispatcherUNIX(QObject *parent)
-    self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.call(
-        'ritual_ZN20QEventDispatcherUNIXC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QEventDispatcherUNIXC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QEventDispatcherUNIXPrivate)
   @overload(QEventDispatcherUNIXPrivate, QObject)
@@ -322,11 +320,10 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
     """
     #  QEventDispatcherUNIX::QEventDispatcherUNIX(QEventDispatcherUNIXPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.call(
+    self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QEventDispatcherUNIXC1ER27QEventDispatcherUNIXPrivateP7'
-        'QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

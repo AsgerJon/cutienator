@@ -119,10 +119,9 @@ class QHBoxLayout(QBoxLayout):
       The text Qt gave back.
     """
     #  QString QHBoxLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QHBoxLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QHBoxLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,9 +191,8 @@ class QHBoxLayout(QBoxLayout):
     Qt's own words: https://doc.qt.io/qt-6/qhboxlayout.html#QHBoxLayout
     """
     #  QHBoxLayout::QHBoxLayout()
-    self._noteCreation(QHBoxLayout, lambda: Rituals.call(
-        'ritual_ZN11QHBoxLayoutC1Ev',
-    ))
+    self._noteCreation(QHBoxLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QHBoxLayoutC1Ev'))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -213,9 +211,9 @@ class QHBoxLayout(QBoxLayout):
       object.
     """
     #  QHBoxLayout::QHBoxLayout(QWidget *parent)
-    self._noteCreation(QHBoxLayout, lambda: Rituals.call(
-        'ritual_ZN11QHBoxLayoutC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QHBoxLayout, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QHBoxLayoutC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

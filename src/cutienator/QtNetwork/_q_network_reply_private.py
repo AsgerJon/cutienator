@@ -122,11 +122,11 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
     """
     #  void QNetworkReplyPrivate::setManager(QNetworkReply *reply,
     #      QNetworkAccessManager *manager)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN20QNetworkReplyPrivate10setManagerEP13QNetworkReplyP21QNe'
-        'tworkAccessManager',
-        CuteMixin._addressOf(reply), CuteMixin._addressOf(manager),
-    )
+        'tworkAccessManager', CuteMixin._addressOf(reply),
+        CuteMixin._addressOf(manager))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,9 +486,8 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
     https://doc.qt.io/qt-6/qnetworkreplyprivate.html#QNetworkReplyPrivate
     """
     #  QNetworkReplyPrivate::QNetworkReplyPrivate()
-    self._noteCreation(QNetworkReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN20QNetworkReplyPrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkReplyPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QNetworkReplyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

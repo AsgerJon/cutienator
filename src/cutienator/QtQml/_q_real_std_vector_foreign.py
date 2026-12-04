@@ -158,9 +158,8 @@ class QRealStdVectorForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrealstdvectorforeign.html#QRealStdVectorForeign
     """
     #  QRealStdVectorForeign::QRealStdVectorForeign()
-    self._noteCreation(QRealStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN21QRealStdVectorForeignC1Ev',
-    ))
+    self._noteCreation(QRealStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QRealStdVectorForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRealStdVectorForeign) -> None:
@@ -181,9 +180,9 @@ class QRealStdVectorForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRealStdVectorForeign::QRealStdVectorForeign(const
     #      QRealStdVectorForeign &other)
-    self._noteCreation(QRealStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN21QRealStdVectorForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRealStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QRealStdVectorForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

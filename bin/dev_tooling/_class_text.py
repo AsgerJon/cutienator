@@ -14,7 +14,7 @@ from worktoy.waitaminute import MissingVariable
 
 from . import HeaderReader
 from .class_tables import (
-    LIST_ROLES, MAP_ROLES, SECTION_NAMES, WATCHED_NAME)
+    LIST_ROLES, MAP_ROLES, NUMBER_SIDES, SECTION_NAMES, WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Tuple
@@ -1006,26 +1006,34 @@ class ClassText:
       else:
         lines.append('    %s = %s(%s)' % (name, parameter['maker'], name))
     ritualName = plan['ritualName']
+    #  Every ritual is called from the part of the class, as the object's
+    #  'uglySide' calls its methods: two parts may have a class of one
+    #  name, as 'QBarDataProxy' of QtGraphs and of QtDataVisualization,
+    #  and so rituals of one name.
+    called, leading = 'Rituals.callFrom', "'%s'" % viewer.getPartName()
     if kind == 'constructor':
       opening = '    self._noteCreation(%s, lambda: ' % className
-      if len('%sRituals.call(' % opening) > _width():
+      if len('%s%s(' % (opening, called)) > _width():
         #  The name of the class fills the line, so it goes on a line of
         #  its own below.
         lines.append('    self._noteCreation(')
         opening = '        %s, lambda: ' % className
+      if len('%s%s(' % (opening, called)) > _width():
+        #  Still too long: the class alone, the call on the next line.
+        lines.append('        %s,' % className)
+        opening = '        lambda: '
       lines.extend(self._writeCall(
-          opening, 'Rituals.call', ritualName, passed, '))'))
+          opening, called, ritualName, passed, '))', leading))
       if viewer.isApplication():
         #  Reading the ugly side is the first use.
         lines.append('    self._getUglySide()')
       return lines
-    called = 'Rituals.call' if kind in ('static method', 'friend') else (
-        'self.uglySide.call')
+    if kind not in ('static method', 'friend'):
+      called, leading = 'self.uglySide.call', ''
     if kind == 'friend':
       #  The ritual takes the object where Qt's operator takes it.
       place = function['operator']['selfIndex']
       passed = [*passed[:place], function['selfPassed'], *passed[place:]]
-    leading = ''
     ownKey = (viewer.getPartName(), viewer.getClassName())
     if kind == 'method' and ownKey in viewer._getPartNames():
       #  The object may be of a class built on this one beside another,
@@ -1503,9 +1511,9 @@ class ClassText:
   def _writeListKinds(self) -> List[str]:
     """
     Gives the lines at the end of the file that make the class of each
-    kind of list holding the class, and collect it in 'QList'. The
-    list of a class is made in the file of that class, so that there
-    is one as soon as there can be an object of the class.
+    specialization of a list holding the class, and collect it in 'QList'.
+    The list of a class is made in the file of that class, so that there is
+    one as soon as there can be an object of the class.
     """
     viewer = self.getViewer()
     generator = viewer.getRitualGenerator()
@@ -1515,9 +1523,17 @@ class ClassText:
         #  Made in the class body, right under the enum; see
         #  '_writeNames'.
         continue
+      shownName, element = className, viewer.getPythonName()
+      inner = listed
+      while inner['crossing'] == 'list':
+        #  A list of lists holds a list the lines above made, as
+        #  'QList[QBarDataItem]' for 'QList<QList<QBarDataItem>>'.
+        inner = inner['inner']
+        element = '%s[%s]' % (inner['container'], element)
+        shownName = listed['element']
       lines.extend(('', ''))
       lines.extend(self._writeKind(
-          generator, listed, className, viewer.getPythonName(), ''))
+          generator, listed, shownName, element, ''))
     for mapped in generator.getOwnMapKinds():
       names = generator.getMapNames(mapped)
       rituals = {
@@ -1528,21 +1544,39 @@ class ClassText:
       if any(role not in rituals for role in MAP_ROLES):
         #  The compiler refused a ritual of the kind: no kind is made.
         continue
-      key = 'str' if mapped['keyWord'] == 'text' else 'int'
       pattern = mapped['pattern']
-      infoSpec = """Qt's '%s': the %s from %s to %s, which '%s[%s, %s]'
-      gives. It is completed here, in the file of the class of its
-      values.""" % (
-          mapped['mapType'], pattern, 'text' if key == 'str' else 'a number',
-          className, pattern, key, className)
+      brought, spelled = [], []
+      for side in (mapped['keySide'], mapped['valueSide']):
+        crossing, holds = side['crossing'], side['holds']
+        if crossing == 'text':
+          spelled.append('str')
+        elif crossing == 'number':
+          spelled.append(NUMBER_SIDES.get(holds, "'%s'" % holds))
+        elif holds == className:
+          spelled.append(viewer.getPythonName())
+        else:
+          #  The other side of a specialization this file completes is a
+          #  class of another file, or an enum of one: brought in here.
+          top = holds if crossing != 'enum' else holds.rpartition('::')[0]
+          if top != className:
+            line = self._writeBringing(top.partition('::')[0], '')
+            if line not in brought:
+              brought.append(line)
+          spelled.append(holds.replace('::', '.'))
+      infoSpec = """Qt's '%s', which '%s[%s, %s]' gives. It is completed
+      here, in the file of the class whose rituals it has.""" % (
+          mapped['mapType'], pattern, *spelled)
       if names:
         infoSpec = """%s Qt has a name of its own for it.""" % infoSpec
       lines.extend(('', ''))
       lines.extend(self._wrapWords(infoSpec, '#  '))
+      lines.extend(brought)
       lines.append('%s%s.createKind(' % (
           ''.join('%s = ' % name for name in names), pattern))
       lines.append("    %s, %s, '%s'," % (
-          key, className, mapped['crossing']))
+          spelled[0], spelled[1], mapped['valueSide']['crossing']))
+      if mapped['keySide']['crossing'] not in ('text', 'number'):
+        lines.append("    keyCrossing='%s'," % mapped['keySide']['crossing'])
       if names:
         lines.append("    name='%s'," % names[0])
       for role in MAP_ROLES:
@@ -1559,7 +1593,7 @@ class ClassText:
       indent: str,
   ) -> List[str]:
     """
-    Gives the lines that make the class of one kind of list and collect
+    Gives the lines that make one specialization of a list and collect
     it in 'QList': at the end of the file for the class of the file, in
     the class body under the class or enum Qt writes inside the class
     for one of those, so that a signature further down names it.

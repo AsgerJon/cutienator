@@ -127,9 +127,8 @@ class CallContextData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-callcontextdata.html#CallContextData
     """
     #  QV4::Heap::CallContextData::CallContextData()
-    self._noteCreation(CallContextData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap15CallContextDataC1Ev',
-    ))
+    self._noteCreation(CallContextData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap15CallContextDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CallContextData) -> None:
@@ -150,10 +149,9 @@ class CallContextData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::CallContextData::CallContextData(const
     #      QV4::Heap::CallContextData &other)
-    self._noteCreation(CallContextData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap15CallContextDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::CallContextData'),
-    ))
+    self._noteCreation(CallContextData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap15CallContextDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::CallContextData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

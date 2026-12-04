@@ -148,10 +148,9 @@ class QQuickPinchEvent(QObject):
       The text Qt gave back.
     """
     #  QString QQuickPinchEvent::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickPinchEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickPinchEvent2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -981,10 +980,9 @@ class QQuickPinchEvent(QObject):
     """
     #  QQuickPinchEvent::QQuickPinchEvent(QPointF c, qreal s, qreal a, qreal
     #      r)
-    self._noteCreation(QQuickPinchEvent, lambda: Rituals.call(
-        'ritual_ZN16QQuickPinchEventC1E7QPointFddd',
-        self._valueOf(c, 'QPointF'), s, a, r,
-    ))
+    self._noteCreation(QQuickPinchEvent, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickPinchEventC1E7QPointFddd',
+        self._valueOf(c, 'QPointF'), s, a, r))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

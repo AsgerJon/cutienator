@@ -131,10 +131,10 @@ class OffscreenSurfaceHelper(QObject):
     """
     #  QString Qt3DRender::Render::OffscreenSurfaceHelper::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22OffscreenSurfaceHelper2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,11 +337,11 @@ class OffscreenSurfaceHelper(QObject):
     #  Qt3DRender::Render::OffscreenSurfaceHelper::
     #      OffscreenSurfaceHelper(AbstractRenderer *renderer, QObject
     #      *parent)
-    self._noteCreation(OffscreenSurfaceHelper, lambda: Rituals.call(
+    self._noteCreation(OffscreenSurfaceHelper, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22OffscreenSurfaceHelperC1EPNS0_16Abst'
-        'ractRendererEP7QObject',
-        self._addressOf(renderer), self._addressOf(parent, 'QObject'),
-    ))
+        'ractRendererEP7QObject', self._addressOf(renderer),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

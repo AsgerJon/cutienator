@@ -398,9 +398,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       """
       #  QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData()
       self._noteCreation(
-          QQuick3DParticleLineParticle.FadeOutLineData, lambda: Rituals.call(
-              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1Ev',
-          ))
+          QQuick3DParticleLineParticle.FadeOutLineData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -427,11 +429,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       #  QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData(const
       #      QQuick3DParticleLineParticle::FadeOutLineData &other)
       self._noteCreation(
-          QQuick3DParticleLineParticle.FadeOutLineData, lambda: Rituals.call(
+          QQuick3DParticleLineParticle.FadeOutLineData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -804,9 +806,9 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       """
       #  QQuick3DParticleLineParticle::LineData::LineData()
       self._noteCreation(
-          QQuick3DParticleLineParticle.LineData, lambda: Rituals.call(
-              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev',
-          ))
+          QQuick3DParticleLineParticle.LineData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleLineParticle.LineData) -> None:
@@ -829,10 +831,10 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       #  QQuick3DParticleLineParticle::LineData::LineData(const
       #      QQuick3DParticleLineParticle::LineData &other)
       self._noteCreation(
-          QQuick3DParticleLineParticle.LineData, lambda: Rituals.call(
+          QQuick3DParticleLineParticle.LineData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1096,9 +1098,10 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       """
       #  QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader()
       self._noteCreation(
-          QQuick3DParticleLineParticle.LineDataHeader, lambda: Rituals.call(
-              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev',
-          ))
+          QQuick3DParticleLineParticle.LineDataHeader,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1125,11 +1128,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       #  QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader(const
       #      QQuick3DParticleLineParticle::LineDataHeader &other)
       self._noteCreation(
-          QQuick3DParticleLineParticle.LineDataHeader, lambda: Rituals.call(
+          QQuick3DParticleLineParticle.LineDataHeader,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1283,11 +1286,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       #  QQuick3DParticleLineParticle::LineParticleUpdateNode::
       #      LineParticleUpdateNode(QQuick3DNode *parent)
       self._noteCreation(
-          QQuick3DParticleLineParticle.LineParticleUpdateNode, lambda: Rituals.call(
+          QQuick3DParticleLineParticle.LineParticleUpdateNode,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle22LineParticleUpdateN'
-              'odeC1EP12QQuick3DNode',
-              self._addressOf(parent),
-          ))
+              'odeC1EP12QQuick3DNode', self._addressOf(parent)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1395,10 +1398,10 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     """
     #  QString QQuick3DParticleLineParticle::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN28QQuick3DParticleLineParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2122,10 +2125,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     """
     #  QQuick3DParticleLineParticle::QQuick3DParticleLineParticle(
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleLineParticle, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DParticleLineParticleC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DParticleLineParticle, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN28QQuick3DParticleLineParticleC1EP12QQuick3DNode',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

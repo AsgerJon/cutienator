@@ -291,9 +291,8 @@ class DomLocale(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domlocale.html#DomLocale
     """
     #  DomLocale::DomLocale()
-    self._noteCreation(DomLocale, lambda: Rituals.call(
-        'ritual_ZN9DomLocaleC1Ev',
-    ))
+    self._noteCreation(DomLocale, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomLocaleC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

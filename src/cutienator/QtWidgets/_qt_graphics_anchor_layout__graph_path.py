@@ -228,9 +228,8 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtgraphicsanchorlayout-graphpath.html#GraphPath
     """
     #  QtGraphicsAnchorLayout::GraphPath::GraphPath()
-    self._noteCreation(GraphPath, lambda: Rituals.call(
-        'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1Ev',
-    ))
+    self._noteCreation(GraphPath, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GraphPath) -> None:
@@ -252,10 +251,9 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
     """
     #  QtGraphicsAnchorLayout::GraphPath::GraphPath(const
     #      QtGraphicsAnchorLayout::GraphPath &other)
-    self._noteCreation(GraphPath, lambda: Rituals.call(
-        'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(GraphPath, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

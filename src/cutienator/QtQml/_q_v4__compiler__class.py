@@ -271,9 +271,8 @@ class Class(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-class-method.html#Method
       """
       #  QV4::Compiler::Class::Method::Method()
-      self._noteCreation(Class.Method, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler5Class6MethodC1Ev',
-      ))
+      self._noteCreation(Class.Method, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler5Class6MethodC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Class.Method) -> None:
@@ -295,10 +294,9 @@ class Class(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Class::Method::Method(const
       #      QV4::Compiler::Class::Method &other)
-      self._noteCreation(Class.Method, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler5Class6MethodC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Class.Method, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler5Class6MethodC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,9 +510,8 @@ class Class(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-compiler-class.html#Class
     """
     #  QV4::Compiler::Class::Class()
-    self._noteCreation(Class, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler5ClassC1Ev',
-    ))
+    self._noteCreation(Class, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler5ClassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Class) -> None:
@@ -532,9 +529,9 @@ class Class(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Compiler::Class::Class(const QV4::Compiler::Class &other)
-    self._noteCreation(Class, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler5ClassC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Class, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler5ClassC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

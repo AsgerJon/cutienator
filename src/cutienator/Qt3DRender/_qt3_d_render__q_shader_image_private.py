@@ -296,9 +296,8 @@ class QShaderImagePrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qshaderimageprivate.html
     """
     #  Qt3DRender::QShaderImagePrivate::QShaderImagePrivate()
-    self._noteCreation(QShaderImagePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QShaderImagePrivateC1Ev',
-    ))
+    self._noteCreation(QShaderImagePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QShaderImagePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -205,9 +205,8 @@ class QDomEntity(QDomNode):
     Qt's own words: https://doc.qt.io/qt-6/qdomentity.html#QDomEntity
     """
     #  QDomEntity::QDomEntity()
-    self._noteCreation(QDomEntity, lambda: Rituals.call(
-        'ritual_ZN10QDomEntityC1Ev',
-    ))
+    self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN10QDomEntityC1Ev'))
 
   @overload(THIS)
   def __init__(self, entity: QDomEntity) -> None:
@@ -225,9 +224,8 @@ class QDomEntity(QDomNode):
       own.
     """
     #  QDomEntity::QDomEntity(const QDomEntity &entity)
-    self._noteCreation(QDomEntity, lambda: Rituals.call(
-        'ritual_ZN10QDomEntityC1ERKS_', self._valueOf(entity),
-    ))
+    self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN10QDomEntityC1ERKS_', self._valueOf(entity)))
 
   @overload(QDomEntityPrivate)
   @overload(NoneType)
@@ -246,9 +244,9 @@ class QDomEntity(QDomNode):
       object.
     """
     #  QDomEntity::QDomEntity(QDomEntityPrivate *a0)
-    self._noteCreation(QDomEntity, lambda: Rituals.call(
-        'ritual_ZN10QDomEntityC1EP17QDomEntityPrivate', self._addressOf(a0),
-    ))
+    self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN10QDomEntityC1EP17QDomEntityPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

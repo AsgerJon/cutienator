@@ -376,9 +376,9 @@ class QRhiGraphicsPipeline(QRhiResource):
       """
       #  QRhiGraphicsPipeline::StencilOpState::StencilOpState()
       self._noteCreation(
-          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.call(
-              'ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1Ev',
-          ))
+          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGraphicsPipeline.StencilOpState) -> None:
@@ -401,10 +401,10 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  QRhiGraphicsPipeline::StencilOpState::StencilOpState(const
       #      QRhiGraphicsPipeline::StencilOpState &other)
       self._noteCreation(
-          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.call(
+          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,9 +590,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       """
       #  QRhiGraphicsPipeline::TargetBlend::TargetBlend()
       self._noteCreation(
-          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.call(
-              'ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1Ev',
-          ))
+          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGraphicsPipeline.TargetBlend) -> None:
@@ -615,10 +614,10 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  QRhiGraphicsPipeline::TargetBlend::TargetBlend(const
       #      QRhiGraphicsPipeline::TargetBlend &other)
       self._noteCreation(
-          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.call(
+          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2386,10 +2385,9 @@ class QRhiGraphicsPipeline(QRhiResource):
       object.
     """
     #  QRhiGraphicsPipeline::QRhiGraphicsPipeline(QRhiImplementation *rhi)
-    self._noteCreation(QRhiGraphicsPipeline, lambda: Rituals.call(
-        'ritual_ZN20QRhiGraphicsPipelineC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QRhiGraphicsPipeline, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QRhiGraphicsPipelineC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -149,10 +149,9 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QCoreApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def arguments() -> QStringList:
@@ -168,7 +167,8 @@ class QCoreApplication(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCoreApplication::arguments()
-    address = Rituals.call('ritual_ZN16QCoreApplication9argumentsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication9argumentsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -195,11 +195,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::setAttribute(Qt::ApplicationAttribute
     #      attribute, bool on)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication12setAttributeEN2Qt20ApplicationAttribu'
-        'teEb',
-        attribute.value, on,
-    )
+        'teEb', attribute.value, on)
 
   @staticmethod
   @overload(Qt.ApplicationAttribute)
@@ -219,11 +218,10 @@ class QCoreApplication(QObject):
     """
     #  bool QCoreApplication::testAttribute(Qt::ApplicationAttribute
     #      attribute)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication13testAttributeEN2Qt20ApplicationAttrib'
-        'uteE',
-        attribute.value,
-    )
+        'uteE', attribute.value)
 
   @staticmethod
   @overload(str)
@@ -242,10 +240,10 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::setOrganizationDomain(const QString &orgDomain)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication21setOrganizationDomainERK7QString',
-        orgDomain,
-    )
+        orgDomain)
 
   @staticmethod
   def organizationDomain() -> str:
@@ -262,7 +260,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::organizationDomain()
-    return Rituals.call('ritual_ZN16QCoreApplication18organizationDomainEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication18organizationDomainEv')
 
   @staticmethod
   @overload(str)
@@ -281,10 +280,10 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::setOrganizationName(const QString &orgName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication19setOrganizationNameERK7QString',
-        orgName,
-    )
+        orgName)
 
   @staticmethod
   def organizationName() -> str:
@@ -301,7 +300,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::organizationName()
-    return Rituals.call('ritual_ZN16QCoreApplication16organizationNameEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication16organizationNameEv')
 
   @staticmethod
   @overload(str)
@@ -320,10 +320,10 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::setApplicationName(const QString &application)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication18setApplicationNameERK7QString',
-        application,
-    )
+        application)
 
   @staticmethod
   def applicationName() -> str:
@@ -340,7 +340,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::applicationName()
-    return Rituals.call('ritual_ZN16QCoreApplication15applicationNameEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication15applicationNameEv')
 
   @staticmethod
   @overload(str)
@@ -359,10 +360,10 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::setApplicationVersion(const QString &version)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication21setApplicationVersionERK7QString',
-        version,
-    )
+        version)
 
   @staticmethod
   def applicationVersion() -> str:
@@ -379,7 +380,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::applicationVersion()
-    return Rituals.call('ritual_ZN16QCoreApplication18applicationVersionEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication18applicationVersionEv')
 
   @staticmethod
   @overload(bool)
@@ -397,7 +399,8 @@ class QCoreApplication(QObject):
       Passed on as it is.
     """
     #  void QCoreApplication::setSetuidAllowed(bool allow)
-    Rituals.call('ritual_ZN16QCoreApplication16setSetuidAllowedEb', allow)
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication16setSetuidAllowedEb', allow)
 
   @staticmethod
   def isSetuidAllowed() -> bool:
@@ -408,7 +411,8 @@ class QCoreApplication(QObject):
     https://doc.qt.io/qt-6/qcoreapplication.html#isSetuidAllowed
     """
     #  bool QCoreApplication::isSetuidAllowed()
-    return Rituals.call('ritual_ZN16QCoreApplication15isSetuidAllowedEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication15isSetuidAllowedEv')
 
   @staticmethod
   def instance() -> Optional[QCoreApplication]:
@@ -425,7 +429,8 @@ class QCoreApplication(QObject):
       no object.
     """
     #  QCoreApplication *QCoreApplication::instance()
-    address = Rituals.call('ritual_ZN16QCoreApplication8instanceEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication8instanceEv')
     return QCoreApplication._cuteAt(address)
 
   @staticmethod
@@ -437,7 +442,8 @@ class QCoreApplication(QObject):
     https://doc.qt.io/qt-6/qcoreapplication.html#instanceExists
     """
     #  bool QCoreApplication::instanceExists()
-    return Rituals.call('ritual_ZN16QCoreApplication14instanceExistsEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication14instanceExistsEv')
 
   @staticmethod
   def exec() -> int:
@@ -447,7 +453,7 @@ class QCoreApplication(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#exec
     """
     #  int QCoreApplication::exec()
-    return Rituals.call('ritual_ZN16QCoreApplication4execEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN16QCoreApplication4execEv')
 
   @staticmethod
   @overload()
@@ -472,11 +478,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::processEvents(QEventLoop::ProcessEventsFlags
     #      flags)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication13processEventsE6QFlagsIN10QEventLoop17'
-        'ProcessEventsFlagEE',
-        flags.value,
-    )
+        'ProcessEventsFlagEE', flags.value)
 
   @staticmethod
   @overload(QEventLoop.ProcessEventsFlags, int)
@@ -503,11 +508,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::processEvents(QEventLoop::ProcessEventsFlags
     #      flags, int maxtime)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication13processEventsE6QFlagsIN10QEventLoop17'
-        'ProcessEventsFlagEEi',
-        flags.value, maxtime,
-    )
+        'ProcessEventsFlagEEi', flags.value, maxtime)
 
   @staticmethod
   @overload(QEventLoop.ProcessEventsFlags, QDeadlineTimer)
@@ -535,11 +539,11 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::processEvents(QEventLoop::ProcessEventsFlags
     #      flags, QDeadlineTimer deadline)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication13processEventsE6QFlagsIN10QEventLoop17'
-        'ProcessEventsFlagEE14QDeadlineTimer',
-        flags.value, CuteMixin._valueOf(deadline),
-    )
+        'ProcessEventsFlagEE14QDeadlineTimer', flags.value,
+        CuteMixin._valueOf(deadline))
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -568,11 +572,10 @@ class QCoreApplication(QObject):
       object.
     """
     #  bool QCoreApplication::sendEvent(QObject *receiver, QEvent *event)
-    return Rituals.call(
-        'ritual_ZN16QCoreApplication9sendEventEP7QObjectP6QEvent',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication9sendEventEP7QObjectP6QEvent',
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
-    )
+        CuteMixin._addressOf(event))
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -610,11 +613,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::postEvent(QObject *receiver, QEvent *event, int
     #      priority)
-    Rituals.call(
-        'ritual_ZN16QCoreApplication9postEventEP7QObjectP6QEventi',
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication9postEventEP7QObjectP6QEventi',
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event), priority,
-    )
+        CuteMixin._addressOf(event), priority)
 
   @staticmethod
   @overload()
@@ -645,10 +647,9 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::sendPostedEvents(QObject *receiver, int
     #      event_type)
-    Rituals.call(
-        'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver, 'QObject'), event_type,
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti',
+        CuteMixin._addressOf(receiver, 'QObject'), event_type)
 
   @staticmethod
   @overload(QObject)
@@ -678,10 +679,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::removePostedEvents(QObject *receiver, int
     #      eventType)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication18removePostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver, 'QObject'), eventType,
-    )
+        CuteMixin._addressOf(receiver, 'QObject'), eventType)
 
   @staticmethod
   def eventDispatcher() -> Optional[QAbstractEventDispatcher]:
@@ -700,7 +701,8 @@ class QCoreApplication(QObject):
       no object.
     """
     #  QAbstractEventDispatcher *QCoreApplication::eventDispatcher()
-    address = Rituals.call('ritual_ZN16QCoreApplication15eventDispatcherEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication15eventDispatcherEv')
     from . import QAbstractEventDispatcher
     return QAbstractEventDispatcher._cuteAt(address)
 
@@ -727,11 +729,10 @@ class QCoreApplication(QObject):
     """
     #  void QCoreApplication::setEventDispatcher(QAbstractEventDispatcher
     #      *eventDispatcher)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication18setEventDispatcherEP24QAbstractEventD'
-        'ispatcher',
-        CuteMixin._addressOf(eventDispatcher),
-    )
+        'ispatcher', CuteMixin._addressOf(eventDispatcher))
 
   @staticmethod
   def startingUp() -> bool:
@@ -741,7 +742,8 @@ class QCoreApplication(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#startingUp
     """
     #  bool QCoreApplication::startingUp()
-    return Rituals.call('ritual_ZN16QCoreApplication10startingUpEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication10startingUpEv')
 
   @staticmethod
   def closingDown() -> bool:
@@ -751,7 +753,8 @@ class QCoreApplication(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#closingDown
     """
     #  bool QCoreApplication::closingDown()
-    return Rituals.call('ritual_ZN16QCoreApplication11closingDownEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication11closingDownEv')
 
   @staticmethod
   def applicationDirPath() -> str:
@@ -768,7 +771,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::applicationDirPath()
-    return Rituals.call('ritual_ZN16QCoreApplication18applicationDirPathEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication18applicationDirPathEv')
 
   @staticmethod
   def applicationFilePath() -> str:
@@ -785,7 +789,8 @@ class QCoreApplication(QObject):
       The text Qt gave back.
     """
     #  QString QCoreApplication::applicationFilePath()
-    return Rituals.call('ritual_ZN16QCoreApplication19applicationFilePathEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication19applicationFilePathEv')
 
   @staticmethod
   def applicationPid() -> int:
@@ -796,7 +801,8 @@ class QCoreApplication(QObject):
     https://doc.qt.io/qt-6/qcoreapplication.html#applicationPid
     """
     #  qint64 QCoreApplication::applicationPid()
-    return Rituals.call('ritual_ZN16QCoreApplication14applicationPidEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication14applicationPidEv')
 
   @staticmethod
   @overload(QStringList)
@@ -817,10 +823,10 @@ class QCoreApplication(QObject):
       an element does not fit.
     """
     #  void QCoreApplication::setLibraryPaths(const QStringList &a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication15setLibraryPathsERK5QListI7QStringE',
-        CuteMixin._valueOf(paths),
-    )
+        CuteMixin._valueOf(paths))
 
   @staticmethod
   def libraryPaths() -> QStringList:
@@ -836,7 +842,8 @@ class QCoreApplication(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCoreApplication::libraryPaths()
-    address = Rituals.call('ritual_ZN16QCoreApplication12libraryPathsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication12libraryPathsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -855,9 +862,9 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::addLibraryPath(const QString &a0)
-    Rituals.call(
-        'ritual_ZN16QCoreApplication14addLibraryPathERK7QString', path,
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication14addLibraryPathERK7QString',
+        path)
 
   @staticmethod
   @overload(str)
@@ -875,9 +882,9 @@ class QCoreApplication(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::removeLibraryPath(const QString &a0)
-    Rituals.call(
-        'ritual_ZN16QCoreApplication17removeLibraryPathERK7QString', path,
-    )
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN16QCoreApplication17removeLibraryPathERK7QString', path)
 
   @staticmethod
   @overload(QTranslator)
@@ -898,10 +905,10 @@ class QCoreApplication(QObject):
       object.
     """
     #  bool QCoreApplication::installTranslator(QTranslator *messageFile)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication17installTranslatorEP11QTranslator',
-        CuteMixin._addressOf(messageFile),
-    )
+        CuteMixin._addressOf(messageFile))
 
   @staticmethod
   @overload(QTranslator)
@@ -922,10 +929,10 @@ class QCoreApplication(QObject):
       object.
     """
     #  bool QCoreApplication::removeTranslator(QTranslator *messageFile)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication16removeTranslatorEP11QTranslator',
-        CuteMixin._addressOf(messageFile),
-    )
+        CuteMixin._addressOf(messageFile))
 
   @staticmethod
   @overload(str, str)
@@ -984,11 +991,10 @@ class QCoreApplication(QObject):
     """
     #  QString QCoreApplication::translate(const char *context, const char
     #      *key, const char *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN16QCoreApplication9translateEPKcS1_S1_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication9translateEPKcS1_S1_i',
         CuteMixin._bytesOf(context), CuteMixin._bytesOf(key),
-        CuteMixin._bytesOf(disambiguation), n,
-    )
+        CuteMixin._bytesOf(disambiguation), n)
 
   @staticmethod
   def isQuitLockEnabled() -> bool:
@@ -999,7 +1005,8 @@ class QCoreApplication(QObject):
     https://doc.qt.io/qt-6/qcoreapplication.html#isQuitLockEnabled
     """
     #  bool QCoreApplication::isQuitLockEnabled()
-    return Rituals.call('ritual_ZN16QCoreApplication17isQuitLockEnabledEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication17isQuitLockEnabledEv')
 
   @staticmethod
   @overload(bool)
@@ -1017,9 +1024,9 @@ class QCoreApplication(QObject):
       Passed on as it is.
     """
     #  void QCoreApplication::setQuitLockEnabled(bool enabled)
-    Rituals.call(
-        'ritual_ZN16QCoreApplication18setQuitLockEnabledEb', enabled,
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplication18setQuitLockEnabledEb',
+        enabled)
 
   @staticmethod
   def quit() -> None:
@@ -1029,7 +1036,7 @@ class QCoreApplication(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#quit
     """
     #  void QCoreApplication::quit()
-    Rituals.call('ritual_ZN16QCoreApplication4quitEv')
+    Rituals.callFrom('QtCore', 'ritual_ZN16QCoreApplication4quitEv')
 
   @staticmethod
   @overload()
@@ -1047,7 +1054,7 @@ class QCoreApplication(QObject):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  void QCoreApplication::exit(int retcode)
-    Rituals.call('ritual_ZN16QCoreApplication4exitEi', retcode)
+    Rituals.callFrom('QtCore', 'ritual_ZN16QCoreApplication4exitEi', retcode)
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -1078,12 +1085,11 @@ class QCoreApplication(QObject):
     """
     #  bool QCoreApplication::sendSpontaneousEvent(QObject *receiver, QEvent
     #      *event)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication20sendSpontaneousEventEP7QObjectP6QEven'
-        't',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
-    )
+        't', CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event))
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -1113,11 +1119,11 @@ class QCoreApplication(QObject):
       object.
     """
     #  bool QCoreApplication::notifyInternal2(QObject *receiver, QEvent *a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication15notifyInternal2EP7QObjectP6QEvent',
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
-    )
+        CuteMixin._addressOf(event))
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -1160,11 +1166,11 @@ class QCoreApplication(QObject):
     """
     #  bool QCoreApplication::forwardEvent(QObject *receiver, QEvent *event,
     #      QEvent *originatingEvent)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QCoreApplication12forwardEventEP7QObjectP6QEventS3_',
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event), CuteMixin._addressOf(originatingEvent),
-    )
+        CuteMixin._addressOf(event), CuteMixin._addressOf(originatingEvent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1323,10 +1329,9 @@ class QCoreApplication(QObject):
       Passed on as it is. May be left out, as in Qt: it is then 396288.
     """
     #  QCoreApplication::QCoreApplication(int &argc, char **argv, int a2)
-    self._noteCreation(QCoreApplication, lambda: Rituals.call(
-        'ritual_ZN16QCoreApplicationC1ERiPPci',
-        *self._startTextsOf(argv), a2,
-    ))
+    self._noteCreation(QCoreApplication, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplicationC1ERiPPci',
+        *self._startTextsOf(argv), a2))
     self._getUglySide()
 
   @overload(QCoreApplicationPrivate)
@@ -1347,10 +1352,9 @@ class QCoreApplication(QObject):
       change: the change is seen in the object.
     """
     #  QCoreApplication::QCoreApplication(QCoreApplicationPrivate &p)
-    self._noteCreation(QCoreApplication, lambda: Rituals.call(
-        'ritual_ZN16QCoreApplicationC1ER23QCoreApplicationPrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QCoreApplication, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCoreApplicationC1ER23QCoreApplicationPrivate',
+        self._addressOf(p)))
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

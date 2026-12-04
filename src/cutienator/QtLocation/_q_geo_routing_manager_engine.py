@@ -138,10 +138,9 @@ class QGeoRoutingManagerEngine(QObject):
     """
     #  QString QGeoRoutingManagerEngine::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QGeoRoutingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QGeoRoutingManagerEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,11 +745,11 @@ class QGeoRoutingManagerEngine(QObject):
     """
     #  QGeoRoutingManagerEngine::QGeoRoutingManagerEngine(const QVariantMap
     #      &parameters, QObject *parent)
-    self._noteCreation(QGeoRoutingManagerEngine, lambda: Rituals.call(
+    self._noteCreation(QGeoRoutingManagerEngine, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN24QGeoRoutingManagerEngineC1ERK4QMapI7QString8QVariantEP7'
-        'QObject',
-        self._valueOf(parameters), self._addressOf(parent, 'QObject'),
-    ))
+        'QObject', self._valueOf(parameters),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

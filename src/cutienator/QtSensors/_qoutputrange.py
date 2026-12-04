@@ -185,9 +185,8 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qoutputrange.html#qoutputrange
     """
     #  qoutputrange::qoutputrange()
-    self._noteCreation(qoutputrange, lambda: Rituals.call(
-        'ritual_ZN12qoutputrangeC1Ev',
-    ))
+    self._noteCreation(qoutputrange, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN12qoutputrangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: qoutputrange) -> None:
@@ -205,9 +204,8 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  qoutputrange::qoutputrange(const qoutputrange &other)
-    self._noteCreation(qoutputrange, lambda: Rituals.call(
-        'ritual_ZN12qoutputrangeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(qoutputrange, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN12qoutputrangeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

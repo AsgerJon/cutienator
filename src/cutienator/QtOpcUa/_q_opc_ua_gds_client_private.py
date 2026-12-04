@@ -1323,9 +1323,8 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qopcuagdsclientprivate.html#QOpcUaGdsClientPrivate
     """
     #  QOpcUaGdsClientPrivate::QOpcUaGdsClientPrivate()
-    self._noteCreation(QOpcUaGdsClientPrivate, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaGdsClientPrivateC1Ev',
-    ))
+    self._noteCreation(QOpcUaGdsClientPrivate, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN22QOpcUaGdsClientPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

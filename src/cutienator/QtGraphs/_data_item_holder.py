@@ -233,9 +233,8 @@ class DataItemHolder(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dataitemholder.html#DataItemHolder
     """
     #  DataItemHolder::DataItemHolder()
-    self._noteCreation(DataItemHolder, lambda: Rituals.call(
-        'ritual_ZN14DataItemHolderC1Ev',
-    ))
+    self._noteCreation(DataItemHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14DataItemHolderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DataItemHolder) -> None:
@@ -253,9 +252,9 @@ class DataItemHolder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  DataItemHolder::DataItemHolder(const DataItemHolder &other)
-    self._noteCreation(DataItemHolder, lambda: Rituals.call(
-        'ritual_ZN14DataItemHolderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DataItemHolder, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14DataItemHolderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

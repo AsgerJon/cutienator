@@ -102,10 +102,10 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::RuntimeHelpers::objectDefaultValue(const Object
     #      *object, int typeHint)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers18objectDefaultValueEPKNS_6ObjectEi',
-        CuteMixin._addressOf(object), typeHint,
-    )
+        CuteMixin._addressOf(object), typeHint)
 
   @staticmethod
   @overload(WAIT['QV4.Value'], QV4.TypeHint)
@@ -129,11 +129,10 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::RuntimeHelpers::toPrimitive(const Value &value,
     #      TypeHint typeHint)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers11toPrimitiveERKNS_5ValueENS_8TypeHin'
-        'tE',
-        CuteMixin._valueOf(value), typeHint.value,
-    )
+        'tE', CuteMixin._valueOf(value), typeHint.value)
 
   @staticmethod
   @overload(
@@ -176,12 +175,11 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::RuntimeHelpers::ordinaryToPrimitive(ExecutionEngine
     #      *engine, const Object *object, String *typeHint)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers19ordinaryToPrimitiveEPNS_15Execution'
-        'EngineEPKNS_6ObjectEPNS_6StringE',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object),
-        CuteMixin._addressOf(typeHint),
-    )
+        'EngineEPKNS_6ObjectEPNS_6StringE', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._addressOf(typeHint))
 
   @staticmethod
   @overload(str)
@@ -200,9 +198,9 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  double QV4::RuntimeHelpers::stringToNumber(const QString &s)
-    return Rituals.call(
-        'ritual_ZN3QV414RuntimeHelpers14stringToNumberERK7QString', s,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414RuntimeHelpers14stringToNumberERK7QString',
+        s)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], float)
@@ -238,11 +236,10 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  Heap::String *QV4::RuntimeHelpers::stringFromNumber(ExecutionEngine
     #      *engine, double number)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers16stringFromNumberEPNS_15ExecutionEng'
-        'ineEd',
-        CuteMixin._addressOf(engine), number,
-    )
+        'ineEd', CuteMixin._addressOf(engine), number)
     return QV4.Heap.String._cuteAt(address)
 
   @staticmethod
@@ -261,10 +258,9 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  double QV4::RuntimeHelpers::toNumber(const Value &value)
-    return Rituals.call(
-        'ritual_ZN3QV414RuntimeHelpers8toNumberERKNS_5ValueE',
-        CuteMixin._valueOf(value),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414RuntimeHelpers8toNumberERKNS_5ValueE',
+        CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(QString, float)
@@ -298,10 +294,9 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::RuntimeHelpers::numberToString(QString *result, double num,
     #      int radix)
-    Rituals.call(
-        'ritual_ZN3QV414RuntimeHelpers14numberToStringEP7QStringdi',
-        CuteMixin._addressOf(result), num, radix,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414RuntimeHelpers14numberToStringEP7QStringdi',
+        CuteMixin._addressOf(result), num, radix)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
@@ -345,11 +340,11 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  Heap::String *QV4::RuntimeHelpers::convertToString(ExecutionEngine
     #      *engine, Value value, TypeHint a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers15convertToStringEPNS_15ExecutionEngi'
-        'neENS_5ValueENS_8TypeHintE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(value), hint.value,
-    )
+        'neENS_5ValueENS_8TypeHintE', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(value), hint.value)
     return QV4.Heap.String._cuteAt(address)
 
   @staticmethod
@@ -387,11 +382,11 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  Heap::Object *QV4::RuntimeHelpers::convertToObject(ExecutionEngine
     #      *engine, const Value &value)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers15convertToObjectEPNS_15ExecutionEngi'
-        'neERKNS_5ValueE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
-    )
+        'neERKNS_5ValueE', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(value))
     return QV4.Heap.Object._cuteAt(address)
 
   @staticmethod
@@ -416,10 +411,10 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Bool QV4::RuntimeHelpers::equalHelper(const Value &x, const Value &y)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers11equalHelperERKNS_5ValueES3_',
-        CuteMixin._valueOf(x), CuteMixin._valueOf(y),
-    )
+        CuteMixin._valueOf(x), CuteMixin._valueOf(y))
 
   @staticmethod
   @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
@@ -443,10 +438,10 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Bool QV4::RuntimeHelpers::strictEqual(const Value &x, const Value &y)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers11strictEqualERKNS_5ValueES3_',
-        CuteMixin._valueOf(x), CuteMixin._valueOf(y),
-    )
+        CuteMixin._valueOf(x), CuteMixin._valueOf(y))
 
   @staticmethod
   @overload(
@@ -481,12 +476,11 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::RuntimeHelpers::addHelper(ExecutionEngine *engine,
     #      const Value &left, const Value &right)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414RuntimeHelpers9addHelperEPNS_15ExecutionEngineERKNS'
-        '_5ValueES5_',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
-        CuteMixin._valueOf(right),
-    )
+        '_5ValueES5_', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(left), CuteMixin._valueOf(right))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,9 +545,8 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-runtimehelpers.html#RuntimeHelpers
     """
     #  QV4::RuntimeHelpers::RuntimeHelpers()
-    self._noteCreation(RuntimeHelpers, lambda: Rituals.call(
-        'ritual_ZN3QV414RuntimeHelpersC1Ev',
-    ))
+    self._noteCreation(RuntimeHelpers, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414RuntimeHelpersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RuntimeHelpers) -> None:
@@ -572,9 +565,9 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::RuntimeHelpers::RuntimeHelpers(const QV4::RuntimeHelpers &other)
-    self._noteCreation(RuntimeHelpers, lambda: Rituals.call(
-        'ritual_ZN3QV414RuntimeHelpersC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(RuntimeHelpers, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414RuntimeHelpersC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,9 +139,8 @@ class AbstractState(DocumentModel.StateContainer):
     https://doc.qt.io/qt-6/documentmodel-abstractstate.html#AbstractState
     """
     #  DocumentModel::AbstractState::AbstractState()
-    self._noteCreation(AbstractState, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel13AbstractStateC1Ev',
-    ))
+    self._noteCreation(AbstractState, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel13AbstractStateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

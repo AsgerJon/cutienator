@@ -123,10 +123,9 @@ class QQuickTabButton(QQuickAbstractButton):
       The text Qt gave back.
     """
     #  QString QQuickTabButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickTabButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickTabButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,10 +242,9 @@ class QQuickTabButton(QQuickAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTabButton::QQuickTabButton(QQuickItem *parent)
-    self._noteCreation(QQuickTabButton, lambda: Rituals.call(
-        'ritual_ZN15QQuickTabButtonC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTabButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickTabButtonC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -336,9 +336,8 @@ class ObjectPicker(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-objectpicker.html#ObjectPicker
     """
     #  Qt3DRender::Render::ObjectPicker::ObjectPicker()
-    self._noteCreation(ObjectPicker, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12ObjectPickerC1Ev',
-    ))
+    self._noteCreation(ObjectPicker, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ObjectPickerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

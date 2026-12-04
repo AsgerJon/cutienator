@@ -133,10 +133,10 @@ class QQuickScrollIndicatorAttached(QObject):
     """
     #  QString QQuickScrollIndicatorAttached::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN29QQuickScrollIndicatorAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +326,11 @@ class QQuickScrollIndicatorAttached(QObject):
     """
     #  QQuickScrollIndicatorAttached::QQuickScrollIndicatorAttached(QObject
     #      *parent)
-    self._noteCreation(QQuickScrollIndicatorAttached, lambda: Rituals.call(
-        'ritual_ZN29QQuickScrollIndicatorAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickScrollIndicatorAttached, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN29QQuickScrollIndicatorAttachedC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

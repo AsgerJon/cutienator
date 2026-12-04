@@ -251,9 +251,8 @@ class Pragma(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-pragma.html#Pragma
     """
     #  QmlIR::Pragma::Pragma()
-    self._noteCreation(Pragma, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6PragmaC1Ev',
-    ))
+    self._noteCreation(Pragma, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6PragmaC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Pragma) -> None:
@@ -271,9 +270,8 @@ class Pragma(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QmlIR::Pragma::Pragma(const QmlIR::Pragma &other)
-    self._noteCreation(Pragma, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6PragmaC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Pragma, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6PragmaC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

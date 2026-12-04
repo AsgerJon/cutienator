@@ -150,10 +150,10 @@ class QQuickWebEngineNewWindowRequest(QWebEngineNewWindowRequest):
     """
     #  QString QQuickWebEngineNewWindowRequest::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN31QQuickWebEngineNewWindowRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

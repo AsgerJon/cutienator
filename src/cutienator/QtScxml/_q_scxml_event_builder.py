@@ -501,9 +501,8 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmleventbuilder.html#QScxmlEventBuilder
     """
     #  QScxmlEventBuilder::QScxmlEventBuilder()
-    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.call(
-        'ritual_ZN18QScxmlEventBuilderC1Ev',
-    ))
+    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN18QScxmlEventBuilderC1Ev'))
 
   @overload(
       QScxmlStateMachine, str, WAIT['QScxmlExecutableContent.DoneData'],
@@ -543,11 +542,11 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     #  QScxmlEventBuilder::QScxmlEventBuilder(QScxmlStateMachine
     #      *stateMachine, const QString &eventName, const
     #      QScxmlExecutableContent::DoneData *doneData)
-    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.call(
+    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN18QScxmlEventBuilderC1EP18QScxmlStateMachineRK7QStringPKN'
-        '23QScxmlExecutableContent8DoneDataE',
-        self._addressOf(stateMachine), eventName, self._addressOf(doneData),
-    ))
+        '23QScxmlExecutableContent8DoneDataE', self._addressOf(stateMachine),
+        eventName, self._addressOf(doneData)))
 
   @overload(QScxmlStateMachine, WAIT['QScxmlExecutableContent.Send'])
   @overload(NoneType, WAIT['QScxmlExecutableContent.Send'])
@@ -578,11 +577,11 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEventBuilder::QScxmlEventBuilder(QScxmlStateMachine
     #      *stateMachine, const QScxmlExecutableContent::Send &send)
-    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.call(
+    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN18QScxmlEventBuilderC1EP18QScxmlStateMachineRKN23QScxmlEx'
-        'ecutableContent4SendE',
-        self._addressOf(stateMachine), self._valueOf(send),
-    ))
+        'ecutableContent4SendE', self._addressOf(stateMachine),
+        self._valueOf(send)))
 
   @overload(THIS)
   def __init__(self, other: QScxmlEventBuilder) -> None:
@@ -603,9 +602,9 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEventBuilder::QScxmlEventBuilder(const QScxmlEventBuilder
     #      &other)
-    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.call(
-        'ritual_ZN18QScxmlEventBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN18QScxmlEventBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

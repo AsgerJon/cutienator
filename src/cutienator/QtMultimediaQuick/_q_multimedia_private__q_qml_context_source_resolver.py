@@ -220,11 +220,10 @@ class QQmlContextSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     """
     #  QMultimediaPrivate::QQmlContextSourceResolver::
     #      QQmlContextSourceResolver(QObject *objectForContext)
-    self._noteCreation(QQmlContextSourceResolver, lambda: Rituals.call(
+    self._noteCreation(QQmlContextSourceResolver, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverC1EP7QObje'
-        'ct',
-        self._addressOf(objectForContext, 'QObject'),
-    ))
+        'ct', self._addressOf(objectForContext, 'QObject')))
 
   @overload(THIS)
   def __init__(self, other: QQmlContextSourceResolver) -> None:
@@ -249,10 +248,10 @@ class QQmlContextSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     #  QMultimediaPrivate::QQmlContextSourceResolver::
     #      QQmlContextSourceResolver(const
     #      QMultimediaPrivate::QQmlContextSourceResolver &other)
-    self._noteCreation(QQmlContextSourceResolver, lambda: Rituals.call(
+    self._noteCreation(QQmlContextSourceResolver, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

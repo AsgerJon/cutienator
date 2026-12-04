@@ -165,9 +165,9 @@ class BoundingSphere(Qt3DRender.RayCasting.QBoundingVolume):
     https://doc.qt.io/qt-6/qt3drender-raycasting-boundingsphere.html
     """
     #  Qt3DRender::RayCasting::BoundingSphere::BoundingSphere()
-    self._noteCreation(BoundingSphere, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting14BoundingSphereC1Ev',
-    ))
+    self._noteCreation(BoundingSphere, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender10RayCasting14BoundingSphereC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

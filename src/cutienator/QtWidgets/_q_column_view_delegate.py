@@ -142,10 +142,9 @@ class QColumnViewDelegate(QStyledItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QColumnViewDelegate::QColumnViewDelegate(QObject *parent)
-    self._noteCreation(QColumnViewDelegate, lambda: Rituals.call(
-        'ritual_ZN19QColumnViewDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QColumnViewDelegate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QColumnViewDelegateC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

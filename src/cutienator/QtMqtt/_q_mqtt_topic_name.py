@@ -206,10 +206,9 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZeqRK14QMqttTopicNameS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -236,10 +235,9 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZneRK14QMqttTopicNameS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -266,10 +264,9 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
-    return Rituals.call(
-        'ritual_ZltRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZltRK14QMqttTopicNameS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -301,9 +298,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QMqttTopicName::QMqttTopicName(const QString &name)
-    self._noteCreation(QMqttTopicName, lambda: Rituals.call(
-        'ritual_ZN14QMqttTopicNameC1ERK7QString', name,
-    ))
+    self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERK7QString', name))
 
   @overload(QLatin1String)
   def __init__(self, name: QLatin1String) -> None:
@@ -321,9 +317,9 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMqttTopicName::QMqttTopicName(const QLatin1String &name)
-    self._noteCreation(QMqttTopicName, lambda: Rituals.call(
-        'ritual_ZN14QMqttTopicNameC1ERK13QLatin1String', self._valueOf(name),
-    ))
+    self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERK13QLatin1String',
+        self._valueOf(name)))
 
   @overload(THIS)
   def __init__(self, name: QMqttTopicName) -> None:
@@ -341,9 +337,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMqttTopicName::QMqttTopicName(const QMqttTopicName &name)
-    self._noteCreation(QMqttTopicName, lambda: Rituals.call(
-        'ritual_ZN14QMqttTopicNameC1ERKS_', self._valueOf(name),
-    ))
+    self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERKS_', self._valueOf(name)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

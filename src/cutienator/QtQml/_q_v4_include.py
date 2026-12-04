@@ -134,12 +134,11 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue QV4Include::method_include(QV4::ExecutionEngine *engine,
     #      const QUrl &url, const QJSValue &callbackFunction)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4Include14method_includeEPN3QV415ExecutionEngineERK4Q'
-        'UrlRK8QJSValue',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(url),
-        CuteMixin._valueOf(callbackFunction),
-    )
+        'UrlRK8QJSValue', CuteMixin._addressOf(engine),
+        CuteMixin._valueOf(url), CuteMixin._valueOf(callbackFunction))
     from . import QJSValue
     return QJSValue._cuteOwning(address)
 
@@ -171,11 +170,10 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4Include::callback(QV4::FunctionObject *callback, QV4::Object
     #      *result)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4Include8callbackEPN3QV414FunctionObjectEPNS0_6Object'
-        'E',
-        CuteMixin._addressOf(callback), CuteMixin._addressOf(result),
-    )
+        'E', CuteMixin._addressOf(callback), CuteMixin._addressOf(result))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -195,10 +193,10 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::ReturnedValue QV4Include::resultValue(QV4::ExecutionEngine *v4)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4Include11resultValueEPN3QV415ExecutionEngineE',
-        CuteMixin._addressOf(v4),
-    )
+        CuteMixin._addressOf(v4))
 
   @staticmethod
   @overload(WAIT['QV4.Object'], Status)
@@ -233,11 +231,10 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4Include::populateResultValue(QV4::Object *o, Status status,
     #      const QString &statusText)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4Include19populateResultValueEPN3QV46ObjectENS_6Statu'
-        'sERK7QString',
-        CuteMixin._addressOf(o), status.value, statusText,
-    )
+        'sERK7QString', CuteMixin._addressOf(o), status.value, statusText)
 
   @staticmethod
   @overload(
@@ -309,13 +306,13 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     #  void QV4Include::processScriptBlob(QQmlScriptBlob *scriptBlob,
     #      QV4::Object *result, QV4::FunctionObject *callbackFunction,
     #      QV4::QmlContext *qmlContext)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4Include17processScriptBlobEP14QQmlScriptBlobPN3QV46O'
         'bjectEPNS2_14FunctionObjectEPNS2_10QmlContextE',
         CuteMixin._addressOf(scriptBlob), CuteMixin._addressOf(result),
         CuteMixin._addressOf(callbackFunction),
-        CuteMixin._addressOf(qmlContext),
-    )
+        CuteMixin._addressOf(qmlContext))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,12 +494,11 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     """
     #  QV4Include::QV4Include(QV4::Object *result, QV4::FunctionObject
     #      *callbackFunction, QV4::QmlContext *qmlContext)
-    self._noteCreation(QV4Include, lambda: Rituals.call(
+    self._noteCreation(QV4Include, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QV4IncludeC1EPN3QV46ObjectEPNS0_14FunctionObjectEPNS0_1'
-        '0QmlContextE',
-        self._addressOf(result), self._addressOf(callbackFunction),
-        self._addressOf(qmlContext),
-    ))
+        '0QmlContextE', self._addressOf(result),
+        self._addressOf(callbackFunction), self._addressOf(qmlContext)))
 
   @overload(THIS)
   def __init__(self, other: QV4Include) -> None:
@@ -520,9 +516,8 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QV4Include::QV4Include(const QV4Include &other)
-    self._noteCreation(QV4Include, lambda: Rituals.call(
-        'ritual_ZN10QV4IncludeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QV4Include, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QV4IncludeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

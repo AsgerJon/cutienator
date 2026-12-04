@@ -132,10 +132,9 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQmlSettingsLabs::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlSettingsLabs2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsSettings', 'ritual_ZN16QQmlSettingsLabs2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +357,9 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlSettingsLabs::QQmlSettingsLabs(QObject *parent)
-    self._noteCreation(QQmlSettingsLabs, lambda: Rituals.call(
-        'ritual_ZN16QQmlSettingsLabsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlSettingsLabs, lambda: Rituals.callFrom(
+        'QtLabsSettings', 'ritual_ZN16QQmlSettingsLabsC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

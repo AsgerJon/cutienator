@@ -123,10 +123,10 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandPresentationTime::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN24QWaylandPresentationTime2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -145,7 +145,9 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandPresentationTime::interface()
-    return Rituals.call('ritual_ZN24QWaylandPresentationTime9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN24QWaylandPresentationTime9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -162,9 +164,9 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandPresentationTime::interfaceName()
-    address = Rituals.call(
-        'ritual_ZN24QWaylandPresentationTime13interfaceNameEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN24QWaylandPresentationTime13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -285,9 +287,8 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandpresentationtime.html
     """
     #  QWaylandPresentationTime::QWaylandPresentationTime()
-    self._noteCreation(QWaylandPresentationTime, lambda: Rituals.call(
-        'ritual_ZN24QWaylandPresentationTimeC1Ev',
-    ))
+    self._noteCreation(QWaylandPresentationTime, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandPresentationTimeC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -309,10 +310,10 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandPresentationTime::QWaylandPresentationTime(QWaylandCompositor
     #      *compositor)
-    self._noteCreation(QWaylandPresentationTime, lambda: Rituals.call(
+    self._noteCreation(QWaylandPresentationTime, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN24QWaylandPresentationTimeC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

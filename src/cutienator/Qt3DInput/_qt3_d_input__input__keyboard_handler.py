@@ -318,9 +318,8 @@ class KeyboardHandler(Qt3DInput.Input.BackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-keyboardhandler.html
     """
     #  Qt3DInput::Input::KeyboardHandler::KeyboardHandler()
-    self._noteCreation(KeyboardHandler, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input15KeyboardHandlerC1Ev',
-    ))
+    self._noteCreation(KeyboardHandler, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15KeyboardHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -507,9 +507,8 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domconnection.html#DomConnection
     """
     #  DomConnection::DomConnection()
-    self._noteCreation(DomConnection, lambda: Rituals.call(
-        'ritual_ZN13DomConnectionC1Ev',
-    ))
+    self._noteCreation(DomConnection, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13DomConnectionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

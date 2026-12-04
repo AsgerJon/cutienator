@@ -97,7 +97,8 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickparticledata.html#EPSILON
     """
     #  float QQuickParticleData::EPSILON()
-    return Rituals.call('ritual_ZN18QQuickParticleData7EPSILONEv')
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN18QQuickParticleData7EPSILONEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1410,9 +1411,8 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickparticledata.html#QQuickParticleData
     """
     #  QQuickParticleData::QQuickParticleData()
-    self._noteCreation(QQuickParticleData, lambda: Rituals.call(
-        'ritual_ZN18QQuickParticleDataC1Ev',
-    ))
+    self._noteCreation(QQuickParticleData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN18QQuickParticleDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleData) -> None:
@@ -1433,9 +1433,9 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickParticleData::QQuickParticleData(const QQuickParticleData
     #      &other)
-    self._noteCreation(QQuickParticleData, lambda: Rituals.call(
-        'ritual_ZN18QQuickParticleDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickParticleData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN18QQuickParticleDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

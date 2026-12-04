@@ -220,10 +220,9 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLSharedResource::QOpenGLSharedResource(QOpenGLContextGroup
     #      *group)
-    self._noteCreation(QOpenGLSharedResource, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLSharedResourceC1EP19QOpenGLContextGroup',
-        self._addressOf(group),
-    ))
+    self._noteCreation(QOpenGLSharedResource, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QOpenGLSharedResourceC1EP19QOpenGLContextGroup',
+        self._addressOf(group)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

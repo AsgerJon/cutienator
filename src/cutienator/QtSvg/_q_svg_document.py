@@ -144,10 +144,9 @@ class QSvgDocument(QSvgStructureNode):
     """
     #  bool QSvgDocument::isLikelySvg(QIODevice *device, bool *isCompressed)
     isCompressed = ctypes.c_bool()
-    given = Rituals.call(
-        'ritual_ZN12QSvgDocument11isLikelySvgEP9QIODevicePb',
-        CuteMixin._addressOf(device), ctypes.addressof(isCompressed),
-    )
+    given = Rituals.callFrom(
+        'QtSvg', 'ritual_ZN12QSvgDocument11isLikelySvgEP9QIODevicePb',
+        CuteMixin._addressOf(device), ctypes.addressof(isCompressed))
     return given, isCompressed.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -913,11 +912,10 @@ class QSvgDocument(QSvgStructureNode):
     """
     #  QSvgDocument::QSvgDocument(QtSvg::Options options, QtSvg::AnimatorType
     #      type)
-    self._noteCreation(QSvgDocument, lambda: Rituals.call(
+    self._noteCreation(QSvgDocument, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN12QSvgDocumentC1E6QFlagsIN5QtSvg6OptionEENS1_12AnimatorTy'
-        'peE',
-        options.value, type.value,
-    ))
+        'peE', options.value, type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

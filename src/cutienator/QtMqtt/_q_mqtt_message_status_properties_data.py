@@ -237,9 +237,8 @@ class QMqttMessageStatusPropertiesData(QSharedData):
     """
     #  QMqttMessageStatusPropertiesData::QMqttMessageStatusPropertiesData()
     self._noteCreation(
-        QMqttMessageStatusPropertiesData, lambda: Rituals.call(
-            'ritual_ZN32QMqttMessageStatusPropertiesDataC1Ev',
-        ))
+        QMqttMessageStatusPropertiesData, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN32QMqttMessageStatusPropertiesDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMqttMessageStatusPropertiesData) -> None:
@@ -263,10 +262,9 @@ class QMqttMessageStatusPropertiesData(QSharedData):
     #      QMqttMessageStatusPropertiesData(const
     #      QMqttMessageStatusPropertiesData &other)
     self._noteCreation(
-        QMqttMessageStatusPropertiesData, lambda: Rituals.call(
-            'ritual_ZN32QMqttMessageStatusPropertiesDataC1ERKS_',
-            self._valueOf(other),
-        ))
+        QMqttMessageStatusPropertiesData, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN32QMqttMessageStatusPropertiesDataC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

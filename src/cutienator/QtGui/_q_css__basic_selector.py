@@ -290,9 +290,8 @@ class BasicSelector(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcss-basicselector.html#BasicSelector
     """
     #  QCss::BasicSelector::BasicSelector()
-    self._noteCreation(BasicSelector, lambda: Rituals.call(
-        'ritual_ZN4QCss13BasicSelectorC1Ev',
-    ))
+    self._noteCreation(BasicSelector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss13BasicSelectorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BasicSelector) -> None:
@@ -311,9 +310,9 @@ class BasicSelector(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::BasicSelector::BasicSelector(const QCss::BasicSelector &other)
-    self._noteCreation(BasicSelector, lambda: Rituals.call(
-        'ritual_ZN4QCss13BasicSelectorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BasicSelector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss13BasicSelectorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -404,9 +404,8 @@ class QCanvasRadialGradient(QCanvasGradient):
     https://doc.qt.io/qt-6/qcanvasradialgradient.html#QCanvasRadialGradient
     """
     #  QCanvasRadialGradient::QCanvasRadialGradient()
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRadialGradientC1Ev',
-    ))
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1Ev'))
 
   @overload(float, float, float, float)
   def __init__(
@@ -442,10 +441,9 @@ class QCanvasRadialGradient(QCanvasGradient):
     """
     #  QCanvasRadialGradient::QCanvasRadialGradient(qreal centerX, qreal
     #      centerY, qreal innerRadius, qreal outerRadius)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRadialGradientC1Edddd',
-        centerX, centerY, innerRadius, outerRadius,
-    ))
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1Edddd',
+        centerX, centerY, innerRadius, outerRadius))
 
   @overload(QPointF, float, float)
   def __init__(
@@ -477,10 +475,9 @@ class QCanvasRadialGradient(QCanvasGradient):
     """
     #  QCanvasRadialGradient::QCanvasRadialGradient(QPointF centerPosition,
     #      qreal innerRadius, qreal outerRadius)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRadialGradientC1E7QPointFdd',
-        self._valueOf(centerPosition, 'QPointF'), innerRadius, outerRadius,
-    ))
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1E7QPointFdd',
+        self._valueOf(centerPosition, 'QPointF'), innerRadius, outerRadius))
 
   @overload(float, float, float, float, float, float)
   def __init__(
@@ -525,11 +522,10 @@ class QCanvasRadialGradient(QCanvasGradient):
     #  QCanvasRadialGradient::QCanvasRadialGradient(qreal innerCenterX, qreal
     #      innerCenterY, qreal innerRadius, qreal outerCenterX, qreal
     #      outerCenterY, qreal outerRadius)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRadialGradientC1Edddddd',
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1Edddddd',
         innerCenterX, innerCenterY, innerRadius, outerCenterX, outerCenterY,
-        outerRadius,
-    ))
+        outerRadius))
 
   @overload(QPointF, float, QPointF, float)
   def __init__(
@@ -568,11 +564,11 @@ class QCanvasRadialGradient(QCanvasGradient):
     #  QCanvasRadialGradient::QCanvasRadialGradient(QPointF
     #      innerCenterPosition, qreal innerRadius, QPointF
     #      outerCenterPosition, qreal outerRadius)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN21QCanvasRadialGradientC1E7QPointFdS0_d',
         self._valueOf(innerCenterPosition, 'QPointF'), innerRadius,
-        self._valueOf(outerCenterPosition, 'QPointF'), outerRadius,
-    ))
+        self._valueOf(outerCenterPosition, 'QPointF'), outerRadius))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasRadialGradient) -> None:
@@ -593,9 +589,9 @@ class QCanvasRadialGradient(QCanvasGradient):
     """
     #  QCanvasRadialGradient::QCanvasRadialGradient(const
     #      QCanvasRadialGradient &a0)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRadialGradientC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -616,10 +612,10 @@ class QCanvasRadialGradient(QCanvasGradient):
     """
     #  QCanvasRadialGradient::QCanvasRadialGradient(const QCanvasBrush
     #      &brush)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.call(
+    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN21QCanvasRadialGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
-    ))
+        self._valueOf(brush)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

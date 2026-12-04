@@ -141,11 +141,11 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     #  bool QMimeTypeParserBase::parseNumber(QStringView n, int *target,
     #      QString *errorMessage)
     target = ctypes.c_int()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QMimeTypeParserBase11parseNumberE11QStringViewPiP7QStri'
-        'ng',
-        n, ctypes.addressof(target), CuteMixin._addressOf(errorMessage),
-    )
+        'ng', n, ctypes.addressof(target),
+        CuteMixin._addressOf(errorMessage))
     return given, target.value
 
   @staticmethod
@@ -176,11 +176,10 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     """
     #  ParseState QMimeTypeParserBase::nextState(ParseState currentState,
     #      QStringView startElement)
-    return QMimeTypeParserBase.ParseState(Rituals.call(
+    return QMimeTypeParserBase.ParseState(Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QString'
-        'View',
-        currentState.value, startElement,
-    ))
+        'View', currentState.value, startElement))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,9 +278,8 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmimetypeparserbase.html#QMimeTypeParserBase
     """
     #  QMimeTypeParserBase::QMimeTypeParserBase()
-    self._noteCreation(QMimeTypeParserBase, lambda: Rituals.call(
-        'ritual_ZN19QMimeTypeParserBaseC1Ev',
-    ))
+    self._noteCreation(QMimeTypeParserBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QMimeTypeParserBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

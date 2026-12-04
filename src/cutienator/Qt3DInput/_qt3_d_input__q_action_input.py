@@ -122,10 +122,9 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
     """
     #  QString Qt3DInput::QActionInput::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput12QActionInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput12QActionInput2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,10 +304,10 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QActionInput::QActionInput(Qt3DCore::QNode *parent)
-    self._noteCreation(QActionInput, lambda: Rituals.call(
+    self._noteCreation(QActionInput, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput12QActionInputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

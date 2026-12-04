@@ -157,10 +157,10 @@ class QSSGDepthTextureAttachment(QSSGColorAttachment):
     """
     #  QSSGDepthTextureAttachment::QSSGDepthTextureAttachment(const
     #      QByteArray &name)
-    self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.call(
+    self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGDepthTextureAttachmentC1ERK10QByteArray',
-        self._valueOf(name),
-    ))
+        self._valueOf(name)))
 
   @overload(THIS)
   def __init__(self, other: QSSGDepthTextureAttachment) -> None:
@@ -181,9 +181,10 @@ class QSSGDepthTextureAttachment(QSSGColorAttachment):
     """
     #  QSSGDepthTextureAttachment::QSSGDepthTextureAttachment(const
     #      QSSGDepthTextureAttachment &other)
-    self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.call(
-        'ritual_ZN26QSSGDepthTextureAttachmentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGDepthTextureAttachmentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

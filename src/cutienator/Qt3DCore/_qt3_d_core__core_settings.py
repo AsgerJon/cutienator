@@ -166,9 +166,8 @@ class CoreSettings(Qt3DCore.QBackendNode):
     https://doc.qt.io/qt-6/qt3dcore-coresettings.html#CoreSettings
     """
     #  Qt3DCore::CoreSettings::CoreSettings()
-    self._noteCreation(CoreSettings, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore12CoreSettingsC1Ev',
-    ))
+    self._noteCreation(CoreSettings, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore12CoreSettingsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

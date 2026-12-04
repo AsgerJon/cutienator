@@ -144,10 +144,9 @@ class CartesianChartAxis(ChartAxisElement):
       The text Qt gave back.
     """
     #  QString CartesianChartAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18CartesianChartAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN18CartesianChartAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,11 +440,11 @@ class CartesianChartAxis(ChartAxisElement):
     """
     #  CartesianChartAxis::CartesianChartAxis(QAbstractAxis *axis,
     #      QGraphicsItem *item, bool intervalAxis)
-    self._noteCreation(CartesianChartAxis, lambda: Rituals.call(
+    self._noteCreation(CartesianChartAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN18CartesianChartAxisC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis,
-    ))
+        intervalAxis))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,10 +150,9 @@ class CachedShader(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  CachedShader::CachedShader(const QByteArray &a0, const QByteArray &a1)
-    self._noteCreation(CachedShader, lambda: Rituals.call(
-        'ritual_ZN12CachedShaderC1ERK10QByteArrayS2_',
-        self._valueOf(a0), self._valueOf(a1),
-    ))
+    self._noteCreation(CachedShader, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN12CachedShaderC1ERK10QByteArrayS2_',
+        self._valueOf(a0), self._valueOf(a1)))
 
   @overload(THIS)
   def __init__(self, other: CachedShader) -> None:
@@ -171,9 +170,8 @@ class CachedShader(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CachedShader::CachedShader(const CachedShader &other)
-    self._noteCreation(CachedShader, lambda: Rituals.call(
-        'ritual_ZN12CachedShaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CachedShader, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN12CachedShaderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

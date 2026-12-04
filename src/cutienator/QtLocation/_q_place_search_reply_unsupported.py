@@ -126,10 +126,9 @@ class QPlaceSearchReplyUnsupported(QPlaceSearchReply):
     """
     #  QString QPlaceSearchReplyUnsupported::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QPlaceSearchReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN28QPlaceSearchReplyUnsupported2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,11 +226,12 @@ class QPlaceSearchReplyUnsupported(QPlaceSearchReply):
     #  QPlaceSearchReplyUnsupported::QPlaceSearchReplyUnsupported(
     #      QPlaceReply::Error errorCode, const QString &message,
     #      QPlaceManagerEngine *parent)
-    self._noteCreation(QPlaceSearchReplyUnsupported, lambda: Rituals.call(
-        'ritual_ZN28QPlaceSearchReplyUnsupportedC1EN11QPlaceReply5ErrorERK7'
-        'QStringP19QPlaceManagerEngine',
-        errorCode.value, message, self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QPlaceSearchReplyUnsupported, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN28QPlaceSearchReplyUnsupportedC1EN11QPlaceReply5ErrorE'
+            'RK7' 'QStringP19QPlaceManagerEngine', errorCode.value, message,
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

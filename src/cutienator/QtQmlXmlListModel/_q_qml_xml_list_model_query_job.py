@@ -310,9 +310,8 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlxmllistmodelqueryjob.html
     """
     #  QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob()
-    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.call(
-        'ritual_ZN24QQmlXmlListModelQueryJobC1Ev',
-    ))
+    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN24QQmlXmlListModelQueryJobC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlXmlListModelQueryJob) -> None:
@@ -333,9 +332,9 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob(const
     #      QQmlXmlListModelQueryJob &other)
-    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.call(
-        'ritual_ZN24QQmlXmlListModelQueryJobC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN24QQmlXmlListModelQueryJobC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -329,9 +329,9 @@ class QMqttConnection(QObject):
       https://doc.qt.io/qt-6/qmqttconnection-publishdata.html#PublishData
       """
       #  QMqttConnection::PublishData::PublishData()
-      self._noteCreation(QMqttConnection.PublishData, lambda: Rituals.call(
-          'ritual_ZN15QMqttConnection11PublishDataC1Ev',
-      ))
+      self._noteCreation(
+          QMqttConnection.PublishData, lambda: Rituals.callFrom(
+              'QtMqtt', 'ritual_ZN15QMqttConnection11PublishDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMqttConnection.PublishData) -> None:
@@ -353,10 +353,10 @@ class QMqttConnection(QObject):
       """
       #  QMqttConnection::PublishData::PublishData(const
       #      QMqttConnection::PublishData &other)
-      self._noteCreation(QMqttConnection.PublishData, lambda: Rituals.call(
-          'ritual_ZN15QMqttConnection11PublishDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QMqttConnection.PublishData, lambda: Rituals.callFrom(
+              'QtMqtt', 'ritual_ZN15QMqttConnection11PublishDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

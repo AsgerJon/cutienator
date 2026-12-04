@@ -2482,9 +2482,8 @@ class CustomRenderItem(AbstractRenderItem):
     https://doc.qt.io/qt-6/customrenderitem.html#CustomRenderItem
     """
     #  CustomRenderItem::CustomRenderItem()
-    self._noteCreation(CustomRenderItem, lambda: Rituals.call(
-        'ritual_ZN16CustomRenderItemC1Ev',
-    ))
+    self._noteCreation(CustomRenderItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16CustomRenderItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

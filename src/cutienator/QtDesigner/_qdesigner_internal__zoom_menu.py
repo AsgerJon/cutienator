@@ -133,10 +133,9 @@ class ZoomMenu(QObject):
     """
     #  QString qdesigner_internal::ZoomMenu::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internal8ZoomMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenu2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def zoomValues() -> QList[int]:
@@ -153,9 +152,8 @@ class ZoomMenu(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> qdesigner_internal::ZoomMenu::zoomValues()
-    address = Rituals.call(
-        'ritual_ZN18qdesigner_internal8ZoomMenu10zoomValuesEv',
-    )
+    address = Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenu10zoomValuesEv')
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -176,10 +174,10 @@ class ZoomMenu(QObject):
       object.
     """
     #  int qdesigner_internal::ZoomMenu::zoomOf(const QAction *a)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal8ZoomMenu6zoomOfEPK7QAction',
-        CuteMixin._addressOf(a),
-    )
+        CuteMixin._addressOf(a))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,10 +335,9 @@ class ZoomMenu(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  qdesigner_internal::ZoomMenu::ZoomMenu(QObject *parent)
-    self._noteCreation(ZoomMenu, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal8ZoomMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(ZoomMenu, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenuC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,10 +118,9 @@ class QQuickDoubleValidator(QDoubleValidator):
       The text Qt gave back.
     """
     #  QString QQuickDoubleValidator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickDoubleValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickDoubleValidator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QQuickDoubleValidator(QDoubleValidator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickDoubleValidator::QQuickDoubleValidator(QObject *parent)
-    self._noteCreation(QQuickDoubleValidator, lambda: Rituals.call(
-        'ritual_ZN21QQuickDoubleValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickDoubleValidator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickDoubleValidatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

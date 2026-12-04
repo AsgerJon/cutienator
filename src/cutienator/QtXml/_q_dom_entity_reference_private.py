@@ -201,11 +201,11 @@ class QDomEntityReferencePrivate(QDomNodePrivate):
     #  QDomEntityReferencePrivate::QDomEntityReferencePrivate(
     #      QDomDocumentPrivate *a0, QDomNodePrivate *parent, const QString
     #      &name)
-    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.call(
+    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN26QDomEntityReferencePrivateC1EP19QDomDocumentPrivateP15Q'
-        'DomNodePrivateRK7QString',
-        self._addressOf(d), self._addressOf(parent), name,
-    ))
+        'DomNodePrivateRK7QString', self._addressOf(d),
+        self._addressOf(parent), name))
 
   @overload(QDomNodePrivate, bool)
   @overload(NoneType, bool)
@@ -230,10 +230,10 @@ class QDomEntityReferencePrivate(QDomNodePrivate):
     """
     #  QDomEntityReferencePrivate::QDomEntityReferencePrivate(QDomNodePrivate
     #      *n, bool deep)
-    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.call(
+    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.callFrom(
+        'QtXml',
         'ritual_ZN26QDomEntityReferencePrivateC1EP15QDomNodePrivateb',
-        self._addressOf(n), deep,
-    ))
+        self._addressOf(n), deep))
 
   @overload(THIS)
   def __init__(self, other: QDomEntityReferencePrivate) -> None:
@@ -254,9 +254,9 @@ class QDomEntityReferencePrivate(QDomNodePrivate):
     """
     #  QDomEntityReferencePrivate::QDomEntityReferencePrivate(const
     #      QDomEntityReferencePrivate &other)
-    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.call(
-        'ritual_ZN26QDomEntityReferencePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomEntityReferencePrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN26QDomEntityReferencePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

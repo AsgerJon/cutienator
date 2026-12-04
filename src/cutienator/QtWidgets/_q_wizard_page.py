@@ -127,10 +127,9 @@ class QWizardPage(QWidget):
       The text Qt gave back.
     """
     #  QString QWizardPage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QWizardPage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QWizardPage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,9 +553,9 @@ class QWizardPage(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWizardPage::QWizardPage(QWidget *parent)
-    self._noteCreation(QWizardPage, lambda: Rituals.call(
-        'ritual_ZN11QWizardPageC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QWizardPage, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QWizardPageC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

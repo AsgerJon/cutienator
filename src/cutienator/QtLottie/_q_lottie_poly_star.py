@@ -387,9 +387,9 @@ class QLottiePolyStar(QLottieShape):
       Python's own.
     """
     #  QLottiePolyStar::QLottiePolyStar(const QLottiePolyStar &other)
-    self._noteCreation(QLottiePolyStar, lambda: Rituals.call(
-        'ritual_ZN15QLottiePolyStarC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottiePolyStar, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottiePolyStarC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -411,10 +411,9 @@ class QLottiePolyStar(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottiePolyStar::QLottiePolyStar(QLottieBase *parent)
-    self._noteCreation(QLottiePolyStar, lambda: Rituals.call(
-        'ritual_ZN15QLottiePolyStarC1EP11QLottieBase',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLottiePolyStar, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottiePolyStarC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

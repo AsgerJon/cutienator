@@ -161,10 +161,9 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  const QMetaObjectPrivate *QMetaObjectPrivate::get(const QMetaObject
     #      *metaobject)
-    address = Rituals.call(
-        'ritual_ZN18QMetaObjectPrivate3getEPK11QMetaObject',
-        CuteMixin._addressOf(metaobject, 'QMetaObject'),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaObjectPrivate3getEPK11QMetaObject',
+        CuteMixin._addressOf(metaobject, 'QMetaObject'))
     return QMetaObjectPrivate._cuteAt(address)
 
   @staticmethod
@@ -193,10 +192,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaObjectPrivate::originalClone(const QMetaObject *obj, int
     #      local_method_index)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate13originalCloneEPK11QMetaObjecti',
-        CuteMixin._addressOf(obj, 'QMetaObject'), local_method_index,
-    )
+        CuteMixin._addressOf(obj, 'QMetaObject'), local_method_index)
 
   @staticmethod
   @overload(QByteArrayView)
@@ -223,11 +222,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QMetaObjectPrivate::normalizedSignature(QByteArrayView
     #      method)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate19normalizedSignatureE14QByteArrayVie'
-        'w',
-        CuteMixin._valueOf(method),
-    )
+        'w', CuteMixin._valueOf(method))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -262,12 +260,11 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaObjectPrivate::indexOfEnumerator(const QMetaObject *m,
     #      QByteArrayView name, Which which)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate17indexOfEnumeratorEPK11QMetaObject14'
-        'QByteArrayViewNS_5WhichE',
-        CuteMixin._addressOf(m, 'QMetaObject'), CuteMixin._valueOf(name),
-        which.value,
-    )
+        'QByteArrayViewNS_5WhichE', CuteMixin._addressOf(m, 'QMetaObject'),
+        CuteMixin._valueOf(name), which.value)
 
   @staticmethod
   @overload(QMetaObject, QByteArrayView)
@@ -296,11 +293,11 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaObjectPrivate::indexOfEnumerator(const QMetaObject *m,
     #      QByteArrayView name)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate17indexOfEnumeratorEPK11QMetaObject14'
-        'QByteArrayView',
-        CuteMixin._addressOf(m, 'QMetaObject'), CuteMixin._valueOf(name),
-    )
+        'QByteArrayView', CuteMixin._addressOf(m, 'QMetaObject'),
+        CuteMixin._valueOf(name))
 
   @staticmethod
   @overload(QMetaObject, int)
@@ -330,10 +327,9 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethod QMetaObjectPrivate::signal(const QMetaObject *m, int
     #      signal_index)
-    address = Rituals.call(
-        'ritual_ZN18QMetaObjectPrivate6signalEPK11QMetaObjecti',
-        CuteMixin._addressOf(m, 'QMetaObject'), signal_index,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaObjectPrivate6signalEPK11QMetaObjecti',
+        CuteMixin._addressOf(m, 'QMetaObject'), signal_index)
     from . import QMetaMethod
     return QMetaMethod._cuteOwning(address)
 
@@ -355,10 +351,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  int QMetaObjectPrivate::signalOffset(const QMetaObject *m)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate12signalOffsetEPK11QMetaObject',
-        CuteMixin._addressOf(m, 'QMetaObject'),
-    )
+        CuteMixin._addressOf(m, 'QMetaObject'))
 
   @staticmethod
   @overload(QMetaObject)
@@ -379,10 +375,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  int QMetaObjectPrivate::absoluteSignalCount(const QMetaObject *m)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate19absoluteSignalCountEPK11QMetaObject',
-        CuteMixin._addressOf(m, 'QMetaObject'),
-    )
+        CuteMixin._addressOf(m, 'QMetaObject'))
 
   @staticmethod
   @overload(QMetaMethod)
@@ -401,10 +397,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  int QMetaObjectPrivate::signalIndex(const QMetaMethod &m)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate11signalIndexERK11QMetaMethod',
-        CuteMixin._valueOf(m),
-    )
+        CuteMixin._valueOf(m))
 
   @staticmethod
   @overload(QObject, QMetaMethod)
@@ -441,12 +437,12 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     #      QMetaMethod &member, int *signalIndex, int *methodIndex)
     signalIndex = ctypes.c_int()
     methodIndex = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate13memberIndexesEPK7QObjectRK11QMetaMe'
-        'thodPiS6_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._valueOf(member),
-        ctypes.addressof(signalIndex), ctypes.addressof(methodIndex),
-    )
+        'thodPiS6_', CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._valueOf(member), ctypes.addressof(signalIndex),
+        ctypes.addressof(methodIndex))
     return signalIndex.value, methodIndex.value
 
   @staticmethod
@@ -482,12 +478,11 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethod QMetaObjectPrivate::firstMethod(const QMetaObject
     #      *baseObject, QByteArrayView name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectPrivate11firstMethodEPK11QMetaObject14QByteA'
-        'rrayView',
-        CuteMixin._addressOf(baseObject, 'QMetaObject'),
-        CuteMixin._valueOf(name),
-    )
+        'rrayView', CuteMixin._addressOf(baseObject, 'QMetaObject'),
+        CuteMixin._valueOf(name))
     from . import QMetaMethod
     return QMetaMethod._cuteOwning(address)
 
@@ -872,9 +867,8 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetaobjectprivate.html#QMetaObjectPrivate
     """
     #  QMetaObjectPrivate::QMetaObjectPrivate()
-    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.call(
-        'ritual_ZN18QMetaObjectPrivateC1Ev',
-    ))
+    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaObjectPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaObjectPrivate) -> None:
@@ -895,9 +889,9 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaObjectPrivate::QMetaObjectPrivate(const QMetaObjectPrivate
     #      &other)
-    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.call(
-        'ritual_ZN18QMetaObjectPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaObjectPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

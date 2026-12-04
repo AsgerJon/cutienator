@@ -555,9 +555,8 @@ class RayCaster(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-raycaster.html#RayCaster
     """
     #  Qt3DRender::Render::RayCaster::RayCaster()
-    self._noteCreation(RayCaster, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9RayCasterC1Ev',
-    ))
+    self._noteCreation(RayCaster, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9RayCasterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

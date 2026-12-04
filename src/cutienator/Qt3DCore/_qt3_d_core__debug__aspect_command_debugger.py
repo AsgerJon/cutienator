@@ -345,10 +345,10 @@ class AspectCommandDebugger(QTcpServer):
       """
       #  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer()
       self._noteCreation(
-          AspectCommandDebugger.ReadBuffer, lambda: Rituals.call(
+          AspectCommandDebugger.ReadBuffer, lambda: Rituals.callFrom(
+              'Qt3DCore',
               'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
-              '1Ev',
-          ))
+              '1Ev'))
 
     @overload(THIS)
     def __init__(self, other: AspectCommandDebugger.ReadBuffer) -> None:
@@ -372,11 +372,10 @@ class AspectCommandDebugger(QTcpServer):
       #  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer(const
       #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer &other)
       self._noteCreation(
-          AspectCommandDebugger.ReadBuffer, lambda: Rituals.call(
+          AspectCommandDebugger.ReadBuffer, lambda: Rituals.callFrom(
+              'Qt3DCore',
               'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
-              '1ERKS2_',
-              self._valueOf(other),
-          ))
+              '1ERKS2_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,10 +481,10 @@ class AspectCommandDebugger(QTcpServer):
     """
     #  QString Qt3DCore::Debug::AspectCommandDebugger::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,11 +679,10 @@ class AspectCommandDebugger(QTcpServer):
     """
     #  Qt3DCore::Debug::AspectCommandDebugger::AspectCommandDebugger(
     #      QSystemInformationService *parent)
-    self._noteCreation(AspectCommandDebugger, lambda: Rituals.call(
+    self._noteCreation(AspectCommandDebugger, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug21AspectCommandDebuggerC1EPNS_25QSystemInf'
-        'ormationServiceE',
-        self._addressOf(parent),
-    ))
+        'ormationServiceE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

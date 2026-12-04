@@ -117,9 +117,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
       A new cute QTime around the copy Qt gave back. Python owns it.
     """
     #  QTime QTime::fromMSecsSinceStartOfDay(int msecs)
-    address = Rituals.call(
-        'ritual_ZN5QTime24fromMSecsSinceStartOfDayEi', msecs,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTime24fromMSecsSinceStartOfDayEi', msecs)
     return QTime._cuteOwning(address)
 
   @staticmethod
@@ -136,7 +135,7 @@ class QTime(CuteMixin, metaclass=MetaCute):
       A new cute QTime around the copy Qt gave back. Python owns it.
     """
     #  QTime QTime::currentTime()
-    address = Rituals.call('ritual_ZN5QTime11currentTimeEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN5QTime11currentTimeEv')
     return QTime._cuteOwning(address)
 
   @staticmethod
@@ -169,10 +168,10 @@ class QTime(CuteMixin, metaclass=MetaCute):
       A new cute QTime around the copy Qt gave back. Python owns it.
     """
     #  QTime QTime::fromString(QStringView string, Qt::DateFormat format)
-    address = Rituals.call(
-        'ritual_ZN5QTime10fromStringE11QStringViewN2Qt10DateFormatE',
-        string, format.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN5QTime10fromStringE11QStringViewN2Qt10DateFormatE', string,
+        format.value)
     return QTime._cuteOwning(address)
 
   @staticmethod
@@ -200,9 +199,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       A new cute QTime around the copy Qt gave back. Python owns it.
     """
     #  QTime QTime::fromString(QStringView string, QStringView format)
-    address = Rituals.call(
-        'ritual_ZN5QTime10fromStringE11QStringViewS0_', string, format,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTime10fromStringE11QStringViewS0_', string,
+        format)
     return QTime._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +286,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  bool QTime::isValid(int h, int m, int s, int ms)
-    return Rituals.call('ritual_ZN5QTime7isValidEiiii', h, m, s, ms)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTime7isValidEiiii', h, m, s, ms)
 
   def hour(self) -> int:
     """
@@ -545,10 +545,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator==(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -573,10 +572,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator!=(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZneRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -601,10 +599,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator<(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZltRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -629,10 +626,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator>(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -657,10 +653,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator<=(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZleRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -685,10 +680,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  bool operator>=(const QTime &lhs, const QTime &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK5QTimeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK5QTimeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -721,10 +715,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, QTime a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStream5QTime',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QDataStream5QTime', CuteMixin._addressOf(a0),
+        CuteMixin._valueOf(self))
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -756,9 +749,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTime::QTime(int ms)
-    self._noteCreation(QTime, lambda: Rituals.call(
-        'ritual_ZN5QTimeC1Ei', ms,
-    ))
+    self._noteCreation(QTime, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTimeC1Ei', ms))
 
   @overload()
   def __init__(self) -> None:
@@ -769,7 +761,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtime.html#QTime
     """
     #  QTime::QTime()
-    self._noteCreation(QTime, lambda: Rituals.call('ritual_ZN5QTimeC1Ev'))
+    self._noteCreation(QTime, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTimeC1Ev'))
 
   @overload(int, int)
   @overload(int, int, int)
@@ -797,9 +790,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QTime::QTime(int h, int m, int s, int ms)
-    self._noteCreation(QTime, lambda: Rituals.call(
-        'ritual_ZN5QTimeC1Eiiii', h, m, s, ms,
-    ))
+    self._noteCreation(QTime, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTimeC1Eiiii', h, m, s, ms))
 
   @overload(THIS)
   def __init__(self, other: QTime) -> None:
@@ -816,9 +808,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
     """
     #  QTime::QTime(const QTime &other)
-    self._noteCreation(QTime, lambda: Rituals.call(
-        'ritual_ZN5QTimeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTime, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QTimeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

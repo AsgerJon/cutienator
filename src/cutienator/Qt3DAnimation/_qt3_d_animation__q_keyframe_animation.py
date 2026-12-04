@@ -147,10 +147,10 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
     """
     #  QString Qt3DAnimation::QKeyframeAnimation::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QKeyframeAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,10 +550,10 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QKeyframeAnimation::QKeyframeAnimation(QObject *parent)
-    self._noteCreation(QKeyframeAnimation, lambda: Rituals.call(
+    self._noteCreation(QKeyframeAnimation, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QKeyframeAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

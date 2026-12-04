@@ -204,9 +204,8 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qnodeidtypepair.html#QNodeIdTypePair
     """
     #  Qt3DCore::QNodeIdTypePair::QNodeIdTypePair()
-    self._noteCreation(QNodeIdTypePair, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore15QNodeIdTypePairC1Ev',
-    ))
+    self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QNodeIdTypePairC1Ev'))
 
   @overload(WAIT['Qt3DCore.QNodeId'], QMetaObject)
   @overload(WAIT['Qt3DCore.QNodeId'], NoneType)
@@ -236,10 +235,10 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QNodeIdTypePair::QNodeIdTypePair(QNodeId _id, const
     #      QMetaObject *_type)
-    self._noteCreation(QNodeIdTypePair, lambda: Rituals.call(
+    self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ENS_7QNodeIdEPK11QMetaObject',
-        self._valueOf(_id), self._addressOf(_type, 'QMetaObject'),
-    ))
+        self._valueOf(_id), self._addressOf(_type, 'QMetaObject')))
 
   @overload(THIS)
   def __init__(self, other: QNodeIdTypePair) -> None:
@@ -260,9 +259,9 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QNodeIdTypePair::QNodeIdTypePair(const
     #      Qt3DCore::QNodeIdTypePair &other)
-    self._noteCreation(QNodeIdTypePair, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

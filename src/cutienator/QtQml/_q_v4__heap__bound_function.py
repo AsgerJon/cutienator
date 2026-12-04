@@ -99,11 +99,10 @@ class BoundFunction(QV4.Heap.JavaScriptFunctionObject, QV4.Heap.BoundFunctionDat
     """
     #  void QV4::Heap::BoundFunction::markObjects(Heap::Base *b, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap13BoundFunction11markObjectsEPNS0_4BaseEPNS_9Mar'
-        'kStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        'kStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

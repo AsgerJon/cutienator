@@ -294,9 +294,8 @@ class QSplitterLayoutStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsplitterlayoutstruct.html#QSplitterLayoutStruct
     """
     #  QSplitterLayoutStruct::QSplitterLayoutStruct()
-    self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.call(
-        'ritual_ZN21QSplitterLayoutStructC1Ev',
-    ))
+    self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QSplitterLayoutStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSplitterLayoutStruct) -> None:
@@ -317,9 +316,9 @@ class QSplitterLayoutStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QSplitterLayoutStruct::QSplitterLayoutStruct(const
     #      QSplitterLayoutStruct &other)
-    self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.call(
-        'ritual_ZN21QSplitterLayoutStructC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QSplitterLayoutStructC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

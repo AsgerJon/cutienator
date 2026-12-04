@@ -846,9 +846,8 @@ class QLabelPrivate(QFramePrivate):
     Qt's own words: https://doc.qt.io/qt-6/qlabelprivate.html#QLabelPrivate
     """
     #  QLabelPrivate::QLabelPrivate()
-    self._noteCreation(QLabelPrivate, lambda: Rituals.call(
-        'ritual_ZN13QLabelPrivateC1Ev',
-    ))
+    self._noteCreation(QLabelPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QLabelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

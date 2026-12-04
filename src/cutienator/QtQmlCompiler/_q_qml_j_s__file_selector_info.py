@@ -173,9 +173,8 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-fileselectorinfo.html#FileSelectorInfo
     """
     #  QQmlJS::FileSelectorInfo::FileSelectorInfo()
-    self._noteCreation(FileSelectorInfo, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS16FileSelectorInfoC1Ev',
-    ))
+    self._noteCreation(FileSelectorInfo, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectorInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FileSelectorInfo) -> None:
@@ -196,9 +195,9 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::FileSelectorInfo::FileSelectorInfo(const
     #      QQmlJS::FileSelectorInfo &other)
-    self._noteCreation(FileSelectorInfo, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS16FileSelectorInfoC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(FileSelectorInfo, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectorInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

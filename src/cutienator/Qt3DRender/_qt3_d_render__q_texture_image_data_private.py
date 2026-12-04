@@ -133,11 +133,10 @@ class QTextureImageDataPrivate(CuteMixin, metaclass=MetaCute):
     #  QTextureImageDataPrivate
     #      *Qt3DRender::QTextureImageDataPrivate::get(QTextureImageData
     #      *imageData)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender24QTextureImageDataPrivate3getEPNS_17QTexture'
-        'ImageDataE',
-        CuteMixin._addressOf(imageData),
-    )
+        'ImageDataE', CuteMixin._addressOf(imageData))
     return QTextureImageDataPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,9 +799,8 @@ class QTextureImageDataPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qtextureimagedataprivate.html
     """
     #  Qt3DRender::QTextureImageDataPrivate::QTextureImageDataPrivate()
-    self._noteCreation(QTextureImageDataPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender24QTextureImageDataPrivateC1Ev',
-    ))
+    self._noteCreation(QTextureImageDataPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QTextureImageDataPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextureImageDataPrivate) -> None:
@@ -824,10 +822,10 @@ class QTextureImageDataPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QTextureImageDataPrivate::QTextureImageDataPrivate(const
     #      Qt3DRender::QTextureImageDataPrivate &other)
-    self._noteCreation(QTextureImageDataPrivate, lambda: Rituals.call(
+    self._noteCreation(QTextureImageDataPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender24QTextureImageDataPrivateC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

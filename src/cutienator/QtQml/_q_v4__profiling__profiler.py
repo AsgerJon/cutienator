@@ -286,9 +286,8 @@ class Profiler(QObject):
       https://doc.qt.io/qt-6/qv4-profiling-profiler-sentmarker.html
       """
       #  QV4::Profiling::Profiler::SentMarker::SentMarker()
-      self._noteCreation(Profiler.SentMarker, lambda: Rituals.call(
-          'ritual_ZN3QV49Profiling8Profiler10SentMarkerC1Ev',
-      ))
+      self._noteCreation(Profiler.SentMarker, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV49Profiling8Profiler10SentMarkerC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Profiler.SentMarker) -> None:
@@ -309,10 +308,9 @@ class Profiler(QObject):
       """
       #  QV4::Profiling::Profiler::SentMarker::SentMarker(const SentMarker
       #      &other)
-      self._noteCreation(Profiler.SentMarker, lambda: Rituals.call(
-          'ritual_ZN3QV49Profiling8Profiler10SentMarkerC1ERKS2_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Profiler.SentMarker, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV49Profiling8Profiler10SentMarkerC1ERKS2_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,10 +375,9 @@ class Profiler(QObject):
     """
     #  QString QV4::Profiling::Profiler::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN3QV49Profiling8Profiler2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling8Profiler2trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,10 +653,9 @@ class Profiler(QObject):
       object.
     """
     #  QV4::Profiling::Profiler::Profiler(QV4::ExecutionEngine *engine)
-    self._noteCreation(Profiler, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling8ProfilerC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(Profiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling8ProfilerC1EPNS_15ExecutionEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -266,9 +266,8 @@ class QResizeEvent(QEvent):
       Python's own.
     """
     #  QResizeEvent::QResizeEvent(const QResizeEvent &a0)
-    self._noteCreation(QResizeEvent, lambda: Rituals.call(
-        'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QResizeEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QSize, QSize)
   def __init__(self, size: QSize, oldSize: QSize) -> None:
@@ -288,10 +287,9 @@ class QResizeEvent(QEvent):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QResizeEvent::QResizeEvent(const QSize &size, const QSize &oldSize)
-    self._noteCreation(QResizeEvent, lambda: Rituals.call(
-        'ritual_ZN12QResizeEventC1ERK5QSizeS2_',
-        self._valueOf(size), self._valueOf(oldSize),
-    ))
+    self._noteCreation(QResizeEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QResizeEventC1ERK5QSizeS2_',
+        self._valueOf(size), self._valueOf(oldSize)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

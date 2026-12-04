@@ -308,9 +308,8 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpixellayout.html#QPixelLayout
     """
     #  QPixelLayout::QPixelLayout()
-    self._noteCreation(QPixelLayout, lambda: Rituals.call(
-        'ritual_ZN12QPixelLayoutC1Ev',
-    ))
+    self._noteCreation(QPixelLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelLayoutC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPixelLayout) -> None:
@@ -328,9 +327,8 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPixelLayout::QPixelLayout(const QPixelLayout &other)
-    self._noteCreation(QPixelLayout, lambda: Rituals.call(
-        'ritual_ZN12QPixelLayoutC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPixelLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPixelLayoutC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -117,10 +117,10 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandTextInputManager::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN24QWaylandTextInputManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -139,7 +139,9 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandTextInputManager::interface()
-    return Rituals.call('ritual_ZN24QWaylandTextInputManager9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN24QWaylandTextInputManager9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -156,9 +158,9 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QWaylandTextInputManager::interfaceName()
-    address = Rituals.call(
-        'ritual_ZN24QWaylandTextInputManager13interfaceNameEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN24QWaylandTextInputManager13interfaceNameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -254,9 +256,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandtextinputmanager.html
     """
     #  QWaylandTextInputManager::QWaylandTextInputManager()
-    self._noteCreation(QWaylandTextInputManager, lambda: Rituals.call(
-        'ritual_ZN24QWaylandTextInputManagerC1Ev',
-    ))
+    self._noteCreation(QWaylandTextInputManager, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandTextInputManagerC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -278,10 +279,10 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandTextInputManager::QWaylandTextInputManager(QWaylandCompositor
     #      *compositor)
-    self._noteCreation(QWaylandTextInputManager, lambda: Rituals.call(
+    self._noteCreation(QWaylandTextInputManager, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN24QWaylandTextInputManagerC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

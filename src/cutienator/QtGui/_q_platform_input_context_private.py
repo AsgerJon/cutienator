@@ -119,9 +119,9 @@ class QPlatformInputContextPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qplatforminputcontextprivate.html
     """
     #  QPlatformInputContextPrivate::QPlatformInputContextPrivate()
-    self._noteCreation(QPlatformInputContextPrivate, lambda: Rituals.call(
-        'ritual_ZN28QPlatformInputContextPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QPlatformInputContextPrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QPlatformInputContextPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

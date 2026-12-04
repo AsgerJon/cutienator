@@ -109,9 +109,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QCollator::defaultCompare(QStringView s1, QStringView s2)
-    return Rituals.call(
-        'ritual_ZN9QCollator14defaultCompareE11QStringViewS0_', s1, s2,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCollator14defaultCompareE11QStringViewS0_', s1,
+        s2)
 
   @staticmethod
   @overload(str)
@@ -135,9 +135,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QCollatorSortKey QCollator::defaultSortKey(QStringView key)
-    address = Rituals.call(
-        'ritual_ZN9QCollator14defaultSortKeyE11QStringView', key,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCollator14defaultSortKeyE11QStringView', key)
     from . import QCollatorSortKey
     return QCollatorSortKey._cuteOwning(address)
 
@@ -467,10 +466,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QCollator &lhs, const QCollator &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QCollatorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QCollatorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -496,10 +494,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QCollator &lhs, const QCollator &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QCollatorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QCollatorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -523,9 +520,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcollator.html#QCollator
     """
     #  QCollator::QCollator()
-    self._noteCreation(QCollator, lambda: Rituals.call(
-        'ritual_ZN9QCollatorC1Ev',
-    ))
+    self._noteCreation(QCollator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCollatorC1Ev'))
 
   @overload(QLocale)
   def __init__(self, locale: QLocale) -> None:
@@ -543,9 +539,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCollator::QCollator(const QLocale &locale)
-    self._noteCreation(QCollator, lambda: Rituals.call(
-        'ritual_ZN9QCollatorC1ERK7QLocale', self._valueOf(locale),
-    ))
+    self._noteCreation(QCollator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCollatorC1ERK7QLocale', self._valueOf(locale)))
 
   @overload(THIS)
   def __init__(self, a0: QCollator) -> None:
@@ -563,9 +558,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCollator::QCollator(const QCollator &a0)
-    self._noteCreation(QCollator, lambda: Rituals.call(
-        'ritual_ZN9QCollatorC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCollator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QCollatorC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

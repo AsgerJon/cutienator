@@ -287,12 +287,11 @@ class QQmlPropertyToUnbindablePropertyBinding(QQmlAbstractBinding):
     #      QQmlPropertyToUnbindablePropertyBinding(QQmlEngine *engine, const
     #      QQmlProperty &source, const QQmlProperty &target)
     self._noteCreation(
-        QQmlPropertyToUnbindablePropertyBinding, lambda: Rituals.call(
+        QQmlPropertyToUnbindablePropertyBinding, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN39QQmlPropertyToUnbindablePropertyBindingC1EP10QQmlEn'
-            'gineRK12QQmlPropertyS4_',
-            self._addressOf(engine), self._valueOf(source),
-            self._valueOf(target),
-        ))
+            'gineRK12QQmlPropertyS4_', self._addressOf(engine),
+            self._valueOf(source), self._valueOf(target)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

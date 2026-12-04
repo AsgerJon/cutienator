@@ -98,10 +98,9 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
       A new cute QFixedPoint around the copy Qt gave back. Python owns it.
     """
     #  QFixedPoint QFixedPoint::fromPointF(const QPointF &p)
-    address = Rituals.call(
-        'ritual_ZN11QFixedPoint10fromPointFERK7QPointF',
-        CuteMixin._valueOf(p, 'QPointF'),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFixedPoint10fromPointFERK7QPointF',
+        CuteMixin._valueOf(p, 'QPointF'))
     return QFixedPoint._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,9 +264,8 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfixedpoint.html#QFixedPoint
     """
     #  QFixedPoint::QFixedPoint()
-    self._noteCreation(QFixedPoint, lambda: Rituals.call(
-        'ritual_ZN11QFixedPointC1Ev',
-    ))
+    self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFixedPointC1Ev'))
 
   @overload(QFixed, QFixed)
   def __init__(self, _x: QFixed, _y: QFixed) -> None:
@@ -289,10 +287,9 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QFixedPoint::QFixedPoint(QFixed _x, QFixed _y)
-    self._noteCreation(QFixedPoint, lambda: Rituals.call(
-        'ritual_ZN11QFixedPointC1E6QFixedS0_',
-        self._valueOf(_x), self._valueOf(_y),
-    ))
+    self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFixedPointC1E6QFixedS0_', self._valueOf(_x),
+        self._valueOf(_y)))
 
   @overload(THIS)
   def __init__(self, other: QFixedPoint) -> None:
@@ -310,9 +307,8 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFixedPoint::QFixedPoint(const QFixedPoint &other)
-    self._noteCreation(QFixedPoint, lambda: Rituals.call(
-        'ritual_ZN11QFixedPointC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFixedPointC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

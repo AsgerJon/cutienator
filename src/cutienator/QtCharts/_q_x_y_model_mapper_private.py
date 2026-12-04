@@ -137,10 +137,9 @@ class QXYModelMapperPrivate(QObject):
       The text Qt gave back.
     """
     #  QString QXYModelMapperPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QXYModelMapperPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21QXYModelMapperPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,10 +509,9 @@ class QXYModelMapperPrivate(QObject):
       object.
     """
     #  QXYModelMapperPrivate::QXYModelMapperPrivate(QXYModelMapper *q)
-    self._noteCreation(QXYModelMapperPrivate, lambda: Rituals.call(
-        'ritual_ZN21QXYModelMapperPrivateC1EP14QXYModelMapper',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QXYModelMapperPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN21QXYModelMapperPrivateC1EP14QXYModelMapper',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

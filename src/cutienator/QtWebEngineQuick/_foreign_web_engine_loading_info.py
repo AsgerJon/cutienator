@@ -134,9 +134,8 @@ class ForeignWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebengineloadinginfo.html
     """
     #  ForeignWebEngineLoadingInfo::ForeignWebEngineLoadingInfo()
-    self._noteCreation(ForeignWebEngineLoadingInfo, lambda: Rituals.call(
-        'ritual_ZN27ForeignWebEngineLoadingInfoC1Ev',
-    ))
+    self._noteCreation(ForeignWebEngineLoadingInfo, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN27ForeignWebEngineLoadingInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineLoadingInfo) -> None:
@@ -157,10 +156,9 @@ class ForeignWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineLoadingInfo::ForeignWebEngineLoadingInfo(const
     #      ForeignWebEngineLoadingInfo &other)
-    self._noteCreation(ForeignWebEngineLoadingInfo, lambda: Rituals.call(
-        'ritual_ZN27ForeignWebEngineLoadingInfoC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ForeignWebEngineLoadingInfo, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN27ForeignWebEngineLoadingInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -119,9 +119,8 @@ class QDebugOverlayPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qdebugoverlayprivate.html
     """
     #  Qt3DRender::QDebugOverlayPrivate::QDebugOverlayPrivate()
-    self._noteCreation(QDebugOverlayPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender20QDebugOverlayPrivateC1Ev',
-    ))
+    self._noteCreation(QDebugOverlayPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20QDebugOverlayPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

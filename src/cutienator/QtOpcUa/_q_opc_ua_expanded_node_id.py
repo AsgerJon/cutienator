@@ -270,9 +270,8 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaexpandednodeid.html#QOpcUaExpandedNodeId
     """
     #  QOpcUaExpandedNodeId::QOpcUaExpandedNodeId()
-    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaExpandedNodeIdC1Ev',
-    ))
+    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaExpandedNodeIdC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QOpcUaExpandedNodeId) -> None:
@@ -293,9 +292,9 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaExpandedNodeId::QOpcUaExpandedNodeId(const QOpcUaExpandedNodeId
     #      &a0)
-    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaExpandedNodeIdC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaExpandedNodeIdC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(str)
   def __init__(self, nodeId: str) -> None:
@@ -314,9 +313,8 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QOpcUaExpandedNodeId::QOpcUaExpandedNodeId(const QString &nodeId)
-    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaExpandedNodeIdC1ERK7QString', nodeId,
-    ))
+    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaExpandedNodeIdC1ERK7QString', nodeId))
 
   @overload(str, str)
   @overload(str, str, int)
@@ -349,10 +347,9 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaExpandedNodeId::QOpcUaExpandedNodeId(const QString
     #      &namespaceUri, const QString &nodeId, quint32 serverIndex)
-    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaExpandedNodeIdC1ERK7QStringS2_j',
-        namespaceUri, nodeId, serverIndex,
-    ))
+    self._noteCreation(QOpcUaExpandedNodeId, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaExpandedNodeIdC1ERK7QStringS2_j',
+        namespaceUri, nodeId, serverIndex))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

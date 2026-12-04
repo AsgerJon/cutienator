@@ -177,9 +177,9 @@ class SerializationHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprotobufprivate-serializationhandler.html
     """
     #  QtProtobufPrivate::SerializationHandler::SerializationHandler()
-    self._noteCreation(SerializationHandler, lambda: Rituals.call(
-        'ritual_ZN17QtProtobufPrivate20SerializationHandlerC1Ev',
-    ))
+    self._noteCreation(SerializationHandler, lambda: Rituals.callFrom(
+        'QtProtobuf',
+        'ritual_ZN17QtProtobufPrivate20SerializationHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SerializationHandler) -> None:
@@ -201,10 +201,10 @@ class SerializationHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QtProtobufPrivate::SerializationHandler::SerializationHandler(const
     #      QtProtobufPrivate::SerializationHandler &other)
-    self._noteCreation(SerializationHandler, lambda: Rituals.call(
+    self._noteCreation(SerializationHandler, lambda: Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate20SerializationHandlerC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

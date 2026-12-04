@@ -837,9 +837,8 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-geometryrenderer.html
     """
     #  Qt3DRender::Render::GeometryRenderer::GeometryRenderer()
-    self._noteCreation(GeometryRenderer, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render16GeometryRendererC1Ev',
-    ))
+    self._noteCreation(GeometryRenderer, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16GeometryRendererC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

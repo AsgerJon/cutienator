@@ -128,10 +128,10 @@ class QmlAmbientTemperatureSensor(QmlSensor):
     """
     #  QString QmlAmbientTemperatureSensor::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlAmbientTemperatureSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,10 +300,10 @@ class QmlAmbientTemperatureSensor(QmlSensor):
     """
     #  QmlAmbientTemperatureSensor::QmlAmbientTemperatureSensor(QObject
     #      *parent)
-    self._noteCreation(QmlAmbientTemperatureSensor, lambda: Rituals.call(
+    self._noteCreation(QmlAmbientTemperatureSensor, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlAmbientTemperatureSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

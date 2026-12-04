@@ -142,10 +142,9 @@ class XLogYDomain(AbstractDomain):
       The text Qt gave back.
     """
     #  QString XLogYDomain::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11XLogYDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11XLogYDomain2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,10 +435,9 @@ class XLogYDomain(AbstractDomain):
       object. May be left out, as in Qt: it is then None.
     """
     #  XLogYDomain::XLogYDomain(QObject *object)
-    self._noteCreation(XLogYDomain, lambda: Rituals.call(
-        'ritual_ZN11XLogYDomainC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+    self._noteCreation(XLogYDomain, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11XLogYDomainC1EP7QObject',
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

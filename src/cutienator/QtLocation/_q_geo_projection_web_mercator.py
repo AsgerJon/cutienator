@@ -327,9 +327,9 @@ class QGeoProjectionWebMercator(QGeoProjection):
       """
       #  QGeoProjectionWebMercator::Line2D::Line2D()
       self._noteCreation(
-          QGeoProjectionWebMercator.Line2D, lambda: Rituals.call(
-              'ritual_ZN25QGeoProjectionWebMercator6Line2DC1Ev',
-          ))
+          QGeoProjectionWebMercator.Line2D, lambda: Rituals.callFrom(
+              'QtLocation',
+              'ritual_ZN25QGeoProjectionWebMercator6Line2DC1Ev'))
 
     @overload(QDoubleVector2D, QDoubleVector2D)
     def __init__(
@@ -360,11 +360,11 @@ class QGeoProjectionWebMercator(QGeoProjection):
       #  QGeoProjectionWebMercator::Line2D::Line2D(const QDoubleVector2D
       #      &linePoint, const QDoubleVector2D &lineDirection)
       self._noteCreation(
-          QGeoProjectionWebMercator.Line2D, lambda: Rituals.call(
+          QGeoProjectionWebMercator.Line2D, lambda: Rituals.callFrom(
+              'QtLocation',
               'ritual_ZN25QGeoProjectionWebMercator6Line2DC1ERK15QDoubleVec'
-              'tor2DS3_',
-              self._valueOf(linePoint), self._valueOf(lineDirection),
-          ))
+              'tor2DS3_', self._valueOf(linePoint),
+              self._valueOf(lineDirection)))
 
     @overload(THIS)
     def __init__(self, other: QGeoProjectionWebMercator.Line2D) -> None:
@@ -387,10 +387,10 @@ class QGeoProjectionWebMercator(QGeoProjection):
       #  QGeoProjectionWebMercator::Line2D::Line2D(const
       #      QGeoProjectionWebMercator::Line2D &other)
       self._noteCreation(
-          QGeoProjectionWebMercator.Line2D, lambda: Rituals.call(
+          QGeoProjectionWebMercator.Line2D, lambda: Rituals.callFrom(
+              'QtLocation',
               'ritual_ZN25QGeoProjectionWebMercator6Line2DC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,9 +724,9 @@ class QGeoProjectionWebMercator(QGeoProjection):
       """
       #  QGeoProjectionWebMercator::Plane::Plane()
       self._noteCreation(
-          QGeoProjectionWebMercator.Plane, lambda: Rituals.call(
-              'ritual_ZN25QGeoProjectionWebMercator5PlaneC1Ev',
-          ))
+          QGeoProjectionWebMercator.Plane, lambda: Rituals.callFrom(
+              'QtLocation',
+              'ritual_ZN25QGeoProjectionWebMercator5PlaneC1Ev'))
 
     @overload(QDoubleVector3D, QDoubleVector3D)
     def __init__(
@@ -757,11 +757,11 @@ class QGeoProjectionWebMercator(QGeoProjection):
       #  QGeoProjectionWebMercator::Plane::Plane(const QDoubleVector3D
       #      &planePoint, const QDoubleVector3D &planeNormal)
       self._noteCreation(
-          QGeoProjectionWebMercator.Plane, lambda: Rituals.call(
+          QGeoProjectionWebMercator.Plane, lambda: Rituals.callFrom(
+              'QtLocation',
               'ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERK15QDoubleVect'
-              'or3DS3_',
-              self._valueOf(planePoint), self._valueOf(planeNormal),
-          ))
+              'or3DS3_', self._valueOf(planePoint),
+              self._valueOf(planeNormal)))
 
     @overload(THIS)
     def __init__(self, other: QGeoProjectionWebMercator.Plane) -> None:
@@ -784,10 +784,10 @@ class QGeoProjectionWebMercator(QGeoProjection):
       #  QGeoProjectionWebMercator::Plane::Plane(const
       #      QGeoProjectionWebMercator::Plane &other)
       self._noteCreation(
-          QGeoProjectionWebMercator.Plane, lambda: Rituals.call(
+          QGeoProjectionWebMercator.Plane, lambda: Rituals.callFrom(
+              'QtLocation',
               'ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3277,9 +3277,8 @@ class QGeoProjectionWebMercator(QGeoProjection):
     https://doc.qt.io/qt-6/qgeoprojectionwebmercator.html
     """
     #  QGeoProjectionWebMercator::QGeoProjectionWebMercator()
-    self._noteCreation(QGeoProjectionWebMercator, lambda: Rituals.call(
-        'ritual_ZN25QGeoProjectionWebMercatorC1Ev',
-    ))
+    self._noteCreation(QGeoProjectionWebMercator, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN25QGeoProjectionWebMercatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

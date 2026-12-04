@@ -154,10 +154,10 @@ class QInternal(CuteMixin, metaclass=MetaCute):
       address.
     """
     #  bool QInternal::registerCallback(Callback a0, qInternalCallback a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QInternal16registerCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback,
-    )
+        cb.value, callback)
 
   @staticmethod
   @overload(Callback, int)
@@ -181,10 +181,10 @@ class QInternal(CuteMixin, metaclass=MetaCute):
       address.
     """
     #  bool QInternal::unregisterCallback(Callback a0, qInternalCallback a1)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QInternal18unregisterCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback,
-    )
+        cb.value, callback)
 
   @staticmethod
   @overload(Callback, object)
@@ -209,10 +209,9 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     """
     #  bool QInternal::activateCallbacks(Callback a0, void **a1)
     parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, True)
-    return Rituals.call(
-        'ritual_ZN9QInternal17activateCallbacksENS_8CallbackEPPv',
-        cb.value, parameters[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QInternal17activateCallbacksENS_8CallbackEPPv',
+        cb.value, parameters[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,9 +273,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qinternal.html#QInternal
     """
     #  QInternal::QInternal()
-    self._noteCreation(QInternal, lambda: Rituals.call(
-        'ritual_ZN9QInternalC1Ev',
-    ))
+    self._noteCreation(QInternal, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QInternalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QInternal) -> None:
@@ -294,9 +292,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QInternal::QInternal(const QInternal &other)
-    self._noteCreation(QInternal, lambda: Rituals.call(
-        'ritual_ZN9QInternalC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QInternal, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QInternalC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

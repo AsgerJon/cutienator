@@ -205,10 +205,10 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  Qt3DRender::Render::SurfaceLocker::SurfaceLocker(QSurface *surface)
-    self._noteCreation(SurfaceLocker, lambda: Rituals.call(
+    self._noteCreation(SurfaceLocker, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13SurfaceLockerC1EP8QSurface',
-        self._addressOf(surface, 'QSurface'),
-    ))
+        self._addressOf(surface, 'QSurface')))
 
   @overload(THIS)
   def __init__(self, other: SurfaceLocker) -> None:
@@ -230,10 +230,9 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::SurfaceLocker::SurfaceLocker(const
     #      Qt3DRender::Render::SurfaceLocker &other)
-    self._noteCreation(SurfaceLocker, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13SurfaceLockerC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SurfaceLocker, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13SurfaceLockerC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

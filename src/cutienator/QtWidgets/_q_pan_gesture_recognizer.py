@@ -173,9 +173,8 @@ class QPanGestureRecognizer(QGestureRecognizer):
       Passed on as it is. May be left out, as in Qt: it is then 2.
     """
     #  QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)
-    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN21QPanGestureRecognizerC1Ei', pointCount,
-    ))
+    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QPanGestureRecognizerC1Ei', pointCount))
 
   @overload(THIS)
   def __init__(self, other: QPanGestureRecognizer) -> None:
@@ -196,9 +195,9 @@ class QPanGestureRecognizer(QGestureRecognizer):
     """
     #  QPanGestureRecognizer::QPanGestureRecognizer(const
     #      QPanGestureRecognizer &other)
-    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN21QPanGestureRecognizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QPanGestureRecognizerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

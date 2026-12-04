@@ -107,11 +107,11 @@ class QShortcutPrivate(QObjectPrivate):
     """
     #  bool QShortcutPrivate::simpleContextMatcher(QObject *object,
     #      Qt::ShortcutContext context)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN16QShortcutPrivate20simpleContextMatcherEP7QObjectN2Qt15S'
-        'hortcutContextE',
-        CuteMixin._addressOf(object, 'QObject'), context.value,
-    )
+        'hortcutContextE', CuteMixin._addressOf(object, 'QObject'),
+        context.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,9 +362,8 @@ class QShortcutPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qshortcutprivate.html#QShortcutPrivate
     """
     #  QShortcutPrivate::QShortcutPrivate()
-    self._noteCreation(QShortcutPrivate, lambda: Rituals.call(
-        'ritual_ZN16QShortcutPrivateC1Ev',
-    ))
+    self._noteCreation(QShortcutPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QShortcutPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

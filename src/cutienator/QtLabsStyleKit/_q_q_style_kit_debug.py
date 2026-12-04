@@ -139,12 +139,12 @@ class QQStyleKitDebug(QObject):
     #  void QQStyleKitDebug::trace(const PropertyPathId property, const
     #      QQStyleKitControlProperties *resolvedControl, const QQSK::State
     #      state, const PropertyStorageId key)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN15QQStyleKitDebug5traceE14PropertyPathIdPK27QQStyleKitCon'
         'trolProperties6QFlagsIN4QQSK9StateFlagEEj',
         CuteMixin._valueOf(property), CuteMixin._addressOf(resolvedControl),
-        state.value, key,
-    )
+        state.value, key)
 
   @staticmethod
   @overload(QObject)
@@ -169,10 +169,10 @@ class QQStyleKitDebug(QObject):
       The text Qt gave back.
     """
     #  QString QQStyleKitDebug::objectName(const QObject *obj)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN15QQStyleKitDebug10objectNameEPK7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

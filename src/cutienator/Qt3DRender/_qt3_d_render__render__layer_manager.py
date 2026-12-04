@@ -96,9 +96,8 @@ class LayerManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-layermanager.html#LayerManager
     """
     #  Qt3DRender::Render::LayerManager::LayerManager()
-    self._noteCreation(LayerManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12LayerManagerC1Ev',
-    ))
+    self._noteCreation(LayerManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12LayerManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

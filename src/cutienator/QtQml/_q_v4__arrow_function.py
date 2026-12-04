@@ -98,11 +98,10 @@ class ArrowFunction(QV4.JavaScriptFunctionObject):
     """
     #  Heap::InternalClass
     #      *QV4::ArrowFunction::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV413ArrowFunction20defaultInternalClassEPNS_10EngineBas'
-        'eE',
-        CuteMixin._addressOf(e),
-    )
+        'eE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

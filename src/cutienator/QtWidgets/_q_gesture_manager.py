@@ -334,10 +334,11 @@ class QGestureManager(QObject):
       """
       #  QGestureManager::ObjectGesture::ObjectGesture(const
       #      QGestureManager::ObjectGesture &other)
-      self._noteCreation(QGestureManager.ObjectGesture, lambda: Rituals.call(
-          'ritual_ZN15QGestureManager13ObjectGestureC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QGestureManager.ObjectGesture, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN15QGestureManager13ObjectGestureC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

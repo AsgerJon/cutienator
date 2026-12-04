@@ -151,9 +151,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QMediaMetaData::metaDataKeyToString(Key k)
-    return Rituals.call(
-        'ritual_ZN14QMediaMetaData19metaDataKeyToStringENS_3KeyE', k.value,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN14QMediaMetaData19metaDataKeyToStringENS_3KeyE', k.value)
 
   @staticmethod
   @overload(Key)
@@ -176,9 +176,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       A new cute QMetaType around the copy Qt gave back. Python owns it.
     """
     #  QMetaType QMediaMetaData::keyType(Key key)
-    address = Rituals.call(
-        'ritual_ZN14QMediaMetaData7keyTypeENS_3KeyE', key.value,
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QMediaMetaData7keyTypeENS_3KeyE',
+        key.value)
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
@@ -354,10 +354,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QMediaMetaData &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK14QMediaMetaData',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_Zls6QDebugRK14QMediaMetaData',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -386,10 +385,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QMediaMetaData &a, const QMediaMetaData &b)
-    return Rituals.call(
-        'ritual_ZeqRK14QMediaMetaDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZeqRK14QMediaMetaDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -416,10 +414,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QMediaMetaData &a, const QMediaMetaData &b)
-    return Rituals.call(
-        'ritual_ZneRK14QMediaMetaDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZneRK14QMediaMetaDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -443,9 +440,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#QMediaMetaData
     """
     #  QMediaMetaData::QMediaMetaData()
-    self._noteCreation(QMediaMetaData, lambda: Rituals.call(
-        'ritual_ZN14QMediaMetaDataC1Ev',
-    ))
+    self._noteCreation(QMediaMetaData, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaMetaData) -> None:
@@ -463,9 +459,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMediaMetaData::QMediaMetaData(const QMediaMetaData &other)
-    self._noteCreation(QMediaMetaData, lambda: Rituals.call(
-        'ritual_ZN14QMediaMetaDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMediaMetaData, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

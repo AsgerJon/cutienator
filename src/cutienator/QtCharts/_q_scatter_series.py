@@ -146,10 +146,9 @@ class QScatterSeries(QXYSeries):
       The text Qt gave back.
     """
     #  QString QScatterSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QScatterSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14QScatterSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,10 +451,9 @@ class QScatterSeries(QXYSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScatterSeries::QScatterSeries(QObject *parent)
-    self._noteCreation(QScatterSeries, lambda: Rituals.call(
-        'ritual_ZN14QScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14QScatterSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

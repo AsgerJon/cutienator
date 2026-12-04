@@ -328,9 +328,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       https://doc.qt.io/qt-6/qquickshortcut-shortcut.html#Shortcut
       """
       #  QQuickShortcut::Shortcut::Shortcut()
-      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.call(
-          'ritual_ZN14QQuickShortcut8ShortcutC1Ev',
-      ))
+      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN14QQuickShortcut8ShortcutC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickShortcut.Shortcut) -> None:
@@ -351,9 +350,9 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       """
       #  QQuickShortcut::Shortcut::Shortcut(const QQuickShortcut::Shortcut
       #      &other)
-      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.call(
-          'ritual_ZN14QQuickShortcut8ShortcutC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN14QQuickShortcut8ShortcutC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,10 +429,9 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickShortcut::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickShortcut2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickShortcut2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -914,10 +912,9 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickShortcut::QQuickShortcut(QObject *parent)
-    self._noteCreation(QQuickShortcut, lambda: Rituals.call(
-        'ritual_ZN14QQuickShortcutC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickShortcut, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickShortcutC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

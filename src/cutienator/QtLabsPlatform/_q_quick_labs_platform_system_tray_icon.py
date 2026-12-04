@@ -120,10 +120,10 @@ class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
     """
     #  const QMetaObject
     #      *QQuickLabsPlatformSystemTrayIcon::qmlExtendedNamespace()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN32QQuickLabsPlatformSystemTrayIcon20qmlExtendedNamespaceE'
-        'v',
-    )
+        'v')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

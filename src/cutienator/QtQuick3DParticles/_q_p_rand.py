@@ -333,7 +333,8 @@ class QPRand(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qprand.html#QPRand
     """
     #  QPRand::QPRand()
-    self._noteCreation(QPRand, lambda: Rituals.call('ritual_ZN6QPRandC1Ev'))
+    self._noteCreation(QPRand, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN6QPRandC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPRand) -> None:
@@ -351,9 +352,9 @@ class QPRand(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPRand::QPRand(const QPRand &other)
-    self._noteCreation(QPRand, lambda: Rituals.call(
-        'ritual_ZN6QPRandC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPRand, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN6QPRandC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -635,9 +635,8 @@ class QMenuBarPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qmenubarprivate.html#QMenuBarPrivate
     """
     #  QMenuBarPrivate::QMenuBarPrivate()
-    self._noteCreation(QMenuBarPrivate, lambda: Rituals.call(
-        'ritual_ZN15QMenuBarPrivateC1Ev',
-    ))
+    self._noteCreation(QMenuBarPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QMenuBarPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

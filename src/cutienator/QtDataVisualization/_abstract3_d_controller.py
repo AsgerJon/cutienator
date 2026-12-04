@@ -231,10 +231,9 @@ class Abstract3DController(QObject):
       The text Qt gave back.
     """
     #  QString Abstract3DController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20Abstract3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN20Abstract3DController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2843,11 +2842,11 @@ class Abstract3DController(QObject):
     """
     #  Abstract3DController::Abstract3DController(QRect initialViewport,
     #      Q3DScene *scene, QObject *parent)
-    self._noteCreation(Abstract3DController, lambda: Rituals.call(
+    self._noteCreation(Abstract3DController, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN20Abstract3DControllerC1E5QRectP8Q3DSceneP7QObject',
         self._valueOf(initialViewport), self._addressOf(scene),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

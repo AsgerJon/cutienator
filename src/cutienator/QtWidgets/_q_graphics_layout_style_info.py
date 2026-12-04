@@ -429,10 +429,10 @@ class QGraphicsLayoutStyleInfo(QAbstractLayoutStyleInfo):
     """
     #  QGraphicsLayoutStyleInfo::QGraphicsLayoutStyleInfo(const
     #      QGraphicsLayoutPrivate *layout)
-    self._noteCreation(QGraphicsLayoutStyleInfo, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN24QGraphicsLayoutStyleInfoC1EPK22QGraphicsLayoutPrivate',
-        self._addressOf(layout),
-    ))
+        self._addressOf(layout)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

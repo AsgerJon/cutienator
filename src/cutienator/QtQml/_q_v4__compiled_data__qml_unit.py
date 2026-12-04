@@ -187,9 +187,8 @@ class QmlUnit(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-qmlunit.html#QmlUnit
     """
     #  QV4::CompiledData::QmlUnit::QmlUnit()
-    self._noteCreation(QmlUnit, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData7QmlUnitC1Ev',
-    ))
+    self._noteCreation(QmlUnit, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData7QmlUnitC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QmlUnit) -> None:
@@ -209,9 +208,9 @@ class QmlUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::QmlUnit::QmlUnit(const QV4::CompiledData::QmlUnit
     #      &other)
-    self._noteCreation(QmlUnit, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData7QmlUnitC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(QmlUnit, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData7QmlUnitC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -204,9 +204,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QModelRoleData::QModelRoleData(int role)
-    self._noteCreation(QModelRoleData, lambda: Rituals.call(
-        'ritual_ZN14QModelRoleDataC1Ei', role,
-    ))
+    self._noteCreation(QModelRoleData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QModelRoleDataC1Ei', role))
 
   @overload(THIS)
   def __init__(self, other: QModelRoleData) -> None:
@@ -224,9 +223,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QModelRoleData::QModelRoleData(const QModelRoleData &other)
-    self._noteCreation(QModelRoleData, lambda: Rituals.call(
-        'ritual_ZN14QModelRoleDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QModelRoleData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QModelRoleDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

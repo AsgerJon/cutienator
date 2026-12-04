@@ -121,10 +121,9 @@ class QHCandlestickModelMapper(QCandlestickModelMapper):
     """
     #  QString QHCandlestickModelMapper::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QHCandlestickModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN24QHCandlestickModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,10 +461,9 @@ class QHCandlestickModelMapper(QCandlestickModelMapper):
       object. May be left out, as in Qt: it is then None.
     """
     #  QHCandlestickModelMapper::QHCandlestickModelMapper(QObject *parent)
-    self._noteCreation(QHCandlestickModelMapper, lambda: Rituals.call(
-        'ritual_ZN24QHCandlestickModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHCandlestickModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN24QHCandlestickModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

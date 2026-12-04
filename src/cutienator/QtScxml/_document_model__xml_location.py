@@ -189,9 +189,9 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  DocumentModel::XmlLocation::XmlLocation(int theLine, int theColumn)
-    self._noteCreation(XmlLocation, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel11XmlLocationC1Eii', theLine, theColumn,
-    ))
+    self._noteCreation(XmlLocation, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel11XmlLocationC1Eii', theLine,
+        theColumn))
 
   @overload(THIS)
   def __init__(self, other: XmlLocation) -> None:
@@ -212,10 +212,9 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
     """
     #  DocumentModel::XmlLocation::XmlLocation(const
     #      DocumentModel::XmlLocation &other)
-    self._noteCreation(XmlLocation, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel11XmlLocationC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(XmlLocation, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel11XmlLocationC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

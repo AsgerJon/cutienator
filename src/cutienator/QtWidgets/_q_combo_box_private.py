@@ -992,9 +992,8 @@ class QComboBoxPrivate(QWidgetPrivate):
     https://doc.qt.io/qt-6/qcomboboxprivate.html#QComboBoxPrivate
     """
     #  QComboBoxPrivate::QComboBoxPrivate()
-    self._noteCreation(QComboBoxPrivate, lambda: Rituals.call(
-        'ritual_ZN16QComboBoxPrivateC1Ev',
-    ))
+    self._noteCreation(QComboBoxPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QComboBoxPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -476,9 +476,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLayerRenderData::CameraKeyEq::CameraKeyEq()
       self._noteCreation(
-          QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev',
-          ))
+          QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.CameraKeyEq) -> None:
@@ -501,10 +501,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #  QSSGLayerRenderData::CameraKeyEq::CameraKeyEq(const
       #      QSSGLayerRenderData::CameraKeyEq &other)
       self._noteCreation(
-          QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.call(
+          QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,9 +636,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLayerRenderData::CameraKeyHash::CameraKeyHash()
       self._noteCreation(
-          QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev',
-          ))
+          QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.CameraKeyHash) -> None:
@@ -661,10 +661,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #  QSSGLayerRenderData::CameraKeyHash::CameraKeyHash(const
       #      QSSGLayerRenderData::CameraKeyHash &other)
       self._noteCreation(
-          QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.call(
+          QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,9 +962,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLayerRenderData::ExtensionContext::ExtensionContext()
       self._noteCreation(
-          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1Ev',
-          ))
+          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1Ev'))
 
     @overload(QSSGRenderExtension, QSSGRenderCamera, int, int)
     @overload(QSSGRenderExtension, NoneType, int, int)
@@ -1005,11 +1005,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #      QSSGRenderExtension &ownerExt, QSSGRenderCamera *cam, size_t
       #      idx, quint32 slot)
       self._noteCreation(
-          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.call(
+          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1ERK19QSSGR'
               'enderExtensionP16QSSGRenderCameramj',
-              self._addressOf(ownerExt), self._addressOf(cam), idx, slot,
-          ))
+              self._addressOf(ownerExt), self._addressOf(cam), idx, slot))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.ExtensionContext) -> None:
@@ -1032,10 +1032,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #  QSSGLayerRenderData::ExtensionContext::ExtensionContext(const
       #      QSSGLayerRenderData::ExtensionContext &other)
       self._noteCreation(
-          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.call(
+          QSSGLayerRenderData.ExtensionContext, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1274,9 +1274,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #  QSSGLayerRenderData::GlobalRenderProperties::
       #      GlobalRenderProperties()
       self._noteCreation(
-          QSSGLayerRenderData.GlobalRenderProperties, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev',
-          ))
+          QSSGLayerRenderData.GlobalRenderProperties,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1304,11 +1305,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #      GlobalRenderProperties(const
       #      QSSGLayerRenderData::GlobalRenderProperties &other)
       self._noteCreation(
-          QSSGLayerRenderData.GlobalRenderProperties, lambda: Rituals.call(
+          QSSGLayerRenderData.GlobalRenderProperties,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1411,9 +1412,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLayerRenderData::NodeCollection::NodeCollection()
       self._noteCreation(
-          QSSGLayerRenderData.NodeCollection, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData14NodeCollectionC1Ev',
-          ))
+          QSSGLayerRenderData.NodeCollection, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData14NodeCollectionC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1653,9 +1654,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGLayerRenderData::SavedRenderState::SavedRenderState()
       self._noteCreation(
-          QSSGLayerRenderData.SavedRenderState, lambda: Rituals.call(
-              'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1Ev',
-          ))
+          QSSGLayerRenderData.SavedRenderState, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.SavedRenderState) -> None:
@@ -1678,10 +1679,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       #  QSSGLayerRenderData::SavedRenderState::SavedRenderState(const
       #      QSSGLayerRenderData::SavedRenderState &other)
       self._noteCreation(
-          QSSGLayerRenderData.SavedRenderState, lambda: Rituals.call(
+          QSSGLayerRenderData.SavedRenderState, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1741,11 +1742,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  qsizetype QSSGLayerRenderData::frustumCullingInline(const
     #      QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList
     #      &renderables)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData20frustumCullingInlineERK19QSSGClipp'
         'ingFrustumR5QListI26QSSGRenderableObjectHandleE',
-        CuteMixin._valueOf(clipFrustum), CuteMixin._valueOf(renderables),
-    )
+        CuteMixin._valueOf(clipFrustum), CuteMixin._valueOf(renderables))
     return given, renderables
 
   @staticmethod
@@ -1779,11 +1780,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QSSGLayerRenderData::filterLayerMaskInline(quint32
     #      layerMask, QSSGRenderableObjectList &renderables)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData21filterLayerMaskInlineEjR5QListI26Q'
-        'SSGRenderableObjectHandleE',
-        layerMask, CuteMixin._valueOf(renderables),
-    )
+        'SSGRenderableObjectHandleE', layerMask,
+        CuteMixin._valueOf(renderables))
     return given, renderables
 
   @staticmethod
@@ -1816,11 +1817,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  GlobalRenderProperties
     #      QSSGLayerRenderData::globalRenderProperties(const
     #      QSSGRenderContextInterface &ctx)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData22globalRenderPropertiesERK26QSSGRen'
-        'derContextInterface',
-        CuteMixin._addressOf(ctx),
-    )
+        'derContextInterface', CuteMixin._addressOf(ctx))
     return QSSGLayerRenderData.GlobalRenderProperties._cuteOwning(address)
 
   @staticmethod
@@ -1879,13 +1879,13 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #      QSSGSubsetRenderable *renderable, const QVector3D
     #      &cameraDirection, const QVector3D &cameraPosition, float
     #      minThreshold, float maxThreshold)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData17prepareInstancingEP14QSSGRhiContex'
         'tP20QSSGSubsetRenderableRK9QVector3DS6_ff',
         CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(renderable),
         CuteMixin._valueOf(cameraDirection),
-        CuteMixin._valueOf(cameraPosition), minThreshold, maxThreshold,
-    )
+        CuteMixin._valueOf(cameraPosition), minThreshold, maxThreshold)
 
   @staticmethod
   @overload(QSSGRenderer)
@@ -1913,10 +1913,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLayerRenderData *QSSGLayerRenderData::getCurrent(const
     #      QSSGRenderer &renderer)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData10getCurrentERK12QSSGRenderer',
-        CuteMixin._addressOf(renderer),
-    )
+        CuteMixin._addressOf(renderer))
     return QSSGLayerRenderData._cuteAt(address)
 
   @staticmethod
@@ -1945,10 +1945,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLayerRenderData *QSSGLayerRenderData::getCurrent(const
     #      QSSGFrameData &data)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData10getCurrentERK13QSSGFrameData',
-        CuteMixin._valueOf(data),
-    )
+        CuteMixin._valueOf(data))
     return QSSGLayerRenderData._cuteAt(address)
 
   @staticmethod
@@ -1977,11 +1977,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGLayerRenderData::setTonemapFeatures(QSSGShaderFeatures
     #      &features, QSSGRenderLayer::TonemapMode tonemapMode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData18setTonemapFeaturesER18QSSGShaderFe'
         'aturesN15QSSGRenderLayer11TonemapModeE',
-        CuteMixin._addressOf(features), tonemapMode.value,
-    )
+        CuteMixin._addressOf(features), tonemapMode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4011,10 +4011,10 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLayerRenderData::QSSGLayerRenderData(QSSGRenderLayer &inLayer,
     #      QSSGRenderer &inRenderer)
-    self._noteCreation(QSSGLayerRenderData, lambda: Rituals.call(
+    self._noteCreation(QSSGLayerRenderData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderDataC1ER15QSSGRenderLayerR12QSSGRenderer',
-        self._addressOf(inLayer), self._addressOf(inRenderer),
-    ))
+        self._addressOf(inLayer), self._addressOf(inRenderer)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

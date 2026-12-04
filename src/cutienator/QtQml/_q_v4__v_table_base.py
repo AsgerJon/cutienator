@@ -122,9 +122,8 @@ class VTableBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-vtablebase.html#VTableBase
     """
     #  QV4::VTableBase::VTableBase()
-    self._noteCreation(VTableBase, lambda: Rituals.call(
-        'ritual_ZN3QV410VTableBaseC1Ev',
-    ))
+    self._noteCreation(VTableBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410VTableBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: VTableBase) -> None:
@@ -142,10 +141,9 @@ class VTableBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::VTableBase::VTableBase(const QV4::VTableBase &other)
-    self._noteCreation(VTableBase, lambda: Rituals.call(
-        'ritual_ZN3QV410VTableBaseC1ERKS0_',
-        self._valueOf(other, 'QV4::VTableBase'),
-    ))
+    self._noteCreation(VTableBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410VTableBaseC1ERKS0_',
+        self._valueOf(other, 'QV4::VTableBase')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

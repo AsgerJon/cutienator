@@ -280,9 +280,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       """
       #  QScxmlStateMachinePrivate::HistoryContent::HistoryContent()
       self._noteCreation(
-          QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.call(
-              'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1Ev',
-          ))
+          QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.callFrom(
+              'QtScxml',
+              'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -308,10 +308,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       #  QScxmlStateMachinePrivate::HistoryContent::HistoryContent(const
       #      QScxmlStateMachinePrivate::HistoryContent &other)
       self._noteCreation(
-          QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.call(
+          QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,9 +548,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       """
       #  QScxmlStateMachinePrivate::InvokedService::InvokedService()
       self._noteCreation(
-          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.call(
-              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev',
-          ))
+          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.callFrom(
+              'QtScxml',
+              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -576,10 +576,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       #  QScxmlStateMachinePrivate::InvokedService::InvokedService(const
       #      QScxmlStateMachinePrivate::InvokedService &other)
       self._noteCreation(
-          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.call(
+          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,9 +797,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       """
       #  QScxmlStateMachinePrivate::OrderedSet::OrderedSet()
       self._noteCreation(
-          QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.call(
-              'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1Ev',
-          ))
+          QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.callFrom(
+              'QtScxml',
+              'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QScxmlStateMachinePrivate.OrderedSet) -> None:
@@ -822,10 +822,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       #  QScxmlStateMachinePrivate::OrderedSet::OrderedSet(const
       #      QScxmlStateMachinePrivate::OrderedSet &other)
       self._noteCreation(
-          QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.call(
+          QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1093,9 +1093,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       """
       #  QScxmlStateMachinePrivate::ParserData::ParserData()
       self._noteCreation(
-          QScxmlStateMachinePrivate.ParserData, lambda: Rituals.call(
-              'ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev',
-          ))
+          QScxmlStateMachinePrivate.ParserData, lambda: Rituals.callFrom(
+              'QtScxml',
+              'ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1288,9 +1288,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       """
       #  QScxmlStateMachinePrivate::Queue::Queue()
       self._noteCreation(
-          QScxmlStateMachinePrivate.Queue, lambda: Rituals.call(
-              'ritual_ZN25QScxmlStateMachinePrivate5QueueC1Ev',
-          ))
+          QScxmlStateMachinePrivate.Queue, lambda: Rituals.callFrom(
+              'QtScxml', 'ritual_ZN25QScxmlStateMachinePrivate5QueueC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QScxmlStateMachinePrivate.Queue) -> None:
@@ -1313,10 +1312,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       #  QScxmlStateMachinePrivate::Queue::Queue(const
       #      QScxmlStateMachinePrivate::Queue &other)
       self._noteCreation(
-          QScxmlStateMachinePrivate.Queue, lambda: Rituals.call(
+          QScxmlStateMachinePrivate.Queue, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate5QueueC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1415,10 +1414,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  QScxmlStateMachinePrivate
     #      *QScxmlStateMachinePrivate::get(QScxmlStateMachine *t)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate3getEP18QScxmlStateMachine',
-        CuteMixin._addressOf(t),
-    )
+        CuteMixin._addressOf(t))
     return QScxmlStateMachinePrivate._cuteAt(address)
 
   @staticmethod
@@ -1445,10 +1444,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  QString QScxmlStateMachinePrivate::generateSessionId(const QString
     #      &prefix)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate17generateSessionIdERK7QString',
-        prefix,
-    )
+        prefix)
 
   @staticmethod
   def _qt_property_m_isInitialized_offset() -> int:
@@ -1461,10 +1460,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  size_t
     #      QScxmlStateMachinePrivate::_qt_property_m_isInitialized_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_isInitialized'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   @staticmethod
   def _qt_property_m_initialValues_offset() -> int:
@@ -1477,10 +1476,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  size_t
     #      QScxmlStateMachinePrivate::_qt_property_m_initialValues_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_initialValues'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   @staticmethod
   def _qt_property_m_loader_offset() -> int:
@@ -1492,10 +1491,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qscxmlstatemachineprivate.html
     """
     #  size_t QScxmlStateMachinePrivate::_qt_property_m_loader_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate28_qt_property_m_loader_offset'
-        'Ev',
-    )
+        'Ev')
 
   @staticmethod
   def _qt_property_m_dataModel_offset() -> int:
@@ -1507,10 +1506,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qscxmlstatemachineprivate.html
     """
     #  size_t QScxmlStateMachinePrivate::_qt_property_m_dataModel_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_dataModel_off'
-        'setEv',
-    )
+        'setEv')
 
   @staticmethod
   def _qt_property_m_tableData_offset() -> int:
@@ -1522,10 +1521,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qscxmlstatemachineprivate.html
     """
     #  size_t QScxmlStateMachinePrivate::_qt_property_m_tableData_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_tableData_off'
-        'setEv',
-    )
+        'setEv')
 
   @staticmethod
   def _qt_property_m_invokedServicesComputedProperty_offset() -> int:
@@ -1538,10 +1537,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  size_t QScxmlStateMachinePrivate::
     #      _qt_property_m_invokedServicesComputedProperty_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServic'
-        'esComputedProperty_offsetEv',
-    )
+        'esComputedProperty_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2303,10 +2302,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     #  QScxmlStateMachinePrivate::QScxmlStateMachinePrivate(const QMetaObject
     #      *qMetaObject)
-    self._noteCreation(QScxmlStateMachinePrivate, lambda: Rituals.call(
-        'ritual_ZN25QScxmlStateMachinePrivateC1EPK11QMetaObject',
-        self._addressOf(qMetaObject, 'QMetaObject'),
-    ))
+    self._noteCreation(QScxmlStateMachinePrivate, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN25QScxmlStateMachinePrivateC1EPK11QMetaObject',
+        self._addressOf(qMetaObject, 'QMetaObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

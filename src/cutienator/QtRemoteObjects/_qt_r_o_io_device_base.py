@@ -134,10 +134,9 @@ class QtROIoDeviceBase(QObject):
       The text Qt gave back.
     """
     #  QString QtROIoDeviceBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QtROIoDeviceBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16QtROIoDeviceBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,10 +360,9 @@ class QtROIoDeviceBase(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtROIoDeviceBase::QtROIoDeviceBase(QObject *parent)
-    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.call(
-        'ritual_ZN16QtROIoDeviceBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN16QtROIoDeviceBaseC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QtROIoDeviceBasePrivate, QObject)
   @overload(QtROIoDeviceBasePrivate, NoneType)
@@ -394,10 +392,10 @@ class QtROIoDeviceBase(QObject):
     """
     #  QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0,
     #      QObject *parent)
-    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.call(
+    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject',
-        self._addressOf(dptr), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dptr), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

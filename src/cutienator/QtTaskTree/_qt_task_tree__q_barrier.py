@@ -123,10 +123,9 @@ class QBarrier(QObject):
       The text Qt gave back.
     """
     #  QString QtTaskTree::QBarrier::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QtTaskTree8QBarrier2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrier2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,9 +266,8 @@ class QBarrier(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qttasktree-qbarrier.html#QBarrier
     """
     #  QtTaskTree::QBarrier::QBarrier()
-    self._noteCreation(QBarrier, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8QBarrierC1Ev',
-    ))
+    self._noteCreation(QBarrier, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -288,10 +286,9 @@ class QBarrier(QObject):
       object.
     """
     #  QtTaskTree::QBarrier::QBarrier(QObject *parent)
-    self._noteCreation(QBarrier, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8QBarrierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarrier, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

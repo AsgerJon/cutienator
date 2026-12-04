@@ -553,9 +553,8 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpictureprivate.html#QPicturePrivate
     """
     #  QPicturePrivate::QPicturePrivate()
-    self._noteCreation(QPicturePrivate, lambda: Rituals.call(
-        'ritual_ZN15QPicturePrivateC1Ev',
-    ))
+    self._noteCreation(QPicturePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPicturePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPicturePrivate) -> None:
@@ -574,9 +573,8 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPicturePrivate::QPicturePrivate(const QPicturePrivate &other)
-    self._noteCreation(QPicturePrivate, lambda: Rituals.call(
-        'ritual_ZN15QPicturePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPicturePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPicturePrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

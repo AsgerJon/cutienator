@@ -127,10 +127,9 @@ class QBarCategoryAxis(QAbstractAxis):
       The text Qt gave back.
     """
     #  QString QBarCategoryAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QBarCategoryAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QBarCategoryAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,10 +399,10 @@ class QBarCategoryAxis(QAbstractAxis):
     """
     #  QBarCategoryAxis::QBarCategoryAxis(QBarCategoryAxisPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QBarCategoryAxis, lambda: Rituals.call(
+    self._noteCreation(QBarCategoryAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16QBarCategoryAxisC1ER23QBarCategoryAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -425,10 +424,9 @@ class QBarCategoryAxis(QAbstractAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarCategoryAxis::QBarCategoryAxis(QObject *parent)
-    self._noteCreation(QBarCategoryAxis, lambda: Rituals.call(
-        'ritual_ZN16QBarCategoryAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarCategoryAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QBarCategoryAxisC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -508,9 +508,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtriangulatingstroker.html#QTriangulatingStroker
     """
     #  QTriangulatingStroker::QTriangulatingStroker()
-    self._noteCreation(QTriangulatingStroker, lambda: Rituals.call(
-        'ritual_ZN21QTriangulatingStrokerC1Ev',
-    ))
+    self._noteCreation(QTriangulatingStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QTriangulatingStrokerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

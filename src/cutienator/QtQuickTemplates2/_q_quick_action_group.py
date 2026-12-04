@@ -138,10 +138,9 @@ class QQuickActionGroup(QObject):
       The text Qt gave back.
     """
     #  QString QQuickActionGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickActionGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickActionGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -172,10 +171,10 @@ class QQuickActionGroup(QObject):
     """
     #  QQuickActionGroupAttached
     #      *QQuickActionGroup::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN17QQuickActionGroup21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickActionGroupAttached
     return QQuickActionGroupAttached._cuteAt(address)
 
@@ -363,10 +362,9 @@ class QQuickActionGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickActionGroup::QQuickActionGroup(QObject *parent)
-    self._noteCreation(QQuickActionGroup, lambda: Rituals.call(
-        'ritual_ZN17QQuickActionGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickActionGroup, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickActionGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

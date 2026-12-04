@@ -140,9 +140,8 @@ class QQuick3DPhysicsMeshManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dphysicsmeshmanager.html
     """
     #  QQuick3DPhysicsMeshManager::QQuick3DPhysicsMeshManager()
-    self._noteCreation(QQuick3DPhysicsMeshManager, lambda: Rituals.call(
-        'ritual_ZN26QQuick3DPhysicsMeshManagerC1Ev',
-    ))
+    self._noteCreation(QQuick3DPhysicsMeshManager, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN26QQuick3DPhysicsMeshManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DPhysicsMeshManager) -> None:
@@ -163,9 +162,9 @@ class QQuick3DPhysicsMeshManager(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DPhysicsMeshManager::QQuick3DPhysicsMeshManager(const
     #      QQuick3DPhysicsMeshManager &other)
-    self._noteCreation(QQuick3DPhysicsMeshManager, lambda: Rituals.call(
-        'ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3DPhysicsMeshManager, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -213,9 +213,8 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmltypemoduleversion.html#QQmlTypeModuleVersion
     """
     #  QQmlTypeModuleVersion::QQmlTypeModuleVersion()
-    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.call(
-        'ritual_ZN21QQmlTypeModuleVersionC1Ev',
-    ))
+    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlTypeModuleVersionC1Ev'))
 
   @overload(QQmlTypeModule, QTypeRevision)
   @overload(NoneType, QTypeRevision)
@@ -245,11 +244,10 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeModuleVersion::QQmlTypeModuleVersion(QQmlTypeModule *a0,
     #      QTypeRevision a1)
-    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.call(
+    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlTypeModuleVersionC1EP14QQmlTypeModule13QTypeRevisio'
-        'n',
-        self._addressOf(module), self._valueOf(version),
-    ))
+        'n', self._addressOf(module), self._valueOf(version)))
 
   @overload(THIS)
   def __init__(self, o: QQmlTypeModuleVersion) -> None:
@@ -270,9 +268,9 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeModuleVersion::QQmlTypeModuleVersion(const
     #      QQmlTypeModuleVersion &a0)
-    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.call(
-        'ritual_ZN21QQmlTypeModuleVersionC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlTypeModuleVersionC1ERKS_',
+        self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

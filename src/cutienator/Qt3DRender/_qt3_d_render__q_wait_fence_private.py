@@ -233,9 +233,8 @@ class QWaitFencePrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qwaitfenceprivate.html
     """
     #  Qt3DRender::QWaitFencePrivate::QWaitFencePrivate()
-    self._noteCreation(QWaitFencePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17QWaitFencePrivateC1Ev',
-    ))
+    self._noteCreation(QWaitFencePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QWaitFencePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

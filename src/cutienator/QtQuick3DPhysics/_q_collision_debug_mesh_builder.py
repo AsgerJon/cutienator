@@ -222,9 +222,8 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcollisiondebugmeshbuilder.html
     """
     #  QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder()
-    self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.call(
-        'ritual_ZN26QCollisionDebugMeshBuilderC1Ev',
-    ))
+    self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN26QCollisionDebugMeshBuilderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCollisionDebugMeshBuilder) -> None:
@@ -245,9 +244,9 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder(const
     #      QCollisionDebugMeshBuilder &other)
-    self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.call(
-        'ritual_ZN26QCollisionDebugMeshBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN26QCollisionDebugMeshBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

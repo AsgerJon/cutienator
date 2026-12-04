@@ -147,9 +147,8 @@ class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qhashcombinemixer.html#QHashCombineMixer
     """
     #  QtPrivate::QHashCombineMixer::QHashCombineMixer()
-    self._noteCreation(QHashCombineMixer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate17QHashCombineMixerC1Ev',
-    ))
+    self._noteCreation(QHashCombineMixer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate17QHashCombineMixerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHashCombineMixer) -> None:
@@ -170,10 +169,9 @@ class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QHashCombineMixer::QHashCombineMixer(const
     #      QtPrivate::QHashCombineMixer &other)
-    self._noteCreation(QHashCombineMixer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QHashCombineMixer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

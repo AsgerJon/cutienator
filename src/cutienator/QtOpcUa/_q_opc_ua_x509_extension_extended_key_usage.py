@@ -235,9 +235,8 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
     #  QOpcUaX509ExtensionExtendedKeyUsage::
     #      QOpcUaX509ExtensionExtendedKeyUsage()
     self._noteCreation(
-        QOpcUaX509ExtensionExtendedKeyUsage, lambda: Rituals.call(
-            'ritual_ZN35QOpcUaX509ExtensionExtendedKeyUsageC1Ev',
-        ))
+        QOpcUaX509ExtensionExtendedKeyUsage, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN35QOpcUaX509ExtensionExtendedKeyUsageC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionExtendedKeyUsage) -> None:
@@ -261,10 +260,10 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
     #      QOpcUaX509ExtensionExtendedKeyUsage(const
     #      QOpcUaX509ExtensionExtendedKeyUsage &a0)
     self._noteCreation(
-        QOpcUaX509ExtensionExtendedKeyUsage, lambda: Rituals.call(
+        QOpcUaX509ExtensionExtendedKeyUsage, lambda: Rituals.callFrom(
+            'QtOpcUa',
             'ritual_ZN35QOpcUaX509ExtensionExtendedKeyUsageC1ERKS_',
-            self._valueOf(rhs),
-        ))
+            self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

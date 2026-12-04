@@ -96,9 +96,8 @@ class EffectManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-effectmanager.html#EffectManager
     """
     #  Qt3DRender::Render::EffectManager::EffectManager()
-    self._noteCreation(EffectManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13EffectManagerC1Ev',
-    ))
+    self._noteCreation(EffectManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EffectManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

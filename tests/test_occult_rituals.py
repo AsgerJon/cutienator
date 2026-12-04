@@ -693,9 +693,10 @@ class TestOccultRituals(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_calling_a_ritual(self) -> None:
-    """A ritual runs, by its name alone or from its part."""
+    """A ritual runs from its part."""
     self._opened()
-    self.assertEqual(Rituals.call('ritual_cutie_plus', 41), 42)
+    self.assertEqual(
+        Rituals.callFrom('QtCute', 'ritual_cutie_plus', 41), 42)
     self.assertEqual(
         Rituals.callFrom('QtCute', 'ritual_cutie_half', 5.0), 2.5)
 
@@ -708,17 +709,17 @@ class TestOccultRituals(BaseTest):
     self.assertEqual(opened.ritual_cutie_same.restype, ctypes.c_void_p)
     self.assertEqual(opened.ritual_cutie_same.argtypes, [ctypes.c_char_p])
     given = b'a\x00b'
-    address = Rituals.call('ritual_cutie_same', given)
+    address = Rituals.callFrom('QtCute', 'ritual_cutie_same', given)
     self.assertIsInstance(address, int)
     self.assertEqual(ctypes.string_at(address, 3), given)
-    self.assertIsNone(Rituals.call('ritual_cutie_same', None))
+    self.assertIsNone(Rituals.callFrom('QtCute', 'ritual_cutie_same', None))
 
   def test_a_ritual_compiled_out_here(self) -> None:
     """A ritual the target file does not offer, with no reason left
     out, stands under Qt's own '#if' and raises when called."""
     self._opened()
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_cutie_gone')
+      Rituals.callFrom('QtCute', 'ritual_cutie_gone')
     self.assertIn("Qt's own '#if' lines", str(caught.exception))
 
   def test_a_ritual_of_a_stale_target_file(self) -> None:
@@ -730,7 +731,7 @@ class TestOccultRituals(BaseTest):
     for ritualFile in Rituals.getPartRitualFiles('QtCute'):
       os.utime(ritualFile, (later, later))
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_cutie_gone')
+      Rituals.callFrom('QtCute', 'ritual_cutie_gone')
     said = str(caught.exception)
     self.assertIn('built before its ritual file', said)
     self.assertIn('Rituals.summon()', said)
@@ -744,7 +745,7 @@ class TestOccultRituals(BaseTest):
           'ritual_cutie_gone': ['void gone()', 'the linker refused it']})}},
           file)
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_cutie_gone')
+      Rituals.callFrom('QtCute', 'ritual_cutie_gone')
     said = str(caught.exception)
     self.assertIn("'void gone()' cannot be called", said)
     self.assertIn('the linker refused it', said)
@@ -755,7 +756,7 @@ class TestOccultRituals(BaseTest):
     """A ritual of a part this Qt lacks raises when called."""
     self._ritual('QtFar', 'q_a', dict(ritual_far=['nothing']))
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_far')
+      Rituals.callFrom('QtFar', 'ritual_far')
     self.assertIn('QtFar, which is not installed', str(caught.exception))
 
   def test_a_ritual_of_a_part_not_built(self) -> None:
@@ -765,13 +766,13 @@ class TestOccultRituals(BaseTest):
     self._ritual('QtCute', 'q_a', dict(ritual_a=['nothing']))
     self._qt('QtCute')
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_a')
+      Rituals.callFrom('QtCute', 'ritual_a')
     self.assertIn('has not been summoned here', str(caught.exception))
     Summon.writeNotBuilt(
         Summon.getLeftOutFileOf(Rituals.getTargetFile('QtCute')),
         'Qt has no QtCuteCore here')
     with self.assertRaises(NotImplementedError) as caught:
-      Rituals.call('ritual_a')
+      Rituals.callFrom('QtCute', 'ritual_a')
     self.assertIn('Qt has no QtCuteCore here', str(caught.exception))
 
   def test_a_ritual_raises_what_was_kept(self) -> None:
@@ -780,7 +781,7 @@ class TestOccultRituals(BaseTest):
     problem = KeyError('kept')
     Rituals.__kept_exception__ = problem
     with self.assertRaises(KeyError) as caught:
-      Rituals.call('ritual_cutie_plus', 1)
+      Rituals.callFrom('QtCute', 'ritual_cutie_plus', 1)
     self.assertIs(caught.exception, problem)
     self.assertIs(Rituals.hasKeptException(), False)
 
@@ -839,15 +840,35 @@ class TestOccultRituals(BaseTest):
         Rituals._findPart('ritual_bar', 'QtDataVis')
     self.assertIn('none is installed here', str(caught.exception))
 
-  def test_a_ritual_of_two_parts_seen_from_none(self) -> None:
-    """Called by its name alone, a ritual two parts list is refused,
-    naming both and 'callFrom'."""
+  def test_no_ritual_by_its_name_alone(self) -> None:
+    """No ritual is run by its name alone, as one two parts list would
+    be ambiguous: 'Rituals' has no 'call', and 'callFrom' refuses a part
+    that is no 'str'. Seen from no part, a ritual two parts list is
+    refused, naming both."""
     self._shared()
+    self.assertIs(hasattr(Rituals, 'call'), False)
+    with self.assertRaises(TypeException):
+      Rituals.callFrom(None, 'ritual_bar')
     with self.assertRaises(LookupError) as caught:
-      Rituals.call('ritual_bar')
-    said = str(caught.exception)
-    self.assertIn('QtCharts and QtGraphs', said)
-    self.assertIn("'callFrom'", said)
+      Rituals._findPart('ritual_bar', None)
+    self.assertIn('QtCharts and QtGraphs', str(caught.exception))
+
+  def test_no_file_runs_a_ritual_by_its_name_alone(self) -> None:
+    """No file of the package runs a ritual without its part: each
+    names it, as 'Rituals.callFrom('QtCore', ...)', or runs it through
+    an object, whose 'Ugly' knows its part."""
+    import cutienator
+    root = os.path.dirname(cutienator.__file__)
+    found = []
+    for folder, _, names in os.walk(root):
+      for name in names:
+        if not name.endswith('.py'):
+          continue
+        path = os.path.join(folder, name)
+        with open(path, encoding='utf-8') as file:
+          if 'Rituals.call(' in file.read():
+            found.append(os.path.relpath(path, root))
+    self.assertEqual(found, [])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  TEXT   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

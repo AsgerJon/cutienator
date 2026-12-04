@@ -232,10 +232,10 @@ class QDockWidgetGroupWindowItem(QWidgetItem):
     """
     #  QDockWidgetGroupWindowItem::QDockWidgetGroupWindowItem(
     #      QDockWidgetGroupWindow *parent)
-    self._noteCreation(QDockWidgetGroupWindowItem, lambda: Rituals.call(
+    self._noteCreation(QDockWidgetGroupWindowItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN26QDockWidgetGroupWindowItemC1EP22QDockWidgetGroupWindow',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

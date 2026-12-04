@@ -145,10 +145,9 @@ class DeclarativeAxes(QObject):
       The text Qt gave back.
     """
     #  QString DeclarativeAxes::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15DeclarativeAxes2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN15DeclarativeAxes2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,10 +418,9 @@ class DeclarativeAxes(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeAxes::DeclarativeAxes(QObject *parent)
-    self._noteCreation(DeclarativeAxes, lambda: Rituals.call(
-        'ritual_ZN15DeclarativeAxesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeAxes, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN15DeclarativeAxesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

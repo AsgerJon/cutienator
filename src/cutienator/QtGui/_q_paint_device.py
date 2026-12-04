@@ -113,7 +113,8 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpaintdevice.html#devicePixelRatioFScale
     """
     #  qreal QPaintDevice::devicePixelRatioFScale()
-    return Rituals.call('ritual_ZN12QPaintDevice22devicePixelRatioFScaleEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPaintDevice22devicePixelRatioFScaleEv')
 
   @staticmethod
   @overload(PaintDeviceMetric, float)
@@ -135,10 +136,10 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     """
     #  int QPaintDevice::encodeMetricF(PaintDeviceMetric metric, double
     #      value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QPaintDevice13encodeMetricFENS_17PaintDeviceMetricEd',
-        metric.value, value,
-    )
+        metric.value, value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,9 +526,8 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpaintdevice.html#QPaintDevice
     """
     #  QPaintDevice::QPaintDevice()
-    self._noteCreation(QPaintDevice, lambda: Rituals.call(
-        'ritual_ZN12QPaintDeviceC1Ev',
-    ))
+    self._noteCreation(QPaintDevice, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QPaintDeviceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

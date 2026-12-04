@@ -151,10 +151,9 @@ class QCameraLens(Qt3DCore.QComponent):
     """
     #  QString Qt3DRender::QCameraLens::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender11QCameraLens2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QCameraLens2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -732,10 +731,10 @@ class QCameraLens(Qt3DCore.QComponent):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QCameraLens::QCameraLens(QNode *parent)
-    self._noteCreation(QCameraLens, lambda: Rituals.call(
+    self._noteCreation(QCameraLens, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QCameraLensC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QCameraLensPrivate'])
   @overload(WAIT['Qt3DRender.QCameraLensPrivate'], Qt3DCore.QNode)
@@ -766,11 +765,10 @@ class QCameraLens(Qt3DCore.QComponent):
     """
     #  Qt3DRender::QCameraLens::QCameraLens(QCameraLensPrivate &dd, QNode
     #      *parent)
-    self._noteCreation(QCameraLens, lambda: Rituals.call(
+    self._noteCreation(QCameraLens, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QCameraLensC1ERNS_18QCameraLensPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

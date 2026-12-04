@@ -135,9 +135,9 @@ class Forever(QtTaskTree.ExecutableItem):
       Python's own.
     """
     #  QtTaskTree::Forever::Forever(const QtTaskTree::Forever &other)
-    self._noteCreation(Forever, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree7ForeverC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Forever, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree7ForeverC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

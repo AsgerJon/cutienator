@@ -307,9 +307,8 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttcontrolpacket.html#QMqttControlPacket
     """
     #  QMqttControlPacket::QMqttControlPacket()
-    self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
-        'ritual_ZN18QMqttControlPacketC1Ev',
-    ))
+    self._noteCreation(QMqttControlPacket, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN18QMqttControlPacketC1Ev'))
 
   @overload(int)
   def __init__(self, header: int) -> None:
@@ -328,9 +327,8 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMqttControlPacket::QMqttControlPacket(quint8 header)
-    self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
-        'ritual_ZN18QMqttControlPacketC1Eh', header,
-    ))
+    self._noteCreation(QMqttControlPacket, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN18QMqttControlPacketC1Eh', header))
 
   @overload(int, QByteArray)
   def __init__(self, header: int, pay: QByteArray) -> None:
@@ -354,10 +352,9 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttControlPacket::QMqttControlPacket(quint8 header, const QByteArray
     #      &pay)
-    self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
-        'ritual_ZN18QMqttControlPacketC1EhRK10QByteArray',
-        header, self._valueOf(pay),
-    ))
+    self._noteCreation(QMqttControlPacket, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN18QMqttControlPacketC1EhRK10QByteArray', header,
+        self._valueOf(pay)))
 
   @overload(THIS)
   def __init__(self, other: QMqttControlPacket) -> None:
@@ -378,9 +375,9 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttControlPacket::QMqttControlPacket(const QMqttControlPacket
     #      &other)
-    self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
-        'ritual_ZN18QMqttControlPacketC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMqttControlPacket, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN18QMqttControlPacketC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,10 +172,9 @@ class AbstractDomain(QObject):
       The text Qt gave back.
     """
     #  QString AbstractDomain::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14AbstractDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14AbstractDomain2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, float, int)
@@ -217,11 +216,10 @@ class AbstractDomain(QObject):
     min = ctypes.c_double(min)
     max = ctypes.c_double(max)
     ticksCount = ctypes.c_int(ticksCount)
-    Rituals.call(
-        'ritual_ZN14AbstractDomain16looseNiceNumbersERdS0_Ri',
+    Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14AbstractDomain16looseNiceNumbersERdS0_Ri',
         ctypes.addressof(min), ctypes.addressof(max),
-        ctypes.addressof(ticksCount),
-    )
+        ctypes.addressof(ticksCount))
     return min.value, max.value, ticksCount.value
 
   @staticmethod
@@ -242,9 +240,8 @@ class AbstractDomain(QObject):
       Passed on as it is.
     """
     #  qreal AbstractDomain::niceNumber(qreal x, bool ceiling)
-    return Rituals.call(
-        'ritual_ZN14AbstractDomain10niceNumberEdb', x, ceiling,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14AbstractDomain10niceNumberEdb', x, ceiling)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1076,10 +1073,9 @@ class AbstractDomain(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  AbstractDomain::AbstractDomain(QObject *object)
-    self._noteCreation(AbstractDomain, lambda: Rituals.call(
-        'ritual_ZN14AbstractDomainC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+    self._noteCreation(AbstractDomain, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14AbstractDomainC1EP7QObject',
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

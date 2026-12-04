@@ -125,9 +125,8 @@ class DateObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-dateobjectdata.html#DateObjectData
     """
     #  QV4::Heap::DateObjectData::DateObjectData()
-    self._noteCreation(DateObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap14DateObjectDataC1Ev',
-    ))
+    self._noteCreation(DateObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap14DateObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DateObjectData) -> None:
@@ -148,10 +147,9 @@ class DateObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::DateObjectData::DateObjectData(const
     #      QV4::Heap::DateObjectData &other)
-    self._noteCreation(DateObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap14DateObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::DateObjectData'),
-    ))
+    self._noteCreation(DateObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap14DateObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::DateObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,10 +118,9 @@ class QOpenGLTimerQuery(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLTimerQuery::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QOpenGLTimerQuery2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN17QOpenGLTimerQuery2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,10 +257,9 @@ class QOpenGLTimerQuery(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpenGLTimerQuery::QOpenGLTimerQuery(QObject *parent)
-    self._noteCreation(QOpenGLTimerQuery, lambda: Rituals.call(
-        'ritual_ZN17QOpenGLTimerQueryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpenGLTimerQuery, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN17QOpenGLTimerQueryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

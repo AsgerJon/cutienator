@@ -145,10 +145,9 @@ class QQuickCurve(QQuickPathElement):
       The text Qt gave back.
     """
     #  QString QQuickCurve::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickCurve2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickCurve2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +347,9 @@ class QQuickCurve(QQuickPathElement):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickCurve::QQuickCurve(QObject *parent)
-    self._noteCreation(QQuickCurve, lambda: Rituals.call(
-        'ritual_ZN11QQuickCurveC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickCurve, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickCurveC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

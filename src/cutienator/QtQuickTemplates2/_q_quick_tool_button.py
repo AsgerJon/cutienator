@@ -121,10 +121,9 @@ class QQuickToolButton(QQuickButton):
       The text Qt gave back.
     """
     #  QString QQuickToolButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickToolButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN16QQuickToolButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,10 +221,9 @@ class QQuickToolButton(QQuickButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickToolButton::QQuickToolButton(QQuickItem *parent)
-    self._noteCreation(QQuickToolButton, lambda: Rituals.call(
-        'ritual_ZN16QQuickToolButtonC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickToolButton, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN16QQuickToolButtonC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

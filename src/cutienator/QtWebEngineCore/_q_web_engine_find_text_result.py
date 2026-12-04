@@ -154,9 +154,8 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginefindtextresult.html
     """
     #  QWebEngineFindTextResult::QWebEngineFindTextResult()
-    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.call(
-        'ritual_ZN24QWebEngineFindTextResultC1Ev',
-    ))
+    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineFindTextResult) -> None:
@@ -177,9 +176,9 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineFindTextResult::QWebEngineFindTextResult(const
     #      QWebEngineFindTextResult &other)
-    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.call(
-        'ritual_ZN24QWebEngineFindTextResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int, int)
   def __init__(self, numberOfMatches: int, activeMatch: int) -> None:
@@ -202,10 +201,9 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineFindTextResult::QWebEngineFindTextResult(int
     #      numberOfMatches, int activeMatch)
-    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.call(
-        'ritual_ZN24QWebEngineFindTextResultC1Eii',
-        numberOfMatches, activeMatch,
-    ))
+    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1Eii',
+        numberOfMatches, activeMatch))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

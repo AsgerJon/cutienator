@@ -227,9 +227,9 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QCAreaAllocator::QCAreaAllocator(QSize size)
-    self._noteCreation(QCAreaAllocator, lambda: Rituals.call(
-        'ritual_ZN15QCAreaAllocatorC1E5QSize', self._valueOf(size),
-    ))
+    self._noteCreation(QCAreaAllocator, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN15QCAreaAllocatorC1E5QSize',
+        self._valueOf(size)))
 
   @overload(THIS)
   def __init__(self, other: QCAreaAllocator) -> None:
@@ -248,9 +248,9 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCAreaAllocator::QCAreaAllocator(const QCAreaAllocator &other)
-    self._noteCreation(QCAreaAllocator, lambda: Rituals.call(
-        'ritual_ZN15QCAreaAllocatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCAreaAllocator, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN15QCAreaAllocatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -273,10 +273,9 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ObjectIterator::ObjectIterator(Scope &scope, const Object *o,
     #      uint flags)
-    self._noteCreation(ObjectIterator, lambda: Rituals.call(
-        'ritual_ZN3QV414ObjectIteratorC1ERNS_5ScopeEPKNS_6ObjectEj',
-        self._addressOf(scope), self._addressOf(o), flags,
-    ))
+    self._noteCreation(ObjectIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414ObjectIteratorC1ERNS_5ScopeEPKNS_6ObjectEj',
+        self._addressOf(scope), self._addressOf(o), flags))
 
   @overload(THIS)
   def __init__(self, other: ObjectIterator) -> None:
@@ -295,9 +294,9 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::ObjectIterator::ObjectIterator(const QV4::ObjectIterator &other)
-    self._noteCreation(ObjectIterator, lambda: Rituals.call(
-        'ritual_ZN3QV414ObjectIteratorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ObjectIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414ObjectIteratorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

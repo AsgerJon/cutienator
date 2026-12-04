@@ -127,10 +127,10 @@ class QQuick3DShaderUtilsRenderCommand(QQuick3DObject):
     """
     #  QString QQuick3DShaderUtilsRenderCommand::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN32QQuick3DShaderUtilsRenderCommand2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,9 +280,8 @@ class QQuick3DShaderUtilsRenderCommand(QQuick3DObject):
     """
     #  QQuick3DShaderUtilsRenderCommand::QQuick3DShaderUtilsRenderCommand()
     self._noteCreation(
-        QQuick3DShaderUtilsRenderCommand, lambda: Rituals.call(
-            'ritual_ZN32QQuick3DShaderUtilsRenderCommandC1Ev',
-        ))
+        QQuick3DShaderUtilsRenderCommand, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN32QQuick3DShaderUtilsRenderCommandC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,11 +148,10 @@ class QCoreAudioDeviceInfo(QAudioDevicePrivate):
     """
     #  QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QByteArray &device,
     #      QAudioDevice::Mode mode)
-    self._noteCreation(QCoreAudioDeviceInfo, lambda: Rituals.call(
+    self._noteCreation(QCoreAudioDeviceInfo, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN20QCoreAudioDeviceInfoC1ERK10QByteArrayN12QAudioDevice4Mo'
-        'deE',
-        self._valueOf(device), mode.value,
-    ))
+        'deE', self._valueOf(device), mode.value))
 
   @overload(THIS)
   def __init__(self, other: QCoreAudioDeviceInfo) -> None:
@@ -173,9 +172,9 @@ class QCoreAudioDeviceInfo(QAudioDevicePrivate):
     """
     #  QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QCoreAudioDeviceInfo
     #      &other)
-    self._noteCreation(QCoreAudioDeviceInfo, lambda: Rituals.call(
-        'ritual_ZN20QCoreAudioDeviceInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoreAudioDeviceInfo, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QCoreAudioDeviceInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

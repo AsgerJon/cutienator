@@ -266,9 +266,9 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmlir-compiledfunctionorexpression.html
     """
     #  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression()
-    self._noteCreation(CompiledFunctionOrExpression, lambda: Rituals.call(
-        'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev',
-    ))
+    self._noteCreation(
+        CompiledFunctionOrExpression, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CompiledFunctionOrExpression) -> None:
@@ -290,10 +290,10 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression(
     #      const QmlIR::CompiledFunctionOrExpression &other)
-    self._noteCreation(CompiledFunctionOrExpression, lambda: Rituals.call(
-        'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        CompiledFunctionOrExpression, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

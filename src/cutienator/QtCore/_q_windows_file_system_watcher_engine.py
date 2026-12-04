@@ -257,9 +257,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       """
       #  QWindowsFileSystemWatcherEngine::Handle::Handle()
       self._noteCreation(
-          QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.call(
-              'ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1Ev',
-          ))
+          QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -285,10 +285,10 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       #  QWindowsFileSystemWatcherEngine::Handle::Handle(const
       #      QWindowsFileSystemWatcherEngine::Handle &other)
       self._noteCreation(
-          QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.call(
+          QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,9 +690,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       """
       #  QWindowsFileSystemWatcherEngine::PathInfo::PathInfo()
       self._noteCreation(
-          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.call(
-              'ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1Ev',
-          ))
+          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -718,10 +718,10 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       #  QWindowsFileSystemWatcherEngine::PathInfo::PathInfo(const
       #      QWindowsFileSystemWatcherEngine::PathInfo &other)
       self._noteCreation(
-          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.call(
+          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -787,10 +787,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QString QWindowsFileSystemWatcherEngine::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN31QWindowsFileSystemWatcherEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN31QWindowsFileSystemWatcherEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -939,10 +938,11 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QWindowsFileSystemWatcherEngine::QWindowsFileSystemWatcherEngine(
     #      QObject *parent)
-    self._noteCreation(QWindowsFileSystemWatcherEngine, lambda: Rituals.call(
-        'ritual_ZN31QWindowsFileSystemWatcherEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QWindowsFileSystemWatcherEngine, lambda: Rituals.callFrom(
+            'QtCore',
+            'ritual_ZN31QWindowsFileSystemWatcherEngineC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

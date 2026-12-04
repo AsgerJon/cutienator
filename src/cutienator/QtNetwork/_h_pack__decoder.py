@@ -250,9 +250,8 @@ class Decoder(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  HPack::Decoder::Decoder(quint32 maxTableSize)
-    self._noteCreation(Decoder, lambda: Rituals.call(
-        'ritual_ZN5HPack7DecoderC1Ej', maxTableSize,
-    ))
+    self._noteCreation(Decoder, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5HPack7DecoderC1Ej', maxTableSize))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

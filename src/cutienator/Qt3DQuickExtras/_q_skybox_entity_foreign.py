@@ -132,9 +132,8 @@ class QSkyboxEntityForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qskyboxentityforeign.html#QSkyboxEntityForeign
     """
     #  QSkyboxEntityForeign::QSkyboxEntityForeign()
-    self._noteCreation(QSkyboxEntityForeign, lambda: Rituals.call(
-        'ritual_ZN20QSkyboxEntityForeignC1Ev',
-    ))
+    self._noteCreation(QSkyboxEntityForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN20QSkyboxEntityForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSkyboxEntityForeign) -> None:
@@ -155,9 +154,9 @@ class QSkyboxEntityForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSkyboxEntityForeign::QSkyboxEntityForeign(const QSkyboxEntityForeign
     #      &other)
-    self._noteCreation(QSkyboxEntityForeign, lambda: Rituals.call(
-        'ritual_ZN20QSkyboxEntityForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSkyboxEntityForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN20QSkyboxEntityForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

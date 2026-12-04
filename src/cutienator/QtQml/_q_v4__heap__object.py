@@ -100,10 +100,10 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
     """
     #  void QV4::Heap::Object::markObjects(Heap::Base *base, MarkStack
     #      *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap6Object11markObjectsEPNS0_4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(base), CuteMixin._addressOf(stack),
-    )
+        CuteMixin._addressOf(base), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

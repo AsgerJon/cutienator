@@ -135,10 +135,10 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
     """
     #  QString QQuick3DParticleTrailEmitter::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN28QQuick3DParticleTrailEmitter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,10 +365,11 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
     """
     #  QQuick3DParticleTrailEmitter::QQuick3DParticleTrailEmitter(
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleTrailEmitter, lambda: Rituals.call(
-        'ritual_ZN28QQuick3DParticleTrailEmitterC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DParticleTrailEmitter, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN28QQuick3DParticleTrailEmitterC1EP12QQuick3DNode',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

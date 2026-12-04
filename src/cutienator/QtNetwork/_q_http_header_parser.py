@@ -720,9 +720,8 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpheaderparser.html#QHttpHeaderParser
     """
     #  QHttpHeaderParser::QHttpHeaderParser()
-    self._noteCreation(QHttpHeaderParser, lambda: Rituals.call(
-        'ritual_ZN17QHttpHeaderParserC1Ev',
-    ))
+    self._noteCreation(QHttpHeaderParser, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QHttpHeaderParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaderParser) -> None:
@@ -742,9 +741,9 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHttpHeaderParser::QHttpHeaderParser(const QHttpHeaderParser &other)
-    self._noteCreation(QHttpHeaderParser, lambda: Rituals.call(
-        'ritual_ZN17QHttpHeaderParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpHeaderParser, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QHttpHeaderParserC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

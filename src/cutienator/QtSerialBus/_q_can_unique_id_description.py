@@ -298,9 +298,8 @@ class QCanUniqueIdDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanuniqueiddescription.html
     """
     #  QCanUniqueIdDescription::QCanUniqueIdDescription()
-    self._noteCreation(QCanUniqueIdDescription, lambda: Rituals.call(
-        'ritual_ZN23QCanUniqueIdDescriptionC1Ev',
-    ))
+    self._noteCreation(QCanUniqueIdDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN23QCanUniqueIdDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanUniqueIdDescription) -> None:
@@ -321,9 +320,9 @@ class QCanUniqueIdDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QCanUniqueIdDescription::QCanUniqueIdDescription(const
     #      QCanUniqueIdDescription &other)
-    self._noteCreation(QCanUniqueIdDescription, lambda: Rituals.call(
-        'ritual_ZN23QCanUniqueIdDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanUniqueIdDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN23QCanUniqueIdDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

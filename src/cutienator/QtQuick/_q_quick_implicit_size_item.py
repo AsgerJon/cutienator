@@ -141,10 +141,9 @@ class QQuickImplicitSizeItem(QQuickItem):
     """
     #  QString QQuickImplicitSizeItem::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickImplicitSizeItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickImplicitSizeItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,11 +232,10 @@ class QQuickImplicitSizeItem(QQuickItem):
     """
     #  QQuickImplicitSizeItem::QQuickImplicitSizeItem(
     #      QQuickImplicitSizeItemPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickImplicitSizeItem, lambda: Rituals.call(
+    self._noteCreation(QQuickImplicitSizeItem, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickImplicitSizeItemC1ER29QQuickImplicitSizeItemPriva'
-        'teP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'teP10QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

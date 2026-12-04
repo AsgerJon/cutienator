@@ -124,9 +124,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QVoice::genderName(QVoice::Gender gender)
-    return Rituals.call(
-        'ritual_ZN6QVoice10genderNameENS_6GenderE', gender.value,
-    )
+    return Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN6QVoice10genderNameENS_6GenderE',
+        gender.value)
 
   @staticmethod
   @overload(Age)
@@ -149,7 +149,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QVoice::ageName(QVoice::Age age)
-    return Rituals.call('ritual_ZN6QVoice7ageNameENS_3AgeE', age.value)
+    return Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN6QVoice7ageNameENS_3AgeE', age.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,10 +360,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QVoice &lhs, const QVoice &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QVoiceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZeqRK6QVoiceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -388,10 +388,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QVoice &lhs, const QVoice &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QVoiceS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZneRK6QVoiceS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -425,10 +424,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &str, const QVoice &voice)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK6QVoice',
-        CuteMixin._addressOf(str), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZlsR11QDataStreamRK6QVoice',
+        CuteMixin._addressOf(str), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -453,10 +451,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QVoice &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK6QVoice',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_Zls6QDebugRK6QVoice',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -482,7 +479,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvoice.html#QVoice
     """
     #  QVoice::QVoice()
-    self._noteCreation(QVoice, lambda: Rituals.call('ritual_ZN6QVoiceC1Ev'))
+    self._noteCreation(QVoice, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN6QVoiceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVoice) -> None:
@@ -500,9 +498,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVoice::QVoice(const QVoice &other)
-    self._noteCreation(QVoice, lambda: Rituals.call(
-        'ritual_ZN6QVoiceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVoice, lambda: Rituals.callFrom(
+        'QtTextToSpeech', 'ritual_ZN6QVoiceC1ERKS_', self._valueOf(other)))
 
   @overload(str, QLocale, Gender, Age, QVariant)
   def __init__(
@@ -542,12 +539,11 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  QVoice::QVoice(const QString &name, const QLocale &loc, Gender gender,
     #      Age age, const QVariant &data)
-    self._noteCreation(QVoice, lambda: Rituals.call(
+    self._noteCreation(QVoice, lambda: Rituals.callFrom(
+        'QtTextToSpeech',
         'ritual_ZN6QVoiceC1ERK7QStringRK7QLocaleNS_6GenderENS_3AgeERK8QVari'
-        'ant',
-        name, self._valueOf(loc), gender.value, age.value,
-        self._valueOf(data),
-    ))
+        'ant', name, self._valueOf(loc), gender.value, age.value,
+        self._valueOf(data)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

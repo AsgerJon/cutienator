@@ -444,9 +444,8 @@ class QStyleOptionMenuItem(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptionmenuitem.html#QStyleOptionMenuItem
     """
     #  QStyleOptionMenuItem::QStyleOptionMenuItem()
-    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionMenuItemC1Ev',
-    ))
+    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionMenuItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionMenuItem) -> None:
@@ -467,9 +466,9 @@ class QStyleOptionMenuItem(QStyleOption):
     """
     #  QStyleOptionMenuItem::QStyleOptionMenuItem(const QStyleOptionMenuItem
     #      &other)
-    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionMenuItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionMenuItemC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -488,9 +487,8 @@ class QStyleOptionMenuItem(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionMenuItem::QStyleOptionMenuItem(int version)
-    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionMenuItemC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionMenuItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionMenuItemC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

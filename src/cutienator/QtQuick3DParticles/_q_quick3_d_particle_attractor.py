@@ -145,10 +145,10 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
     """
     #  QString QQuick3DParticleAttractor::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleAttractor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,10 +832,10 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
     """
     #  QQuick3DParticleAttractor::QQuick3DParticleAttractor(QQuick3DNode
     #      *parent)
-    self._noteCreation(QQuick3DParticleAttractor, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleAttractor, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleAttractorC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

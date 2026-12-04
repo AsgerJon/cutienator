@@ -123,9 +123,8 @@ class QXmlStreamEntityResolver(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamentityresolver.html
     """
     #  QXmlStreamEntityResolver::QXmlStreamEntityResolver()
-    self._noteCreation(QXmlStreamEntityResolver, lambda: Rituals.call(
-        'ritual_ZN24QXmlStreamEntityResolverC1Ev',
-    ))
+    self._noteCreation(QXmlStreamEntityResolver, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN24QXmlStreamEntityResolverC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

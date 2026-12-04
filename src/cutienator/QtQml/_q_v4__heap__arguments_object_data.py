@@ -221,9 +221,8 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-argumentsobjectdata.html
     """
     #  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData()
-    self._noteCreation(ArgumentsObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap19ArgumentsObjectDataC1Ev',
-    ))
+    self._noteCreation(ArgumentsObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap19ArgumentsObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ArgumentsObjectData) -> None:
@@ -245,10 +244,9 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData(const
     #      QV4::Heap::ArgumentsObjectData &other)
-    self._noteCreation(ArgumentsObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap19ArgumentsObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ArgumentsObjectData'),
-    ))
+    self._noteCreation(ArgumentsObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap19ArgumentsObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ArgumentsObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

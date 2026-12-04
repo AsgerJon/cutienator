@@ -198,10 +198,9 @@ class QXYSeries(QAbstractSeries):
       The text Qt gave back.
     """
     #  QString QXYSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QXYSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9QXYSeries2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1052,10 +1051,9 @@ class QXYSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QXYSeries::QXYSeries(QXYSeriesPrivate &d, QObject *parent)
-    self._noteCreation(QXYSeries, lambda: Rituals.call(
-        'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QXYSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,10 +150,9 @@ class AreaChartItem(ChartItem):
       The text Qt gave back.
     """
     #  QString AreaChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13AreaChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13AreaChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -834,10 +833,10 @@ class AreaChartItem(ChartItem):
     """
     #  AreaChartItem::AreaChartItem(QAreaSeries *areaSeries, QGraphicsItem
     #      *item)
-    self._noteCreation(AreaChartItem, lambda: Rituals.call(
+    self._noteCreation(AreaChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13AreaChartItemC1EP11QAreaSeriesP13QGraphicsItem',
-        self._addressOf(areaSeries), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(areaSeries), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

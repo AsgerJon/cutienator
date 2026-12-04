@@ -157,9 +157,9 @@ class QOpenGLVersionFunctionsStorage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglversionfunctionsstorage.html
     """
     #  QOpenGLVersionFunctionsStorage::QOpenGLVersionFunctionsStorage()
-    self._noteCreation(QOpenGLVersionFunctionsStorage, lambda: Rituals.call(
-        'ritual_ZN30QOpenGLVersionFunctionsStorageC1Ev',
-    ))
+    self._noteCreation(
+        QOpenGLVersionFunctionsStorage, lambda: Rituals.callFrom(
+            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsStorageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsStorage) -> None:
@@ -181,10 +181,10 @@ class QOpenGLVersionFunctionsStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVersionFunctionsStorage::QOpenGLVersionFunctionsStorage(const
     #      QOpenGLVersionFunctionsStorage &other)
-    self._noteCreation(QOpenGLVersionFunctionsStorage, lambda: Rituals.call(
-        'ritual_ZN30QOpenGLVersionFunctionsStorageC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QOpenGLVersionFunctionsStorage, lambda: Rituals.callFrom(
+            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsStorageC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,10 +129,9 @@ class QQuickAgeAffector(QQuickParticleAffector):
       The text Qt gave back.
     """
     #  QString QQuickAgeAffector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickAgeAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN17QQuickAgeAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,10 +317,9 @@ class QQuickAgeAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickAgeAffector::QQuickAgeAffector(QQuickItem *parent)
-    self._noteCreation(QQuickAgeAffector, lambda: Rituals.call(
-        'ritual_ZN17QQuickAgeAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickAgeAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN17QQuickAgeAffectorC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

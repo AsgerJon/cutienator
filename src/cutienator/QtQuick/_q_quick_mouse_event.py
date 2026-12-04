@@ -143,10 +143,9 @@ class QQuickMouseEvent(QObject):
       The text Qt gave back.
     """
     #  QString QQuickMouseEvent::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickMouseEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickMouseEvent2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,9 +604,8 @@ class QQuickMouseEvent(QObject):
     https://doc.qt.io/qt-6/qquickmouseevent.html#QQuickMouseEvent
     """
     #  QQuickMouseEvent::QQuickMouseEvent()
-    self._noteCreation(QQuickMouseEvent, lambda: Rituals.call(
-        'ritual_ZN16QQuickMouseEventC1Ev',
-    ))
+    self._noteCreation(QQuickMouseEvent, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickMouseEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

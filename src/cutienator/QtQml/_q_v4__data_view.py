@@ -94,10 +94,10 @@ class DataView(QV4.Object):
       no object.
     """
     #  QV4::Object *QV4::DataView::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48DataView16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

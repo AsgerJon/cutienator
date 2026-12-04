@@ -97,9 +97,9 @@ class TextureImageManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-textureimagemanager.html
     """
     #  Qt3DRender::Render::TextureImageManager::TextureImageManager()
-    self._noteCreation(TextureImageManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render19TextureImageManagerC1Ev',
-    ))
+    self._noteCreation(TextureImageManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render19TextureImageManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -242,9 +242,8 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/quntypedpropertybinding.html
     """
     #  QUntypedPropertyBinding::QUntypedPropertyBinding()
-    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN23QUntypedPropertyBindingC1Ev',
-    ))
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QUntypedPropertyBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUntypedPropertyBinding) -> None:
@@ -265,9 +264,9 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedPropertyBinding::QUntypedPropertyBinding(const
     #      QUntypedPropertyBinding &other)
-    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN23QUntypedPropertyBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QUntypedPropertyBindingC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QMetaType, int, object, QPropertyBindingSourceLocation)
   @overload(QMetaType, NoneType, object, QPropertyBindingSourceLocation)
@@ -315,12 +314,12 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
     #      const BindingFunctionVTable *vtable, void *function, const
     #      QPropertyBindingSourceLocation &location)
     function = self._memoryOf(function, None, True)
-    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QUntypedPropertyBindingC1E9QMetaTypePKN9QtPrivate21Bind'
         'ingFunctionVTableEPvRK30QPropertyBindingSourceLocation',
         self._valueOf(metaType), vtable, function[0],
-        self._valueOf(location),
-    ))
+        self._valueOf(location)))
 
   @overload(object)
   def __init__(self, priv: object) -> None:
@@ -344,9 +343,8 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)
     priv = self._memoryOf(priv, None, True)
-    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN23QUntypedPropertyBindingC1EPv', priv[0],
-    ))
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QUntypedPropertyBindingC1EPv', priv[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -208,11 +208,11 @@ class QNmeaSatelliteSimulationReader(QNmeaSatelliteReader):
     """
     #  QNmeaSatelliteSimulationReader::QNmeaSatelliteSimulationReader(
     #      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)
-    self._noteCreation(QNmeaSatelliteSimulationReader, lambda: Rituals.call(
-        'ritual_ZN30QNmeaSatelliteSimulationReaderC1EP31QNmeaSatelliteInfoS'
-        'ourcePrivate',
-        self._addressOf(sourcePrivate),
-    ))
+    self._noteCreation(
+        QNmeaSatelliteSimulationReader, lambda: Rituals.callFrom(
+            'QtPositioning',
+            'ritual_ZN30QNmeaSatelliteSimulationReaderC1EP31QNmeaSatelliteIn'
+            'foS' 'ourcePrivate', self._addressOf(sourcePrivate)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

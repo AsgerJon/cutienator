@@ -318,10 +318,9 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QV4::MarkStack::MarkStack(ExecutionEngine *engine)
-    self._noteCreation(MarkStack, lambda: Rituals.call(
-        'ritual_ZN3QV49MarkStackC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(MarkStack, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49MarkStackC1EPNS_15ExecutionEngineE',
+        self._addressOf(engine)))
 
   @overload(THIS)
   def __init__(self, other: MarkStack) -> None:
@@ -339,9 +338,8 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::MarkStack::MarkStack(const QV4::MarkStack &other)
-    self._noteCreation(MarkStack, lambda: Rituals.call(
-        'ritual_ZN3QV49MarkStackC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MarkStack, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49MarkStackC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

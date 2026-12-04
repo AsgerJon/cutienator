@@ -252,10 +252,9 @@ class QSerialPort(QIODevice):
       The text Qt gave back.
     """
     #  QString QSerialPort::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QSerialPort2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN11QSerialPort2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,10 +816,9 @@ class QSerialPort(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSerialPort::QSerialPort(QObject *parent)
-    self._noteCreation(QSerialPort, lambda: Rituals.call(
-        'ritual_ZN11QSerialPortC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN11QSerialPortC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -843,10 +841,9 @@ class QSerialPort(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSerialPort::QSerialPort(const QString &name, QObject *parent)
-    self._noteCreation(QSerialPort, lambda: Rituals.call(
-        'ritual_ZN11QSerialPortC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN11QSerialPortC1ERK7QStringP7QObject', name,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSerialPortInfo)
   @overload(QSerialPortInfo, QObject)
@@ -875,10 +872,10 @@ class QSerialPort(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSerialPort::QSerialPort(const QSerialPortInfo &info, QObject *parent)
-    self._noteCreation(QSerialPort, lambda: Rituals.call(
+    self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
+        'QtSerialPort',
         'ritual_ZN11QSerialPortC1ERK15QSerialPortInfoP7QObject',
-        self._valueOf(info), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(info), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

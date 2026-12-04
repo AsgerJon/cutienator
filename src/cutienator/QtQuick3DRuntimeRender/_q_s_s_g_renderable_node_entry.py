@@ -324,9 +324,10 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderableNodeEntry::ExtensionOverrides::ExtensionOverrides()
       self._noteCreation(
-          QSSGRenderableNodeEntry.ExtensionOverrides, lambda: Rituals.call(
-              'ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesC1Ev',
-          ))
+          QSSGRenderableNodeEntry.ExtensionOverrides,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -353,11 +354,11 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderableNodeEntry::ExtensionOverrides::ExtensionOverrides(
       #      const QSSGRenderableNodeEntry::ExtensionOverrides &other)
       self._noteCreation(
-          QSSGRenderableNodeEntry.ExtensionOverrides, lambda: Rituals.call(
+          QSSGRenderableNodeEntry.ExtensionOverrides,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,9 +518,8 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderablenodeentry.html
     """
     #  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry()
-    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.call(
-        'ritual_ZN23QSSGRenderableNodeEntryC1Ev',
-    ))
+    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGRenderableNodeEntryC1Ev'))
 
   @overload(QSSGRenderNode)
   def __init__(self, inNode: QSSGRenderNode) -> None:
@@ -540,10 +540,10 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(QSSGRenderNode
     #      &inNode)
-    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN23QSSGRenderableNodeEntryC1ER14QSSGRenderNode',
-        self._addressOf(inNode),
-    ))
+        self._addressOf(inNode)))
 
   @overload(NoneType)
   def __init__(self, inNode: Optional[QSSGRenderNode]) -> None:
@@ -564,10 +564,10 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(QSSGRenderNode
     #      *inNode)
-    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN23QSSGRenderableNodeEntryC1EP14QSSGRenderNode',
-        self._addressOf(inNode),
-    ))
+        self._addressOf(inNode)))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderableNodeEntry) -> None:
@@ -588,9 +588,9 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(const
     #      QSSGRenderableNodeEntry &other)
-    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.call(
-        'ritual_ZN23QSSGRenderableNodeEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN23QSSGRenderableNodeEntryC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

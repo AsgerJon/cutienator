@@ -132,9 +132,8 @@ class QSphereGeometryForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qspheregeometryforeign.html#QSphereGeometryForeign
     """
     #  QSphereGeometryForeign::QSphereGeometryForeign()
-    self._noteCreation(QSphereGeometryForeign, lambda: Rituals.call(
-        'ritual_ZN22QSphereGeometryForeignC1Ev',
-    ))
+    self._noteCreation(QSphereGeometryForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN22QSphereGeometryForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSphereGeometryForeign) -> None:
@@ -155,9 +154,9 @@ class QSphereGeometryForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSphereGeometryForeign::QSphereGeometryForeign(const
     #      QSphereGeometryForeign &other)
-    self._noteCreation(QSphereGeometryForeign, lambda: Rituals.call(
-        'ritual_ZN22QSphereGeometryForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSphereGeometryForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN22QSphereGeometryForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

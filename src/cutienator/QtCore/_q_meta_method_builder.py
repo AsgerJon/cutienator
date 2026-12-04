@@ -561,9 +561,8 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetamethodbuilder.html#QMetaMethodBuilder
     """
     #  QMetaMethodBuilder::QMetaMethodBuilder()
-    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.call(
-        'ritual_ZN18QMetaMethodBuilderC1Ev',
-    ))
+    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaMethodBuilderC1Ev'))
 
   @overload(QMetaObjectBuilder, int, QMetaMethod.MethodType)
   @overload(NoneType, int, QMetaMethod.MethodType)
@@ -597,11 +596,10 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethodBuilder::QMetaMethodBuilder(const QMetaObjectBuilder *mobj,
     #      int index, QMetaMethod::MethodType type)
-    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.call(
+    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaMethodBuilderC1EPK18QMetaObjectBuilderiN11QMetaMet'
-        'hod10MethodTypeE',
-        self._addressOf(mobj), index, type.value,
-    ))
+        'hod10MethodTypeE', self._addressOf(mobj), index, type.value))
 
   @overload(THIS)
   def __init__(self, other: QMetaMethodBuilder) -> None:
@@ -622,9 +620,9 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethodBuilder::QMetaMethodBuilder(const QMetaMethodBuilder
     #      &other)
-    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.call(
-        'ritual_ZN18QMetaMethodBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaMethodBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

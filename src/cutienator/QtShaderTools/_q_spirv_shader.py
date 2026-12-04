@@ -264,9 +264,9 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qspirvshader-multiviewinfo.html#MultiViewInfo
       """
       #  QSpirvShader::MultiViewInfo::MultiViewInfo()
-      self._noteCreation(QSpirvShader.MultiViewInfo, lambda: Rituals.call(
-          'ritual_ZN12QSpirvShader13MultiViewInfoC1Ev',
-      ))
+      self._noteCreation(
+          QSpirvShader.MultiViewInfo, lambda: Rituals.callFrom(
+              'QtShaderTools', 'ritual_ZN12QSpirvShader13MultiViewInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSpirvShader.MultiViewInfo) -> None:
@@ -287,10 +287,11 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       """
       #  QSpirvShader::MultiViewInfo::MultiViewInfo(const
       #      QSpirvShader::MultiViewInfo &other)
-      self._noteCreation(QSpirvShader.MultiViewInfo, lambda: Rituals.call(
-          'ritual_ZN12QSpirvShader13MultiViewInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSpirvShader.MultiViewInfo, lambda: Rituals.callFrom(
+              'QtShaderTools',
+              'ritual_ZN12QSpirvShader13MultiViewInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,10 +555,11 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       #  QSpirvShader::SeparateToCombinedImageSamplerMapping::
       #      SeparateToCombinedImageSamplerMapping()
       self._noteCreation(
-          QSpirvShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+          QSpirvShader.SeparateToCombinedImageSamplerMapping,
+          lambda: Rituals.callFrom(
+              'QtShaderTools',
               'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
-              'ngC1Ev',
-          ))
+              'ngC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -586,11 +588,11 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       #      SeparateToCombinedImageSamplerMapping(const
       #      QSpirvShader::SeparateToCombinedImageSamplerMapping &other)
       self._noteCreation(
-          QSpirvShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+          QSpirvShader.SeparateToCombinedImageSamplerMapping,
+          lambda: Rituals.callFrom(
+              'QtShaderTools',
               'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
-              'ngC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'ngC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,9 +720,10 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qspirvshader-tessellationinfo.html
       """
       #  QSpirvShader::TessellationInfo::TessellationInfo()
-      self._noteCreation(QSpirvShader.TessellationInfo, lambda: Rituals.call(
-          'ritual_ZN12QSpirvShader16TessellationInfoC1Ev',
-      ))
+      self._noteCreation(
+          QSpirvShader.TessellationInfo, lambda: Rituals.callFrom(
+              'QtShaderTools',
+              'ritual_ZN12QSpirvShader16TessellationInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSpirvShader.TessellationInfo) -> None:
@@ -742,10 +745,11 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       """
       #  QSpirvShader::TessellationInfo::TessellationInfo(const
       #      QSpirvShader::TessellationInfo &other)
-      self._noteCreation(QSpirvShader.TessellationInfo, lambda: Rituals.call(
-          'ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSpirvShader.TessellationInfo, lambda: Rituals.callFrom(
+              'QtShaderTools',
+              'ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1139,9 +1143,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspirvshader.html#QSpirvShader
     """
     #  QSpirvShader::QSpirvShader()
-    self._noteCreation(QSpirvShader, lambda: Rituals.call(
-        'ritual_ZN12QSpirvShaderC1Ev',
-    ))
+    self._noteCreation(QSpirvShader, lambda: Rituals.callFrom(
+        'QtShaderTools', 'ritual_ZN12QSpirvShaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

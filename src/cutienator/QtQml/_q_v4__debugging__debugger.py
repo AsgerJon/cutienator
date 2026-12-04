@@ -121,10 +121,9 @@ class Debugger(QObject):
     """
     #  QString QV4::Debugging::Debugger::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN3QV49Debugging8Debugger2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Debugging8Debugger2trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,9 +244,8 @@ class Debugger(QObject):
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html#Debugger
     """
     #  QV4::Debugging::Debugger::Debugger()
-    self._noteCreation(Debugger, lambda: Rituals.call(
-        'ritual_ZN3QV49Debugging8DebuggerC1Ev',
-    ))
+    self._noteCreation(Debugger, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Debugging8DebuggerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

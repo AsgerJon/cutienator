@@ -162,10 +162,9 @@ class QScroller(QObject):
       The text Qt gave back.
     """
     #  QString QScroller::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QScroller2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -184,10 +183,9 @@ class QScroller(QObject):
       object.
     """
     #  bool QScroller::hasScroller(QObject *target)
-    return Rituals.call(
-        'ritual_ZN9QScroller11hasScrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller11hasScrollerEP7QObject',
+        CuteMixin._addressOf(target, 'QObject'))
 
   @staticmethod
   @overload(QObject)
@@ -213,10 +211,9 @@ class QScroller(QObject):
       no object.
     """
     #  QScroller *QScroller::scroller(QObject *target)
-    address = Rituals.call(
-        'ritual_ZN9QScroller8scrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller8scrollerEP7QObject',
+        CuteMixin._addressOf(target, 'QObject'))
     return QScroller._cuteAt(address)
 
   @staticmethod
@@ -255,11 +252,10 @@ class QScroller(QObject):
     """
     #  Qt::GestureType QScroller::grabGesture(QObject *target,
     #      ScrollerGestureType gestureType)
-    return Qt.GestureType(Rituals.call(
+    return Qt.GestureType(Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN9QScroller11grabGestureEP7QObjectNS_19ScrollerGestureType'
-        'E',
-        CuteMixin._addressOf(target, 'QObject'), gestureType.value,
-    ))
+        'E', CuteMixin._addressOf(target, 'QObject'), gestureType.value))
 
   @staticmethod
   @overload(QObject)
@@ -286,10 +282,9 @@ class QScroller(QObject):
       gives.
     """
     #  Qt::GestureType QScroller::grabbedGesture(QObject *target)
-    return Qt.GestureType(Rituals.call(
-        'ritual_ZN9QScroller14grabbedGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
-    ))
+    return Qt.GestureType(Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller14grabbedGestureEP7QObject',
+        CuteMixin._addressOf(target, 'QObject')))
 
   @staticmethod
   @overload(QObject)
@@ -308,10 +303,9 @@ class QScroller(QObject):
       object.
     """
     #  void QScroller::ungrabGesture(QObject *target)
-    Rituals.call(
-        'ritual_ZN9QScroller13ungrabGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller13ungrabGestureEP7QObject',
+        CuteMixin._addressOf(target, 'QObject'))
 
   @staticmethod
   def activeScrollers() -> QList[QScroller]:
@@ -327,7 +321,8 @@ class QScroller(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QScroller *> QScroller::activeScrollers()
-    address = Rituals.call('ritual_ZN9QScroller15activeScrollersEv')
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScroller15activeScrollersEv')
     return QList[QScroller]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,10 +649,9 @@ class QScroller(QObject):
       object.
     """
     #  QScroller::QScroller(QObject *target)
-    self._noteCreation(QScroller, lambda: Rituals.call(
-        'ritual_ZN9QScrollerC1EP7QObject',
-        self._addressOf(target, 'QObject'),
-    ))
+    self._noteCreation(QScroller, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QScrollerC1EP7QObject',
+        self._addressOf(target, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

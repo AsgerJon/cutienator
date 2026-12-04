@@ -122,10 +122,9 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     #  Qt::GestureType
     #      QGestureRecognizer::registerRecognizer(QGestureRecognizer
     #      *recognizer)
-    return Qt.GestureType(Rituals.call(
-        'ritual_ZN18QGestureRecognizer18registerRecognizerEPS_',
-        CuteMixin._addressOf(recognizer, 'QGestureRecognizer'),
-    ))
+    return Qt.GestureType(Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QGestureRecognizer18registerRecognizerEPS_',
+        CuteMixin._addressOf(recognizer, 'QGestureRecognizer')))
 
   @staticmethod
   @overload(Qt.GestureType)
@@ -144,11 +143,10 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QGestureRecognizer::unregisterRecognizer(Qt::GestureType type)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN18QGestureRecognizer20unregisterRecognizerEN2Qt11GestureT'
-        'ypeE',
-        type.value,
-    )
+        'ypeE', type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,9 +230,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgesturerecognizer.html#QGestureRecognizer
     """
     #  QGestureRecognizer::QGestureRecognizer()
-    self._noteCreation(QGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN18QGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QGestureRecognizerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

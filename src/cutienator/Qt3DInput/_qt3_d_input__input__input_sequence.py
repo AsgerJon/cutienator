@@ -428,9 +428,8 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
     https://doc.qt.io/qt-6/qt3dinput-input-inputsequence.html#InputSequence
     """
     #  Qt3DInput::Input::InputSequence::InputSequence()
-    self._noteCreation(InputSequence, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input13InputSequenceC1Ev',
-    ))
+    self._noteCreation(InputSequence, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13InputSequenceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

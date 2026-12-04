@@ -126,10 +126,9 @@ class HeightFieldGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString HeightFieldGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19HeightFieldGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN19HeightFieldGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,9 +426,8 @@ class HeightFieldGeometry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/heightfieldgeometry.html#HeightFieldGeometry
     """
     #  HeightFieldGeometry::HeightFieldGeometry()
-    self._noteCreation(HeightFieldGeometry, lambda: Rituals.call(
-        'ritual_ZN19HeightFieldGeometryC1Ev',
-    ))
+    self._noteCreation(HeightFieldGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN19HeightFieldGeometryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

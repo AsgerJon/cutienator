@@ -350,11 +350,11 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
     #  QRhiTextureRenderTarget::QRhiTextureRenderTarget(QRhiImplementation
     #      *rhi, const QRhiTextureRenderTargetDescription &desc_, Flags
     #      flags_)
-    self._noteCreation(QRhiTextureRenderTarget, lambda: Rituals.call(
+    self._noteCreation(QRhiTextureRenderTarget, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QRhiTextureRenderTargetC1EP18QRhiImplementationRK34QRhi'
         'TextureRenderTargetDescription6QFlagsINS_4FlagEE',
-        self._addressOf(rhi), self._valueOf(desc_), flags_.value,
-    ))
+        self._addressOf(rhi), self._valueOf(desc_), flags_.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

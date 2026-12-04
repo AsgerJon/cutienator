@@ -115,9 +115,9 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDBusMenuItem::convertMnemonic(const QString &label)
-    return Rituals.call(
-        'ritual_ZN13QDBusMenuItem15convertMnemonicERK7QString', label,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QDBusMenuItem15convertMnemonicERK7QString',
+        label)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,9 +241,8 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusmenuitem.html#QDBusMenuItem
     """
     #  QDBusMenuItem::QDBusMenuItem()
-    self._noteCreation(QDBusMenuItem, lambda: Rituals.call(
-        'ritual_ZN13QDBusMenuItemC1Ev',
-    ))
+    self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QDBusMenuItemC1Ev'))
 
   @overload(QDBusPlatformMenuItem)
   @overload(NoneType)
@@ -262,10 +261,9 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDBusMenuItem::QDBusMenuItem(const QDBusPlatformMenuItem *item)
-    self._noteCreation(QDBusMenuItem, lambda: Rituals.call(
-        'ritual_ZN13QDBusMenuItemC1EPK21QDBusPlatformMenuItem',
-        self._addressOf(item),
-    ))
+    self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QDBusMenuItemC1EPK21QDBusPlatformMenuItem',
+        self._addressOf(item)))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuItem) -> None:
@@ -283,9 +281,8 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusMenuItem::QDBusMenuItem(const QDBusMenuItem &other)
-    self._noteCreation(QDBusMenuItem, lambda: Rituals.call(
-        'ritual_ZN13QDBusMenuItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QDBusMenuItemC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

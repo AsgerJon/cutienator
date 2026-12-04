@@ -118,9 +118,9 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  const QMetaObject
     #      *QQuickLabsPlatformStandardPaths::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN31QQuickLabsPlatformStandardPaths20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
+        'ritual_ZN31QQuickLabsPlatformStandardPaths20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -149,11 +149,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickLabsPlatformStandardPaths::displayName(QStandardPaths::
     #      StandardLocation type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths11displayNameEN14QStanda'
-        'rdPaths16StandardLocationE',
-        type.value,
-    )
+        'rdPaths16StandardLocationE', type.value)
 
   @staticmethod
   @overload(str)
@@ -191,11 +190,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     #      &executableName, const QStringList &paths)
     if paths is None:
       paths = QStringList()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths14findExecutableERK7QStr'
-        'ingRK5QListIS0_E',
-        executableName, CuteMixin._valueOf(paths),
-    )
+        'ingRK5QListIS0_E', executableName, CuteMixin._valueOf(paths))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -240,11 +238,11 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     #  QUrl QQuickLabsPlatformStandardPaths::locate(QStandardPaths::
     #      StandardLocation type, const QString &fileName,
     #      QStandardPaths::LocateOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths6locateEN14QStandardPath'
         's16StandardLocationERK7QString6QFlagsINS0_12LocateOptionEE',
-        type.value, fileName, options.value,
-    )
+        type.value, fileName, options.value)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -291,11 +289,11 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     #      QQuickLabsPlatformStandardPaths::locateAll(QStandardPaths::
     #      StandardLocation type, const QString &fileName,
     #      QStandardPaths::LocateOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths9locateAllEN14QStandardP'
         'aths16StandardLocationERK7QString6QFlagsINS0_12LocateOptionEE',
-        type.value, fileName, options.value,
-    )
+        type.value, fileName, options.value)
     from ..QtCore import QUrl
     return QList[QUrl]._cuteOwning(address)
 
@@ -317,10 +315,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickLabsPlatformStandardPaths::setTestModeEnabled(bool
     #      testMode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths18setTestModeEnabledEb',
-        testMode,
-    )
+        testMode)
 
   @staticmethod
   @overload(QStandardPaths.StandardLocation)
@@ -349,11 +347,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QUrl> QQuickLabsPlatformStandardPaths::standardLocations(
     #      QStandardPaths::StandardLocation type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths17standardLocationsEN14Q'
-        'StandardPaths16StandardLocationE',
-        type.value,
-    )
+        'StandardPaths16StandardLocationE', type.value)
     from ..QtCore import QUrl
     return QList[QUrl]._cuteOwning(address)
 
@@ -382,11 +379,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl QQuickLabsPlatformStandardPaths::writableLocation(
     #      QStandardPaths::StandardLocation type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformStandardPaths16writableLocationEN14QS'
-        'tandardPaths16StandardLocationE',
-        type.value,
-    )
+        'tandardPaths16StandardLocationE', type.value)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 

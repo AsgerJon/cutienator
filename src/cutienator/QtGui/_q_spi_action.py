@@ -188,9 +188,8 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspiaction.html#QSpiAction
     """
     #  QSpiAction::QSpiAction()
-    self._noteCreation(QSpiAction, lambda: Rituals.call(
-        'ritual_ZN10QSpiActionC1Ev',
-    ))
+    self._noteCreation(QSpiAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QSpiActionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSpiAction) -> None:
@@ -208,9 +207,8 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSpiAction::QSpiAction(const QSpiAction &other)
-    self._noteCreation(QSpiAction, lambda: Rituals.call(
-        'ritual_ZN10QSpiActionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpiAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QSpiActionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,11 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
     """
     #  QAccessibleObjectDestroyedEvent::QAccessibleObjectDestroyedEvent(
     #      QObject *obj)
-    self._noteCreation(QAccessibleObjectDestroyedEvent, lambda: Rituals.call(
-        'ritual_ZN31QAccessibleObjectDestroyedEventC1EP7QObject',
-        self._addressOf(obj, 'QObject'),
-    ))
+    self._noteCreation(
+        QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN31QAccessibleObjectDestroyedEventC1EP7QObject',
+            self._addressOf(obj, 'QObject')))
 
   @overload(QAccessibleInterface)
   def __init__(self, iface: Optional[QAccessibleInterface]) -> None:
@@ -170,11 +171,11 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
     """
     #  QAccessibleObjectDestroyedEvent::QAccessibleObjectDestroyedEvent(
     #      QAccessibleInterface *iface)
-    self._noteCreation(QAccessibleObjectDestroyedEvent, lambda: Rituals.call(
-        'ritual_ZN31QAccessibleObjectDestroyedEventC1EP20QAccessibleInterfa'
-        'ce',
-        self._addressOf(iface, 'QAccessibleInterface'),
-    ))
+    self._noteCreation(
+        QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN31QAccessibleObjectDestroyedEventC1EP20QAccessibleInte'
+            'rfa' 'ce', self._addressOf(iface, 'QAccessibleInterface')))
 
   @overload(int)
   def __init__(self, uniqueId: int) -> None:
@@ -194,9 +195,10 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
     """
     #  QAccessibleObjectDestroyedEvent::QAccessibleObjectDestroyedEvent(
     #      QAccessible::Id uniqueId)
-    self._noteCreation(QAccessibleObjectDestroyedEvent, lambda: Rituals.call(
-        'ritual_ZN31QAccessibleObjectDestroyedEventC1Ej', uniqueId,
-    ))
+    self._noteCreation(
+        QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN31QAccessibleObjectDestroyedEventC1Ej',
+            uniqueId))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

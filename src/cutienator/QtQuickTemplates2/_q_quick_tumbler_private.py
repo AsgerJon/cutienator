@@ -152,10 +152,10 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
     """
     #  QQuickTumblerPrivate *QQuickTumblerPrivate::get(QQuickTumbler
     #      *tumbler)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickTumblerPrivate3getEP13QQuickTumbler',
-        CuteMixin._addressOf(tumbler),
-    )
+        CuteMixin._addressOf(tumbler))
     return QQuickTumblerPrivate._cuteAt(address)
 
   @staticmethod
@@ -185,11 +185,10 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
     """
     #  QString QQuickTumblerPrivate::propertyChangeReasonToString(
     #      PropertyChangeReason changeReason)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickTumblerPrivate28propertyChangeReasonToStringENS_2'
-        '0PropertyChangeReasonE',
-        changeReason.value,
-    )
+        '0PropertyChangeReasonE', changeReason.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -849,9 +848,8 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
     https://doc.qt.io/qt-6/qquicktumblerprivate.html#QQuickTumblerPrivate
     """
     #  QQuickTumblerPrivate::QQuickTumblerPrivate()
-    self._noteCreation(QQuickTumblerPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQuickTumblerPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTumblerPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickTumblerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

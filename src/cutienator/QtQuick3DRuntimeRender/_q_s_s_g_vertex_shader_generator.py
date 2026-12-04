@@ -129,9 +129,9 @@ class QSSGVertexShaderGenerator(QSSGStageGeneratorBase):
     https://doc.qt.io/qt-6/qssgvertexshadergenerator.html
     """
     #  QSSGVertexShaderGenerator::QSSGVertexShaderGenerator()
-    self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.call(
-        'ritual_ZN25QSSGVertexShaderGeneratorC1Ev',
-    ))
+    self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGVertexShaderGeneratorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGVertexShaderGenerator) -> None:
@@ -152,9 +152,9 @@ class QSSGVertexShaderGenerator(QSSGStageGeneratorBase):
     """
     #  QSSGVertexShaderGenerator::QSSGVertexShaderGenerator(const
     #      QSSGVertexShaderGenerator &other)
-    self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.call(
-        'ritual_ZN25QSSGVertexShaderGeneratorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGVertexShaderGeneratorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

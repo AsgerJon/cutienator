@@ -100,9 +100,10 @@ class BlendedClipAnimatorManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::BlendedClipAnimatorManager::
     #      BlendedClipAnimatorManager()
-    self._noteCreation(BlendedClipAnimatorManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation26BlendedClipAnimatorManagerC1Ev',
-    ))
+    self._noteCreation(BlendedClipAnimatorManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation26BlendedClipAnimatorManagerC1E'
+        'v'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

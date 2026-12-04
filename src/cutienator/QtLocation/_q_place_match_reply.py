@@ -125,10 +125,9 @@ class QPlaceMatchReply(QPlaceReply):
       The text Qt gave back.
     """
     #  QString QPlaceMatchReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPlaceMatchReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QPlaceMatchReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,10 +308,9 @@ class QPlaceMatchReply(QPlaceReply):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlaceMatchReply::QPlaceMatchReply(QObject *parent)
-    self._noteCreation(QPlaceMatchReply, lambda: Rituals.call(
-        'ritual_ZN16QPlaceMatchReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlaceMatchReply, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QPlaceMatchReplyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

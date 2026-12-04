@@ -193,9 +193,8 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dinput-qkeyboardhandlerprivate.html
     """
     #  Qt3DInput::QKeyboardHandlerPrivate::QKeyboardHandlerPrivate()
-    self._noteCreation(QKeyboardHandlerPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput23QKeyboardHandlerPrivateC1Ev',
-    ))
+    self._noteCreation(QKeyboardHandlerPrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput23QKeyboardHandlerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

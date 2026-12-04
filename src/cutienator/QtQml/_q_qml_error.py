@@ -377,10 +377,9 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QQmlError &a, const QQmlError &b)
-    return Rituals.call(
-        'ritual_ZeqRK9QQmlErrorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZeqRK9QQmlErrorS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -404,9 +403,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlerror.html#QQmlError
     """
     #  QQmlError::QQmlError()
-    self._noteCreation(QQmlError, lambda: Rituals.call(
-        'ritual_ZN9QQmlErrorC1Ev',
-    ))
+    self._noteCreation(QQmlError, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN9QQmlErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlError) -> None:
@@ -424,9 +422,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQmlError::QQmlError(const QQmlError &a0)
-    self._noteCreation(QQmlError, lambda: Rituals.call(
-        'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlError, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,7 +137,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qsslsocketprivate.html#supportsSsl
     """
     #  bool QSslSocketPrivate::supportsSsl()
-    return Rituals.call('ritual_ZN17QSslSocketPrivate11supportsSslEv')
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate11supportsSslEv')
 
   @staticmethod
   def ensureInitialized() -> None:
@@ -148,7 +149,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     https://doc.qt.io/qt-6/qsslsocketprivate.html#ensureInitialized
     """
     #  void QSslSocketPrivate::ensureInitialized()
-    Rituals.call('ritual_ZN17QSslSocketPrivate17ensureInitializedEv')
+    Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate17ensureInitializedEv')
 
   @staticmethod
   def defaultCiphers() -> QList[QSslCipher]:
@@ -165,7 +167,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QSslSocketPrivate::defaultCiphers()
-    address = Rituals.call('ritual_ZN17QSslSocketPrivate14defaultCiphersEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate14defaultCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -184,9 +187,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QSslSocketPrivate::defaultDtlsCiphers()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate18defaultDtlsCiphersEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate18defaultDtlsCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -205,9 +207,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCipher> QSslSocketPrivate::supportedCiphers()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate16supportedCiphersEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate16supportedCiphersEv')
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -231,11 +232,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setDefaultCiphers(const QList<QSslCipher>
     #      &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate17setDefaultCiphersERK5QListI10QSslCip'
-        'herE',
-        CuteMixin._valueOf(ciphers),
-    )
+        'herE', CuteMixin._valueOf(ciphers))
 
   @staticmethod
   @overload(QList[QSslCipher])
@@ -257,11 +257,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setDefaultDtlsCiphers(const QList<QSslCipher>
     #      &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate21setDefaultDtlsCiphersERK5QListI10QSs'
-        'lCipherE',
-        CuteMixin._valueOf(ciphers),
-    )
+        'lCipherE', CuteMixin._valueOf(ciphers))
 
   @staticmethod
   @overload(QList[QSslCipher])
@@ -283,11 +282,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setDefaultSupportedCiphers(const
     #      QList<QSslCipher> &ciphers)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate26setDefaultSupportedCiphersERK5QListI'
-        '10QSslCipherE',
-        CuteMixin._valueOf(ciphers),
-    )
+        '10QSslCipherE', CuteMixin._valueOf(ciphers))
 
   @staticmethod
   def supportedEllipticCurves() -> QList[QSslEllipticCurve]:
@@ -305,9 +303,9 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslEllipticCurve> QSslSocketPrivate::supportedEllipticCurves()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate23supportedEllipticCurvesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslSocketPrivate23supportedEllipticCurvesEv')
     from . import QSslEllipticCurve
     return QList[QSslEllipticCurve]._cuteOwning(address)
 
@@ -334,11 +332,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setDefaultSupportedEllipticCurves(const
     #      QList<QSslEllipticCurve> &curves)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate33setDefaultSupportedEllipticCurvesERK'
-        '5QListI17QSslEllipticCurveE',
-        CuteMixin._valueOf(curves),
-    )
+        '5QListI17QSslEllipticCurveE', CuteMixin._valueOf(curves))
 
   @staticmethod
   def resetDefaultEllipticCurves() -> None:
@@ -349,9 +346,9 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     https://doc.qt.io/qt-6/qsslsocketprivate.html#resetDefaultEllipticCurves
     """
     #  void QSslSocketPrivate::resetDefaultEllipticCurves()
-    Rituals.call(
-        'ritual_ZN17QSslSocketPrivate26resetDefaultEllipticCurvesEv',
-    )
+    Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslSocketPrivate26resetDefaultEllipticCurvesEv')
 
   @staticmethod
   def defaultCaCertificates() -> QList[QSslCertificate]:
@@ -369,9 +366,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCertificate> QSslSocketPrivate::defaultCaCertificates()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate21defaultCaCertificatesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate21defaultCaCertificatesEv')
     from . import QSslCertificate
     return QList[QSslCertificate]._cuteOwning(address)
 
@@ -391,9 +387,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCertificate> QSslSocketPrivate::systemCaCertificates()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate20systemCaCertificatesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate20systemCaCertificatesEv')
     from . import QSslCertificate
     return QList[QSslCertificate]._cuteOwning(address)
 
@@ -417,11 +412,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setDefaultCaCertificates(const
     #      QList<QSslCertificate> &certs)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate24setDefaultCaCertificatesERK5QListI15'
-        'QSslCertificateE',
-        CuteMixin._valueOf(certs),
-    )
+        'QSslCertificateE', CuteMixin._valueOf(certs))
 
   @staticmethod
   @overload(QSslCertificate)
@@ -442,11 +436,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::addDefaultCaCertificate(const QSslCertificate
     #      &cert)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate23addDefaultCaCertificateERK15QSslCert'
-        'ificate',
-        CuteMixin._valueOf(cert),
-    )
+        'ificate', CuteMixin._valueOf(cert))
 
   @staticmethod
   @overload(QList[QSslCertificate])
@@ -468,11 +461,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::addDefaultCaCertificates(const
     #      QList<QSslCertificate> &certs)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate24addDefaultCaCertificatesERK5QListI15'
-        'QSslCertificateE',
-        CuteMixin._valueOf(certs),
-    )
+        'QSslCertificateE', CuteMixin._valueOf(certs))
 
   @staticmethod
   @overload(QSslCertificate, str)
@@ -496,11 +488,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  bool QSslSocketPrivate::isMatchingHostname(const QSslCertificate
     #      &cert, const QString &peerName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate18isMatchingHostnameERK15QSslCertifica'
-        'teRK7QString',
-        CuteMixin._valueOf(cert), peerName,
-    )
+        'teRK7QString', CuteMixin._valueOf(cert), peerName)
 
   @staticmethod
   @overload(str, str)
@@ -523,10 +514,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  bool QSslSocketPrivate::isMatchingHostname(const QString &cn, const
     #      QString &hostname)
-    return Rituals.call(
-        'ritual_ZN17QSslSocketPrivate18isMatchingHostnameERK7QStringS2_',
-        cn, hostname,
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslSocketPrivate18isMatchingHostnameERK7QStringS2_', cn,
+        hostname)
 
   @staticmethod
   @overload(QSslSocket)
@@ -547,10 +538,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       object.
     """
     #  void QSslSocketPrivate::pauseSocketNotifiers(QSslSocket *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate20pauseSocketNotifiersEP10QSslSocket',
-        CuteMixin._addressOf(socket),
-    )
+        CuteMixin._addressOf(socket))
 
   @staticmethod
   @overload(QSslSocket)
@@ -571,10 +562,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       object.
     """
     #  void QSslSocketPrivate::resumeSocketNotifiers(QSslSocket *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate21resumeSocketNotifiersEP10QSslSocket',
-        CuteMixin._addressOf(socket),
-    )
+        CuteMixin._addressOf(socket))
 
   @staticmethod
   def unixRootCertDirectories() -> QList[QByteArray]:
@@ -592,9 +583,9 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QSslSocketPrivate::unixRootCertDirectories()
-    address = Rituals.call(
-        'ritual_ZN17QSslSocketPrivate23unixRootCertDirectoriesEv',
-    )
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslSocketPrivate23unixRootCertDirectoriesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -607,9 +598,9 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     https://doc.qt.io/qt-6/qsslsocketprivate.html
     """
     #  bool QSslSocketPrivate::rootCertOnDemandLoadingSupported()
-    return Rituals.call(
-        'ritual_ZN17QSslSocketPrivate32rootCertOnDemandLoadingSupportedEv',
-    )
+    return Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN17QSslSocketPrivate32rootCertOnDemandLoadingSupportedEv')
 
   @staticmethod
   @overload(bool)
@@ -629,11 +620,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     """
     #  void QSslSocketPrivate::setRootCertOnDemandLoadingSupported(bool
     #      supported)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QSslSocketPrivate35setRootCertOnDemandLoadingSupportedE'
-        'b',
-        supported,
-    )
+        'b', supported)
 
   @staticmethod
   def tlsBackendInUse() -> Optional[QTlsBackend]:
@@ -651,7 +641,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       no object.
     """
     #  QTlsBackend *QSslSocketPrivate::tlsBackendInUse()
-    address = Rituals.call('ritual_ZN17QSslSocketPrivate15tlsBackendInUseEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivate15tlsBackendInUseEv')
     from . import QTlsBackend
     return QTlsBackend._cuteAt(address)
 
@@ -1257,9 +1248,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     https://doc.qt.io/qt-6/qsslsocketprivate.html#QSslSocketPrivate
     """
     #  QSslSocketPrivate::QSslSocketPrivate()
-    self._noteCreation(QSslSocketPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSslSocketPrivateC1Ev',
-    ))
+    self._noteCreation(QSslSocketPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslSocketPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

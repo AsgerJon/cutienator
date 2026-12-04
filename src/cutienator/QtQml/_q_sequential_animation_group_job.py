@@ -307,9 +307,10 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
       """
       #  QSequentialAnimationGroupJob::AnimationIndex::AnimationIndex()
       self._noteCreation(
-          QSequentialAnimationGroupJob.AnimationIndex, lambda: Rituals.call(
-              'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1Ev',
-          ))
+          QSequentialAnimationGroupJob.AnimationIndex,
+          lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -336,11 +337,11 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
       #  QSequentialAnimationGroupJob::AnimationIndex::AnimationIndex(const
       #      QSequentialAnimationGroupJob::AnimationIndex &other)
       self._noteCreation(
-          QSequentialAnimationGroupJob.AnimationIndex, lambda: Rituals.call(
+          QSequentialAnimationGroupJob.AnimationIndex,
+          lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,9 +614,9 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
     https://doc.qt.io/qt-6/qsequentialanimationgroupjob.html
     """
     #  QSequentialAnimationGroupJob::QSequentialAnimationGroupJob()
-    self._noteCreation(QSequentialAnimationGroupJob, lambda: Rituals.call(
-        'ritual_ZN28QSequentialAnimationGroupJobC1Ev',
-    ))
+    self._noteCreation(
+        QSequentialAnimationGroupJob, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN28QSequentialAnimationGroupJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

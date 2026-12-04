@@ -141,9 +141,9 @@ class QnxAudioDeviceInfo(QAudioDevicePrivate):
     """
     #  QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QnxAudioDeviceInfo
     #      &other)
-    self._noteCreation(QnxAudioDeviceInfo, lambda: Rituals.call(
-        'ritual_ZN18QnxAudioDeviceInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QnxAudioDeviceInfo, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QnxAudioDeviceInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

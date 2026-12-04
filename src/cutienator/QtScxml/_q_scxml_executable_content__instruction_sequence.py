@@ -98,9 +98,9 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::InstructionSequence::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent19InstructionSequence4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml',
+        'ritual_ZN23QScxmlExecutableContent19InstructionSequence4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,9 +242,9 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequence.html
     """
     #  QScxmlExecutableContent::InstructionSequence::InstructionSequence()
-    self._noteCreation(InstructionSequence, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1Ev',
-    ))
+    self._noteCreation(InstructionSequence, lambda: Rituals.callFrom(
+        'QtScxml',
+        'ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: InstructionSequence) -> None:
@@ -266,10 +266,10 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::InstructionSequence::InstructionSequence(
     #      const QScxmlExecutableContent::InstructionSequence &other)
-    self._noteCreation(InstructionSequence, lambda: Rituals.call(
+    self._noteCreation(InstructionSequence, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

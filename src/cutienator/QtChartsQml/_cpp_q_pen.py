@@ -143,9 +143,8 @@ class CppQPen(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/cppqpen.html#CppQPen
     """
     #  CppQPen::CppQPen()
-    self._noteCreation(CppQPen, lambda: Rituals.call(
-        'ritual_ZN7CppQPenC1Ev',
-    ))
+    self._noteCreation(CppQPen, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN7CppQPenC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQPen) -> None:
@@ -163,9 +162,8 @@ class CppQPen(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  CppQPen::CppQPen(const CppQPen &other)
-    self._noteCreation(CppQPen, lambda: Rituals.call(
-        'ritual_ZN7CppQPenC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQPen, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN7CppQPenC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

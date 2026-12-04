@@ -502,10 +502,11 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineUrlRequestInfoPrivate::QWebEngineUrlRequestInfoPrivate(const
     #      QWebEngineUrlRequestInfoPrivate &other)
-    self._noteCreation(QWebEngineUrlRequestInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN31QWebEngineUrlRequestInfoPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWebEngineUrlRequestInfoPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN31QWebEngineUrlRequestInfoPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

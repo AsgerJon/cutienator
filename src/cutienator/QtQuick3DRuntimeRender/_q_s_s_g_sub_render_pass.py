@@ -190,9 +190,8 @@ class QSSGSubRenderPass(QSSGCommand):
     https://doc.qt.io/qt-6/qssgsubrenderpass.html#QSSGSubRenderPass
     """
     #  QSSGSubRenderPass::QSSGSubRenderPass()
-    self._noteCreation(QSSGSubRenderPass, lambda: Rituals.call(
-        'ritual_ZN17QSSGSubRenderPassC1Ev',
-    ))
+    self._noteCreation(QSSGSubRenderPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGSubRenderPassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGSubRenderPass) -> None:
@@ -212,9 +211,9 @@ class QSSGSubRenderPass(QSSGCommand):
       Python's own.
     """
     #  QSSGSubRenderPass::QSSGSubRenderPass(const QSSGSubRenderPass &other)
-    self._noteCreation(QSSGSubRenderPass, lambda: Rituals.call(
-        'ritual_ZN17QSSGSubRenderPassC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGSubRenderPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGSubRenderPassC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

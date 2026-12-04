@@ -380,10 +380,9 @@ class QGeoTileSpecPrivate(QSharedData):
     """
     #  QGeoTileSpecPrivate::QGeoTileSpecPrivate(const QString &plugin, int
     #      mapId, int zoom, int x, int y, int version)
-    self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.call(
-        'ritual_ZN19QGeoTileSpecPrivateC1ERK7QStringiiiii',
-        plugin, mapId, zoom, x, y, version,
-    ))
+    self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoTileSpecPrivateC1ERK7QStringiiiii',
+        plugin, mapId, zoom, x, y, version))
 
   @overload(THIS)
   def __init__(self, other: QGeoTileSpecPrivate) -> None:
@@ -404,9 +403,9 @@ class QGeoTileSpecPrivate(QSharedData):
     """
     #  QGeoTileSpecPrivate::QGeoTileSpecPrivate(const QGeoTileSpecPrivate
     #      &other)
-    self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.call(
-        'ritual_ZN19QGeoTileSpecPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QGeoTileSpecPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

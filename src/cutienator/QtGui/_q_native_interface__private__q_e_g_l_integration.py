@@ -189,10 +189,10 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-private-qeglintegration-typeinfo.html
       """
       #  QNativeInterface::Private::QEGLIntegration::TypeInfo::TypeInfo()
-      self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN16QNativeInterface7Private15QEGLIntegration8TypeInfoC1E'
-          'v',
-      ))
+          'v'))
 
     @overload(THIS)
     def __init__(self, other: QEGLIntegration.TypeInfo) -> None:
@@ -215,11 +215,10 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::Private::QEGLIntegration::TypeInfo::TypeInfo(const
       #      QNativeInterface::Private::QEGLIntegration::TypeInfo &other)
-      self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN16QNativeInterface7Private15QEGLIntegration8TypeInfoC1E'
-          'RKS2_',
-          self._valueOf(other),
-      ))
+          'RKS2_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +358,8 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-private-qeglintegration.html
     """
     #  QNativeInterface::Private::QEGLIntegration::QEGLIntegration()
-    self._noteCreation(QEGLIntegration, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface7Private15QEGLIntegrationC1Ev',
-    ))
+    self._noteCreation(QEGLIntegration, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QNativeInterface7Private15QEGLIntegrationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

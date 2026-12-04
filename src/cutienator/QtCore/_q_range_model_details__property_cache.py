@@ -170,9 +170,8 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrangemodeldetails-propertycache.html
     """
     #  QRangeModelDetails::PropertyCache::PropertyCache()
-    self._noteCreation(PropertyCache, lambda: Rituals.call(
-        'ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev',
-    ))
+    self._noteCreation(PropertyCache, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertyCache) -> None:
@@ -194,10 +193,9 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
     """
     #  QRangeModelDetails::PropertyCache::PropertyCache(const
     #      QRangeModelDetails::PropertyCache &other)
-    self._noteCreation(PropertyCache, lambda: Rituals.call(
-        'ritual_ZN18QRangeModelDetails13PropertyCacheC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(PropertyCache, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRangeModelDetails13PropertyCacheC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

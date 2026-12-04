@@ -625,9 +625,9 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
       """
       #  QQuick3DParticleSceneShape::ShapeData::ShapeData()
       self._noteCreation(
-          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.call(
-              'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataC1Ev',
-          ))
+          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleSceneShape.ShapeData) -> None:
@@ -650,10 +650,10 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
       #  QQuick3DParticleSceneShape::ShapeData::ShapeData(const
       #      QQuick3DParticleSceneShape::ShapeData &other)
       self._noteCreation(
-          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.call(
+          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,10 +730,10 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
     """
     #  QString QQuick3DParticleSceneShape::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN26QQuick3DParticleSceneShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1382,10 +1382,10 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
     """
     #  QQuick3DParticleSceneShape::QQuick3DParticleSceneShape(QObject
     #      *parent)
-    self._noteCreation(QQuick3DParticleSceneShape, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleSceneShape, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN26QQuick3DParticleSceneShapeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

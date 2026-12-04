@@ -184,9 +184,8 @@ class QIORingRequestOffsetFdBase(QIORingRequestEmptyBase):
     https://doc.qt.io/qt-6/qioringrequestoffsetfdbase.html
     """
     #  QIORingRequestOffsetFdBase::QIORingRequestOffsetFdBase()
-    self._noteCreation(QIORingRequestOffsetFdBase, lambda: Rituals.call(
-        'ritual_ZN26QIORingRequestOffsetFdBaseC1Ev',
-    ))
+    self._noteCreation(QIORingRequestOffsetFdBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QIORingRequestOffsetFdBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIORingRequestOffsetFdBase) -> None:
@@ -207,9 +206,9 @@ class QIORingRequestOffsetFdBase(QIORingRequestEmptyBase):
     """
     #  QIORingRequestOffsetFdBase::QIORingRequestOffsetFdBase(const
     #      QIORingRequestOffsetFdBase &other)
-    self._noteCreation(QIORingRequestOffsetFdBase, lambda: Rituals.call(
-        'ritual_ZN26QIORingRequestOffsetFdBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIORingRequestOffsetFdBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QIORingRequestOffsetFdBaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

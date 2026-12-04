@@ -340,9 +340,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QCommandLineOption::QCommandLineOption(const QString &name)
-    self._noteCreation(QCommandLineOption, lambda: Rituals.call(
-        'ritual_ZN18QCommandLineOptionC1ERK7QString', name,
-    ))
+    self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK7QString', name))
 
   @overload(QStringList)
   def __init__(self, names: QStringList) -> None:
@@ -363,10 +362,9 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  QCommandLineOption::QCommandLineOption(const QStringList &names)
-    self._noteCreation(QCommandLineOption, lambda: Rituals.call(
-        'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringE',
-        self._valueOf(names),
-    ))
+    self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringE',
+        self._valueOf(names)))
 
   @overload(str, str)
   @overload(str, str, str)
@@ -407,10 +405,9 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     #  QCommandLineOption::QCommandLineOption(const QString &name, const
     #      QString &description, const QString &valueName, const QString
     #      &defaultValue)
-    self._noteCreation(QCommandLineOption, lambda: Rituals.call(
-        'ritual_ZN18QCommandLineOptionC1ERK7QStringS2_S2_S2_',
-        name, description, valueName, defaultValue,
-    ))
+    self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK7QStringS2_S2_S2_',
+        name, description, valueName, defaultValue))
 
   @overload(QStringList, str)
   @overload(QStringList, str, str)
@@ -453,10 +450,10 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     #  QCommandLineOption::QCommandLineOption(const QStringList &names, const
     #      QString &description, const QString &valueName, const QString
     #      &defaultValue)
-    self._noteCreation(QCommandLineOption, lambda: Rituals.call(
+    self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringERKS1_S6_S6_',
-        self._valueOf(names), description, valueName, defaultValue,
-    ))
+        self._valueOf(names), description, valueName, defaultValue))
 
   @overload(THIS)
   def __init__(self, other: QCommandLineOption) -> None:
@@ -477,9 +474,9 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     """
     #  QCommandLineOption::QCommandLineOption(const QCommandLineOption
     #      &other)
-    self._noteCreation(QCommandLineOption, lambda: Rituals.call(
-        'ritual_ZN18QCommandLineOptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

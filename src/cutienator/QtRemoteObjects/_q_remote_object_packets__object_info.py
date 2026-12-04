@@ -225,9 +225,9 @@ class ObjectInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectpackets-objectinfo.html#ObjectInfo
     """
     #  QRemoteObjectPackets::ObjectInfo::ObjectInfo()
-    self._noteCreation(ObjectInfo, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1Ev',
-    ))
+    self._noteCreation(ObjectInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ObjectInfo) -> None:
@@ -249,10 +249,10 @@ class ObjectInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::ObjectInfo::ObjectInfo(const
     #      QRemoteObjectPackets::ObjectInfo &other)
-    self._noteCreation(ObjectInfo, lambda: Rituals.call(
+    self._noteCreation(ObjectInfo, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

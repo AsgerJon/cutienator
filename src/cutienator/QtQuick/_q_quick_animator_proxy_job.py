@@ -158,10 +158,9 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     """
     #  QString QQuickAnimatorProxyJob::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickAnimatorProxyJob2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickAnimatorProxyJob2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQuickAbstractAnimation)
@@ -193,11 +192,10 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     """
     #  QObject *QQuickAnimatorProxyJob::findAnimationContext(
     #      QQuickAbstractAnimation *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickAnimatorProxyJob20findAnimationContextEP23QQuickA'
-        'bstractAnimation',
-        CuteMixin._addressOf(a),
-    )
+        'bstractAnimation', CuteMixin._addressOf(a))
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,12 +395,12 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     """
     #  QQuickAnimatorProxyJob::QQuickAnimatorProxyJob(QAbstractAnimationJob
     #      *job, QQuickAbstractAnimation *animation)
-    self._noteCreation(QQuickAnimatorProxyJob, lambda: Rituals.call(
+    self._noteCreation(QQuickAnimatorProxyJob, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickAnimatorProxyJobC1EP21QAbstractAnimationJobP23QQu'
         'ickAbstractAnimation',
         self._addressOf(job, 'QAbstractAnimationJob'),
-        self._addressOf(animation),
-    ))
+        self._addressOf(animation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

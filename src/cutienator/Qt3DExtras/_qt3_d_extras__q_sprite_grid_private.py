@@ -221,9 +221,8 @@ class QSpriteGridPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qspritegridprivate.html
     """
     #  Qt3DExtras::QSpriteGridPrivate::QSpriteGridPrivate()
-    self._noteCreation(QSpriteGridPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras18QSpriteGridPrivateC1Ev',
-    ))
+    self._noteCreation(QSpriteGridPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras18QSpriteGridPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

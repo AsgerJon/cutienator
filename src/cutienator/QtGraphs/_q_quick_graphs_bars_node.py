@@ -155,10 +155,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
       The text Qt gave back.
     """
     #  QString QQuickGraphsBarsNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickGraphsBarsNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QQuickGraphsBarsNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QBar3DSeries)
@@ -191,11 +190,10 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     """
     #  void QQuickGraphsBarsNode::appendSeriesFunc(
     #      QQmlListProperty<QBar3DSeries> *list, QBar3DSeries *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode16appendSeriesFuncEP16QQmlListPrope'
-        'rtyI12QBar3DSeriesEPS1_',
-        list, CuteMixin._addressOf(series),
-    )
+        'rtyI12QBar3DSeriesEPS1_', list, CuteMixin._addressOf(series))
 
   @staticmethod
   @overload(int)
@@ -219,11 +217,10 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     """
     #  qsizetype QQuickGraphsBarsNode::countSeriesFunc(
     #      QQmlListProperty<QBar3DSeries> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode15countSeriesFuncEP16QQmlListProper'
-        'tyI12QBar3DSeriesE',
-        list,
-    )
+        'tyI12QBar3DSeriesE', list)
 
   @staticmethod
   @overload(int, int)
@@ -261,11 +258,10 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     #  QBar3DSeries
     #      *QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode12atSeriesFuncEP16QQmlListPropertyI'
-        '12QBar3DSeriesEx',
-        list, index,
-    )
+        '12QBar3DSeriesEx', list, index)
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
 
@@ -291,11 +287,10 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     """
     #  void QQuickGraphsBarsNode::clearSeriesFunc(
     #      QQmlListProperty<QBar3DSeries> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode15clearSeriesFuncEP16QQmlListProper'
-        'tyI12QBar3DSeriesE',
-        list,
-    )
+        'tyI12QBar3DSeriesE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1021,10 +1016,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGraphsBarsNode::QQuickGraphsBarsNode(QQuick3DNode *parent)
-    self._noteCreation(QQuickGraphsBarsNode, lambda: Rituals.call(
-        'ritual_ZN20QQuickGraphsBarsNodeC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGraphsBarsNode, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QQuickGraphsBarsNodeC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

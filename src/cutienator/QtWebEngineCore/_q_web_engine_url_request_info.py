@@ -388,9 +388,8 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html
     """
     #  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo()
-    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.call(
-        'ritual_ZN24QWebEngineUrlRequestInfoC1Ev',
-    ))
+    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineUrlRequestInfoC1Ev'))
 
   @overload(QWebEngineUrlRequestInfoPrivate)
   @overload(NoneType)
@@ -412,11 +411,10 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(
     #      QWebEngineUrlRequestInfoPrivate *p)
-    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.call(
+    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN24QWebEngineUrlRequestInfoC1EP31QWebEngineUrlRequestInfoP'
-        'rivate',
-        self._addressOf(p),
-    ))
+        'rivate', self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

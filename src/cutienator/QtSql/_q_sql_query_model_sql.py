@@ -81,7 +81,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::as()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql2asEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql2asEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -111,9 +111,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     """
     #  const QString QSqlQueryModelSql::as(const QString &a, const QString
     #      &b)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql2asERK7QStringS2_', a, b,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql2asERK7QStringS2_', a, b)
 
   @staticmethod
   @overload()
@@ -130,7 +129,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::asc()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql3ascEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql3ascEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -155,7 +154,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::asc(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql3ascERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql3ascERK7QString', s)
 
   @staticmethod
   @overload()
@@ -172,7 +172,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::comma()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql5commaEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql5commaEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -202,9 +203,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     """
     #  const QString QSqlQueryModelSql::comma(const QString &a, const QString
     #      &b)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql5commaERK7QStringS2_', a, b,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql5commaERK7QStringS2_', a, b)
 
   @staticmethod
   @overload()
@@ -221,7 +221,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::desc()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql4descEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql4descEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -246,7 +247,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::desc(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql4descERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql4descERK7QString', s)
 
   @staticmethod
   @overload()
@@ -263,7 +265,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::eq()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql2eqEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql2eqEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -293,9 +295,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     """
     #  const QString QSqlQueryModelSql::eq(const QString &a, const QString
     #      &b)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql2eqERK7QStringS2_', a, b,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql2eqERK7QStringS2_', a, b)
 
   @staticmethod
   @overload()
@@ -312,7 +313,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::et()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql2etEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql2etEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -342,9 +343,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     """
     #  const QString QSqlQueryModelSql::et(const QString &a, const QString
     #      &b)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql2etERK7QStringS2_', a, b,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql2etERK7QStringS2_', a, b)
 
   @staticmethod
   @overload()
@@ -361,7 +361,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::from()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql4fromEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql4fromEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -386,7 +387,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::from(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql4fromERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql4fromERK7QString', s)
 
   @staticmethod
   @overload()
@@ -403,7 +405,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::leftJoin()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql8leftJoinEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql8leftJoinEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -428,9 +431,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::leftJoin(const QString &s)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql8leftJoinERK7QString', s,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql8leftJoinERK7QString', s)
 
   @staticmethod
   @overload()
@@ -447,7 +449,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::on()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql2onEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql2onEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -472,7 +474,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::on(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql2onERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql2onERK7QString', s)
 
   @staticmethod
   @overload()
@@ -489,7 +492,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::orderBy()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql7orderByEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql7orderByEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -514,7 +518,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::orderBy(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql7orderByERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql7orderByERK7QString', s)
 
   @staticmethod
   def parenClose() -> QLatin1String:
@@ -530,7 +535,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::parenClose()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql10parenCloseEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql10parenCloseEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -548,7 +554,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::parenOpen()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql9parenOpenEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql9parenOpenEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -567,7 +574,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::select()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql6selectEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql6selectEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -592,7 +600,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::select(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql6selectERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql6selectERK7QString', s)
 
   @staticmethod
   def sp() -> QLatin1String:
@@ -608,7 +617,7 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::sp()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql2spEv')
+    address = Rituals.callFrom('QtSql', 'ritual_ZN17QSqlQueryModelSql2spEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -627,7 +636,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  const QLatin1StringView QSqlQueryModelSql::where()
-    address = Rituals.call('ritual_ZN17QSqlQueryModelSql5whereEv')
+    address = Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql5whereEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -652,7 +662,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::where(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql5whereERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql5whereERK7QString', s)
 
   @staticmethod
   @overload(str, str)
@@ -680,9 +691,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     """
     #  const QString QSqlQueryModelSql::concat(const QString &a, const
     #      QString &b)
-    return Rituals.call(
-        'ritual_ZN17QSqlQueryModelSql6concatERK7QStringS2_', a, b,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql6concatERK7QStringS2_', a, b)
 
   @staticmethod
   @overload(str)
@@ -705,7 +715,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  const QString QSqlQueryModelSql::paren(const QString &s)
-    return Rituals.call('ritual_ZN17QSqlQueryModelSql5parenERK7QString', s)
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSql5parenERK7QString', s)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -770,9 +781,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsqlquerymodelsql.html#QSqlQueryModelSql
     """
     #  QSqlQueryModelSql::QSqlQueryModelSql()
-    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.call(
-        'ritual_ZN17QSqlQueryModelSqlC1Ev',
-    ))
+    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSqlC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSqlQueryModelSql) -> None:
@@ -792,9 +802,9 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSqlQueryModelSql::QSqlQueryModelSql(const QSqlQueryModelSql &other)
-    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.call(
-        'ritual_ZN17QSqlQueryModelSqlC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlQueryModelSqlC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

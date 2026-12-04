@@ -134,10 +134,9 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     """
     #  QString QPlainTextDocumentLayout::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QPlainTextDocumentLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QPlainTextDocumentLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,10 +444,10 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     """
     #  QPlainTextDocumentLayout::QPlainTextDocumentLayout(QTextDocument
     #      *document)
-    self._noteCreation(QPlainTextDocumentLayout, lambda: Rituals.call(
+    self._noteCreation(QPlainTextDocumentLayout, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN24QPlainTextDocumentLayoutC1EP13QTextDocument',
-        self._addressOf(document),
-    ))
+        self._addressOf(document)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

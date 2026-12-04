@@ -127,9 +127,8 @@ class ObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-objectoffsetstruct.html
     """
     #  QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct()
-    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap18ObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap18ObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ObjectOffsetStruct) -> None:
@@ -150,10 +149,9 @@ class ObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct(const
     #      QV4::Heap::ObjectOffsetStruct &other)
-    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap18ObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ObjectOffsetStruct'),
-    ))
+    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap18ObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

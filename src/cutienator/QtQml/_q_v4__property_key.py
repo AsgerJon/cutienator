@@ -113,7 +113,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  PropertyKey QV4::PropertyKey::invalid()
-    address = Rituals.call('ritual_ZN3QV411PropertyKey7invalidEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411PropertyKey7invalidEv')
     return PropertyKey._cuteOwning(address)
 
   @staticmethod
@@ -139,9 +140,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  PropertyKey QV4::PropertyKey::fromArrayIndex(uint idx)
-    address = Rituals.call(
-        'ritual_ZN3QV411PropertyKey14fromArrayIndexEj', idx,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411PropertyKey14fromArrayIndexEj', idx)
     return PropertyKey._cuteOwning(address)
 
   @staticmethod
@@ -166,7 +166,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  PropertyKey QV4::PropertyKey::fromId(quint64 id)
-    address = Rituals.call('ritual_ZN3QV411PropertyKey6fromIdEy', id)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411PropertyKey6fromIdEy', id)
     return PropertyKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,9 +503,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-propertykey.html#PropertyKey
     """
     #  QV4::PropertyKey::PropertyKey()
-    self._noteCreation(PropertyKey, lambda: Rituals.call(
-        'ritual_ZN3QV411PropertyKeyC1Ev',
-    ))
+    self._noteCreation(PropertyKey, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411PropertyKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertyKey) -> None:
@@ -522,9 +522,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::PropertyKey::PropertyKey(const QV4::PropertyKey &other)
-    self._noteCreation(PropertyKey, lambda: Rituals.call(
-        'ritual_ZN3QV411PropertyKeyC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PropertyKey, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411PropertyKeyC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,10 +153,10 @@ class QQuickSelectionRectangle(QQuickControl):
     """
     #  QString QQuickSelectionRectangle::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -187,11 +187,10 @@ class QQuickSelectionRectangle(QQuickControl):
     """
     #  QQuickSelectionRectangleAttached
     #      *QQuickSelectionRectangle::qmlAttachedProperties(QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangle21qmlAttachedPropertiesEP7QObje'
-        'ct',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        'ct', CuteMixin._addressOf(obj, 'QObject'))
     from . import QQuickSelectionRectangleAttached
     return QQuickSelectionRectangleAttached._cuteAt(address)
 
@@ -465,10 +464,10 @@ class QQuickSelectionRectangle(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSelectionRectangle::QQuickSelectionRectangle(QQuickItem *parent)
-    self._noteCreation(QQuickSelectionRectangle, lambda: Rituals.call(
+    self._noteCreation(QQuickSelectionRectangle, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangleC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

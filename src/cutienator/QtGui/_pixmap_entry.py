@@ -169,9 +169,8 @@ class PixmapEntry(QIconLoaderEngineEntry):
     Qt's own words: https://doc.qt.io/qt-6/pixmapentry.html#PixmapEntry
     """
     #  PixmapEntry::PixmapEntry()
-    self._noteCreation(PixmapEntry, lambda: Rituals.call(
-        'ritual_ZN11PixmapEntryC1Ev',
-    ))
+    self._noteCreation(PixmapEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11PixmapEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PixmapEntry) -> None:
@@ -189,9 +188,8 @@ class PixmapEntry(QIconLoaderEngineEntry):
       Python's own.
     """
     #  PixmapEntry::PixmapEntry(const PixmapEntry &other)
-    self._noteCreation(PixmapEntry, lambda: Rituals.call(
-        'ritual_ZN11PixmapEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(PixmapEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11PixmapEntryC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

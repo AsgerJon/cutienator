@@ -143,10 +143,9 @@ class QCandlestickLegendMarkerPrivate(QLegendMarkerPrivate):
     """
     #  QString QCandlestickLegendMarkerPrivate::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN31QCandlestickLegendMarkerPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN31QCandlestickLegendMarkerPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,11 +320,12 @@ class QCandlestickLegendMarkerPrivate(QLegendMarkerPrivate):
     #  QCandlestickLegendMarkerPrivate::QCandlestickLegendMarkerPrivate(
     #      QCandlestickLegendMarker *q, QCandlestickSeries *series, QLegend
     #      *legend)
-    self._noteCreation(QCandlestickLegendMarkerPrivate, lambda: Rituals.call(
-        'ritual_ZN31QCandlestickLegendMarkerPrivateC1EP24QCandlestickLegend'
-        'MarkerP18QCandlestickSeriesP7QLegend',
-        self._addressOf(q), self._addressOf(series), self._addressOf(legend),
-    ))
+    self._noteCreation(
+        QCandlestickLegendMarkerPrivate, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN31QCandlestickLegendMarkerPrivateC1EP24QCandlestickLeg'
+            'end' 'MarkerP18QCandlestickSeriesP7QLegend', self._addressOf(q),
+            self._addressOf(series), self._addressOf(legend)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

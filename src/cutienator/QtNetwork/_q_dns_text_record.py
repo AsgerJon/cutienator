@@ -167,9 +167,8 @@ class QDnsTextRecord(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdnstextrecord.html#QDnsTextRecord
     """
     #  QDnsTextRecord::QDnsTextRecord()
-    self._noteCreation(QDnsTextRecord, lambda: Rituals.call(
-        'ritual_ZN14QDnsTextRecordC1Ev',
-    ))
+    self._noteCreation(QDnsTextRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QDnsTextRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDnsTextRecord) -> None:
@@ -187,9 +186,9 @@ class QDnsTextRecord(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDnsTextRecord::QDnsTextRecord(const QDnsTextRecord &other)
-    self._noteCreation(QDnsTextRecord, lambda: Rituals.call(
-        'ritual_ZN14QDnsTextRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDnsTextRecord, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QDnsTextRecordC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

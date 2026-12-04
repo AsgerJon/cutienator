@@ -207,10 +207,9 @@ class QAbstractOAuth(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractOAuth::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QAbstractOAuth2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN14QAbstractOAuth2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -235,9 +234,9 @@ class QAbstractOAuth(QObject):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QAbstractOAuth::generateRandomString(quint8 length)
-    address = Rituals.call(
-        'ritual_ZN14QAbstractOAuth20generateRandomStringEh', length,
-    )
+    address = Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN14QAbstractOAuth20generateRandomStringEh',
+        length)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -730,10 +729,10 @@ class QAbstractOAuth(QObject):
     """
     #  QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
     #      *parent)
-    self._noteCreation(QAbstractOAuth, lambda: Rituals.call(
+    self._noteCreation(QAbstractOAuth, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

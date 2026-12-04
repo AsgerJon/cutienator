@@ -214,10 +214,9 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QPlaceUser &lhs, const QPlaceUser &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QPlaceUserS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK10QPlaceUserS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -244,10 +243,9 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QPlaceUser &lhs, const QPlaceUser &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QPlaceUserS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK10QPlaceUserS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -271,9 +269,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qplaceuser.html#QPlaceUser
     """
     #  QPlaceUser::QPlaceUser()
-    self._noteCreation(QPlaceUser, lambda: Rituals.call(
-        'ritual_ZN10QPlaceUserC1Ev',
-    ))
+    self._noteCreation(QPlaceUser, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN10QPlaceUserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceUser) -> None:
@@ -291,9 +288,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPlaceUser::QPlaceUser(const QPlaceUser &other)
-    self._noteCreation(QPlaceUser, lambda: Rituals.call(
-        'ritual_ZN10QPlaceUserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceUser, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN10QPlaceUserC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

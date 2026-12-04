@@ -130,10 +130,10 @@ class QGraphTransition(QObject, QQmlParserStatus):
       as no address.
     """
     #  void QGraphTransition::clear(QQmlListProperty<QObject> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN16QGraphTransition5clearEP16QQmlListPropertyI7QObjectE',
-        a0,
-    )
+        a0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

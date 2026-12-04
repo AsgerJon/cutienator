@@ -116,10 +116,9 @@ class QStaticRigidBody(QAbstractPhysicsBody):
       The text Qt gave back.
     """
     #  QString QStaticRigidBody::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QStaticRigidBody2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN16QStaticRigidBody2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,9 +191,8 @@ class QStaticRigidBody(QAbstractPhysicsBody):
     https://doc.qt.io/qt-6/qstaticrigidbody.html#QStaticRigidBody
     """
     #  QStaticRigidBody::QStaticRigidBody()
-    self._noteCreation(QStaticRigidBody, lambda: Rituals.call(
-        'ritual_ZN16QStaticRigidBodyC1Ev',
-    ))
+    self._noteCreation(QStaticRigidBody, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN16QStaticRigidBodyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

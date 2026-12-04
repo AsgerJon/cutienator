@@ -72,7 +72,8 @@ class QIslamicCivilCalendar(QHijriCalendar):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QIslamicCivilCalendar::nameList()
-    address = Rituals.call('ritual_ZN21QIslamicCivilCalendar8nameListEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QIslamicCivilCalendar8nameListEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,9 +237,8 @@ class QIslamicCivilCalendar(QHijriCalendar):
     https://doc.qt.io/qt-6/qislamiccivilcalendar.html#QIslamicCivilCalendar
     """
     #  QIslamicCivilCalendar::QIslamicCivilCalendar()
-    self._noteCreation(QIslamicCivilCalendar, lambda: Rituals.call(
-        'ritual_ZN21QIslamicCivilCalendarC1Ev',
-    ))
+    self._noteCreation(QIslamicCivilCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QIslamicCivilCalendarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

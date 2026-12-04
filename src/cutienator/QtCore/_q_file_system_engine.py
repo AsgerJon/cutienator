@@ -126,11 +126,11 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemEntry QFileSystemEngine::getJunctionTarget(const
     #      QFileSystemEntry &link, QFileSystemMetaData &data)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QFileSystemEngine17getJunctionTargetERK16QFileSystemEnt'
-        'ryR19QFileSystemMetaData',
-        CuteMixin._valueOf(link), CuteMixin._addressOf(data),
-    )
+        'ryR19QFileSystemMetaData', CuteMixin._valueOf(link),
+        CuteMixin._addressOf(data))
     from . import QFileSystemEntry
     return QFileSystemEntry._cuteOwning(address)
 
@@ -156,9 +156,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFileSystemEngine::resolveUserName(uint userId)
-    return Rituals.call(
-        'ritual_ZN17QFileSystemEngine15resolveUserNameEj', userId,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFileSystemEngine15resolveUserNameEj', userId)
 
   @staticmethod
   @overload(int)
@@ -182,9 +181,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFileSystemEngine::resolveGroupName(uint groupId)
-    return Rituals.call(
-        'ritual_ZN17QFileSystemEngine16resolveGroupNameEj', groupId,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFileSystemEngine16resolveGroupNameEj',
+        groupId)
 
   @staticmethod
   @overload(QFileSystemEntry)
@@ -209,10 +208,10 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFileSystemEngine::bundleName(const QFileSystemEntry &a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QFileSystemEngine10bundleNameERK16QFileSystemEntry',
-        CuteMixin._valueOf(entry),
-    )
+        CuteMixin._valueOf(entry))
 
   @staticmethod
   @overload(int, int, QFileSystemMetaData)
@@ -250,10 +249,10 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  TriStateResult QFileSystemEngine::cloneFile(int srcfd, int dstfd,
     #      const QFileSystemMetaData &knownData)
-    return QAbstractFileEngine.TriStateResult(Rituals.call(
+    return QAbstractFileEngine.TriStateResult(Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QFileSystemEngine9cloneFileEiiRK19QFileSystemMetaData',
-        srcfd, dstfd, CuteMixin._valueOf(knownData),
-    ))
+        srcfd, dstfd, CuteMixin._valueOf(knownData)))
 
   @staticmethod
   @overload(int)
@@ -276,7 +275,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QFileSystemEngine::id(int fd)
-    address = Rituals.call('ritual_ZN17QFileSystemEngine2idEi', fd)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFileSystemEngine2idEi', fd)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -313,12 +313,11 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFileSystemEngine::setFileTime(int fd, const QDateTime &newDate,
     #      QFile::FileTime whatTime, QSystemError &error)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QFileSystemEngine11setFileTimeEiRK9QDateTimeN11QFileDev'
-        'ice8FileTimeER12QSystemError',
-        fd, CuteMixin._valueOf(newDate), whatTime.value,
-        CuteMixin._addressOf(error),
-    )
+        'ice8FileTimeER12QSystemError', fd, CuteMixin._valueOf(newDate),
+        whatTime.value, CuteMixin._addressOf(error))
 
   @staticmethod
   @overload(int, QFileDevice.Permissions, QSystemError)
@@ -349,11 +348,11 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFileSystemEngine::setPermissions(int fd, QFile::Permissions
     #      permissions, QSystemError &error)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN17QFileSystemEngine14setPermissionsEi6QFlagsIN11QFileDevi'
-        'ce10PermissionEER12QSystemError',
-        fd, permissions.value, CuteMixin._addressOf(error),
-    )
+        'ce10PermissionEER12QSystemError', fd, permissions.value,
+        CuteMixin._addressOf(error))
 
   @staticmethod
   @overload(str)
@@ -378,9 +377,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFileSystemEngine::slowCanonicalized(const QString &path)
-    return Rituals.call(
-        'ritual_ZN17QFileSystemEngine17slowCanonicalizedERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN17QFileSystemEngine17slowCanonicalizedERK7QString', path)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,9 +444,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfilesystemengine.html#QFileSystemEngine
     """
     #  QFileSystemEngine::QFileSystemEngine()
-    self._noteCreation(QFileSystemEngine, lambda: Rituals.call(
-        'ritual_ZN17QFileSystemEngineC1Ev',
-    ))
+    self._noteCreation(QFileSystemEngine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFileSystemEngineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFileSystemEngine) -> None:
@@ -467,9 +465,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QFileSystemEngine::QFileSystemEngine(const QFileSystemEngine &other)
-    self._noteCreation(QFileSystemEngine, lambda: Rituals.call(
-        'ritual_ZN17QFileSystemEngineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFileSystemEngine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFileSystemEngineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

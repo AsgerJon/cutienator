@@ -290,9 +290,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsslerror.html#QSslError
     """
     #  QSslError::QSslError()
-    self._noteCreation(QSslError, lambda: Rituals.call(
-        'ritual_ZN9QSslErrorC1Ev',
-    ))
+    self._noteCreation(QSslError, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QSslErrorC1Ev'))
 
   @overload(SslError)
   def __init__(self, error: SslError) -> None:
@@ -309,9 +308,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSslError::QSslError(SslError error)
-    self._noteCreation(QSslError, lambda: Rituals.call(
-        'ritual_ZN9QSslErrorC1ENS_8SslErrorE', error.value,
-    ))
+    self._noteCreation(QSslError, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QSslErrorC1ENS_8SslErrorE', error.value))
 
   @overload(SslError, QSslCertificate)
   def __init__(self, error: SslError, certificate: QSslCertificate) -> None:
@@ -333,10 +331,10 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     """
     #  QSslError::QSslError(SslError error, const QSslCertificate
     #      &certificate)
-    self._noteCreation(QSslError, lambda: Rituals.call(
+    self._noteCreation(QSslError, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN9QSslErrorC1ENS_8SslErrorERK15QSslCertificate',
-        error.value, self._valueOf(certificate),
-    ))
+        error.value, self._valueOf(certificate)))
 
   @overload(THIS)
   def __init__(self, other: QSslError) -> None:
@@ -354,9 +352,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSslError::QSslError(const QSslError &other)
-    self._noteCreation(QSslError, lambda: Rituals.call(
-        'ritual_ZN9QSslErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslError, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QSslErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -115,9 +115,8 @@ class ImageMaterial(QSGMaterial):
     Qt's own words: https://doc.qt.io/qt-6/imagematerial.html#ImageMaterial
     """
     #  ImageMaterial::ImageMaterial()
-    self._noteCreation(ImageMaterial, lambda: Rituals.call(
-        'ritual_ZN13ImageMaterialC1Ev',
-    ))
+    self._noteCreation(ImageMaterial, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN13ImageMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

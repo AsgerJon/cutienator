@@ -123,10 +123,9 @@ class QTriggerBody(QAbstractPhysicsNode):
       The text Qt gave back.
     """
     #  QString QTriggerBody::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QTriggerBody2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN12QTriggerBody2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,9 +238,8 @@ class QTriggerBody(QAbstractPhysicsNode):
     Qt's own words: https://doc.qt.io/qt-6/qtriggerbody.html#QTriggerBody
     """
     #  QTriggerBody::QTriggerBody()
-    self._noteCreation(QTriggerBody, lambda: Rituals.call(
-        'ritual_ZN12QTriggerBodyC1Ev',
-    ))
+    self._noteCreation(QTriggerBody, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN12QTriggerBodyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

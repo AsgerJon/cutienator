@@ -154,9 +154,8 @@ class QAnyStringArg(QtPrivate.ArgBase):
     https://doc.qt.io/qt-6/qtprivate-qanystringarg.html#QAnyStringArg
     """
     #  QtPrivate::QAnyStringArg::QAnyStringArg()
-    self._noteCreation(QAnyStringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate13QAnyStringArgC1Ev',
-    ))
+    self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1Ev'))
 
   @overload(str)
   def __init__(self, v: str) -> None:
@@ -175,9 +174,9 @@ class QAnyStringArg(QtPrivate.ArgBase):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QtPrivate::QAnyStringArg::QAnyStringArg(QAnyStringView v)
-    self._noteCreation(QAnyStringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate13QAnyStringArgC1E14QAnyStringView', v,
-    ))
+    self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1E14QAnyStringView',
+        v))
 
   @overload(THIS)
   def __init__(self, other: QAnyStringArg) -> None:
@@ -198,9 +197,9 @@ class QAnyStringArg(QtPrivate.ArgBase):
     """
     #  QtPrivate::QAnyStringArg::QAnyStringArg(const QtPrivate::QAnyStringArg
     #      &other)
-    self._noteCreation(QAnyStringArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate13QAnyStringArgC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

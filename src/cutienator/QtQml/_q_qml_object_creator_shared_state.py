@@ -401,9 +401,9 @@ class QQmlObjectCreatorSharedState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlobjectcreatorsharedstate.html
     """
     #  QQmlObjectCreatorSharedState::QQmlObjectCreatorSharedState()
-    self._noteCreation(QQmlObjectCreatorSharedState, lambda: Rituals.call(
-        'ritual_ZN28QQmlObjectCreatorSharedStateC1Ev',
-    ))
+    self._noteCreation(
+        QQmlObjectCreatorSharedState, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN28QQmlObjectCreatorSharedStateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

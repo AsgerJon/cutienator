@@ -214,9 +214,8 @@ class QStyleHintReturn(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 61440.
     """
     #  QStyleHintReturn::QStyleHintReturn(int version, int type)
-    self._noteCreation(QStyleHintReturn, lambda: Rituals.call(
-        'ritual_ZN16QStyleHintReturnC1Eii', version, type,
-    ))
+    self._noteCreation(QStyleHintReturn, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QStyleHintReturnC1Eii', version, type))
 
   @overload(THIS)
   def __init__(self, other: QStyleHintReturn) -> None:
@@ -235,9 +234,9 @@ class QStyleHintReturn(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStyleHintReturn::QStyleHintReturn(const QStyleHintReturn &other)
-    self._noteCreation(QStyleHintReturn, lambda: Rituals.call(
-        'ritual_ZN16QStyleHintReturnC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleHintReturn, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QStyleHintReturnC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

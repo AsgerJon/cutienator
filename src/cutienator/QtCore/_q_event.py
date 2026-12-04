@@ -361,9 +361,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qevent-inputeventtag.html#InputEventTag
       """
       #  QEvent::InputEventTag::InputEventTag()
-      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent13InputEventTagC1Ev',
-      ))
+      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QEvent13InputEventTagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QEvent.InputEventTag) -> None:
@@ -384,9 +383,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       """
       #  QEvent::InputEventTag::InputEventTag(const QEvent::InputEventTag
       #      &other)
-      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent13InputEventTagC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QEvent13InputEventTagC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,9 +511,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qevent-pointereventtag.html#PointerEventTag
       """
       #  QEvent::PointerEventTag::PointerEventTag()
-      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent15PointerEventTagC1Ev',
-      ))
+      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QEvent15PointerEventTagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QEvent.PointerEventTag) -> None:
@@ -535,9 +533,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       """
       #  QEvent::PointerEventTag::PointerEventTag(const
       #      QEvent::PointerEventTag &other)
-      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent15PointerEventTagC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN6QEvent15PointerEventTagC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,9 +662,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qevent-singlepointeventtag.html
       """
       #  QEvent::SinglePointEventTag::SinglePointEventTag()
-      self._noteCreation(QEvent.SinglePointEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent19SinglePointEventTagC1Ev',
-      ))
+      self._noteCreation(
+          QEvent.SinglePointEventTag, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN6QEvent19SinglePointEventTagC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QEvent.SinglePointEventTag) -> None:
@@ -687,10 +685,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       """
       #  QEvent::SinglePointEventTag::SinglePointEventTag(const
       #      QEvent::SinglePointEventTag &other)
-      self._noteCreation(QEvent.SinglePointEventTag, lambda: Rituals.call(
-          'ritual_ZN6QEvent19SinglePointEventTagC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QEvent.SinglePointEventTag, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN6QEvent19SinglePointEventTagC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -732,7 +730,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  int QEvent::registerEventType(int hint)
-    return Rituals.call('ritual_ZN6QEvent17registerEventTypeEi', hint)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEvent17registerEventTypeEi', hint)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1118,9 +1117,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QEvent::QEvent(const QEvent &a0)
-    self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ERKS_', self._valueOf(type),
-    ))
+    self._noteCreation(QEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEventC1ERKS_', self._valueOf(type)))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -1137,9 +1135,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QEvent::QEvent(Type type)
-    self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ENS_4TypeE', type.value,
-    ))
+    self._noteCreation(QEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEventC1ENS_4TypeE', type.value))
 
   @overload(Type, InputEventTag)
   def __init__(self, type: Type, a1: InputEventTag) -> None:
@@ -1160,10 +1157,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QEvent::QEvent(Type type, InputEventTag a1)
-    self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ENS_4TypeENS_13InputEventTagE',
-        type.value, self._valueOf(a1),
-    ))
+    self._noteCreation(QEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_13InputEventTagE',
+        type.value, self._valueOf(a1)))
 
   @overload(Type, PointerEventTag)
   def __init__(self, type: Type, a1: PointerEventTag) -> None:
@@ -1184,10 +1180,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QEvent::QEvent(Type type, PointerEventTag a1)
-    self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ENS_4TypeENS_15PointerEventTagE',
-        type.value, self._valueOf(a1),
-    ))
+    self._noteCreation(QEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_15PointerEventTagE',
+        type.value, self._valueOf(a1)))
 
   @overload(Type, SinglePointEventTag)
   def __init__(self, type: Type, a1: SinglePointEventTag) -> None:
@@ -1208,10 +1203,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QEvent::QEvent(Type type, SinglePointEventTag a1)
-    self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ENS_4TypeENS_19SinglePointEventTagE',
-        type.value, self._valueOf(a1),
-    ))
+    self._noteCreation(QEvent, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_19SinglePointEventTagE',
+        type.value, self._valueOf(a1)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

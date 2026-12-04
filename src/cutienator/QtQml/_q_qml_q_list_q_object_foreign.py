@@ -132,9 +132,8 @@ class QQmlQListQObjectForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlqlistqobjectforeign.html
     """
     #  QQmlQListQObjectForeign::QQmlQListQObjectForeign()
-    self._noteCreation(QQmlQListQObjectForeign, lambda: Rituals.call(
-        'ritual_ZN23QQmlQListQObjectForeignC1Ev',
-    ))
+    self._noteCreation(QQmlQListQObjectForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlQListQObjectForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlQListQObjectForeign) -> None:
@@ -155,9 +154,9 @@ class QQmlQListQObjectForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQListQObjectForeign::QQmlQListQObjectForeign(const
     #      QQmlQListQObjectForeign &other)
-    self._noteCreation(QQmlQListQObjectForeign, lambda: Rituals.call(
-        'ritual_ZN23QQmlQListQObjectForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlQListQObjectForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlQListQObjectForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

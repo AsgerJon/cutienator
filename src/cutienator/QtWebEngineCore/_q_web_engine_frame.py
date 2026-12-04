@@ -283,10 +283,9 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QWebEngineFrame &lhs, const QWebEngineFrame
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK15QWebEngineFrameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZeqRK15QWebEngineFrameS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -314,10 +313,9 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QWebEngineFrame &lhs, const QWebEngineFrame
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK15QWebEngineFrameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZneRK15QWebEngineFrameS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -342,9 +340,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineframe.html#QWebEngineFrame
     """
     #  QWebEngineFrame::QWebEngineFrame()
-    self._noteCreation(QWebEngineFrame, lambda: Rituals.call(
-        'ritual_ZN15QWebEngineFrameC1Ev',
-    ))
+    self._noteCreation(QWebEngineFrame, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN15QWebEngineFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineFrame) -> None:
@@ -363,9 +360,9 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWebEngineFrame::QWebEngineFrame(const QWebEngineFrame &other)
-    self._noteCreation(QWebEngineFrame, lambda: Rituals.call(
-        'ritual_ZN15QWebEngineFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineFrame, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN15QWebEngineFrameC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

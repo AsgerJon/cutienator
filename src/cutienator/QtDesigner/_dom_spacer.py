@@ -305,9 +305,8 @@ class DomSpacer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domspacer.html#DomSpacer
     """
     #  DomSpacer::DomSpacer()
-    self._noteCreation(DomSpacer, lambda: Rituals.call(
-        'ritual_ZN9DomSpacerC1Ev',
-    ))
+    self._noteCreation(DomSpacer, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomSpacerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

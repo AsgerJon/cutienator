@@ -244,9 +244,8 @@ class QPlatformClipboard(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformclipboard.html#QPlatformClipboard
     """
     #  QPlatformClipboard::QPlatformClipboard()
-    self._noteCreation(QPlatformClipboard, lambda: Rituals.call(
-        'ritual_ZN18QPlatformClipboardC1Ev',
-    ))
+    self._noteCreation(QPlatformClipboard, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPlatformClipboardC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -328,9 +328,9 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
       """
       #  QToolBoxWidgetPropertySheet::PageData::PageData()
       self._noteCreation(
-          QToolBoxWidgetPropertySheet.PageData, lambda: Rituals.call(
-              'ritual_ZN27QToolBoxWidgetPropertySheet8PageDataC1Ev',
-          ))
+          QToolBoxWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
+              'QtDesigner',
+              'ritual_ZN27QToolBoxWidgetPropertySheet8PageDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QToolBoxWidgetPropertySheet.PageData) -> None:
@@ -353,10 +353,10 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
       #  QToolBoxWidgetPropertySheet::PageData::PageData(const
       #      QToolBoxWidgetPropertySheet::PageData &other)
       self._noteCreation(
-          QToolBoxWidgetPropertySheet.PageData, lambda: Rituals.call(
+          QToolBoxWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN27QToolBoxWidgetPropertySheet8PageDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,10 +400,10 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  bool QToolBoxWidgetPropertySheet::checkProperty(const QString
     #      &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QToolBoxWidgetPropertySheet13checkPropertyERK7QString',
-        propertyName,
-    )
+        propertyName)
 
   @staticmethod
   @overload(str)
@@ -433,11 +433,10 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
     #  ToolBoxProperty
     #      QToolBoxWidgetPropertySheet::toolBoxPropertyFromName(const QString
     #      &name)
-    return QToolBoxWidgetPropertySheet.ToolBoxProperty(Rituals.call(
+    return QToolBoxWidgetPropertySheet.ToolBoxProperty(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QToolBoxWidgetPropertySheet23toolBoxPropertyFromNameERK'
-        '7QString',
-        name,
-    ))
+        '7QString', name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,10 +622,10 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
     """
     #  QToolBoxWidgetPropertySheet::QToolBoxWidgetPropertySheet(QToolBox
     #      *object, QObject *parent)
-    self._noteCreation(QToolBoxWidgetPropertySheet, lambda: Rituals.call(
+    self._noteCreation(QToolBoxWidgetPropertySheet, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QToolBoxWidgetPropertySheetC1EP8QToolBoxP7QObject',
-        self._addressOf(object), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(object), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

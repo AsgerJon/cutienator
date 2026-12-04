@@ -129,10 +129,10 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  PassManagerPrivate *QQmlSA::PassManagerPrivate::get(PassManager
     #      *manager)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivate3getEPNS_11PassManagerE',
-        CuteMixin._addressOf(manager),
-    )
+        CuteMixin._addressOf(manager))
     return PassManagerPrivate._cuteAt(address)
 
   @staticmethod
@@ -173,11 +173,11 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     #  PassManager
     #      *QQmlSA::PassManagerPrivate::createPassManager(QQmlJSImportVisitor
     #      *visitor, QQmlJSTypeResolver *resolver)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivate17createPassManagerEP19QQmlJSI'
-        'mportVisitorP18QQmlJSTypeResolver',
-        CuteMixin._addressOf(visitor), CuteMixin._addressOf(resolver),
-    )
+        'mportVisitorP18QQmlJSTypeResolver', CuteMixin._addressOf(visitor),
+        CuteMixin._addressOf(resolver))
     return QQmlSA.PassManager._cuteAt(address)
 
   @staticmethod
@@ -199,11 +199,10 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQmlSA::PassManagerPrivate::deletePassManager(PassManager *q)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivate17deletePassManagerEPNS_11Pass'
-        'ManagerE',
-        CuteMixin._addressOf(q),
-    )
+        'ManagerE', CuteMixin._addressOf(q))
 
   @staticmethod
   @overload(WAIT['QQmlSA.PassManager'])
@@ -231,10 +230,10 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSImportVisitor *QQmlSA::PassManagerPrivate::visitor(const
     #      QQmlSA::PassManager &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivate7visitorERKNS_11PassManagerE',
-        CuteMixin._addressOf(manager),
-    )
+        CuteMixin._addressOf(manager))
     from . import QQmlJSImportVisitor
     return QQmlJSImportVisitor._cuteAt(address)
 
@@ -264,10 +263,10 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSTypeResolver *QQmlSA::PassManagerPrivate::resolver(const
     #      QQmlSA::PassManager &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivate8resolverERKNS_11PassManagerE',
-        CuteMixin._addressOf(manager),
-    )
+        CuteMixin._addressOf(manager))
     from . import QQmlJSTypeResolver
     return QQmlJSTypeResolver._cuteAt(address)
 
@@ -408,11 +407,11 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PassManagerPrivate::PassManagerPrivate(QQmlJSImportVisitor
     #      *visitor, QQmlJSTypeResolver *resolver)
-    self._noteCreation(PassManagerPrivate, lambda: Rituals.call(
+    self._noteCreation(PassManagerPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA18PassManagerPrivateC1EP19QQmlJSImportVisitorP18QQ'
-        'mlJSTypeResolver',
-        self._addressOf(visitor), self._addressOf(resolver),
-    ))
+        'mlJSTypeResolver', self._addressOf(visitor),
+        self._addressOf(resolver)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

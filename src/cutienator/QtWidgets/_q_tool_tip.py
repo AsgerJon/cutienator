@@ -128,11 +128,11 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     if rect is None:
       from ..QtCore import QRect
       rect = QRect()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN8QToolTip8showTextERK6QPointRK7QStringP7QWidgetRK5QRecti',
         CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w),
-        CuteMixin._valueOf(rect), msecShowTime,
-    )
+        CuteMixin._valueOf(rect), msecShowTime)
 
   @staticmethod
   def hideText() -> None:
@@ -142,7 +142,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtooltip.html#hideText
     """
     #  void QToolTip::hideText()
-    Rituals.call('ritual_ZN8QToolTip8hideTextEv')
+    Rituals.callFrom('QtWidgets', 'ritual_ZN8QToolTip8hideTextEv')
 
   @staticmethod
   def isVisible() -> bool:
@@ -152,7 +152,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtooltip.html#isVisible
     """
     #  bool QToolTip::isVisible()
-    return Rituals.call('ritual_ZN8QToolTip9isVisibleEv')
+    return Rituals.callFrom('QtWidgets', 'ritual_ZN8QToolTip9isVisibleEv')
 
   @staticmethod
   def text() -> str:
@@ -168,7 +168,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QToolTip::text()
-    return Rituals.call('ritual_ZN8QToolTip4textEv')
+    return Rituals.callFrom('QtWidgets', 'ritual_ZN8QToolTip4textEv')
 
   @staticmethod
   def palette() -> QPalette:
@@ -184,7 +184,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       A new cute QPalette around the copy Qt gave back. Python owns it.
     """
     #  QPalette QToolTip::palette()
-    address = Rituals.call('ritual_ZN8QToolTip7paletteEv')
+    address = Rituals.callFrom('QtWidgets', 'ritual_ZN8QToolTip7paletteEv')
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -204,10 +204,9 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QToolTip::setPalette(const QPalette &a0)
-    Rituals.call(
-        'ritual_ZN8QToolTip10setPaletteERK8QPalette',
-        CuteMixin._valueOf(palette),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolTip10setPaletteERK8QPalette',
+        CuteMixin._valueOf(palette))
 
   @staticmethod
   def font() -> QFont:
@@ -223,7 +222,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
     #  QFont QToolTip::font()
-    address = Rituals.call('ritual_ZN8QToolTip4fontEv')
+    address = Rituals.callFrom('QtWidgets', 'ritual_ZN8QToolTip4fontEv')
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -242,9 +241,9 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QToolTip::setFont(const QFont &a0)
-    Rituals.call(
-        'ritual_ZN8QToolTip7setFontERK5QFont', CuteMixin._valueOf(font),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolTip7setFontERK5QFont',
+        CuteMixin._valueOf(font))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,9 +312,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QToolTip::QToolTip(const QToolTip &other)
-    self._noteCreation(QToolTip, lambda: Rituals.call(
-        'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QToolTip, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

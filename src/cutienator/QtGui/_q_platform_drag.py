@@ -94,7 +94,8 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
     #  QPixmap QPlatformDrag::defaultPixmap()
-    address = Rituals.call('ritual_ZN13QPlatformDrag13defaultPixmapEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QPlatformDrag13defaultPixmapEv')
     from . import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -267,9 +268,8 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qplatformdrag.html#QPlatformDrag
     """
     #  QPlatformDrag::QPlatformDrag()
-    self._noteCreation(QPlatformDrag, lambda: Rituals.call(
-        'ritual_ZN13QPlatformDragC1Ev',
-    ))
+    self._noteCreation(QPlatformDrag, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QPlatformDragC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

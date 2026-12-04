@@ -118,10 +118,9 @@ class QAmbientTemperatureReading(QSensorReading):
     """
     #  QString QAmbientTemperatureReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QAmbientTemperatureReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN26QAmbientTemperatureReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,10 +239,9 @@ class QAmbientTemperatureReading(QSensorReading):
     """
     #  QAmbientTemperatureReading::QAmbientTemperatureReading(QObject
     #      *parent)
-    self._noteCreation(QAmbientTemperatureReading, lambda: Rituals.call(
-        'ritual_ZN26QAmbientTemperatureReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAmbientTemperatureReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN26QAmbientTemperatureReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -221,10 +221,9 @@ class QPathVertex(CuteMixin, metaclass=MetaCute):
     if p is None:
       from ..QtCore import QPointF
       p = QPointF()
-    self._noteCreation(QPathVertex, lambda: Rituals.call(
-        'ritual_ZN11QPathVertexC1ERK7QPointFi',
-        self._valueOf(p, 'QPointF'), e,
-    ))
+    self._noteCreation(QPathVertex, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPathVertexC1ERK7QPointFi',
+        self._valueOf(p, 'QPointF'), e))
 
   @overload(THIS)
   def __init__(self, other: QPathVertex) -> None:
@@ -242,9 +241,8 @@ class QPathVertex(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPathVertex::QPathVertex(const QPathVertex &other)
-    self._noteCreation(QPathVertex, lambda: Rituals.call(
-        'ritual_ZN11QPathVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPathVertex, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPathVertexC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

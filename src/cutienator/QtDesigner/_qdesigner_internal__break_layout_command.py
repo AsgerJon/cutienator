@@ -357,11 +357,10 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::BreakLayoutCommand::BreakLayoutCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(BreakLayoutCommand, lambda: Rituals.call(
+    self._noteCreation(BreakLayoutCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18BreakLayoutCommandC1EP28QDesignerFo'
-        'rmWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'rmWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

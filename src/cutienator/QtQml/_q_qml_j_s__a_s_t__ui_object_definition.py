@@ -278,12 +278,11 @@ class UiObjectDefinition(QQmlJS.AST.UiObjectMember):
     """
     #  QQmlJS::AST::UiObjectDefinition::UiObjectDefinition(UiQualifiedId
     #      *qualifiedTypeNameId, UiObjectInitializer *initializer)
-    self._noteCreation(UiObjectDefinition, lambda: Rituals.call(
+    self._noteCreation(UiObjectDefinition, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST18UiObjectDefinitionC1EPNS0_13UiQualifiedIdEPN'
-        'S0_19UiObjectInitializerE',
-        self._addressOf(pool), self._addressOf(qualifiedTypeNameId),
-        self._addressOf(initializer),
-    ))
+        'S0_19UiObjectInitializerE', self._addressOf(pool),
+        self._addressOf(qualifiedTypeNameId), self._addressOf(initializer)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

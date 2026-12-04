@@ -374,11 +374,10 @@ class QNetworkAccessCache(QObject):
       #  QNetworkAccessCache::CacheableObject::CacheableObject(Options
       #      options)
       self._noteCreation(
-          QNetworkAccessCache.CacheableObject, lambda: Rituals.call(
+          QNetworkAccessCache.CacheableObject, lambda: Rituals.callFrom(
+              'QtNetwork',
               'ritual_ZN19QNetworkAccessCache15CacheableObjectC1E6QFlagsINS'
-              '0_6OptionEE',
-              options.value,
-          ))
+              '0_6OptionEE', options.value))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,10 +137,10 @@ class CapabilitiesExecutorWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::CapabilitiesExecutorWrapperOffsetStruct::
     #      CapabilitiesExecutorWrapperOffsetStruct()
     self._noteCreation(
-        CapabilitiesExecutorWrapperOffsetStruct, lambda: Rituals.call(
+        CapabilitiesExecutorWrapperOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap39CapabilitiesExecutorWrapperOffsetStructC1E'
-            'v',
-        ))
+            'v'))
 
   @overload(THIS)
   def __init__(self, other: CapabilitiesExecutorWrapperOffsetStruct) -> None:
@@ -166,12 +166,11 @@ class CapabilitiesExecutorWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      CapabilitiesExecutorWrapperOffsetStruct(const
     #      QV4::Heap::CapabilitiesExecutorWrapperOffsetStruct &other)
     self._noteCreation(
-        CapabilitiesExecutorWrapperOffsetStruct, lambda: Rituals.call(
+        CapabilitiesExecutorWrapperOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap39CapabilitiesExecutorWrapperOffsetStructC1E'
             'RKS1_',
-            self._valueOf(other,
-            'QV4::Heap::CapabilitiesExecutorWrapperOffsetStruct'),
-        ))
+            self._valueOf(other, 'QV4::Heap::CapabilitiesExecutorWrapperOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

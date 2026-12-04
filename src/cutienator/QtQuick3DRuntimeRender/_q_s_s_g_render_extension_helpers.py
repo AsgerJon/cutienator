@@ -114,12 +114,12 @@ class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
     #  void QSSGRenderExtensionHelpers::registerRenderResult(const
     #      QSSGFrameData &frameData, QSSGExtensionId extension, QRhiTexture
     #      *texture)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderExtensionHelpers20registerRenderResultERK13QS'
         'SGFrameData15QSSGExtensionIdP11QRhiTexture',
         CuteMixin._valueOf(frameData), extension.value,
-        CuteMixin._addressOf(texture),
-    )
+        CuteMixin._addressOf(texture))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,9 +193,10 @@ class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderExtensionHelpers::QSSGRenderExtensionHelpers(const
     #      QSSGRenderExtensionHelpers &other)
-    self._noteCreation(QSSGRenderExtensionHelpers, lambda: Rituals.call(
-        'ritual_ZN26QSSGRenderExtensionHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderExtensionHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGRenderExtensionHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

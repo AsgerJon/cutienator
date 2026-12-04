@@ -142,10 +142,9 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
       The text Qt gave back.
     """
     #  QString QQmlTreeModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQmlTreeModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsQmlModels', 'ritual_ZN13QQmlTreeModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,10 +661,9 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlTreeModel::QQmlTreeModel(QObject *parent)
-    self._noteCreation(QQmlTreeModel, lambda: Rituals.call(
-        'ritual_ZN13QQmlTreeModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlTreeModel, lambda: Rituals.callFrom(
+        'QtLabsQmlModels', 'ritual_ZN13QQmlTreeModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

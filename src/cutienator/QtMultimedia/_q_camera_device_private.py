@@ -103,10 +103,10 @@ class QCameraDevicePrivate(QSharedData):
     """
     #  const QCameraDevicePrivate *QCameraDevicePrivate::handle(const
     #      QCameraDevice &device)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN20QCameraDevicePrivate6handleERK13QCameraDevice',
-        CuteMixin._valueOf(device),
-    )
+        CuteMixin._valueOf(device))
     return QCameraDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,9 +405,8 @@ class QCameraDevicePrivate(QSharedData):
     https://doc.qt.io/qt-6/qcameradeviceprivate.html#QCameraDevicePrivate
     """
     #  QCameraDevicePrivate::QCameraDevicePrivate()
-    self._noteCreation(QCameraDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN20QCameraDevicePrivateC1Ev',
-    ))
+    self._noteCreation(QCameraDevicePrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QCameraDevicePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraDevicePrivate) -> None:
@@ -428,9 +427,9 @@ class QCameraDevicePrivate(QSharedData):
     """
     #  QCameraDevicePrivate::QCameraDevicePrivate(const QCameraDevicePrivate
     #      &other)
-    self._noteCreation(QCameraDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN20QCameraDevicePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCameraDevicePrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QCameraDevicePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

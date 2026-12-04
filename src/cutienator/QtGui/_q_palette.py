@@ -1413,10 +1413,9 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &s, const QPalette &p)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK8QPalette',
-        CuteMixin._addressOf(s), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK8QPalette',
+        CuteMixin._addressOf(s), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1442,9 +1441,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
     """
     #  QPalette::QPalette()
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1Ev',
-    ))
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1Ev'))
 
   @overload(QColor)
   def __init__(self, button: QColor) -> None:
@@ -1462,9 +1460,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPalette::QPalette(const QColor &button)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1ERK6QColor', self._valueOf(button),
-    ))
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1ERK6QColor', self._valueOf(button)))
 
   @overload(Qt.GlobalColor)
   def __init__(self, button: Qt.GlobalColor) -> None:
@@ -1481,9 +1478,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QPalette::QPalette(Qt::GlobalColor button)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1EN2Qt11GlobalColorE', button.value,
-    ))
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1EN2Qt11GlobalColorE', button.value))
 
   @overload(QColor, QColor)
   def __init__(self, button: QColor, window: QColor) -> None:
@@ -1505,10 +1501,9 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPalette::QPalette(const QColor &button, const QColor &window)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1ERK6QColorS2_',
-        self._valueOf(button), self._valueOf(window),
-    ))
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1ERK6QColorS2_', self._valueOf(button),
+        self._valueOf(window)))
 
   @overload(
       QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
@@ -1577,13 +1572,12 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     #      const QBrush &light, const QBrush &dark, const QBrush &mid, const
     #      QBrush &text, const QBrush &bright_text, const QBrush &base, const
     #      QBrush &window)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1ERK6QBrushS2_S2_S2_S2_S2_S2_S2_S2_',
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1ERK6QBrushS2_S2_S2_S2_S2_S2_S2_S2_',
         self._valueOf(windowText), self._valueOf(button),
         self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
         self._valueOf(text), self._valueOf(bright_text), self._valueOf(base),
-        self._valueOf(window),
-    ))
+        self._valueOf(window)))
 
   @overload(QColor, QColor, QColor, QColor, QColor, QColor, QColor)
   def __init__(
@@ -1638,12 +1632,11 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     #  QPalette::QPalette(const QColor &windowText, const QColor &window,
     #      const QColor &light, const QColor &dark, const QColor &mid, const
     #      QColor &text, const QColor &base)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1ERK6QColorS2_S2_S2_S2_S2_S2_',
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1ERK6QColorS2_S2_S2_S2_S2_S2_',
         self._valueOf(windowText), self._valueOf(window),
         self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
-        self._valueOf(text), self._valueOf(base),
-    ))
+        self._valueOf(text), self._valueOf(base)))
 
   @overload(THIS)
   def __init__(self, palette: QPalette) -> None:
@@ -1661,9 +1654,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPalette::QPalette(const QPalette &palette)
-    self._noteCreation(QPalette, lambda: Rituals.call(
-        'ritual_ZN8QPaletteC1ERKS_', self._valueOf(palette),
-    ))
+    self._noteCreation(QPalette, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPaletteC1ERKS_', self._valueOf(palette)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

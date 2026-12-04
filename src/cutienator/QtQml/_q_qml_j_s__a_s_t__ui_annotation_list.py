@@ -255,10 +255,10 @@ class UiAnnotationList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiAnnotationList::UiAnnotationList(UiAnnotation
     #      *annotation)
-    self._noteCreation(UiAnnotationList, lambda: Rituals.call(
+    self._noteCreation(UiAnnotationList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiAnnotationListC1EPNS0_12UiAnnotationE',
-        self._addressOf(pool), self._addressOf(annotation),
-    ))
+        self._addressOf(pool), self._addressOf(annotation)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.UiAnnotation'])
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType)
@@ -301,11 +301,11 @@ class UiAnnotationList(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::UiAnnotationList::UiAnnotationList(UiAnnotationList
     #      *previous, UiAnnotation *annotation)
-    self._noteCreation(UiAnnotationList, lambda: Rituals.call(
+    self._noteCreation(UiAnnotationList, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16UiAnnotationListC1EPS1_PNS0_12UiAnnotationE',
         self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(annotation),
-    ))
+        self._addressOf(annotation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

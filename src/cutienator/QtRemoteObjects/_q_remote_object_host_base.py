@@ -153,10 +153,9 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
       The text Qt gave back.
     """
     #  QString QRemoteObjectHostBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QRemoteObjectHostBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN21QRemoteObjectHostBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,11 +347,10 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     """
     #  QRemoteObjectHostBase::QRemoteObjectHostBase(
     #      QRemoteObjectHostBasePrivate &a0, QObject *a1)
-    self._noteCreation(QRemoteObjectHostBase, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectHostBase, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivate'
-        'P7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        'P7QObject', self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

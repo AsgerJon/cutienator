@@ -131,10 +131,10 @@ class QDesignerWidgetDataBaseInterface(QObject):
     """
     #  QString QDesignerWidgetDataBaseInterface::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN32QDesignerWidgetDataBaseInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,10 +584,10 @@ class QDesignerWidgetDataBaseInterface(QObject):
     #  QDesignerWidgetDataBaseInterface::
     #      QDesignerWidgetDataBaseInterface(QObject *parent)
     self._noteCreation(
-        QDesignerWidgetDataBaseInterface, lambda: Rituals.call(
+        QDesignerWidgetDataBaseInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN32QDesignerWidgetDataBaseInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

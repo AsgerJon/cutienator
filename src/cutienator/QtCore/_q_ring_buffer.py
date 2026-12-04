@@ -408,9 +408,8 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 4096.
     """
     #  QRingBuffer::QRingBuffer(int growth)
-    self._noteCreation(QRingBuffer, lambda: Rituals.call(
-        'ritual_ZN11QRingBufferC1Ei', growth,
-    ))
+    self._noteCreation(QRingBuffer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QRingBufferC1Ei', growth))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

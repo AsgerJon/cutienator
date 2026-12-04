@@ -97,9 +97,9 @@ class EnvironmentLightManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-environmentlightmanager.html
     """
     #  Qt3DRender::Render::EnvironmentLightManager::EnvironmentLightManager()
-    self._noteCreation(EnvironmentLightManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render23EnvironmentLightManagerC1Ev',
-    ))
+    self._noteCreation(EnvironmentLightManager, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render23EnvironmentLightManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

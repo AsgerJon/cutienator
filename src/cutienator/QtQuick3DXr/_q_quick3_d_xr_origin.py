@@ -133,10 +133,9 @@ class QQuick3DXrOrigin(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DXrOrigin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuick3DXrOrigin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN16QQuick3DXrOrigin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,10 +319,9 @@ class QQuick3DXrOrigin(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DXrOrigin::QQuick3DXrOrigin(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DXrOrigin, lambda: Rituals.call(
-        'ritual_ZN16QQuick3DXrOriginC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DXrOrigin, lambda: Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN16QQuick3DXrOriginC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -96,11 +96,10 @@ class ForInIteratorPrototype(QV4.Object):
     """
     #  QV4::Object *QV4::ForInIteratorPrototype::defaultPrototype(QV4::
     #      ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422ForInIteratorPrototype16defaultPrototypeEPNS_15Exec'
-        'utionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'utionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -147,12 +146,11 @@ class ForInIteratorPrototype(QV4.Object):
     #  ReturnedValue QV4::ForInIteratorPrototype::method_next(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV422ForInIteratorPrototype11method_nextEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

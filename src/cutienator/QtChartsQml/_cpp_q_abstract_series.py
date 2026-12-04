@@ -146,9 +146,8 @@ class CppQAbstractSeries(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqabstractseries.html#CppQAbstractSeries
     """
     #  CppQAbstractSeries::CppQAbstractSeries()
-    self._noteCreation(CppQAbstractSeries, lambda: Rituals.call(
-        'ritual_ZN18CppQAbstractSeriesC1Ev',
-    ))
+    self._noteCreation(CppQAbstractSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQAbstractSeriesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQAbstractSeries) -> None:
@@ -169,9 +168,9 @@ class CppQAbstractSeries(CuteMixin, metaclass=MetaCute):
     """
     #  CppQAbstractSeries::CppQAbstractSeries(const CppQAbstractSeries
     #      &other)
-    self._noteCreation(CppQAbstractSeries, lambda: Rituals.call(
-        'ritual_ZN18CppQAbstractSeriesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQAbstractSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQAbstractSeriesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

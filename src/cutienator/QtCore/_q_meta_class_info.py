@@ -207,9 +207,8 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetaclassinfo-data.html#Data
       """
       #  QMetaClassInfo::Data::Data()
-      self._noteCreation(QMetaClassInfo.Data, lambda: Rituals.call(
-          'ritual_ZN14QMetaClassInfo4DataC1Ev',
-      ))
+      self._noteCreation(QMetaClassInfo.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QMetaClassInfo4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaClassInfo.Data) -> None:
@@ -227,9 +226,9 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QMetaClassInfo::Data::Data(const QMetaClassInfo::Data &other)
-      self._noteCreation(QMetaClassInfo.Data, lambda: Rituals.call(
-          'ritual_ZN14QMetaClassInfo4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaClassInfo.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QMetaClassInfo4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,9 +427,8 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetaclassinfo.html#QMetaClassInfo
     """
     #  QMetaClassInfo::QMetaClassInfo()
-    self._noteCreation(QMetaClassInfo, lambda: Rituals.call(
-        'ritual_ZN14QMetaClassInfoC1Ev',
-    ))
+    self._noteCreation(QMetaClassInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMetaClassInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaClassInfo) -> None:
@@ -448,9 +446,8 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMetaClassInfo::QMetaClassInfo(const QMetaClassInfo &other)
-    self._noteCreation(QMetaClassInfo, lambda: Rituals.call(
-        'ritual_ZN14QMetaClassInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaClassInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QMetaClassInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

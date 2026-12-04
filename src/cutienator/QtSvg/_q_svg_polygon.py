@@ -443,10 +443,9 @@ class QSvgPolygon(QSvgNode):
       own.
     """
     #  QSvgPolygon::QSvgPolygon(QSvgNode *parent, const QPolygonF &poly)
-    self._noteCreation(QSvgPolygon, lambda: Rituals.call(
-        'ritual_ZN11QSvgPolygonC1EP8QSvgNodeRK9QPolygonF',
-        self._addressOf(parent), self._valueOf(poly),
-    ))
+    self._noteCreation(QSvgPolygon, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN11QSvgPolygonC1EP8QSvgNodeRK9QPolygonF',
+        self._addressOf(parent), self._valueOf(poly)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

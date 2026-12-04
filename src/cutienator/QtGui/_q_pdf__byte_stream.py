@@ -94,7 +94,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#maxMemorySize
     """
     #  int QPdf::ByteStream::maxMemorySize()
-    return Rituals.call('ritual_ZN4QPdf10ByteStream13maxMemorySizeEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPdf10ByteStream13maxMemorySizeEv')
 
   @staticmethod
   def chunkSize() -> int:
@@ -104,7 +105,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#chunkSize
     """
     #  int QPdf::ByteStream::chunkSize()
-    return Rituals.call('ritual_ZN4QPdf10ByteStream9chunkSizeEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPdf10ByteStream9chunkSizeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,9 +497,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QPdf::ByteStream::ByteStream(bool fileBacking)
-    self._noteCreation(ByteStream, lambda: Rituals.call(
-        'ritual_ZN4QPdf10ByteStreamC1Eb', fileBacking,
-    ))
+    self._noteCreation(ByteStream, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1Eb', fileBacking))
 
   @overload(QByteArray)
   @overload(NoneType)
@@ -525,10 +526,9 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QPdf::ByteStream::ByteStream(QByteArray *ba, bool fileBacking)
-    self._noteCreation(ByteStream, lambda: Rituals.call(
-        'ritual_ZN4QPdf10ByteStreamC1EP10QByteArrayb',
-        self._addressOf(ba), fileBacking,
-    ))
+    self._noteCreation(ByteStream, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1EP10QByteArrayb',
+        self._addressOf(ba), fileBacking))
 
   @overload(THIS)
   def __init__(self, other: ByteStream) -> None:
@@ -546,9 +546,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPdf::ByteStream::ByteStream(const QPdf::ByteStream &other)
-    self._noteCreation(ByteStream, lambda: Rituals.call(
-        'ritual_ZN4QPdf10ByteStreamC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ByteStream, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

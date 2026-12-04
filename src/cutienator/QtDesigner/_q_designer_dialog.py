@@ -128,10 +128,9 @@ class QDesignerDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QDesignerDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QDesignerDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15QDesignerDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,11 +275,10 @@ class QDesignerDialog(QDialog):
     """
     #  QDesignerDialog::QDesignerDialog(QDesignerFormWindowInterface *fw,
     #      QWidget *parent)
-    self._noteCreation(QDesignerDialog, lambda: Rituals.call(
+    self._noteCreation(QDesignerDialog, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN15QDesignerDialogC1EP28QDesignerFormWindowInterfaceP7QWid'
-        'get',
-        self._addressOf(fw), self._addressOf(parent),
-    ))
+        'get', self._addressOf(fw), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -854,12 +854,11 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
     #      &remoteAddress, quint16 remotePort, const QHostAddress
     #      &localAddress, quint16 localPort, QHttpServerRequestFilter
     #      *filter)
-    self._noteCreation(QHttpServerParser, lambda: Rituals.call(
+    self._noteCreation(QHttpServerParser, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN17QHttpServerParserC1ERK12QHostAddresstS2_tP24QHttpServer'
-        'RequestFilter',
-        self._valueOf(remoteAddress), remotePort,
-        self._valueOf(localAddress), localPort, self._addressOf(filter),
-    ))
+        'RequestFilter', self._valueOf(remoteAddress), remotePort,
+        self._valueOf(localAddress), localPort, self._addressOf(filter)))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerParser) -> None:
@@ -879,9 +878,9 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHttpServerParser::QHttpServerParser(const QHttpServerParser &other)
-    self._noteCreation(QHttpServerParser, lambda: Rituals.call(
-        'ritual_ZN17QHttpServerParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerParser, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN17QHttpServerParserC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

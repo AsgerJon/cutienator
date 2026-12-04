@@ -131,9 +131,8 @@ class QSpriteGridForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qspritegridforeign.html#QSpriteGridForeign
     """
     #  QSpriteGridForeign::QSpriteGridForeign()
-    self._noteCreation(QSpriteGridForeign, lambda: Rituals.call(
-        'ritual_ZN18QSpriteGridForeignC1Ev',
-    ))
+    self._noteCreation(QSpriteGridForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN18QSpriteGridForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSpriteGridForeign) -> None:
@@ -154,9 +153,9 @@ class QSpriteGridForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSpriteGridForeign::QSpriteGridForeign(const QSpriteGridForeign
     #      &other)
-    self._noteCreation(QSpriteGridForeign, lambda: Rituals.call(
-        'ritual_ZN18QSpriteGridForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpriteGridForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN18QSpriteGridForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

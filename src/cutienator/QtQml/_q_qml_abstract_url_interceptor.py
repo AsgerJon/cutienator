@@ -142,9 +142,8 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlabstracturlinterceptor.html
     """
     #  QQmlAbstractUrlInterceptor::QQmlAbstractUrlInterceptor()
-    self._noteCreation(QQmlAbstractUrlInterceptor, lambda: Rituals.call(
-        'ritual_ZN26QQmlAbstractUrlInterceptorC1Ev',
-    ))
+    self._noteCreation(QQmlAbstractUrlInterceptor, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN26QQmlAbstractUrlInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

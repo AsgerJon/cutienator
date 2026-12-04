@@ -344,9 +344,9 @@ class PromotionModel(QStandardItemModel):
       https://doc.qt.io/qt-6/qdesigner_internal-promotionmodel-modeldata.html
       """
       #  qdesigner_internal::PromotionModel::ModelData::ModelData()
-      self._noteCreation(PromotionModel.ModelData, lambda: Rituals.call(
-          'ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1Ev',
-      ))
+      self._noteCreation(PromotionModel.ModelData, lambda: Rituals.callFrom(
+          'QtDesigner',
+          'ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: PromotionModel.ModelData) -> None:
@@ -369,10 +369,10 @@ class PromotionModel(QStandardItemModel):
       """
       #  qdesigner_internal::PromotionModel::ModelData::ModelData(const
       #      qdesigner_internal::PromotionModel::ModelData &other)
-      self._noteCreation(PromotionModel.ModelData, lambda: Rituals.call(
+      self._noteCreation(PromotionModel.ModelData, lambda: Rituals.callFrom(
+          'QtDesigner',
           'ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

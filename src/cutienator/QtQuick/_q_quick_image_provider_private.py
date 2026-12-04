@@ -210,9 +210,8 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickimageproviderprivate.html
     """
     #  QQuickImageProviderPrivate::QQuickImageProviderPrivate()
-    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.call(
-        'ritual_ZN26QQuickImageProviderPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickImageProviderPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickImageProviderPrivate) -> None:
@@ -233,9 +232,9 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickImageProviderPrivate::QQuickImageProviderPrivate(const
     #      QQuickImageProviderPrivate &other)
-    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.call(
-        'ritual_ZN26QQuickImageProviderPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickImageProviderPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

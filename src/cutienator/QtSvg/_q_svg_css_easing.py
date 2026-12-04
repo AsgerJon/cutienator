@@ -177,10 +177,10 @@ class QSvgCssEasing(QSvgEasingInterface):
     """
     #  QSvgCssEasing::QSvgCssEasing(QSvgCssValues::EasingFunction
     #      easingFunction)
-    self._noteCreation(QSvgCssEasing, lambda: Rituals.call(
+    self._noteCreation(QSvgCssEasing, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN13QSvgCssEasingC1EN13QSvgCssValues14EasingFunctionE',
-        easingFunction.value,
-    ))
+        easingFunction.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

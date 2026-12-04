@@ -367,9 +367,8 @@ class QQuickWindow(QWindow):
       """
       #  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo()
       self._noteCreation(
-          QQuickWindow.GraphicsStateInfo, lambda: Rituals.call(
-              'ritual_ZN12QQuickWindow17GraphicsStateInfoC1Ev',
-          ))
+          QQuickWindow.GraphicsStateInfo, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN12QQuickWindow17GraphicsStateInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickWindow.GraphicsStateInfo) -> None:
@@ -392,10 +391,10 @@ class QQuickWindow(QWindow):
       #  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
       #      QQuickWindow::GraphicsStateInfo &other)
       self._noteCreation(
-          QQuickWindow.GraphicsStateInfo, lambda: Rituals.call(
+          QQuickWindow.GraphicsStateInfo, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN12QQuickWindow17GraphicsStateInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,10 +458,9 @@ class QQuickWindow(QWindow):
       The text Qt gave back.
     """
     #  QString QQuickWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def hasDefaultAlphaBuffer() -> bool:
@@ -473,7 +471,8 @@ class QQuickWindow(QWindow):
     https://doc.qt.io/qt-6/qquickwindow.html#hasDefaultAlphaBuffer
     """
     #  bool QQuickWindow::hasDefaultAlphaBuffer()
-    return Rituals.call('ritual_ZN12QQuickWindow21hasDefaultAlphaBufferEv')
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow21hasDefaultAlphaBufferEv')
 
   @staticmethod
   @overload(bool)
@@ -491,9 +490,9 @@ class QQuickWindow(QWindow):
       Passed on as it is.
     """
     #  void QQuickWindow::setDefaultAlphaBuffer(bool useAlpha)
-    Rituals.call(
-        'ritual_ZN12QQuickWindow21setDefaultAlphaBufferEb', useAlpha,
-    )
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow21setDefaultAlphaBufferEb',
+        useAlpha)
 
   @staticmethod
   @overload(QSGRendererInterface.GraphicsApi)
@@ -512,11 +511,10 @@ class QQuickWindow(QWindow):
     """
     #  void QQuickWindow::setGraphicsApi(QSGRendererInterface::GraphicsApi
     #      api)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickWindow14setGraphicsApiEN20QSGRendererInterface11G'
-        'raphicsApiE',
-        api.value,
-    )
+        'raphicsApiE', api.value)
 
   @staticmethod
   def graphicsApi() -> QSGRendererInterface.GraphicsApi:
@@ -535,9 +533,8 @@ class QQuickWindow(QWindow):
       'QSGRendererInterface.GraphicsApi(number)' gives.
     """
     #  QSGRendererInterface::GraphicsApi QQuickWindow::graphicsApi()
-    return QSGRendererInterface.GraphicsApi(Rituals.call(
-        'ritual_ZN12QQuickWindow11graphicsApiEv',
-    ))
+    return QSGRendererInterface.GraphicsApi(Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow11graphicsApiEv'))
 
   @staticmethod
   @overload(str)
@@ -556,9 +553,9 @@ class QQuickWindow(QWindow):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickWindow::setSceneGraphBackend(const QString &backend)
-    Rituals.call(
-        'ritual_ZN12QQuickWindow20setSceneGraphBackendERK7QString', backend,
-    )
+    Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN12QQuickWindow20setSceneGraphBackendERK7QString', backend)
 
   @staticmethod
   def sceneGraphBackend() -> str:
@@ -575,7 +572,8 @@ class QQuickWindow(QWindow):
       The text Qt gave back.
     """
     #  QString QQuickWindow::sceneGraphBackend()
-    return Rituals.call('ritual_ZN12QQuickWindow17sceneGraphBackendEv')
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow17sceneGraphBackendEv')
 
   @staticmethod
   def textRenderType() -> TextRenderType:
@@ -593,9 +591,8 @@ class QQuickWindow(QWindow):
       gives.
     """
     #  TextRenderType QQuickWindow::textRenderType()
-    return QQuickWindow.TextRenderType(Rituals.call(
-        'ritual_ZN12QQuickWindow14textRenderTypeEv',
-    ))
+    return QQuickWindow.TextRenderType(Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindow14textRenderTypeEv'))
 
   @staticmethod
   @overload(TextRenderType)
@@ -614,10 +611,10 @@ class QQuickWindow(QWindow):
       Passed on as its number.
     """
     #  void QQuickWindow::setTextRenderType(TextRenderType renderType)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickWindow17setTextRenderTypeENS_14TextRenderTypeE',
-        renderType.value,
-    )
+        renderType.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1345,9 +1342,9 @@ class QQuickWindow(QWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWindow::QQuickWindow(QWindow *parent)
-    self._noteCreation(QQuickWindow, lambda: Rituals.call(
-        'ritual_ZN12QQuickWindowC1EP7QWindow', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindowC1EP7QWindow',
+        self._addressOf(parent)))
 
   @overload(QQuickRenderControl)
   def __init__(self, renderControl: Optional[QQuickRenderControl]) -> None:
@@ -1366,10 +1363,9 @@ class QQuickWindow(QWindow):
       object.
     """
     #  QQuickWindow::QQuickWindow(QQuickRenderControl *renderControl)
-    self._noteCreation(QQuickWindow, lambda: Rituals.call(
-        'ritual_ZN12QQuickWindowC1EP19QQuickRenderControl',
-        self._addressOf(renderControl),
-    ))
+    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QQuickWindowC1EP19QQuickRenderControl',
+        self._addressOf(renderControl)))
 
   @overload(QQuickWindowPrivate)
   @overload(QQuickWindowPrivate, QWindow)
@@ -1398,10 +1394,10 @@ class QQuickWindow(QWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)
-    self._noteCreation(QQuickWindow, lambda: Rituals.call(
+    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP7QWindow',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   @overload(QQuickWindowPrivate, QQuickRenderControl)
   def __init__(
@@ -1429,11 +1425,10 @@ class QQuickWindow(QWindow):
     """
     #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd,
     #      QQuickRenderControl *control)
-    self._noteCreation(QQuickWindow, lambda: Rituals.call(
+    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP19QQuickRenderCon'
-        'trol',
-        self._addressOf(dd), self._addressOf(control),
-    ))
+        'trol', self._addressOf(dd), self._addressOf(control)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

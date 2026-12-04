@@ -130,9 +130,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerWebSocketUpgradeResponse
     #      QHttpServerWebSocketUpgradeResponse::accept()
-    address = Rituals.call(
-        'ritual_ZN35QHttpServerWebSocketUpgradeResponse6acceptEv',
-    )
+    address = Rituals.callFrom(
+        'QtHttpServer',
+        'ritual_ZN35QHttpServerWebSocketUpgradeResponse6acceptEv')
     return QHttpServerWebSocketUpgradeResponse._cuteOwning(address)
 
   @staticmethod
@@ -154,9 +154,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerWebSocketUpgradeResponse
     #      QHttpServerWebSocketUpgradeResponse::deny()
-    address = Rituals.call(
-        'ritual_ZN35QHttpServerWebSocketUpgradeResponse4denyEv',
-    )
+    address = Rituals.callFrom(
+        'QtHttpServer',
+        'ritual_ZN35QHttpServerWebSocketUpgradeResponse4denyEv')
     return QHttpServerWebSocketUpgradeResponse._cuteOwning(address)
 
   @staticmethod
@@ -193,10 +193,10 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     #  QHttpServerWebSocketUpgradeResponse
     #      QHttpServerWebSocketUpgradeResponse::deny(int status, QByteArray
     #      message)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN35QHttpServerWebSocketUpgradeResponse4denyEi10QByteArray',
-        status, CuteMixin._valueOf(message),
-    )
+        status, CuteMixin._valueOf(message))
     return QHttpServerWebSocketUpgradeResponse._cuteOwning(address)
 
   @staticmethod
@@ -217,9 +217,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerWebSocketUpgradeResponse
     #      QHttpServerWebSocketUpgradeResponse::passToNext()
-    address = Rituals.call(
-        'ritual_ZN35QHttpServerWebSocketUpgradeResponse10passToNextEv',
-    )
+    address = Rituals.callFrom(
+        'QtHttpServer',
+        'ritual_ZN35QHttpServerWebSocketUpgradeResponse10passToNextEv')
     return QHttpServerWebSocketUpgradeResponse._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,10 +474,10 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     #      QHttpServerWebSocketUpgradeResponse(const
     #      QHttpServerWebSocketUpgradeResponse &other)
     self._noteCreation(
-        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.call(
+        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.callFrom(
+            'QtHttpServer',
             'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   @overload(ResponseType)
   def __init__(self, type: ResponseType) -> None:
@@ -498,11 +498,10 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     #  QHttpServerWebSocketUpgradeResponse::
     #      QHttpServerWebSocketUpgradeResponse(ResponseType type)
     self._noteCreation(
-        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.call(
+        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.callFrom(
+            'QtHttpServer',
             'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ENS_12Response'
-            'TypeE',
-            type.value,
-        ))
+            'TypeE', type.value))
 
   @overload(ResponseType, int, QByteArray)
   def __init__(
@@ -536,11 +535,11 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     #      QHttpServerWebSocketUpgradeResponse(ResponseType type, int status,
     #      QByteArray message)
     self._noteCreation(
-        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.call(
+        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.callFrom(
+            'QtHttpServer',
             'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ENS_12Response'
-            'TypeEi10QByteArray',
-            type.value, status, self._valueOf(message),
-        ))
+            'TypeEi10QByteArray', type.value, status,
+            self._valueOf(message)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

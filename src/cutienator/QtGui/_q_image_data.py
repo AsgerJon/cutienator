@@ -277,9 +277,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       """
       #  QImageData::ImageSizeParameters::ImageSizeParameters()
       self._noteCreation(
-          QImageData.ImageSizeParameters, lambda: Rituals.call(
-              'ritual_ZN10QImageData19ImageSizeParametersC1Ev',
-          ))
+          QImageData.ImageSizeParameters, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QImageData19ImageSizeParametersC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QImageData.ImageSizeParameters) -> None:
@@ -302,10 +301,9 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       #  QImageData::ImageSizeParameters::ImageSizeParameters(const
       #      QImageData::ImageSizeParameters &other)
       self._noteCreation(
-          QImageData.ImageSizeParameters, lambda: Rituals.call(
-              'ritual_ZN10QImageData19ImageSizeParametersC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QImageData.ImageSizeParameters, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN10QImageData19ImageSizeParametersC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +356,9 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  QImageData *QImageData::create(const QSize &size, QImage::Format
     #      format)
-    address = Rituals.call(
-        'ritual_ZN10QImageData6createERK5QSizeN6QImage6FormatE',
-        CuteMixin._valueOf(size), format.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QImageData6createERK5QSizeN6QImage6FormatE',
+        CuteMixin._valueOf(size), format.value)
     return QImageData._cuteAt(address)
 
   @staticmethod
@@ -428,11 +425,11 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     #      cleanupFunction, void *cleanupInfo)
     cleanupInfo = CuteMixin._memoryOf(cleanupInfo, None, True)
     data = ctypes.c_ubyte()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QImageData6createEPhiixN6QImage6FormatEbPFvPvES3_',
         ctypes.addressof(data), w, h, bpl, format.value, readOnly,
-        cleanupFunction, cleanupInfo[0],
-    )
+        cleanupFunction, cleanupInfo[0])
     given = QImageData._cuteAt(address)
     return given, data.value
 
@@ -459,9 +456,9 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QImageData *QImageData::get(QImage &img)
-    address = Rituals.call(
-        'ritual_ZN10QImageData3getER6QImage', CuteMixin._addressOf(img),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QImageData3getER6QImage',
+        CuteMixin._addressOf(img))
     return QImageData._cuteAt(address)
 
   @staticmethod
@@ -500,10 +497,9 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  ImageSizeParameters QImageData::calculateImageParameters(qsizetype
     #      width, qsizetype height, qsizetype depth)
-    address = Rituals.call(
-        'ritual_ZN10QImageData24calculateImageParametersExxx',
-        width, height, depth,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QImageData24calculateImageParametersExxx',
+        width, height, depth)
     return QImageData.ImageSizeParameters._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1073,9 +1069,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qimagedata.html#QImageData
     """
     #  QImageData::QImageData()
-    self._noteCreation(QImageData, lambda: Rituals.call(
-        'ritual_ZN10QImageDataC1Ev',
-    ))
+    self._noteCreation(QImageData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QImageDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QImageData) -> None:
@@ -1093,9 +1088,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QImageData::QImageData(const QImageData &other)
-    self._noteCreation(QImageData, lambda: Rituals.call(
-        'ritual_ZN10QImageDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QImageData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QImageDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

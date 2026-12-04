@@ -226,9 +226,8 @@ class FunctionCallProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-profiling-functioncallproperties.html
     """
     #  QV4::Profiling::FunctionCallProperties::FunctionCallProperties()
-    self._noteCreation(FunctionCallProperties, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1Ev',
-    ))
+    self._noteCreation(FunctionCallProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FunctionCallProperties) -> None:
@@ -250,10 +249,9 @@ class FunctionCallProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::FunctionCallProperties::FunctionCallProperties(const
     #      QV4::Profiling::FunctionCallProperties &other)
-    self._noteCreation(FunctionCallProperties, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(FunctionCallProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

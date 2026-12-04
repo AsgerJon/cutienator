@@ -211,9 +211,8 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-stylerule.html#StyleRule
     """
     #  QCss::StyleRule::StyleRule()
-    self._noteCreation(StyleRule, lambda: Rituals.call(
-        'ritual_ZN4QCss9StyleRuleC1Ev',
-    ))
+    self._noteCreation(StyleRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9StyleRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StyleRule) -> None:
@@ -231,9 +230,8 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::StyleRule::StyleRule(const QCss::StyleRule &other)
-    self._noteCreation(StyleRule, lambda: Rituals.call(
-        'ritual_ZN4QCss9StyleRuleC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StyleRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9StyleRuleC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

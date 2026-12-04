@@ -213,9 +213,8 @@ class ESTable(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-estable-shiftobserver.html#ShiftObserver
       """
       #  QV4::ESTable::ShiftObserver::ShiftObserver()
-      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.call(
-          'ritual_ZN3QV47ESTable13ShiftObserverC1Ev',
-      ))
+      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47ESTable13ShiftObserverC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ESTable.ShiftObserver) -> None:
@@ -236,10 +235,9 @@ class ESTable(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::ESTable::ShiftObserver::ShiftObserver(const
       #      QV4::ESTable::ShiftObserver &other)
-      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.call(
-          'ritual_ZN3QV47ESTable13ShiftObserverC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV47ESTable13ShiftObserverC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,9 +481,8 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-estable.html#ESTable
     """
     #  QV4::ESTable::ESTable()
-    self._noteCreation(ESTable, lambda: Rituals.call(
-        'ritual_ZN3QV47ESTableC1Ev',
-    ))
+    self._noteCreation(ESTable, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47ESTableC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ESTable) -> None:
@@ -503,9 +500,8 @@ class ESTable(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::ESTable::ESTable(const QV4::ESTable &other)
-    self._noteCreation(ESTable, lambda: Rituals.call(
-        'ritual_ZN3QV47ESTableC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ESTable, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV47ESTableC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

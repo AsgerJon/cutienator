@@ -280,10 +280,9 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
       QtTemporalPattern::TemporalField, which stays Python's own.
     """
     #  bool operator==(const TemporalField &lhs, const TemporalField &rhs)
-    return Rituals.call(
-        'ritual_ZN17QtTemporalPatterneqERKNS_13TemporalFieldES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QtTemporalPatterneqERKNS_13TemporalFieldES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -311,10 +310,9 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
       QtTemporalPattern::TemporalField, which stays Python's own.
     """
     #  bool operator!=(const TemporalField &lhs, const TemporalField &rhs)
-    return Rituals.call(
-        'ritual_ZN17QtTemporalPatternneERKNS_13TemporalFieldES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QtTemporalPatternneERKNS_13TemporalFieldES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -340,9 +338,8 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttemporalpattern-temporalfield.html#TemporalField
     """
     #  QtTemporalPattern::TemporalField::TemporalField()
-    self._noteCreation(TemporalField, lambda: Rituals.call(
-        'ritual_ZN17QtTemporalPattern13TemporalFieldC1Ev',
-    ))
+    self._noteCreation(TemporalField, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QtTemporalPattern13TemporalFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TemporalField) -> None:
@@ -364,10 +361,9 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     """
     #  QtTemporalPattern::TemporalField::TemporalField(const
     #      QtTemporalPattern::TemporalField &other)
-    self._noteCreation(TemporalField, lambda: Rituals.call(
-        'ritual_ZN17QtTemporalPattern13TemporalFieldC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(TemporalField, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QtTemporalPattern13TemporalFieldC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

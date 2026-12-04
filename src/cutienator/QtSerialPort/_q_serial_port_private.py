@@ -120,9 +120,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html#_qt_property_error_offset
     """
     #  size_t QSerialPortPrivate::_qt_property_error_offset()
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate25_qt_property_error_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate25_qt_property_error_offsetEv')
 
   @staticmethod
   def _qt_property_dataBits_offset() -> int:
@@ -133,9 +133,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html
     """
     #  size_t QSerialPortPrivate::_qt_property_dataBits_offset()
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate28_qt_property_dataBits_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate28_qt_property_dataBits_offsetEv')
 
   @staticmethod
   def _qt_property_parity_offset() -> int:
@@ -146,9 +146,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html#_qt_property_parity_offset
     """
     #  size_t QSerialPortPrivate::_qt_property_parity_offset()
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate26_qt_property_parity_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate26_qt_property_parity_offsetEv')
 
   @staticmethod
   def _qt_property_stopBits_offset() -> int:
@@ -159,9 +159,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html
     """
     #  size_t QSerialPortPrivate::_qt_property_stopBits_offset()
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate28_qt_property_stopBits_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate28_qt_property_stopBits_offsetEv')
 
   @staticmethod
   def _qt_property_flowControl_offset() -> int:
@@ -173,9 +173,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html
     """
     #  size_t QSerialPortPrivate::_qt_property_flowControl_offset()
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate31_qt_property_flowControl_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate31_qt_property_flowControl_offsetEv')
 
   @staticmethod
   def _qt_property_isBreakEnabled_offset() -> int:
@@ -187,10 +187,10 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html
     """
     #  size_t QSerialPortPrivate::_qt_property_isBreakEnabled_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSerialPort',
         'ritual_ZN18QSerialPortPrivate34_qt_property_isBreakEnabled_offsetE'
-        'v',
-    )
+        'v')
 
   @staticmethod
   @overload(int)
@@ -209,9 +209,9 @@ class QSerialPortPrivate(QIODevicePrivate):
       Passed on as it is.
     """
     #  qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)
-    return Rituals.call(
-        'ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi', baudRate,
-    )
+    return Rituals.callFrom(
+        'QtSerialPort',
+        'ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi', baudRate)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,9 +917,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qserialportprivate.html#QSerialPortPrivate
     """
     #  QSerialPortPrivate::QSerialPortPrivate()
-    self._noteCreation(QSerialPortPrivate, lambda: Rituals.call(
-        'ritual_ZN18QSerialPortPrivateC1Ev',
-    ))
+    self._noteCreation(QSerialPortPrivate, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN18QSerialPortPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,10 +142,10 @@ class VirtualKeyboard(QObject):
     """
     #  QString QtVirtualKeyboard::VirtualKeyboard::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard15VirtualKeyboard2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -178,11 +178,10 @@ class VirtualKeyboard(QObject):
     #  VirtualKeyboardAttachedType
     #      *QtVirtualKeyboard::VirtualKeyboard::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard15VirtualKeyboard21qmlAttachedProperti'
-        'esEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'esEP7QObject', CuteMixin._addressOf(object, 'QObject'))
     return QtVirtualKeyboard.VirtualKeyboardAttachedType._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,9 +259,9 @@ class VirtualKeyboard(QObject):
     https://doc.qt.io/qt-6/qtvirtualkeyboard-virtualkeyboard.html
     """
     #  QtVirtualKeyboard::VirtualKeyboard::VirtualKeyboard()
-    self._noteCreation(VirtualKeyboard, lambda: Rituals.call(
-        'ritual_ZN17QtVirtualKeyboard15VirtualKeyboardC1Ev',
-    ))
+    self._noteCreation(VirtualKeyboard, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
+        'ritual_ZN17QtVirtualKeyboard15VirtualKeyboardC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

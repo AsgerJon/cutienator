@@ -132,10 +132,9 @@ class QWaylandView(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QWaylandView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN12QWaylandView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,11 +458,10 @@ class QWaylandView(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandView::QWaylandView(QObject *renderObject, QObject *parent)
-    self._noteCreation(QWaylandView, lambda: Rituals.call(
-        'ritual_ZN12QWaylandViewC1EP7QObjectS1_',
-        self._addressOf(renderObject, 'QObject'), self._addressOf(parent,
-        'QObject'),
-    ))
+    self._noteCreation(QWaylandView, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN12QWaylandViewC1EP7QObjectS1_',
+        self._addressOf(renderObject, 'QObject'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

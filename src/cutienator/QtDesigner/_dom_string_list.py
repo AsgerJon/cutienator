@@ -589,9 +589,8 @@ class DomStringList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domstringlist.html#DomStringList
     """
     #  DomStringList::DomStringList()
-    self._noteCreation(DomStringList, lambda: Rituals.call(
-        'ritual_ZN13DomStringListC1Ev',
-    ))
+    self._noteCreation(DomStringList, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13DomStringListC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

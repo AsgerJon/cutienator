@@ -280,9 +280,9 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qwingededge-traversalstatus.html#TraversalStatus
       """
       #  QWingedEdge::TraversalStatus::TraversalStatus()
-      self._noteCreation(QWingedEdge.TraversalStatus, lambda: Rituals.call(
-          'ritual_ZN11QWingedEdge15TraversalStatusC1Ev',
-      ))
+      self._noteCreation(
+          QWingedEdge.TraversalStatus, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN11QWingedEdge15TraversalStatusC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QWingedEdge.TraversalStatus) -> None:
@@ -304,10 +304,10 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       """
       #  QWingedEdge::TraversalStatus::TraversalStatus(const
       #      QWingedEdge::TraversalStatus &other)
-      self._noteCreation(QWingedEdge.TraversalStatus, lambda: Rituals.call(
-          'ritual_ZN11QWingedEdge15TraversalStatusC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QWingedEdge.TraversalStatus, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN11QWingedEdge15TraversalStatusC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,10 +391,9 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       'QPathEdge.Traversal(number)' gives.
     """
     #  QPathEdge::Traversal QWingedEdge::flip(QPathEdge::Traversal traversal)
-    return QPathEdge.Traversal(Rituals.call(
-        'ritual_ZN11QWingedEdge4flipEN9QPathEdge9TraversalE',
-        traversal.value,
-    ))
+    return QPathEdge.Traversal(Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QWingedEdge4flipEN9QPathEdge9TraversalE',
+        traversal.value))
 
   @staticmethod
   @overload(QPathEdge.Direction)
@@ -420,10 +419,9 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       'QPathEdge.Direction(number)' gives.
     """
     #  QPathEdge::Direction QWingedEdge::flip(QPathEdge::Direction direction)
-    return QPathEdge.Direction(Rituals.call(
-        'ritual_ZN11QWingedEdge4flipEN9QPathEdge9DirectionE',
-        direction.value,
-    ))
+    return QPathEdge.Direction(Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QWingedEdge4flipEN9QPathEdge9DirectionE',
+        direction.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,9 +639,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwingededge.html#QWingedEdge
     """
     #  QWingedEdge::QWingedEdge()
-    self._noteCreation(QWingedEdge, lambda: Rituals.call(
-        'ritual_ZN11QWingedEdgeC1Ev',
-    ))
+    self._noteCreation(QWingedEdge, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QWingedEdgeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

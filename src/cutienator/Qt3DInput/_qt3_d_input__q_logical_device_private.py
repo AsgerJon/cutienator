@@ -192,9 +192,8 @@ class QLogicalDevicePrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dinput-qlogicaldeviceprivate.html
     """
     #  Qt3DInput::QLogicalDevicePrivate::QLogicalDevicePrivate()
-    self._noteCreation(QLogicalDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput21QLogicalDevicePrivateC1Ev',
-    ))
+    self._noteCreation(QLogicalDevicePrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput21QLogicalDevicePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

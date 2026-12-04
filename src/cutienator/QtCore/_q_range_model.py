@@ -184,10 +184,9 @@ class QRangeModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QRangeModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QRangeModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QRangeModel2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1192,10 +1191,9 @@ class QRangeModel(QAbstractItemModel):
       object.
     """
     #  QRangeModel::QRangeModel(QRangeModelImplBase *impl, QObject *parent)
-    self._noteCreation(QRangeModel, lambda: Rituals.call(
-        'ritual_ZN11QRangeModelC1EP19QRangeModelImplBaseP7QObject',
-        self._addressOf(impl), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRangeModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QRangeModelC1EP19QRangeModelImplBaseP7QObject',
+        self._addressOf(impl), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -169,11 +169,10 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderLayer::TonemapMode
     #      QQuick3DSceneRenderer::getTonemapMode(const
     #      QQuick3DSceneEnvironment &environment)
-    return QSSGRenderLayer.TonemapMode(Rituals.call(
+    return QSSGRenderLayer.TonemapMode(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN21QQuick3DSceneRenderer14getTonemapModeERK24QQuick3DScene'
-        'Environment',
-        CuteMixin._addressOf(environment),
-    ))
+        'Environment', CuteMixin._addressOf(environment)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1471,9 +1470,9 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
     #      QQuick3DSceneRenderer &other)
-    self._noteCreation(QQuick3DSceneRenderer, lambda: Rituals.call(
-        'ritual_ZN21QQuick3DSceneRendererC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3DSceneRenderer, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DSceneRendererC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

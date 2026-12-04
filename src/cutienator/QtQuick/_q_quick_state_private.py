@@ -163,11 +163,10 @@ class QQuickStatePrivate(QObjectPrivate):
       """
       #  void QQuickStatePrivate::OperationGuard::objectDestroyedImpl(
       #      QQmlGuardImpl *guard)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN18QQuickStatePrivate14OperationGuard19objectDestroyedIm'
-          'plEP13QQmlGuardImpl',
-          CuteMixin._addressOf(guard),
-      )
+          'plEP13QQmlGuardImpl', CuteMixin._addressOf(guard))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,10 +261,10 @@ class QQuickStatePrivate(QObjectPrivate):
       #  QQuickStatePrivate::OperationGuard::OperationGuard(const
       #      QQuickStatePrivate::OperationGuard &other)
       self._noteCreation(
-          QQuickStatePrivate.OperationGuard, lambda: Rituals.call(
+          QQuickStatePrivate.OperationGuard, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN18QQuickStatePrivate14OperationGuardC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     @overload(QObject, int)
     @overload(QObject, NoneType)
@@ -295,11 +294,10 @@ class QQuickStatePrivate(QObjectPrivate):
       #  QQuickStatePrivate::OperationGuard::OperationGuard(QObject *obj,
       #      QList<OperationGuard> *l)
       self._noteCreation(
-          QQuickStatePrivate.OperationGuard, lambda: Rituals.call(
+          QQuickStatePrivate.OperationGuard, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN18QQuickStatePrivate14OperationGuardC1EP7QObjectP5Q'
-              'ListIS0_E',
-              self._addressOf(obj, 'QObject'), l,
-          ))
+              'ListIS0_E', self._addressOf(obj, 'QObject'), l))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,11 +367,10 @@ class QQuickStatePrivate(QObjectPrivate):
     #  void QQuickStatePrivate::operations_append(
     #      QQmlListProperty<QQuickStateOperation> *prop, QQuickStateOperation
     #      *op)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate17operations_appendEP16QQmlListProper'
-        'tyI20QQuickStateOperationEPS1_',
-        prop, CuteMixin._addressOf(op),
-    )
+        'tyI20QQuickStateOperationEPS1_', prop, CuteMixin._addressOf(op))
 
   @staticmethod
   @overload(int)
@@ -396,11 +393,10 @@ class QQuickStatePrivate(QObjectPrivate):
     """
     #  void QQuickStatePrivate::operations_clear(
     #      QQmlListProperty<QQuickStateOperation> *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate16operations_clearEP16QQmlListPropert'
-        'yI20QQuickStateOperationE',
-        prop,
-    )
+        'yI20QQuickStateOperationE', prop)
 
   @staticmethod
   @overload(int)
@@ -423,11 +419,10 @@ class QQuickStatePrivate(QObjectPrivate):
     """
     #  qsizetype QQuickStatePrivate::operations_count(
     #      QQmlListProperty<QQuickStateOperation> *prop)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate16operations_countEP16QQmlListPropert'
-        'yI20QQuickStateOperationE',
-        prop,
-    )
+        'yI20QQuickStateOperationE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -464,11 +459,10 @@ class QQuickStatePrivate(QObjectPrivate):
     """
     #  QQuickStateOperation *QQuickStatePrivate::operations_at(
     #      QQmlListProperty<QQuickStateOperation> *prop, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate13operations_atEP16QQmlListPropertyI2'
-        '0QQuickStateOperationEx',
-        prop, index,
-    )
+        '0QQuickStateOperationEx', prop, index)
     from . import QQuickStateOperation
     return QQuickStateOperation._cuteAt(address)
 
@@ -508,11 +502,11 @@ class QQuickStatePrivate(QObjectPrivate):
     #  void QQuickStatePrivate::operations_replace(
     #      QQmlListProperty<QQuickStateOperation> *prop, qsizetype index,
     #      QQuickStateOperation *op)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate18operations_replaceEP16QQmlListPrope'
-        'rtyI20QQuickStateOperationExPS1_',
-        prop, index, CuteMixin._addressOf(op),
-    )
+        'rtyI20QQuickStateOperationExPS1_', prop, index,
+        CuteMixin._addressOf(op))
 
   @staticmethod
   @overload(int)
@@ -535,11 +529,10 @@ class QQuickStatePrivate(QObjectPrivate):
     """
     #  void QQuickStatePrivate::operations_removeLast(
     #      QQmlListProperty<QQuickStateOperation> *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickStatePrivate21operations_removeLastEP16QQmlListPr'
-        'opertyI20QQuickStateOperationE',
-        prop,
-    )
+        'opertyI20QQuickStateOperationE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,9 +825,8 @@ class QQuickStatePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickstateprivate.html#QQuickStatePrivate
     """
     #  QQuickStatePrivate::QQuickStatePrivate()
-    self._noteCreation(QQuickStatePrivate, lambda: Rituals.call(
-        'ritual_ZN18QQuickStatePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickStatePrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickStatePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

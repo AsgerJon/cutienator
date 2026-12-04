@@ -278,9 +278,9 @@ class QQuickPathRectangle(QQuickCurve):
       https://doc.qt.io/qt-6/qquickpathrectangle-extradata.html#ExtraData
       """
       #  QQuickPathRectangle::ExtraData::ExtraData()
-      self._noteCreation(QQuickPathRectangle.ExtraData, lambda: Rituals.call(
-          'ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev',
-      ))
+      self._noteCreation(
+          QQuickPathRectangle.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickPathRectangle.ExtraData) -> None:
@@ -302,10 +302,10 @@ class QQuickPathRectangle(QQuickCurve):
       """
       #  QQuickPathRectangle::ExtraData::ExtraData(const
       #      QQuickPathRectangle::ExtraData &other)
-      self._noteCreation(QQuickPathRectangle.ExtraData, lambda: Rituals.call(
-          'ritual_ZN19QQuickPathRectangle9ExtraDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuickPathRectangle.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN19QQuickPathRectangle9ExtraDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,10 +413,9 @@ class QQuickPathRectangle(QQuickCurve):
       The text Qt gave back.
     """
     #  QString QQuickPathRectangle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickPathRectangle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickPathRectangle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1060,10 +1059,9 @@ class QQuickPathRectangle(QQuickCurve):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPathRectangle::QQuickPathRectangle(QObject *parent)
-    self._noteCreation(QQuickPathRectangle, lambda: Rituals.call(
-        'ritual_ZN19QQuickPathRectangleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPathRectangle, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickPathRectangleC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

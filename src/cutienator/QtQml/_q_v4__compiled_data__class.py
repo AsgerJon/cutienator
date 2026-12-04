@@ -86,10 +86,9 @@ class Class(CuteMixin, metaclass=MetaCute):
     """
     #  int QV4::CompiledData::Class::calculateSize(int nStaticMethods, int
     #      nMethods)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData5Class13calculateSizeEii',
-        nStaticMethods, nMethods,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5Class13calculateSizeEii',
+        nStaticMethods, nMethods)
 
   @staticmethod
   @overload(int)
@@ -106,7 +105,8 @@ class Class(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  size_t QV4::CompiledData::Class::align(size_t a)
-    return Rituals.call('ritual_ZN3QV412CompiledData5Class5alignEm', a)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5Class5alignEm', a)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +190,8 @@ class Class(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-class.html#Class
     """
     #  QV4::CompiledData::Class::Class()
-    self._noteCreation(Class, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData5ClassC1Ev',
-    ))
+    self._noteCreation(Class, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5ClassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Class) -> None:
@@ -210,9 +209,9 @@ class Class(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::CompiledData::Class::Class(const QV4::CompiledData::Class &other)
-    self._noteCreation(Class, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData5ClassC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Class, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData5ClassC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

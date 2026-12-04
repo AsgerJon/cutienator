@@ -271,9 +271,8 @@ class QFontCache(QObject):
       Qt's own words: https://doc.qt.io/qt-6/qfontcache-engine.html#Engine
       """
       #  QFontCache::Engine::Engine()
-      self._noteCreation(QFontCache.Engine, lambda: Rituals.call(
-          'ritual_ZN10QFontCache6EngineC1Ev',
-      ))
+      self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache6EngineC1Ev'))
 
     @overload(QFontEngine)
     @overload(NoneType)
@@ -292,10 +291,9 @@ class QFontCache(QObject):
         object.
       """
       #  QFontCache::Engine::Engine(QFontEngine *d)
-      self._noteCreation(QFontCache.Engine, lambda: Rituals.call(
-          'ritual_ZN10QFontCache6EngineC1EP11QFontEngine',
-          self._addressOf(d),
-      ))
+      self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache6EngineC1EP11QFontEngine',
+          self._addressOf(d)))
 
     @overload(THIS)
     def __init__(self, other: QFontCache.Engine) -> None:
@@ -313,9 +311,9 @@ class QFontCache(QObject):
         stays Python's own.
       """
       #  QFontCache::Engine::Engine(const QFontCache::Engine &other)
-      self._noteCreation(QFontCache.Engine, lambda: Rituals.call(
-          'ritual_ZN10QFontCache6EngineC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache6EngineC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,9 +574,8 @@ class QFontCache(QObject):
       Qt's own words: https://doc.qt.io/qt-6/qfontcache-key.html#Key
       """
       #  QFontCache::Key::Key()
-      self._noteCreation(QFontCache.Key, lambda: Rituals.call(
-          'ritual_ZN10QFontCache3KeyC1Ev',
-      ))
+      self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache3KeyC1Ev'))
 
     @overload(QFontDef, int)
     @overload(QFontDef, int, bool)
@@ -603,10 +600,9 @@ class QFontCache(QObject):
         Passed on as it is. May be left out, as in Qt: it is then False.
       """
       #  QFontCache::Key::Key(const QFontDef &d, uchar c, bool m)
-      self._noteCreation(QFontCache.Key, lambda: Rituals.call(
-          'ritual_ZN10QFontCache3KeyC1ERK8QFontDefhb',
-          self._valueOf(d), c, m,
-      ))
+      self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache3KeyC1ERK8QFontDefhb',
+          self._valueOf(d), c, m))
 
     @overload(THIS)
     def __init__(self, other: QFontCache.Key) -> None:
@@ -624,9 +620,9 @@ class QFontCache(QObject):
         Python's own.
       """
       #  QFontCache::Key::Key(const QFontCache::Key &other)
-      self._noteCreation(QFontCache.Key, lambda: Rituals.call(
-          'ritual_ZN10QFontCache3KeyC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QFontCache3KeyC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,7 +663,7 @@ class QFontCache(QObject):
       no object.
     """
     #  QFontCache *QFontCache::instance()
-    address = Rituals.call('ritual_ZN10QFontCache8instanceEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN10QFontCache8instanceEv')
     return QFontCache._cuteAt(address)
 
   @staticmethod
@@ -678,7 +674,7 @@ class QFontCache(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qfontcache.html#cleanup
     """
     #  void QFontCache::cleanup()
-    Rituals.call('ritual_ZN10QFontCache7cleanupEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN10QFontCache7cleanupEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,9 +868,8 @@ class QFontCache(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qfontcache.html#QFontCache
     """
     #  QFontCache::QFontCache()
-    self._noteCreation(QFontCache, lambda: Rituals.call(
-        'ritual_ZN10QFontCacheC1Ev',
-    ))
+    self._noteCreation(QFontCache, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QFontCacheC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

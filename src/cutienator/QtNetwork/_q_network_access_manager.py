@@ -174,10 +174,9 @@ class QNetworkAccessManager(QObject):
       The text Qt gave back.
     """
     #  QString QNetworkAccessManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QNetworkAccessManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkAccessManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -712,10 +711,9 @@ class QNetworkAccessManager(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QNetworkAccessManager::QNetworkAccessManager(QObject *parent)
-    self._noteCreation(QNetworkAccessManager, lambda: Rituals.call(
-        'ritual_ZN21QNetworkAccessManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QNetworkAccessManager, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkAccessManagerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

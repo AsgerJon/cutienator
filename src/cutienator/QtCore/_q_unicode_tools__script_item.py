@@ -183,9 +183,8 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qunicodetools-scriptitem.html#ScriptItem
     """
     #  QUnicodeTools::ScriptItem::ScriptItem()
-    self._noteCreation(ScriptItem, lambda: Rituals.call(
-        'ritual_ZN13QUnicodeTools10ScriptItemC1Ev',
-    ))
+    self._noteCreation(ScriptItem, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnicodeTools10ScriptItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ScriptItem) -> None:
@@ -206,9 +205,9 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
     """
     #  QUnicodeTools::ScriptItem::ScriptItem(const QUnicodeTools::ScriptItem
     #      &other)
-    self._noteCreation(ScriptItem, lambda: Rituals.call(
-        'ritual_ZN13QUnicodeTools10ScriptItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ScriptItem, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QUnicodeTools10ScriptItemC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

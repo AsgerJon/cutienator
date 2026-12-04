@@ -94,10 +94,10 @@ class QLocalServerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qlocalserverprivate.html
     """
     #  size_t QLocalServerPrivate::_qt_property_socketOptions_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QLocalServerPrivate33_qt_property_socketOptions_offsetE'
-        'v',
-    )
+        'v')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,9 +354,8 @@ class QLocalServerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qlocalserverprivate.html#QLocalServerPrivate
     """
     #  QLocalServerPrivate::QLocalServerPrivate()
-    self._noteCreation(QLocalServerPrivate, lambda: Rituals.call(
-        'ritual_ZN19QLocalServerPrivateC1Ev',
-    ))
+    self._noteCreation(QLocalServerPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QLocalServerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,12 +126,12 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #      qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const
     #      QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)
     enabled = ctypes.c_bool()
-    given = Qt.Alignment(Rituals.call(
+    given = Qt.Alignment(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommand11alignmentOf'
         'EPK28QDesignerFormEditorInterfaceP7QWidgetPb',
         CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-        ctypes.addressof(enabled),
-    ))
+        ctypes.addressof(enabled)))
     return given, enabled.value
 
   @staticmethod
@@ -168,12 +168,12 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  void qdesigner_internal::LayoutAlignmentCommand::applyAlignment(const
     #      QDesignerFormEditorInterface *core, QWidget *w, Qt::Alignment a)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommand14applyAlignm'
         'entEPK28QDesignerFormEditorInterfaceP7QWidget6QFlagsIN2Qt13Alignme'
-        'ntFlagEE',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w), a.value,
-    )
+        'ntFlagEE', CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+        a.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,11 +335,10 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::LayoutAlignmentCommand::
     #      LayoutAlignmentCommand(QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(LayoutAlignmentCommand, lambda: Rituals.call(
+    self._noteCreation(LayoutAlignmentCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommandC1EP28QDesign'
-        'erFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'erFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

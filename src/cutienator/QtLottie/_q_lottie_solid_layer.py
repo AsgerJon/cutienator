@@ -215,9 +215,8 @@ class QLottieSolidLayer(QLottieLayer):
     https://doc.qt.io/qt-6/qlottiesolidlayer.html#QLottieSolidLayer
     """
     #  QLottieSolidLayer::QLottieSolidLayer()
-    self._noteCreation(QLottieSolidLayer, lambda: Rituals.call(
-        'ritual_ZN17QLottieSolidLayerC1Ev',
-    ))
+    self._noteCreation(QLottieSolidLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieSolidLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieSolidLayer) -> None:
@@ -237,9 +236,9 @@ class QLottieSolidLayer(QLottieLayer):
       Python's own.
     """
     #  QLottieSolidLayer::QLottieSolidLayer(const QLottieSolidLayer &other)
-    self._noteCreation(QLottieSolidLayer, lambda: Rituals.call(
-        'ritual_ZN17QLottieSolidLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieSolidLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN17QLottieSolidLayerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

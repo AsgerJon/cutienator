@@ -458,9 +458,9 @@ class QScrollPrepareEvent(QEvent):
     """
     #  QScrollPrepareEvent::QScrollPrepareEvent(const QScrollPrepareEvent
     #      &a0)
-    self._noteCreation(QScrollPrepareEvent, lambda: Rituals.call(
-        'ritual_ZN19QScrollPrepareEventC1ERKS_', self._valueOf(startPos),
-    ))
+    self._noteCreation(QScrollPrepareEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QScrollPrepareEventC1ERKS_',
+        self._valueOf(startPos)))
 
   @overload(QPointF)
   def __init__(self, startPos: QPointF) -> None:
@@ -480,10 +480,9 @@ class QScrollPrepareEvent(QEvent):
       own.
     """
     #  QScrollPrepareEvent::QScrollPrepareEvent(const QPointF &startPos)
-    self._noteCreation(QScrollPrepareEvent, lambda: Rituals.call(
-        'ritual_ZN19QScrollPrepareEventC1ERK7QPointF',
-        self._valueOf(startPos, 'QPointF'),
-    ))
+    self._noteCreation(QScrollPrepareEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QScrollPrepareEventC1ERK7QPointF',
+        self._valueOf(startPos, 'QPointF')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

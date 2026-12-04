@@ -110,11 +110,10 @@ class QXmlStream(CuteMixin, metaclass=MetaCute):
     """
     #  QString QXmlStream::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN10QXmlStream2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QXmlStream2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +175,8 @@ class QXmlStream(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qxmlstream.html#QXmlStream
     """
     #  QXmlStream::QXmlStream()
-    self._noteCreation(QXmlStream, lambda: Rituals.call(
-        'ritual_ZN10QXmlStreamC1Ev',
-    ))
+    self._noteCreation(QXmlStream, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QXmlStreamC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QXmlStream) -> None:
@@ -196,9 +194,8 @@ class QXmlStream(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QXmlStream::QXmlStream(const QXmlStream &other)
-    self._noteCreation(QXmlStream, lambda: Rituals.call(
-        'ritual_ZN10QXmlStreamC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlStream, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QXmlStreamC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

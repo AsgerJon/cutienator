@@ -294,9 +294,8 @@ class NormalPass(QSSGRenderPass):
     Qt's own words: https://doc.qt.io/qt-6/normalpass.html#NormalPass
     """
     #  NormalPass::NormalPass()
-    self._noteCreation(NormalPass, lambda: Rituals.call(
-        'ritual_ZN10NormalPassC1Ev',
-    ))
+    self._noteCreation(NormalPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN10NormalPassC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: NormalPass) -> None:
@@ -314,9 +313,9 @@ class NormalPass(QSSGRenderPass):
       own.
     """
     #  NormalPass::NormalPass(const NormalPass &other)
-    self._noteCreation(NormalPass, lambda: Rituals.call(
-        'ritual_ZN10NormalPassC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(NormalPass, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN10NormalPassC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

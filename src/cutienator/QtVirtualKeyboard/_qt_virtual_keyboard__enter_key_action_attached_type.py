@@ -150,11 +150,10 @@ class EnterKeyActionAttachedType(QObject):
     """
     #  QString QtVirtualKeyboard::EnterKeyActionAttachedType::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard26EnterKeyActionAttachedType2trEPKcS2_'
-        'i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,11 +455,10 @@ class EnterKeyActionAttachedType(QObject):
     """
     #  QtVirtualKeyboard::EnterKeyActionAttachedType::
     #      EnterKeyActionAttachedType(QObject *parent)
-    self._noteCreation(EnterKeyActionAttachedType, lambda: Rituals.call(
+    self._noteCreation(EnterKeyActionAttachedType, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard26EnterKeyActionAttachedTypeC1EP7QObje'
-        'ct',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ct', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

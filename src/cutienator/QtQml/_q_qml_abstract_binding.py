@@ -261,9 +261,9 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlabstractbinding-refcount.html#RefCount
       """
       #  QQmlAbstractBinding::RefCount::RefCount()
-      self._noteCreation(QQmlAbstractBinding.RefCount, lambda: Rituals.call(
-          'ritual_ZN19QQmlAbstractBinding8RefCountC1Ev',
-      ))
+      self._noteCreation(
+          QQmlAbstractBinding.RefCount, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN19QQmlAbstractBinding8RefCountC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlAbstractBinding.RefCount) -> None:
@@ -285,10 +285,10 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlAbstractBinding::RefCount::RefCount(const
       #      QQmlAbstractBinding::RefCount &other)
-      self._noteCreation(QQmlAbstractBinding.RefCount, lambda: Rituals.call(
-          'ritual_ZN19QQmlAbstractBinding8RefCountC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlAbstractBinding.RefCount, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN19QQmlAbstractBinding8RefCountC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -956,9 +956,8 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlabstractbinding.html#QQmlAbstractBinding
     """
     #  QQmlAbstractBinding::QQmlAbstractBinding()
-    self._noteCreation(QQmlAbstractBinding, lambda: Rituals.call(
-        'ritual_ZN19QQmlAbstractBindingC1Ev',
-    ))
+    self._noteCreation(QQmlAbstractBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlAbstractBindingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

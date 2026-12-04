@@ -249,9 +249,8 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrendercameradata.html#QSSGRenderCameraData
     """
     #  QSSGRenderCameraData::QSSGRenderCameraData()
-    self._noteCreation(QSSGRenderCameraData, lambda: Rituals.call(
-        'ritual_ZN20QSSGRenderCameraDataC1Ev',
-    ))
+    self._noteCreation(QSSGRenderCameraData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGRenderCameraDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderCameraData) -> None:
@@ -272,9 +271,9 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderCameraData::QSSGRenderCameraData(const QSSGRenderCameraData
     #      &other)
-    self._noteCreation(QSSGRenderCameraData, lambda: Rituals.call(
-        'ritual_ZN20QSSGRenderCameraDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderCameraData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGRenderCameraDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

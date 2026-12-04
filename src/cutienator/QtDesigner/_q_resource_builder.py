@@ -116,7 +116,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  const QStringList &QResourceBuilder::themeIconNames()
-    address = Rituals.call('ritual_ZN16QResourceBuilder14themeIconNamesEv')
+    address = Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN16QResourceBuilder14themeIconNamesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -135,9 +136,9 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QResourceBuilder::themeIconIndex(QStringView name)
-    return Rituals.call(
-        'ritual_ZN16QResourceBuilder14themeIconIndexE11QStringView', name,
-    )
+    return Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN16QResourceBuilder14themeIconIndexE11QStringView', name)
 
   @staticmethod
   @overload(int)
@@ -162,9 +163,9 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QResourceBuilder::fullyQualifiedThemeIconName(int i)
-    return Rituals.call(
-        'ritual_ZN16QResourceBuilder27fullyQualifiedThemeIconNameEi', i,
-    )
+    return Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN16QResourceBuilder27fullyQualifiedThemeIconNameEi', i)
 
   @staticmethod
   @overload(DomResourceIcon)
@@ -185,10 +186,10 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  int QResourceBuilder::iconStateFlags(const DomResourceIcon *resIcon)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN16QResourceBuilder14iconStateFlagsEPK15DomResourceIcon',
-        CuteMixin._addressOf(resIcon),
-    )
+        CuteMixin._addressOf(resIcon))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,9 +466,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qresourcebuilder.html#QResourceBuilder
     """
     #  QResourceBuilder::QResourceBuilder()
-    self._noteCreation(QResourceBuilder, lambda: Rituals.call(
-        'ritual_ZN16QResourceBuilderC1Ev',
-    ))
+    self._noteCreation(QResourceBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN16QResourceBuilderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QResourceBuilder) -> None:
@@ -486,9 +486,9 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QResourceBuilder::QResourceBuilder(const QResourceBuilder &other)
-    self._noteCreation(QResourceBuilder, lambda: Rituals.call(
-        'ritual_ZN16QResourceBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QResourceBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN16QResourceBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

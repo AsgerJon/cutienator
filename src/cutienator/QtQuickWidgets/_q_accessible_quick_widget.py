@@ -293,10 +293,10 @@ class QAccessibleQuickWidget(QAccessibleWidgetV2):
       object.
     """
     #  QAccessibleQuickWidget::QAccessibleQuickWidget(QQuickWidget *widget)
-    self._noteCreation(QAccessibleQuickWidget, lambda: Rituals.call(
+    self._noteCreation(QAccessibleQuickWidget, lambda: Rituals.callFrom(
+        'QtQuickWidgets',
         'ritual_ZN22QAccessibleQuickWidgetC1EP12QQuickWidget',
-        self._addressOf(widget),
-    ))
+        self._addressOf(widget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,9 +241,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPdfSelection::QPdfSelection(const QPdfSelection &other)
-    self._noteCreation(QPdfSelection, lambda: Rituals.call(
-        'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other)))
 
   @overload()
   def __init__(self) -> None:
@@ -254,9 +253,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#QPdfSelection
     """
     #  QPdfSelection::QPdfSelection()
-    self._noteCreation(QPdfSelection, lambda: Rituals.call(
-        'ritual_ZN13QPdfSelectionC1Ev',
-    ))
+    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN13QPdfSelectionC1Ev'))
 
   @overload(str, QList[QPolygonF], QRectF, int, int)
   def __init__(
@@ -297,11 +295,11 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfSelection::QPdfSelection(const QString &text, QList<QPolygonF>
     #      bounds, QRectF boundingRect, int startIndex, int endIndex)
-    self._noteCreation(QPdfSelection, lambda: Rituals.call(
+    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
+        'QtPdf',
         'ritual_ZN13QPdfSelectionC1ERK7QString5QListI9QPolygonFE6QRectFii',
         text, self._valueOf(bounds), self._valueOf(boundingRect), startIndex,
-        endIndex,
-    ))
+        endIndex))
 
   @overload(QPdfSelectionPrivate)
   @overload(NoneType)
@@ -321,10 +319,9 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPdfSelection::QPdfSelection(QPdfSelectionPrivate *d)
-    self._noteCreation(QPdfSelection, lambda: Rituals.call(
-        'ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate',
-        self._addressOf(d),
-    ))
+    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate',
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

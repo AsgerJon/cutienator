@@ -293,9 +293,8 @@ class QWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineloadinginfo.html#QWebEngineLoadingInfo
     """
     #  QWebEngineLoadingInfo::QWebEngineLoadingInfo()
-    self._noteCreation(QWebEngineLoadingInfo, lambda: Rituals.call(
-        'ritual_ZN21QWebEngineLoadingInfoC1Ev',
-    ))
+    self._noteCreation(QWebEngineLoadingInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineLoadingInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineLoadingInfo) -> None:
@@ -316,9 +315,9 @@ class QWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineLoadingInfo::QWebEngineLoadingInfo(const
     #      QWebEngineLoadingInfo &other)
-    self._noteCreation(QWebEngineLoadingInfo, lambda: Rituals.call(
-        'ritual_ZN21QWebEngineLoadingInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineLoadingInfo, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineLoadingInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

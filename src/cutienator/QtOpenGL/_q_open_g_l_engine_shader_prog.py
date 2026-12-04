@@ -559,9 +559,8 @@ class QOpenGLEngineShaderProg(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglengineshaderprog.html
     """
     #  QOpenGLEngineShaderProg::QOpenGLEngineShaderProg()
-    self._noteCreation(QOpenGLEngineShaderProg, lambda: Rituals.call(
-        'ritual_ZN23QOpenGLEngineShaderProgC1Ev',
-    ))
+    self._noteCreation(QOpenGLEngineShaderProg, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN23QOpenGLEngineShaderProgC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLEngineShaderProg) -> None:
@@ -582,9 +581,9 @@ class QOpenGLEngineShaderProg(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLEngineShaderProg::QOpenGLEngineShaderProg(const
     #      QOpenGLEngineShaderProg &other)
-    self._noteCreation(QOpenGLEngineShaderProg, lambda: Rituals.call(
-        'ritual_ZN23QOpenGLEngineShaderProgC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLEngineShaderProg, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN23QOpenGLEngineShaderProgC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

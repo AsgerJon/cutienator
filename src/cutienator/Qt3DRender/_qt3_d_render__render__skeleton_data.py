@@ -213,9 +213,8 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-skeletondata.html#SkeletonData
     """
     #  Qt3DRender::Render::SkeletonData::SkeletonData()
-    self._noteCreation(SkeletonData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12SkeletonDataC1Ev',
-    ))
+    self._noteCreation(SkeletonData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SkeletonDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SkeletonData) -> None:
@@ -237,10 +236,9 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::SkeletonData::SkeletonData(const
     #      Qt3DRender::Render::SkeletonData &other)
-    self._noteCreation(SkeletonData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12SkeletonDataC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SkeletonData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SkeletonDataC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

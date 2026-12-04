@@ -147,11 +147,10 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     """
     #  QString QWaylandQuickCompositorQuickExtensionContainer::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer2trEPKcS1'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -176,11 +175,10 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     #  qsizetype
     #      QWaylandQuickCompositorQuickExtensionContainer::countFunction(
     #      QQmlListProperty<QWaylandCompositorExtension> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13countFu'
-        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
-        list,
-    )
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE', list)
 
   @staticmethod
   @overload(int, int)
@@ -219,11 +217,11 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     #      *QWaylandQuickCompositorQuickExtensionContainer::atFunction(
     #      QQmlListProperty<QWaylandCompositorExtension> *list, qsizetype
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer10atFunct'
-        'ionEP16QQmlListPropertyI27QWaylandCompositorExtensionEx',
-        list, index,
-    )
+        'ionEP16QQmlListPropertyI27QWaylandCompositorExtensionEx', list,
+        index)
     from . import QWaylandCompositorExtension
     return QWaylandCompositorExtension._cuteAt(address)
 
@@ -260,11 +258,11 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     #  void QWaylandQuickCompositorQuickExtensionContainer::append_extension(
     #      QQmlListProperty<QWaylandCompositorExtension> *list,
     #      QWaylandCompositorExtension *extension)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer16append_'
         'extensionEP16QQmlListPropertyI27QWaylandCompositorExtensionEPS1_',
-        list, CuteMixin._addressOf(extension),
-    )
+        list, CuteMixin._addressOf(extension))
 
   @staticmethod
   @overload(int)
@@ -288,11 +286,10 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     """
     #  void QWaylandQuickCompositorQuickExtensionContainer::clearFunction(
     #      QQmlListProperty<QWaylandCompositorExtension> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13clearFu'
-        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
-        list,
-    )
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,9 +409,10 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     #  QWaylandQuickCompositorQuickExtensionContainer::
     #      QWaylandQuickCompositorQuickExtensionContainer()
     self._noteCreation(
-        QWaylandQuickCompositorQuickExtensionContainer, lambda: Rituals.call(
-            'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev',
-        ))
+        QWaylandQuickCompositorQuickExtensionContainer,
+        lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

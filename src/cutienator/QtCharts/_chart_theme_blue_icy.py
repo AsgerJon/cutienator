@@ -126,9 +126,8 @@ class ChartThemeBlueIcy(ChartTheme):
     https://doc.qt.io/qt-6/chartthemeblueicy.html#ChartThemeBlueIcy
     """
     #  ChartThemeBlueIcy::ChartThemeBlueIcy()
-    self._noteCreation(ChartThemeBlueIcy, lambda: Rituals.call(
-        'ritual_ZN17ChartThemeBlueIcyC1Ev',
-    ))
+    self._noteCreation(ChartThemeBlueIcy, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeBlueIcyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeBlueIcy) -> None:
@@ -148,9 +147,9 @@ class ChartThemeBlueIcy(ChartTheme):
       Python's own.
     """
     #  ChartThemeBlueIcy::ChartThemeBlueIcy(const ChartThemeBlueIcy &other)
-    self._noteCreation(ChartThemeBlueIcy, lambda: Rituals.call(
-        'ritual_ZN17ChartThemeBlueIcyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeBlueIcy, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17ChartThemeBlueIcyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

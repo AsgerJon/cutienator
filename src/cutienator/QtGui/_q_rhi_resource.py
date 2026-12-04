@@ -341,10 +341,9 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QRhiResource::QRhiResource(QRhiImplementation *rhi)
-    self._noteCreation(QRhiResource, lambda: Rituals.call(
-        'ritual_ZN12QRhiResourceC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QRhiResource, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QRhiResourceC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

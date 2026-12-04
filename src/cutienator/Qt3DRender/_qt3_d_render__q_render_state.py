@@ -119,10 +119,9 @@ class QRenderState(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QRenderState::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender12QRenderState2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QRenderState2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,11 +215,10 @@ class QRenderState(Qt3DCore.QNode):
     """
     #  Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderState, lambda: Rituals.call(
+    self._noteCreation(QRenderState, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender12QRenderStateC1ERNS_19QRenderStatePrivateEPN'
-        '8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

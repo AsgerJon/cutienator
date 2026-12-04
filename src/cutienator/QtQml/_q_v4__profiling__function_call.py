@@ -301,9 +301,8 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-profiling-functioncall.html#FunctionCall
     """
     #  QV4::Profiling::FunctionCall::FunctionCall()
-    self._noteCreation(FunctionCall, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling12FunctionCallC1Ev',
-    ))
+    self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1Ev'))
 
   @overload(WAIT['QV4.Function'], int, int)
   @overload(NoneType, int, int)
@@ -336,10 +335,9 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::FunctionCall::FunctionCall(Function *function, qint64
     #      start, qint64 end)
-    self._noteCreation(FunctionCall, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling12FunctionCallC1EPNS_8FunctionExx',
-        self._addressOf(function), start, end,
-    ))
+    self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1EPNS_8FunctionExx',
+        self._addressOf(function), start, end))
 
   @overload(THIS)
   def __init__(self, other: FunctionCall) -> None:
@@ -359,10 +357,9 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QV4::Profiling::FunctionCall::FunctionCall(const FunctionCall &other)
-    self._noteCreation(FunctionCall, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling12FunctionCallC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

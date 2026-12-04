@@ -329,10 +329,9 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QGeoCameraData &lhs, const QGeoCameraData &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QGeoCameraDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK14QGeoCameraDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -359,10 +358,9 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QGeoCameraData &lhs, const QGeoCameraData &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QGeoCameraDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK14QGeoCameraDataS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -386,9 +384,8 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgeocameradata.html#QGeoCameraData
     """
     #  QGeoCameraData::QGeoCameraData()
-    self._noteCreation(QGeoCameraData, lambda: Rituals.call(
-        'ritual_ZN14QGeoCameraDataC1Ev',
-    ))
+    self._noteCreation(QGeoCameraData, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN14QGeoCameraDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoCameraData) -> None:
@@ -406,9 +403,9 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoCameraData::QGeoCameraData(const QGeoCameraData &other)
-    self._noteCreation(QGeoCameraData, lambda: Rituals.call(
-        'ritual_ZN14QGeoCameraDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCameraData, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN14QGeoCameraDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

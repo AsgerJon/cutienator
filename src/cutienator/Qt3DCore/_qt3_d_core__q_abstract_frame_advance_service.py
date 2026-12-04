@@ -124,10 +124,10 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     """
     #  QString Qt3DCore::QAbstractFrameAdvanceService::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,10 +245,11 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     """
     #  Qt3DCore::QAbstractFrameAdvanceService::
     #      QAbstractFrameAdvanceService(const QString &description)
-    self._noteCreation(QAbstractFrameAdvanceService, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERK7QString',
-        description,
-    ))
+    self._noteCreation(
+        QAbstractFrameAdvanceService, lambda: Rituals.callFrom(
+            'Qt3DCore',
+            'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERK7QString',
+            description))
 
   @overload(WAIT['Qt3DCore.QAbstractFrameAdvanceServicePrivate'])
   def __init__(
@@ -274,11 +275,11 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     #  Qt3DCore::QAbstractFrameAdvanceService::
     #      QAbstractFrameAdvanceService(QAbstractFrameAdvanceServicePrivate
     #      &dd)
-    self._noteCreation(QAbstractFrameAdvanceService, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERNS_35QAbstract'
-        'FrameAdvanceServicePrivateE',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(
+        QAbstractFrameAdvanceService, lambda: Rituals.callFrom(
+            'Qt3DCore',
+            'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERNS_35QAbstr'
+            'act' 'FrameAdvanceServicePrivateE', self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

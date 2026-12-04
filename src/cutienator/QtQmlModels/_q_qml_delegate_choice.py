@@ -130,10 +130,9 @@ class QQmlDelegateChoice(QObject):
       The text Qt gave back.
     """
     #  QString QQmlDelegateChoice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQmlDelegateChoice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlDelegateChoice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,9 +484,8 @@ class QQmlDelegateChoice(QObject):
     https://doc.qt.io/qt-6/qqmldelegatechoice.html#QQmlDelegateChoice
     """
     #  QQmlDelegateChoice::QQmlDelegateChoice()
-    self._noteCreation(QQmlDelegateChoice, lambda: Rituals.call(
-        'ritual_ZN18QQmlDelegateChoiceC1Ev',
-    ))
+    self._noteCreation(QQmlDelegateChoice, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlDelegateChoiceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

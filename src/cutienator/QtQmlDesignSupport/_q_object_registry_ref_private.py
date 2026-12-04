@@ -195,10 +195,10 @@ class QObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
     """
     #  QObjectRegistryRefPrivate::QObjectRegistryRefPrivate(QQmlEngine
     #      *engine)
-    self._noteCreation(QObjectRegistryRefPrivate, lambda: Rituals.call(
+    self._noteCreation(QObjectRegistryRefPrivate, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN25QObjectRegistryRefPrivateC1EP10QQmlEngine',
-        self._addressOf(engine),
-    ))
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

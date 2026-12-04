@@ -97,10 +97,10 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QCompressedHelpInfo QCompressedHelpInfo::fromCompressedHelpFile(const
     #      QString &documentationFileName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN19QCompressedHelpInfo22fromCompressedHelpFileERK7QString',
-        documentationFileName,
-    )
+        documentationFileName)
     return QCompressedHelpInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,9 +226,8 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcompressedhelpinfo.html#QCompressedHelpInfo
     """
     #  QCompressedHelpInfo::QCompressedHelpInfo()
-    self._noteCreation(QCompressedHelpInfo, lambda: Rituals.call(
-        'ritual_ZN19QCompressedHelpInfoC1Ev',
-    ))
+    self._noteCreation(QCompressedHelpInfo, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN19QCompressedHelpInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCompressedHelpInfo) -> None:
@@ -249,9 +248,9 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QCompressedHelpInfo::QCompressedHelpInfo(const QCompressedHelpInfo
     #      &other)
-    self._noteCreation(QCompressedHelpInfo, lambda: Rituals.call(
-        'ritual_ZN19QCompressedHelpInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCompressedHelpInfo, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN19QCompressedHelpInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

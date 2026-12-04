@@ -491,9 +491,8 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
     https://doc.qt.io/qt-6/qlogvalueaxisprivate.html#QLogValueAxisPrivate
     """
     #  QLogValueAxisPrivate::QLogValueAxisPrivate()
-    self._noteCreation(QLogValueAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN20QLogValueAxisPrivateC1Ev',
-    ))
+    self._noteCreation(QLogValueAxisPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QLogValueAxisPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

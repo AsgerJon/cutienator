@@ -128,10 +128,10 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     """
     #  QString QRemoteObjectPendingCallWatcher::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN31QRemoteObjectPendingCallWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,12 +257,13 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     """
     #  QRemoteObjectPendingCallWatcher::QRemoteObjectPendingCallWatcher(const
     #      QRemoteObjectPendingCall &call, QObject *parent)
-    self._noteCreation(QRemoteObjectPendingCallWatcher, lambda: Rituals.call(
-        'ritual_ZN31QRemoteObjectPendingCallWatcherC1ERK24QRemoteObjectPend'
-        'ingCallP7QObject',
-        self._valueOf(call, 'QRemoteObjectPendingCall'),
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QRemoteObjectPendingCallWatcher, lambda: Rituals.callFrom(
+            'QtRemoteObjects',
+            'ritual_ZN31QRemoteObjectPendingCallWatcherC1ERK24QRemoteObjectP'
+            'end' 'ingCallP7QObject',
+            self._valueOf(call, 'QRemoteObjectPendingCall'),
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

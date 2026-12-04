@@ -133,10 +133,9 @@ class QAbstractHttpServer(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractHttpServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QAbstractHttpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN19QAbstractHttpServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,10 +402,9 @@ class QAbstractHttpServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractHttpServer::QAbstractHttpServer(QObject *parent)
-    self._noteCreation(QAbstractHttpServer, lambda: Rituals.call(
-        'ritual_ZN19QAbstractHttpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN19QAbstractHttpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractHttpServerPrivate)
   @overload(QAbstractHttpServerPrivate, QObject)
@@ -437,11 +435,10 @@ class QAbstractHttpServer(QObject):
     """
     #  QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QAbstractHttpServer, lambda: Rituals.call(
+    self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

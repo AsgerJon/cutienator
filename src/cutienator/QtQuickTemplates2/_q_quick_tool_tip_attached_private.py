@@ -131,11 +131,10 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
     #  QQuickToolTipAttachedPrivate
     #      *QQuickToolTipAttachedPrivate::get(QQuickToolTipAttached
     #      *toolTipAttached)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN28QQuickToolTipAttachedPrivate3getEP21QQuickToolTipAttach'
-        'ed',
-        CuteMixin._addressOf(toolTipAttached),
-    )
+        'ed', CuteMixin._addressOf(toolTipAttached))
     return QQuickToolTipAttachedPrivate._cuteAt(address)
 
   @staticmethod
@@ -165,11 +164,10 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
     """
     #  void QQuickToolTipAttachedPrivate::maybeSetVisibleImplicitly(const
     #      QObject *attachee, bool visible)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN28QQuickToolTipAttachedPrivate25maybeSetVisibleImplicitly'
-        'EPK7QObjectb',
-        CuteMixin._addressOf(attachee, 'QObject'), visible,
-    )
+        'EPK7QObjectb', CuteMixin._addressOf(attachee, 'QObject'), visible)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,9 +615,10 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
     https://doc.qt.io/qt-6/qquicktooltipattachedprivate.html
     """
     #  QQuickToolTipAttachedPrivate::QQuickToolTipAttachedPrivate()
-    self._noteCreation(QQuickToolTipAttachedPrivate, lambda: Rituals.call(
-        'ritual_ZN28QQuickToolTipAttachedPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickToolTipAttachedPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN28QQuickToolTipAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

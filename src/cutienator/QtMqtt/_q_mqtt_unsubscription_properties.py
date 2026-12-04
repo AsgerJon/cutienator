@@ -182,9 +182,9 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttunsubscriptionproperties.html
     """
     #  QMqttUnsubscriptionProperties::QMqttUnsubscriptionProperties()
-    self._noteCreation(QMqttUnsubscriptionProperties, lambda: Rituals.call(
-        'ritual_ZN29QMqttUnsubscriptionPropertiesC1Ev',
-    ))
+    self._noteCreation(
+        QMqttUnsubscriptionProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN29QMqttUnsubscriptionPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QMqttUnsubscriptionProperties) -> None:
@@ -205,9 +205,10 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttUnsubscriptionProperties::QMqttUnsubscriptionProperties(const
     #      QMqttUnsubscriptionProperties &a0)
-    self._noteCreation(QMqttUnsubscriptionProperties, lambda: Rituals.call(
-        'ritual_ZN29QMqttUnsubscriptionPropertiesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(
+        QMqttUnsubscriptionProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN29QMqttUnsubscriptionPropertiesC1ERKS_',
+            self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

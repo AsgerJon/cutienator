@@ -322,9 +322,8 @@ class QCoapResourcePrivate(QSharedData):
     https://doc.qt.io/qt-6/qcoapresourceprivate.html#QCoapResourcePrivate
     """
     #  QCoapResourcePrivate::QCoapResourcePrivate()
-    self._noteCreation(QCoapResourcePrivate, lambda: Rituals.call(
-        'ritual_ZN20QCoapResourcePrivateC1Ev',
-    ))
+    self._noteCreation(QCoapResourcePrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN20QCoapResourcePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCoapResourcePrivate) -> None:
@@ -345,9 +344,9 @@ class QCoapResourcePrivate(QSharedData):
     """
     #  QCoapResourcePrivate::QCoapResourcePrivate(const QCoapResourcePrivate
     #      &other)
-    self._noteCreation(QCoapResourcePrivate, lambda: Rituals.call(
-        'ritual_ZN20QCoapResourcePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapResourcePrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN20QCoapResourcePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

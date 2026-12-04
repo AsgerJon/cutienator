@@ -181,9 +181,8 @@ class PageRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-pagerule.html#PageRule
     """
     #  QCss::PageRule::PageRule()
-    self._noteCreation(PageRule, lambda: Rituals.call(
-        'ritual_ZN4QCss8PageRuleC1Ev',
-    ))
+    self._noteCreation(PageRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss8PageRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PageRule) -> None:
@@ -201,9 +200,8 @@ class PageRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::PageRule::PageRule(const QCss::PageRule &other)
-    self._noteCreation(PageRule, lambda: Rituals.call(
-        'ritual_ZN4QCss8PageRuleC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PageRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss8PageRuleC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

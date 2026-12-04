@@ -134,9 +134,9 @@ class PromiseExecutionStateOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::PromiseExecutionStateOffsetStruct::
     #      PromiseExecutionStateOffsetStruct()
     self._noteCreation(
-        PromiseExecutionStateOffsetStruct, lambda: Rituals.call(
-            'ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructC1Ev',
-        ))
+        PromiseExecutionStateOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PromiseExecutionStateOffsetStruct) -> None:
@@ -161,11 +161,10 @@ class PromiseExecutionStateOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      PromiseExecutionStateOffsetStruct(const
     #      QV4::Heap::PromiseExecutionStateOffsetStruct &other)
     self._noteCreation(
-        PromiseExecutionStateOffsetStruct, lambda: Rituals.call(
+        PromiseExecutionStateOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructC1ERKS1_',
-            self._valueOf(other,
-            'QV4::Heap::PromiseExecutionStateOffsetStruct'),
-        ))
+            self._valueOf(other, 'QV4::Heap::PromiseExecutionStateOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

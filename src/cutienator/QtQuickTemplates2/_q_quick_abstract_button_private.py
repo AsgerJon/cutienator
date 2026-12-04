@@ -129,10 +129,10 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
     """
     #  QQuickAbstractButtonPrivate
     #      *QQuickAbstractButtonPrivate::get(QQuickAbstractButton *button)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN27QQuickAbstractButtonPrivate3getEP20QQuickAbstractButton',
-        CuteMixin._addressOf(button),
-    )
+        CuteMixin._addressOf(button))
     return QQuickAbstractButtonPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1150,9 +1150,8 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
     https://doc.qt.io/qt-6/qquickabstractbuttonprivate.html
     """
     #  QQuickAbstractButtonPrivate::QQuickAbstractButtonPrivate()
-    self._noteCreation(QQuickAbstractButtonPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickAbstractButtonPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickAbstractButtonPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN27QQuickAbstractButtonPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

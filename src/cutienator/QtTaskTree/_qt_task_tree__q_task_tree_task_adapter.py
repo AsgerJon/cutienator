@@ -166,9 +166,8 @@ class QTaskTreeTaskAdapter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-qtasktreetaskadapter.html
     """
     #  QtTaskTree::QTaskTreeTaskAdapter::QTaskTreeTaskAdapter()
-    self._noteCreation(QTaskTreeTaskAdapter, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1Ev',
-    ))
+    self._noteCreation(QTaskTreeTaskAdapter, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTaskTreeTaskAdapter) -> None:
@@ -190,10 +189,9 @@ class QTaskTreeTaskAdapter(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QTaskTreeTaskAdapter::QTaskTreeTaskAdapter(const
     #      QtTaskTree::QTaskTreeTaskAdapter &other)
-    self._noteCreation(QTaskTreeTaskAdapter, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QTaskTreeTaskAdapter, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

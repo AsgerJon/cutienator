@@ -283,10 +283,9 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaEnumField &lhs, const QOpcUaEnumField
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK15QOpcUaEnumFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK15QOpcUaEnumFieldS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -314,10 +313,9 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaEnumField &lhs, const QOpcUaEnumField
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK15QOpcUaEnumFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK15QOpcUaEnumFieldS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -342,9 +340,8 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaenumfield.html#QOpcUaEnumField
     """
     #  QOpcUaEnumField::QOpcUaEnumField()
-    self._noteCreation(QOpcUaEnumField, lambda: Rituals.call(
-        'ritual_ZN15QOpcUaEnumFieldC1Ev',
-    ))
+    self._noteCreation(QOpcUaEnumField, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaEnumField) -> None:
@@ -363,9 +360,9 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaEnumField::QOpcUaEnumField(const QOpcUaEnumField &other)
-    self._noteCreation(QOpcUaEnumField, lambda: Rituals.call(
-        'ritual_ZN15QOpcUaEnumFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaEnumField, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

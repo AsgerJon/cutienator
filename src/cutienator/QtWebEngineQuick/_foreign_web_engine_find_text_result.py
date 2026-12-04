@@ -134,9 +134,10 @@ class ForeignWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginefindtextresult.html
     """
     #  ForeignWebEngineFindTextResult::ForeignWebEngineFindTextResult()
-    self._noteCreation(ForeignWebEngineFindTextResult, lambda: Rituals.call(
-        'ritual_ZN30ForeignWebEngineFindTextResultC1Ev',
-    ))
+    self._noteCreation(
+        ForeignWebEngineFindTextResult, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN30ForeignWebEngineFindTextResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineFindTextResult) -> None:
@@ -158,10 +159,11 @@ class ForeignWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineFindTextResult::ForeignWebEngineFindTextResult(const
     #      ForeignWebEngineFindTextResult &other)
-    self._noteCreation(ForeignWebEngineFindTextResult, lambda: Rituals.call(
-        'ritual_ZN30ForeignWebEngineFindTextResultC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        ForeignWebEngineFindTextResult, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN30ForeignWebEngineFindTextResultC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

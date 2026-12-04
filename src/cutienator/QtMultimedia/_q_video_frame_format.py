@@ -230,11 +230,10 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     #  PixelFormat
     #      QVideoFrameFormat::pixelFormatFromImageFormat(QImage::Format
     #      format)
-    return QVideoFrameFormat.PixelFormat(Rituals.call(
+    return QVideoFrameFormat.PixelFormat(Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN17QVideoFrameFormat26pixelFormatFromImageFormatEN6QImage6'
-        'FormatE',
-        format.value,
-    ))
+        'FormatE', format.value))
 
   @staticmethod
   @overload(PixelFormat)
@@ -262,11 +261,10 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QImage::Format
     #      QVideoFrameFormat::imageFormatFromPixelFormat(PixelFormat format)
-    return QImage.Format(Rituals.call(
+    return QImage.Format(Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN17QVideoFrameFormat26imageFormatFromPixelFormatENS_11Pixe'
-        'lFormatE',
-        format.value,
-    ))
+        'lFormatE', format.value))
 
   @staticmethod
   @overload(PixelFormat)
@@ -293,11 +291,10 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QString QVideoFrameFormat::pixelFormatToString(QVideoFrameFormat::
     #      PixelFormat pixelFormat)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN17QVideoFrameFormat19pixelFormatToStringENS_11PixelFormat'
-        'E',
-        pixelFormat.value,
-    )
+        'E', pixelFormat.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,9 +962,8 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvideoframeformat.html#QVideoFrameFormat
     """
     #  QVideoFrameFormat::QVideoFrameFormat()
-    self._noteCreation(QVideoFrameFormat, lambda: Rituals.call(
-        'ritual_ZN17QVideoFrameFormatC1Ev',
-    ))
+    self._noteCreation(QVideoFrameFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QVideoFrameFormatC1Ev'))
 
   @overload(QSize, PixelFormat)
   def __init__(self, size: QSize, pixelFormat: PixelFormat) -> None:
@@ -990,10 +986,10 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoFrameFormat::QVideoFrameFormat(const QSize &size, PixelFormat
     #      pixelFormat)
-    self._noteCreation(QVideoFrameFormat, lambda: Rituals.call(
+    self._noteCreation(QVideoFrameFormat, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN17QVideoFrameFormatC1ERK5QSizeNS_11PixelFormatE',
-        self._valueOf(size), pixelFormat.value,
-    ))
+        self._valueOf(size), pixelFormat.value))
 
   @overload(THIS)
   def __init__(self, format: QVideoFrameFormat) -> None:
@@ -1013,9 +1009,9 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVideoFrameFormat::QVideoFrameFormat(const QVideoFrameFormat &format)
-    self._noteCreation(QVideoFrameFormat, lambda: Rituals.call(
-        'ritual_ZN17QVideoFrameFormatC1ERKS_', self._valueOf(format),
-    ))
+    self._noteCreation(QVideoFrameFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QVideoFrameFormatC1ERKS_',
+        self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

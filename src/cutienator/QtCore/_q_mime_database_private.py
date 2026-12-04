@@ -221,9 +221,8 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmimedatabaseprivate.html#QMimeDatabasePrivate
     """
     #  QMimeDatabasePrivate::QMimeDatabasePrivate()
-    self._noteCreation(QMimeDatabasePrivate, lambda: Rituals.call(
-        'ritual_ZN20QMimeDatabasePrivateC1Ev',
-    ))
+    self._noteCreation(QMimeDatabasePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QMimeDatabasePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

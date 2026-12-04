@@ -424,9 +424,9 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     #  QQmlPrivate::RegisterSingletonTypeAndRevisions::
     #      RegisterSingletonTypeAndRevisions()
     self._noteCreation(
-        RegisterSingletonTypeAndRevisions, lambda: Rituals.call(
-            'ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsC1Ev',
-        ))
+        RegisterSingletonTypeAndRevisions, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterSingletonTypeAndRevisions) -> None:
@@ -452,11 +452,10 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     #      RegisterSingletonTypeAndRevisions(const
     #      QQmlPrivate::RegisterSingletonTypeAndRevisions &other)
     self._noteCreation(
-        RegisterSingletonTypeAndRevisions, lambda: Rituals.call(
+        RegisterSingletonTypeAndRevisions, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsC1ERK'
-            'S0_',
-            self._valueOf(other),
-        ))
+            'S0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

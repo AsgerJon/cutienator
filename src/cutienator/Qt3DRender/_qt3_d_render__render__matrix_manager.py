@@ -96,9 +96,8 @@ class MatrixManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-matrixmanager.html#MatrixManager
     """
     #  Qt3DRender::Render::MatrixManager::MatrixManager()
-    self._noteCreation(MatrixManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13MatrixManagerC1Ev',
-    ))
+    self._noteCreation(MatrixManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13MatrixManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,10 +131,9 @@ class ChartColorAxisY(VerticalAxis):
       The text Qt gave back.
     """
     #  QString ChartColorAxisY::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15ChartColorAxisY2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15ChartColorAxisY2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,10 +318,10 @@ class ChartColorAxisY(VerticalAxis):
     """
     #  ChartColorAxisY::ChartColorAxisY(QColorAxis *axis, QGraphicsItem
     #      *item)
-    self._noteCreation(ChartColorAxisY, lambda: Rituals.call(
+    self._noteCreation(ChartColorAxisY, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN15ChartColorAxisYC1EP10QColorAxisP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -492,10 +492,10 @@ class QGraphicsLinearLayout(QGraphicsLayout):
     """
     #  QGraphicsLinearLayout::QGraphicsLinearLayout(QGraphicsLayoutItem
     #      *parent)
-    self._noteCreation(QGraphicsLinearLayout, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLinearLayout, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QGraphicsLinearLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
+        self._addressOf(parent, 'QGraphicsLayoutItem')))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QGraphicsLayoutItem)
@@ -526,11 +526,11 @@ class QGraphicsLinearLayout(QGraphicsLayout):
     """
     #  QGraphicsLinearLayout::QGraphicsLinearLayout(Qt::Orientation
     #      orientation, QGraphicsLayoutItem *parent)
-    self._noteCreation(QGraphicsLinearLayout, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLinearLayout, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QGraphicsLinearLayoutC1EN2Qt11OrientationEP19QGraphicsL'
-        'ayoutItem',
-        orientation.value, self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
+        'ayoutItem', orientation.value,
+        self._addressOf(parent, 'QGraphicsLayoutItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

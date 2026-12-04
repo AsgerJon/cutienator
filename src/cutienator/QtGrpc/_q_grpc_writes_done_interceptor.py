@@ -125,9 +125,8 @@ class QGrpcWritesDoneInterceptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgrpcwritesdoneinterceptor.html
     """
     #  QGrpcWritesDoneInterceptor::QGrpcWritesDoneInterceptor()
-    self._noteCreation(QGrpcWritesDoneInterceptor, lambda: Rituals.call(
-        'ritual_ZN26QGrpcWritesDoneInterceptorC1Ev',
-    ))
+    self._noteCreation(QGrpcWritesDoneInterceptor, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN26QGrpcWritesDoneInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

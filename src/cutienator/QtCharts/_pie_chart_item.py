@@ -146,10 +146,9 @@ class PieChartItem(ChartItem):
       The text Qt gave back.
     """
     #  QString PieChartItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12PieChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,10 +425,10 @@ class PieChartItem(ChartItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  PieChartItem::PieChartItem(QPieSeries *series, QGraphicsItem *item)
-    self._noteCreation(PieChartItem, lambda: Rituals.call(
+    self._noteCreation(PieChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN12PieChartItemC1EP10QPieSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -208,9 +208,9 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
       """
       #  QFileSystemIterator::DirStreamCloser::DirStreamCloser()
       self._noteCreation(
-          QFileSystemIterator.DirStreamCloser, lambda: Rituals.call(
-              'ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev',
-          ))
+          QFileSystemIterator.DirStreamCloser, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFileSystemIterator.DirStreamCloser) -> None:
@@ -233,10 +233,10 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
       #  QFileSystemIterator::DirStreamCloser::DirStreamCloser(const
       #      QFileSystemIterator::DirStreamCloser &other)
       self._noteCreation(
-          QFileSystemIterator.DirStreamCloser, lambda: Rituals.call(
+          QFileSystemIterator.DirStreamCloser, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN19QFileSystemIterator15DirStreamCloserC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

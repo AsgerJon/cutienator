@@ -347,9 +347,8 @@ class QStyleOptionComboBox(QStyleOptionComplex):
     https://doc.qt.io/qt-6/qstyleoptioncombobox.html#QStyleOptionComboBox
     """
     #  QStyleOptionComboBox::QStyleOptionComboBox()
-    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionComboBoxC1Ev',
-    ))
+    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionComboBoxC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionComboBox) -> None:
@@ -370,9 +369,9 @@ class QStyleOptionComboBox(QStyleOptionComplex):
     """
     #  QStyleOptionComboBox::QStyleOptionComboBox(const QStyleOptionComboBox
     #      &other)
-    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionComboBoxC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionComboBoxC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -391,9 +390,8 @@ class QStyleOptionComboBox(QStyleOptionComplex):
       Passed on as it is.
     """
     #  QStyleOptionComboBox::QStyleOptionComboBox(int version)
-    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionComboBoxC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionComboBoxC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

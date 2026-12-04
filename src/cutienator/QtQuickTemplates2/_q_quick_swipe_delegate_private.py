@@ -260,10 +260,10 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
     """
     #  QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(
     #      QQuickSwipeDelegate *control)
-    self._noteCreation(QQuickSwipeDelegatePrivate, lambda: Rituals.call(
+    self._noteCreation(QQuickSwipeDelegatePrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN26QQuickSwipeDelegatePrivateC1EP19QQuickSwipeDelegate',
-        self._addressOf(control),
-    ))
+        self._addressOf(control)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

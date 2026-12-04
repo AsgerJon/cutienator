@@ -145,10 +145,9 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
       The text Qt gave back.
     """
     #  QString QTextDocumentLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QTextDocumentLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextDocumentLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,10 +569,9 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
       object.
     """
     #  QTextDocumentLayout::QTextDocumentLayout(QTextDocument *doc)
-    self._noteCreation(QTextDocumentLayout, lambda: Rituals.call(
-        'ritual_ZN19QTextDocumentLayoutC1EP13QTextDocument',
-        self._addressOf(doc),
-    ))
+    self._noteCreation(QTextDocumentLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextDocumentLayoutC1EP13QTextDocument',
+        self._addressOf(doc)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

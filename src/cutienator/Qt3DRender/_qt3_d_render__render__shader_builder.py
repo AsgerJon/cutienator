@@ -108,9 +108,9 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
       The text Qt gave back.
     """
     #  QString Qt3DRender::Render::ShaderBuilder::getPrototypesFile()
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypesFileEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypesFileEv')
 
   @staticmethod
   @overload(str)
@@ -131,11 +131,10 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     """
     #  void Qt3DRender::Render::ShaderBuilder::setPrototypesFile(const
     #      QString &file)
-    Rituals.call(
+    Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13ShaderBuilder17setPrototypesFileERK7'
-        'QString',
-        file,
-    )
+        'QString', file)
 
   @staticmethod
   def getPrototypeNames() -> QStringList:
@@ -153,9 +152,9 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DRender::Render::ShaderBuilder::getPrototypeNames()
-    address = Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypeNamesEv',
-    )
+    address = Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypeNamesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,9 +636,8 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-shaderbuilder.html#ShaderBuilder
     """
     #  Qt3DRender::Render::ShaderBuilder::ShaderBuilder()
-    self._noteCreation(ShaderBuilder, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13ShaderBuilderC1Ev',
-    ))
+    self._noteCreation(ShaderBuilder, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderBuilderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -192,9 +192,9 @@ class QMqttMessageStatusProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttmessagestatusproperties.html
     """
     #  QMqttMessageStatusProperties::QMqttMessageStatusProperties()
-    self._noteCreation(QMqttMessageStatusProperties, lambda: Rituals.call(
-        'ritual_ZN28QMqttMessageStatusPropertiesC1Ev',
-    ))
+    self._noteCreation(
+        QMqttMessageStatusProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN28QMqttMessageStatusPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QMqttMessageStatusProperties) -> None:
@@ -215,9 +215,10 @@ class QMqttMessageStatusProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttMessageStatusProperties::QMqttMessageStatusProperties(const
     #      QMqttMessageStatusProperties &a0)
-    self._noteCreation(QMqttMessageStatusProperties, lambda: Rituals.call(
-        'ritual_ZN28QMqttMessageStatusPropertiesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(
+        QMqttMessageStatusProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN28QMqttMessageStatusPropertiesC1ERKS_',
+            self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

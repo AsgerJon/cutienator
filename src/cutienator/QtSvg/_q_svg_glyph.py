@@ -222,10 +222,9 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgGlyph::QSvgGlyph(const QString &unicode, const QPainterPath &path,
     #      qreal horizAdvX)
-    self._noteCreation(QSvgGlyph, lambda: Rituals.call(
-        'ritual_ZN9QSvgGlyphC1ERK7QStringRK12QPainterPathd',
-        unicode, self._valueOf(path), horizAdvX,
-    ))
+    self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgGlyphC1ERK7QStringRK12QPainterPathd',
+        unicode, self._valueOf(path), horizAdvX))
 
   @overload()
   def __init__(self) -> None:
@@ -236,9 +235,8 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsvgglyph.html#QSvgGlyph
     """
     #  QSvgGlyph::QSvgGlyph()
-    self._noteCreation(QSvgGlyph, lambda: Rituals.call(
-        'ritual_ZN9QSvgGlyphC1Ev',
-    ))
+    self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgGlyphC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSvgGlyph) -> None:
@@ -256,9 +254,8 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSvgGlyph::QSvgGlyph(const QSvgGlyph &other)
-    self._noteCreation(QSvgGlyph, lambda: Rituals.call(
-        'ritual_ZN9QSvgGlyphC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN9QSvgGlyphC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

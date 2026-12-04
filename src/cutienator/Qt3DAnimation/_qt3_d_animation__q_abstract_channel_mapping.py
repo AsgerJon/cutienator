@@ -128,10 +128,10 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     """
     #  QString Qt3DAnimation::QAbstractChannelMapping::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation23QAbstractChannelMapping2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,11 +236,11 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     """
     #  Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
     #      QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractChannelMapping, lambda: Rituals.call(
+    self._noteCreation(QAbstractChannelMapping, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation23QAbstractChannelMappingC1ERNS_30QAbstrac'
-        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

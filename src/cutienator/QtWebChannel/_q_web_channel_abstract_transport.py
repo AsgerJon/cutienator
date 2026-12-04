@@ -123,10 +123,9 @@ class QWebChannelAbstractTransport(QObject):
     """
     #  QString QWebChannelAbstractTransport::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28QWebChannelAbstractTransport2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebChannel', 'ritual_ZN28QWebChannelAbstractTransport2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,10 +228,11 @@ class QWebChannelAbstractTransport(QObject):
     """
     #  QWebChannelAbstractTransport::QWebChannelAbstractTransport(QObject
     #      *parent)
-    self._noteCreation(QWebChannelAbstractTransport, lambda: Rituals.call(
-        'ritual_ZN28QWebChannelAbstractTransportC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QWebChannelAbstractTransport, lambda: Rituals.callFrom(
+            'QtWebChannel',
+            'ritual_ZN28QWebChannelAbstractTransportC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

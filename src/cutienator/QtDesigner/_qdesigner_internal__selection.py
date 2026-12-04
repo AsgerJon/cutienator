@@ -285,9 +285,8 @@ class Selection(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-selection.html#Selection
     """
     #  qdesigner_internal::Selection::Selection()
-    self._noteCreation(Selection, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal9SelectionC1Ev',
-    ))
+    self._noteCreation(Selection, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9SelectionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Selection) -> None:
@@ -308,10 +307,9 @@ class Selection(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::Selection::Selection(const
     #      qdesigner_internal::Selection &other)
-    self._noteCreation(Selection, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal9SelectionC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Selection, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9SelectionC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

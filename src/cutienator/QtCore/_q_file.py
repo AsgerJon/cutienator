@@ -125,10 +125,9 @@ class QFile(QFileDevice):
       The text Qt gave back.
     """
     #  QString QFile::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN5QFile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -151,9 +150,8 @@ class QFile(QFileDevice):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QFile::encodeName(const QString &fileName)
-    address = Rituals.call(
-        'ritual_ZN5QFile10encodeNameERK7QString', fileName,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile10encodeNameERK7QString', fileName)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -179,10 +177,9 @@ class QFile(QFileDevice):
       The text Qt gave back.
     """
     #  QString QFile::decodeName(const QByteArray &localFileName)
-    return Rituals.call(
-        'ritual_ZN5QFile10decodeNameERK10QByteArray',
-        CuteMixin._valueOf(localFileName),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile10decodeNameERK10QByteArray',
+        CuteMixin._valueOf(localFileName))
 
   @staticmethod
   @overload(str)
@@ -206,9 +203,9 @@ class QFile(QFileDevice):
       The text Qt gave back.
     """
     #  QString QFile::decodeName(const char *localFileName)
-    return Rituals.call(
-        'ritual_ZN5QFile10decodeNameEPKc', CuteMixin._bytesOf(localFileName),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile10decodeNameEPKc',
+        CuteMixin._bytesOf(localFileName))
 
   @staticmethod
   def supportsMoveToTrash() -> bool:
@@ -218,7 +215,8 @@ class QFile(QFileDevice):
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#supportsMoveToTrash
     """
     #  bool QFile::supportsMoveToTrash()
-    return Rituals.call('ritual_ZN5QFile19supportsMoveToTrashEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile19supportsMoveToTrashEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,7 +326,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFile::exists(const QString &fileName)
-    return Rituals.call('ritual_ZN5QFile6existsERK7QString', fileName)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile6existsERK7QString', fileName)
 
   @overload()
   def symLinkTarget(self) -> str:
@@ -367,9 +366,8 @@ class QFile(QFileDevice):
       The text Qt gave back.
     """
     #  QString QFile::symLinkTarget(const QString &fileName)
-    return Rituals.call(
-        'ritual_ZN5QFile13symLinkTargetERK7QString', fileName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile13symLinkTargetERK7QString', fileName)
 
   def filesystemSymLinkTarget(self) -> str:
     """
@@ -441,9 +439,8 @@ class QFile(QFileDevice):
       The value standing for the combination Qt gave back.
     """
     #  Permissions QFile::permissions(const QString &filename)
-    return QFileDevice.Permissions(Rituals.call(
-        'ritual_ZN5QFile11permissionsERK7QString', filename,
-    ))
+    return QFileDevice.Permissions(Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile11permissionsERK7QString', filename))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,11 +508,10 @@ class QFile(QFileDevice):
     """
     #  bool QFile::setPermissions(const QString &filename, Permissions
     #      permissionSpec)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QFile14setPermissionsERK7QString6QFlagsIN11QFileDevice10'
-        'PermissionEE',
-        filename, permissionSpec.value,
-    )
+        'PermissionEE', filename, permissionSpec.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,7 +534,8 @@ class QFile(QFileDevice):
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
     """
     #  QFile::QFile()
-    self._noteCreation(QFile, lambda: Rituals.call('ritual_ZN5QFileC1Ev'))
+    self._noteCreation(QFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFileC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -555,9 +552,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QFile::QFile(const QString &name)
-    self._noteCreation(QFile, lambda: Rituals.call(
-        'ritual_ZN5QFileC1ERK7QString', name,
-    ))
+    self._noteCreation(QFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFileC1ERK7QString', name))
 
   @overload(QObject)
   @overload(NoneType)
@@ -576,9 +572,9 @@ class QFile(QFileDevice):
       object.
     """
     #  QFile::QFile(QObject *parent)
-    self._noteCreation(QFile, lambda: Rituals.call(
-        'ritual_ZN5QFileC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFileC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, QObject)
   @overload(str, NoneType)
@@ -600,10 +596,9 @@ class QFile(QFileDevice):
       object.
     """
     #  QFile::QFile(const QString &name, QObject *parent)
-    self._noteCreation(QFile, lambda: Rituals.call(
-        'ritual_ZN5QFileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFileC1ERK7QStringP7QObject', name,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QFilePrivate)
   @overload(QFilePrivate, QObject)
@@ -631,10 +626,9 @@ class QFile(QFileDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFile::QFile(QFilePrivate &dd, QObject *parent)
-    self._noteCreation(QFile, lambda: Rituals.call(
-        'ritual_ZN5QFileC1ER12QFilePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFileC1ER12QFilePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,7 +693,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFile::remove(const QString &fileName)
-    return Rituals.call('ritual_ZN5QFile6removeERK7QString', fileName)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile6removeERK7QString', fileName)
 
   @overload()
   def moveToTrash(self) -> bool:
@@ -736,10 +731,9 @@ class QFile(QFileDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  bool QFile::moveToTrash(const QString &fileName, QString *pathInTrash)
-    return Rituals.call(
-        'ritual_ZN5QFile11moveToTrashERK7QStringPS0_',
-        fileName, CuteMixin._addressOf(pathInTrash),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile11moveToTrashERK7QStringPS0_', fileName,
+        CuteMixin._addressOf(pathInTrash))
 
   @overload(str)
   def rename(self, newName: str) -> bool:
@@ -776,9 +770,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFile::rename(const QString &oldName, const QString &newName)
-    return Rituals.call(
-        'ritual_ZN5QFile6renameERK7QStringS2_', oldName, newName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile6renameERK7QStringS2_', oldName, newName)
 
   @overload(str)
   def link(self, newName: str) -> bool:
@@ -815,9 +808,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFile::link(const QString &fileName, const QString &newName)
-    return Rituals.call(
-        'ritual_ZN5QFile4linkERK7QStringS2_', fileName, newName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile4linkERK7QStringS2_', fileName, newName)
 
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
@@ -881,11 +873,10 @@ class QFile(QFileDevice):
     #      std::optional<QFileDevice::Permissions> perm)
     perm = CuteMixin._memoryOf(
         None if perm is None else [perm.value], ctypes.c_longlong)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN5QFile4copyERK7QStringS2_St8optionalI6QFlagsIN11QFileDevi'
-        'ce10PermissionEEE',
-        fileName, newName, perm[0],
-    )
+        'ce10PermissionEEE', fileName, newName, perm[0])
 
   @overload(QIODeviceBase.OpenMode)
   def open(self, flags: QIODeviceBase.OpenMode) -> bool:
@@ -1045,4 +1036,5 @@ class QFile(QFileDevice):
       Passed on as it is.
     """
     #  bool QFile::resize(const QString &filename, qint64 sz)
-    return Rituals.call('ritual_ZN5QFile6resizeERK7QStringx', filename, sz)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFile6resizeERK7QStringx', filename, sz)

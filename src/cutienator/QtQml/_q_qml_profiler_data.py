@@ -259,11 +259,10 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
     """
     #  QQmlProfilerData::QQmlProfilerData(qint64 time, int messageType,
     #      RangeType detailType, quintptr locationId)
-    self._noteCreation(QQmlProfilerData, lambda: Rituals.call(
+    self._noteCreation(QQmlProfilerData, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN16QQmlProfilerDataC1ExiN23QQmlProfilerDefinitions9RangeTy'
-        'peEy',
-        time, messageType, detailType.value, locationId,
-    ))
+        'peEy', time, messageType, detailType.value, locationId))
 
   @overload(THIS)
   def __init__(self, other: QQmlProfilerData) -> None:
@@ -282,9 +281,8 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
       Python's own.
     """
     #  QQmlProfilerData::QQmlProfilerData(const QQmlProfilerData &other)
-    self._noteCreation(QQmlProfilerData, lambda: Rituals.call(
-        'ritual_ZN16QQmlProfilerDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlProfilerData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlProfilerDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

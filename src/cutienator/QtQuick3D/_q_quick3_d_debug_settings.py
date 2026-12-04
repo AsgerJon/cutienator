@@ -163,10 +163,9 @@ class QQuick3DDebugSettings(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DDebugSettings::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DDebugSettings2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DDebugSettings2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -925,10 +924,9 @@ class QQuick3DDebugSettings(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DDebugSettings::QQuick3DDebugSettings(QObject *parent)
-    self._noteCreation(QQuick3DDebugSettings, lambda: Rituals.call(
-        'ritual_ZN21QQuick3DDebugSettingsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuick3DDebugSettings, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DDebugSettingsC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -356,10 +356,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #  QQmlJSImportVisitor::PendingMethodTypeAnnotations::
       #      PendingMethodTypeAnnotations()
       self._noteCreation(
-          QQmlJSImportVisitor.PendingMethodTypeAnnotations, lambda: Rituals.call(
+          QQmlJSImportVisitor.PendingMethodTypeAnnotations,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -388,11 +389,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #      PendingMethodTypeAnnotations(const
       #      QQmlJSImportVisitor::PendingMethodTypeAnnotations &other)
       self._noteCreation(
-          QQmlJSImportVisitor.PendingMethodTypeAnnotations, lambda: Rituals.call(
+          QQmlJSImportVisitor.PendingMethodTypeAnnotations,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,10 +650,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #  QQmlJSImportVisitor::PendingPropertyObjectBinding::
       #      PendingPropertyObjectBinding()
       self._noteCreation(
-          QQmlJSImportVisitor.PendingPropertyObjectBinding, lambda: Rituals.call(
+          QQmlJSImportVisitor.PendingPropertyObjectBinding,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -681,11 +683,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #      PendingPropertyObjectBinding(const
       #      QQmlJSImportVisitor::PendingPropertyObjectBinding &other)
       self._noteCreation(
-          QQmlJSImportVisitor.PendingPropertyObjectBinding, lambda: Rituals.call(
+          QQmlJSImportVisitor.PendingPropertyObjectBinding,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
-              'C1ERKS0_',
-              self._valueOf(other),
-          ))
+              'C1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -903,9 +905,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       """
       #  QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType()
       self._noteCreation(
-          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.call(
-              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev',
-          ))
+          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -931,10 +933,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #  QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType(const
       #      QQmlJSImportVisitor::PendingPropertyType &other)
       self._noteCreation(
-          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.call(
+          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1149,9 +1151,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       """
       #  QQmlJSImportVisitor::RequiredProperty::RequiredProperty()
       self._noteCreation(
-          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.call(
-              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1Ev',
-          ))
+          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImportVisitor.RequiredProperty) -> None:
@@ -1174,10 +1176,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #  QQmlJSImportVisitor::RequiredProperty::RequiredProperty(const
       #      QQmlJSImportVisitor::RequiredProperty &other)
       self._noteCreation(
-          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.call(
+          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1364,9 +1366,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       """
       #  QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding()
       self._noteCreation(
-          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.call(
-              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev',
-          ))
+          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImportVisitor.UnfinishedBinding) -> None:
@@ -1389,10 +1391,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       #  QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding(const
       #      QQmlJSImportVisitor::UnfinishedBinding &other)
       self._noteCreation(
-          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.call(
+          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1463,11 +1465,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     #  QString QQmlJSImportVisitor::implicitImportDirectory(const QString
     #      &localFile, const QQmlJSResourceFileMapper *mapper)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN19QQmlJSImportVisitor23implicitImportDirectoryERK7QString'
-        'PK24QQmlJSResourceFileMapper',
-        localFile, CuteMixin._addressOf(mapper),
-    )
+        'PK24QQmlJSResourceFileMapper', localFile,
+        CuteMixin._addressOf(mapper))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2364,12 +2366,12 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     #      const QStringList &qmldirFiles)
     if qmldirFiles is None:
       qmldirFiles = QStringList()
-    self._noteCreation(QQmlJSImportVisitor, lambda: Rituals.call(
+    self._noteCreation(QQmlJSImportVisitor, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN19QQmlJSImportVisitorC1EP14QQmlJSImporterP12QQmlJSLoggerR'
-        'K7QStringRK5QListIS4_E',
-        self._addressOf(importer), self._addressOf(logger),
-        implicitImportDirectory, self._valueOf(qmldirFiles),
-    ))
+        'K7QStringRK5QListIS4_E', self._addressOf(importer),
+        self._addressOf(logger), implicitImportDirectory,
+        self._valueOf(qmldirFiles)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,10 +137,9 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
     """
     #  QString QQuick3DDirectionalLight::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQuick3DDirectionalLight2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DDirectionalLight2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,10 +584,9 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
     """
     #  QQuick3DDirectionalLight::QQuick3DDirectionalLight(QQuick3DNode
     #      *parent)
-    self._noteCreation(QQuick3DDirectionalLight, lambda: Rituals.call(
-        'ritual_ZN24QQuick3DDirectionalLightC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DDirectionalLight, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DDirectionalLightC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

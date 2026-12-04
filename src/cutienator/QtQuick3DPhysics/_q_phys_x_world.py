@@ -198,9 +198,8 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qphysxworld.html#QPhysXWorld
     """
     #  QPhysXWorld::QPhysXWorld()
-    self._noteCreation(QPhysXWorld, lambda: Rituals.call(
-        'ritual_ZN11QPhysXWorldC1Ev',
-    ))
+    self._noteCreation(QPhysXWorld, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN11QPhysXWorldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPhysXWorld) -> None:
@@ -218,9 +217,9 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPhysXWorld::QPhysXWorld(const QPhysXWorld &other)
-    self._noteCreation(QPhysXWorld, lambda: Rituals.call(
-        'ritual_ZN11QPhysXWorldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPhysXWorld, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN11QPhysXWorldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,10 +116,10 @@ class QNetworkInterfacePrivate(QSharedData):
     """
     #  QString QNetworkInterfacePrivate::makeHwAddress(int len, uchar *data)
     data = ctypes.c_ubyte()
-    given = Rituals.call(
-        'ritual_ZN24QNetworkInterfacePrivate13makeHwAddressEiPh',
-        len, ctypes.addressof(data),
-    )
+    given = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN24QNetworkInterfacePrivate13makeHwAddressEiPh', len,
+        ctypes.addressof(data))
     return given, data.value
 
   @staticmethod
@@ -153,11 +153,11 @@ class QNetworkInterfacePrivate(QSharedData):
     """
     #  void QNetworkInterfacePrivate::calculateDnsEligibility(
     #      QNetworkAddressEntry *entry, bool isTemporary, bool isDeprecated)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN24QNetworkInterfacePrivate23calculateDnsEligibilityEP20QN'
-        'etworkAddressEntrybb',
-        CuteMixin._addressOf(entry), isTemporary, isDeprecated,
-    )
+        'etworkAddressEntrybb', CuteMixin._addressOf(entry), isTemporary,
+        isDeprecated)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,9 +421,8 @@ class QNetworkInterfacePrivate(QSharedData):
     https://doc.qt.io/qt-6/qnetworkinterfaceprivate.html
     """
     #  QNetworkInterfacePrivate::QNetworkInterfacePrivate()
-    self._noteCreation(QNetworkInterfacePrivate, lambda: Rituals.call(
-        'ritual_ZN24QNetworkInterfacePrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkInterfacePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QNetworkInterfacePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

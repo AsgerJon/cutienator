@@ -88,9 +88,9 @@ class Signal(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QV4::CompiledData::Signal::calculateSize(int nParameters)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData6Signal13calculateSizeEi', nParameters,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData6Signal13calculateSizeEi',
+        nParameters)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,9 +272,8 @@ class Signal(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-signal.html#Signal
     """
     #  QV4::CompiledData::Signal::Signal()
-    self._noteCreation(Signal, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData6SignalC1Ev',
-    ))
+    self._noteCreation(Signal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData6SignalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Signal) -> None:
@@ -294,9 +293,9 @@ class Signal(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Signal::Signal(const QV4::CompiledData::Signal
     #      &other)
-    self._noteCreation(Signal, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData6SignalC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Signal, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData6SignalC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

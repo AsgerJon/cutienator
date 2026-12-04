@@ -320,9 +320,8 @@ class QRhiTexture(QRhiResource):
       https://doc.qt.io/qt-6/qrhitexture-nativetexture.html#NativeTexture
       """
       #  QRhiTexture::NativeTexture::NativeTexture()
-      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.call(
-          'ritual_ZN11QRhiTexture13NativeTextureC1Ev',
-      ))
+      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QRhiTexture13NativeTextureC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiTexture.NativeTexture) -> None:
@@ -343,10 +342,9 @@ class QRhiTexture(QRhiResource):
       """
       #  QRhiTexture::NativeTexture::NativeTexture(const
       #      QRhiTexture::NativeTexture &other)
-      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.call(
-          'ritual_ZN11QRhiTexture13NativeTextureC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QRhiTexture13NativeTextureC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,9 +500,8 @@ class QRhiTexture(QRhiResource):
       https://doc.qt.io/qt-6/qrhitexture-viewformat.html#ViewFormat
       """
       #  QRhiTexture::ViewFormat::ViewFormat()
-      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.call(
-          'ritual_ZN11QRhiTexture10ViewFormatC1Ev',
-      ))
+      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QRhiTexture10ViewFormatC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiTexture.ViewFormat) -> None:
@@ -525,9 +522,9 @@ class QRhiTexture(QRhiResource):
       """
       #  QRhiTexture::ViewFormat::ViewFormat(const QRhiTexture::ViewFormat
       #      &other)
-      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.call(
-          'ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1243,12 +1240,12 @@ class QRhiTexture(QRhiResource):
     #  QRhiTexture::QRhiTexture(QRhiImplementation *rhi, Format format_,
     #      const QSize &pixelSize_, int depth_, int arraySize_, int
     #      sampleCount_, Flags flags_)
-    self._noteCreation(QRhiTexture, lambda: Rituals.call(
+    self._noteCreation(QRhiTexture, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QRhiTextureC1EP18QRhiImplementationNS_6FormatERK5QSizei'
-        'ii6QFlagsINS_4FlagEE',
-        self._addressOf(rhi), format_.value, self._valueOf(pixelSize_),
-        depth_, arraySize_, sampleCount_, flags_.value,
-    ))
+        'ii6QFlagsINS_4FlagEE', self._addressOf(rhi), format_.value,
+        self._valueOf(pixelSize_), depth_, arraySize_, sampleCount_,
+        flags_.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

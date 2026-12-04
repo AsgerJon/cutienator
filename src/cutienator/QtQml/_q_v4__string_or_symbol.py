@@ -83,7 +83,8 @@ class StringOrSymbol(QV4.Managed):
       no object.
     """
     #  const QV4::VTable *QV4::StringOrSymbol::staticVTable()
-    address = Rituals.call('ritual_ZN3QV414StringOrSymbol12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414StringOrSymbol12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -105,10 +106,10 @@ class StringOrSymbol(QV4.Managed):
       object.
     """
     #  void QV4::StringOrSymbol::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414StringOrSymbol14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        CuteMixin._addressOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

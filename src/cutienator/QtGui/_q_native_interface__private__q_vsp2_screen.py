@@ -192,9 +192,9 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen-typeinfo.html
       """
       #  QNativeInterface::Private::QVsp2Screen::TypeInfo::TypeInfo()
-      self._noteCreation(QVsp2Screen.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QVsp2Screen.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
+          'ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVsp2Screen.TypeInfo) -> None:
@@ -217,11 +217,10 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::Private::QVsp2Screen::TypeInfo::TypeInfo(const
       #      QNativeInterface::Private::QVsp2Screen::TypeInfo &other)
-      self._noteCreation(QVsp2Screen.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QVsp2Screen.TypeInfo, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoC1ERKS2'
-          '_',
-          self._valueOf(other),
-      ))
+          '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

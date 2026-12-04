@@ -134,10 +134,9 @@ class PolarChartAxis(ChartAxisElement):
       The text Qt gave back.
     """
     #  QString PolarChartAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14PolarChartAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14PolarChartAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,11 +325,11 @@ class PolarChartAxis(ChartAxisElement):
     """
     #  PolarChartAxis::PolarChartAxis(QAbstractAxis *axis, QGraphicsItem
     #      *item, bool intervalAxis)
-    self._noteCreation(PolarChartAxis, lambda: Rituals.call(
+    self._noteCreation(PolarChartAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14PolarChartAxisC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis,
-    ))
+        intervalAxis))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

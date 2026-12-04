@@ -141,10 +141,9 @@ class QStyleKitStyle(QCommonStyle):
       The text Qt gave back.
     """
     #  QString QStyleKitStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QStyleKitStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,9 +691,8 @@ class QStyleKitStyle(QCommonStyle):
     Qt's own words: https://doc.qt.io/qt-6/qstylekitstyle.html#QStyleKitStyle
     """
     #  QStyleKitStyle::QStyleKitStyle()
-    self._noteCreation(QStyleKitStyle, lambda: Rituals.call(
-        'ritual_ZN14QStyleKitStyleC1Ev',
-    ))
+    self._noteCreation(QStyleKitStyle, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1Ev'))
 
   @overload(str)
   def __init__(self, filePath: str) -> None:
@@ -711,9 +709,9 @@ class QStyleKitStyle(QCommonStyle):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QStyleKitStyle::QStyleKitStyle(const QString &filePath)
-    self._noteCreation(QStyleKitStyle, lambda: Rituals.call(
-        'ritual_ZN14QStyleKitStyleC1ERK7QString', filePath,
-    ))
+    self._noteCreation(QStyleKitStyle, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1ERK7QString',
+        filePath))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

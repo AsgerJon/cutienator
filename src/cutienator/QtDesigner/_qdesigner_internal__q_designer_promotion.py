@@ -314,11 +314,10 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     """
     #  qdesigner_internal::QDesignerPromotion::QDesignerPromotion(
     #      QDesignerFormEditorInterface *core)
-    self._noteCreation(QDesignerPromotion, lambda: Rituals.call(
+    self._noteCreation(QDesignerPromotion, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18QDesignerPromotionC1EP28QDesignerFo'
-        'rmEditorInterface',
-        self._addressOf(core),
-    ))
+        'rmEditorInterface', self._addressOf(core)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

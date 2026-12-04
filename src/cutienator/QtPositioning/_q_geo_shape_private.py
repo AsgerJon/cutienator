@@ -348,9 +348,9 @@ class QGeoShapePrivate(QSharedData):
       Passed on as its number.
     """
     #  QGeoShapePrivate::QGeoShapePrivate(QGeoShape::ShapeType type)
-    self._noteCreation(QGeoShapePrivate, lambda: Rituals.call(
-        'ritual_ZN16QGeoShapePrivateC1EN9QGeoShape9ShapeTypeE', type.value,
-    ))
+    self._noteCreation(QGeoShapePrivate, lambda: Rituals.callFrom(
+        'QtPositioning',
+        'ritual_ZN16QGeoShapePrivateC1EN9QGeoShape9ShapeTypeE', type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

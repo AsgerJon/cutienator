@@ -96,10 +96,10 @@ class QRestReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QRestReplyPrivate::contentCharset(const QNetworkReply
     #      *reply)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN17QRestReplyPrivate14contentCharsetEPK13QNetworkReply',
-        CuteMixin._addressOf(reply),
-    )
+        CuteMixin._addressOf(reply))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -149,9 +149,8 @@ class QRestReplyPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrestreplyprivate.html#QRestReplyPrivate
     """
     #  QRestReplyPrivate::QRestReplyPrivate()
-    self._noteCreation(QRestReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN17QRestReplyPrivateC1Ev',
-    ))
+    self._noteCreation(QRestReplyPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QRestReplyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

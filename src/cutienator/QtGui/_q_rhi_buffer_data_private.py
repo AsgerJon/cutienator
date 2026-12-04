@@ -179,9 +179,8 @@ class QRhiBufferDataPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhibufferdataprivate.html#QRhiBufferDataPrivate
     """
     #  QRhiBufferDataPrivate::QRhiBufferDataPrivate()
-    self._noteCreation(QRhiBufferDataPrivate, lambda: Rituals.call(
-        'ritual_ZN21QRhiBufferDataPrivateC1Ev',
-    ))
+    self._noteCreation(QRhiBufferDataPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QRhiBufferDataPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

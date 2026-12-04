@@ -105,10 +105,10 @@ class QGeoPositionInfoPrivate(QSharedData):
     """
     #  QGeoPositionInfoPrivate *QGeoPositionInfoPrivate::get(const
     #      QGeoPositionInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN23QGeoPositionInfoPrivate3getERK16QGeoPositionInfo',
-        CuteMixin._valueOf(info),
-    )
+        CuteMixin._valueOf(info))
     return QGeoPositionInfoPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,9 +272,8 @@ class QGeoPositionInfoPrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeopositioninfoprivate.html
     """
     #  QGeoPositionInfoPrivate::QGeoPositionInfoPrivate()
-    self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN23QGeoPositionInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN23QGeoPositionInfoPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoPositionInfoPrivate) -> None:
@@ -295,9 +294,9 @@ class QGeoPositionInfoPrivate(QSharedData):
     """
     #  QGeoPositionInfoPrivate::QGeoPositionInfoPrivate(const
     #      QGeoPositionInfoPrivate &other)
-    self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN23QGeoPositionInfoPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN23QGeoPositionInfoPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

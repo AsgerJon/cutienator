@@ -115,10 +115,9 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QWaylandViewporter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QWaylandViewporter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -135,7 +134,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandViewporter::interface()
-    return Rituals.call('ritual_ZN18QWaylandViewporter9interfaceEv')
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporter9interfaceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +221,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandviewporter.html#QWaylandViewporter
     """
     #  QWaylandViewporter::QWaylandViewporter()
-    self._noteCreation(QWaylandViewporter, lambda: Rituals.call(
-        'ritual_ZN18QWaylandViewporterC1Ev',
-    ))
+    self._noteCreation(QWaylandViewporter, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporterC1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -244,10 +243,10 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QWaylandViewporter::QWaylandViewporter(QWaylandCompositor *compositor)
-    self._noteCreation(QWaylandViewporter, lambda: Rituals.call(
+    self._noteCreation(QWaylandViewporter, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN18QWaylandViewporterC1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+        self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

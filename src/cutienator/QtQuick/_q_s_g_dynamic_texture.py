@@ -119,10 +119,9 @@ class QSGDynamicTexture(QSGTexture):
       The text Qt gave back.
     """
     #  QString QSGDynamicTexture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QSGDynamicTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGDynamicTexture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +212,8 @@ class QSGDynamicTexture(QSGTexture):
     https://doc.qt.io/qt-6/qsgdynamictexture.html#QSGDynamicTexture
     """
     #  QSGDynamicTexture::QSGDynamicTexture()
-    self._noteCreation(QSGDynamicTexture, lambda: Rituals.call(
-        'ritual_ZN17QSGDynamicTextureC1Ev',
-    ))
+    self._noteCreation(QSGDynamicTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGDynamicTextureC1Ev'))
 
   @overload(QSGTexturePrivate)
   def __init__(self, dd: QSGTexturePrivate) -> None:
@@ -235,10 +233,9 @@ class QSGDynamicTexture(QSGTexture):
       change: the change is seen in the object.
     """
     #  QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)
-    self._noteCreation(QSGDynamicTexture, lambda: Rituals.call(
-        'ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QSGDynamicTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

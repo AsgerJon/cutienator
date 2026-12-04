@@ -124,9 +124,8 @@ class RequiredProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/requiredproperties.html#RequiredProperties
     """
     #  RequiredProperties::RequiredProperties()
-    self._noteCreation(RequiredProperties, lambda: Rituals.call(
-        'ritual_ZN18RequiredPropertiesC1Ev',
-    ))
+    self._noteCreation(RequiredProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18RequiredPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RequiredProperties) -> None:
@@ -147,9 +146,9 @@ class RequiredProperties(CuteMixin, metaclass=MetaCute):
     """
     #  RequiredProperties::RequiredProperties(const RequiredProperties
     #      &other)
-    self._noteCreation(RequiredProperties, lambda: Rituals.call(
-        'ritual_ZN18RequiredPropertiesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(RequiredProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18RequiredPropertiesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

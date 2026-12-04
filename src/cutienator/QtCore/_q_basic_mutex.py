@@ -76,7 +76,8 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QMutexPrivate *QBasicMutex::dummyLocked()
-    address = Rituals.call('ritual_ZN11QBasicMutex11dummyLockedEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QBasicMutex11dummyLockedEv')
     from . import QMutexPrivate
     return QMutexPrivate._cuteAt(address)
 
@@ -125,9 +126,8 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbasicmutex.html#QBasicMutex
     """
     #  QBasicMutex::QBasicMutex()
-    self._noteCreation(QBasicMutex, lambda: Rituals.call(
-        'ritual_ZN11QBasicMutexC1Ev',
-    ))
+    self._noteCreation(QBasicMutex, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QBasicMutexC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

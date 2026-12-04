@@ -324,9 +324,11 @@ class Renderer(QSGRenderer):
       """
       #  QSGBatchRenderer::Renderer::PreparedRenderBatch::
       #      PreparedRenderBatch()
-      self._noteCreation(Renderer.PreparedRenderBatch, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1Ev',
-      ))
+      self._noteCreation(
+          Renderer.PreparedRenderBatch, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(self, other: Renderer.PreparedRenderBatch) -> None:
@@ -350,11 +352,11 @@ class Renderer(QSGRenderer):
       #  QSGBatchRenderer::Renderer::PreparedRenderBatch::
       #      PreparedRenderBatch(const
       #      QSGBatchRenderer::Renderer::PreparedRenderBatch &other)
-      self._noteCreation(Renderer.PreparedRenderBatch, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1ERKS1'
-          '_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Renderer.PreparedRenderBatch, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1ER'
+              'KS1' '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -747,9 +749,10 @@ class Renderer(QSGRenderer):
       https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-renderpasscontext.html
       """
       #  QSGBatchRenderer::Renderer::RenderPassContext::RenderPassContext()
-      self._noteCreation(Renderer.RenderPassContext, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev',
-      ))
+      self._noteCreation(
+          Renderer.RenderPassContext, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Renderer.RenderPassContext) -> None:
@@ -773,10 +776,11 @@ class Renderer(QSGRenderer):
       #  QSGBatchRenderer::Renderer::RenderPassContext::
       #      RenderPassContext(const
       #      QSGBatchRenderer::Renderer::RenderPassContext &other)
-      self._noteCreation(Renderer.RenderPassContext, lambda: Rituals.call(
-          'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Renderer.RenderPassContext, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1ERKS'
+              '1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1127,10 +1131,10 @@ class Renderer(QSGRenderer):
       #  QSGBatchRenderer::Renderer::StencilClipCommonData::
       #      StencilClipCommonData()
       self._noteCreation(
-          Renderer.StencilClipCommonData, lambda: Rituals.call(
+          Renderer.StencilClipCommonData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
-              '1Ev',
-          ))
+              '1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Renderer.StencilClipCommonData) -> None:
@@ -1156,11 +1160,10 @@ class Renderer(QSGRenderer):
       #      StencilClipCommonData(const
       #      QSGBatchRenderer::Renderer::StencilClipCommonData &other)
       self._noteCreation(
-          Renderer.StencilClipCommonData, lambda: Rituals.call(
+          Renderer.StencilClipCommonData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
-              '1ERKS1_',
-              self._valueOf(other),
-          ))
+              '1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2371,11 +2374,11 @@ class Renderer(QSGRenderer):
     """
     #  QSGBatchRenderer::Renderer::Renderer(QSGDefaultRenderContext *ctx,
     #      QSGRendererInterface::RenderMode renderMode)
-    self._noteCreation(Renderer, lambda: Rituals.call(
+    self._noteCreation(Renderer, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGBatchRenderer8RendererC1EP23QSGDefaultRenderContextN'
-        '20QSGRendererInterface10RenderModeE',
-        self._addressOf(ctx), renderMode.value,
-    ))
+        '20QSGRendererInterface10RenderModeE', self._addressOf(ctx),
+        renderMode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,10 +147,9 @@ class QQuickFlickableVisibleArea(QObject):
     """
     #  QString QQuickFlickableVisibleArea::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QQuickFlickableVisibleArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickFlickableVisibleArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,10 +425,10 @@ class QQuickFlickableVisibleArea(QObject):
     """
     #  QQuickFlickableVisibleArea::QQuickFlickableVisibleArea(QQuickFlickable
     #      *parent)
-    self._noteCreation(QQuickFlickableVisibleArea, lambda: Rituals.call(
+    self._noteCreation(QQuickFlickableVisibleArea, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QQuickFlickableVisibleAreaC1EP15QQuickFlickable',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

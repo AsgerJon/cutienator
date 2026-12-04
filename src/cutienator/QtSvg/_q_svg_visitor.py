@@ -429,9 +429,8 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsvgvisitor.html#QSvgVisitor
     """
     #  QSvgVisitor::QSvgVisitor()
-    self._noteCreation(QSvgVisitor, lambda: Rituals.call(
-        'ritual_ZN11QSvgVisitorC1Ev',
-    ))
+    self._noteCreation(QSvgVisitor, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN11QSvgVisitorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

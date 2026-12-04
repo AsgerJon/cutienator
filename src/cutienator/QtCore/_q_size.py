@@ -520,10 +520,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  bool operator==(const QSize &lhs, const QSize &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK5QSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK5QSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -548,10 +547,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  bool operator!=(const QSize &lhs, const QSize &rhs)
-    return Rituals.call(
-        'ritual_ZneRK5QSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK5QSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -582,10 +580,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize operator+(const QSize &s1, const QSize &s2)
-    address = Rituals.call(
-        'ritual_ZplRK5QSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(s2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZplRK5QSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(s2))
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -617,10 +614,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize operator-(const QSize &s1, const QSize &s2)
-    address = Rituals.call(
-        'ritual_ZmiRK5QSizeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(s2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmiRK5QSizeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(s2))
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -652,9 +648,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize operator*(const QSize &s, qreal c)
-    address = Rituals.call(
-        'ritual_ZmlRK5QSized', CuteMixin._valueOf(self), c,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmlRK5QSized', CuteMixin._valueOf(self), c)
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -686,9 +681,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize operator*(qreal c, const QSize &s)
-    address = Rituals.call(
-        'ritual_ZmldRK5QSize', c, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmldRK5QSize', c, CuteMixin._valueOf(self))
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -720,9 +714,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize operator/(const QSize &s, qreal c)
-    address = Rituals.call(
-        'ritual_ZdvRK5QSized', CuteMixin._valueOf(self), c,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZdvRK5QSized', CuteMixin._valueOf(self), c)
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -747,7 +740,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsize.html#QSize
     """
     #  QSize::QSize()
-    self._noteCreation(QSize, lambda: Rituals.call('ritual_ZN5QSizeC1Ev'))
+    self._noteCreation(QSize, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QSizeC1Ev'))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -767,9 +761,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSize::QSize(int w, int h)
-    self._noteCreation(QSize, lambda: Rituals.call(
-        'ritual_ZN5QSizeC1Eii', w, h,
-    ))
+    self._noteCreation(QSize, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QSizeC1Eii', w, h))
 
   @overload(THIS)
   def __init__(self, other: QSize) -> None:
@@ -786,9 +779,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QSize::QSize(const QSize &other)
-    self._noteCreation(QSize, lambda: Rituals.call(
-        'ritual_ZN5QSizeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSize, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QSizeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

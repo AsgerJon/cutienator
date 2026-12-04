@@ -137,10 +137,9 @@ class QQuickCustomAffector(QQuickParticleAffector):
       The text Qt gave back.
     """
     #  QString QQuickCustomAffector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickCustomAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickCustomAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,10 +506,10 @@ class QQuickCustomAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickCustomAffector::QQuickCustomAffector(QQuickItem *parent)
-    self._noteCreation(QQuickCustomAffector, lambda: Rituals.call(
+    self._noteCreation(QQuickCustomAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN20QQuickCustomAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

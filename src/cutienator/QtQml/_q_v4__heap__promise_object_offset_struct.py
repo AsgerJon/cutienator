@@ -129,9 +129,8 @@ class PromiseObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-promiseobjectoffsetstruct.html
     """
     #  QV4::Heap::PromiseObjectOffsetStruct::PromiseObjectOffsetStruct()
-    self._noteCreation(PromiseObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25PromiseObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(PromiseObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25PromiseObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PromiseObjectOffsetStruct) -> None:
@@ -153,10 +152,9 @@ class PromiseObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::PromiseObjectOffsetStruct::PromiseObjectOffsetStruct(const
     #      QV4::Heap::PromiseObjectOffsetStruct &other)
-    self._noteCreation(PromiseObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25PromiseObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::PromiseObjectOffsetStruct'),
-    ))
+    self._noteCreation(PromiseObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25PromiseObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -341,9 +341,9 @@ class QQmlComponentPrivate(QObjectPrivate):
       """
       #  QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError()
       self._noteCreation(
-          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.call(
-              'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1Ev',
-          ))
+          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1Ev'))
 
     @overload(QQmlError)
     def __init__(self, error: QQmlError) -> None:
@@ -365,11 +365,10 @@ class QQmlComponentPrivate(QObjectPrivate):
       #  QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError(QQmlError
       #      error)
       self._noteCreation(
-          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.call(
+          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1E9QQmlEr'
-              'ror',
-              self._valueOf(error),
-          ))
+              'ror', self._valueOf(error)))
 
     @overload(QQmlError, bool)
     def __init__(self, error: QQmlError, transient: bool) -> None:
@@ -394,11 +393,10 @@ class QQmlComponentPrivate(QObjectPrivate):
       #  QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError(QQmlError
       #      error, bool transient)
       self._noteCreation(
-          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.call(
+          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1E9QQmlEr'
-              'rorb',
-              self._valueOf(error), transient,
-          ))
+              'rorb', self._valueOf(error), transient))
 
     @overload(THIS)
     def __init__(
@@ -424,10 +422,10 @@ class QQmlComponentPrivate(QObjectPrivate):
       #  QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError(const
       #      QQmlComponentPrivate::AnnotatedQmlError &other)
       self._noteCreation(
-          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.call(
+          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,9 +707,9 @@ class QQmlComponentPrivate(QObjectPrivate):
       """
       #  QQmlComponentPrivate::ConstructionState::ConstructionState()
       self._noteCreation(
-          QQmlComponentPrivate.ConstructionState, lambda: Rituals.call(
-              'ritual_ZN20QQmlComponentPrivate17ConstructionStateC1Ev',
-          ))
+          QQmlComponentPrivate.ConstructionState, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN20QQmlComponentPrivate17ConstructionStateC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1129,16 +1127,15 @@ class QQmlComponentPrivate(QObjectPrivate):
     #      *engine, QV4::QmlContext *qmlContext, const QV4::Value &o, const
     #      QV4::Value &v, RequiredProperties *requiredProperties, QObject
     #      *createdComponent, const QQmlObjectCreator *creator)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate20setInitialPropertiesEPN3QV415Exec'
         'utionEngineEPNS0_10QmlContextERKNS0_5ValueES7_P18RequiredPropertie'
-        'sP7QObjectPK17QQmlObjectCreator',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(qmlContext),
-        CuteMixin._valueOf(o), CuteMixin._valueOf(v),
-        CuteMixin._addressOf(requiredProperties),
+        'sP7QObjectPK17QQmlObjectCreator', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(qmlContext), CuteMixin._valueOf(o),
+        CuteMixin._valueOf(v), CuteMixin._addressOf(requiredProperties),
         CuteMixin._addressOf(createdComponent, 'QObject'),
-        CuteMixin._addressOf(creator),
-    )
+        CuteMixin._addressOf(creator))
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
@@ -1202,11 +1199,11 @@ class QQmlComponentPrivate(QObjectPrivate):
     """
     #  QQmlError QQmlComponentPrivate::unsetRequiredPropertyToQQmlError(const
     #      RequiredPropertyInfo &unsetRequiredProperty)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate32unsetRequiredPropertyToQQmlErrorE'
         'RK20RequiredPropertyInfo',
-        CuteMixin._valueOf(unsetRequiredProperty),
-    )
+        CuteMixin._valueOf(unsetRequiredProperty))
     from . import QQmlError
     return QQmlError._cuteOwning(address)
 
@@ -1249,12 +1246,12 @@ class QQmlComponentPrivate(QObjectPrivate):
     """
     #  void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
     #      *enginePriv, QObject *object, DeferredState *deferredState)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate13beginDeferredEP17QQmlEnginePrivat'
         'eP7QObjectPSt6vectorINS_17ConstructionStateESaIS5_EE',
-        CuteMixin._addressOf(enginePriv), CuteMixin._addressOf(object,
-        'QObject'), deferredState,
-    )
+        CuteMixin._addressOf(enginePriv),
+        CuteMixin._addressOf(object, 'QObject'), deferredState)
 
   @staticmethod
   @overload(QQmlEnginePrivate, int)
@@ -1286,11 +1283,11 @@ class QQmlComponentPrivate(QObjectPrivate):
     """
     #  void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
     #      *enginePriv, DeferredState *deferredState)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate16completeDeferredEP17QQmlEnginePri'
         'vatePSt6vectorINS_17ConstructionStateESaIS3_EE',
-        CuteMixin._addressOf(enginePriv), deferredState,
-    )
+        CuteMixin._addressOf(enginePriv), deferredState)
 
   @staticmethod
   @overload(QQmlEnginePrivate, ConstructionState)
@@ -1320,11 +1317,11 @@ class QQmlComponentPrivate(QObjectPrivate):
     """
     #  void QQmlComponentPrivate::complete(QQmlEnginePrivate *enginePriv,
     #      ConstructionState *state)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate8completeEP17QQmlEnginePrivatePNS_1'
-        '7ConstructionStateE',
-        CuteMixin._addressOf(enginePriv), CuteMixin._addressOf(state),
-    )
+        '7ConstructionStateE', CuteMixin._addressOf(enginePriv),
+        CuteMixin._addressOf(state))
 
   @staticmethod
   @overload(QObject, str, RequiredProperties, QQmlEngine)
@@ -1380,14 +1377,14 @@ class QQmlComponentPrivate(QObjectPrivate):
     #      *requiredProperties, QQmlEngine *engine, bool
     #      *wasInRequiredProperties)
     wasInRequiredProperties = ctypes.c_bool()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlComponentPrivate26removePropertyFromRequiredEP7QObj'
         'ectRK7QStringP18RequiredPropertiesP10QQmlEnginePb',
         CuteMixin._addressOf(target, 'QObject'), name,
         CuteMixin._addressOf(requiredProperties),
         CuteMixin._addressOf(engine),
-        ctypes.addressof(wasInRequiredProperties),
-    )
+        ctypes.addressof(wasInRequiredProperties))
     from . import QQmlProperty
     given = QQmlProperty._cuteOwning(address)
     return given, wasInRequiredProperties.value
@@ -1417,10 +1414,9 @@ class QQmlComponentPrivate(QObjectPrivate):
       no object.
     """
     #  QQmlComponentPrivate *QQmlComponentPrivate::get(QQmlComponent *c)
-    address = Rituals.call(
-        'ritual_ZN20QQmlComponentPrivate3getEP13QQmlComponent',
-        CuteMixin._addressOf(c),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlComponentPrivate3getEP13QQmlComponent',
+        CuteMixin._addressOf(c))
     return QQmlComponentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1813,9 +1809,8 @@ class QQmlComponentPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqmlcomponentprivate.html#QQmlComponentPrivate
     """
     #  QQmlComponentPrivate::QQmlComponentPrivate()
-    self._noteCreation(QQmlComponentPrivate, lambda: Rituals.call(
-        'ritual_ZN20QQmlComponentPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlComponentPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlComponentPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

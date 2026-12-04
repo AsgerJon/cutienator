@@ -215,11 +215,10 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
     """
     #  QSpiObjectReference::QSpiObjectReference(const QDBusConnection
     #      &connection, const QDBusObjectPath &path)
-    self._noteCreation(QSpiObjectReference, lambda: Rituals.call(
+    self._noteCreation(QSpiObjectReference, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QSpiObjectReferenceC1ERK15QDBusConnectionRK15QDBusObjec'
-        'tPath',
-        self._valueOf(connection), self._valueOf(path),
-    ))
+        'tPath', self._valueOf(connection), self._valueOf(path)))
 
   @overload(THIS)
   def __init__(self, other: QSpiObjectReference) -> None:
@@ -240,9 +239,9 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
     """
     #  QSpiObjectReference::QSpiObjectReference(const QSpiObjectReference
     #      &other)
-    self._noteCreation(QSpiObjectReference, lambda: Rituals.call(
-        'ritual_ZN19QSpiObjectReferenceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpiObjectReference, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QSpiObjectReferenceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

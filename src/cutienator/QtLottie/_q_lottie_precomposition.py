@@ -117,11 +117,11 @@ class QLottiePrecomposition(QLottieBase):
     """
     #  QLottiePrecomposition *QLottiePrecomposition::construct(const
     #      QJsonObject &definition, const QMap<QString, QJsonObject> &assets)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLottie',
         'ritual_ZN21QLottiePrecomposition9constructERK11QJsonObjectRK4QMapI'
-        '7QStringS0_E',
-        CuteMixin._valueOf(definition), CuteMixin._valueOf(assets),
-    )
+        '7QStringS0_E', CuteMixin._valueOf(definition),
+        CuteMixin._valueOf(assets))
     return QLottiePrecomposition._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +253,8 @@ class QLottiePrecomposition(QLottieBase):
     https://doc.qt.io/qt-6/qlottieprecomposition.html#QLottiePrecomposition
     """
     #  QLottiePrecomposition::QLottiePrecomposition()
-    self._noteCreation(QLottiePrecomposition, lambda: Rituals.call(
-        'ritual_ZN21QLottiePrecompositionC1Ev',
-    ))
+    self._noteCreation(QLottiePrecomposition, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN21QLottiePrecompositionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottiePrecomposition) -> None:
@@ -276,9 +275,9 @@ class QLottiePrecomposition(QLottieBase):
     """
     #  QLottiePrecomposition::QLottiePrecomposition(const
     #      QLottiePrecomposition &other)
-    self._noteCreation(QLottiePrecomposition, lambda: Rituals.call(
-        'ritual_ZN21QLottiePrecompositionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottiePrecomposition, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN21QLottiePrecompositionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

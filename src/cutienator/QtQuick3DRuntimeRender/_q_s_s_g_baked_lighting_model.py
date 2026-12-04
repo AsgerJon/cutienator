@@ -223,9 +223,9 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBakedLightingModel::QSSGBakedLightingModel(const
     #      QSSGBakedLightingModel &other)
-    self._noteCreation(QSSGBakedLightingModel, lambda: Rituals.call(
-        'ritual_ZN22QSSGBakedLightingModelC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGBakedLightingModel, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGBakedLightingModelC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

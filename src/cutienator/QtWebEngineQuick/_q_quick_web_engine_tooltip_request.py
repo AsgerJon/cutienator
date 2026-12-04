@@ -152,10 +152,10 @@ class QQuickWebEngineTooltipRequest(QObject):
     """
     #  QString QQuickWebEngineTooltipRequest::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN29QQuickWebEngineTooltipRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,10 +466,11 @@ class QQuickWebEngineTooltipRequest(QObject):
     """
     #  QQuickWebEngineTooltipRequest::QQuickWebEngineTooltipRequest(const
     #      QString &text, QObject *parent)
-    self._noteCreation(QQuickWebEngineTooltipRequest, lambda: Rituals.call(
-        'ritual_ZN29QQuickWebEngineTooltipRequestC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickWebEngineTooltipRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN29QQuickWebEngineTooltipRequestC1ERK7QStringP7QObject',
+            text, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

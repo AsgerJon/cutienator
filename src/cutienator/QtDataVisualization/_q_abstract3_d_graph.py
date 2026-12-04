@@ -226,10 +226,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
       The text Qt gave back.
     """
     #  QString QAbstract3DGraph::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QAbstract3DGraph2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QAbstract3DGraph2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,11 +1110,11 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     """
     #  QAbstract3DGraph::QAbstract3DGraph(QAbstract3DGraphPrivate *d, const
     #      QSurfaceFormat *format, QWindow *parent)
-    self._noteCreation(QAbstract3DGraph, lambda: Rituals.call(
+    self._noteCreation(QAbstract3DGraph, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN16QAbstract3DGraphC1EP23QAbstract3DGraphPrivatePK14QSurfa'
-        'ceFormatP7QWindow',
-        self._addressOf(d), self._addressOf(format), self._addressOf(parent),
-    ))
+        'ceFormatP7QWindow', self._addressOf(d), self._addressOf(format),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

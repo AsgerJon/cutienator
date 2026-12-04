@@ -390,9 +390,9 @@ class ShaderData(Qt3DRender.Render.BackendNode):
       https://doc.qt.io/qt-6/qt3drender-render-shaderdata-propertyvalue.html
       """
       #  Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue()
-      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1Ev',
-      ))
+      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ShaderData.PropertyValue) -> None:
@@ -415,10 +415,10 @@ class ShaderData(Qt3DRender.Render.BackendNode):
       """
       #  Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue(const
       #      Qt3DRender::Render::ShaderData::PropertyValue &other)
-      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.call(
+      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.callFrom(
+          'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,11 +480,11 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     #  ShaderData
     #      *Qt3DRender::Render::ShaderData::lookupResource(NodeManagers
     #      *managers, Qt3DCore::QNodeId id)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render10ShaderData14lookupResourceEPNS0_12No'
-        'deManagersEN8Qt3DCore7QNodeIdE',
-        CuteMixin._addressOf(managers), CuteMixin._valueOf(id),
-    )
+        'deManagersEN8Qt3DCore7QNodeIdE', CuteMixin._addressOf(managers),
+        CuteMixin._valueOf(id))
     return ShaderData._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
@@ -743,9 +743,8 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-shaderdata.html#ShaderData
     """
     #  Qt3DRender::Render::ShaderData::ShaderData()
-    self._noteCreation(ShaderData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render10ShaderDataC1Ev',
-    ))
+    self._noteCreation(ShaderData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10ShaderDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

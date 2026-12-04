@@ -265,10 +265,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZeqRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -296,10 +295,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZneRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -327,10 +325,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZltRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZltRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -358,10 +355,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZgtRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -389,10 +385,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZleRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZleRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -420,10 +415,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QPlaybackOptions &lhs, const QPlaybackOptions
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZgeRK16QPlaybackOptionsS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -448,9 +442,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplaybackoptions.html#QPlaybackOptions
     """
     #  QPlaybackOptions::QPlaybackOptions()
-    self._noteCreation(QPlaybackOptions, lambda: Rituals.call(
-        'ritual_ZN16QPlaybackOptionsC1Ev',
-    ))
+    self._noteCreation(QPlaybackOptions, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN16QPlaybackOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QPlaybackOptions) -> None:
@@ -469,9 +462,9 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPlaybackOptions::QPlaybackOptions(const QPlaybackOptions &a0)
-    self._noteCreation(QPlaybackOptions, lambda: Rituals.call(
-        'ritual_ZN16QPlaybackOptionsC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QPlaybackOptions, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN16QPlaybackOptionsC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

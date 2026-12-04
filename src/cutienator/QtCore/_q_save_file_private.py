@@ -315,9 +315,8 @@ class QSaveFilePrivate(QFileDevicePrivate):
     https://doc.qt.io/qt-6/qsavefileprivate.html#QSaveFilePrivate
     """
     #  QSaveFilePrivate::QSaveFilePrivate()
-    self._noteCreation(QSaveFilePrivate, lambda: Rituals.call(
-        'ritual_ZN16QSaveFilePrivateC1Ev',
-    ))
+    self._noteCreation(QSaveFilePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QSaveFilePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,9 +144,9 @@ class Group(QtTaskTree.ExecutableItem):
       Python's own.
     """
     #  QtTaskTree::Group::Group(const QtTaskTree::Group &other)
-    self._noteCreation(Group, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree5GroupC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Group, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree5GroupC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

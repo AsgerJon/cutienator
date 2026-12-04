@@ -161,10 +161,10 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     """
     #  QString QQuickWebEngineClientCertificateSelection::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN41QQuickWebEngineClientCertificateSelection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -190,12 +190,11 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     #  qsizetype
     #      QQuickWebEngineClientCertificateSelection::certificates_count(
     #      QQmlListProperty<QQuickWebEngineClientCertificateOption> *p)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN41QQuickWebEngineClientCertificateSelection18certificates'
         '_countEP16QQmlListPropertyI38QQuickWebEngineClientCertificateOptio'
-        'nE',
-        p,
-    )
+        'nE', p)
 
   @staticmethod
   @overload(int, int)
@@ -236,11 +235,11 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     #      *QQuickWebEngineClientCertificateSelection::certificates_at(
     #      QQmlListProperty<QQuickWebEngineClientCertificateOption> *p,
     #      qsizetype idx)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN41QQuickWebEngineClientCertificateSelection15certificates'
         '_atEP16QQmlListPropertyI38QQuickWebEngineClientCertificateOptionEx',
-        p, idx,
-    )
+        p, idx)
     from . import QQuickWebEngineClientCertificateOption
     return QQuickWebEngineClientCertificateOption._cuteAt(address)
 
@@ -390,9 +389,9 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     #  QQuickWebEngineClientCertificateSelection::
     #      QQuickWebEngineClientCertificateSelection()
     self._noteCreation(
-        QQuickWebEngineClientCertificateSelection, lambda: Rituals.call(
-            'ritual_ZN41QQuickWebEngineClientCertificateSelectionC1Ev',
-        ))
+        QQuickWebEngineClientCertificateSelection, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN41QQuickWebEngineClientCertificateSelectionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

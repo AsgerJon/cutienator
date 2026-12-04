@@ -142,10 +142,9 @@ class QAbstractLight(Qt3DCore.QComponent):
     """
     #  QString Qt3DRender::QAbstractLight::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QAbstractLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QAbstractLight2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,11 +334,11 @@ class QAbstractLight(Qt3DCore.QComponent):
     """
     #  Qt3DRender::QAbstractLight::QAbstractLight(QAbstractLightPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractLight, lambda: Rituals.call(
+    self._noteCreation(QAbstractLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QAbstractLightC1ERNS_21QAbstractLightPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

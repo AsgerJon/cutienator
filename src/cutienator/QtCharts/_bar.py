@@ -144,10 +144,9 @@ class Bar(QObject, QGraphicsRectItem):
       The text Qt gave back.
     """
     #  QString Bar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN3Bar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN3Bar2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,10 +565,9 @@ class Bar(QObject, QGraphicsRectItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  Bar::Bar(QBarSet *barset, QGraphicsItem *parent)
-    self._noteCreation(Bar, lambda: Rituals.call(
-        'ritual_ZN3BarC1EP7QBarSetP13QGraphicsItem',
-        self._addressOf(barset), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(Bar, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN3BarC1EP7QBarSetP13QGraphicsItem',
+        self._addressOf(barset), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

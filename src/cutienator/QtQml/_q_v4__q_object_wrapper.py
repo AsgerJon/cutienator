@@ -148,7 +148,8 @@ class QObjectWrapper(QV4.Object):
       no object.
     """
     #  const QV4::VTable *QV4::QObjectWrapper::staticVTable()
-    address = Rituals.call('ritual_ZN3QV414QObjectWrapper12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414QObjectWrapper12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -170,10 +171,10 @@ class QObjectWrapper(QV4.Object):
       object.
     """
     #  void QV4::QObjectWrapper::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        CuteMixin._addressOf(b))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -194,11 +195,10 @@ class QObjectWrapper(QV4.Object):
       object.
     """
     #  void QV4::QObjectWrapper::initializeBindings(ExecutionEngine *engine)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper18initializeBindingsEPNS_15ExecutionE'
-        'ngineE',
-        CuteMixin._addressOf(engine),
-    )
+        'ngineE', CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -228,11 +228,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::wrap(ExecutionEngine *engine,
     #      QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper4wrapEPNS_15ExecutionEngineEP7QObject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -262,12 +262,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::wrapConst(ExecutionEngine *engine,
     #      QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper9wrapConstEPNS_15ExecutionEngineEP7QO'
-        'bject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        'bject', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -298,12 +297,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  void QV4::QObjectWrapper::ensureWrapper(ExecutionEngine *engine,
     #      QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper13ensureWrapperEPNS_15ExecutionEngine'
-        'EP7QObject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        'EP7QObject', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QObject, WAIT['QV4.MarkStack'])
@@ -334,12 +332,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  void QV4::QObjectWrapper::markWrapper(QObject *object, MarkStack
     #      *markStack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper11markWrapperEP7QObjectPNS_9MarkStack'
-        'E',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(markStack),
-    )
+        'E', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(markStack))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject, int, QV4.Value)
@@ -379,12 +376,12 @@ class QObjectWrapper(QV4.Object):
     """
     #  void QV4::QObjectWrapper::setProperty(ExecutionEngine *engine, QObject
     #      *object, int propertyIndex, const Value &value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper11setPropertyEPNS_15ExecutionEngineEP'
-        '7QObjectiRKNS_5ValueE',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'), propertyIndex, CuteMixin._valueOf(value),
-    )
+        '7QObjectiRKNS_5ValueE', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'), propertyIndex,
+        CuteMixin._valueOf(value))
 
   @overload(WAIT['QV4.ExecutionEngine'], int, QV4.Value)
   @overload(NoneType, int, QV4.Value)
@@ -471,13 +468,13 @@ class QObjectWrapper(QV4.Object):
     """
     #  void QV4::QObjectWrapper::setProperty(ExecutionEngine *engine, QObject
     #      *object, const QQmlPropertyData *property, const Value &value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper11setPropertyEPNS_15ExecutionEngineEP'
         '7QObjectPK16QQmlPropertyDataRKNS_5ValueE',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'), CuteMixin._addressOf(property),
-        CuteMixin._valueOf(value),
-    )
+        CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(property), CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(
@@ -559,13 +556,13 @@ class QObjectWrapper(QV4.Object):
     #  ReturnedValue QV4::QObjectWrapper::getProperty(ExecutionEngine
     #      *engine, Heap::Object *wrapper, QObject *object, const
     #      QQmlPropertyData *property, Flags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper11getPropertyEPNS_15ExecutionEngineEP'
         'NS_4Heap6ObjectEP7QObjectPK16QQmlPropertyData6QFlagsINS0_4FlagEE',
         CuteMixin._addressOf(engine), CuteMixin._addressOf(wrapper),
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(property), flags.value,
-    )
+        CuteMixin._addressOf(property), flags.value)
 
   @staticmethod
   @overload(QV4.Object, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Lookup'])
@@ -606,12 +603,12 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::virtualResolveLookupGetter(const
     #      Object *object, ExecutionEngine *engine, Lookup *lookup)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper26virtualResolveLookupGetterEPKNS_6Ob'
         'jectEPNS_15ExecutionEngineEPNS_6LookupE',
         CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(lookup),
-    )
+        CuteMixin._addressOf(lookup))
 
   @staticmethod
   @overload(
@@ -660,12 +657,12 @@ class QObjectWrapper(QV4.Object):
     """
     #  bool QV4::QObjectWrapper::virtualResolveLookupSetter(Object *object,
     #      ExecutionEngine *engine, Lookup *lookup, const Value &value)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper26virtualResolveLookupSetterEPNS_6Obj'
         'ectEPNS_15ExecutionEngineEPNS_6LookupERKNS_5ValueE',
         CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(lookup), CuteMixin._valueOf(value),
-    )
+        CuteMixin._addressOf(lookup), CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -705,11 +702,11 @@ class QObjectWrapper(QV4.Object):
     #  OwnPropertyKeyIterator
     #      *QV4::QObjectWrapper::virtualOwnPropertyKeys(const Object *m,
     #      Value *target)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper22virtualOwnPropertyKeysEPKNS_6Object'
-        'EPNS_5ValueE',
-        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
-    )
+        'EPNS_5ValueE', CuteMixin._addressOf(m),
+        CuteMixin._addressOf(target))
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   @staticmethod
@@ -751,11 +748,11 @@ class QObjectWrapper(QV4.Object):
     #  int QV4::QObjectWrapper::virtualMetacall(Object *object,
     #      QMetaObject::Call call, int index, void **a)
     a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper15virtualMetacallEPNS_6ObjectEN11QMet'
-        'aObject4CallEiPPv',
-        CuteMixin._addressOf(object), call.value, index, a[0],
-    )
+        'aObject4CallEiPPv', CuteMixin._addressOf(object), call.value, index,
+        a[0])
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QMetaObject, QObject)
@@ -801,12 +798,12 @@ class QObjectWrapper(QV4.Object):
     """
     #  QString QV4::QObjectWrapper::objectToString(ExecutionEngine *engine,
     #      const QMetaObject *metaObject, QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper14objectToStringEPNS_15ExecutionEngin'
-        'eEPK11QMetaObjectP7QObject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(metaObject,
-        'QMetaObject'), CuteMixin._addressOf(object, 'QObject'),
-    )
+        'eEPK11QMetaObjectP7QObject', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QV4.Managed, QV4.Managed)
@@ -836,10 +833,10 @@ class QObjectWrapper(QV4.Object):
       object.
     """
     #  bool QV4::QObjectWrapper::virtualIsEqualTo(Managed *that, Managed *o)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper16virtualIsEqualToEPNS_7ManagedES2_',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(o),
-    )
+        CuteMixin._addressOf(that), CuteMixin._addressOf(o))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -869,12 +866,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::create(ExecutionEngine *engine,
     #      QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper6createEPNS_15ExecutionEngineEP7QObje'
-        'ct',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        'ct', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -916,12 +912,12 @@ class QObjectWrapper(QV4.Object):
     #  ReturnedValue QV4::QObjectWrapper::virtualGet(const Managed *m,
     #      PropertyKey id, const Value *receiver, bool *hasProperty)
     hasProperty = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper10virtualGetEPKNS_7ManagedENS_11Prope'
-        'rtyKeyEPKNS_5ValueEPb',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
-    )
+        'rtyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
+        ctypes.addressof(hasProperty))
     return given, hasProperty.value
 
   @staticmethod
@@ -962,12 +958,12 @@ class QObjectWrapper(QV4.Object):
     """
     #  bool QV4::QObjectWrapper::virtualPut(Managed *m, PropertyKey id, const
     #      Value &value, Value *receiver)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper10virtualPutEPNS_7ManagedENS_11Proper'
-        'tyKeyERKNS_5ValueEPS4_',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
-    )
+        'tyKeyERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
+        CuteMixin._addressOf(receiver))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -1011,12 +1007,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  PropertyAttributes QV4::QObjectWrapper::virtualGetOwnProperty(const
     #      Managed *m, PropertyKey id, Property *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper21virtualGetOwnPropertyEPKNS_7Managed'
-        'ENS_11PropertyKeyEPNS_8PropertyE',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p),
-    )
+        'ENS_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
@@ -1062,12 +1057,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::method_connect(const FunctionObject
     #      *a0, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper14method_connectEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1113,12 +1107,11 @@ class QObjectWrapper(QV4.Object):
     #  ReturnedValue QV4::QObjectWrapper::method_disconnect(const
     #      FunctionObject *a0, const Value *thisObject, const Value *argv,
     #      int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper17method_disconnectEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -1150,12 +1143,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::wrap_slowPath(ExecutionEngine
     #      *engine, QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper13wrap_slowPathEPNS_15ExecutionEngine'
-        'EP7QObject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        'EP7QObject', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QObject)
@@ -1187,12 +1179,11 @@ class QObjectWrapper(QV4.Object):
     """
     #  ReturnedValue QV4::QObjectWrapper::wrapConst_slowPath(ExecutionEngine
     #      *engine, QObject *object)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414QObjectWrapper18wrapConst_slowPathEPNS_15ExecutionE'
-        'ngineEP7QObject',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        'ngineEP7QObject', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

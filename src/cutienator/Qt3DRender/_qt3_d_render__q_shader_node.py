@@ -315,11 +315,11 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
       if headerSnippets is None:
         from ..QtCore import QByteArray
         headerSnippets = QList[QByteArray]()
-      self._noteCreation(QShaderNode.Rule, lambda: Rituals.call(
+      self._noteCreation(QShaderNode.Rule, lambda: Rituals.callFrom(
+          'Qt3DRender',
           'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERK10QByteArrayRK5QList'
-          'IS2_E',
-          self._valueOf(substitution), self._valueOf(headerSnippets),
-      ))
+          'IS2_E', self._valueOf(substitution),
+          self._valueOf(headerSnippets)))
 
     @overload(THIS)
     def __init__(self, other: QShaderNode.Rule) -> None:
@@ -341,10 +341,9 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::QShaderNode::Rule::Rule(const
       #      Qt3DRender::QShaderNode::Rule &other)
-      self._noteCreation(QShaderNode.Rule, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QShaderNode.Rule, lambda: Rituals.callFrom(
+          'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,9 +808,8 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qshadernode.html#QShaderNode
     """
     #  Qt3DRender::QShaderNode::QShaderNode()
-    self._noteCreation(QShaderNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender11QShaderNodeC1Ev',
-    ))
+    self._noteCreation(QShaderNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderNode) -> None:
@@ -832,9 +830,9 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNode::QShaderNode(const Qt3DRender::QShaderNode
     #      &other)
-    self._noteCreation(QShaderNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

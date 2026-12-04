@@ -107,9 +107,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCalendarBackend::availableCalendars()
-    address = Rituals.call(
-        'ritual_ZN16QCalendarBackend18availableCalendarsEv',
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackend18availableCalendarsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -136,9 +135,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     """
     #  const QCalendarBackend *QCalendarBackend::fromName(QAnyStringView
     #      name)
-    address = Rituals.call(
-        'ritual_ZN16QCalendarBackend8fromNameE14QAnyStringView', name,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackend8fromNameE14QAnyStringView',
+        name)
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -166,10 +165,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     """
     #  const QCalendarBackend *QCalendarBackend::fromId(QCalendar::SystemId
     #      id)
-    address = Rituals.call(
-        'ritual_ZN16QCalendarBackend6fromIdEN9QCalendar8SystemIdE',
-        CuteMixin._valueOf(id),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackend6fromIdEN9QCalendar8SystemIdE',
+        CuteMixin._valueOf(id))
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -196,10 +194,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     """
     #  const QCalendarBackend *QCalendarBackend::fromEnum(QCalendar::System
     #      system)
-    address = Rituals.call(
-        'ritual_ZN16QCalendarBackend8fromEnumEN9QCalendar6SystemE',
-        system.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackend8fromEnumEN9QCalendar6SystemE',
+        system.value)
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -217,7 +214,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QCalendarBackend *QCalendarBackend::gregorian()
-    address = Rituals.call('ritual_ZN16QCalendarBackend9gregorianEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackend9gregorianEv')
     return QCalendarBackend._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

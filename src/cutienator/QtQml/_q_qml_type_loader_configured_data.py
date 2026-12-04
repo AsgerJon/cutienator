@@ -305,9 +305,9 @@ class QQmlTypeLoaderConfiguredData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmltypeloaderconfigureddata.html
     """
     #  QQmlTypeLoaderConfiguredData::QQmlTypeLoaderConfiguredData()
-    self._noteCreation(QQmlTypeLoaderConfiguredData, lambda: Rituals.call(
-        'ritual_ZN28QQmlTypeLoaderConfiguredDataC1Ev',
-    ))
+    self._noteCreation(
+        QQmlTypeLoaderConfiguredData, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN28QQmlTypeLoaderConfiguredDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

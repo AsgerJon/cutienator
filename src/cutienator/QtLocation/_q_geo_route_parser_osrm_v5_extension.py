@@ -144,9 +144,9 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html
     """
     #  QGeoRouteParserOsrmV5Extension::QGeoRouteParserOsrmV5Extension()
-    self._noteCreation(QGeoRouteParserOsrmV5Extension, lambda: Rituals.call(
-        'ritual_ZN30QGeoRouteParserOsrmV5ExtensionC1Ev',
-    ))
+    self._noteCreation(
+        QGeoRouteParserOsrmV5Extension, lambda: Rituals.callFrom(
+            'QtLocation', 'ritual_ZN30QGeoRouteParserOsrmV5ExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -181,10 +181,9 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       The text Qt gave back.
     """
     #  QString ChartAxisElement::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16ChartAxisElement2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16ChartAxisElement2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1294,11 +1293,11 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     """
     #  ChartAxisElement::ChartAxisElement(QAbstractAxis *axis, QGraphicsItem
     #      *item, bool intervalAxis)
-    self._noteCreation(ChartAxisElement, lambda: Rituals.call(
+    self._noteCreation(ChartAxisElement, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16ChartAxisElementC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis,
-    ))
+        intervalAxis))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

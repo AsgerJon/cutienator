@@ -498,12 +498,11 @@ class QSvgFilterContainer(QSvgStructureNode):
     #  QSvgFilterContainer::QSvgFilterContainer(QSvgNode *parent, const
     #      QSvgRectF &bounds, QtSvg::UnitTypes filterUnits, QtSvg::UnitTypes
     #      primitiveUnits)
-    self._noteCreation(QSvgFilterContainer, lambda: Rituals.call(
+    self._noteCreation(QSvgFilterContainer, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN19QSvgFilterContainerC1EP8QSvgNodeRK9QSvgRectFN5QtSvg9Uni'
-        'tTypesES6_',
-        self._addressOf(parent), self._valueOf(bounds), filterUnits.value,
-        primitiveUnits.value,
-    ))
+        'tTypesES6_', self._addressOf(parent), self._valueOf(bounds),
+        filterUnits.value, primitiveUnits.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

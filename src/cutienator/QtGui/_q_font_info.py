@@ -332,9 +332,8 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  QFontInfo::QFontInfo(const QFont &a0)
-    self._noteCreation(QFontInfo, lambda: Rituals.call(
-        'ritual_ZN9QFontInfoC1ERK5QFont', self._valueOf(a0),
-    ))
+    self._noteCreation(QFontInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QFontInfoC1ERK5QFont', self._valueOf(a0)))
 
   @overload(THIS)
   def __init__(self, a0: QFontInfo) -> None:
@@ -352,9 +351,8 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QFontInfo::QFontInfo(const QFontInfo &a0)
-    self._noteCreation(QFontInfo, lambda: Rituals.call(
-        'ritual_ZN9QFontInfoC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QFontInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QFontInfoC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

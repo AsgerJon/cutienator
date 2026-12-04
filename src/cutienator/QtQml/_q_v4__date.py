@@ -108,7 +108,7 @@ class Date(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint64 QV4::Date::encode(double value)
-    return Rituals.call('ritual_ZN3QV44Date6encodeEd', value)
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV44Date6encodeEd', value)
 
   @staticmethod
   @overload(QDateTime)
@@ -126,10 +126,9 @@ class Date(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  quint64 QV4::Date::encode(const QDateTime &dateTime)
-    return Rituals.call(
-        'ritual_ZN3QV44Date6encodeERK9QDateTime',
-        CuteMixin._valueOf(dateTime),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Date6encodeERK9QDateTime',
+        CuteMixin._valueOf(dateTime))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,7 +283,8 @@ class Date(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-date.html#Date
     """
     #  QV4::Date::Date()
-    self._noteCreation(Date, lambda: Rituals.call('ritual_ZN3QV44DateC1Ev'))
+    self._noteCreation(Date, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44DateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Date) -> None:
@@ -302,9 +302,8 @@ class Date(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QV4::Date::Date(const QV4::Date &other)
-    self._noteCreation(Date, lambda: Rituals.call(
-        'ritual_ZN3QV44DateC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Date, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44DateC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

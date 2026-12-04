@@ -83,7 +83,8 @@ class QBig5hkscsCodec(QTextCodec):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QBig5hkscsCodec::_name()
-    address = Rituals.call('ritual_ZN15QBig5hkscsCodec5_nameEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec5_nameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -101,7 +102,8 @@ class QBig5hkscsCodec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QBig5hkscsCodec::_aliases()
-    address = Rituals.call('ritual_ZN15QBig5hkscsCodec8_aliasesEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_aliasesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -113,7 +115,8 @@ class QBig5hkscsCodec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qbig5hkscscodec.html#_mibEnum
     """
     #  int QBig5hkscsCodec::_mibEnum()
-    return Rituals.call('ritual_ZN15QBig5hkscsCodec8_mibEnumEv')
+    return Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_mibEnumEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,9 +308,8 @@ class QBig5hkscsCodec(QTextCodec):
     https://doc.qt.io/qt-6/qbig5hkscscodec.html#QBig5hkscsCodec
     """
     #  QBig5hkscsCodec::QBig5hkscsCodec()
-    self._noteCreation(QBig5hkscsCodec, lambda: Rituals.call(
-        'ritual_ZN15QBig5hkscsCodecC1Ev',
-    ))
+    self._noteCreation(QBig5hkscsCodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

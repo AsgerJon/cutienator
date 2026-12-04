@@ -147,9 +147,8 @@ class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqboxplotmodelmapper.html#CppQBoxPlotModelMapper
     """
     #  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper()
-    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.call(
-        'ritual_ZN22CppQBoxPlotModelMapperC1Ev',
-    ))
+    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN22CppQBoxPlotModelMapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQBoxPlotModelMapper) -> None:
@@ -170,9 +169,9 @@ class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
     """
     #  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper(const
     #      CppQBoxPlotModelMapper &other)
-    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.call(
-        'ritual_ZN22CppQBoxPlotModelMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN22CppQBoxPlotModelMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

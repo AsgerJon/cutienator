@@ -235,9 +235,8 @@ class ReadWriteExtra(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-readwriteextra.html#ReadWriteExtra
     """
     #  QtPrivate::ReadWriteExtra::ReadWriteExtra()
-    self._noteCreation(ReadWriteExtra, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14ReadWriteExtraC1Ev',
-    ))
+    self._noteCreation(ReadWriteExtra, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14ReadWriteExtraC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ReadWriteExtra) -> None:
@@ -258,9 +257,9 @@ class ReadWriteExtra(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ReadWriteExtra::ReadWriteExtra(const
     #      QtPrivate::ReadWriteExtra &other)
-    self._noteCreation(ReadWriteExtra, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14ReadWriteExtraC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ReadWriteExtra, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14ReadWriteExtraC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

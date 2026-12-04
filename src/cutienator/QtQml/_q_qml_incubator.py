@@ -378,9 +378,9 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
       IncubationMode.Asynchronous.
     """
     #  QQmlIncubator::QQmlIncubator(IncubationMode a0)
-    self._noteCreation(QQmlIncubator, lambda: Rituals.call(
-        'ritual_ZN13QQmlIncubatorC1ENS_14IncubationModeE', mode.value,
-    ))
+    self._noteCreation(QQmlIncubator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlIncubatorC1ENS_14IncubationModeE',
+        mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

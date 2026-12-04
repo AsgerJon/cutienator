@@ -258,11 +258,11 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QTimerInfo::QTimerInfo(Qt::TimerId timerId, Duration interval,
     #      Qt::TimerType type, QObject *obj)
-    self._noteCreation(QTimerInfo, lambda: Rituals.call(
+    self._noteCreation(QTimerInfo, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QTimerInfoC1EN2Qt7TimerIdENSt6chrono8durationIlSt5ratio'
-        'ILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject',
-        timerId.value, interval, type.value, self._addressOf(obj, 'QObject'),
-    ))
+        'ILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject', timerId.value,
+        interval, type.value, self._addressOf(obj, 'QObject')))
 
   @overload(THIS)
   def __init__(self, other: QTimerInfo) -> None:
@@ -280,9 +280,8 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTimerInfo::QTimerInfo(const QTimerInfo &other)
-    self._noteCreation(QTimerInfo, lambda: Rituals.call(
-        'ritual_ZN10QTimerInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTimerInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QTimerInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

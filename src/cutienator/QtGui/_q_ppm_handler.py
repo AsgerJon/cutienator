@@ -223,10 +223,9 @@ class QPpmHandler(QImageIOHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  bool QPpmHandler::canRead(QIODevice *device, QByteArray *subType)
-    return Rituals.call(
-        'ritual_ZN11QPpmHandler7canReadEP9QIODeviceP10QByteArray',
-        CuteMixin._addressOf(device), CuteMixin._addressOf(subType),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPpmHandler7canReadEP9QIODeviceP10QByteArray',
+        CuteMixin._addressOf(device), CuteMixin._addressOf(subType))
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:
@@ -396,9 +395,8 @@ class QPpmHandler(QImageIOHandler):
     Qt's own words: https://doc.qt.io/qt-6/qppmhandler.html#QPpmHandler
     """
     #  QPpmHandler::QPpmHandler()
-    self._noteCreation(QPpmHandler, lambda: Rituals.call(
-        'ritual_ZN11QPpmHandlerC1Ev',
-    ))
+    self._noteCreation(QPpmHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPpmHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

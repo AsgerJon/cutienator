@@ -127,10 +127,9 @@ class QWaylandXdgPopup(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandXdgPopup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QWaylandXdgPopup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandXdgPopup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
@@ -147,7 +146,8 @@ class QWaylandXdgPopup(QObject):
       no object.
     """
     #  QWaylandSurfaceRole *QWaylandXdgPopup::role()
-    address = Rituals.call('ritual_ZN16QWaylandXdgPopup4roleEv')
+    address = Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandXdgPopup4roleEv')
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
@@ -486,12 +486,12 @@ class QWaylandXdgPopup(QObject):
     #  QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
     #      QWaylandXdgSurface *parentXdgSurface, QWaylandXdgPositioner
     #      *positioner, QWaylandResource &resource)
-    self._noteCreation(QWaylandXdgPopup, lambda: Rituals.call(
+    self._noteCreation(QWaylandXdgPopup, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN16QWaylandXdgPopupC1EP18QWaylandXdgSurfaceS1_P21QWaylandX'
-        'dgPositionerR16QWaylandResource',
-        self._addressOf(xdgSurface), self._addressOf(parentXdgSurface),
-        positioner, self._addressOf(resource),
-    ))
+        'dgPositionerR16QWaylandResource', self._addressOf(xdgSurface),
+        self._addressOf(parentXdgSurface), positioner,
+        self._addressOf(resource)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

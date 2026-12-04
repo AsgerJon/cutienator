@@ -117,9 +117,9 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QDateTimePattern QDateTimePattern::fromQtFormat(QStringView format)
-    address = Rituals.call(
-        'ritual_ZN16QDateTimePattern12fromQtFormatE11QStringView', format,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QDateTimePattern12fromQtFormatE11QStringView',
+        format)
     return QDateTimePattern._cuteOwning(address)
 
   @staticmethod
@@ -155,10 +155,10 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTimePattern QDateTimePattern::forLocale(const QLocale &locale,
     #      QLocale::FormatType format)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QDateTimePattern9forLocaleERK7QLocaleNS0_10FormatTypeE',
-        CuteMixin._valueOf(locale), format.value,
-    )
+        CuteMixin._valueOf(locale), format.value)
     return QDateTimePattern._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,9 +504,9 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDateTimePattern::QDateTimePattern(const QDateTimePattern &other)
-    self._noteCreation(QDateTimePattern, lambda: Rituals.call(
-        'ritual_ZN16QDateTimePatternC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDateTimePattern, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QDateTimePatternC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

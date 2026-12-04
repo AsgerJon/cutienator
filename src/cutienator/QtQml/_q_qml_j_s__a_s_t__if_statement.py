@@ -459,12 +459,11 @@ class IfStatement(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::IfStatement::IfStatement(ExpressionNode *e, Statement *t,
     #      Statement *f)
-    self._noteCreation(IfStatement, lambda: Rituals.call(
+    self._noteCreation(IfStatement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST11IfStatementC1EPNS0_14ExpressionNodeEPNS0_9St'
-        'atementES5_',
-        self._addressOf(pool), self._addressOf(e), self._addressOf(t),
-        self._addressOf(f),
-    ))
+        'atementES5_', self._addressOf(pool), self._addressOf(e),
+        self._addressOf(t), self._addressOf(f)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

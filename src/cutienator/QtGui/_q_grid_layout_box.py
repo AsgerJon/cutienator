@@ -260,9 +260,8 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgridlayoutbox.html#QGridLayoutBox
     """
     #  QGridLayoutBox::QGridLayoutBox()
-    self._noteCreation(QGridLayoutBox, lambda: Rituals.call(
-        'ritual_ZN14QGridLayoutBoxC1Ev',
-    ))
+    self._noteCreation(QGridLayoutBox, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QGridLayoutBoxC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGridLayoutBox) -> None:
@@ -280,9 +279,8 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGridLayoutBox::QGridLayoutBox(const QGridLayoutBox &other)
-    self._noteCreation(QGridLayoutBox, lambda: Rituals.call(
-        'ritual_ZN14QGridLayoutBoxC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGridLayoutBox, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QGridLayoutBoxC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

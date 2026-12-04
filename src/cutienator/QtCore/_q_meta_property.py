@@ -286,9 +286,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#Data
       """
       #  QMetaProperty::Data::Data()
-      self._noteCreation(QMetaProperty.Data, lambda: Rituals.call(
-          'ritual_ZN13QMetaProperty4DataC1Ev',
-      ))
+      self._noteCreation(QMetaProperty.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QMetaProperty4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaProperty.Data) -> None:
@@ -306,9 +305,9 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QMetaProperty::Data::Data(const QMetaProperty::Data &other)
-      self._noteCreation(QMetaProperty.Data, lambda: Rituals.call(
-          'ritual_ZN13QMetaProperty4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaProperty.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN13QMetaProperty4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,10 +363,10 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj, int
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QMetaProperty19getMetaPropertyDataEPK11QMetaObjecti',
-        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
-    )
+        CuteMixin._addressOf(mobj, 'QMetaObject'), index)
     return QMetaProperty.Data._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1071,9 +1070,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#QMetaProperty
     """
     #  QMetaProperty::QMetaProperty()
-    self._noteCreation(QMetaProperty, lambda: Rituals.call(
-        'ritual_ZN13QMetaPropertyC1Ev',
-    ))
+    self._noteCreation(QMetaProperty, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMetaPropertyC1Ev'))
 
   @overload(QMetaObject, int)
   @overload(NoneType, int)
@@ -1095,10 +1093,9 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMetaProperty::QMetaProperty(const QMetaObject *mobj, int index)
-    self._noteCreation(QMetaProperty, lambda: Rituals.call(
-        'ritual_ZN13QMetaPropertyC1EPK11QMetaObjecti',
-        self._addressOf(mobj, 'QMetaObject'), index,
-    ))
+    self._noteCreation(QMetaProperty, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMetaPropertyC1EPK11QMetaObjecti',
+        self._addressOf(mobj, 'QMetaObject'), index))
 
   @overload(THIS)
   def __init__(self, other: QMetaProperty) -> None:
@@ -1116,9 +1113,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMetaProperty::QMetaProperty(const QMetaProperty &other)
-    self._noteCreation(QMetaProperty, lambda: Rituals.call(
-        'ritual_ZN13QMetaPropertyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaProperty, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QMetaPropertyC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

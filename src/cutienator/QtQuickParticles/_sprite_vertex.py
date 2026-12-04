@@ -678,9 +678,8 @@ class SpriteVertex(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/spritevertex.html#SpriteVertex
     """
     #  SpriteVertex::SpriteVertex()
-    self._noteCreation(SpriteVertex, lambda: Rituals.call(
-        'ritual_ZN12SpriteVertexC1Ev',
-    ))
+    self._noteCreation(SpriteVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN12SpriteVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SpriteVertex) -> None:
@@ -698,9 +697,9 @@ class SpriteVertex(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  SpriteVertex::SpriteVertex(const SpriteVertex &other)
-    self._noteCreation(SpriteVertex, lambda: Rituals.call(
-        'ritual_ZN12SpriteVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SpriteVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN12SpriteVertexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

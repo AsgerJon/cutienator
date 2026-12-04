@@ -516,9 +516,8 @@ class DomString(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domstring.html#DomString
     """
     #  DomString::DomString()
-    self._noteCreation(DomString, lambda: Rituals.call(
-        'ritual_ZN9DomStringC1Ev',
-    ))
+    self._noteCreation(DomString, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomStringC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

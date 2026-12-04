@@ -123,10 +123,10 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
     """
     #  QString Qt3DExtras::QFirstPersonCameraController::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras28QFirstPersonCameraController2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,11 +213,11 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
     """
     #  Qt3DExtras::QFirstPersonCameraController::
     #      QFirstPersonCameraController(Qt3DCore::QNode *parent)
-    self._noteCreation(QFirstPersonCameraController, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerC1EPN8Qt3DCore5'
-        'QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QFirstPersonCameraController, lambda: Rituals.callFrom(
+            'Qt3DExtras',
+            'ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerC1EPN8Qt3DCo'
+            're5' 'QNodeE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

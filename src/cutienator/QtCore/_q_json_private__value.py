@@ -94,10 +94,10 @@ class Value(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  qint64 QJsonPrivate::Value::valueHelper(const QCborValue &v)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QJsonPrivate5Value11valueHelperERK10QCborValue',
-        CuteMixin._valueOf(v),
-    )
+        CuteMixin._valueOf(v))
 
   @staticmethod
   @overload(QCborValue)
@@ -124,10 +124,9 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  QCborContainerPrivate *QJsonPrivate::Value::container(const QCborValue
     #      &v)
-    address = Rituals.call(
-        'ritual_ZN12QJsonPrivate5Value9containerERK10QCborValue',
-        CuteMixin._valueOf(v),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate5Value9containerERK10QCborValue',
+        CuteMixin._valueOf(v))
     from . import QCborContainerPrivate
     return QCborContainerPrivate._cuteAt(address)
 
@@ -155,10 +154,9 @@ class Value(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QCborContainerPrivate *QJsonPrivate::Value::container(QJsonValueRef r)
-    address = Rituals.call(
-        'ritual_ZN12QJsonPrivate5Value9containerE13QJsonValueRef',
-        CuteMixin._valueOf(r),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate5Value9containerE13QJsonValueRef',
+        CuteMixin._valueOf(r))
     from . import QCborContainerPrivate
     return QCborContainerPrivate._cuteAt(address)
 
@@ -187,10 +185,10 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  const QCborContainerPrivate
     #      *QJsonPrivate::Value::container(QJsonValueConstRef r)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QJsonPrivate5Value9containerE18QJsonValueConstRef',
-        CuteMixin._valueOf(r),
-    )
+        CuteMixin._valueOf(r))
     from . import QCborContainerPrivate
     return QCborContainerPrivate._cuteAt(address)
 
@@ -212,10 +210,10 @@ class Value(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  qsizetype QJsonPrivate::Value::indexHelper(QJsonValueConstRef r)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QJsonPrivate5Value11indexHelperE18QJsonValueConstRef',
-        CuteMixin._valueOf(r),
-    )
+        CuteMixin._valueOf(r))
 
   @staticmethod
   @overload(QJsonValueConstRef)
@@ -243,10 +241,10 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  const QtCbor::Element
     #      &QJsonPrivate::Value::elementHelper(QJsonValueConstRef r)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QJsonPrivate5Value13elementHelperE18QJsonValueConstRef',
-        CuteMixin._valueOf(r),
-    )
+        CuteMixin._valueOf(r))
     return QtCbor.Element._cuteOwning(address)
 
   @staticmethod
@@ -273,10 +271,10 @@ class Value(CuteMixin, metaclass=MetaCute):
       A new cute QJsonValue around the copy Qt gave back. Python owns it.
     """
     #  QJsonValue QJsonPrivate::Value::fromTrustedCbor(const QCborValue &v)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12QJsonPrivate5Value15fromTrustedCborERK10QCborValue',
-        CuteMixin._valueOf(v),
-    )
+        CuteMixin._valueOf(v))
     from . import QJsonValue
     return QJsonValue._cuteOwning(address)
 
@@ -342,9 +340,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-value.html#Value
     """
     #  QJsonPrivate::Value::Value()
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate5ValueC1Ev',
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate5ValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -362,9 +359,9 @@ class Value(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QJsonPrivate::Value::Value(const QJsonPrivate::Value &other)
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN12QJsonPrivate5ValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QJsonPrivate5ValueC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

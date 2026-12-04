@@ -147,11 +147,10 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWebSocketFrame::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN15QWebSocketFrame2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrame2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   def maxFrameSize() -> int:
@@ -161,7 +160,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwebsocketframe.html#maxFrameSize
     """
     #  quint64 QWebSocketFrame::maxFrameSize()
-    return Rituals.call('ritual_ZN15QWebSocketFrame12maxFrameSizeEv')
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrame12maxFrameSizeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,9 +736,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebsocketframe.html#QWebSocketFrame
     """
     #  QWebSocketFrame::QWebSocketFrame()
-    self._noteCreation(QWebSocketFrame, lambda: Rituals.call(
-        'ritual_ZN15QWebSocketFrameC1Ev',
-    ))
+    self._noteCreation(QWebSocketFrame, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebSocketFrame) -> None:
@@ -757,9 +756,9 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWebSocketFrame::QWebSocketFrame(const QWebSocketFrame &other)
-    self._noteCreation(QWebSocketFrame, lambda: Rituals.call(
-        'ritual_ZN15QWebSocketFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebSocketFrame, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrameC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

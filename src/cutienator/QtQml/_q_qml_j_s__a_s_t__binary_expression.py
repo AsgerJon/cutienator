@@ -329,11 +329,11 @@ class BinaryExpression(QQmlJS.AST.ExpressionNode):
     """
     #  QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode *l, int
     #      o, ExpressionNode *r)
-    self._noteCreation(BinaryExpression, lambda: Rituals.call(
+    self._noteCreation(BinaryExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST16BinaryExpressionC1EPNS0_14ExpressionNodeEiS3'
-        '_',
-        self._addressOf(pool), self._addressOf(l), o, self._addressOf(r),
-    ))
+        '_', self._addressOf(pool), self._addressOf(l), o,
+        self._addressOf(r)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

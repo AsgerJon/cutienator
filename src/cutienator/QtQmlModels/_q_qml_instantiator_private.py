@@ -118,10 +118,10 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     """
     #  QQmlInstantiatorPrivate *QQmlInstantiatorPrivate::get(QQmlInstantiator
     #      *instantiator)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN23QQmlInstantiatorPrivate3getEP16QQmlInstantiator',
-        CuteMixin._addressOf(instantiator),
-    )
+        CuteMixin._addressOf(instantiator))
     return QQmlInstantiatorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +359,8 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqmlinstantiatorprivate.html
     """
     #  QQmlInstantiatorPrivate::QQmlInstantiatorPrivate()
-    self._noteCreation(QQmlInstantiatorPrivate, lambda: Rituals.call(
-        'ritual_ZN23QQmlInstantiatorPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlInstantiatorPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN23QQmlInstantiatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -236,11 +236,10 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::LayoutCommand::LayoutCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(LayoutCommand, lambda: Rituals.call(
+    self._noteCreation(LayoutCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13LayoutCommandC1EP28QDesignerFormWin'
-        'dowInterface',
-        self._addressOf(formWindow),
-    ))
+        'dowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

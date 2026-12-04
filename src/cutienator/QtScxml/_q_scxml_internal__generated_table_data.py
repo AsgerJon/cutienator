@@ -212,10 +212,10 @@ class GeneratedTableData(QScxmlTableData):
       """
       #  QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo()
       self._noteCreation(
-          GeneratedTableData.DataModelInfo, lambda: Rituals.call(
+          GeneratedTableData.DataModelInfo, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
-              'C1Ev',
-          ))
+              'C1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GeneratedTableData.DataModelInfo) -> None:
@@ -240,11 +240,10 @@ class GeneratedTableData(QScxmlTableData):
       #      DataModelInfo(const
       #      QScxmlInternal::GeneratedTableData::DataModelInfo &other)
       self._noteCreation(
-          GeneratedTableData.DataModelInfo, lambda: Rituals.call(
+          GeneratedTableData.DataModelInfo, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
-              'C1ERKS1_',
-              self._valueOf(other),
-          ))
+              'C1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,10 +425,10 @@ class GeneratedTableData(QScxmlTableData):
       """
       #  QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo()
       self._noteCreation(
-          GeneratedTableData.MetaDataInfo, lambda: Rituals.call(
+          GeneratedTableData.MetaDataInfo, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
-              '1Ev',
-          ))
+              '1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GeneratedTableData.MetaDataInfo) -> None:
@@ -453,11 +452,10 @@ class GeneratedTableData(QScxmlTableData):
       #  QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo(const
       #      QScxmlInternal::GeneratedTableData::MetaDataInfo &other)
       self._noteCreation(
-          GeneratedTableData.MetaDataInfo, lambda: Rituals.call(
+          GeneratedTableData.MetaDataInfo, lambda: Rituals.callFrom(
+              'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
-              '1ERKS1_',
-              self._valueOf(other),
-          ))
+              '1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,10 +511,10 @@ class GeneratedTableData(QScxmlTableData):
     #      *stateMachineTable)
     stateMachineTable = CuteMixin._memoryOf(
         stateMachineTable, ctypes.c_int, False)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN14QScxmlInternal18GeneratedTableData8toStringEPKi',
-        stateMachineTable[0],
-    )
+        stateMachineTable[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,9 +1131,8 @@ class GeneratedTableData(QScxmlTableData):
     https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata.html
     """
     #  QScxmlInternal::GeneratedTableData::GeneratedTableData()
-    self._noteCreation(GeneratedTableData, lambda: Rituals.call(
-        'ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev',
-    ))
+    self._noteCreation(GeneratedTableData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GeneratedTableData) -> None:
@@ -1157,10 +1154,9 @@ class GeneratedTableData(QScxmlTableData):
     """
     #  QScxmlInternal::GeneratedTableData::GeneratedTableData(const
     #      QScxmlInternal::GeneratedTableData &other)
-    self._noteCreation(GeneratedTableData, lambda: Rituals.call(
-        'ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(GeneratedTableData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

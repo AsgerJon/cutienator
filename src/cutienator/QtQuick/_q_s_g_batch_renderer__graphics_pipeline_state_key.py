@@ -171,13 +171,13 @@ class GraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     #      GraphicsState &state, const ShaderManagerShader *sms, const
     #      QRhiRenderPassDescriptor *rpDesc, const QRhiShaderResourceBindings
     #      *srb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKey6createERKNS_'
         '13GraphicsStateEPKNS_19ShaderManagerShaderEPK24QRhiRenderPassDescr'
-        'iptorPK26QRhiShaderResourceBindings',
-        CuteMixin._valueOf(state), CuteMixin._addressOf(sms),
-        CuteMixin._addressOf(rpDesc), CuteMixin._addressOf(srb),
-    )
+        'iptorPK26QRhiShaderResourceBindings', CuteMixin._valueOf(state),
+        CuteMixin._addressOf(sms), CuteMixin._addressOf(rpDesc),
+        CuteMixin._addressOf(srb))
     return GraphicsPipelineStateKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,9 +392,9 @@ class GraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-graphicspipelinestatekey.html
     """
     #  QSGBatchRenderer::GraphicsPipelineStateKey::GraphicsPipelineStateKey()
-    self._noteCreation(GraphicsPipelineStateKey, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyC1Ev',
-    ))
+    self._noteCreation(GraphicsPipelineStateKey, lambda: Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GraphicsPipelineStateKey) -> None:
@@ -417,10 +417,10 @@ class GraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     #  QSGBatchRenderer::GraphicsPipelineStateKey::
     #      GraphicsPipelineStateKey(const
     #      QSGBatchRenderer::GraphicsPipelineStateKey &other)
-    self._noteCreation(GraphicsPipelineStateKey, lambda: Rituals.call(
+    self._noteCreation(GraphicsPipelineStateKey, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

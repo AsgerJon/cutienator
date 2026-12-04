@@ -131,9 +131,8 @@ class QQmlVarForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlvarforeign.html#QQmlVarForeign
     """
     #  QQmlVarForeign::QQmlVarForeign()
-    self._noteCreation(QQmlVarForeign, lambda: Rituals.call(
-        'ritual_ZN14QQmlVarForeignC1Ev',
-    ))
+    self._noteCreation(QQmlVarForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlVarForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlVarForeign) -> None:
@@ -151,9 +150,8 @@ class QQmlVarForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlVarForeign::QQmlVarForeign(const QQmlVarForeign &other)
-    self._noteCreation(QQmlVarForeign, lambda: Rituals.call(
-        'ritual_ZN14QQmlVarForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlVarForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlVarForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

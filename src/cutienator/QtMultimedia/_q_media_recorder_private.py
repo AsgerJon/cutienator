@@ -94,9 +94,9 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QMediaRecorderPrivate::msgFailedStartRecording()
-    return Rituals.call(
-        'ritual_ZN21QMediaRecorderPrivate23msgFailedStartRecordingEv',
-    )
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN21QMediaRecorderPrivate23msgFailedStartRecordingEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +359,8 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmediarecorderprivate.html#QMediaRecorderPrivate
     """
     #  QMediaRecorderPrivate::QMediaRecorderPrivate()
-    self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.call(
-        'ritual_ZN21QMediaRecorderPrivateC1Ev',
-    ))
+    self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QMediaRecorderPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaRecorderPrivate) -> None:
@@ -382,9 +381,9 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaRecorderPrivate::QMediaRecorderPrivate(const
     #      QMediaRecorderPrivate &other)
-    self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.call(
-        'ritual_ZN21QMediaRecorderPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QMediaRecorderPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

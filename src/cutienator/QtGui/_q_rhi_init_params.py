@@ -117,9 +117,8 @@ class QRhiInitParams(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrhiinitparams.html#QRhiInitParams
     """
     #  QRhiInitParams::QRhiInitParams()
-    self._noteCreation(QRhiInitParams, lambda: Rituals.call(
-        'ritual_ZN14QRhiInitParamsC1Ev',
-    ))
+    self._noteCreation(QRhiInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiInitParamsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiInitParams) -> None:
@@ -137,9 +136,8 @@ class QRhiInitParams(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRhiInitParams::QRhiInitParams(const QRhiInitParams &other)
-    self._noteCreation(QRhiInitParams, lambda: Rituals.call(
-        'ritual_ZN14QRhiInitParamsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QRhiInitParamsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

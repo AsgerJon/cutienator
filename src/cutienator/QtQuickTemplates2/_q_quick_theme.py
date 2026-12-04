@@ -123,7 +123,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QQuickTheme *QQuickTheme::instance()
-    address = Rituals.call('ritual_ZN11QQuickTheme8instanceEv')
+    address = Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickTheme8instanceEv')
     return QQuickTheme._cuteAt(address)
 
   @staticmethod
@@ -147,9 +148,9 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
     #  QFont QQuickTheme::font(Scope scope)
-    address = Rituals.call(
-        'ritual_ZN11QQuickTheme4fontENS_5ScopeE', scope.value,
-    )
+    address = Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickTheme4fontENS_5ScopeE',
+        scope.value)
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -174,9 +175,9 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
       A new cute QPalette around the copy Qt gave back. Python owns it.
     """
     #  QPalette QQuickTheme::palette(Scope scope)
-    address = Rituals.call(
-        'ritual_ZN11QQuickTheme7paletteENS_5ScopeE', scope.value,
-    )
+    address = Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickTheme7paletteENS_5ScopeE',
+        scope.value)
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -319,9 +320,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquicktheme.html#QQuickTheme
     """
     #  QQuickTheme::QQuickTheme()
-    self._noteCreation(QQuickTheme, lambda: Rituals.call(
-        'ritual_ZN11QQuickThemeC1Ev',
-    ))
+    self._noteCreation(QQuickTheme, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickThemeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

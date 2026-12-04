@@ -141,9 +141,9 @@ class QSSGCameraHelpers(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGCameraHelpers::QSSGCameraHelpers(const QSSGCameraHelpers &other)
-    self._noteCreation(QSSGCameraHelpers, lambda: Rituals.call(
-        'ritual_ZN17QSSGCameraHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGCameraHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGCameraHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

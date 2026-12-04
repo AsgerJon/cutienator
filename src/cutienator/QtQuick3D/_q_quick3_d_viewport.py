@@ -363,9 +363,9 @@ class QQuick3DViewport(QQuickItem):
       https://doc.qt.io/qt-6/qquick3dviewport-subsceneinfo.html#SubsceneInfo
       """
       #  QQuick3DViewport::SubsceneInfo::SubsceneInfo()
-      self._noteCreation(QQuick3DViewport.SubsceneInfo, lambda: Rituals.call(
-          'ritual_ZN16QQuick3DViewport12SubsceneInfoC1Ev',
-      ))
+      self._noteCreation(
+          QQuick3DViewport.SubsceneInfo, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN16QQuick3DViewport12SubsceneInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DViewport.SubsceneInfo) -> None:
@@ -387,10 +387,11 @@ class QQuick3DViewport(QQuickItem):
       """
       #  QQuick3DViewport::SubsceneInfo::SubsceneInfo(const
       #      QQuick3DViewport::SubsceneInfo &other)
-      self._noteCreation(QQuick3DViewport.SubsceneInfo, lambda: Rituals.call(
-          'ritual_ZN16QQuick3DViewport12SubsceneInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuick3DViewport.SubsceneInfo, lambda: Rituals.callFrom(
+              'QtQuick3D',
+              'ritual_ZN16QQuick3DViewport12SubsceneInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -614,9 +615,9 @@ class QQuick3DViewport(QQuickItem):
       https://doc.qt.io/qt-6/qquick3dviewport-touchstate.html#TouchState
       """
       #  QQuick3DViewport::TouchState::TouchState()
-      self._noteCreation(QQuick3DViewport.TouchState, lambda: Rituals.call(
-          'ritual_ZN16QQuick3DViewport10TouchStateC1Ev',
-      ))
+      self._noteCreation(
+          QQuick3DViewport.TouchState, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN16QQuick3DViewport10TouchStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DViewport.TouchState) -> None:
@@ -638,10 +639,10 @@ class QQuick3DViewport(QQuickItem):
       """
       #  QQuick3DViewport::TouchState::TouchState(const
       #      QQuick3DViewport::TouchState &other)
-      self._noteCreation(QQuick3DViewport.TouchState, lambda: Rituals.call(
-          'ritual_ZN16QQuick3DViewport10TouchStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQuick3DViewport.TouchState, lambda: Rituals.callFrom(
+              'QtQuick3D', 'ritual_ZN16QQuick3DViewport10TouchStateC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,10 +706,9 @@ class QQuick3DViewport(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuick3DViewport::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuick3DViewport2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN16QQuick3DViewport2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(THIS, QSSGRenderLayer)
@@ -736,11 +736,11 @@ class QQuick3DViewport(QQuickItem):
     """
     #  void QQuick3DViewport::updateCameraForLayer(const QQuick3DViewport
     #      &view3D, QSSGRenderLayer &layerNode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN16QQuick3DViewport20updateCameraForLayerERKS_R15QSSGRende'
-        'rLayer',
-        CuteMixin._addressOf(view3D), CuteMixin._addressOf(layerNode),
-    )
+        'rLayer', CuteMixin._addressOf(view3D),
+        CuteMixin._addressOf(layerNode))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2751,10 +2751,9 @@ class QQuick3DViewport(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DViewport::QQuick3DViewport(QQuickItem *parent)
-    self._noteCreation(QQuick3DViewport, lambda: Rituals.call(
-        'ritual_ZN16QQuick3DViewportC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DViewport, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN16QQuick3DViewportC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(PrivateInstanceType)
   @overload(PrivateInstanceType, QQuickItem)
@@ -2784,11 +2783,10 @@ class QQuick3DViewport(QQuickItem):
     """
     #  QQuick3DViewport::QQuick3DViewport(PrivateInstanceType type,
     #      QQuickItem *parent)
-    self._noteCreation(QQuick3DViewport, lambda: Rituals.call(
+    self._noteCreation(QQuick3DViewport, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN16QQuick3DViewportC1ENS_19PrivateInstanceTypeEP10QQuickIt'
-        'em',
-        type.value, self._addressOf(parent),
-    ))
+        'em', type.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

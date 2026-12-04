@@ -109,12 +109,11 @@ class NumberCtor(QV4.FunctionObject):
     """
     #  ReturnedValue QV4::NumberCtor::virtualCallAsConstructor(const
     #      FunctionObject *f, const Value *argv, int argc, const Value *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410NumberCtor24virtualCallAsConstructorEPKNS_14Functio'
-        'nObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(newTarget),
-    )
+        'nObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -158,12 +157,11 @@ class NumberCtor(QV4.FunctionObject):
     """
     #  ReturnedValue QV4::NumberCtor::virtualCall(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410NumberCtor11virtualCallEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

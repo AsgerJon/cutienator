@@ -117,10 +117,9 @@ class QSplineSeries(QLineSeries):
       The text Qt gave back.
     """
     #  QString QSplineSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QSplineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QSplineSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,9 @@ class QSplineSeries(QLineSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSplineSeries::QSplineSeries(QObject *parent)
-    self._noteCreation(QSplineSeries, lambda: Rituals.call(
-        'ritual_ZN13QSplineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSplineSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QSplineSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

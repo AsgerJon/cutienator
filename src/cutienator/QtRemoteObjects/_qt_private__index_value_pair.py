@@ -386,9 +386,9 @@ class IndexValuePair(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::IndexValuePair::IndexValuePair(const
     #      QtPrivate::IndexValuePair &other)
-    self._noteCreation(IndexValuePair, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14IndexValuePairC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(IndexValuePair, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate14IndexValuePairC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

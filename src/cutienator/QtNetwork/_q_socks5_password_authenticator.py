@@ -216,10 +216,11 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
     """
     #  QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
     #      QString &userName, const QString &password)
-    self._noteCreation(QSocks5PasswordAuthenticator, lambda: Rituals.call(
-        'ritual_ZN28QSocks5PasswordAuthenticatorC1ERK7QStringS2_',
-        userName, password,
-    ))
+    self._noteCreation(
+        QSocks5PasswordAuthenticator, lambda: Rituals.callFrom(
+            'QtNetwork',
+            'ritual_ZN28QSocks5PasswordAuthenticatorC1ERK7QStringS2_',
+            userName, password))
 
   @overload(THIS)
   def __init__(self, other: QSocks5PasswordAuthenticator) -> None:
@@ -240,10 +241,10 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
     """
     #  QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
     #      QSocks5PasswordAuthenticator &other)
-    self._noteCreation(QSocks5PasswordAuthenticator, lambda: Rituals.call(
-        'ritual_ZN28QSocks5PasswordAuthenticatorC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSocks5PasswordAuthenticator, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN28QSocks5PasswordAuthenticatorC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

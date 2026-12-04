@@ -169,10 +169,10 @@ class QIOReadOperation(QIOReadWriteOperationBase):
     """
     #  QIOReadOperation::QIOReadOperation(QIOOperationPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QIOReadOperation, lambda: Rituals.call(
+    self._noteCreation(QIOReadOperation, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN16QIOReadOperationC1ER19QIOOperationPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

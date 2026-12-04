@@ -143,9 +143,10 @@ class ForeignWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCu
     #  ForeignWebEngineRegisterProtocolHandlerRequest::
     #      ForeignWebEngineRegisterProtocolHandlerRequest()
     self._noteCreation(
-        ForeignWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
-            'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev',
-        ))
+        ForeignWebEngineRegisterProtocolHandlerRequest,
+        lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev'))
 
   @overload(THIS)
   def __init__(
@@ -174,11 +175,11 @@ class ForeignWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCu
     #      ForeignWebEngineRegisterProtocolHandlerRequest(const
     #      ForeignWebEngineRegisterProtocolHandlerRequest &other)
     self._noteCreation(
-        ForeignWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
+        ForeignWebEngineRegisterProtocolHandlerRequest,
+        lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1ERK'
-            'S_',
-            self._valueOf(other),
-        ))
+            'S_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -169,10 +169,9 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     """
     #  QString QNmeaSatelliteInfoSource::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QNmeaSatelliteInfoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -524,10 +523,10 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     """
     #  QNmeaSatelliteInfoSource::QNmeaSatelliteInfoSource(UpdateMode mode,
     #      QObject *parent)
-    self._noteCreation(QNmeaSatelliteInfoSource, lambda: Rituals.call(
+    self._noteCreation(QNmeaSatelliteInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN24QNmeaSatelliteInfoSourceC1ENS_10UpdateModeEP7QObject',
-        mode.value, self._addressOf(parent, 'QObject'),
-    ))
+        mode.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

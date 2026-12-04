@@ -133,10 +133,9 @@ class QQmlGrpcMetadata(QObject):
       The text Qt gave back.
     """
     #  QString QQmlGrpcMetadata::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlGrpcMetadata2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN16QQmlGrpcMetadata2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +296,9 @@ class QQmlGrpcMetadata(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlGrpcMetadata::QQmlGrpcMetadata(QObject *parent)
-    self._noteCreation(QQmlGrpcMetadata, lambda: Rituals.call(
-        'ritual_ZN16QQmlGrpcMetadataC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlGrpcMetadata, lambda: Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN16QQmlGrpcMetadataC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

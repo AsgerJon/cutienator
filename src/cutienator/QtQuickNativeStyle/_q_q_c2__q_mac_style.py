@@ -138,10 +138,9 @@ class QMacStyle(QQC2.QCommonStyle):
       The text Qt gave back.
     """
     #  QString QQC2::QMacStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN4QQC29QMacStyle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC29QMacStyle2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

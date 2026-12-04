@@ -314,11 +314,10 @@ class MenuActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::MenuActionCommand::MenuActionCommand(const QString
     #      &text, QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(MenuActionCommand, lambda: Rituals.call(
+    self._noteCreation(MenuActionCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal17MenuActionCommandC1ERK7QStringP28QD'
-        'esignerFormWindowInterface',
-        text, self._addressOf(formWindow),
-    ))
+        'esignerFormWindowInterface', text, self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

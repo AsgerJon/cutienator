@@ -185,9 +185,8 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrenderresourceloader.html
     """
     #  QSSGRenderResourceLoader::QSSGRenderResourceLoader()
-    self._noteCreation(QSSGRenderResourceLoader, lambda: Rituals.call(
-        'ritual_ZN24QSSGRenderResourceLoaderC1Ev',
-    ))
+    self._noteCreation(QSSGRenderResourceLoader, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderResourceLoaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

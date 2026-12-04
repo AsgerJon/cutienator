@@ -112,10 +112,10 @@ class VDMListDelegateDataType(QAbstractDynamicMetaObject):
     """
     #  const QMetaObject
     #      *VDMListDelegateDataType::metaObjectFromType(QMetaType type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN23VDMListDelegateDataType18metaObjectFromTypeE9QMetaType',
-        CuteMixin._valueOf(type),
-    )
+        CuteMixin._valueOf(type))
     return QMetaObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

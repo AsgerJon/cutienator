@@ -213,9 +213,8 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgiblbaker.html#QSSGIblBaker
     """
     #  QSSGIblBaker::QSSGIblBaker()
-    self._noteCreation(QSSGIblBaker, lambda: Rituals.call(
-        'ritual_ZN12QSSGIblBakerC1Ev',
-    ))
+    self._noteCreation(QSSGIblBaker, lambda: Rituals.callFrom(
+        'QtQuick3DIblBaker', 'ritual_ZN12QSSGIblBakerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGIblBaker) -> None:
@@ -233,9 +232,9 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGIblBaker::QSSGIblBaker(const QSSGIblBaker &other)
-    self._noteCreation(QSSGIblBaker, lambda: Rituals.call(
-        'ritual_ZN12QSSGIblBakerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGIblBaker, lambda: Rituals.callFrom(
+        'QtQuick3DIblBaker', 'ritual_ZN12QSSGIblBakerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

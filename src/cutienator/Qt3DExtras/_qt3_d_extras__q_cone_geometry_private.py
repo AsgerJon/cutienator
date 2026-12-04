@@ -587,9 +587,8 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qconegeometryprivate.html
     """
     #  Qt3DExtras::QConeGeometryPrivate::QConeGeometryPrivate()
-    self._noteCreation(QConeGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras20QConeGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QConeGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QConeGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

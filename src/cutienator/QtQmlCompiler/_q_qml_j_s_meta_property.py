@@ -1436,10 +1436,9 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlJSMetaProperty &a, const QQmlJSMetaProperty
     #      &b)
-    return Rituals.call(
-        'ritual_ZeqRK18QQmlJSMetaPropertyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZeqRK18QQmlJSMetaPropertyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1467,10 +1466,9 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QQmlJSMetaProperty &a, const QQmlJSMetaProperty
     #      &b)
-    return Rituals.call(
-        'ritual_ZneRK18QQmlJSMetaPropertyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZneRK18QQmlJSMetaPropertyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1496,9 +1494,8 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsmetaproperty.html#QQmlJSMetaProperty
     """
     #  QQmlJSMetaProperty::QQmlJSMetaProperty()
-    self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSMetaPropertyC1Ev',
-    ))
+    self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSMetaPropertyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaProperty) -> None:
@@ -1519,9 +1516,9 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaProperty::QQmlJSMetaProperty(const QQmlJSMetaProperty
     #      &other)
-    self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSMetaPropertyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSMetaPropertyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

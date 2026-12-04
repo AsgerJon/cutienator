@@ -121,10 +121,9 @@ class QPolygonOffset(Qt3DRender.QRenderState):
     """
     #  QString Qt3DRender::QPolygonOffset::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QPolygonOffset2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QPolygonOffset2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +276,10 @@ class QPolygonOffset(Qt3DRender.QRenderState):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QPolygonOffset::QPolygonOffset(Qt3DCore::QNode *parent)
-    self._noteCreation(QPolygonOffset, lambda: Rituals.call(
+    self._noteCreation(QPolygonOffset, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QPolygonOffsetC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -166,10 +166,9 @@ class QSGTexture(QObject):
       The text Qt gave back.
     """
     #  QString QSGTexture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QSGTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGTexture2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -700,9 +699,8 @@ class QSGTexture(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#QSGTexture
     """
     #  QSGTexture::QSGTexture()
-    self._noteCreation(QSGTexture, lambda: Rituals.call(
-        'ritual_ZN10QSGTextureC1Ev',
-    ))
+    self._noteCreation(QSGTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGTextureC1Ev'))
 
   @overload(QSGTexturePrivate)
   def __init__(self, dd: QSGTexturePrivate) -> None:
@@ -720,9 +718,9 @@ class QSGTexture(QObject):
       change: the change is seen in the object.
     """
     #  QSGTexture::QSGTexture(QSGTexturePrivate &dd)
-    self._noteCreation(QSGTexture, lambda: Rituals.call(
-        'ritual_ZN10QSGTextureC1ER17QSGTexturePrivate', self._addressOf(dd),
-    ))
+    self._noteCreation(QSGTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QSGTextureC1ER17QSGTexturePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -236,9 +236,8 @@ class QLottieRepeater(QLottieShape):
     https://doc.qt.io/qt-6/qlottierepeater.html#QLottieRepeater
     """
     #  QLottieRepeater::QLottieRepeater()
-    self._noteCreation(QLottieRepeater, lambda: Rituals.call(
-        'ritual_ZN15QLottieRepeaterC1Ev',
-    ))
+    self._noteCreation(QLottieRepeater, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottieRepeaterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieRepeater) -> None:
@@ -257,9 +256,9 @@ class QLottieRepeater(QLottieShape):
       Python's own.
     """
     #  QLottieRepeater::QLottieRepeater(const QLottieRepeater &other)
-    self._noteCreation(QLottieRepeater, lambda: Rituals.call(
-        'ritual_ZN15QLottieRepeaterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieRepeater, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottieRepeaterC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QJsonObject)
   @overload(QJsonObject, QLottieBase)
@@ -290,10 +289,10 @@ class QLottieRepeater(QLottieShape):
     """
     #  QLottieRepeater::QLottieRepeater(const QJsonObject &definition,
     #      QLottieBase *parent)
-    self._noteCreation(QLottieRepeater, lambda: Rituals.call(
+    self._noteCreation(QLottieRepeater, lambda: Rituals.callFrom(
+        'QtLottie',
         'ritual_ZN15QLottieRepeaterC1ERK11QJsonObjectP11QLottieBase',
-        self._valueOf(definition), self._addressOf(parent),
-    ))
+        self._valueOf(definition), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

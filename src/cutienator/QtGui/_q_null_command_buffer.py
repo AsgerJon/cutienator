@@ -139,10 +139,9 @@ class QNullCommandBuffer(QRhiCommandBuffer):
       object.
     """
     #  QNullCommandBuffer::QNullCommandBuffer(QRhiImplementation *rhi)
-    self._noteCreation(QNullCommandBuffer, lambda: Rituals.call(
-        'ritual_ZN18QNullCommandBufferC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QNullCommandBuffer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QNullCommandBufferC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

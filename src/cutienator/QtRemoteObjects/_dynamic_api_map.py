@@ -1019,9 +1019,9 @@ class DynamicApiMap(SourceApiMap):
       Python's own.
     """
     #  DynamicApiMap::DynamicApiMap(const DynamicApiMap &other)
-    self._noteCreation(DynamicApiMap, lambda: Rituals.call(
-        'ritual_ZN13DynamicApiMapC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DynamicApiMap, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN13DynamicApiMapC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

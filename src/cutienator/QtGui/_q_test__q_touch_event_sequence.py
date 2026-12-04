@@ -370,11 +370,10 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
     """
     #  QTest::QTouchEventSequence::QTouchEventSequence(QWindow *window,
     #      QPointingDevice *aDevice, bool autoCommit)
-    self._noteCreation(QTouchEventSequence, lambda: Rituals.call(
+    self._noteCreation(QTouchEventSequence, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN5QTest19QTouchEventSequenceC1EP7QWindowP15QPointingDevice'
-        'b',
-        self._addressOf(window), self._addressOf(aDevice), autoCommit,
-    ))
+        'b', self._addressOf(window), self._addressOf(aDevice), autoCommit))
 
   @overload(THIS)
   def __init__(self, other: QTouchEventSequence) -> None:
@@ -395,9 +394,9 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
     """
     #  QTest::QTouchEventSequence::QTouchEventSequence(const
     #      QTest::QTouchEventSequence &other)
-    self._noteCreation(QTouchEventSequence, lambda: Rituals.call(
-        'ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QTouchEventSequence, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

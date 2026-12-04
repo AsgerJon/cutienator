@@ -469,9 +469,9 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/domstringpropertyspecification.html
     """
     #  DomStringPropertySpecification::DomStringPropertySpecification()
-    self._noteCreation(DomStringPropertySpecification, lambda: Rituals.call(
-        'ritual_ZN30DomStringPropertySpecificationC1Ev',
-    ))
+    self._noteCreation(
+        DomStringPropertySpecification, lambda: Rituals.callFrom(
+            'QtDesigner', 'ritual_ZN30DomStringPropertySpecificationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

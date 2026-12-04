@@ -418,9 +418,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmodbusdataunit.html#QModbusDataUnit
     """
     #  QModbusDataUnit::QModbusDataUnit()
-    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
-        'ritual_ZN15QModbusDataUnitC1Ev',
-    ))
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1Ev'))
 
   @overload(RegisterType)
   def __init__(self, type: RegisterType) -> None:
@@ -439,9 +438,9 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QModbusDataUnit::QModbusDataUnit(RegisterType type)
-    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
-        'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeE', type.value,
-    ))
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeE',
+        type.value))
 
   @overload(RegisterType, int, int)
   def __init__(
@@ -472,10 +471,9 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusDataUnit::QModbusDataUnit(RegisterType type, int
     #      newStartAddress, quint16 newValueCount)
-    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
-        'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEit',
-        type.value, newStartAddress, newValueCount,
-    ))
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEit',
+        type.value, newStartAddress, newValueCount))
 
   @overload(RegisterType, int, QList['quint16'])
   def __init__(
@@ -508,10 +506,10 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusDataUnit::QModbusDataUnit(RegisterType type, int
     #      newStartAddress, const QList<quint16> &newValues)
-    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEiRK5QListItE',
-        type.value, newStartAddress, self._valueOf(newValues),
-    ))
+        type.value, newStartAddress, self._valueOf(newValues)))
 
   @overload(THIS)
   def __init__(self, other: QModbusDataUnit) -> None:
@@ -530,9 +528,9 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QModbusDataUnit::QModbusDataUnit(const QModbusDataUnit &other)
-    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
-        'ritual_ZN15QModbusDataUnitC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

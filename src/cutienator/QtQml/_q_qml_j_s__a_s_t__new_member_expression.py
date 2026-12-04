@@ -372,11 +372,11 @@ class NewMemberExpression(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::NewMemberExpression::NewMemberExpression(ExpressionNode
     #      *b, ArgumentList *a)
-    self._noteCreation(NewMemberExpression, lambda: Rituals.call(
+    self._noteCreation(NewMemberExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST19NewMemberExpressionC1EPNS0_14ExpressionNodeE'
-        'PNS0_12ArgumentListE',
-        self._addressOf(pool), self._addressOf(b), self._addressOf(a),
-    ))
+        'PNS0_12ArgumentListE', self._addressOf(pool), self._addressOf(b),
+        self._addressOf(a)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,12 +120,11 @@ class QSslKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QSslKeyPrivate::decrypt(Cipher cipher, const QByteArray
     #      &data, const QByteArray &key, const QByteArray &iv)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN14QSslKeyPrivate7decryptEN11QTlsPrivate6CipherERK10QByteA'
-        'rrayS4_S4_',
-        cipher.value, CuteMixin._valueOf(data), CuteMixin._valueOf(key),
-        CuteMixin._valueOf(iv),
-    )
+        'rrayS4_S4_', cipher.value, CuteMixin._valueOf(data),
+        CuteMixin._valueOf(key), CuteMixin._valueOf(iv))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -169,12 +168,11 @@ class QSslKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QSslKeyPrivate::encrypt(Cipher cipher, const QByteArray
     #      &data, const QByteArray &key, const QByteArray &iv)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN14QSslKeyPrivate7encryptEN11QTlsPrivate6CipherERK10QByteA'
-        'rrayS4_S4_',
-        cipher.value, CuteMixin._valueOf(data), CuteMixin._valueOf(key),
-        CuteMixin._valueOf(iv),
-    )
+        'rrayS4_S4_', cipher.value, CuteMixin._valueOf(data),
+        CuteMixin._valueOf(key), CuteMixin._valueOf(iv))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 

@@ -262,9 +262,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-propertyhash-entry.html#Entry
       """
       #  QV4::PropertyHash::Entry::Entry()
-      self._noteCreation(PropertyHash.Entry, lambda: Rituals.call(
-          'ritual_ZN3QV412PropertyHash5EntryC1Ev',
-      ))
+      self._noteCreation(PropertyHash.Entry, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV412PropertyHash5EntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: PropertyHash.Entry) -> None:
@@ -284,9 +283,9 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::PropertyHash::Entry::Entry(const QV4::PropertyHash::Entry
       #      &other)
-      self._noteCreation(PropertyHash.Entry, lambda: Rituals.call(
-          'ritual_ZN3QV412PropertyHash5EntryC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(PropertyHash.Entry, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV412PropertyHash5EntryC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,9 +430,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-propertyhash.html#PropertyHash
     """
     #  QV4::PropertyHash::PropertyHash()
-    self._noteCreation(PropertyHash, lambda: Rituals.call(
-        'ritual_ZN3QV412PropertyHashC1Ev',
-    ))
+    self._noteCreation(PropertyHash, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412PropertyHashC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PropertyHash) -> None:
@@ -451,9 +449,9 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::PropertyHash::PropertyHash(const PropertyHash &other)
-    self._noteCreation(PropertyHash, lambda: Rituals.call(
-        'ritual_ZN3QV412PropertyHashC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(PropertyHash, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412PropertyHashC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

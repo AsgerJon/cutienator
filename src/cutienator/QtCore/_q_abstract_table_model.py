@@ -125,10 +125,9 @@ class QAbstractTableModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QAbstractTableModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QAbstractTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QAbstractTableModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,10 +375,9 @@ class QAbstractTableModel(QAbstractItemModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractTableModel::QAbstractTableModel(QObject *parent)
-    self._noteCreation(QAbstractTableModel, lambda: Rituals.call(
-        'ritual_ZN19QAbstractTableModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractTableModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QAbstractTableModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModelPrivate, QObject)
   @overload(QAbstractItemModelPrivate, NoneType)
@@ -409,11 +407,10 @@ class QAbstractTableModel(QAbstractItemModel):
     """
     #  QAbstractTableModel::QAbstractTableModel(QAbstractItemModelPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QAbstractTableModel, lambda: Rituals.call(
+    self._noteCreation(QAbstractTableModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QAbstractTableModelC1ER25QAbstractItemModelPrivateP7QOb'
-        'ject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

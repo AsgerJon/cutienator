@@ -208,11 +208,10 @@ class QVirtualKeyboardScopedState(CuteMixin, metaclass=MetaCute):
     #  QVirtualKeyboardScopedState::QVirtualKeyboardScopedState(
     #      QVirtualKeyboardInputContextPrivate *d,
     #      QVirtualKeyboardInputContextPrivate::State state)
-    self._noteCreation(QVirtualKeyboardScopedState, lambda: Rituals.call(
+    self._noteCreation(QVirtualKeyboardScopedState, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN27QVirtualKeyboardScopedStateC1EP35QVirtualKeyboardInputC'
-        'ontextPrivateNS0_5StateE',
-        self._addressOf(d), state.value,
-    ))
+        'ontextPrivateNS0_5StateE', self._addressOf(d), state.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

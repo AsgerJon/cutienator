@@ -143,10 +143,10 @@ class QStackedBarSeriesPrivate(QAbstractBarSeriesPrivate):
     """
     #  QStackedBarSeriesPrivate::QStackedBarSeriesPrivate(QStackedBarSeries
     #      *q)
-    self._noteCreation(QStackedBarSeriesPrivate, lambda: Rituals.call(
+    self._noteCreation(QStackedBarSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN24QStackedBarSeriesPrivateC1EP17QStackedBarSeries',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

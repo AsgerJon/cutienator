@@ -144,10 +144,9 @@ class QPlatformPixmap(QSharedData):
       no object.
     """
     #  QPlatformPixmap *QPlatformPixmap::create(int w, int h, PixelType type)
-    address = Rituals.call(
-        'ritual_ZN15QPlatformPixmap6createEiiNS_9PixelTypeE',
-        w, h, type.value,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformPixmap6createEiiNS_9PixelTypeE', w, h,
+        type.value)
     return QPlatformPixmap._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -919,10 +918,9 @@ class QPlatformPixmap(QSharedData):
       Passed on as it is.
     """
     #  QPlatformPixmap::QPlatformPixmap(PixelType pixelType, int classId)
-    self._noteCreation(QPlatformPixmap, lambda: Rituals.call(
-        'ritual_ZN15QPlatformPixmapC1ENS_9PixelTypeEi',
-        pixelType.value, classId,
-    ))
+    self._noteCreation(QPlatformPixmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformPixmapC1ENS_9PixelTypeEi',
+        pixelType.value, classId))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

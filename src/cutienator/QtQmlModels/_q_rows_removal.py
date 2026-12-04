@@ -250,10 +250,9 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
     """
     #  QRowsRemoval::QRowsRemoval(const QModelIndex &parent_source, int
     #      start, int end)
-    self._noteCreation(QRowsRemoval, lambda: Rituals.call(
-        'ritual_ZN12QRowsRemovalC1ERK11QModelIndexii',
-        self._valueOf(parent_source), start, end,
-    ))
+    self._noteCreation(QRowsRemoval, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN12QRowsRemovalC1ERK11QModelIndexii',
+        self._valueOf(parent_source), start, end))
 
   @overload()
   def __init__(self) -> None:
@@ -264,9 +263,8 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrowsremoval.html#QRowsRemoval
     """
     #  QRowsRemoval::QRowsRemoval()
-    self._noteCreation(QRowsRemoval, lambda: Rituals.call(
-        'ritual_ZN12QRowsRemovalC1Ev',
-    ))
+    self._noteCreation(QRowsRemoval, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN12QRowsRemovalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRowsRemoval) -> None:
@@ -284,9 +282,9 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRowsRemoval::QRowsRemoval(const QRowsRemoval &other)
-    self._noteCreation(QRowsRemoval, lambda: Rituals.call(
-        'ritual_ZN12QRowsRemovalC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRowsRemoval, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN12QRowsRemovalC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

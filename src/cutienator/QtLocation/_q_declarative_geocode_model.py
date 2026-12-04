@@ -194,10 +194,9 @@ class QDeclarativeGeocodeModel(QAbstractListModel, QQmlParserStatus):
     """
     #  QString QDeclarativeGeocodeModel::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QDeclarativeGeocodeModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QDeclarativeGeocodeModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1180,10 +1179,9 @@ class QDeclarativeGeocodeModel(QAbstractListModel, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeGeocodeModel::QDeclarativeGeocodeModel(QObject *parent)
-    self._noteCreation(QDeclarativeGeocodeModel, lambda: Rituals.call(
-        'ritual_ZN24QDeclarativeGeocodeModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDeclarativeGeocodeModel, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QDeclarativeGeocodeModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

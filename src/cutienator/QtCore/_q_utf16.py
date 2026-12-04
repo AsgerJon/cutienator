@@ -117,11 +117,11 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
     """
     #  QString QUtf16::convertToUnicode(QByteArrayView a0,
     #      QStringConverter::State *a1, DataEndianness a2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QUtf1616convertToUnicodeE14QByteArrayViewPN20QStringConv'
-        'erterBase5StateE14DataEndianness',
-        CuteMixin._valueOf(in_), state, endian.value,
-    )
+        'erterBase5StateE14DataEndianness', CuteMixin._valueOf(in_), state,
+        endian.value)
 
   @staticmethod
   @overload(QChar, QByteArrayView, int, DataEndianness)
@@ -168,12 +168,11 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
     """
     #  QChar *QUtf16::convertToUnicode(QChar *out, QByteArrayView a1,
     #      QStringConverter::State *state, DataEndianness endian)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QUtf1616convertToUnicodeEP5QChar14QByteArrayViewPN20QStr'
-        'ingConverterBase5StateE14DataEndianness',
-        CuteMixin._addressOf(out), CuteMixin._valueOf(in_), state,
-        endian.value,
-    )
+        'ingConverterBase5StateE14DataEndianness', CuteMixin._addressOf(out),
+        CuteMixin._valueOf(in_), state, endian.value)
     from . import QChar
     return QChar._cuteAt(address)
 
@@ -216,11 +215,10 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QUtf16::convertFromUnicode(QStringView a0,
     #      QStringConverter::State *a1, DataEndianness a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QUtf1618convertFromUnicodeE11QStringViewPN20QStringConve'
-        'rterBase5StateE14DataEndianness',
-        in_, state, endian.value,
-    )
+        'rterBase5StateE14DataEndianness', in_, state, endian.value)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -270,11 +268,11 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
     #  char *QUtf16::convertFromUnicode(char *out, QStringView in,
     #      QStringConverter::State *state, DataEndianness endian)
     out = CuteMixin._memoryOf(out, ctypes.c_char, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN6QUtf1618convertFromUnicodeEPc11QStringViewPN20QStringCon'
-        'verterBase5StateE14DataEndianness',
-        out[0], in_, state, endian.value,
-    )
+        'verterBase5StateE14DataEndianness', out[0], in_, state,
+        endian.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,7 +334,8 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qutf16.html#QUtf16
     """
     #  QUtf16::QUtf16()
-    self._noteCreation(QUtf16, lambda: Rituals.call('ritual_ZN6QUtf16C1Ev'))
+    self._noteCreation(QUtf16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QUtf16C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUtf16) -> None:
@@ -354,9 +353,8 @@ class QUtf16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QUtf16::QUtf16(const QUtf16 &other)
-    self._noteCreation(QUtf16, lambda: Rituals.call(
-        'ritual_ZN6QUtf16C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUtf16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QUtf16C1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

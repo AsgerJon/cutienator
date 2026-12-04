@@ -125,10 +125,9 @@ class QDBusServer(QObject):
       The text Qt gave back.
     """
     #  QString QDBusServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QDBusServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN11QDBusServer2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,10 +313,9 @@ class QDBusServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDBusServer::QDBusServer(const QString &address, QObject *parent)
-    self._noteCreation(QDBusServer, lambda: Rituals.call(
-        'ritual_ZN11QDBusServerC1ERK7QStringP7QObject',
-        address, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDBusServer, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN11QDBusServerC1ERK7QStringP7QObject', address,
+        self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -337,10 +335,9 @@ class QDBusServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDBusServer::QDBusServer(QObject *parent)
-    self._noteCreation(QDBusServer, lambda: Rituals.call(
-        'ritual_ZN11QDBusServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDBusServer, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN11QDBusServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

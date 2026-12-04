@@ -132,10 +132,9 @@ class QQuickParentAnimation(QQuickAnimationGroup):
       The text Qt gave back.
     """
     #  QString QQuickParentAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickParentAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickParentAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,10 +352,9 @@ class QQuickParentAnimation(QQuickAnimationGroup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickParentAnimation::QQuickParentAnimation(QObject *parent)
-    self._noteCreation(QQuickParentAnimation, lambda: Rituals.call(
-        'ritual_ZN21QQuickParentAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickParentAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickParentAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

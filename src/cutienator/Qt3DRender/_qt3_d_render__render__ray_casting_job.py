@@ -198,9 +198,8 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
     https://doc.qt.io/qt-6/qt3drender-render-raycastingjob.html#RayCastingJob
     """
     #  Qt3DRender::Render::RayCastingJob::RayCastingJob()
-    self._noteCreation(RayCastingJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13RayCastingJobC1Ev',
-    ))
+    self._noteCreation(RayCastingJob, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13RayCastingJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -592,9 +592,8 @@ class QQuick3DXrView(QQuick3DNode):
       https://doc.qt.io/qt-6/qquick3dxrview-touchstate.html#TouchState
       """
       #  QQuick3DXrView::TouchState::TouchState()
-      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DXrView10TouchStateC1Ev',
-      ))
+      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.callFrom(
+          'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView10TouchStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DXrView.TouchState) -> None:
@@ -615,10 +614,9 @@ class QQuick3DXrView(QQuick3DNode):
       """
       #  QQuick3DXrView::TouchState::TouchState(const
       #      QQuick3DXrView::TouchState &other)
-      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.call(
-          'ritual_ZN14QQuick3DXrView10TouchStateC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.callFrom(
+          'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView10TouchStateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,10 +680,9 @@ class QQuick3DXrView(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DXrView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuick3DXrView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1479,9 +1476,8 @@ class QQuick3DXrView(QQuick3DNode):
     Qt's own words: https://doc.qt.io/qt-6/qquick3dxrview.html#QQuick3DXrView
     """
     #  QQuick3DXrView::QQuick3DXrView()
-    self._noteCreation(QQuick3DXrView, lambda: Rituals.call(
-        'ritual_ZN14QQuick3DXrViewC1Ev',
-    ))
+    self._noteCreation(QQuick3DXrView, lambda: Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN14QQuick3DXrViewC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

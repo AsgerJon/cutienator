@@ -163,10 +163,10 @@ class QQmlCompilingProfiler(QQmlProfilerHelper):
     """
     #  QQmlCompilingProfiler::QQmlCompilingProfiler(QQmlProfiler *profiler,
     #      QQmlDataBlob *blob)
-    self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.call(
+    self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlCompilingProfilerC1EP12QQmlProfilerP12QQmlDataBlob',
-        self._addressOf(profiler), self._addressOf(blob),
-    ))
+        self._addressOf(profiler), self._addressOf(blob)))
 
   @overload(THIS)
   def __init__(self, other: QQmlCompilingProfiler) -> None:
@@ -187,9 +187,9 @@ class QQmlCompilingProfiler(QQmlProfilerHelper):
     """
     #  QQmlCompilingProfiler::QQmlCompilingProfiler(const
     #      QQmlCompilingProfiler &other)
-    self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.call(
-        'ritual_ZN21QQmlCompilingProfilerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlCompilingProfilerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

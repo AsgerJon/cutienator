@@ -121,10 +121,10 @@ class QDesignerResourceBrowserInterface(QWidget):
     """
     #  QString QDesignerResourceBrowserInterface::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN33QDesignerResourceBrowserInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,10 +273,10 @@ class QDesignerResourceBrowserInterface(QWidget):
     #  QDesignerResourceBrowserInterface::
     #      QDesignerResourceBrowserInterface(QWidget *parent)
     self._noteCreation(
-        QDesignerResourceBrowserInterface, lambda: Rituals.call(
+        QDesignerResourceBrowserInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN33QDesignerResourceBrowserInterfaceC1EP7QWidget',
-            self._addressOf(parent),
-        ))
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

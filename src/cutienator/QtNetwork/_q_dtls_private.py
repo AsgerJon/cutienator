@@ -107,9 +107,8 @@ class QDtlsPrivate(QObjectPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qdtlsprivate.html#QDtlsPrivate
     """
     #  QDtlsPrivate::QDtlsPrivate()
-    self._noteCreation(QDtlsPrivate, lambda: Rituals.call(
-        'ritual_ZN12QDtlsPrivateC1Ev',
-    ))
+    self._noteCreation(QDtlsPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QDtlsPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

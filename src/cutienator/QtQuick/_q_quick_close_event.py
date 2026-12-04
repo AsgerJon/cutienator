@@ -135,10 +135,9 @@ class QQuickCloseEvent(QObject):
       The text Qt gave back.
     """
     #  QString QQuickCloseEvent::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickCloseEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickCloseEvent2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,9 +248,8 @@ class QQuickCloseEvent(QObject):
     https://doc.qt.io/qt-6/qquickcloseevent.html#QQuickCloseEvent
     """
     #  QQuickCloseEvent::QQuickCloseEvent()
-    self._noteCreation(QQuickCloseEvent, lambda: Rituals.call(
-        'ritual_ZN16QQuickCloseEventC1Ev',
-    ))
+    self._noteCreation(QQuickCloseEvent, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickCloseEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

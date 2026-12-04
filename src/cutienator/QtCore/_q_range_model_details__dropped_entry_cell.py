@@ -195,10 +195,10 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const DroppedEntryCell &lhs, const DroppedEntryCell
     #      &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QRangeModelDetailseqERKNS_16DroppedEntryCellES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -227,10 +227,10 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const DroppedEntryCell &lhs, const DroppedEntryCell
     #      &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QRangeModelDetailsneERKNS_16DroppedEntryCellES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -256,9 +256,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrangemodeldetails-droppedentrycell.html
     """
     #  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell()
-    self._noteCreation(DroppedEntryCell, lambda: Rituals.call(
-        'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Ev',
-    ))
+    self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Ev'))
 
   @overload(int)
   @overload(int, int)
@@ -282,9 +281,9 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     """
     #  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell(int row, int
     #      column)
-    self._noteCreation(DroppedEntryCell, lambda: Rituals.call(
-        'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Eii', row, column,
-    ))
+    self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Eii',
+        row, column))
 
   @overload(THIS)
   def __init__(self, other: DroppedEntryCell) -> None:
@@ -306,10 +305,9 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     """
     #  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell(const
     #      QRangeModelDetails::DroppedEntryCell &other)
-    self._noteCreation(DroppedEntryCell, lambda: Rituals.call(
-        'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

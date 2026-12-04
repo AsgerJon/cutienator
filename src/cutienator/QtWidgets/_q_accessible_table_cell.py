@@ -719,11 +719,11 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     """
     #  QAccessibleTableCell::QAccessibleTableCell(QAbstractItemView *view,
     #      const QModelIndex &m_index, QAccessible::Role role)
-    self._noteCreation(QAccessibleTableCell, lambda: Rituals.call(
+    self._noteCreation(QAccessibleTableCell, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QAccessibleTableCellC1EP17QAbstractItemViewRK11QModelIn'
-        'dexN11QAccessible4RoleE',
-        self._addressOf(view), self._valueOf(m_index), role.value,
-    ))
+        'dexN11QAccessible4RoleE', self._addressOf(view),
+        self._valueOf(m_index), role.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

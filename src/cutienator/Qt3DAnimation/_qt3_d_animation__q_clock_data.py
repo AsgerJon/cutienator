@@ -157,9 +157,8 @@ class QClockData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qclockdata.html#QClockData
     """
     #  Qt3DAnimation::QClockData::QClockData()
-    self._noteCreation(QClockData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation10QClockDataC1Ev',
-    ))
+    self._noteCreation(QClockData, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation10QClockDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QClockData) -> None:
@@ -180,9 +179,9 @@ class QClockData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QClockData::QClockData(const Qt3DAnimation::QClockData
     #      &other)
-    self._noteCreation(QClockData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation10QClockDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QClockData, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation10QClockDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -411,9 +411,8 @@ class QTransformPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dcore-qtransformprivate.html#QTransformPrivate
     """
     #  Qt3DCore::QTransformPrivate::QTransformPrivate()
-    self._noteCreation(QTransformPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17QTransformPrivateC1Ev',
-    ))
+    self._noteCreation(QTransformPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QTransformPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

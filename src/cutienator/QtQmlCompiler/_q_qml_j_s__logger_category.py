@@ -277,9 +277,8 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-loggercategory.html#LoggerCategory
     """
     #  QQmlJS::LoggerCategory::LoggerCategory()
-    self._noteCreation(LoggerCategory, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS14LoggerCategoryC1Ev',
-    ))
+    self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS14LoggerCategoryC1Ev'))
 
   @overload(str, str, str, QQmlSA.WarningSeverity)
   @overload(str, str, str, QQmlSA.WarningSeverity, Essentiality)
@@ -322,11 +321,11 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::LoggerCategory::LoggerCategory(const QString &name, const
     #      QString &settingsName, const QString &description, WarningSeverity
     #      severity, Essentiality essentiality)
-    self._noteCreation(LoggerCategory, lambda: Rituals.call(
+    self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlJS14LoggerCategoryC1ERK7QStringS3_S3_N6QQmlSA15Warni'
-        'ngSeverityENS0_12EssentialityE',
-        name, settingsName, description, severity.value, essentiality.value,
-    ))
+        'ngSeverityENS0_12EssentialityE', name, settingsName, description,
+        severity.value, essentiality.value))
 
   @overload(THIS)
   def __init__(self, other: LoggerCategory) -> None:
@@ -346,9 +345,9 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QQmlJS::LoggerCategory::LoggerCategory(const LoggerCategory &a0)
-    self._noteCreation(LoggerCategory, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS14LoggerCategoryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS14LoggerCategoryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

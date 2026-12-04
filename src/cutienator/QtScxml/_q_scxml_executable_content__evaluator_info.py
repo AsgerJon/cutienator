@@ -191,9 +191,8 @@ class EvaluatorInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-evaluatorinfo.html
     """
     #  QScxmlExecutableContent::EvaluatorInfo::EvaluatorInfo()
-    self._noteCreation(EvaluatorInfo, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent13EvaluatorInfoC1Ev',
-    ))
+    self._noteCreation(EvaluatorInfo, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent13EvaluatorInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EvaluatorInfo) -> None:
@@ -215,10 +214,10 @@ class EvaluatorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::EvaluatorInfo::EvaluatorInfo(const
     #      QScxmlExecutableContent::EvaluatorInfo &other)
-    self._noteCreation(EvaluatorInfo, lambda: Rituals.call(
+    self._noteCreation(EvaluatorInfo, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent13EvaluatorInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

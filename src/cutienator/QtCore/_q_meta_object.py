@@ -263,9 +263,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qmetaobject-connection.html#Connection
       """
       #  QMetaObject::Connection::Connection()
-      self._noteCreation(QMetaObject.Connection, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject10ConnectionC1Ev',
-      ))
+      self._noteCreation(QMetaObject.Connection, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject10ConnectionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaObject.Connection) -> None:
@@ -285,9 +284,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QMetaObject::Connection::Connection(const Connection &other)
-      self._noteCreation(QMetaObject.Connection, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject10ConnectionC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaObject.Connection, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject10ConnectionC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(object)
     def __init__(self, data: object) -> None:
@@ -311,9 +310,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       """
       #  QMetaObject::Connection::Connection(void *data)
       data = self._memoryOf(data, None, True)
-      self._noteCreation(QMetaObject.Connection, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject10ConnectionC1EPv', data[0],
-      ))
+      self._noteCreation(QMetaObject.Connection, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject10ConnectionC1EPv', data[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,9 +545,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetaobject-data.html#Data
       """
       #  QMetaObject::Data::Data()
-      self._noteCreation(QMetaObject.Data, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject4DataC1Ev',
-      ))
+      self._noteCreation(QMetaObject.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaObject.Data) -> None:
@@ -567,9 +564,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QMetaObject::Data::Data(const QMetaObject::Data &other)
-      self._noteCreation(QMetaObject.Data, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaObject.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -757,9 +754,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qmetaobject-superdata.html#SuperData
       """
       #  QMetaObject::SuperData::SuperData()
-      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject9SuperDataC1Ev',
-      ))
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1Ev'))
 
     @overload(QMetaObject)
     @overload(NoneType)
@@ -779,10 +775,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  QMetaObject::SuperData::SuperData(const QMetaObject *mo)
-      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject9SuperDataC1EPKS_',
-          self._addressOf(mo, 'QMetaObject'),
-      ))
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1EPKS_',
+          self._addressOf(mo, 'QMetaObject')))
 
     @overload(THIS)
     def __init__(self, other: QMetaObject.SuperData) -> None:
@@ -802,9 +797,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       """
       #  QMetaObject::SuperData::SuperData(const QMetaObject::SuperData
       #      &other)
-      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject9SuperDataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(int)
     def __init__(self, g: Optional[int]) -> None:
@@ -825,9 +820,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         on as no address.
       """
       #  QMetaObject::SuperData::SuperData(Getter g)
-      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
-          'ritual_ZN11QMetaObject9SuperDataC1EPFPKS_vE', g,
-      ))
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1EPFPKS_vE', g))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -887,10 +881,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaObject::checkConnectArgs(const char *signal, const char
     #      *method)
-    return Rituals.call(
-        'ritual_ZN11QMetaObject16checkConnectArgsEPKcS1_',
-        CuteMixin._bytesOf(signal), CuteMixin._bytesOf(method),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject16checkConnectArgsEPKcS1_',
+        CuteMixin._bytesOf(signal), CuteMixin._bytesOf(method))
 
   @staticmethod
   @overload(QMetaMethod, QMetaMethod)
@@ -914,10 +907,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaObject::checkConnectArgs(const QMetaMethod &signal, const
     #      QMetaMethod &method)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject16checkConnectArgsERK11QMetaMethodS2_',
-        CuteMixin._valueOf(signal), CuteMixin._valueOf(method),
-    )
+        CuteMixin._valueOf(signal), CuteMixin._valueOf(method))
 
   @staticmethod
   @overload(str)
@@ -943,10 +936,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QMetaObject::normalizedSignature(const char *method)
-    address = Rituals.call(
-        'ritual_ZN11QMetaObject19normalizedSignatureEPKc',
-        CuteMixin._bytesOf(method),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject19normalizedSignatureEPKc',
+        CuteMixin._bytesOf(method))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -972,10 +964,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QMetaObject::normalizedType(const char *type)
-    address = Rituals.call(
-        'ritual_ZN11QMetaObject14normalizedTypeEPKc',
-        CuteMixin._bytesOf(type),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject14normalizedTypeEPKc',
+        CuteMixin._bytesOf(type))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1033,12 +1024,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      signal_index, const QObject *receiver, int method_index, int type,
     #      int *types)
     types = ctypes.c_int()
-    address = Rituals.call(
-        'ritual_ZN11QMetaObject7connectEPK7QObjectiS2_iiPi',
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject7connectEPK7QObjectiS2_iiPi',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
         CuteMixin._addressOf(receiver, 'QObject'), method_index, type,
-        ctypes.addressof(types),
-    )
+        ctypes.addressof(types))
     given = QMetaObject.Connection._cuteOwning(address)
     return given, types.value
 
@@ -1078,11 +1068,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaObject::disconnect(const QObject *sender, int signal_index,
     #      const QObject *receiver, int method_index)
-    return Rituals.call(
-        'ritual_ZN11QMetaObject10disconnectEPK7QObjectiS2_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject10disconnectEPK7QObjectiS2_i',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
-        CuteMixin._addressOf(receiver, 'QObject'), method_index,
-    )
+        CuteMixin._addressOf(receiver, 'QObject'), method_index)
 
   @staticmethod
   @overload(QObject, int, QObject, int)
@@ -1120,11 +1109,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaObject::disconnectOne(const QObject *sender, int
     #      signal_index, const QObject *receiver, int method_index)
-    return Rituals.call(
-        'ritual_ZN11QMetaObject13disconnectOneEPK7QObjectiS2_i',
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject13disconnectOneEPK7QObjectiS2_i',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
-        CuteMixin._addressOf(receiver, 'QObject'), method_index,
-    )
+        CuteMixin._addressOf(receiver, 'QObject'), method_index)
 
   @staticmethod
   @overload(QObject)
@@ -1144,10 +1132,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QMetaObject::connectSlotsByName(QObject *o)
-    Rituals.call(
-        'ritual_ZN11QMetaObject18connectSlotsByNameEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject18connectSlotsByNameEP7QObject',
+        CuteMixin._addressOf(o, 'QObject'))
 
   @staticmethod
   @overload(QObject, int, object)
@@ -1183,10 +1170,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  void QMetaObject::activate(QObject *sender, int signal_index, void
     #      **argv)
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
-    Rituals.call(
-        'ritual_ZN11QMetaObject8activateEP7QObjectiPPv',
-        CuteMixin._addressOf(sender, 'QObject'), signal_index, argv[0],
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectiPPv',
+        CuteMixin._addressOf(sender, 'QObject'), signal_index, argv[0])
 
   @staticmethod
   @overload(QObject, THIS, int, object)
@@ -1229,11 +1215,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  void QMetaObject::activate(QObject *sender, const QMetaObject *a1, int
     #      local_signal_index, void **argv)
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
-    Rituals.call(
-        'ritual_ZN11QMetaObject8activateEP7QObjectPKS_iPPv',
-        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._addressOf(a1,
-        'QMetaObject'), local_signal_index, argv[0],
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectPKS_iPPv',
+        CuteMixin._addressOf(sender, 'QObject'),
+        CuteMixin._addressOf(a1, 'QMetaObject'), local_signal_index, argv[0])
 
   @staticmethod
   @overload(QObject, int, int, object)
@@ -1273,11 +1258,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  void QMetaObject::activate(QObject *sender, int signal_offset, int
     #      local_signal_index, void **argv)
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
-    Rituals.call(
-        'ritual_ZN11QMetaObject8activateEP7QObjectiiPPv',
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectiiPPv',
         CuteMixin._addressOf(sender, 'QObject'), signal_offset,
-        local_signal_index, argv[0],
-    )
+        local_signal_index, argv[0])
 
   @staticmethod
   @overload(
@@ -1393,18 +1377,17 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      val2, QGenericArgument val3, QGenericArgument val4,
     #      QGenericArgument val5, QGenericArgument val6, QGenericArgument
     #      val7, QGenericArgument val8, QGenericArgument val9)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKcN2Qt14ConnectionT'
         'ypeE22QGenericReturnArgument16QGenericArgumentS7_S7_S7_S7_S7_S7_S7'
-        '_S7_S7_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
-        type.value, CuteMixin._valueOf(ret), CuteMixin._valueOf(val0),
-        CuteMixin._valueOf(val1), CuteMixin._valueOf(val2),
-        CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
-        CuteMixin._valueOf(val5), CuteMixin._valueOf(val6),
-        CuteMixin._valueOf(val7), CuteMixin._valueOf(val8),
-        CuteMixin._valueOf(val9),
-    )
+        '_S7_S7_', CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._bytesOf(member), type.value, CuteMixin._valueOf(ret),
+        CuteMixin._valueOf(val0), CuteMixin._valueOf(val1),
+        CuteMixin._valueOf(val2), CuteMixin._valueOf(val3),
+        CuteMixin._valueOf(val4), CuteMixin._valueOf(val5),
+        CuteMixin._valueOf(val6), CuteMixin._valueOf(val7),
+        CuteMixin._valueOf(val8), CuteMixin._valueOf(val9))
 
   @staticmethod
   @overload(
@@ -1515,7 +1498,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      val3, QGenericArgument val4, QGenericArgument val5,
     #      QGenericArgument val6, QGenericArgument val7, QGenericArgument
     #      val8, QGenericArgument val9)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKc22QGenericReturnA'
         'rgument16QGenericArgumentS5_S5_S5_S5_S5_S5_S5_S5_S5_',
         CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
@@ -1524,8 +1508,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
         CuteMixin._valueOf(val5), CuteMixin._valueOf(val6),
         CuteMixin._valueOf(val7), CuteMixin._valueOf(val8),
-        CuteMixin._valueOf(val9),
-    )
+        CuteMixin._valueOf(val9))
 
   @staticmethod
   @overload(
@@ -1633,7 +1616,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      QGenericArgument val4, QGenericArgument val5, QGenericArgument
     #      val6, QGenericArgument val7, QGenericArgument val8,
     #      QGenericArgument val9)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKcN2Qt14ConnectionT'
         'ypeE16QGenericArgumentS6_S6_S6_S6_S6_S6_S6_S6_S6_',
         CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
@@ -1641,8 +1625,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(val2), CuteMixin._valueOf(val3),
         CuteMixin._valueOf(val4), CuteMixin._valueOf(val5),
         CuteMixin._valueOf(val6), CuteMixin._valueOf(val7),
-        CuteMixin._valueOf(val8), CuteMixin._valueOf(val9),
-    )
+        CuteMixin._valueOf(val8), CuteMixin._valueOf(val9))
 
   @staticmethod
   @overload(
@@ -1743,16 +1726,16 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      val2, QGenericArgument val3, QGenericArgument val4,
     #      QGenericArgument val5, QGenericArgument val6, QGenericArgument
     #      val7, QGenericArgument val8, QGenericArgument val9)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKc16QGenericArgumen'
-        'tS4_S4_S4_S4_S4_S4_S4_S4_S4_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
-        CuteMixin._valueOf(val0), CuteMixin._valueOf(val1),
-        CuteMixin._valueOf(val2), CuteMixin._valueOf(val3),
-        CuteMixin._valueOf(val4), CuteMixin._valueOf(val5),
-        CuteMixin._valueOf(val6), CuteMixin._valueOf(val7),
-        CuteMixin._valueOf(val8), CuteMixin._valueOf(val9),
-    )
+        'tS4_S4_S4_S4_S4_S4_S4_S4_S4_', CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._bytesOf(member), CuteMixin._valueOf(val0),
+        CuteMixin._valueOf(val1), CuteMixin._valueOf(val2),
+        CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
+        CuteMixin._valueOf(val5), CuteMixin._valueOf(val6),
+        CuteMixin._valueOf(val7), CuteMixin._valueOf(val8),
+        CuteMixin._valueOf(val9))
 
   @staticmethod
   @overload(QObject, Call, int, object)
@@ -1791,10 +1774,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaObject::metacall(QObject *a0, Call a1, int a2, void **a3)
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
-    return Rituals.call(
-        'ritual_ZN11QMetaObject8metacallEP7QObjectNS_4CallEiPPv',
-        CuteMixin._addressOf(object, 'QObject'), cl.value, idx, argv[0],
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObject8metacallEP7QObjectNS_4CallEiPPv',
+        CuteMixin._addressOf(object, 'QObject'), cl.value, idx, argv[0])
 
   @staticmethod
   @overload(QObject, str, Qt.ConnectionType, int, object, object, object)
@@ -1867,12 +1849,12 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, False)
     names = CuteMixin._memoryOf(names, ctypes.c_char_p, False)
     metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject16invokeMethodImplEP7QObjectPKcN2Qt14Connect'
         'ionTypeExPKPKvPKS3_PKPKN9QtPrivate18QMetaTypeInterfaceE',
         CuteMixin._addressOf(object, 'QObject'), CuteMixin._bytesOf(member),
-        type.value, parameterCount, parameters[0], names[0], metaTypes[0],
-    )
+        type.value, parameterCount, parameters[0], names[0], metaTypes[0])
 
   @staticmethod
   @overload(
@@ -1947,14 +1929,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     params = CuteMixin._memoryOf(params, ctypes.c_void_p, False)
     names = CuteMixin._memoryOf(names, ctypes.c_char_p, False)
     metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject16invokeMethodImplEP7QObjectPN9QtPrivate15QS'
         'lotObjectBaseEN2Qt14ConnectionTypeExPKPKvPKPKcPKPKNS2_18QMetaTypeI'
-        'nterfaceE',
-        CuteMixin._addressOf(object, 'QObject'),
+        'nterfaceE', CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        type.value, parameterCount, params[0], names[0], metaTypes[0],
-    )
+        type.value, parameterCount, params[0], names[0], metaTypes[0])
 
   @staticmethod
   @overload(QList[WAIT['QMetaObject']], object, object, object)
@@ -2013,11 +1994,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, True)
     typeNames = CuteMixin._memoryOf(typeNames, ctypes.c_void_p, True)
     metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_listed_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9Q'
-        'tPrivate18QMetaTypeInterfaceE',
-        CuteMixin._valueOf(mobj), parameters[0], typeNames[0], metaTypes[0],
-    )
+        'tPrivate18QMetaTypeInterfaceE', CuteMixin._valueOf(mobj),
+        parameters[0], typeNames[0], metaTypes[0])
     from . import QObject
     return QObject._cuteAt(address)
 
@@ -2106,13 +2087,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType
     #      type)
     slotPtr = CuteMixin._memoryOf(slotPtr, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QMetaObject11connectImplEPK7QObjectRK11QMetaMethodS2_PP'
         'vPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
         CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'), slotPtr[0],
-        CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value,
-    )
+        CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value)
     return QMetaObject.Connection._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2838,9 +2819,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#QMetaObject
     """
     #  QMetaObject::QMetaObject()
-    self._noteCreation(QMetaObject, lambda: Rituals.call(
-        'ritual_ZN11QMetaObjectC1Ev',
-    ))
+    self._noteCreation(QMetaObject, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaObject) -> None:
@@ -2858,9 +2838,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMetaObject::QMetaObject(const QMetaObject &other)
-    self._noteCreation(QMetaObject, lambda: Rituals.call(
-        'ritual_ZN11QMetaObjectC1ERKS_', self._valueOf(other, 'QMetaObject'),
-    ))
+    self._noteCreation(QMetaObject, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QMetaObjectC1ERKS_',
+        self._valueOf(other, 'QMetaObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

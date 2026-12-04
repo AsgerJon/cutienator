@@ -303,10 +303,9 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QHttpPart &httpPart)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK9QHttpPart',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_Zls6QDebugRK9QHttpPart',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -332,9 +331,8 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhttppart.html#QHttpPart
     """
     #  QHttpPart::QHttpPart()
-    self._noteCreation(QHttpPart, lambda: Rituals.call(
-        'ritual_ZN9QHttpPartC1Ev',
-    ))
+    self._noteCreation(QHttpPart, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHttpPartC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpPart) -> None:
@@ -352,9 +350,8 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QHttpPart::QHttpPart(const QHttpPart &other)
-    self._noteCreation(QHttpPart, lambda: Rituals.call(
-        'ritual_ZN9QHttpPartC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpPart, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN9QHttpPartC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

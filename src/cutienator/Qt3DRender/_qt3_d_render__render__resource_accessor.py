@@ -319,11 +319,11 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
     """
     #  Qt3DRender::Render::ResourceAccessor::ResourceAccessor(
     #      AbstractRenderer *renderer, NodeManagers *mgr)
-    self._noteCreation(ResourceAccessor, lambda: Rituals.call(
+    self._noteCreation(ResourceAccessor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16ResourceAccessorC1EPNS0_16AbstractRe'
-        'ndererEPNS0_12NodeManagersE',
-        self._addressOf(renderer), self._addressOf(mgr),
-    ))
+        'ndererEPNS0_12NodeManagersE', self._addressOf(renderer),
+        self._addressOf(mgr)))
 
   @overload(THIS)
   def __init__(self, other: ResourceAccessor) -> None:
@@ -345,10 +345,10 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
     """
     #  Qt3DRender::Render::ResourceAccessor::ResourceAccessor(const
     #      Qt3DRender::Render::ResourceAccessor &other)
-    self._noteCreation(ResourceAccessor, lambda: Rituals.call(
+    self._noteCreation(ResourceAccessor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16ResourceAccessorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

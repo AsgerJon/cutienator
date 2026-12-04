@@ -139,11 +139,10 @@ class QQnxSndAudioDeviceInfo(QAudioDevicePrivate):
     """
     #  QQnxSndAudioDeviceInfo::QQnxSndAudioDeviceInfo(const QByteArray &dev,
     #      const QString &description, QAudioDevice::Mode mode)
-    self._noteCreation(QQnxSndAudioDeviceInfo, lambda: Rituals.call(
+    self._noteCreation(QQnxSndAudioDeviceInfo, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN22QQnxSndAudioDeviceInfoC1ERK10QByteArrayRK7QStringN12QAu'
-        'dioDevice4ModeE',
-        self._valueOf(dev), description, mode.value,
-    ))
+        'dioDevice4ModeE', self._valueOf(dev), description, mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

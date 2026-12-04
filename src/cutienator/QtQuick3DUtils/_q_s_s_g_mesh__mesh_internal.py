@@ -154,9 +154,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       """
       #  MeshDataHeader
       #      QSSGMesh::MeshInternal::MeshDataHeader::withDefaults()
-      address = Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeader12withDefaultsEv',
-      )
+      address = Rituals.callFrom(
+          'QtQuick3DUtils',
+          'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeader12withDefaultsEv')
       return MeshInternal.MeshDataHeader._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,9 +404,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-meshinternal-meshdataheader.html
       """
       #  QSSGMesh::MeshInternal::MeshDataHeader::MeshDataHeader()
-      self._noteCreation(MeshInternal.MeshDataHeader, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1Ev',
-      ))
+      self._noteCreation(
+          MeshInternal.MeshDataHeader, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MeshInternal.MeshDataHeader) -> None:
@@ -428,10 +429,11 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::MeshInternal::MeshDataHeader::MeshDataHeader(const
       #      QSSGMesh::MeshInternal::MeshDataHeader &other)
-      self._noteCreation(MeshInternal.MeshDataHeader, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          MeshInternal.MeshDataHeader, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,10 +654,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       #  QSSGMesh::MeshInternal::MeshOffsetTracker::MeshOffsetTracker(int
       #      offset)
       self._noteCreation(
-          MeshInternal.MeshOffsetTracker, lambda: Rituals.call(
+          MeshInternal.MeshOffsetTracker, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
               'ritual_ZN8QSSGMesh12MeshInternal17MeshOffsetTrackerC1Ei',
-              offset,
-          ))
+              offset))
 
     @overload(THIS)
     def __init__(self, other: MeshInternal.MeshOffsetTracker) -> None:
@@ -678,10 +680,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       #  QSSGMesh::MeshInternal::MeshOffsetTracker::MeshOffsetTracker(const
       #      QSSGMesh::MeshInternal::MeshOffsetTracker &other)
       self._noteCreation(
-          MeshInternal.MeshOffsetTracker, lambda: Rituals.call(
+          MeshInternal.MeshOffsetTracker, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
               'ritual_ZN8QSSGMesh12MeshInternal17MeshOffsetTrackerC1ERKS1_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -827,9 +829,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
         gave back. Python owns it.
       """
       #  MultiMeshInfo QSSGMesh::MeshInternal::MultiMeshInfo::withDefaults()
-      address = Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfo12withDefaultsEv',
-      )
+      address = Rituals.callFrom(
+          'QtQuick3DUtils',
+          'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfo12withDefaultsEv')
       return MeshInternal.MultiMeshInfo._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -973,9 +975,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-meshinternal-multimeshinfo.html
       """
       #  QSSGMesh::MeshInternal::MultiMeshInfo::MultiMeshInfo()
-      self._noteCreation(MeshInternal.MultiMeshInfo, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1Ev',
-      ))
+      self._noteCreation(
+          MeshInternal.MultiMeshInfo, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MeshInternal.MultiMeshInfo) -> None:
@@ -997,10 +1000,11 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::MeshInternal::MultiMeshInfo::MultiMeshInfo(const
       #      QSSGMesh::MeshInternal::MultiMeshInfo &other)
-      self._noteCreation(MeshInternal.MultiMeshInfo, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          MeshInternal.MultiMeshInfo, lambda: Rituals.callFrom(
+              'QtQuick3DUtils',
+              'ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1370,9 +1374,8 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-meshinternal-subset.html#Subset
       """
       #  QSSGMesh::MeshInternal::Subset::Subset()
-      self._noteCreation(MeshInternal.Subset, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh12MeshInternal6SubsetC1Ev',
-      ))
+      self._noteCreation(MeshInternal.Subset, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh12MeshInternal6SubsetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: MeshInternal.Subset) -> None:
@@ -1394,10 +1397,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::MeshInternal::Subset::Subset(const
       #      QSSGMesh::MeshInternal::Subset &other)
-      self._noteCreation(MeshInternal.Subset, lambda: Rituals.call(
+      self._noteCreation(MeshInternal.Subset, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
           'ritual_ZN8QSSGMesh12MeshInternal6SubsetC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1450,10 +1453,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  MultiMeshInfo QSSGMesh::MeshInternal::readFileHeader(QIODevice
     #      *device)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal14readFileHeaderEP9QIODevice',
-        CuteMixin._addressOf(device),
-    )
+        CuteMixin._addressOf(device))
     return QSSGMesh.MeshInternal.MultiMeshInfo._cuteOwning(address)
 
   @staticmethod
@@ -1483,11 +1486,11 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGMesh::MeshInternal::writeFileHeader(QIODevice *device, const
     #      MultiMeshInfo &meshFileInfo)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal15writeFileHeaderEP9QIODeviceRKNS0'
-        '_13MultiMeshInfoE',
-        CuteMixin._addressOf(device), CuteMixin._valueOf(meshFileInfo),
-    )
+        '_13MultiMeshInfoE', CuteMixin._addressOf(device),
+        CuteMixin._valueOf(meshFileInfo))
 
   @staticmethod
   @overload(QIODevice, int, WAIT['QSSGMesh.Mesh'], MeshDataHeader)
@@ -1531,12 +1534,11 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 QSSGMesh::MeshInternal::readMeshData(QIODevice *device,
     #      quint64 offset, Mesh *mesh, MeshDataHeader *header)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal12readMeshDataEP9QIODeviceyPNS_4Me'
-        'shEPNS0_14MeshDataHeaderE',
-        CuteMixin._addressOf(device), offset, CuteMixin._addressOf(mesh),
-        CuteMixin._addressOf(header),
-    )
+        'shEPNS0_14MeshDataHeaderE', CuteMixin._addressOf(device), offset,
+        CuteMixin._addressOf(mesh), CuteMixin._addressOf(header))
 
   @staticmethod
   @overload(QIODevice, MeshDataHeader)
@@ -1565,11 +1567,11 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGMesh::MeshInternal::writeMeshHeader(QIODevice *device, const
     #      MeshDataHeader &header)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal15writeMeshHeaderEP9QIODeviceRKNS0'
-        '_14MeshDataHeaderE',
-        CuteMixin._addressOf(device), CuteMixin._valueOf(header),
-    )
+        '_14MeshDataHeaderE', CuteMixin._addressOf(device),
+        CuteMixin._valueOf(header))
 
   @staticmethod
   @overload(QIODevice, WAIT['QSSGMesh.Mesh'])
@@ -1595,11 +1597,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 QSSGMesh::MeshInternal::writeMeshData(QIODevice *device, const
     #      Mesh &mesh)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal13writeMeshDataEP9QIODeviceRKNS_4M'
-        'eshE',
-        CuteMixin._addressOf(device), CuteMixin._valueOf(mesh),
-    )
+        'eshE', CuteMixin._addressOf(device), CuteMixin._valueOf(mesh))
 
   @staticmethod
   @overload(QSSGRenderComponentType)
@@ -1622,11 +1623,10 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  quint32 QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::
     #      ComponentType componentType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal24byteSizeForComponentTypeE23QSSGR'
-        'enderComponentType',
-        componentType.value,
-    )
+        'enderComponentType', componentType.value)
 
   @staticmethod
   def getPositionAttrName() -> Optional[str]:
@@ -1643,9 +1643,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getPositionAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal19getPositionAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal19getPositionAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1663,9 +1663,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getNormalAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal17getNormalAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal17getNormalAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1683,9 +1683,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getUV0AttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal14getUV0AttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal14getUV0AttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1703,9 +1703,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getUV1AttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal14getUV1AttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal14getUV1AttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1723,9 +1723,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getLightmapUVAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal21getLightmapUVAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal21getLightmapUVAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1743,9 +1743,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getTexTanAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal17getTexTanAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal17getTexTanAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1764,9 +1764,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getTexBinormalAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal22getTexBinormalAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal22getTexBinormalAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1784,9 +1784,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getColorAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal16getColorAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal16getColorAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1804,9 +1804,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getJointAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal16getJointAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal16getJointAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1824,9 +1824,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QSSGMesh::MeshInternal::getWeightAttrName()
-    chars = Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternal17getWeightAttrNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh12MeshInternal17getWeightAttrNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1892,13 +1892,13 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     #      &vertexBufferData, quint32 vertexBufferStride, const QByteArray
     #      &indexBufferData, Mesh::ComponentType indexComponentType, quint32
     #      subsetCount, quint32 subsetOffset)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh12MeshInternal21calculateSubsetBoundsERKNS_4Mesh'
         '17VertexBufferEntryERK10QByteArrayjS7_23QSSGRenderComponentTypejj',
         CuteMixin._valueOf(entry), CuteMixin._valueOf(vertexBufferData),
         vertexBufferStride, CuteMixin._valueOf(indexBufferData),
-        indexComponentType.value, subsetCount, subsetOffset,
-    )
+        indexComponentType.value, subsetCount, subsetOffset)
     from . import QSSGBounds3
     return QSSGBounds3._cuteOwning(address)
 
@@ -1965,9 +1965,8 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmesh-meshinternal.html#MeshInternal
     """
     #  QSSGMesh::MeshInternal::MeshInternal()
-    self._noteCreation(MeshInternal, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternalC1Ev',
-    ))
+    self._noteCreation(MeshInternal, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh12MeshInternalC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MeshInternal) -> None:
@@ -1988,9 +1987,9 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::MeshInternal::MeshInternal(const QSSGMesh::MeshInternal
     #      &other)
-    self._noteCreation(MeshInternal, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh12MeshInternalC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MeshInternal, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh12MeshInternalC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

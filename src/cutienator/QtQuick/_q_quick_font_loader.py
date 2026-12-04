@@ -142,10 +142,9 @@ class QQuickFontLoader(QObject):
       The text Qt gave back.
     """
     #  QString QQuickFontLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickFontLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickFontLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,10 +323,9 @@ class QQuickFontLoader(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFontLoader::QQuickFontLoader(QObject *parent)
-    self._noteCreation(QQuickFontLoader, lambda: Rituals.call(
-        'ritual_ZN16QQuickFontLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickFontLoader, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickFontLoaderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

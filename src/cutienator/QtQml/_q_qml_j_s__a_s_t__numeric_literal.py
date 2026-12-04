@@ -234,9 +234,9 @@ class NumericLiteral(QQmlJS.AST.LeftHandSideExpression):
       Passed on as it is.
     """
     #  QQmlJS::AST::NumericLiteral::NumericLiteral(double v)
-    self._noteCreation(NumericLiteral, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14NumericLiteralC1Ed', self._addressOf(pool), v,
-    ))
+    self._noteCreation(NumericLiteral, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14NumericLiteralC1Ed',
+        self._addressOf(pool), v))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

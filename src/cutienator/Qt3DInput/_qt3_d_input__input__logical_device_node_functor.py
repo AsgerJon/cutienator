@@ -271,11 +271,10 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DInput::Input::LogicalDeviceNodeFunctor::
     #      LogicalDeviceNodeFunctor(LogicalDeviceManager *manager)
-    self._noteCreation(LogicalDeviceNodeFunctor, lambda: Rituals.call(
+    self._noteCreation(LogicalDeviceNodeFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1EPNS0_20Logic'
-        'alDeviceManagerE',
-        self._addressOf(manager),
-    ))
+        'alDeviceManagerE', self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: LogicalDeviceNodeFunctor) -> None:
@@ -298,10 +297,10 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
     #  Qt3DInput::Input::LogicalDeviceNodeFunctor::
     #      LogicalDeviceNodeFunctor(const
     #      Qt3DInput::Input::LogicalDeviceNodeFunctor &other)
-    self._noteCreation(LogicalDeviceNodeFunctor, lambda: Rituals.call(
+    self._noteCreation(LogicalDeviceNodeFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

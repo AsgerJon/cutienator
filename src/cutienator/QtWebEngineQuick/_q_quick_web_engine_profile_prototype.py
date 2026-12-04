@@ -135,10 +135,10 @@ class QQuickWebEngineProfilePrototype(QObject, QQmlParserStatus):
     """
     #  QString QQuickWebEngineProfilePrototype::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN31QQuickWebEngineProfilePrototype2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,10 +605,11 @@ class QQuickWebEngineProfilePrototype(QObject, QQmlParserStatus):
     """
     #  QQuickWebEngineProfilePrototype::QQuickWebEngineProfilePrototype(
     #      QObject *parent)
-    self._noteCreation(QQuickWebEngineProfilePrototype, lambda: Rituals.call(
-        'ritual_ZN31QQuickWebEngineProfilePrototypeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickWebEngineProfilePrototype, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN31QQuickWebEngineProfilePrototypeC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

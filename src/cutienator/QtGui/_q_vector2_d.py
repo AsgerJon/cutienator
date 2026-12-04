@@ -100,10 +100,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  float QVector2D::dotProduct(QVector2D v1, QVector2D v2)
-    return Rituals.call(
-        'ritual_ZN9QVector2D10dotProductES_S_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2D10dotProductES_S_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,10 +530,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(QVector2D v1, QVector2D v2)
-    return Rituals.call(
-        'ritual_Zeq9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zeq9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(v2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -560,10 +558,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(QVector2D v1, QVector2D v2)
-    return Rituals.call(
-        'ritual_Zne9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_Zne9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(v2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -595,10 +592,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator+(QVector2D v1, QVector2D v2)
-    address = Rituals.call(
-        'ritual_Zpl9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zpl9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(v2))
     return QVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -631,10 +627,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator-(QVector2D v1, QVector2D v2)
-    address = Rituals.call(
-        'ritual_Zmi9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zmi9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(v2))
     return QVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -666,9 +661,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator*(float factor, QVector2D vector)
-    address = Rituals.call(
-        'ritual_Zmlf9QVector2D', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zmlf9QVector2D', factor, CuteMixin._valueOf(self))
     return QVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -700,9 +694,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator*(QVector2D vector, float factor)
-    address = Rituals.call(
-        'ritual_Zml9QVector2Df', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zml9QVector2Df', CuteMixin._valueOf(self), factor)
     return QVector2D._cuteOwning(address)
 
   @overload(THIS)
@@ -726,10 +719,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator*(QVector2D v1, QVector2D v2)
-    address = Rituals.call(
-        'ritual_Zml9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zml9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(v2))
     return QVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -754,7 +746,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator-(QVector2D vector)
-    address = Rituals.call('ritual_Zng9QVector2D', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zng9QVector2D', CuteMixin._valueOf(self))
     return QVector2D._cuteOwning(address)
 
   @overload(float)
@@ -777,9 +770,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator/(QVector2D vector, float divisor)
-    address = Rituals.call(
-        'ritual_Zdv9QVector2Df', CuteMixin._valueOf(self), divisor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zdv9QVector2Df', CuteMixin._valueOf(self), divisor)
     return QVector2D._cuteOwning(address)
 
   @overload(THIS)
@@ -803,10 +795,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       A new cute QVector2D around the copy Qt gave back. Python owns it.
     """
     #  QVector2D operator/(QVector2D vector, QVector2D divisor)
-    address = Rituals.call(
-        'ritual_Zdv9QVector2DS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(divisor),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zdv9QVector2DS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(divisor))
     return QVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -831,9 +822,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvector2d.html#QVector2D
     """
     #  QVector2D::QVector2D()
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1Ev',
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1Ev'))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -850,9 +840,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QVector2D::QVector2D(Qt::Initialization a0)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1EN2Qt14InitializationE', a0.value))
 
   @overload(float, float)
   def __init__(self, xpos: float, ypos: float) -> None:
@@ -872,9 +861,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QVector2D::QVector2D(float xpos, float ypos)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1Eff', xpos, ypos,
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1Eff', xpos, ypos))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -892,9 +880,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVector2D::QVector2D(QPoint point)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1E6QPoint', self._valueOf(point),
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1E6QPoint', self._valueOf(point)))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -912,9 +899,9 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVector2D::QVector2D(QPointF point)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1E7QPointF', self._valueOf(point, 'QPointF'),
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1E7QPointF',
+        self._valueOf(point, 'QPointF')))
 
   @overload(QVector3D)
   def __init__(self, vector: QVector3D) -> None:
@@ -932,9 +919,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVector2D::QVector2D(QVector3D vector)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1E9QVector3D', self._valueOf(vector),
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1E9QVector3D', self._valueOf(vector)))
 
   @overload(QVector4D)
   def __init__(self, vector: QVector4D) -> None:
@@ -952,9 +938,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVector2D::QVector2D(QVector4D vector)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1E9QVector4D', self._valueOf(vector),
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1E9QVector4D', self._valueOf(vector)))
 
   @overload(THIS)
   def __init__(self, other: QVector2D) -> None:
@@ -972,9 +957,8 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVector2D::QVector2D(const QVector2D &other)
-    self._noteCreation(QVector2D, lambda: Rituals.call(
-        'ritual_ZN9QVector2DC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVector2D, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QVector2DC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

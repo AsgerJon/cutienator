@@ -270,9 +270,8 @@ class QTextBlockData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextblockdata.html#QTextBlockData
     """
     #  QTextBlockData::QTextBlockData()
-    self._noteCreation(QTextBlockData, lambda: Rituals.call(
-        'ritual_ZN14QTextBlockDataC1Ev',
-    ))
+    self._noteCreation(QTextBlockData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextBlockDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextBlockData) -> None:
@@ -290,9 +289,8 @@ class QTextBlockData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextBlockData::QTextBlockData(const QTextBlockData &other)
-    self._noteCreation(QTextBlockData, lambda: Rituals.call(
-        'ritual_ZN14QTextBlockDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextBlockData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextBlockDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

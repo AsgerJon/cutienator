@@ -130,10 +130,9 @@ class DateTimeAxisLabel(EditableAxisLabel):
       The text Qt gave back.
     """
     #  QString DateTimeAxisLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17DateTimeAxisLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17DateTimeAxisLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,10 +381,9 @@ class DateTimeAxisLabel(EditableAxisLabel):
       object. May be left out, as in Qt: it is then None.
     """
     #  DateTimeAxisLabel::DateTimeAxisLabel(QGraphicsItem *parent)
-    self._noteCreation(DateTimeAxisLabel, lambda: Rituals.call(
-        'ritual_ZN17DateTimeAxisLabelC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(DateTimeAxisLabel, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17DateTimeAxisLabelC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

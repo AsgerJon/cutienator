@@ -211,9 +211,9 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiShaderResourceBindingList::QSSGRhiShaderResourceBindingList()
     self._noteCreation(
-        QSSGRhiShaderResourceBindingList, lambda: Rituals.call(
-            'ritual_ZN32QSSGRhiShaderResourceBindingListC1Ev',
-        ))
+        QSSGRhiShaderResourceBindingList, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN32QSSGRhiShaderResourceBindingListC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiShaderResourceBindingList) -> None:
@@ -237,10 +237,10 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiShaderResourceBindingList(const
     #      QSSGRhiShaderResourceBindingList &other)
     self._noteCreation(
-        QSSGRhiShaderResourceBindingList, lambda: Rituals.call(
+        QSSGRhiShaderResourceBindingList, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGRhiShaderResourceBindingListC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

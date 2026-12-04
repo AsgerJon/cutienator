@@ -127,10 +127,10 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
     """
     #  QString Qt3DExtras::QCuboidGeometryView::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QCuboidGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,10 +454,10 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
     """
     #  Qt3DExtras::QCuboidGeometryView::QCuboidGeometryView(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QCuboidGeometryView, lambda: Rituals.call(
+    self._noteCreation(QCuboidGeometryView, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QCuboidGeometryViewC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

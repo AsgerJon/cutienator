@@ -514,10 +514,9 @@ class QJsonValueRef(QJsonValueConstRef):
       Python's own.
     """
     #  bool operator==(const QJsonValueRef &lhs, const QJsonValueRef &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QJsonValueRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QJsonValueRefS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QJsonValueConstRef)
   def __eq__(self, rhs: QJsonValueConstRef) -> bool:
@@ -536,10 +535,9 @@ class QJsonValueRef(QJsonValueConstRef):
     """
     #  bool operator==(const QJsonValueRef &lhs, const QJsonValueConstRef
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QJsonValueRefRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QJsonValueRefRK18QJsonValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -566,10 +564,9 @@ class QJsonValueRef(QJsonValueConstRef):
       Python's own.
     """
     #  bool operator!=(const QJsonValueRef &lhs, const QJsonValueRef &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QJsonValueRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QJsonValueRefS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QJsonValueConstRef)
   def __ne__(self, rhs: QJsonValueConstRef) -> bool:
@@ -588,10 +585,9 @@ class QJsonValueRef(QJsonValueConstRef):
     """
     #  bool operator!=(const QJsonValueRef &lhs, const QJsonValueConstRef
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QJsonValueRefRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QJsonValueRefRK18QJsonValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -622,9 +618,8 @@ class QJsonValueRef(QJsonValueConstRef):
       Python's own.
     """
     #  QJsonValueRef::QJsonValueRef(const QJsonValueRef &a0)
-    self._noteCreation(QJsonValueRef, lambda: Rituals.call(
-        'ritual_ZN13QJsonValueRefC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QJsonValueRefC1ERKS_', self._valueOf(a0)))
 
   @overload(QJsonArray, int)
   @overload(NoneType, int)
@@ -646,10 +641,9 @@ class QJsonValueRef(QJsonValueConstRef):
       Passed on as it is.
     """
     #  QJsonValueRef::QJsonValueRef(QJsonArray *array, qsizetype idx)
-    self._noteCreation(QJsonValueRef, lambda: Rituals.call(
-        'ritual_ZN13QJsonValueRefC1EP10QJsonArrayx',
-        self._addressOf(array), idx,
-    ))
+    self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QJsonValueRefC1EP10QJsonArrayx',
+        self._addressOf(array), idx))
 
   @overload(QJsonObject, int)
   def __init__(self, object: Optional[QJsonObject], idx: int) -> None:
@@ -670,10 +664,9 @@ class QJsonValueRef(QJsonValueConstRef):
       Passed on as it is.
     """
     #  QJsonValueRef::QJsonValueRef(QJsonObject *object, qsizetype idx)
-    self._noteCreation(QJsonValueRef, lambda: Rituals.call(
-        'ritual_ZN13QJsonValueRefC1EP11QJsonObjectx',
-        self._addressOf(object), idx,
-    ))
+    self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QJsonValueRefC1EP11QJsonObjectx',
+        self._addressOf(object), idx))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

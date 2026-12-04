@@ -213,11 +213,10 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSerialPortErrorInfo::QSerialPortErrorInfo(QSerialPort::
     #      SerialPortError newErrorCode, const QString &newErrorString)
-    self._noteCreation(QSerialPortErrorInfo, lambda: Rituals.call(
+    self._noteCreation(QSerialPortErrorInfo, lambda: Rituals.callFrom(
+        'QtSerialPort',
         'ritual_ZN20QSerialPortErrorInfoC1EN11QSerialPort15SerialPortErrorE'
-        'RK7QString',
-        newErrorCode.value, newErrorString,
-    ))
+        'RK7QString', newErrorCode.value, newErrorString))
 
   @overload(THIS)
   def __init__(self, other: QSerialPortErrorInfo) -> None:
@@ -238,9 +237,9 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSerialPortErrorInfo::QSerialPortErrorInfo(const QSerialPortErrorInfo
     #      &other)
-    self._noteCreation(QSerialPortErrorInfo, lambda: Rituals.call(
-        'ritual_ZN20QSerialPortErrorInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSerialPortErrorInfo, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN20QSerialPortErrorInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

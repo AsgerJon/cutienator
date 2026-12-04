@@ -432,12 +432,11 @@ class ClassExpression(QQmlJS.AST.ExpressionNode):
     """
     #  QQmlJS::AST::ClassExpression::ClassExpression(QStringView n,
     #      ExpressionNode *heritage, ClassElementList *elements)
-    self._noteCreation(ClassExpression, lambda: Rituals.call(
+    self._noteCreation(ClassExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST15ClassExpressionC1E11QStringViewPNS0_14Expres'
-        'sionNodeEPNS0_16ClassElementListE',
-        self._addressOf(pool), n, self._addressOf(heritage),
-        self._addressOf(elements),
-    ))
+        'sionNodeEPNS0_16ClassElementListE', self._addressOf(pool), n,
+        self._addressOf(heritage), self._addressOf(elements)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

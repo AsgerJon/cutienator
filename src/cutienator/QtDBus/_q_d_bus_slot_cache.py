@@ -228,9 +228,8 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdbusslotcache-data.html#Data
       """
       #  QDBusSlotCache::Data::Data()
-      self._noteCreation(QDBusSlotCache.Data, lambda: Rituals.call(
-          'ritual_ZN14QDBusSlotCache4DataC1Ev',
-      ))
+      self._noteCreation(QDBusSlotCache.Data, lambda: Rituals.callFrom(
+          'QtDBus', 'ritual_ZN14QDBusSlotCache4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDBusSlotCache.Data) -> None:
@@ -248,9 +247,9 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QDBusSlotCache::Data::Data(const QDBusSlotCache::Data &other)
-      self._noteCreation(QDBusSlotCache.Data, lambda: Rituals.call(
-          'ritual_ZN14QDBusSlotCache4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDBusSlotCache.Data, lambda: Rituals.callFrom(
+          'QtDBus', 'ritual_ZN14QDBusSlotCache4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,10 +458,9 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(const Key &lhs, const Key &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN14QDBusSlotCache3KeyES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtDBus', 'ritual_ZeqRKN14QDBusSlotCache3KeyES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -486,9 +484,8 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdbusslotcache-key.html#Key
       """
       #  QDBusSlotCache::Key::Key()
-      self._noteCreation(QDBusSlotCache.Key, lambda: Rituals.call(
-          'ritual_ZN14QDBusSlotCache3KeyC1Ev',
-      ))
+      self._noteCreation(QDBusSlotCache.Key, lambda: Rituals.callFrom(
+          'QtDBus', 'ritual_ZN14QDBusSlotCache3KeyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDBusSlotCache.Key) -> None:
@@ -506,9 +503,9 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QDBusSlotCache::Key::Key(const QDBusSlotCache::Key &other)
-      self._noteCreation(QDBusSlotCache.Key, lambda: Rituals.call(
-          'ritual_ZN14QDBusSlotCache3KeyC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDBusSlotCache.Key, lambda: Rituals.callFrom(
+          'QtDBus', 'ritual_ZN14QDBusSlotCache3KeyC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,9 +593,8 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusslotcache.html#QDBusSlotCache
     """
     #  QDBusSlotCache::QDBusSlotCache()
-    self._noteCreation(QDBusSlotCache, lambda: Rituals.call(
-        'ritual_ZN14QDBusSlotCacheC1Ev',
-    ))
+    self._noteCreation(QDBusSlotCache, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN14QDBusSlotCacheC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusSlotCache) -> None:
@@ -616,9 +612,8 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusSlotCache::QDBusSlotCache(const QDBusSlotCache &other)
-    self._noteCreation(QDBusSlotCache, lambda: Rituals.call(
-        'ritual_ZN14QDBusSlotCacheC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusSlotCache, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN14QDBusSlotCacheC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,10 +148,9 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
     """
     #  QString QQuickSmoothedAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickSmoothedAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickSmoothedAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,10 +384,9 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSmoothedAnimation::QQuickSmoothedAnimation(QObject *parent)
-    self._noteCreation(QQuickSmoothedAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickSmoothedAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickSmoothedAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickSmoothedAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

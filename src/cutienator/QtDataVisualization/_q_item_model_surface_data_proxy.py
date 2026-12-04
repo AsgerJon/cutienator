@@ -164,10 +164,10 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QString QItemModelSurfaceDataProxy::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1217,11 +1217,11 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     #      QAbstractItemModel *itemModel, QObject *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelP7QOb'
-        'ject',
-        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
-    ))
+        'ject', self._addressOf(itemModel),
+        self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -1244,10 +1244,10 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(QObject
     #      *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModel, str)
   @overload(NoneType, str)
@@ -1287,12 +1287,11 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #  QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     #      QAbstractItemModel *itemModel, const QString &yPosRole, QObject
     #      *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringP7QObject',
-        self._addressOf(itemModel), yPosRole, self._addressOf(parent,
-        'QObject'),
-    ))
+        'tringP7QObject', self._addressOf(itemModel), yPosRole,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModel, str, str, str)
   @overload(NoneType, str, str, str)
@@ -1341,12 +1340,11 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #  QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     #      QAbstractItemModel *itemModel, const QString &rowRole, const
     #      QString &columnRole, const QString &yPosRole, QObject *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringS4_S4_P7QObject',
-        self._addressOf(itemModel), rowRole, columnRole, yPosRole,
-        self._addressOf(parent, 'QObject'),
-    ))
+        'tringS4_S4_P7QObject', self._addressOf(itemModel), rowRole,
+        columnRole, yPosRole, self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModel, str, str, str, str, str)
   @overload(NoneType, str, str, str, str, str)
@@ -1404,12 +1402,12 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #      QAbstractItemModel *itemModel, const QString &rowRole, const
     #      QString &columnRole, const QString &xPosRole, const QString
     #      &yPosRole, const QString &zPosRole, QObject *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringS4_S4_S4_S4_P7QObject',
-        self._addressOf(itemModel), rowRole, columnRole, xPosRole, yPosRole,
-        zPosRole, self._addressOf(parent, 'QObject'),
-    ))
+        'tringS4_S4_S4_S4_P7QObject', self._addressOf(itemModel), rowRole,
+        columnRole, xPosRole, yPosRole, zPosRole,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractItemModel, str, str, str, QStringList, QStringList)
   @overload(NoneType, str, str, str, QStringList, QStringList)
@@ -1477,13 +1475,12 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #      QString &columnRole, const QString &yPosRole, const QStringList
     #      &rowCategories, const QStringList &columnCategories, QObject
     #      *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringS4_S4_RK5QListIS2_ES8_P7QObject',
-        self._addressOf(itemModel), rowRole, columnRole, yPosRole,
-        self._valueOf(rowCategories), self._valueOf(columnCategories),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'tringS4_S4_RK5QListIS2_ES8_P7QObject', self._addressOf(itemModel),
+        rowRole, columnRole, yPosRole, self._valueOf(rowCategories),
+        self._valueOf(columnCategories), self._addressOf(parent, 'QObject')))
 
   @overload(
       QAbstractItemModel, str, str, str, str, str, QStringList, QStringList,
@@ -1568,13 +1565,13 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #      &yPosRole, const QString &zPosRole, const QStringList
     #      &rowCategories, const QStringList &columnCategories, QObject
     #      *parent)
-    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringS4_S4_S4_S4_RK5QListIS2_ES8_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, xPosRole, yPosRole,
         zPosRole, self._valueOf(rowCategories),
-        self._valueOf(columnCategories), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(columnCategories), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

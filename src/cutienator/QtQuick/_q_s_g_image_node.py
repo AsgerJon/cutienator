@@ -143,13 +143,13 @@ class QSGImageNode(QSGGeometryNode):
     #  void QSGImageNode::rebuildGeometry(QSGGeometry *g, QSGTexture
     #      *texture, const QRectF &rect, QRectF sourceRect,
     #      TextureCoordinatesTransformMode texCoordMode)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN12QSGImageNode15rebuildGeometryEP11QSGGeometryP10QSGTextu'
         'reRK6QRectFS4_6QFlagsINS_31TextureCoordinatesTransformFlagEE',
         CuteMixin._addressOf(g), CuteMixin._addressOf(texture),
         CuteMixin._valueOf(rect), CuteMixin._valueOf(sourceRect),
-        texCoordMode.value,
-    )
+        texCoordMode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,9 +654,8 @@ class QSGImageNode(QSGGeometryNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#QSGImageNode
     """
     #  QSGImageNode::QSGImageNode()
-    self._noteCreation(QSGImageNode, lambda: Rituals.call(
-        'ritual_ZN12QSGImageNodeC1Ev',
-    ))
+    self._noteCreation(QSGImageNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN12QSGImageNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

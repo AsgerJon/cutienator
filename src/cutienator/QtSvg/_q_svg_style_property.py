@@ -210,9 +210,8 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgstyleproperty.html#QSvgStyleProperty
     """
     #  QSvgStyleProperty::QSvgStyleProperty()
-    self._noteCreation(QSvgStyleProperty, lambda: Rituals.call(
-        'ritual_ZN17QSvgStylePropertyC1Ev',
-    ))
+    self._noteCreation(QSvgStyleProperty, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN17QSvgStylePropertyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

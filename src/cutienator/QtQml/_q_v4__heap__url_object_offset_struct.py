@@ -128,9 +128,8 @@ class UrlObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-urlobjectoffsetstruct.html
     """
     #  QV4::Heap::UrlObjectOffsetStruct::UrlObjectOffsetStruct()
-    self._noteCreation(UrlObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap21UrlObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(UrlObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap21UrlObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: UrlObjectOffsetStruct) -> None:
@@ -152,10 +151,9 @@ class UrlObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::UrlObjectOffsetStruct::UrlObjectOffsetStruct(const
     #      QV4::Heap::UrlObjectOffsetStruct &other)
-    self._noteCreation(UrlObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap21UrlObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::UrlObjectOffsetStruct'),
-    ))
+    self._noteCreation(UrlObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap21UrlObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::UrlObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

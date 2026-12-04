@@ -331,8 +331,9 @@ class DBusTypes:
                          signature)
       raise TypeError(' '.join(info.split()))
     plain = DBusTypes._plainOf(value, hint)
-    address = Rituals.call('ritual_cute_dbus_marshal', signature.encode(),
-                           plain._addressAs('QVariant'))
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_cute_dbus_marshal', signature.encode(),
+        plain._addressAs('QVariant'))
     return QVariant._cuteOwning(address)
 
   @staticmethod

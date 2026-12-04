@@ -261,9 +261,8 @@ class ScatterRenderItem(AbstractRenderItem):
     https://doc.qt.io/qt-6/scatterrenderitem.html#ScatterRenderItem
     """
     #  ScatterRenderItem::ScatterRenderItem()
-    self._noteCreation(ScatterRenderItem, lambda: Rituals.call(
-        'ritual_ZN17ScatterRenderItemC1Ev',
-    ))
+    self._noteCreation(ScatterRenderItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN17ScatterRenderItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ScatterRenderItem) -> None:
@@ -283,9 +282,9 @@ class ScatterRenderItem(AbstractRenderItem):
       Python's own.
     """
     #  ScatterRenderItem::ScatterRenderItem(const ScatterRenderItem &other)
-    self._noteCreation(ScatterRenderItem, lambda: Rituals.call(
-        'ritual_ZN17ScatterRenderItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ScatterRenderItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN17ScatterRenderItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -220,10 +220,10 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcInterceptorEngine::QGrpcInterceptorEngine(const
     #      QAbstractGrpcChannel &parentChannel)
-    self._noteCreation(QGrpcInterceptorEngine, lambda: Rituals.call(
+    self._noteCreation(QGrpcInterceptorEngine, lambda: Rituals.callFrom(
+        'QtGrpc',
         'ritual_ZN22QGrpcInterceptorEngineC1ERK20QAbstractGrpcChannel',
-        self._addressOf(parentChannel),
-    ))
+        self._addressOf(parentChannel)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

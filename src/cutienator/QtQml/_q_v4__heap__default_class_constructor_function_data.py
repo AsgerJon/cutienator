@@ -134,9 +134,9 @@ class DefaultClassConstructorFunctionData(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::DefaultClassConstructorFunctionData::
     #      DefaultClassConstructorFunctionData()
     self._noteCreation(
-        DefaultClassConstructorFunctionData, lambda: Rituals.call(
-            'ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataC1Ev',
-        ))
+        DefaultClassConstructorFunctionData, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DefaultClassConstructorFunctionData) -> None:
@@ -162,12 +162,11 @@ class DefaultClassConstructorFunctionData(CuteMixin, metaclass=MetaCute):
     #      DefaultClassConstructorFunctionData(const
     #      QV4::Heap::DefaultClassConstructorFunctionData &other)
     self._noteCreation(
-        DefaultClassConstructorFunctionData, lambda: Rituals.call(
+        DefaultClassConstructorFunctionData, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataC1ERKS1'
             '_',
-            self._valueOf(other,
-            'QV4::Heap::DefaultClassConstructorFunctionData'),
-        ))
+            self._valueOf(other, 'QV4::Heap::DefaultClassConstructorFunctionData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -192,9 +192,9 @@ class QPlaybackOptionsDerived(QPlaybackOptions):
     """
     #  QtMultimediaPrivate::QPlaybackOptionsDerived::
     #      QPlaybackOptionsDerived()
-    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1Ev',
-    ))
+    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaybackOptionsDerived) -> None:
@@ -217,10 +217,10 @@ class QPlaybackOptionsDerived(QPlaybackOptions):
     #  QtMultimediaPrivate::QPlaybackOptionsDerived::
     #      QPlaybackOptionsDerived(const
     #      QtMultimediaPrivate::QPlaybackOptionsDerived &other)
-    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.call(
+    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -376,9 +376,8 @@ class QOpenGLPaintDevice(QPaintDevice):
     https://doc.qt.io/qt-6/qopenglpaintdevice.html#QOpenGLPaintDevice
     """
     #  QOpenGLPaintDevice::QOpenGLPaintDevice()
-    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLPaintDeviceC1Ev',
-    ))
+    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLPaintDeviceC1Ev'))
 
   @overload(QSize)
   def __init__(self, size: QSize) -> None:
@@ -397,9 +396,9 @@ class QOpenGLPaintDevice(QPaintDevice):
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QOpenGLPaintDevice::QOpenGLPaintDevice(const QSize &size)
-    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLPaintDeviceC1ERK5QSize', self._valueOf(size),
-    ))
+    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLPaintDeviceC1ERK5QSize',
+        self._valueOf(size)))
 
   @overload(int, int)
   def __init__(self, width: int, height: int) -> None:
@@ -421,9 +420,8 @@ class QOpenGLPaintDevice(QPaintDevice):
       Passed on as it is.
     """
     #  QOpenGLPaintDevice::QOpenGLPaintDevice(int width, int height)
-    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLPaintDeviceC1Eii', width, height,
-    ))
+    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLPaintDeviceC1Eii', width, height))
 
   @overload(QOpenGLPaintDevicePrivate)
   def __init__(self, dd: QOpenGLPaintDevicePrivate) -> None:
@@ -443,10 +441,10 @@ class QOpenGLPaintDevice(QPaintDevice):
       change: the change is seen in the object.
     """
     #  QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)
-    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
+    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN18QOpenGLPaintDeviceC1ER25QOpenGLPaintDevicePrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

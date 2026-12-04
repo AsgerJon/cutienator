@@ -270,10 +270,9 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
       The text Qt gave back.
     """
     #  QString QQuickTextEdit::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickTextEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTextEdit2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1832,9 +1831,9 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTextEdit::QQuickTextEdit(QQuickItem *parent)
-    self._noteCreation(QQuickTextEdit, lambda: Rituals.call(
-        'ritual_ZN14QQuickTextEditC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTextEdit, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTextEditC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickTextEditPrivate)
   @overload(QQuickTextEditPrivate, QQuickItem)
@@ -1864,10 +1863,10 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     """
     #  QQuickTextEdit::QQuickTextEdit(QQuickTextEditPrivate &dd, QQuickItem
     #      *parent)
-    self._noteCreation(QQuickTextEdit, lambda: Rituals.call(
+    self._noteCreation(QQuickTextEdit, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QQuickTextEditC1ER21QQuickTextEditPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

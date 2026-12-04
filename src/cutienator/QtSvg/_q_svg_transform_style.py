@@ -255,10 +255,9 @@ class QSvgTransformStyle(QSvgStyleProperty):
       own.
     """
     #  QSvgTransformStyle::QSvgTransformStyle(const QTransform &transform)
-    self._noteCreation(QSvgTransformStyle, lambda: Rituals.call(
-        'ritual_ZN18QSvgTransformStyleC1ERK10QTransform',
-        self._valueOf(transform),
-    ))
+    self._noteCreation(QSvgTransformStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN18QSvgTransformStyleC1ERK10QTransform',
+        self._valueOf(transform)))
 
   @overload(THIS)
   def __init__(self, other: QSvgTransformStyle) -> None:
@@ -279,9 +278,9 @@ class QSvgTransformStyle(QSvgStyleProperty):
     """
     #  QSvgTransformStyle::QSvgTransformStyle(const QSvgTransformStyle
     #      &other)
-    self._noteCreation(QSvgTransformStyle, lambda: Rituals.call(
-        'ritual_ZN18QSvgTransformStyleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgTransformStyle, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN18QSvgTransformStyleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

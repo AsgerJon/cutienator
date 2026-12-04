@@ -139,9 +139,8 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlnumberextension.html#QQmlNumberExtension
     """
     #  QQmlNumberExtension::QQmlNumberExtension()
-    self._noteCreation(QQmlNumberExtension, lambda: Rituals.call(
-        'ritual_ZN19QQmlNumberExtensionC1Ev',
-    ))
+    self._noteCreation(QQmlNumberExtension, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlNumberExtensionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlNumberExtension) -> None:
@@ -162,9 +161,9 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNumberExtension::QQmlNumberExtension(const QQmlNumberExtension
     #      &other)
-    self._noteCreation(QQmlNumberExtension, lambda: Rituals.call(
-        'ritual_ZN19QQmlNumberExtensionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlNumberExtension, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlNumberExtensionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

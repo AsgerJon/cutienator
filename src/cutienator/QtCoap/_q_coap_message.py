@@ -460,9 +460,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#QCoapMessage
     """
     #  QCoapMessage::QCoapMessage()
-    self._noteCreation(QCoapMessage, lambda: Rituals.call(
-        'ritual_ZN12QCoapMessageC1Ev',
-    ))
+    self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN12QCoapMessageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCoapMessage) -> None:
@@ -480,9 +479,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCoapMessage::QCoapMessage(const QCoapMessage &other)
-    self._noteCreation(QCoapMessage, lambda: Rituals.call(
-        'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other)))
 
   @overload(QCoapMessagePrivate)
   def __init__(self, dd: QCoapMessagePrivate) -> None:
@@ -501,10 +499,9 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)
-    self._noteCreation(QCoapMessage, lambda: Rituals.call(
-        'ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

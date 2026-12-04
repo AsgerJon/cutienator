@@ -161,11 +161,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCertificate> QSslCertificate::fromPath(const QString &path,
     #      QSsl::EncodingFormat format, PatternSyntax syntax)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate8fromPathERK7QStringN4QSsl14EncodingForm'
-        'atENS_13PatternSyntaxE',
-        path, format.value, syntax.value,
-    )
+        'atENS_13PatternSyntaxE', path, format.value, syntax.value)
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -202,11 +201,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCertificate> QSslCertificate::fromDevice(QIODevice *device,
     #      QSsl::EncodingFormat format)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate10fromDeviceEP9QIODeviceN4QSsl14Encoding'
-        'FormatE',
-        CuteMixin._addressOf(device), format.value,
-    )
+        'FormatE', CuteMixin._addressOf(device), format.value)
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -241,11 +239,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCertificate> QSslCertificate::fromData(const QByteArray
     #      &data, QSsl::EncodingFormat format)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate8fromDataERK10QByteArrayN4QSsl14Encoding'
-        'FormatE',
-        CuteMixin._valueOf(data), format.value,
-    )
+        'FormatE', CuteMixin._valueOf(data), format.value)
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -279,11 +276,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCertificate> QSslCertificate::fromFile(const QString
     #      &filePath, QSsl::EncodingFormat format)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate8fromFileERK7QStringN4QSsl14EncodingForm'
-        'atE',
-        filePath, format.value,
-    )
+        'atE', filePath, format.value)
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -319,10 +315,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslError> QSslCertificate::verify(const QList<QSslCertificate>
     #      &certificateChain, const QString &hostName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate6verifyERK5QListIS_ERK7QString',
-        CuteMixin._valueOf(certificateChain), hostName,
-    )
+        CuteMixin._valueOf(certificateChain), hostName)
     from . import QSslError
     return QList[QSslError]._cuteOwning(address)
 
@@ -411,13 +407,12 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     if passPhrase is None:
       from ..QtCore import QByteArray
       passPhrase = QByteArray()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificate12importPkcs12EP9QIODeviceP7QSslKeyPS_P5'
-        'QListIS_ERK10QByteArray',
-        CuteMixin._addressOf(device), CuteMixin._addressOf(key),
-        CuteMixin._addressOf(cert), caCertificates,
-        CuteMixin._valueOf(passPhrase),
-    )
+        'QListIS_ERK10QByteArray', CuteMixin._addressOf(device),
+        CuteMixin._addressOf(key), CuteMixin._addressOf(cert),
+        caCertificates, CuteMixin._valueOf(passPhrase))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -985,10 +980,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCertificate::QSslCertificate(QIODevice *device,
     #      QSsl::EncodingFormat format)
-    self._noteCreation(QSslCertificate, lambda: Rituals.call(
+    self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificateC1EP9QIODeviceN4QSsl14EncodingFormatE',
-        self._addressOf(device), format.value,
-    ))
+        self._addressOf(device), format.value))
 
   @overload()
   @overload(QByteArray)
@@ -1022,10 +1017,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     if data is None:
       from ..QtCore import QByteArray
       data = QByteArray()
-    self._noteCreation(QSslCertificate, lambda: Rituals.call(
+    self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN15QSslCertificateC1ERK10QByteArrayN4QSsl14EncodingFormatE',
-        self._valueOf(data), format.value,
-    ))
+        self._valueOf(data), format.value))
 
   @overload(THIS)
   def __init__(self, other: QSslCertificate) -> None:
@@ -1044,9 +1039,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSslCertificate::QSslCertificate(const QSslCertificate &other)
-    self._noteCreation(QSslCertificate, lambda: Rituals.call(
-        'ritual_ZN15QSslCertificateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN15QSslCertificateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

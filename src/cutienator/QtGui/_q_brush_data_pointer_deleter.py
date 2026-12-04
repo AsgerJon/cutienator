@@ -158,9 +158,8 @@ class QBrushDataPointerDeleter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbrushdatapointerdeleter.html
     """
     #  QBrushDataPointerDeleter::QBrushDataPointerDeleter()
-    self._noteCreation(QBrushDataPointerDeleter, lambda: Rituals.call(
-        'ritual_ZN24QBrushDataPointerDeleterC1Ev',
-    ))
+    self._noteCreation(QBrushDataPointerDeleter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QBrushDataPointerDeleterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBrushDataPointerDeleter) -> None:
@@ -181,9 +180,9 @@ class QBrushDataPointerDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  QBrushDataPointerDeleter::QBrushDataPointerDeleter(const
     #      QBrushDataPointerDeleter &other)
-    self._noteCreation(QBrushDataPointerDeleter, lambda: Rituals.call(
-        'ritual_ZN24QBrushDataPointerDeleterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBrushDataPointerDeleter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QBrushDataPointerDeleterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

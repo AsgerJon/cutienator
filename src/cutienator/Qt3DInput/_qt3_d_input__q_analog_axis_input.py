@@ -120,10 +120,9 @@ class QAnalogAxisInput(Qt3DInput.QAbstractAxisInput):
     """
     #  QString Qt3DInput::QAnalogAxisInput::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput16QAnalogAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput16QAnalogAxisInput2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +241,10 @@ class QAnalogAxisInput(Qt3DInput.QAbstractAxisInput):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QAnalogAxisInput::QAnalogAxisInput(Qt3DCore::QNode *parent)
-    self._noteCreation(QAnalogAxisInput, lambda: Rituals.call(
+    self._noteCreation(QAnalogAxisInput, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput16QAnalogAxisInputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

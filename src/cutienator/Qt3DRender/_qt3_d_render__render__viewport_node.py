@@ -112,12 +112,11 @@ class ViewportNode(Qt3DRender.Render.FrameGraphNode):
     """
     #  QRectF Qt3DRender::Render::ViewportNode::computeViewport(const QRectF
     #      &childViewport, const ViewportNode *parentViewport)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12ViewportNode15computeViewportERK6QRe'
-        'ctFPKS1_',
-        CuteMixin._valueOf(childViewport),
-        CuteMixin._addressOf(parentViewport),
-    )
+        'ctFPKS1_', CuteMixin._valueOf(childViewport),
+        CuteMixin._addressOf(parentViewport))
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -450,9 +449,8 @@ class ViewportNode(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-viewportnode.html#ViewportNode
     """
     #  Qt3DRender::Render::ViewportNode::ViewportNode()
-    self._noteCreation(ViewportNode, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12ViewportNodeC1Ev',
-    ))
+    self._noteCreation(ViewportNode, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ViewportNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

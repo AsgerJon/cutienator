@@ -176,10 +176,9 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
       The text Qt gave back.
     """
     #  QString QGraphicsWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QGraphicsWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -209,10 +208,9 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     """
     #  void QGraphicsWidget::setTabOrder(QGraphicsWidget *first,
     #      QGraphicsWidget *second)
-    Rituals.call(
-        'ritual_ZN15QGraphicsWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QGraphicsWidget11setTabOrderEPS_S0_',
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1322,11 +1320,10 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     """
     #  QGraphicsWidget::QGraphicsWidget(QGraphicsItem *parent,
     #      Qt::WindowFlags wFlags)
-    self._noteCreation(QGraphicsWidget, lambda: Rituals.call(
+    self._noteCreation(QGraphicsWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsWidgetC1EP13QGraphicsItem6QFlagsIN2Qt10WindowT'
-        'ypeEE',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
+        'ypeEE', self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
 
   @overload(QGraphicsWidgetPrivate, QGraphicsItem)
   @overload(QGraphicsWidgetPrivate, NoneType)
@@ -1364,12 +1361,11 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     """
     #  QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
     #      QGraphicsItem *parent, Qt::WindowFlags wFlags)
-    self._noteCreation(QGraphicsWidget, lambda: Rituals.call(
+    self._noteCreation(QGraphicsWidget, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QGraphicsWidgetC1ER22QGraphicsWidgetPrivateP13QGraphics'
-        'Item6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
-        wFlags.value,
-    ))
+        'Item6QFlagsIN2Qt10WindowTypeEE', self._addressOf(dd),
+        self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

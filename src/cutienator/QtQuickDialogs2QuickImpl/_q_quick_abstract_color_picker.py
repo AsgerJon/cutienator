@@ -152,10 +152,10 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickAbstractColorPicker::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickAbstractColorPicker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,11 +564,11 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickAbstractColorPicker::QQuickAbstractColorPicker(
     #      QQuickAbstractColorPickerPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickAbstractColorPicker, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractColorPicker, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickAbstractColorPickerC1ER32QQuickAbstractColorPicke'
-        'rPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'rPrivateP10QQuickItem', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

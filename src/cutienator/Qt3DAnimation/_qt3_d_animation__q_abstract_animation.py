@@ -138,10 +138,10 @@ class QAbstractAnimation(QObject):
     """
     #  QString Qt3DAnimation::QAbstractAnimation::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAbstractAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,11 +368,11 @@ class QAbstractAnimation(QObject):
     """
     #  Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
     #      QAbstractAnimationPrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
+    self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnim'
-        'ationPrivateEP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ationPrivateEP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

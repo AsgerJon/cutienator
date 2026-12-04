@@ -234,9 +234,9 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-qadditiveclipblenddata.html
     """
     #  Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData()
-    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation22QAdditiveClipBlendDataC1Ev',
-    ))
+    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation22QAdditiveClipBlendDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAdditiveClipBlendData) -> None:
@@ -258,10 +258,10 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData(const
     #      Qt3DAnimation::QAdditiveClipBlendData &other)
-    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.call(
+    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation22QAdditiveClipBlendDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

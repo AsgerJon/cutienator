@@ -128,10 +128,9 @@ class Function(CuteMixin, metaclass=MetaCute):
     """
     #  int QV4::CompiledData::Function::calculateSize(int nFormals, int
     #      nLocals, int nLinesAndStatements, int labelInfoSize, int codeSize)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData8Function13calculateSizeEiiiii',
-        nFormals, nLocals, nLinesAndStatements, labelInfoSize, codeSize,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8Function13calculateSizeEiiiii',
+        nFormals, nLocals, nLinesAndStatements, labelInfoSize, codeSize)
 
   @staticmethod
   @overload(int)
@@ -149,7 +148,8 @@ class Function(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  size_t QV4::CompiledData::Function::align(size_t a)
-    return Rituals.call('ritual_ZN3QV412CompiledData8Function5alignEm', a)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8Function5alignEm', a)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,9 +501,8 @@ class Function(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-function.html#Function
     """
     #  QV4::CompiledData::Function::Function()
-    self._noteCreation(Function, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8FunctionC1Ev',
-    ))
+    self._noteCreation(Function, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8FunctionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Function) -> None:
@@ -524,9 +523,9 @@ class Function(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Function::Function(const
     #      QV4::CompiledData::Function &other)
-    self._noteCreation(Function, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8FunctionC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Function, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8FunctionC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

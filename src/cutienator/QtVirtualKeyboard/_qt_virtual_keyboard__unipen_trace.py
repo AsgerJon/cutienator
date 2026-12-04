@@ -131,10 +131,10 @@ class UnipenTrace(QObject):
     """
     #  QString QtVirtualKeyboard::UnipenTrace::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard11UnipenTrace2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,12 +340,11 @@ class UnipenTrace(QObject):
     #  QtVirtualKeyboard::UnipenTrace::UnipenTrace(const QVariantMap
     #      &traceCaptureDeviceInfo, const QVariantMap &traceScreenInfo,
     #      QObject *parent)
-    self._noteCreation(UnipenTrace, lambda: Rituals.call(
+    self._noteCreation(UnipenTrace, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard11UnipenTraceC1ERK4QMapI7QString8QVari'
-        'antES6_P7QObject',
-        self._valueOf(traceCaptureDeviceInfo),
-        self._valueOf(traceScreenInfo), self._addressOf(parent, 'QObject'),
-    ))
+        'antES6_P7QObject', self._valueOf(traceCaptureDeviceInfo),
+        self._valueOf(traceScreenInfo), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -330,11 +330,10 @@ class QDeclarativePolylineMapItemPrivateCPU(QDeclarativePolylineMapItemPrivate):
     #      QDeclarativePolylineMapItemPrivateCPU(QDeclarativePolylineMapItem
     #      &poly)
     self._noteCreation(
-        QDeclarativePolylineMapItemPrivateCPU, lambda: Rituals.call(
+        QDeclarativePolylineMapItemPrivateCPU, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN37QDeclarativePolylineMapItemPrivateCPUC1ER27QDeclara'
-            'tivePolylineMapItem',
-            self._addressOf(poly),
-        ))
+            'tivePolylineMapItem', self._addressOf(poly)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

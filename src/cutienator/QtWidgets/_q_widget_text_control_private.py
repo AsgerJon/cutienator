@@ -1390,9 +1390,8 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qwidgettextcontrolprivate.html
     """
     #  QWidgetTextControlPrivate::QWidgetTextControlPrivate()
-    self._noteCreation(QWidgetTextControlPrivate, lambda: Rituals.call(
-        'ritual_ZN25QWidgetTextControlPrivateC1Ev',
-    ))
+    self._noteCreation(QWidgetTextControlPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN25QWidgetTextControlPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

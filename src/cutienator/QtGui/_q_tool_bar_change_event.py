@@ -206,9 +206,8 @@ class QToolBarChangeEvent(QEvent):
     """
     #  QToolBarChangeEvent::QToolBarChangeEvent(const QToolBarChangeEvent
     #      &a0)
-    self._noteCreation(QToolBarChangeEvent, lambda: Rituals.call(
-        'ritual_ZN19QToolBarChangeEventC1ERKS_', self._valueOf(t),
-    ))
+    self._noteCreation(QToolBarChangeEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QToolBarChangeEventC1ERKS_', self._valueOf(t)))
 
   @overload(bool)
   def __init__(self, t: bool) -> None:
@@ -227,9 +226,8 @@ class QToolBarChangeEvent(QEvent):
       Passed on as it is.
     """
     #  QToolBarChangeEvent::QToolBarChangeEvent(bool t)
-    self._noteCreation(QToolBarChangeEvent, lambda: Rituals.call(
-        'ritual_ZN19QToolBarChangeEventC1Eb', t,
-    ))
+    self._noteCreation(QToolBarChangeEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QToolBarChangeEventC1Eb', t))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

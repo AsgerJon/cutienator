@@ -147,10 +147,9 @@ class QAbstractSeries(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstractSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QAbstractSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +409,10 @@ class QAbstractSeries(QObject):
     """
     #  QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QAbstractSeries, lambda: Rituals.call(
+    self._noteCreation(QAbstractSeries, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

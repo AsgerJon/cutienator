@@ -182,10 +182,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  QString qdesigner_internal::QLayoutSupport::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QGridLayout)
@@ -208,11 +208,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  void qdesigner_internal::QLayoutSupport::createEmptyCells(QGridLayout
     #      *gridLayout)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16createEmptyCellsEP1'
-        '1QGridLayout',
-        CuteMixin._addressOf(gridLayout),
-    )
+        '1QGridLayout', CuteMixin._addressOf(gridLayout))
 
   @staticmethod
   @overload(QFormLayout)
@@ -234,11 +233,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  void qdesigner_internal::QLayoutSupport::createEmptyCells(QFormLayout
     #      *formLayout)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16createEmptyCellsEP1'
-        '1QFormLayout',
-        CuteMixin._addressOf(formLayout),
-    )
+        '1QFormLayout', CuteMixin._addressOf(formLayout))
 
   @staticmethod
   @overload(QGridLayout, QRect)
@@ -267,11 +265,11 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  bool qdesigner_internal::QLayoutSupport::removeEmptyCells(QGridLayout
     #      *gridLayout, const QRect &area)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16removeEmptyCellsEP1'
-        '1QGridLayoutRK5QRect',
-        CuteMixin._addressOf(gridLayout), CuteMixin._valueOf(area),
-    )
+        '1QGridLayoutRK5QRect', CuteMixin._addressOf(gridLayout),
+        CuteMixin._valueOf(area))
 
   @staticmethod
   @overload(QFormLayout, QRect)
@@ -299,11 +297,11 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  bool qdesigner_internal::QLayoutSupport::removeEmptyCells(QFormLayout
     #      *formLayout, const QRect &area)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16removeEmptyCellsEP1'
-        '1QFormLayoutRK5QRect',
-        CuteMixin._addressOf(formLayout), CuteMixin._valueOf(area),
-    )
+        '1QFormLayoutRK5QRect', CuteMixin._addressOf(formLayout),
+        CuteMixin._valueOf(area))
 
   @staticmethod
   @overload(QGridLayout)
@@ -326,11 +324,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  bool qdesigner_internal::QLayoutSupport::canSimplifyQuickCheck(const
     #      QGridLayout *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport21canSimplifyQuickChe'
-        'ckEPK11QGridLayout',
-        CuteMixin._addressOf(a0),
-    )
+        'ckEPK11QGridLayout', CuteMixin._addressOf(a0))
 
   @staticmethod
   @overload(QFormLayout)
@@ -352,11 +349,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  bool qdesigner_internal::QLayoutSupport::canSimplifyQuickCheck(const
     #      QFormLayout *fl)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport21canSimplifyQuickChe'
-        'ckEPK11QFormLayout',
-        CuteMixin._addressOf(fl),
-    )
+        'ckEPK11QFormLayout', CuteMixin._addressOf(fl))
 
   @staticmethod
   @overload(QDesignerFormWindowInterface, QWidget)
@@ -411,12 +407,12 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     #      *qdesigner_internal::QLayoutSupport::createLayoutSupport(
     #      QDesignerFormWindowInterface *formWindow, QWidget *widget, QObject
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport19createLayoutSupport'
         'EP28QDesignerFormWindowInterfaceP7QWidgetP7QObject',
         CuteMixin._addressOf(formWindow), CuteMixin._addressOf(widget),
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QLayoutSupport._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,11 +724,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  int qdesigner_internal::QLayoutSupport::findItemAt(QGridLayout *a0,
     #      int row, int column)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport10findItemAtEP11QGrid'
-        'Layoutii',
-        CuteMixin._addressOf(gridLayout), row, column,
-    )
+        'Layoutii', CuteMixin._addressOf(gridLayout), row, column)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1217,12 +1212,12 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     #  qdesigner_internal::QLayoutSupport::QLayoutSupport(
     #      QDesignerFormWindowInterface *formWindow, QWidget *widget,
     #      LayoutHelper *helper, QObject *parent)
-    self._noteCreation(QLayoutSupport, lambda: Rituals.call(
+    self._noteCreation(QLayoutSupport, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWi'
         'ndowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject',
         self._addressOf(formWindow), self._addressOf(widget),
-        self._addressOf(helper), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(helper), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

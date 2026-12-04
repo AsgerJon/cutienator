@@ -150,9 +150,10 @@ class ForeignWebEngineNotification(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginenotification.html
     """
     #  ForeignWebEngineNotification::ForeignWebEngineNotification()
-    self._noteCreation(ForeignWebEngineNotification, lambda: Rituals.call(
-        'ritual_ZN28ForeignWebEngineNotificationC1Ev',
-    ))
+    self._noteCreation(
+        ForeignWebEngineNotification, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN28ForeignWebEngineNotificationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineNotification) -> None:
@@ -173,10 +174,11 @@ class ForeignWebEngineNotification(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineNotification::ForeignWebEngineNotification(const
     #      ForeignWebEngineNotification &other)
-    self._noteCreation(ForeignWebEngineNotification, lambda: Rituals.call(
-        'ritual_ZN28ForeignWebEngineNotificationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        ForeignWebEngineNotification, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN28ForeignWebEngineNotificationC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -276,9 +276,8 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html
     """
     #  QCanvasPainterItemRenderer::QCanvasPainterItemRenderer()
-    self._noteCreation(QCanvasPainterItemRenderer, lambda: Rituals.call(
-        'ritual_ZN26QCanvasPainterItemRendererC1Ev',
-    ))
+    self._noteCreation(QCanvasPainterItemRenderer, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN26QCanvasPainterItemRendererC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

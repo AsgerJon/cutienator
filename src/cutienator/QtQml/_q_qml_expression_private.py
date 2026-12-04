@@ -130,10 +130,9 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     """
     #  QQmlExpressionPrivate *QQmlExpressionPrivate::get(QQmlExpression
     #      *expr)
-    address = Rituals.call(
-        'ritual_ZN21QQmlExpressionPrivate3getEP14QQmlExpression',
-        CuteMixin._addressOf(expr),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlExpressionPrivate3getEP14QQmlExpression',
+        CuteMixin._addressOf(expr))
     return QQmlExpressionPrivate._cuteAt(address)
 
   @staticmethod
@@ -161,10 +160,9 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     """
     #  QQmlExpression *QQmlExpressionPrivate::get(QQmlExpressionPrivate
     #      *expr)
-    address = Rituals.call(
-        'ritual_ZN21QQmlExpressionPrivate3getEPS_',
-        CuteMixin._addressOf(expr),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlExpressionPrivate3getEPS_',
+        CuteMixin._addressOf(expr))
     from . import QQmlExpression
     return QQmlExpression._cuteAt(address)
 
@@ -399,9 +397,8 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     https://doc.qt.io/qt-6/qqmlexpressionprivate.html#QQmlExpressionPrivate
     """
     #  QQmlExpressionPrivate::QQmlExpressionPrivate()
-    self._noteCreation(QQmlExpressionPrivate, lambda: Rituals.call(
-        'ritual_ZN21QQmlExpressionPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlExpressionPrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlExpressionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -182,11 +182,10 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
     #      QBackingStoreRhiSupportWindowWatcher(QBackingStoreRhiSupport
     #      *rhiSupport)
     self._noteCreation(
-        QBackingStoreRhiSupportWindowWatcher, lambda: Rituals.call(
+        QBackingStoreRhiSupportWindowWatcher, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN36QBackingStoreRhiSupportWindowWatcherC1EP23QBackingS'
-            'toreRhiSupport',
-            self._addressOf(rhiSupport),
-        ))
+            'toreRhiSupport', self._addressOf(rhiSupport)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

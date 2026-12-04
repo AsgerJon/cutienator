@@ -150,9 +150,8 @@ class QRenderCapabilitiesForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrendercapabilitiesforeign.html
     """
     #  QRenderCapabilitiesForeign::QRenderCapabilitiesForeign()
-    self._noteCreation(QRenderCapabilitiesForeign, lambda: Rituals.call(
-        'ritual_ZN26QRenderCapabilitiesForeignC1Ev',
-    ))
+    self._noteCreation(QRenderCapabilitiesForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN26QRenderCapabilitiesForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRenderCapabilitiesForeign) -> None:
@@ -173,9 +172,9 @@ class QRenderCapabilitiesForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRenderCapabilitiesForeign::QRenderCapabilitiesForeign(const
     #      QRenderCapabilitiesForeign &other)
-    self._noteCreation(QRenderCapabilitiesForeign, lambda: Rituals.call(
-        'ritual_ZN26QRenderCapabilitiesForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRenderCapabilitiesForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN26QRenderCapabilitiesForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

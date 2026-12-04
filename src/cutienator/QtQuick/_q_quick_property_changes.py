@@ -134,10 +134,9 @@ class QQuickPropertyChanges(QQuickStateOperation):
       The text Qt gave back.
     """
     #  QString QQuickPropertyChanges::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickPropertyChanges2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickPropertyChanges2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,9 +465,8 @@ class QQuickPropertyChanges(QQuickStateOperation):
     https://doc.qt.io/qt-6/qquickpropertychanges.html#QQuickPropertyChanges
     """
     #  QQuickPropertyChanges::QQuickPropertyChanges()
-    self._noteCreation(QQuickPropertyChanges, lambda: Rituals.call(
-        'ritual_ZN21QQuickPropertyChangesC1Ev',
-    ))
+    self._noteCreation(QQuickPropertyChanges, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickPropertyChangesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

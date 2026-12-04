@@ -155,10 +155,9 @@ class QLocalServer(QObject):
       The text Qt gave back.
     """
     #  QString QLocalServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QLocalServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QLocalServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -175,9 +174,9 @@ class QLocalServer(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QLocalServer::removeServer(const QString &name)
-    return Rituals.call(
-        'ritual_ZN12QLocalServer12removeServerERK7QString', name,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QLocalServer12removeServerERK7QString',
+        name)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,10 +479,9 @@ class QLocalServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLocalServer::QLocalServer(QObject *parent)
-    self._noteCreation(QLocalServer, lambda: Rituals.call(
-        'ritual_ZN12QLocalServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QLocalServer, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QLocalServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

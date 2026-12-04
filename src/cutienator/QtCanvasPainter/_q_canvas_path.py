@@ -326,10 +326,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QCanvasPath &lhs, const QCanvasPath &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QCanvasPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK11QCanvasPathS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -356,10 +355,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QCanvasPath &lhs, const QCanvasPath &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QCanvasPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK11QCanvasPathS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -383,9 +381,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspath.html#QCanvasPath
     """
     #  QCanvasPath::QCanvasPath()
-    self._noteCreation(QCanvasPath, lambda: Rituals.call(
-        'ritual_ZN11QCanvasPathC1Ev',
-    ))
+    self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Ev'))
 
   @overload(int)
   @overload(int, int)
@@ -408,9 +405,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPath::QCanvasPath(qsizetype commandsSize, qsizetype
     #      commandsDataSize)
-    self._noteCreation(QCanvasPath, lambda: Rituals.call(
-        'ritual_ZN11QCanvasPathC1Exx', commandsSize, commandsDataSize,
-    ))
+    self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Exx', commandsSize,
+        commandsDataSize))
 
   @overload(THIS)
   def __init__(self, path: QCanvasPath) -> None:
@@ -428,9 +425,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasPath::QCanvasPath(const QCanvasPath &path)
-    self._noteCreation(QCanvasPath, lambda: Rituals.call(
-        'ritual_ZN11QCanvasPathC1ERKS_', self._valueOf(path),
-    ))
+    self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1ERKS_',
+        self._valueOf(path)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,10 @@ class QmlOrientationSensorReading(QmlSensorReading):
     """
     #  QString QmlOrientationSensorReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlOrientationSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_orientation_offset() -> int:
@@ -172,10 +172,10 @@ class QmlOrientationSensorReading(QmlSensorReading):
     """
     #  size_t
     #      QmlOrientationSensorReading::_qt_property_m_orientation_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlOrientationSensorReading33_qt_property_m_orientation'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,10 +345,10 @@ class QmlOrientationSensorReading(QmlSensorReading):
     """
     #  QmlOrientationSensorReading::QmlOrientationSensorReading(
     #      QOrientationSensor *sensor)
-    self._noteCreation(QmlOrientationSensorReading, lambda: Rituals.call(
+    self._noteCreation(QmlOrientationSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlOrientationSensorReadingC1EP18QOrientationSensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

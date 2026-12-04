@@ -299,9 +299,8 @@ class QHelpEvent(QEvent):
       own.
     """
     #  QHelpEvent::QHelpEvent(const QHelpEvent &a0)
-    self._noteCreation(QHelpEvent, lambda: Rituals.call(
-        'ritual_ZN10QHelpEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QHelpEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QHelpEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QEvent.Type, QPoint, QPoint)
   def __init__(
@@ -332,10 +331,9 @@ class QHelpEvent(QEvent):
     """
     #  QHelpEvent::QHelpEvent(Type type, const QPoint &pos, const QPoint
     #      &globalPos)
-    self._noteCreation(QHelpEvent, lambda: Rituals.call(
-        'ritual_ZN10QHelpEventC1EN6QEvent4TypeERK6QPointS4_',
-        type.value, self._valueOf(pos), self._valueOf(globalPos),
-    ))
+    self._noteCreation(QHelpEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QHelpEventC1EN6QEvent4TypeERK6QPointS4_',
+        type.value, self._valueOf(pos), self._valueOf(globalPos)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

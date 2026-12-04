@@ -227,10 +227,10 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractFileEnginePrivate::QAbstractFileEnginePrivate(
     #      QAbstractFileEngine *q)
-    self._noteCreation(QAbstractFileEnginePrivate, lambda: Rituals.call(
+    self._noteCreation(QAbstractFileEnginePrivate, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN26QAbstractFileEnginePrivateC1EP19QAbstractFileEngine',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   @overload(THIS)
   def __init__(self, other: QAbstractFileEnginePrivate) -> None:
@@ -251,9 +251,9 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractFileEnginePrivate::QAbstractFileEnginePrivate(const
     #      QAbstractFileEnginePrivate &other)
-    self._noteCreation(QAbstractFileEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN26QAbstractFileEnginePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAbstractFileEnginePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractFileEnginePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

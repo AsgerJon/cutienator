@@ -203,10 +203,9 @@ class QUpdateLaterEvent(QEvent):
       own.
     """
     #  QUpdateLaterEvent::QUpdateLaterEvent(const QRegion &paintRegion)
-    self._noteCreation(QUpdateLaterEvent, lambda: Rituals.call(
-        'ritual_ZN17QUpdateLaterEventC1ERK7QRegion',
-        self._valueOf(paintRegion),
-    ))
+    self._noteCreation(QUpdateLaterEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QUpdateLaterEventC1ERK7QRegion',
+        self._valueOf(paintRegion)))
 
   @overload(THIS)
   def __init__(self, other: QUpdateLaterEvent) -> None:
@@ -226,9 +225,9 @@ class QUpdateLaterEvent(QEvent):
       Python's own.
     """
     #  QUpdateLaterEvent::QUpdateLaterEvent(const QUpdateLaterEvent &other)
-    self._noteCreation(QUpdateLaterEvent, lambda: Rituals.call(
-        'ritual_ZN17QUpdateLaterEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUpdateLaterEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QUpdateLaterEventC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

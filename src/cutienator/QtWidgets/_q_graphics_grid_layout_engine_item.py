@@ -454,12 +454,13 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
     #  QGraphicsGridLayoutEngineItem::QGraphicsGridLayoutEngineItem(
     #      QGraphicsLayoutItem *item, int row, int columns, int rowSpan, int
     #      columnSpan, Qt::Alignment alignment)
-    self._noteCreation(QGraphicsGridLayoutEngineItem, lambda: Rituals.call(
-        'ritual_ZN29QGraphicsGridLayoutEngineItemC1EP19QGraphicsLayoutItemi'
-        'iii6QFlagsIN2Qt13AlignmentFlagEE',
-        self._addressOf(item, 'QGraphicsLayoutItem'), row, columns, rowSpan,
-        columnSpan, alignment.value,
-    ))
+    self._noteCreation(
+        QGraphicsGridLayoutEngineItem, lambda: Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN29QGraphicsGridLayoutEngineItemC1EP19QGraphicsLayoutIt'
+            'emi' 'iii6QFlagsIN2Qt13AlignmentFlagEE',
+            self._addressOf(item, 'QGraphicsLayoutItem'), row, columns,
+            rowSpan, columnSpan, alignment.value))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsGridLayoutEngineItem) -> None:
@@ -480,10 +481,10 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
     """
     #  QGraphicsGridLayoutEngineItem::QGraphicsGridLayoutEngineItem(const
     #      QGraphicsGridLayoutEngineItem &other)
-    self._noteCreation(QGraphicsGridLayoutEngineItem, lambda: Rituals.call(
-        'ritual_ZN29QGraphicsGridLayoutEngineItemC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QGraphicsGridLayoutEngineItem, lambda: Rituals.callFrom(
+            'QtWidgets', 'ritual_ZN29QGraphicsGridLayoutEngineItemC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

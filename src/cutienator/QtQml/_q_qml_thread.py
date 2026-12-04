@@ -223,9 +223,8 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qqmlthread-message.html#Message
       """
       #  QQmlThread::Message::Message()
-      self._noteCreation(QQmlThread.Message, lambda: Rituals.call(
-          'ritual_ZN10QQmlThread7MessageC1Ev',
-      ))
+      self._noteCreation(QQmlThread.Message, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN10QQmlThread7MessageC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

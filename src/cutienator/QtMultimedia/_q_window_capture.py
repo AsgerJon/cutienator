@@ -144,10 +144,9 @@ class QWindowCapture(QObject):
       The text Qt gave back.
     """
     #  QString QWindowCapture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWindowCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QWindowCapture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def capturableWindows() -> QList[QCapturableWindow]:
@@ -165,7 +164,8 @@ class QWindowCapture(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QCapturableWindow> QWindowCapture::capturableWindows()
-    address = Rituals.call('ritual_ZN14QWindowCapture17capturableWindowsEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QWindowCapture17capturableWindowsEv')
     from . import QCapturableWindow
     return QList[QCapturableWindow]._cuteOwning(address)
 
@@ -467,10 +467,9 @@ class QWindowCapture(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWindowCapture::QWindowCapture(QObject *parent)
-    self._noteCreation(QWindowCapture, lambda: Rituals.call(
-        'ritual_ZN14QWindowCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWindowCapture, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN14QWindowCaptureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

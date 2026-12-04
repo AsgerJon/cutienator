@@ -132,9 +132,8 @@ class ForeignWebEngineScript(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginescript.html#ForeignWebEngineScript
     """
     #  ForeignWebEngineScript::ForeignWebEngineScript()
-    self._noteCreation(ForeignWebEngineScript, lambda: Rituals.call(
-        'ritual_ZN22ForeignWebEngineScriptC1Ev',
-    ))
+    self._noteCreation(ForeignWebEngineScript, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN22ForeignWebEngineScriptC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineScript) -> None:
@@ -155,9 +154,9 @@ class ForeignWebEngineScript(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineScript::ForeignWebEngineScript(const
     #      ForeignWebEngineScript &other)
-    self._noteCreation(ForeignWebEngineScript, lambda: Rituals.call(
-        'ritual_ZN22ForeignWebEngineScriptC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ForeignWebEngineScript, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN22ForeignWebEngineScriptC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

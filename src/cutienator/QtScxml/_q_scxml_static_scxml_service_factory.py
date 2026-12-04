@@ -136,10 +136,9 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
     """
     #  QString QScxmlStaticScxmlServiceFactory::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN31QScxmlStaticScxmlServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN31QScxmlStaticScxmlServiceFactory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

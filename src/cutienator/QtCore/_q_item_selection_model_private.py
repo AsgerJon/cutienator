@@ -108,9 +108,9 @@ class QItemSelectionModelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qitemselectionmodelprivate.html
     """
     #  size_t QItemSelectionModelPrivate::_qt_property_model_offset()
-    return Rituals.call(
-        'ritual_ZN26QItemSelectionModelPrivate25_qt_property_model_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN26QItemSelectionModelPrivate25_qt_property_model_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,9 +561,8 @@ class QItemSelectionModelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qitemselectionmodelprivate.html
     """
     #  QItemSelectionModelPrivate::QItemSelectionModelPrivate()
-    self._noteCreation(QItemSelectionModelPrivate, lambda: Rituals.call(
-        'ritual_ZN26QItemSelectionModelPrivateC1Ev',
-    ))
+    self._noteCreation(QItemSelectionModelPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QItemSelectionModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -232,11 +232,10 @@ class QIORing(CuteMixin, metaclass=MetaCute):
       #  void QIORing::GenericRequestType::cleanupExtra(Operation op, void
       #      *extra)
       extra = CuteMixin._memoryOf(extra, None, True)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtCore',
           'ritual_ZN7QIORing18GenericRequestType12cleanupExtraEN9QtPrivate9'
-          'OperationEPv',
-          op.value, extra[0],
-      )
+          'OperationEPv', op.value, extra[0])
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +483,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QIORing *QIORing::sharedInstance()
-    address = Rituals.call('ritual_ZN7QIORing14sharedInstanceEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QIORing14sharedInstanceEv')
     return QIORing._cuteAt(address)
 
   @staticmethod
@@ -502,10 +502,10 @@ class QIORing(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QIORing::supportsOperation(Operation op)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QIORing17supportsOperationEN9QtPrivate9OperationE',
-        op.value,
-    )
+        op.value)
 
   @staticmethod
   @overload(GenericRequestType, QFileDevice.FileError)
@@ -531,11 +531,10 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     #  void QIORing::setFileErrorResult(GenericRequestType &req,
     #      QFileDevice::FileError error)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QIORing18setFileErrorResultERNS_18GenericRequestTypeEN11'
-        'QFileDevice9FileErrorE',
-        CuteMixin._addressOf(req), error.value,
-    )
+        'QFileDevice9FileErrorE', CuteMixin._addressOf(req), error.value)
 
   @staticmethod
   @overload(GenericRequestType, QFileDevice.FileError)
@@ -562,11 +561,10 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     #  void QIORing::finishRequestWithError(GenericRequestType &req,
     #      QFileDevice::FileError error)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN7QIORing22finishRequestWithErrorERNS_18GenericRequestType'
-        'EN11QFileDevice9FileErrorE',
-        CuteMixin._addressOf(req), error.value,
-    )
+        'EN11QFileDevice9FileErrorE', CuteMixin._addressOf(req), error.value)
 
   @staticmethod
   @overload(int)
@@ -583,7 +581,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QIORing::isResultFailure(NativeResultType result)
-    return Rituals.call('ritual_ZN7QIORing15isResultFailureEi', result)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QIORing15isResultFailureEi', result)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -935,9 +934,9 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     #  QIORing::QIORing(quint32 submissionQueueSize, quint32
     #      completionQueueSize)
-    self._noteCreation(QIORing, lambda: Rituals.call(
-        'ritual_ZN7QIORingC1Ejj', submissionQueueSize, completionQueueSize,
-    ))
+    self._noteCreation(QIORing, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QIORingC1Ejj', submissionQueueSize,
+        completionQueueSize))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

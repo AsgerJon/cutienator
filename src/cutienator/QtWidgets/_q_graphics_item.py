@@ -4544,10 +4544,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsItem::QGraphicsItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsItem, lambda: Rituals.call(
-        'ritual_ZN13QGraphicsItemC1EPS_',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsItemC1EPS_',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QGraphicsItemPrivate, THIS)
   @overload(QGraphicsItemPrivate, NoneType)
@@ -4576,10 +4575,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
     #      *parent)
-    self._noteCreation(QGraphicsItem, lambda: Rituals.call(
-        'ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

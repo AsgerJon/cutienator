@@ -477,10 +477,9 @@ class QTextFrame(QTextObject):
       """
       #  QTextFrame::iterator::iterator(QTextFrame *frame, int block, int
       #      begin, int end)
-      self._noteCreation(QTextFrame.iterator, lambda: Rituals.call(
-          'ritual_ZN10QTextFrame8iteratorC1EPS_iii',
-          self._addressOf(frame), block, begin, end,
-      ))
+      self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QTextFrame8iteratorC1EPS_iii',
+          self._addressOf(frame), block, begin, end))
 
     @overload()
     def __init__(self) -> None:
@@ -492,9 +491,8 @@ class QTextFrame(QTextObject):
       https://doc.qt.io/qt-6/qtextframe-iterator.html#iterator
       """
       #  QTextFrame::iterator::iterator()
-      self._noteCreation(QTextFrame.iterator, lambda: Rituals.call(
-          'ritual_ZN10QTextFrame8iteratorC1Ev',
-      ))
+      self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QTextFrame8iteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTextFrame.iterator) -> None:
@@ -513,9 +511,9 @@ class QTextFrame(QTextObject):
         stays Python's own.
       """
       #  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
-      self._noteCreation(QTextFrame.iterator, lambda: Rituals.call(
-          'ritual_ZN10QTextFrame8iteratorC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QTextFrame8iteratorC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,10 +576,9 @@ class QTextFrame(QTextObject):
       The text Qt gave back.
     """
     #  QString QTextFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTextFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTextFrame2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -861,9 +858,9 @@ class QTextFrame(QTextObject):
       object.
     """
     #  QTextFrame::QTextFrame(QTextDocument *doc)
-    self._noteCreation(QTextFrame, lambda: Rituals.call(
-        'ritual_ZN10QTextFrameC1EP13QTextDocument', self._addressOf(doc),
-    ))
+    self._noteCreation(QTextFrame, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QTextFrameC1EP13QTextDocument',
+        self._addressOf(doc)))
 
   @overload(QTextFramePrivate, QTextDocument)
   @overload(QTextFramePrivate, NoneType)
@@ -890,10 +887,10 @@ class QTextFrame(QTextObject):
       object.
     """
     #  QTextFrame::QTextFrame(QTextFramePrivate &p, QTextDocument *doc)
-    self._noteCreation(QTextFrame, lambda: Rituals.call(
+    self._noteCreation(QTextFrame, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QTextFrameC1ER17QTextFramePrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(doc),
-    ))
+        self._addressOf(p), self._addressOf(doc)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

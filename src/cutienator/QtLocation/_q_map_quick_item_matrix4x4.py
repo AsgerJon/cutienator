@@ -199,10 +199,9 @@ class QMapQuickItemMatrix4x4(QQuickTransform):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMapQuickItemMatrix4x4::QMapQuickItemMatrix4x4(QObject *parent)
-    self._noteCreation(QMapQuickItemMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN22QMapQuickItemMatrix4x4C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMapQuickItemMatrix4x4, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QMapQuickItemMatrix4x4C1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

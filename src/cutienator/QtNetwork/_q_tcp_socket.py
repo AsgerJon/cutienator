@@ -120,10 +120,9 @@ class QTcpSocket(QAbstractSocket):
       The text Qt gave back.
     """
     #  QString QTcpSocket::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTcpSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QTcpSocket2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,10 +207,9 @@ class QTcpSocket(QAbstractSocket):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTcpSocket::QTcpSocket(QObject *parent)
-    self._noteCreation(QTcpSocket, lambda: Rituals.call(
-        'ritual_ZN10QTcpSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTcpSocket, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QTcpSocketC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QTcpSocketPrivate)
   @overload(QTcpSocketPrivate, QObject)
@@ -239,10 +237,9 @@ class QTcpSocket(QAbstractSocket):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTcpSocket::QTcpSocket(QTcpSocketPrivate &dd, QObject *parent)
-    self._noteCreation(QTcpSocket, lambda: Rituals.call(
-        'ritual_ZN10QTcpSocketC1ER17QTcpSocketPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTcpSocket, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QTcpSocketC1ER17QTcpSocketPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractSocket.SocketType, QTcpSocketPrivate)
   @overload(QAbstractSocket.SocketType, QTcpSocketPrivate, QObject)
@@ -277,12 +274,11 @@ class QTcpSocket(QAbstractSocket):
     """
     #  QTcpSocket::QTcpSocket(QAbstractSocket::SocketType socketType,
     #      QTcpSocketPrivate &dd, QObject *parent)
-    self._noteCreation(QTcpSocket, lambda: Rituals.call(
+    self._noteCreation(QTcpSocket, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN10QTcpSocketC1EN15QAbstractSocket10SocketTypeER17QTcpSock'
-        'etPrivateP7QObject',
-        socketType.value, self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
-    ))
+        'etPrivateP7QObject', socketType.value, self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

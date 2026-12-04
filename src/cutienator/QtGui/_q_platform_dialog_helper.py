@@ -211,10 +211,9 @@ class QPlatformDialogHelper(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformDialogHelper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QPlatformDialogHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformDialogHelper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(StyleHint)
@@ -242,10 +241,10 @@ class QPlatformDialogHelper(QObject):
     #  QVariant
     #      QPlatformDialogHelper::defaultStyleHint(QPlatformDialogHelper::
     #      StyleHint hint)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformDialogHelper16defaultStyleHintENS_9StyleHintE',
-        hint.value,
-    )
+        hint.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -285,11 +284,10 @@ class QPlatformDialogHelper(QObject):
     """
     #  const int *QPlatformDialogHelper::buttonLayout(Qt::Orientation
     #      orientation, ButtonLayout policy)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformDialogHelper12buttonLayoutEN2Qt11OrientationEN'
-        'S_12ButtonLayoutE',
-        orientation.value, policy.value,
-    )
+        'S_12ButtonLayoutE', orientation.value, policy.value)
 
   @staticmethod
   @overload(StandardButton)
@@ -316,10 +314,10 @@ class QPlatformDialogHelper(QObject):
       gives.
     """
     #  ButtonRole QPlatformDialogHelper::buttonRole(StandardButton button)
-    return QPlatformDialogHelper.ButtonRole(Rituals.call(
+    return QPlatformDialogHelper.ButtonRole(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QPlatformDialogHelper10buttonRoleENS_14StandardButtonE',
-        button.value,
-    ))
+        button.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,9 +460,8 @@ class QPlatformDialogHelper(QObject):
     https://doc.qt.io/qt-6/qplatformdialoghelper.html#QPlatformDialogHelper
     """
     #  QPlatformDialogHelper::QPlatformDialogHelper()
-    self._noteCreation(QPlatformDialogHelper, lambda: Rituals.call(
-        'ritual_ZN21QPlatformDialogHelperC1Ev',
-    ))
+    self._noteCreation(QPlatformDialogHelper, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformDialogHelperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

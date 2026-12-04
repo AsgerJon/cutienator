@@ -97,11 +97,10 @@ class GeneratorFunction(QV4.ArrowFunction):
     """
     #  Heap::InternalClass
     #      *QV4::GeneratorFunction::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417GeneratorFunction20defaultInternalClassEPNS_10Engin'
-        'eBaseE',
-        CuteMixin._addressOf(e),
-    )
+        'eBaseE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -140,11 +139,11 @@ class GeneratorFunction(QV4.ArrowFunction):
     """
     #  Heap::FunctionObject *QV4::GeneratorFunction::create(ExecutionContext
     #      *scope, Function *function)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417GeneratorFunction6createEPNS_16ExecutionContextEPNS'
-        '_8FunctionE',
-        CuteMixin._addressOf(scope), CuteMixin._addressOf(function),
-    )
+        '_8FunctionE', CuteMixin._addressOf(scope),
+        CuteMixin._addressOf(function))
     return QV4.Heap.FunctionObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

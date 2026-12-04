@@ -209,9 +209,8 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/color4ub.html#Color4ub
     """
     #  Color4ub::Color4ub()
-    self._noteCreation(Color4ub, lambda: Rituals.call(
-        'ritual_ZN8Color4ubC1Ev',
-    ))
+    self._noteCreation(Color4ub, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN8Color4ubC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Color4ub) -> None:
@@ -229,9 +228,9 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Color4ub::Color4ub(const Color4ub &other)
-    self._noteCreation(Color4ub, lambda: Rituals.call(
-        'ritual_ZN8Color4ubC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Color4ub, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN8Color4ubC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

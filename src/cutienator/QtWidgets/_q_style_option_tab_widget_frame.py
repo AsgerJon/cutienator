@@ -407,9 +407,8 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiontabwidgetframe.html
     """
     #  QStyleOptionTabWidgetFrame::QStyleOptionTabWidgetFrame()
-    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.call(
-        'ritual_ZN26QStyleOptionTabWidgetFrameC1Ev',
-    ))
+    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QStyleOptionTabWidgetFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabWidgetFrame) -> None:
@@ -430,9 +429,9 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
     """
     #  QStyleOptionTabWidgetFrame::QStyleOptionTabWidgetFrame(const
     #      QStyleOptionTabWidgetFrame &other)
-    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.call(
-        'ritual_ZN26QStyleOptionTabWidgetFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QStyleOptionTabWidgetFrameC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -451,9 +450,8 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionTabWidgetFrame::QStyleOptionTabWidgetFrame(int version)
-    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.call(
-        'ritual_ZN26QStyleOptionTabWidgetFrameC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QStyleOptionTabWidgetFrameC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

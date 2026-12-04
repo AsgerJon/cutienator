@@ -226,10 +226,9 @@ class QQStyleKitReader(QQStyleKitControlProperties):
       The text Qt gave back.
     """
     #  QString QQStyleKitReader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQStyleKitReader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN16QQStyleKitReader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQStyleKitStyle)
@@ -251,11 +250,10 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     """
     #  void QQStyleKitReader::resetReadersForStyle(const QQStyleKitStyle
     #      *style)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN16QQStyleKitReader20resetReadersForStyleEPK15QQStyleKitSt'
-        'yle',
-        CuteMixin._addressOf(style),
-    )
+        'yle', CuteMixin._addressOf(style))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1303,10 +1301,9 @@ class QQStyleKitReader(QQStyleKitControlProperties):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQStyleKitReader::QQStyleKitReader(QObject *parent)
-    self._noteCreation(QQStyleKitReader, lambda: Rituals.call(
-        'ritual_ZN16QQStyleKitReaderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQStyleKitReader, lambda: Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN16QQStyleKitReaderC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

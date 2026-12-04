@@ -144,10 +144,10 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     """
     #  void QScrollerProperties::setDefaultScrollerProperties(const
     #      QScrollerProperties &sp)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QScrollerProperties28setDefaultScrollerPropertiesERKS_',
-        CuteMixin._valueOf(sp),
-    )
+        CuteMixin._valueOf(sp))
 
   @staticmethod
   def unsetDefaultScrollerProperties() -> None:
@@ -158,9 +158,9 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscrollerproperties.html
     """
     #  void QScrollerProperties::unsetDefaultScrollerProperties()
-    Rituals.call(
-        'ritual_ZN19QScrollerProperties30unsetDefaultScrollerPropertiesEv',
-    )
+    Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN19QScrollerProperties30unsetDefaultScrollerPropertiesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,9 +350,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscrollerproperties.html#QScrollerProperties
     """
     #  QScrollerProperties::QScrollerProperties()
-    self._noteCreation(QScrollerProperties, lambda: Rituals.call(
-        'ritual_ZN19QScrollerPropertiesC1Ev',
-    ))
+    self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, sp: QScrollerProperties) -> None:
@@ -373,9 +372,9 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QScrollerProperties::QScrollerProperties(const QScrollerProperties
     #      &sp)
-    self._noteCreation(QScrollerProperties, lambda: Rituals.call(
-        'ritual_ZN19QScrollerPropertiesC1ERKS_', self._valueOf(sp),
-    ))
+    self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1ERKS_',
+        self._valueOf(sp)))
 
   @overload(QScrollerPropertiesPrivate)
   def __init__(self, dd: QScrollerPropertiesPrivate) -> None:
@@ -396,10 +395,10 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QScrollerProperties::QScrollerProperties(QScrollerPropertiesPrivate
     #      &dd)
-    self._noteCreation(QScrollerProperties, lambda: Rituals.call(
+    self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QScrollerPropertiesC1ER26QScrollerPropertiesPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

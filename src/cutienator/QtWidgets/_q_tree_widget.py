@@ -145,10 +145,9 @@ class QTreeWidget(QTreeView):
       The text Qt gave back.
     """
     #  QString QTreeWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QTreeWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QTreeWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1130,9 +1129,9 @@ class QTreeWidget(QTreeView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTreeWidget::QTreeWidget(QWidget *parent)
-    self._noteCreation(QTreeWidget, lambda: Rituals.call(
-        'ritual_ZN11QTreeWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTreeWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QTreeWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

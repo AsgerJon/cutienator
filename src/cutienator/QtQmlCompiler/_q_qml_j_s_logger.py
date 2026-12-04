@@ -125,7 +125,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  const QList<QQmlJS::LoggerCategory> &QQmlJSLogger::builtinCategories()
-    address = Rituals.call('ritual_ZN12QQmlJSLogger17builtinCategoriesEv')
+    address = Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN12QQmlJSLogger17builtinCategoriesEv')
     return QList[QQmlJS.LoggerCategory]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1076,9 +1077,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljslogger.html#QQmlJSLogger
     """
     #  QQmlJSLogger::QQmlJSLogger()
-    self._noteCreation(QQmlJSLogger, lambda: Rituals.call(
-        'ritual_ZN12QQmlJSLoggerC1Ev',
-    ))
+    self._noteCreation(QQmlJSLogger, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN12QQmlJSLoggerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

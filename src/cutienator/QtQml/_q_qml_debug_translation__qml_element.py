@@ -541,10 +541,10 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QmlElement
     #      &qmlElement)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_10QmlElementE',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -572,9 +572,8 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmldebugtranslation-qmlelement.html#QmlElement
     """
     #  QQmlDebugTranslation::QmlElement::QmlElement()
-    self._noteCreation(QmlElement, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebugTranslation10QmlElementC1Ev',
-    ))
+    self._noteCreation(QmlElement, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation10QmlElementC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QmlElement) -> None:
@@ -596,10 +595,9 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebugTranslation::QmlElement::QmlElement(const
     #      QQmlDebugTranslation::QmlElement &other)
-    self._noteCreation(QmlElement, lambda: Rituals.call(
-        'ritual_ZN20QQmlDebugTranslation10QmlElementC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QmlElement, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation10QmlElementC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

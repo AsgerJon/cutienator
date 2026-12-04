@@ -119,10 +119,9 @@ class QDesignerMetaDataBaseInterface(QObject):
     """
     #  QString QDesignerMetaDataBaseInterface::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN30QDesignerMetaDataBaseInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN30QDesignerMetaDataBaseInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,10 +319,11 @@ class QDesignerMetaDataBaseInterface(QObject):
     """
     #  QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
     #      *parent)
-    self._noteCreation(QDesignerMetaDataBaseInterface, lambda: Rituals.call(
-        'ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QDesignerMetaDataBaseInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

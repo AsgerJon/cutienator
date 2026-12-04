@@ -224,9 +224,8 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginequotarequest.html#QWebEngineQuotaRequest
     """
     #  QWebEngineQuotaRequest::QWebEngineQuotaRequest()
-    self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.call(
-        'ritual_ZN22QWebEngineQuotaRequestC1Ev',
-    ))
+    self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN22QWebEngineQuotaRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineQuotaRequest) -> None:
@@ -247,9 +246,9 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineQuotaRequest::QWebEngineQuotaRequest(const
     #      QWebEngineQuotaRequest &other)
-    self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.call(
-        'ritual_ZN22QWebEngineQuotaRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN22QWebEngineQuotaRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

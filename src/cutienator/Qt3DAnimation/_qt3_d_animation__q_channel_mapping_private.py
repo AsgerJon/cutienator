@@ -312,9 +312,9 @@ class QChannelMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     https://doc.qt.io/qt-6/qt3danimation-qchannelmappingprivate.html
     """
     #  Qt3DAnimation::QChannelMappingPrivate::QChannelMappingPrivate()
-    self._noteCreation(QChannelMappingPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation22QChannelMappingPrivateC1Ev',
-    ))
+    self._noteCreation(QChannelMappingPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation22QChannelMappingPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

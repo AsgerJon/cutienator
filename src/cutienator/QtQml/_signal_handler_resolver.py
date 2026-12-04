@@ -129,11 +129,10 @@ class SignalHandlerResolver(QQmlCompilePass):
     """
     #  QString SignalHandlerResolver::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN21SignalHandlerResolver2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN21SignalHandlerResolver2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +325,9 @@ class SignalHandlerResolver(QQmlCompilePass):
     """
     #  SignalHandlerResolver::SignalHandlerResolver(QQmlTypeCompiler
     #      *typeCompiler)
-    self._noteCreation(SignalHandlerResolver, lambda: Rituals.call(
-        'ritual_ZN21SignalHandlerResolverC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler),
-    ))
+    self._noteCreation(SignalHandlerResolver, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21SignalHandlerResolverC1EP16QQmlTypeCompiler',
+        self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(self, other: SignalHandlerResolver) -> None:
@@ -350,9 +348,9 @@ class SignalHandlerResolver(QQmlCompilePass):
     """
     #  SignalHandlerResolver::SignalHandlerResolver(const
     #      SignalHandlerResolver &other)
-    self._noteCreation(SignalHandlerResolver, lambda: Rituals.call(
-        'ritual_ZN21SignalHandlerResolverC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SignalHandlerResolver, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21SignalHandlerResolverC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

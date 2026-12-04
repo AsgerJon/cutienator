@@ -127,10 +127,9 @@ class QQuickTableViewAttached(QObject):
     """
     #  QString QQuickTableViewAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickTableViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickTableViewAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,10 +312,9 @@ class QQuickTableViewAttached(QObject):
       object.
     """
     #  QQuickTableViewAttached::QQuickTableViewAttached(QObject *parent)
-    self._noteCreation(QQuickTableViewAttached, lambda: Rituals.call(
-        'ritual_ZN23QQuickTableViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTableViewAttached, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickTableViewAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

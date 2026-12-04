@@ -174,9 +174,8 @@ class QQmlRoleSorterPrivate(QQmlSorterBasePrivate):
     https://doc.qt.io/qt-6/qqmlrolesorterprivate.html#QQmlRoleSorterPrivate
     """
     #  QQmlRoleSorterPrivate::QQmlRoleSorterPrivate()
-    self._noteCreation(QQmlRoleSorterPrivate, lambda: Rituals.call(
-        'ritual_ZN21QQmlRoleSorterPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlRoleSorterPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN21QQmlRoleSorterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

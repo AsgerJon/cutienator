@@ -181,9 +181,8 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsocks5authenticator.html#QSocks5Authenticator
     """
     #  QSocks5Authenticator::QSocks5Authenticator()
-    self._noteCreation(QSocks5Authenticator, lambda: Rituals.call(
-        'ritual_ZN20QSocks5AuthenticatorC1Ev',
-    ))
+    self._noteCreation(QSocks5Authenticator, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QSocks5AuthenticatorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSocks5Authenticator) -> None:
@@ -204,9 +203,9 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     """
     #  QSocks5Authenticator::QSocks5Authenticator(const QSocks5Authenticator
     #      &other)
-    self._noteCreation(QSocks5Authenticator, lambda: Rituals.call(
-        'ritual_ZN20QSocks5AuthenticatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSocks5Authenticator, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QSocks5AuthenticatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

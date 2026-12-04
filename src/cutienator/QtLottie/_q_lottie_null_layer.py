@@ -165,9 +165,8 @@ class QLottieNullLayer(QLottieLayer):
     https://doc.qt.io/qt-6/qlottienulllayer.html#QLottieNullLayer
     """
     #  QLottieNullLayer::QLottieNullLayer()
-    self._noteCreation(QLottieNullLayer, lambda: Rituals.call(
-        'ritual_ZN16QLottieNullLayerC1Ev',
-    ))
+    self._noteCreation(QLottieNullLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN16QLottieNullLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieNullLayer) -> None:
@@ -186,9 +185,9 @@ class QLottieNullLayer(QLottieLayer):
       Python's own.
     """
     #  QLottieNullLayer::QLottieNullLayer(const QLottieNullLayer &other)
-    self._noteCreation(QLottieNullLayer, lambda: Rituals.call(
-        'ritual_ZN16QLottieNullLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieNullLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN16QLottieNullLayerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

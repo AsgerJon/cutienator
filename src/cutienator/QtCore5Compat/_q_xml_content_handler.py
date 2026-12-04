@@ -252,9 +252,8 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#QXmlContentHandler
     """
     #  QXmlContentHandler::QXmlContentHandler()
-    self._noteCreation(QXmlContentHandler, lambda: Rituals.call(
-        'ritual_ZN18QXmlContentHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlContentHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QXmlContentHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

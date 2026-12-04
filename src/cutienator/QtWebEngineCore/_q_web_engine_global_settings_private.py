@@ -93,9 +93,9 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineGlobalSettingsPrivate
     #      *QWebEngineGlobalSettingsPrivate::instance()
-    address = Rituals.call(
-        'ritual_ZN31QWebEngineGlobalSettingsPrivate8instanceEv',
-    )
+    address = Rituals.callFrom(
+        'QtWebEngineCore',
+        'ritual_ZN31QWebEngineGlobalSettingsPrivate8instanceEv')
     return QWebEngineGlobalSettingsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,9 +227,10 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebengineglobalsettingsprivate.html
     """
     #  QWebEngineGlobalSettingsPrivate::QWebEngineGlobalSettingsPrivate()
-    self._noteCreation(QWebEngineGlobalSettingsPrivate, lambda: Rituals.call(
-        'ritual_ZN31QWebEngineGlobalSettingsPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QWebEngineGlobalSettingsPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN31QWebEngineGlobalSettingsPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineGlobalSettingsPrivate) -> None:
@@ -251,10 +252,11 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineGlobalSettingsPrivate::QWebEngineGlobalSettingsPrivate(const
     #      QWebEngineGlobalSettingsPrivate &other)
-    self._noteCreation(QWebEngineGlobalSettingsPrivate, lambda: Rituals.call(
-        'ritual_ZN31QWebEngineGlobalSettingsPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWebEngineGlobalSettingsPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN31QWebEngineGlobalSettingsPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

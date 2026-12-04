@@ -969,9 +969,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSqlResult::QSqlResult(const QSqlDriver *db)
-    self._noteCreation(QSqlResult, lambda: Rituals.call(
-        'ritual_ZN10QSqlResultC1EPK10QSqlDriver', self._addressOf(db),
-    ))
+    self._noteCreation(QSqlResult, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN10QSqlResultC1EPK10QSqlDriver',
+        self._addressOf(db)))
 
   @overload(QSqlResultPrivate)
   def __init__(self, dd: QSqlResultPrivate) -> None:
@@ -989,9 +989,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QSqlResult::QSqlResult(QSqlResultPrivate &dd)
-    self._noteCreation(QSqlResult, lambda: Rituals.call(
-        'ritual_ZN10QSqlResultC1ER17QSqlResultPrivate', self._addressOf(dd),
-    ))
+    self._noteCreation(QSqlResult, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN10QSqlResultC1ER17QSqlResultPrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

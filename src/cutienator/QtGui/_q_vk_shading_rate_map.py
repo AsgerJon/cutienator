@@ -174,10 +174,9 @@ class QVkShadingRateMap(QRhiShadingRateMap):
       object.
     """
     #  QVkShadingRateMap::QVkShadingRateMap(QRhiImplementation *rhi)
-    self._noteCreation(QVkShadingRateMap, lambda: Rituals.call(
-        'ritual_ZN17QVkShadingRateMapC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QVkShadingRateMap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QVkShadingRateMapC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

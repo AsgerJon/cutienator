@@ -120,10 +120,10 @@ class QFormBuilder(QAbstractFormBuilder):
     """
     #  QWidget *QFormBuilder::widgetByName(QWidget *topLevel, const QString
     #      &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN12QFormBuilder12widgetByNameEP7QWidgetRK7QString',
-        CuteMixin._addressOf(topLevel), name,
-    )
+        CuteMixin._addressOf(topLevel), name)
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -246,9 +246,8 @@ class QFormBuilder(QAbstractFormBuilder):
     Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#QFormBuilder
     """
     #  QFormBuilder::QFormBuilder()
-    self._noteCreation(QFormBuilder, lambda: Rituals.call(
-        'ritual_ZN12QFormBuilderC1Ev',
-    ))
+    self._noteCreation(QFormBuilder, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12QFormBuilderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

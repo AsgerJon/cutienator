@@ -125,10 +125,10 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     """
     #  QString Qt3DAnimation::QBlendedClipAnimator::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QBlendedClipAnimator2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,11 +269,10 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     """
     #  Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QBlendedClipAnimator, lambda: Rituals.call(
+    self._noteCreation(QBlendedClipAnimator, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QBlendedClipAnimatorC1EPN8Qt3DCore5QNode'
-        'E',
-        self._addressOf(parent),
-    ))
+        'E', self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QBlendedClipAnimatorPrivate'])
   @overload(
@@ -307,11 +306,11 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     """
     #  Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
     #      QBlendedClipAnimatorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QBlendedClipAnimator, lambda: Rituals.call(
+    self._noteCreation(QBlendedClipAnimator, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QBlendedClipAnimatorC1ERNS_27QBlendedCli'
-        'pAnimatorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'pAnimatorPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,10 +148,9 @@ class QDtls(QObject):
       The text Qt gave back.
     """
     #  QString QDtls::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN5QDtls2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5QDtls2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,10 +581,9 @@ class QDtls(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDtls::QDtls(QSslSocket::SslMode mode, QObject *parent)
-    self._noteCreation(QDtls, lambda: Rituals.call(
-        'ritual_ZN5QDtlsC1EN10QSslSocket7SslModeEP7QObject',
-        mode.value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDtls, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5QDtlsC1EN10QSslSocket7SslModeEP7QObject',
+        mode.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

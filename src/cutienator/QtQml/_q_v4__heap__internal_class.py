@@ -295,9 +295,9 @@ class InternalClass(QV4.Heap.Base):
       """
       #  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute()
       self._noteCreation(
-          InternalClass.IndexAndAttribute, lambda: Rituals.call(
-              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev',
-          ))
+          InternalClass.IndexAndAttribute, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: InternalClass.IndexAndAttribute) -> None:
@@ -321,10 +321,10 @@ class InternalClass(QV4.Heap.Base):
       #  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute(const
       #      QV4::Heap::InternalClass::IndexAndAttribute &other)
       self._noteCreation(
-          InternalClass.IndexAndAttribute, lambda: Rituals.call(
+          InternalClass.IndexAndAttribute, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1ERKS2_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

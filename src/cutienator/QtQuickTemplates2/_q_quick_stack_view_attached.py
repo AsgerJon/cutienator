@@ -128,10 +128,9 @@ class QQuickStackViewAttached(QObject):
     """
     #  QString QQuickStackViewAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickStackViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickStackViewAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,10 +302,10 @@ class QQuickStackViewAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStackViewAttached::QQuickStackViewAttached(QObject *parent)
-    self._noteCreation(QQuickStackViewAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickStackViewAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickStackViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,9 +116,9 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
       are.
     """
     #  quint8 QModbusSerialAdu::calculateLRC(const char *data, qint32 len)
-    return Rituals.call(
-        'ritual_ZN16QModbusSerialAdu12calculateLRCEPKci', data, len(data),
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusSerialAdu12calculateLRCEPKci',
+        data, len(data))
 
   @staticmethod
   @overload(bytes)
@@ -137,9 +137,9 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
       are.
     """
     #  quint16 QModbusSerialAdu::calculateCRC(const char *data, qint32 len)
-    return Rituals.call(
-        'ritual_ZN16QModbusSerialAdu12calculateCRCEPKci', data, len(data),
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusSerialAdu12calculateCRCEPKci',
+        data, len(data))
 
   @staticmethod
   @overload(Type, int, QModbusPdu, str)
@@ -180,11 +180,11 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
     #      const QModbusPdu &pdu, char delimiter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN16QModbusSerialAdu6createENS_4TypeEiRK10QModbusPduc',
         type.value, serverAddress, CuteMixin._valueOf(pdu),
-        delimiter.encode('latin-1'),
-    )
+        delimiter.encode('latin-1'))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -207,9 +207,9 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quint16 QModbusSerialAdu::crc_reflect(quint16 data, qint32 len)
-    return Rituals.call(
-        'ritual_ZN16QModbusSerialAdu11crc_reflectEti', data, len,
-    )
+    return Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusSerialAdu11crc_reflectEti', data,
+        len)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,10 +461,10 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QModbusSerialAdu::QModbusSerialAdu(Type type, const QByteArray &data)
-    self._noteCreation(QModbusSerialAdu, lambda: Rituals.call(
-        'ritual_ZN16QModbusSerialAduC1ENS_4TypeERK10QByteArray',
-        type.value, self._valueOf(data),
-    ))
+    self._noteCreation(QModbusSerialAdu, lambda: Rituals.callFrom(
+        'QtSerialBus',
+        'ritual_ZN16QModbusSerialAduC1ENS_4TypeERK10QByteArray', type.value,
+        self._valueOf(data)))
 
   @overload(THIS)
   def __init__(self, other: QModbusSerialAdu) -> None:
@@ -483,9 +483,9 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QModbusSerialAdu::QModbusSerialAdu(const QModbusSerialAdu &other)
-    self._noteCreation(QModbusSerialAdu, lambda: Rituals.call(
-        'ritual_ZN16QModbusSerialAduC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QModbusSerialAdu, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN16QModbusSerialAduC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -198,9 +198,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qopcuarange.html#QOpcUaRange
     """
     #  QOpcUaRange::QOpcUaRange()
-    self._noteCreation(QOpcUaRange, lambda: Rituals.call(
-        'ritual_ZN11QOpcUaRangeC1Ev',
-    ))
+    self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaRange) -> None:
@@ -218,9 +217,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaRange::QOpcUaRange(const QOpcUaRange &a0)
-    self._noteCreation(QOpcUaRange, lambda: Rituals.call(
-        'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs)))
 
   @overload(float, float)
   def __init__(self, low: float, high: float) -> None:
@@ -240,9 +238,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QOpcUaRange::QOpcUaRange(double low, double high)
-    self._noteCreation(QOpcUaRange, lambda: Rituals.call(
-        'ritual_ZN11QOpcUaRangeC1Edd', low, high,
-    ))
+    self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Edd', low, high))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

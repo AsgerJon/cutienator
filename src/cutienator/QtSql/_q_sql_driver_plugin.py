@@ -114,10 +114,9 @@ class QSqlDriverPlugin(QObject):
       The text Qt gave back.
     """
     #  QString QSqlDriverPlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QSqlDriverPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN16QSqlDriverPlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,10 +213,9 @@ class QSqlDriverPlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSqlDriverPlugin::QSqlDriverPlugin(QObject *parent)
-    self._noteCreation(QSqlDriverPlugin, lambda: Rituals.call(
-        'ritual_ZN16QSqlDriverPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSqlDriverPlugin, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN16QSqlDriverPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

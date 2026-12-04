@@ -150,9 +150,8 @@ class LengthData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-lengthdata.html#LengthData
     """
     #  QCss::LengthData::LengthData()
-    self._noteCreation(LengthData, lambda: Rituals.call(
-        'ritual_ZN4QCss10LengthDataC1Ev',
-    ))
+    self._noteCreation(LengthData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10LengthDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: LengthData) -> None:
@@ -170,9 +169,8 @@ class LengthData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::LengthData::LengthData(const QCss::LengthData &other)
-    self._noteCreation(LengthData, lambda: Rituals.call(
-        'ritual_ZN4QCss10LengthDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(LengthData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10LengthDataC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

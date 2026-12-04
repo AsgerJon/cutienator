@@ -133,10 +133,9 @@ class QWaylandPointer(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandPointer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QWaylandPointer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandPointer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(Qt.MouseButton)
@@ -155,10 +154,10 @@ class QWaylandPointer(QWaylandObject):
       Passed on as its number.
     """
     #  uint32_t QWaylandPointer::toWaylandButton(Qt::MouseButton button)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN15QWaylandPointer15toWaylandButtonEN2Qt11MouseButtonE',
-        button.value,
-    )
+        button.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,10 +462,10 @@ class QWaylandPointer(QWaylandObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandPointer::QWaylandPointer(QWaylandSeat *seat, QObject *parent)
-    self._noteCreation(QWaylandPointer, lambda: Rituals.call(
+    self._noteCreation(QWaylandPointer, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN15QWaylandPointerC1EP12QWaylandSeatP7QObject',
-        self._addressOf(seat), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(seat), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

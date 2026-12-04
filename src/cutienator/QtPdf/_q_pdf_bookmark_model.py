@@ -140,10 +140,9 @@ class QPdfBookmarkModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QPdfBookmarkModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QPdfBookmarkModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfBookmarkModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,9 +438,8 @@ class QPdfBookmarkModel(QAbstractItemModel):
     https://doc.qt.io/qt-6/qpdfbookmarkmodel.html#QPdfBookmarkModel
     """
     #  QPdfBookmarkModel::QPdfBookmarkModel()
-    self._noteCreation(QPdfBookmarkModel, lambda: Rituals.call(
-        'ritual_ZN17QPdfBookmarkModelC1Ev',
-    ))
+    self._noteCreation(QPdfBookmarkModel, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfBookmarkModelC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -462,10 +460,9 @@ class QPdfBookmarkModel(QAbstractItemModel):
       object.
     """
     #  QPdfBookmarkModel::QPdfBookmarkModel(QObject *parent)
-    self._noteCreation(QPdfBookmarkModel, lambda: Rituals.call(
-        'ritual_ZN17QPdfBookmarkModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPdfBookmarkModel, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN17QPdfBookmarkModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

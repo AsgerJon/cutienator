@@ -246,11 +246,10 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
       #  QQmlMetaObjectPointer::SharedHolder::SharedHolder(QMetaObject
       #      *shared)
       self._noteCreation(
-          QQmlMetaObjectPointer.SharedHolder, lambda: Rituals.call(
+          QQmlMetaObjectPointer.SharedHolder, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN21QQmlMetaObjectPointer12SharedHolderC1EP11QMetaObj'
-              'ect',
-              self._addressOf(shared, 'QMetaObject'),
-          ))
+              'ect', self._addressOf(shared, 'QMetaObject')))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,9 +403,8 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlmetaobjectpointer.html#QQmlMetaObjectPointer
     """
     #  QQmlMetaObjectPointer::QQmlMetaObjectPointer()
-    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.call(
-        'ritual_ZN21QQmlMetaObjectPointerC1Ev',
-    ))
+    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlMetaObjectPointerC1Ev'))
 
   @overload(QMetaObject)
   @overload(NoneType)
@@ -428,10 +426,9 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaObjectPointer::QQmlMetaObjectPointer(const QMetaObject
     #      *staticMetaObject)
-    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.call(
-        'ritual_ZN21QQmlMetaObjectPointerC1EPK11QMetaObject',
-        self._addressOf(staticMetaObject, 'QMetaObject'),
-    ))
+    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlMetaObjectPointerC1EPK11QMetaObject',
+        self._addressOf(staticMetaObject, 'QMetaObject')))
 
   @overload(THIS)
   def __init__(self, other: QQmlMetaObjectPointer) -> None:
@@ -452,9 +449,9 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaObjectPointer::QQmlMetaObjectPointer(const
     #      QQmlMetaObjectPointer &other)
-    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.call(
-        'ritual_ZN21QQmlMetaObjectPointerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlMetaObjectPointerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

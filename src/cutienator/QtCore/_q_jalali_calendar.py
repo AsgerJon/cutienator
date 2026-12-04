@@ -74,7 +74,8 @@ class QJalaliCalendar(QCalendarBackend):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QJalaliCalendar::nameList()
-    address = Rituals.call('ritual_ZN15QJalaliCalendar8nameListEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJalaliCalendar8nameListEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,9 +338,8 @@ class QJalaliCalendar(QCalendarBackend):
     https://doc.qt.io/qt-6/qjalalicalendar.html#QJalaliCalendar
     """
     #  QJalaliCalendar::QJalaliCalendar()
-    self._noteCreation(QJalaliCalendar, lambda: Rituals.call(
-        'ritual_ZN15QJalaliCalendarC1Ev',
-    ))
+    self._noteCreation(QJalaliCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJalaliCalendarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,10 +138,10 @@ class InputSelectionHandle(QRasterWindow):
     """
     #  QString QtVirtualKeyboard::InputSelectionHandle::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard20InputSelectionHandle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,11 +307,11 @@ class InputSelectionHandle(QRasterWindow):
     """
     #  QtVirtualKeyboard::InputSelectionHandle::InputSelectionHandle(
     #      DesktopInputSelectionControl *control, QWindow *eventWindow)
-    self._noteCreation(InputSelectionHandle, lambda: Rituals.call(
+    self._noteCreation(InputSelectionHandle, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard20InputSelectionHandleC1EPNS_28Desktop'
-        'InputSelectionControlEP7QWindow',
-        self._addressOf(control), self._addressOf(eventWindow),
-    ))
+        'InputSelectionControlEP7QWindow', self._addressOf(control),
+        self._addressOf(eventWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

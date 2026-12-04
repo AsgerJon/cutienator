@@ -127,9 +127,8 @@ class PromiseReactionData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-promisereactiondata.html
     """
     #  QV4::Heap::PromiseReactionData::PromiseReactionData()
-    self._noteCreation(PromiseReactionData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap19PromiseReactionDataC1Ev',
-    ))
+    self._noteCreation(PromiseReactionData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap19PromiseReactionDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PromiseReactionData) -> None:
@@ -151,10 +150,9 @@ class PromiseReactionData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::PromiseReactionData::PromiseReactionData(const
     #      QV4::Heap::PromiseReactionData &other)
-    self._noteCreation(PromiseReactionData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap19PromiseReactionDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::PromiseReactionData'),
-    ))
+    self._noteCreation(PromiseReactionData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap19PromiseReactionDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseReactionData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

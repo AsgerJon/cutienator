@@ -165,9 +165,9 @@ class QSkeletonMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     https://doc.qt.io/qt-6/qt3danimation-qskeletonmappingprivate.html
     """
     #  Qt3DAnimation::QSkeletonMappingPrivate::QSkeletonMappingPrivate()
-    self._noteCreation(QSkeletonMappingPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation23QSkeletonMappingPrivateC1Ev',
-    ))
+    self._noteCreation(QSkeletonMappingPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation23QSkeletonMappingPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

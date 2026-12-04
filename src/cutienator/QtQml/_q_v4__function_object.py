@@ -102,7 +102,8 @@ class FunctionObject(QV4.Object):
       no object.
     """
     #  const QV4::VTable *QV4::FunctionObject::staticVTable()
-    address = Rituals.call('ritual_ZN3QV414FunctionObject12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV414FunctionObject12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -134,11 +135,10 @@ class FunctionObject(QV4.Object):
     """
     #  Heap::InternalClass
     #      *QV4::FunctionObject::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject20defaultInternalClassEPNS_10EngineBa'
-        'seE',
-        CuteMixin._addressOf(e),
-    )
+        'seE', CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -170,11 +170,10 @@ class FunctionObject(QV4.Object):
     """
     #  QV4::Object
     #      *QV4::FunctionObject::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject16defaultPrototypeEPNS_15ExecutionEng'
-        'ineE',
-        CuteMixin._addressOf(e),
-    )
+        'ineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -230,12 +229,12 @@ class FunctionObject(QV4.Object):
     #      *f, QObject *thisObject, void **argv, const QMetaType *types, int
     #      argc)
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject21virtualConvertAndCallEPKS0_P7QObjec'
-        'tPPvPK9QMetaTypei',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject, 'QObject'),
-        argv[0], CuteMixin._addressOf(types), argc,
-    )
+        'tPPvPK9QMetaTypei', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject, 'QObject'), argv[0],
+        CuteMixin._addressOf(types), argc)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionContext'], WAIT['QV4.Function'])
@@ -275,11 +274,11 @@ class FunctionObject(QV4.Object):
     #  Heap::FunctionObject
     #      *QV4::FunctionObject::createScriptFunction(ExecutionContext
     #      *scope, Function *function)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject20createScriptFunctionEPNS_16Executio'
-        'nContextEPNS_8FunctionE',
-        CuteMixin._addressOf(scope), CuteMixin._addressOf(function),
-    )
+        'nContextEPNS_8FunctionE', CuteMixin._addressOf(scope),
+        CuteMixin._addressOf(function))
     return QV4.Heap.FunctionObject._cuteAt(address)
 
   @staticmethod
@@ -338,12 +337,12 @@ class FunctionObject(QV4.Object):
     #      *QV4::FunctionObject::createConstructorFunction(ExecutionContext
     #      *scope, Function *function, Object *homeObject, bool
     #      isDerivedConstructor)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject25createConstructorFunctionEPNS_16Exe'
         'cutionContextEPNS_8FunctionEPNS_6ObjectEb',
         CuteMixin._addressOf(scope), CuteMixin._addressOf(function),
-        CuteMixin._addressOf(homeObject), isDerivedConstructor,
-    )
+        CuteMixin._addressOf(homeObject), isDerivedConstructor)
     return QV4.Heap.FunctionObject._cuteAt(address)
 
   @staticmethod
@@ -421,12 +420,12 @@ class FunctionObject(QV4.Object):
     #  Heap::FunctionObject
     #      *QV4::FunctionObject::createMemberFunction(ExecutionContext
     #      *scope, Function *function, Object *homeObject, String *name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject20createMemberFunctionEPNS_16Executio'
         'nContextEPNS_8FunctionEPNS_6ObjectEPNS_6StringE',
         CuteMixin._addressOf(scope), CuteMixin._addressOf(function),
-        CuteMixin._addressOf(homeObject), CuteMixin._addressOf(name),
-    )
+        CuteMixin._addressOf(homeObject), CuteMixin._addressOf(name))
     return QV4.Heap.FunctionObject._cuteAt(address)
 
   @staticmethod
@@ -487,12 +486,12 @@ class FunctionObject(QV4.Object):
     #      *QV4::FunctionObject::createBuiltinFunction(ExecutionEngine
     #      *engine, StringOrSymbol *nameOrSymbol, VTable::Call code, int
     #      argumentCount)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV414FunctionObject21createBuiltinFunctionEPNS_15Executi'
         'onEngineEPNS_14StringOrSymbolEPFyPKS0_PKNS_5ValueES9_iEi',
         CuteMixin._addressOf(engine), CuteMixin._addressOf(nameOrSymbol),
-        code, argumentCount,
-    )
+        code, argumentCount)
     return QV4.Heap.FunctionObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

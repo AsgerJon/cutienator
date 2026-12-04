@@ -679,9 +679,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::BlockVariable::BlockVariable()
       self._noteCreation(
-          QShaderDescription.BlockVariable, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription13BlockVariableC1Ev',
-          ))
+          QShaderDescription.BlockVariable, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription13BlockVariableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.BlockVariable) -> None:
@@ -704,10 +703,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::BlockVariable::BlockVariable(const
       #      QShaderDescription::BlockVariable &other)
       self._noteCreation(
-          QShaderDescription.BlockVariable, lambda: Rituals.call(
+          QShaderDescription.BlockVariable, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QShaderDescription13BlockVariableC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,9 +897,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::BuiltinVariable::BuiltinVariable()
       self._noteCreation(
-          QShaderDescription.BuiltinVariable, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription15BuiltinVariableC1Ev',
-          ))
+          QShaderDescription.BuiltinVariable, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription15BuiltinVariableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.BuiltinVariable) -> None:
@@ -923,10 +921,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::BuiltinVariable::BuiltinVariable(const
       #      QShaderDescription::BuiltinVariable &other)
       self._noteCreation(
-          QShaderDescription.BuiltinVariable, lambda: Rituals.call(
+          QShaderDescription.BuiltinVariable, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QShaderDescription15BuiltinVariableC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1273,9 +1271,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::InOutVariable::InOutVariable()
       self._noteCreation(
-          QShaderDescription.InOutVariable, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription13InOutVariableC1Ev',
-          ))
+          QShaderDescription.InOutVariable, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription13InOutVariableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.InOutVariable) -> None:
@@ -1298,10 +1295,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::InOutVariable::InOutVariable(const
       #      QShaderDescription::InOutVariable &other)
       self._noteCreation(
-          QShaderDescription.InOutVariable, lambda: Rituals.call(
+          QShaderDescription.InOutVariable, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QShaderDescription13InOutVariableC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1523,9 +1520,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::PushConstantBlock::PushConstantBlock()
       self._noteCreation(
-          QShaderDescription.PushConstantBlock, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription17PushConstantBlockC1Ev',
-          ))
+          QShaderDescription.PushConstantBlock, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN18QShaderDescription17PushConstantBlockC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.PushConstantBlock) -> None:
@@ -1548,10 +1545,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::PushConstantBlock::PushConstantBlock(const
       #      QShaderDescription::PushConstantBlock &other)
       self._noteCreation(
-          QShaderDescription.PushConstantBlock, lambda: Rituals.call(
+          QShaderDescription.PushConstantBlock, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN18QShaderDescription17PushConstantBlockC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1893,9 +1890,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::StorageBlock::StorageBlock()
       self._noteCreation(
-          QShaderDescription.StorageBlock, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription12StorageBlockC1Ev',
-          ))
+          QShaderDescription.StorageBlock, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription12StorageBlockC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.StorageBlock) -> None:
@@ -1918,10 +1914,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::StorageBlock::StorageBlock(const
       #      QShaderDescription::StorageBlock &other)
       self._noteCreation(
-          QShaderDescription.StorageBlock, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription12StorageBlockC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QShaderDescription.StorageBlock, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription12StorageBlockC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2225,9 +2220,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       """
       #  QShaderDescription::UniformBlock::UniformBlock()
       self._noteCreation(
-          QShaderDescription.UniformBlock, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription12UniformBlockC1Ev',
-          ))
+          QShaderDescription.UniformBlock, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription12UniformBlockC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShaderDescription.UniformBlock) -> None:
@@ -2250,10 +2244,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  QShaderDescription::UniformBlock::UniformBlock(const
       #      QShaderDescription::UniformBlock &other)
       self._noteCreation(
-          QShaderDescription.UniformBlock, lambda: Rituals.call(
-              'ritual_ZN18QShaderDescription12UniformBlockC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QShaderDescription.UniformBlock, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN18QShaderDescription12UniformBlockC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2325,10 +2318,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderDescription QShaderDescription::deserialize(QDataStream
     #      *stream, int version)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QShaderDescription11deserializeEP11QDataStreami',
-        CuteMixin._addressOf(stream), version,
-    )
+        CuteMixin._addressOf(stream), version)
     return QShaderDescription._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2762,10 +2755,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QShaderDescription &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK18QShaderDescription',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK18QShaderDescription',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -2795,10 +2787,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QShaderDescription &lhs, const
     #      QShaderDescription &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QShaderDescriptionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK18QShaderDescriptionS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2824,9 +2815,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qshaderdescription.html#QShaderDescription
     """
     #  QShaderDescription::QShaderDescription()
-    self._noteCreation(QShaderDescription, lambda: Rituals.call(
-        'ritual_ZN18QShaderDescriptionC1Ev',
-    ))
+    self._noteCreation(QShaderDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QShaderDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderDescription) -> None:
@@ -2847,9 +2837,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderDescription::QShaderDescription(const QShaderDescription
     #      &other)
-    self._noteCreation(QShaderDescription, lambda: Rituals.call(
-        'ritual_ZN18QShaderDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderDescription, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QShaderDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

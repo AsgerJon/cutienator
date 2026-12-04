@@ -173,9 +173,8 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignertaskmenuextension.html
     """
     #  QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()
-    self._noteCreation(QDesignerTaskMenuExtension, lambda: Rituals.call(
-        'ritual_ZN26QDesignerTaskMenuExtensionC1Ev',
-    ))
+    self._noteCreation(QDesignerTaskMenuExtension, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN26QDesignerTaskMenuExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

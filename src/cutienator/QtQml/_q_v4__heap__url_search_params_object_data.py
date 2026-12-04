@@ -129,9 +129,8 @@ class UrlSearchParamsObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-urlsearchparamsobjectdata.html
     """
     #  QV4::Heap::UrlSearchParamsObjectData::UrlSearchParamsObjectData()
-    self._noteCreation(UrlSearchParamsObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25UrlSearchParamsObjectDataC1Ev',
-    ))
+    self._noteCreation(UrlSearchParamsObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25UrlSearchParamsObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: UrlSearchParamsObjectData) -> None:
@@ -153,10 +152,9 @@ class UrlSearchParamsObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::UrlSearchParamsObjectData::UrlSearchParamsObjectData(const
     #      QV4::Heap::UrlSearchParamsObjectData &other)
-    self._noteCreation(UrlSearchParamsObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25UrlSearchParamsObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::UrlSearchParamsObjectData'),
-    ))
+    self._noteCreation(UrlSearchParamsObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25UrlSearchParamsObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::UrlSearchParamsObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

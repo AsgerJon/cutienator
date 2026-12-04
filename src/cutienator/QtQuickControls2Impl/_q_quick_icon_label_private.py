@@ -123,10 +123,10 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
       object.
     """
     #  void QQuickIconLabelPrivate::beginClass(QQuickItem *item)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate10beginClassEP10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
 
   @staticmethod
   @overload(QQuickItem)
@@ -147,10 +147,10 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
       object.
     """
     #  void QQuickIconLabelPrivate::completeComponent(QQuickItem *item)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate17completeComponentEP10QQuickItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
 
   @staticmethod
   @overload(bool, Qt.Alignment, QSizeF, QRectF)
@@ -193,12 +193,11 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     #  QRectF QQuickIconLabelPrivate::alignedRect(bool mirrored,
     #      Qt::Alignment alignment, const QSizeF &size, const QRectF
     #      &rectangle)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate11alignedRectEb6QFlagsIN2Qt13Alig'
-        'nmentFlagEERK6QSizeFRK6QRectF',
-        mirrored, alignment.value, CuteMixin._valueOf(size),
-        CuteMixin._valueOf(rectangle),
-    )
+        'nmentFlagEERK6QSizeFRK6QRectF', mirrored, alignment.value,
+        CuteMixin._valueOf(size), CuteMixin._valueOf(rectangle))
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -709,9 +708,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickiconlabelprivate.html#QQuickIconLabelPrivate
     """
     #  QQuickIconLabelPrivate::QQuickIconLabelPrivate()
-    self._noteCreation(QQuickIconLabelPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickIconLabelPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickIconLabelPrivate, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN22QQuickIconLabelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

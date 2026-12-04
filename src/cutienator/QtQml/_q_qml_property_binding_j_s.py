@@ -126,9 +126,8 @@ class QQmlPropertyBindingJS(QQmlJavaScriptExpression):
     https://doc.qt.io/qt-6/qqmlpropertybindingjs.html#QQmlPropertyBindingJS
     """
     #  QQmlPropertyBindingJS::QQmlPropertyBindingJS()
-    self._noteCreation(QQmlPropertyBindingJS, lambda: Rituals.call(
-        'ritual_ZN21QQmlPropertyBindingJSC1Ev',
-    ))
+    self._noteCreation(QQmlPropertyBindingJS, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlPropertyBindingJSC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

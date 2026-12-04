@@ -336,11 +336,11 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     #      ClipBlendNodeVisitor(ClipBlendNodeManager *manager, TraversalOrder
     #      order, NodeFilter filter)
-    self._noteCreation(ClipBlendNodeVisitor, lambda: Rituals.call(
+    self._noteCreation(ClipBlendNodeVisitor, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorC1EPNS0_20'
         'ClipBlendNodeManagerENS1_14TraversalOrderENS1_10NodeFilterE',
-        self._addressOf(manager), order.value, filter.value,
-    ))
+        self._addressOf(manager), order.value, filter.value))
 
   @overload(THIS)
   def __init__(self, other: ClipBlendNodeVisitor) -> None:
@@ -364,10 +364,10 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     #      ClipBlendNodeVisitor(const
     #      Qt3DAnimation::Animation::ClipBlendNodeVisitor &other)
-    self._noteCreation(ClipBlendNodeVisitor, lambda: Rituals.call(
+    self._noteCreation(ClipBlendNodeVisitor, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

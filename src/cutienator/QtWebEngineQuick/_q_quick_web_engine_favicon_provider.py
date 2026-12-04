@@ -135,10 +135,10 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     """
     #  QString QQuickWebEngineFaviconProvider::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def identifier() -> str:
@@ -155,9 +155,9 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
       The text Qt gave back.
     """
     #  QString QQuickWebEngineFaviconProvider::identifier()
-    return Rituals.call(
-        'ritual_ZN30QQuickWebEngineFaviconProvider10identifierEv',
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
+        'ritual_ZN30QQuickWebEngineFaviconProvider10identifierEv')
 
   @staticmethod
   @overload(QUrl, str)
@@ -187,11 +187,10 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     """
     #  QUrl QQuickWebEngineFaviconProvider::faviconProviderUrlBase(const QUrl
     #      &a0, const QString &identifier)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider22faviconProviderUrlBaseE'
-        'RK4QUrlRK7QString',
-        CuteMixin._valueOf(url), identifier,
-    )
+        'RK4QUrlRK7QString', CuteMixin._valueOf(url), identifier)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -219,11 +218,10 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     """
     #  QUrl QQuickWebEngineFaviconProvider::faviconProviderUrl(const QUrl
     #      &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider18faviconProviderUrlERK4Q'
-        'Url',
-        CuteMixin._valueOf(url),
-    )
+        'Url', CuteMixin._valueOf(url))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -329,9 +327,10 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     https://doc.qt.io/qt-6/qquickwebenginefaviconprovider.html
     """
     #  QQuickWebEngineFaviconProvider::QQuickWebEngineFaviconProvider()
-    self._noteCreation(QQuickWebEngineFaviconProvider, lambda: Rituals.call(
-        'ritual_ZN30QQuickWebEngineFaviconProviderC1Ev',
-    ))
+    self._noteCreation(
+        QQuickWebEngineFaviconProvider, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN30QQuickWebEngineFaviconProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

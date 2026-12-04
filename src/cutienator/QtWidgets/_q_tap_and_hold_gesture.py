@@ -124,10 +124,9 @@ class QTapAndHoldGesture(QGesture):
       The text Qt gave back.
     """
     #  QString QTapAndHoldGesture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QTapAndHoldGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -144,7 +143,8 @@ class QTapAndHoldGesture(QGesture):
       Passed on as it is.
     """
     #  void QTapAndHoldGesture::setTimeout(int msecs)
-    Rituals.call('ritual_ZN18QTapAndHoldGesture10setTimeoutEi', msecs)
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture10setTimeoutEi', msecs)
 
   @staticmethod
   def timeout() -> int:
@@ -154,7 +154,8 @@ class QTapAndHoldGesture(QGesture):
     Qt's own words: https://doc.qt.io/qt-6/qtapandholdgesture.html#timeout
     """
     #  int QTapAndHoldGesture::timeout()
-    return Rituals.call('ritual_ZN18QTapAndHoldGesture7timeoutEv')
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture7timeoutEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,10 +276,9 @@ class QTapAndHoldGesture(QGesture):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTapAndHoldGesture::QTapAndHoldGesture(QObject *parent)
-    self._noteCreation(QTapAndHoldGesture, lambda: Rituals.call(
-        'ritual_ZN18QTapAndHoldGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTapAndHoldGesture, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGestureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

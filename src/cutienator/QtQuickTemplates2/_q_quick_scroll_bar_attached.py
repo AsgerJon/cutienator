@@ -131,10 +131,9 @@ class QQuickScrollBarAttached(QObject):
     """
     #  QString QQuickScrollBarAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickScrollBarAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickScrollBarAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,10 +312,10 @@ class QQuickScrollBarAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScrollBarAttached::QQuickScrollBarAttached(QObject *parent)
-    self._noteCreation(QQuickScrollBarAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickScrollBarAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickScrollBarAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

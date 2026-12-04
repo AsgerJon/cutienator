@@ -158,10 +158,9 @@ class QQuickWebView(QQuickWindowContainer):
       The text Qt gave back.
     """
     #  QString QQuickWebView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickWebView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebViewQuick', 'ritual_ZN13QQuickWebView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,9 +495,9 @@ class QQuickWebView(QQuickWindowContainer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWebView::QQuickWebView(QQuickItem *parent)
-    self._noteCreation(QQuickWebView, lambda: Rituals.call(
-        'ritual_ZN13QQuickWebViewC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickWebView, lambda: Rituals.callFrom(
+        'QtWebViewQuick', 'ritual_ZN13QQuickWebViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

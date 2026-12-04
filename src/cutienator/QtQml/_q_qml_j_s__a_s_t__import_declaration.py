@@ -372,12 +372,11 @@ class ImportDeclaration(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::ImportDeclaration::ImportDeclaration(ImportClause
     #      *importClause, FromClause *fromClause)
-    self._noteCreation(ImportDeclaration, lambda: Rituals.call(
+    self._noteCreation(ImportDeclaration, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST17ImportDeclarationC1EPNS0_12ImportClauseEPNS0'
-        '_10FromClauseE',
-        self._addressOf(pool), self._addressOf(importClause),
-        self._addressOf(fromClause),
-    ))
+        '_10FromClauseE', self._addressOf(pool),
+        self._addressOf(importClause), self._addressOf(fromClause)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str)
   @overload(NoneType, str)
@@ -406,10 +405,9 @@ class ImportDeclaration(QQmlJS.AST.Statement):
     """
     #  QQmlJS::AST::ImportDeclaration::ImportDeclaration(QStringView
     #      moduleSpecifier)
-    self._noteCreation(ImportDeclaration, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST17ImportDeclarationC1E11QStringView',
-        self._addressOf(pool), moduleSpecifier,
-    ))
+    self._noteCreation(ImportDeclaration, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST17ImportDeclarationC1E11QStringView',
+        self._addressOf(pool), moduleSpecifier))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

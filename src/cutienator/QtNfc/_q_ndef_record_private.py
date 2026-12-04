@@ -245,9 +245,8 @@ class QNdefRecordPrivate(QSharedData):
     https://doc.qt.io/qt-6/qndefrecordprivate.html#QNdefRecordPrivate
     """
     #  QNdefRecordPrivate::QNdefRecordPrivate()
-    self._noteCreation(QNdefRecordPrivate, lambda: Rituals.call(
-        'ritual_ZN18QNdefRecordPrivateC1Ev',
-    ))
+    self._noteCreation(QNdefRecordPrivate, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN18QNdefRecordPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNdefRecordPrivate) -> None:
@@ -268,9 +267,9 @@ class QNdefRecordPrivate(QSharedData):
     """
     #  QNdefRecordPrivate::QNdefRecordPrivate(const QNdefRecordPrivate
     #      &other)
-    self._noteCreation(QNdefRecordPrivate, lambda: Rituals.call(
-        'ritual_ZN18QNdefRecordPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNdefRecordPrivate, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN18QNdefRecordPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

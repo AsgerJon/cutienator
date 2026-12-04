@@ -502,9 +502,8 @@ class FCurve(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-fcurve.html#FCurve
     """
     #  Qt3DAnimation::Animation::FCurve::FCurve()
-    self._noteCreation(FCurve, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation6FCurveC1Ev',
-    ))
+    self._noteCreation(FCurve, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation6FCurveC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FCurve) -> None:
@@ -526,10 +525,9 @@ class FCurve(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::FCurve::FCurve(const
     #      Qt3DAnimation::Animation::FCurve &other)
-    self._noteCreation(FCurve, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation6FCurveC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(FCurve, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation6FCurveC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

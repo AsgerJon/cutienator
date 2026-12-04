@@ -134,10 +134,9 @@ class QDragManager(QObject):
       The text Qt gave back.
     """
     #  QString QDragManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QDragManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDragManager2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def self() -> Optional[QDragManager]:
@@ -154,7 +153,7 @@ class QDragManager(QObject):
       no object.
     """
     #  QDragManager *QDragManager::self()
-    address = Rituals.call('ritual_ZN12QDragManager4selfEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN12QDragManager4selfEv')
     return QDragManager._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +345,8 @@ class QDragManager(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qdragmanager.html#QDragManager
     """
     #  QDragManager::QDragManager()
-    self._noteCreation(QDragManager, lambda: Rituals.call(
-        'ritual_ZN12QDragManagerC1Ev',
-    ))
+    self._noteCreation(QDragManager, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDragManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

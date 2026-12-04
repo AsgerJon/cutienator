@@ -108,9 +108,9 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  QSSGShaderGeneratorStageFlags QSSGProgramGenerator::defaultFlags()
-    return QSSGShaderGeneratorStageFlags(Rituals.call(
-        'ritual_ZN20QSSGProgramGenerator12defaultFlagsEv',
-    ))
+    return QSSGShaderGeneratorStageFlags(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN20QSSGProgramGenerator12defaultFlagsEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,9 +278,8 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgprogramgenerator.html#QSSGProgramGenerator
     """
     #  QSSGProgramGenerator::QSSGProgramGenerator()
-    self._noteCreation(QSSGProgramGenerator, lambda: Rituals.call(
-        'ritual_ZN20QSSGProgramGeneratorC1Ev',
-    ))
+    self._noteCreation(QSSGProgramGenerator, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGProgramGeneratorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

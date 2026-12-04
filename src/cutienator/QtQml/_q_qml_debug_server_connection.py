@@ -127,10 +127,9 @@ class QQmlDebugServerConnection(QObject):
     """
     #  QString QQmlDebugServerConnection::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQmlDebugServerConnection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlDebugServerConnection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,10 +363,9 @@ class QQmlDebugServerConnection(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlDebugServerConnection::QQmlDebugServerConnection(QObject *parent)
-    self._noteCreation(QQmlDebugServerConnection, lambda: Rituals.call(
-        'ritual_ZN25QQmlDebugServerConnectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlDebugServerConnection, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlDebugServerConnectionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

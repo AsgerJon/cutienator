@@ -407,10 +407,10 @@ class QSvgMask(QSvgStructureNode):
     """
     #  QSvgMask::QSvgMask(QSvgNode *parent, QSvgRectF bounds,
     #      QtSvg::UnitTypes contentsUnits)
-    self._noteCreation(QSvgMask, lambda: Rituals.call(
+    self._noteCreation(QSvgMask, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN8QSvgMaskC1EP8QSvgNode9QSvgRectFN5QtSvg9UnitTypesE',
-        self._addressOf(parent), self._valueOf(bounds), contentsUnits.value,
-    ))
+        self._addressOf(parent), self._valueOf(bounds), contentsUnits.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

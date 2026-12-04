@@ -286,10 +286,10 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlPropertyCache::ConstPtr::ConstPtr(const
       #      QQmlPropertyCache::ConstPtr &other)
-      self._noteCreation(QQmlPropertyCache.ConstPtr, lambda: Rituals.call(
-          'ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlPropertyCache.ConstPtr, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,12 +350,11 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlPropertyCache::signalParameterStringForJS(const
     #      QList<QByteArray> &parameterNameList, QString *errorString)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlPropertyCache26signalParameterStringForJSERK5QListI'
-        '10QByteArrayEP7QString',
-        CuteMixin._valueOf(parameterNameList),
-        CuteMixin._addressOf(errorString),
-    )
+        '10QByteArrayEP7QString', CuteMixin._valueOf(parameterNameList),
+        CuteMixin._addressOf(errorString))
 
   @staticmethod
   @overload(QMetaObject)
@@ -384,12 +383,11 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     #      &mo, int *fieldCount, int *stringCount)
     fieldCount = ctypes.c_int()
     stringCount = ctypes.c_int()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlPropertyCache24determineMetaObjectSizesERK11QMetaOb'
-        'jectPiS3_',
-        CuteMixin._valueOf(mo, 'QMetaObject'), ctypes.addressof(fieldCount),
-        ctypes.addressof(stringCount),
-    )
+        'jectPiS3_', CuteMixin._valueOf(mo, 'QMetaObject'),
+        ctypes.addressof(fieldCount), ctypes.addressof(stringCount))
     return given, fieldCount.value, stringCount.value
 
   @staticmethod
@@ -414,11 +412,11 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlPropertyCache::addToHash(QCryptographicHash &hash, const
     #      QMetaObject &mo)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN17QQmlPropertyCache9addToHashER18QCryptographicHashRK11QM'
-        'etaObject',
-        CuteMixin._addressOf(hash), CuteMixin._valueOf(mo, 'QMetaObject'),
-    )
+        'etaObject', CuteMixin._addressOf(hash),
+        CuteMixin._valueOf(mo, 'QMetaObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,10 +1037,9 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QQmlPropertyCache::originalClone(const QObject *a0, int index)
-    return Rituals.call(
-        'ritual_ZN17QQmlPropertyCache13originalCloneEPK7QObjecti',
-        CuteMixin._addressOf(object, 'QObject'), index,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlPropertyCache13originalCloneEPK7QObjecti',
+        CuteMixin._addressOf(object, 'QObject'), index)
 
   @overload(int)
   def signalParameterNames(self, index: int) -> QList[QByteArray]:

@@ -115,10 +115,9 @@ class QTiltReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QTiltReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QTiltReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN12QTiltReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,10 +246,9 @@ class QTiltReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTiltReading::QTiltReading(QObject *parent)
-    self._noteCreation(QTiltReading, lambda: Rituals.call(
-        'ritual_ZN12QTiltReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTiltReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN12QTiltReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

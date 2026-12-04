@@ -130,10 +130,9 @@ class QQuickImageTextureProvider(QSGTextureProvider):
     """
     #  QString QQuickImageTextureProvider::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QQuickImageTextureProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickImageTextureProvider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +315,8 @@ class QQuickImageTextureProvider(QSGTextureProvider):
     https://doc.qt.io/qt-6/qquickimagetextureprovider.html
     """
     #  QQuickImageTextureProvider::QQuickImageTextureProvider()
-    self._noteCreation(QQuickImageTextureProvider, lambda: Rituals.call(
-        'ritual_ZN26QQuickImageTextureProviderC1Ev',
-    ))
+    self._noteCreation(QQuickImageTextureProvider, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickImageTextureProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -160,9 +160,8 @@ class QDomText(QDomCharacterData):
     Qt's own words: https://doc.qt.io/qt-6/qdomtext.html#QDomText
     """
     #  QDomText::QDomText()
-    self._noteCreation(QDomText, lambda: Rituals.call(
-        'ritual_ZN8QDomTextC1Ev',
-    ))
+    self._noteCreation(QDomText, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomTextC1Ev'))
 
   @overload(THIS)
   def __init__(self, text: QDomText) -> None:
@@ -180,9 +179,8 @@ class QDomText(QDomCharacterData):
       own.
     """
     #  QDomText::QDomText(const QDomText &text)
-    self._noteCreation(QDomText, lambda: Rituals.call(
-        'ritual_ZN8QDomTextC1ERKS_', self._valueOf(text),
-    ))
+    self._noteCreation(QDomText, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomTextC1ERKS_', self._valueOf(text)))
 
   @overload(QDomTextPrivate)
   @overload(NoneType)
@@ -201,9 +199,9 @@ class QDomText(QDomCharacterData):
       object.
     """
     #  QDomText::QDomText(QDomTextPrivate *a0)
-    self._noteCreation(QDomText, lambda: Rituals.call(
-        'ritual_ZN8QDomTextC1EP15QDomTextPrivate', self._addressOf(a0),
-    ))
+    self._noteCreation(QDomText, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN8QDomTextC1EP15QDomTextPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

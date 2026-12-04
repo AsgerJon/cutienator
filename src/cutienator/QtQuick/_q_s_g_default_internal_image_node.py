@@ -361,11 +361,10 @@ class QSGDefaultInternalImageNode(QSGBasicInternalImageNode):
     """
     #  QSGDefaultInternalImageNode::QSGDefaultInternalImageNode(
     #      QSGDefaultRenderContext *rc)
-    self._noteCreation(QSGDefaultInternalImageNode, lambda: Rituals.call(
+    self._noteCreation(QSGDefaultInternalImageNode, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QSGDefaultInternalImageNodeC1EP23QSGDefaultRenderContex'
-        't',
-        self._addressOf(rc),
-    ))
+        't', self._addressOf(rc)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

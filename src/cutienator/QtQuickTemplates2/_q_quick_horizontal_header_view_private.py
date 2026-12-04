@@ -162,9 +162,9 @@ class QQuickHorizontalHeaderViewPrivate(QQuickHeaderViewBasePrivate):
     """
     #  QQuickHorizontalHeaderViewPrivate::QQuickHorizontalHeaderViewPrivate()
     self._noteCreation(
-        QQuickHorizontalHeaderViewPrivate, lambda: Rituals.call(
-            'ritual_ZN33QQuickHorizontalHeaderViewPrivateC1Ev',
-        ))
+        QQuickHorizontalHeaderViewPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN33QQuickHorizontalHeaderViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

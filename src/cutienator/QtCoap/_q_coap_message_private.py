@@ -351,9 +351,9 @@ class QCoapMessagePrivate(QSharedData):
       QCoapMessage.Type.NonConfirmable.
     """
     #  QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessage::Type type)
-    self._noteCreation(QCoapMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QCoapMessagePrivateC1EN12QCoapMessage4TypeE', type.value,
-    ))
+    self._noteCreation(QCoapMessagePrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN19QCoapMessagePrivateC1EN12QCoapMessage4TypeE',
+        type.value))
 
   @overload(THIS)
   def __init__(self, other: QCoapMessagePrivate) -> None:
@@ -374,9 +374,9 @@ class QCoapMessagePrivate(QSharedData):
     """
     #  QCoapMessagePrivate::QCoapMessagePrivate(const QCoapMessagePrivate
     #      &other)
-    self._noteCreation(QCoapMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QCoapMessagePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCoapMessagePrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN19QCoapMessagePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,11 +136,10 @@ class QWaylandQtTextInputMethodManagerQuickExtension(QWaylandQtTextInputMethodMa
     """
     #  QString QWaylandQtTextInputMethodManagerQuickExtension::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtension2trEPKcS1'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,9 +261,10 @@ class QWaylandQtTextInputMethodManagerQuickExtension(QWaylandQtTextInputMethodMa
     #  QWaylandQtTextInputMethodManagerQuickExtension::
     #      QWaylandQtTextInputMethodManagerQuickExtension()
     self._noteCreation(
-        QWaylandQtTextInputMethodManagerQuickExtension, lambda: Rituals.call(
-            'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtensionC1Ev',
-        ))
+        QWaylandQtTextInputMethodManagerQuickExtension,
+        lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

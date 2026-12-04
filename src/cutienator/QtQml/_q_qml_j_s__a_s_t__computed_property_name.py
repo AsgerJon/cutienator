@@ -245,11 +245,10 @@ class ComputedPropertyName(QQmlJS.AST.PropertyName):
     """
     #  QQmlJS::AST::ComputedPropertyName::ComputedPropertyName(ExpressionNode
     #      *expression)
-    self._noteCreation(ComputedPropertyName, lambda: Rituals.call(
+    self._noteCreation(ComputedPropertyName, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST20ComputedPropertyNameC1EPNS0_14ExpressionNode'
-        'E',
-        self._addressOf(pool), self._addressOf(expression),
-    ))
+        'E', self._addressOf(pool), self._addressOf(expression)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

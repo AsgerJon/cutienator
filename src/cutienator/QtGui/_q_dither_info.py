@@ -168,9 +168,8 @@ class QDitherInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qditherinfo.html#QDitherInfo
     """
     #  QDitherInfo::QDitherInfo()
-    self._noteCreation(QDitherInfo, lambda: Rituals.call(
-        'ritual_ZN11QDitherInfoC1Ev',
-    ))
+    self._noteCreation(QDitherInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QDitherInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDitherInfo) -> None:
@@ -188,9 +187,8 @@ class QDitherInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDitherInfo::QDitherInfo(const QDitherInfo &other)
-    self._noteCreation(QDitherInfo, lambda: Rituals.call(
-        'ritual_ZN11QDitherInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDitherInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QDitherInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

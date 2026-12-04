@@ -113,7 +113,7 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QIconLoader *QIconLoader::instance()
-    address = Rituals.call('ritual_ZN11QIconLoader8instanceEv')
+    address = Rituals.callFrom('QtGui', 'ritual_ZN11QIconLoader8instanceEv')
     return QIconLoader._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -684,9 +684,8 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qiconloader.html#QIconLoader
     """
     #  QIconLoader::QIconLoader()
-    self._noteCreation(QIconLoader, lambda: Rituals.call(
-        'ritual_ZN11QIconLoaderC1Ev',
-    ))
+    self._noteCreation(QIconLoader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QIconLoaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QIconLoader) -> None:
@@ -704,9 +703,8 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIconLoader::QIconLoader(const QIconLoader &other)
-    self._noteCreation(QIconLoader, lambda: Rituals.call(
-        'ritual_ZN11QIconLoaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIconLoader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QIconLoaderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

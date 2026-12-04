@@ -126,10 +126,9 @@ class QThreadPool(QObject):
       The text Qt gave back.
     """
     #  QString QThreadPool::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QThreadPool2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadPool2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def globalInstance() -> Optional[QThreadPool]:
@@ -146,7 +145,8 @@ class QThreadPool(QObject):
       no object.
     """
     #  QThreadPool *QThreadPool::globalInstance()
-    address = Rituals.call('ritual_ZN11QThreadPool14globalInstanceEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadPool14globalInstanceEv')
     return QThreadPool._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,10 +421,9 @@ class QThreadPool(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QThreadPool::QThreadPool(QObject *parent)
-    self._noteCreation(QThreadPool, lambda: Rituals.call(
-        'ritual_ZN11QThreadPoolC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QThreadPool, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadPoolC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -171,9 +171,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlenumvalue.html#QQmlEnumValue
     """
     #  QQmlEnumValue::QQmlEnumValue()
-    self._noteCreation(QQmlEnumValue, lambda: Rituals.call(
-        'ritual_ZN13QQmlEnumValueC1Ev',
-    ))
+    self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1Ev'))
 
   @overload(str, int)
   def __init__(self, n: str, v: int) -> None:
@@ -193,9 +192,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QQmlEnumValue::QQmlEnumValue(const QString &n, int v)
-    self._noteCreation(QQmlEnumValue, lambda: Rituals.call(
-        'ritual_ZN13QQmlEnumValueC1ERK7QStringi', n, v,
-    ))
+    self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERK7QStringi', n, v))
 
   @overload(THIS)
   def __init__(self, other: QQmlEnumValue) -> None:
@@ -213,9 +211,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlEnumValue::QQmlEnumValue(const QQmlEnumValue &other)
-    self._noteCreation(QQmlEnumValue, lambda: Rituals.call(
-        'ritual_ZN13QQmlEnumValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

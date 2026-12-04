@@ -242,9 +242,9 @@ class ChannelComponent(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-channelcomponent.html
     """
     #  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent()
-    self._noteCreation(ChannelComponent, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1Ev',
-    ))
+    self._noteCreation(ChannelComponent, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChannelComponent) -> None:
@@ -266,10 +266,10 @@ class ChannelComponent(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent(const
     #      Qt3DAnimation::Animation::ChannelComponent &other)
-    self._noteCreation(ChannelComponent, lambda: Rituals.call(
+    self._noteCreation(ChannelComponent, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

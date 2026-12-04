@@ -116,10 +116,9 @@ class QTimeEdit(QDateTimeEdit):
       The text Qt gave back.
     """
     #  QString QTimeEdit::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QTimeEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTimeEdit2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,9 +200,9 @@ class QTimeEdit(QDateTimeEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTimeEdit::QTimeEdit(QWidget *parent)
-    self._noteCreation(QTimeEdit, lambda: Rituals.call(
-        'ritual_ZN9QTimeEditC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTimeEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTimeEditC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QTime)
   @overload(QTime, QWidget)
@@ -226,10 +225,9 @@ class QTimeEdit(QDateTimeEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTimeEdit::QTimeEdit(QTime time, QWidget *parent)
-    self._noteCreation(QTimeEdit, lambda: Rituals.call(
-        'ritual_ZN9QTimeEditC1E5QTimeP7QWidget',
-        self._valueOf(time), self._addressOf(parent),
-    ))
+    self._noteCreation(QTimeEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTimeEditC1E5QTimeP7QWidget',
+        self._valueOf(time), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

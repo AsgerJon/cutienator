@@ -391,9 +391,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qscatterdataitem.html#QScatterDataItem
     """
     #  QScatterDataItem::QScatterDataItem()
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1Ev',
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1Ev'))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -412,10 +411,9 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QScatterDataItem::QScatterDataItem(const QVector3D &position)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1ERK9QVector3D',
-        self._valueOf(position),
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1ERK9QVector3D',
+        self._valueOf(position)))
 
   @overload(QVector3D, QQuaternion)
   def __init__(self, position: QVector3D, rotation: QQuaternion) -> None:
@@ -440,10 +438,10 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScatterDataItem::QScatterDataItem(const QVector3D &position, const
     #      QQuaternion &rotation)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN16QScatterDataItemC1ERK9QVector3DRK11QQuaternion',
-        self._valueOf(position), self._valueOf(rotation),
-    ))
+        self._valueOf(position), self._valueOf(rotation)))
 
   @overload(THIS)
   def __init__(self, other: QScatterDataItem) -> None:
@@ -462,9 +460,9 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
-    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
-        'ritual_ZN16QScatterDataItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

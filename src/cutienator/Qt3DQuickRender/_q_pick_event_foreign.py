@@ -145,9 +145,8 @@ class QPickEventForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpickeventforeign.html#QPickEventForeign
     """
     #  QPickEventForeign::QPickEventForeign()
-    self._noteCreation(QPickEventForeign, lambda: Rituals.call(
-        'ritual_ZN17QPickEventForeignC1Ev',
-    ))
+    self._noteCreation(QPickEventForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QPickEventForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPickEventForeign) -> None:
@@ -167,9 +166,9 @@ class QPickEventForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPickEventForeign::QPickEventForeign(const QPickEventForeign &other)
-    self._noteCreation(QPickEventForeign, lambda: Rituals.call(
-        'ritual_ZN17QPickEventForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPickEventForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QPickEventForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

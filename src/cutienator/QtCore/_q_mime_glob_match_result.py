@@ -282,9 +282,8 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmimeglobmatchresult.html#QMimeGlobMatchResult
     """
     #  QMimeGlobMatchResult::QMimeGlobMatchResult()
-    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.call(
-        'ritual_ZN20QMimeGlobMatchResultC1Ev',
-    ))
+    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QMimeGlobMatchResultC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMimeGlobMatchResult) -> None:
@@ -305,9 +304,9 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeGlobMatchResult::QMimeGlobMatchResult(const QMimeGlobMatchResult
     #      &other)
-    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.call(
-        'ritual_ZN20QMimeGlobMatchResultC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QMimeGlobMatchResultC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

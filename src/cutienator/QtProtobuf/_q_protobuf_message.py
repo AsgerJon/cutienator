@@ -349,10 +349,9 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QProtobufMessage &lhs, const QProtobufMessage
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QProtobufMessageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZeqRK16QProtobufMessageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -380,10 +379,9 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QProtobufMessage &lhs, const QProtobufMessage
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QProtobufMessageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZneRK16QProtobufMessageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -429,12 +427,12 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QProtobufMessage::QProtobufMessage(const QMetaObject *metaObject,
     #      const QtProtobufPrivate::QProtobufPropertyOrdering *ordering)
-    self._noteCreation(QProtobufMessage, lambda: Rituals.call(
+    self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN16QProtobufMessageC1EPK11QMetaObjectPKN17QtProtobufPrivat'
         'e25QProtobufPropertyOrderingE',
         self._addressOf(metaObject, 'QMetaObject'),
-        self._addressOf(ordering),
-    ))
+        self._addressOf(ordering)))
 
   @overload(QProtobufMessagePrivate)
   def __init__(self, dd: QProtobufMessagePrivate) -> None:
@@ -454,10 +452,10 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)
-    self._noteCreation(QProtobufMessage, lambda: Rituals.call(
+    self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN16QProtobufMessageC1ER23QProtobufMessagePrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   @overload(THIS)
   def __init__(self, other: QProtobufMessage) -> None:
@@ -476,9 +474,9 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QProtobufMessage::QProtobufMessage(const QProtobufMessage &other)
-    self._noteCreation(QProtobufMessage, lambda: Rituals.call(
-        'ritual_ZN16QProtobufMessageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN16QProtobufMessageC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

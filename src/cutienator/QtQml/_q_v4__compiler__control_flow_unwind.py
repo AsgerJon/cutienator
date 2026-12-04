@@ -171,11 +171,10 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
     """
     #  QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg, Type
     #      type)
-    self._noteCreation(ControlFlowUnwind, lambda: Rituals.call(
+    self._noteCreation(ControlFlowUnwind, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48Compiler17ControlFlowUnwindC1EPNS0_7CodegenENS0_11Co'
-        'ntrolFlow4TypeE',
-        self._addressOf(cg), type.value,
-    ))
+        'ntrolFlow4TypeE', self._addressOf(cg), type.value))
 
   @overload(THIS)
   def __init__(self, other: ControlFlowUnwind) -> None:
@@ -197,10 +196,9 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
     """
     #  QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(const
     #      QV4::Compiler::ControlFlowUnwind &other)
-    self._noteCreation(ControlFlowUnwind, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler17ControlFlowUnwindC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ControlFlowUnwind, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler17ControlFlowUnwindC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

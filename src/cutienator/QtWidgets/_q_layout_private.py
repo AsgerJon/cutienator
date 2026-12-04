@@ -120,10 +120,10 @@ class QLayoutPrivate(QObjectPrivate):
     """
     #  QWidgetItem *QLayoutPrivate::createWidgetItem(const QLayout *layout,
     #      QWidget *widget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN14QLayoutPrivate16createWidgetItemEPK7QLayoutP7QWidget',
-        CuteMixin._addressOf(layout), CuteMixin._addressOf(widget),
-    )
+        CuteMixin._addressOf(layout), CuteMixin._addressOf(widget))
     from . import QWidgetItem
     return QWidgetItem._cuteAt(address)
 
@@ -180,11 +180,11 @@ class QLayoutPrivate(QObjectPrivate):
     #  QSpacerItem *QLayoutPrivate::createSpacerItem(const QLayout *layout,
     #      int w, int h, QSizePolicy::Policy hPolicy, QSizePolicy::Policy
     #      vPolicy)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN14QLayoutPrivate16createSpacerItemEPK7QLayoutiiN11QSizePo'
-        'licy6PolicyES4_',
-        CuteMixin._addressOf(layout), w, h, hPolicy.value, vPolicy.value,
-    )
+        'licy6PolicyES4_', CuteMixin._addressOf(layout), w, h, hPolicy.value,
+        vPolicy.value)
     from . import QSpacerItem
     return QSpacerItem._cuteAt(address)
 
@@ -595,9 +595,8 @@ class QLayoutPrivate(QObjectPrivate):
     Qt's own words: https://doc.qt.io/qt-6/qlayoutprivate.html#QLayoutPrivate
     """
     #  QLayoutPrivate::QLayoutPrivate()
-    self._noteCreation(QLayoutPrivate, lambda: Rituals.call(
-        'ritual_ZN14QLayoutPrivateC1Ev',
-    ))
+    self._noteCreation(QLayoutPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QLayoutPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

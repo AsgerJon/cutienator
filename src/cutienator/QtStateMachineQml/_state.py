@@ -128,10 +128,9 @@ class State(QState, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString State::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN5State2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN5State2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_childrenComputedProperty_offset() -> int:
@@ -143,9 +142,9 @@ class State(QState, QQmlParserStatus):
     https://doc.qt.io/qt-6/state.html
     """
     #  size_t State::_qt_property_m_childrenComputedProperty_offset()
-    return Rituals.call(
-        'ritual_ZN5State46_qt_property_m_childrenComputedProperty_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtStateMachineQml',
+        'ritual_ZN5State46_qt_property_m_childrenComputedProperty_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,9 +229,9 @@ class State(QState, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  State::State(QState *parent)
-    self._noteCreation(State, lambda: Rituals.call(
-        'ritual_ZN5StateC1EP6QState', self._addressOf(parent),
-    ))
+    self._noteCreation(State, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN5StateC1EP6QState',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,10 +116,10 @@ class QComboBoxDelegate(QStyledItemDelegate):
       Python's own.
     """
     #  bool QComboBoxDelegate::isSeparator(const QModelIndex &index)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QComboBoxDelegate11isSeparatorERK11QModelIndex',
-        CuteMixin._valueOf(index),
-    )
+        CuteMixin._valueOf(index))
 
   @staticmethod
   @overload(QAbstractItemModel, QModelIndex)
@@ -148,11 +148,11 @@ class QComboBoxDelegate(QStyledItemDelegate):
     """
     #  void QComboBoxDelegate::setSeparator(QAbstractItemModel *model, const
     #      QModelIndex &index)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QComboBoxDelegate12setSeparatorEP18QAbstractItemModelRK'
-        '11QModelIndex',
-        CuteMixin._addressOf(model), CuteMixin._valueOf(index),
-    )
+        '11QModelIndex', CuteMixin._addressOf(model),
+        CuteMixin._valueOf(index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

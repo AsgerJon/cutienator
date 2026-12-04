@@ -242,9 +242,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     https://doc.qt.io/qt-6/qcanvasconicalgradient.html#QCanvasConicalGradient
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient()
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.call(
-        'ritual_ZN22QCanvasConicalGradientC1Ev',
-    ))
+    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1Ev'))
 
   @overload(float, float, float)
   def __init__(
@@ -275,10 +274,9 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient(qreal centerX, qreal
     #      centerY, qreal startAngle)
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.call(
-        'ritual_ZN22QCanvasConicalGradientC1Eddd',
-        centerX, centerY, startAngle,
-    ))
+    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1Eddd',
+        centerX, centerY, startAngle))
 
   @overload(QPointF, float)
   def __init__(self, center: QPointF, startAngle: float) -> None:
@@ -302,10 +300,9 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient(QPointF center, qreal
     #      startAngle)
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.call(
-        'ritual_ZN22QCanvasConicalGradientC1E7QPointFd',
-        self._valueOf(center, 'QPointF'), startAngle,
-    ))
+    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1E7QPointFd',
+        self._valueOf(center, 'QPointF'), startAngle))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasConicalGradient) -> None:
@@ -326,9 +323,9 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient(const
     #      QCanvasConicalGradient &a0)
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.call(
-        'ritual_ZN22QCanvasConicalGradientC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -349,10 +346,10 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient(const QCanvasBrush
     #      &brush)
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.call(
+    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN22QCanvasConicalGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
-    ))
+        self._valueOf(brush)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

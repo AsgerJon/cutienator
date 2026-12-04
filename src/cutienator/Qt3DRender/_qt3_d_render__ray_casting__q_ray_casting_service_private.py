@@ -276,10 +276,10 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
       """
       #  Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::Query()
       self._noteCreation(
-          QRayCastingServicePrivate.Query, lambda: Rituals.call(
+          QRayCastingServicePrivate.Query, lambda: Rituals.callFrom(
+              'Qt3DRender',
               'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
-              '5QueryC1Ev',
-          ))
+              '5QueryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRayCastingServicePrivate.Query) -> None:
@@ -304,11 +304,10 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
       #      const Qt3DRender::RayCasting::QRayCastingServicePrivate::Query
       #      &other)
       self._noteCreation(
-          QRayCastingServicePrivate.Query, lambda: Rituals.call(
+          QRayCastingServicePrivate.Query, lambda: Rituals.callFrom(
+              'Qt3DRender',
               'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
-              '5QueryC1ERKS2_',
-              self._valueOf(other),
-          ))
+              '5QueryC1ERKS2_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,11 +445,10 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     """
     #  Qt3DRender::RayCasting::QRayCastingServicePrivate::
     #      QRayCastingServicePrivate(const QString &description)
-    self._noteCreation(QRayCastingServicePrivate, lambda: Rituals.call(
+    self._noteCreation(QRayCastingServicePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivateC1ERK7'
-        'QString',
-        description,
-    ))
+        'QString', description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

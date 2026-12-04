@@ -304,9 +304,8 @@ class QQuickPath(QObject, QQmlParserStatus):
       https://doc.qt.io/qt-6/qquickpath-attributepoint.html#AttributePoint
       """
       #  QQuickPath::AttributePoint::AttributePoint()
-      self._noteCreation(QQuickPath.AttributePoint, lambda: Rituals.call(
-          'ritual_ZN10QQuickPath14AttributePointC1Ev',
-      ))
+      self._noteCreation(QQuickPath.AttributePoint, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickPath14AttributePointC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickPath.AttributePoint) -> None:
@@ -327,10 +326,9 @@ class QQuickPath(QObject, QQmlParserStatus):
       """
       #  QQuickPath::AttributePoint::AttributePoint(const AttributePoint
       #      &other)
-      self._noteCreation(QQuickPath.AttributePoint, lambda: Rituals.call(
-          'ritual_ZN10QQuickPath14AttributePointC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQuickPath.AttributePoint, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN10QQuickPath14AttributePointC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,10 +404,9 @@ class QQuickPath(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickPath::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickPath2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickPath2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, int)
@@ -446,11 +443,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     #  QQuickPathElement
     #      *QQuickPath::pathElements_at(QQmlListProperty<QQuickPathElement>
     #      *a0, qsizetype a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath15pathElements_atEP16QQmlListPropertyI17QQuic'
-        'kPathElementEx',
-        property, index,
-    )
+        'kPathElementEx', property, index)
     from . import QQuickPathElement
     return QQuickPathElement._cuteAt(address)
 
@@ -485,11 +481,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     """
     #  void QQuickPath::pathElements_append(
     #      QQmlListProperty<QQuickPathElement> *a0, QQuickPathElement *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath19pathElements_appendEP16QQmlListPropertyI17Q'
-        'QuickPathElementEPS1_',
-        property, CuteMixin._addressOf(pathElement),
-    )
+        'QuickPathElementEPS1_', property, CuteMixin._addressOf(pathElement))
 
   @staticmethod
   @overload(int)
@@ -512,11 +507,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     #  qsizetype
     #      QQuickPath::pathElements_count(QQmlListProperty<QQuickPathElement>
     #      *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath18pathElements_countEP16QQmlListPropertyI17QQ'
-        'uickPathElementE',
-        property,
-    )
+        'uickPathElementE', property)
 
   @staticmethod
   @overload(int)
@@ -539,11 +533,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     #  void
     #      QQuickPath::pathElements_clear(QQmlListProperty<QQuickPathElement>
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath18pathElements_clearEP16QQmlListPropertyI17QQ'
-        'uickPathElementE',
-        property,
-    )
+        'uickPathElementE', property)
 
   @staticmethod
   @overload(int, int, QQuickPathElement)
@@ -581,11 +574,11 @@ class QQuickPath(QObject, QQmlParserStatus):
     #  void QQuickPath::pathElements_replace(
     #      QQmlListProperty<QQuickPathElement> *a0, qsizetype a1,
     #      QQuickPathElement *a2)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath20pathElements_replaceEP16QQmlListPropertyI17'
-        'QQuickPathElementExPS1_',
-        property, position, CuteMixin._addressOf(pathElement),
-    )
+        'QQuickPathElementExPS1_', property, position,
+        CuteMixin._addressOf(pathElement))
 
   @staticmethod
   @overload(int)
@@ -609,11 +602,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     """
     #  void QQuickPath::pathElements_removeLast(
     #      QQmlListProperty<QQuickPathElement> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath23pathElements_removeLastEP16QQmlListProperty'
-        'I17QQuickPathElementE',
-        property,
-    )
+        'I17QQuickPathElementE', property)
 
   @staticmethod
   @overload(
@@ -666,13 +658,13 @@ class QQuickPath(QObject, QQmlParserStatus):
     #      qreal &pathLength, const QList<AttributePoint> &attributePoints,
     #      QQuickCachedBezier &prevBez, qreal p, qreal *angle)
     angle = ctypes.c_double()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath15forwardsPointAtERK12QPainterPathRKdRK5QList'
         'INS_14AttributePointEER18QQuickCachedBezierdPd',
         CuteMixin._valueOf(path), pathLength,
         CuteMixin._valueOf(attributePoints), CuteMixin._addressOf(prevBez),
-        p, ctypes.addressof(angle),
-    )
+        p, ctypes.addressof(angle))
     from ..QtCore import QPointF
     given = QPointF._cuteOwning(address)
     return given, angle.value
@@ -728,13 +720,13 @@ class QQuickPath(QObject, QQmlParserStatus):
     #      qreal &pathLength, const QList<AttributePoint> &attributePoints,
     #      QQuickCachedBezier &prevBez, qreal p, qreal *angle)
     angle = ctypes.c_double()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath16backwardsPointAtERK12QPainterPathRKdRK5QLis'
         'tINS_14AttributePointEER18QQuickCachedBezierdPd',
         CuteMixin._valueOf(path), pathLength,
         CuteMixin._valueOf(attributePoints), CuteMixin._addressOf(prevBez),
-        p, ctypes.addressof(angle),
-    )
+        p, ctypes.addressof(angle))
     from ..QtCore import QPointF
     given = QPointF._cuteOwning(address)
     return given, angle.value
@@ -1010,13 +1002,13 @@ class QQuickPath(QObject, QQmlParserStatus):
     #      qreal &pathLength, const QList<AttributePoint> &attributePoints,
     #      QQuickCachedBezier &prevBez, qreal p, qreal *angle)
     angle = ctypes.c_double()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath17sequentialPointAtERK12QPainterPathRKdRK5QLi'
         'stINS_14AttributePointEER18QQuickCachedBezierdPd',
         CuteMixin._valueOf(path), pathLength,
         CuteMixin._valueOf(attributePoints), CuteMixin._addressOf(prevBez),
-        p, ctypes.addressof(angle),
-    )
+        p, ctypes.addressof(angle))
     from ..QtCore import QPointF
     given = QPointF._cuteOwning(address)
     return given, angle.value
@@ -1193,10 +1185,9 @@ class QQuickPath(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPath::QQuickPath(QObject *parent)
-    self._noteCreation(QQuickPath, lambda: Rituals.call(
-        'ritual_ZN10QQuickPathC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPath, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickPathC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickPathPrivate)
   @overload(QQuickPathPrivate, QObject)
@@ -1224,10 +1215,9 @@ class QQuickPath(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPath::QQuickPath(QQuickPathPrivate &dd, QObject *parent)
-    self._noteCreation(QQuickPath, lambda: Rituals.call(
-        'ritual_ZN10QQuickPathC1ER17QQuickPathPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPath, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickPathC1ER17QQuickPathPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1451,11 +1441,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     """
     #  void QQuickPath::interpolate(QList<AttributePoint> &points, int idx,
     #      const QString &name, qreal value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath11interpolateER5QListINS_14AttributePointEEiR'
-        'K7QStringd',
-        CuteMixin._valueOf(points), idx, name, value,
-    )
+        'K7QStringd', CuteMixin._valueOf(points), idx, name, value)
     return points
 
   @overload(str)
@@ -1504,11 +1493,10 @@ class QQuickPath(QObject, QQmlParserStatus):
     """
     #  void QQuickPath::endpoint(QList<AttributePoint> &attributePoints,
     #      const QString &name)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN10QQuickPath8endpointER5QListINS_14AttributePointEERK7QSt'
-        'ring',
-        CuteMixin._valueOf(attributePoints), name,
-    )
+        'ring', CuteMixin._valueOf(attributePoints), name)
     return attributePoints
 
   def createPointCache(self) -> None:

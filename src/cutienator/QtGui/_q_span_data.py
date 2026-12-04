@@ -579,9 +579,8 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qspandata.html#QSpanData
     """
     #  QSpanData::QSpanData()
-    self._noteCreation(QSpanData, lambda: Rituals.call(
-        'ritual_ZN9QSpanDataC1Ev',
-    ))
+    self._noteCreation(QSpanData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QSpanDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSpanData) -> None:
@@ -599,9 +598,8 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSpanData::QSpanData(const QSpanData &other)
-    self._noteCreation(QSpanData, lambda: Rituals.call(
-        'ritual_ZN9QSpanDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSpanData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QSpanDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

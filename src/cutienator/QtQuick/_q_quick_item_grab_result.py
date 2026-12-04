@@ -137,10 +137,9 @@ class QQuickItemGrabResult(QObject):
       The text Qt gave back.
     """
     #  QString QQuickItemGrabResult::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickItemGrabResult2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickItemGrabResult2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,10 +302,9 @@ class QQuickItemGrabResult(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItemGrabResult::QQuickItemGrabResult(QObject *parent)
-    self._noteCreation(QQuickItemGrabResult, lambda: Rituals.call(
-        'ritual_ZN20QQuickItemGrabResultC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickItemGrabResult, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickItemGrabResultC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

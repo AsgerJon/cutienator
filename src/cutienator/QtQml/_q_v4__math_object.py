@@ -116,12 +116,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_abs(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_absEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -165,12 +164,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_acos(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_acosEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -214,12 +212,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_acosh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_acoshEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -263,12 +260,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_asin(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_asinEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -312,12 +308,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_asinh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_asinhEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -361,12 +356,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_atan(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_atanEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -410,12 +404,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_atanh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_atanhEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -459,12 +452,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_atan2(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_atan2EPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -508,12 +500,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_cbrt(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_cbrtEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -557,12 +548,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_ceil(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_ceilEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -606,12 +596,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_clz32(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_clz32EPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -655,12 +644,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_cos(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_cosEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -704,12 +692,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_cosh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_coshEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -753,12 +740,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_exp(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_expEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -802,12 +788,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_expm1(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_expm1EPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -851,12 +836,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_floor(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_floorEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -900,12 +884,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_fround(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject13method_froundEPKNS_14FunctionObjectEPKN'
-        'S_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'S_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -949,12 +932,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_hypot(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_hypotEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -998,12 +980,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_imul(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_imulEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1047,12 +1028,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_log(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_logEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1096,12 +1076,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_log10(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_log10EPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1145,12 +1124,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_log1p(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_log1pEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1194,12 +1172,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_log2(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_log2EPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1243,12 +1220,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_max(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_maxEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1292,12 +1268,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_min(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_minEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1341,12 +1316,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_pow(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_powEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1390,12 +1364,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_random(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject13method_randomEPKNS_14FunctionObjectEPKN'
-        'S_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'S_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1439,12 +1412,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_round(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_roundEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1488,12 +1460,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_sign(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_signEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1537,12 +1508,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_sin(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_sinEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1586,12 +1556,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_sinh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_sinhEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1635,12 +1604,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_sqrt(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_sqrtEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1684,12 +1652,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_tan(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject10method_tanEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1733,12 +1700,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_tanh(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject11method_tanhEPKNS_14FunctionObjectEPKNS_'
-        '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1782,12 +1748,11 @@ class MathObject(QV4.Object):
     """
     #  ReturnedValue QV4::MathObject::method_trunc(const FunctionObject *a0,
     #      const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410MathObject12method_truncEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '_5ValueES6_i', CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

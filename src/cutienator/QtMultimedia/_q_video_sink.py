@@ -126,10 +126,9 @@ class QVideoSink(QObject):
       The text Qt gave back.
     """
     #  QString QVideoSink::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QVideoSink2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN10QVideoSink2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,10 +398,9 @@ class QVideoSink(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVideoSink::QVideoSink(QObject *parent)
-    self._noteCreation(QVideoSink, lambda: Rituals.call(
-        'ritual_ZN10QVideoSinkC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVideoSink, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN10QVideoSinkC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -217,10 +217,10 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
     """
     #  QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(const
     #      QtMultimediaPrivate::DmaBufTextureHandles &other)
-    self._noteCreation(DmaBufTextureHandles, lambda: Rituals.call(
+    self._noteCreation(DmaBufTextureHandles, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate20DmaBufTextureHandlesC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

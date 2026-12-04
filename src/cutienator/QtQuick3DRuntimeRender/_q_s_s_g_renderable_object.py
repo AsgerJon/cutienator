@@ -488,12 +488,13 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderableObjectFlags inFlags, const QVector3D
     #      &inWorldCenterPt, const QSSGBounds3 &inBounds, float inDepthBias,
     #      float inMinThreshold, float inMaxThreshold)
-    self._noteCreation(QSSGRenderableObject, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderableObject, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN20QSSGRenderableObjectC1ENS_4TypeE25QSSGRenderableObjectF'
-        'lagsRK9QVector3DRK11QSSGBounds3fff',
-        ty.value, self._valueOf(inFlags), self._valueOf(inWorldCenterPt),
-        self._valueOf(inBounds), inDepthBias, inMinThreshold, inMaxThreshold,
-    ))
+        'lagsRK9QVector3DRK11QSSGBounds3fff', ty.value,
+        self._valueOf(inFlags), self._valueOf(inWorldCenterPt),
+        self._valueOf(inBounds), inDepthBias, inMinThreshold,
+        inMaxThreshold))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

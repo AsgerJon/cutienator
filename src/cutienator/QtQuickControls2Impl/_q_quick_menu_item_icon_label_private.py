@@ -244,9 +244,10 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html
     """
     #  QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()
-    self._noteCreation(QQuickMenuItemIconLabelPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickMenuItemIconLabelPrivate, lambda: Rituals.callFrom(
+            'QtQuickControls2Impl',
+            'ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

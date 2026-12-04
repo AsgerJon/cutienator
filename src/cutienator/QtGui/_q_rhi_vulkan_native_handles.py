@@ -272,9 +272,8 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
     https://doc.qt.io/qt-6/qrhivulkannativehandles.html
     """
     #  QRhiVulkanNativeHandles::QRhiVulkanNativeHandles()
-    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.call(
-        'ritual_ZN23QRhiVulkanNativeHandlesC1Ev',
-    ))
+    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiVulkanNativeHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiVulkanNativeHandles) -> None:
@@ -295,9 +294,9 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
     """
     #  QRhiVulkanNativeHandles::QRhiVulkanNativeHandles(const
     #      QRhiVulkanNativeHandles &other)
-    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.call(
-        'ritual_ZN23QRhiVulkanNativeHandlesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiVulkanNativeHandlesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

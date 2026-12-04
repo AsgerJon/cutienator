@@ -124,9 +124,8 @@ class Visitor(QQmlJS.AST.BaseVisitor):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QQmlJS::AST::Visitor::Visitor(quint16 parentRecursionDepth)
-    self._noteCreation(Visitor, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST7VisitorC1Et', parentRecursionDepth,
-    ))
+    self._noteCreation(Visitor, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST7VisitorC1Et', parentRecursionDepth))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

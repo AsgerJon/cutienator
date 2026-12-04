@@ -157,9 +157,8 @@ class QGles2UniformState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgles2uniformstate.html#QGles2UniformState
     """
     #  QGles2UniformState::QGles2UniformState()
-    self._noteCreation(QGles2UniformState, lambda: Rituals.call(
-        'ritual_ZN18QGles2UniformStateC1Ev',
-    ))
+    self._noteCreation(QGles2UniformState, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QGles2UniformStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGles2UniformState) -> None:
@@ -180,9 +179,9 @@ class QGles2UniformState(CuteMixin, metaclass=MetaCute):
     """
     #  QGles2UniformState::QGles2UniformState(const QGles2UniformState
     #      &other)
-    self._noteCreation(QGles2UniformState, lambda: Rituals.call(
-        'ritual_ZN18QGles2UniformStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGles2UniformState, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QGles2UniformStateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

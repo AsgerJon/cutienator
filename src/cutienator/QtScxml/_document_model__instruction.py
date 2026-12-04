@@ -127,10 +127,10 @@ class Instruction(DocumentModel.Node):
     """
     #  DocumentModel::Instruction::Instruction(const XmlLocation
     #      &xmlLocation)
-    self._noteCreation(Instruction, lambda: Rituals.call(
+    self._noteCreation(Instruction, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN13DocumentModel11InstructionC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

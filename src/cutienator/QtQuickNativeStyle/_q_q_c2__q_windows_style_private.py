@@ -112,11 +112,11 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     """
     #  int QQC2::QWindowsStylePrivate::pixelMetricFromSystemDp(QStyle::
     #      PixelMetric pm, const QStyleOption *option)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate23pixelMetricFromSystemDpENS_6'
-        'QStyle11PixelMetricEPKNS_12QStyleOptionE',
-        pm.value, CuteMixin._addressOf(option),
-    )
+        'QStyle11PixelMetricEPKNS_12QStyleOptionE', pm.value,
+        CuteMixin._addressOf(option))
 
   @staticmethod
   @overload(QQC2.QStyle.PixelMetric)
@@ -136,11 +136,10 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     """
     #  int QQC2::QWindowsStylePrivate::fixedPixelMetric(QStyle::PixelMetric
     #      pm)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate16fixedPixelMetricENS_6QStyle1'
-        '1PixelMetricE',
-        pm.value,
-    )
+        '1PixelMetricE', pm.value)
 
   @staticmethod
   @overload()
@@ -163,11 +162,10 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     """
     #  qreal QQC2::QWindowsStylePrivate::devicePixelRatio(const QStyleOption
     #      *option)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate16devicePixelRatioEPKNS_12QSty'
-        'leOptionE',
-        CuteMixin._addressOf(option),
-    )
+        'leOptionE', CuteMixin._addressOf(option))
 
   @staticmethod
   @overload(QWindow)
@@ -187,10 +185,10 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
       object.
     """
     #  qreal QQC2::QWindowsStylePrivate::devicePixelRatio(const QWindow *win)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate16devicePixelRatioEPK7QWindow',
-        CuteMixin._addressOf(win),
-    )
+        CuteMixin._addressOf(win))
 
   @staticmethod
   @overload()
@@ -216,11 +214,10 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     """
     #  qreal QQC2::QWindowsStylePrivate::nativeMetricScaleFactor(const
     #      QStyleOption *option)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate23nativeMetricScaleFactorEPKNS'
-        '_12QStyleOptionE',
-        CuteMixin._addressOf(option),
-    )
+        '_12QStyleOptionE', CuteMixin._addressOf(option))
 
   @staticmethod
   @overload(QWindow)
@@ -241,11 +238,10 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     """
     #  qreal QQC2::QWindowsStylePrivate::nativeMetricScaleFactor(const
     #      QWindow *win)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN4QQC220QWindowsStylePrivate23nativeMetricScaleFactorEPK7Q'
-        'Window',
-        CuteMixin._addressOf(win),
-    )
+        'Window', CuteMixin._addressOf(win))
 
   @staticmethod
   def isDarkMode() -> bool:
@@ -256,7 +252,9 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     https://doc.qt.io/qt-6/qqc2-qwindowsstyleprivate.html#isDarkMode
     """
     #  bool QQC2::QWindowsStylePrivate::isDarkMode()
-    return Rituals.call('ritual_ZN4QQC220QWindowsStylePrivate10isDarkModeEv')
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
+        'ritual_ZN4QQC220QWindowsStylePrivate10isDarkModeEv')
 
   @staticmethod
   def appDevicePixelRatio() -> float:
@@ -267,9 +265,9 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     https://doc.qt.io/qt-6/qqc2-qwindowsstyleprivate.html#appDevicePixelRatio
     """
     #  qreal QQC2::QWindowsStylePrivate::appDevicePixelRatio()
-    return Rituals.call(
-        'ritual_ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv',
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
+        'ritual_ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,9 +519,8 @@ class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
     https://doc.qt.io/qt-6/qqc2-qwindowsstyleprivate.html
     """
     #  QQC2::QWindowsStylePrivate::QWindowsStylePrivate()
-    self._noteCreation(QWindowsStylePrivate, lambda: Rituals.call(
-        'ritual_ZN4QQC220QWindowsStylePrivateC1Ev',
-    ))
+    self._noteCreation(QWindowsStylePrivate, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QWindowsStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

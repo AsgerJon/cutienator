@@ -134,11 +134,11 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDirScripts QQmlImportInstance::getVersionedScripts(const
     #      QQmlDirScripts &qmldirscripts, QTypeRevision version)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlImportInstance19getVersionedScriptsERK5QListIN13QQm'
         'lDirParser6ScriptEE13QTypeRevision',
-        CuteMixin._valueOf(qmldirscripts), CuteMixin._valueOf(version),
-    )
+        CuteMixin._valueOf(qmldirscripts), CuteMixin._valueOf(version))
     return QList[QQmlDirParser.Script]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,9 +400,8 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlimportinstance.html#QQmlImportInstance
     """
     #  QQmlImportInstance::QQmlImportInstance()
-    self._noteCreation(QQmlImportInstance, lambda: Rituals.call(
-        'ritual_ZN18QQmlImportInstanceC1Ev',
-    ))
+    self._noteCreation(QQmlImportInstance, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlImportInstanceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlImportInstance) -> None:
@@ -423,9 +422,9 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlImportInstance::QQmlImportInstance(const QQmlImportInstance
     #      &other)
-    self._noteCreation(QQmlImportInstance, lambda: Rituals.call(
-        'ritual_ZN18QQmlImportInstanceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlImportInstance, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlImportInstanceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

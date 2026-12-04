@@ -195,9 +195,8 @@ class QGrpcCallReply(QGrpcOperation):
       """
       #  QGrpcCallReply::PrivateConstructor::PrivateConstructor()
       self._noteCreation(
-          QGrpcCallReply.PrivateConstructor, lambda: Rituals.call(
-              'ritual_ZN14QGrpcCallReply18PrivateConstructorC1Ev',
-          ))
+          QGrpcCallReply.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc', 'ritual_ZN14QGrpcCallReply18PrivateConstructorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGrpcCallReply.PrivateConstructor) -> None:
@@ -220,10 +219,10 @@ class QGrpcCallReply(QGrpcOperation):
       #  QGrpcCallReply::PrivateConstructor::PrivateConstructor(const
       #      QGrpcCallReply::PrivateConstructor &other)
       self._noteCreation(
-          QGrpcCallReply.PrivateConstructor, lambda: Rituals.call(
+          QGrpcCallReply.PrivateConstructor, lambda: Rituals.callFrom(
+              'QtGrpc',
               'ritual_ZN14QGrpcCallReply18PrivateConstructorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,10 +286,9 @@ class QGrpcCallReply(QGrpcOperation):
       The text Qt gave back.
     """
     #  QString QGrpcCallReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QGrpcCallReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN14QGrpcCallReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

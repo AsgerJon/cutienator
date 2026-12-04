@@ -273,9 +273,8 @@ class QCanvasLinearGradient(QCanvasGradient):
     https://doc.qt.io/qt-6/qcanvaslineargradient.html#QCanvasLinearGradient
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient()
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasLinearGradientC1Ev',
-    ))
+    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Ev'))
 
   @overload(float, float, float, float)
   def __init__(
@@ -310,10 +309,9 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient(qreal startX, qreal
     #      startY, qreal endX, qreal endY)
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasLinearGradientC1Edddd',
-        startX, startY, endX, endY,
-    ))
+    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Edddd', startX,
+        startY, endX, endY))
 
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, end: QPointF) -> None:
@@ -338,10 +336,9 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient(QPointF start, QPointF
     #      end)
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasLinearGradientC1E7QPointFS0_',
-        self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF'),
-    ))
+    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1E7QPointFS0_',
+        self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF')))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasLinearGradient) -> None:
@@ -362,9 +359,9 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient(const
     #      QCanvasLinearGradient &a0)
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.call(
-        'ritual_ZN21QCanvasLinearGradientC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -385,10 +382,10 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient(const QCanvasBrush
     #      &brush)
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.call(
+    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN21QCanvasLinearGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
-    ))
+        self._valueOf(brush)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

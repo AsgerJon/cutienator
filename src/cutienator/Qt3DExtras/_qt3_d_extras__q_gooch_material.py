@@ -130,10 +130,9 @@ class QGoochMaterial(Qt3DRender.QMaterial):
     """
     #  QString Qt3DExtras::QGoochMaterial::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras14QGoochMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras14QGoochMaterial2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,10 +485,10 @@ class QGoochMaterial(Qt3DRender.QMaterial):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::QGoochMaterial::QGoochMaterial(Qt3DCore::QNode *parent)
-    self._noteCreation(QGoochMaterial, lambda: Rituals.call(
+    self._noteCreation(QGoochMaterial, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras14QGoochMaterialC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DExtras.QGoochMaterialPrivate'])
   @overload(WAIT['Qt3DExtras.QGoochMaterialPrivate'], Qt3DCore.QNode)
@@ -520,11 +519,11 @@ class QGoochMaterial(Qt3DRender.QMaterial):
     """
     #  Qt3DExtras::QGoochMaterial::QGoochMaterial(QGoochMaterialPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QGoochMaterial, lambda: Rituals.call(
+    self._noteCreation(QGoochMaterial, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras14QGoochMaterialC1ERNS_21QGoochMaterialPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

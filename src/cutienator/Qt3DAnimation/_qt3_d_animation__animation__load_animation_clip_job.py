@@ -227,9 +227,9 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3danimation-animation-loadanimationclipjob.html
     """
     #  Qt3DAnimation::Animation::LoadAnimationClipJob::LoadAnimationClipJob()
-    self._noteCreation(LoadAnimationClipJob, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJobC1Ev',
-    ))
+    self._noteCreation(LoadAnimationClipJob, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJobC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

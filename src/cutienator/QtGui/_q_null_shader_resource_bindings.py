@@ -143,10 +143,10 @@ class QNullShaderResourceBindings(QRhiShaderResourceBindings):
     """
     #  QNullShaderResourceBindings::QNullShaderResourceBindings(
     #      QRhiImplementation *rhi)
-    self._noteCreation(QNullShaderResourceBindings, lambda: Rituals.call(
+    self._noteCreation(QNullShaderResourceBindings, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QNullShaderResourceBindingsC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

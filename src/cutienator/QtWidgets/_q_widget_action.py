@@ -125,10 +125,9 @@ class QWidgetAction(QAction):
       The text Qt gave back.
     """
     #  QString QWidgetAction::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QWidgetAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QWidgetAction2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,10 +287,9 @@ class QWidgetAction(QAction):
       object.
     """
     #  QWidgetAction::QWidgetAction(QObject *parent)
-    self._noteCreation(QWidgetAction, lambda: Rituals.call(
-        'ritual_ZN13QWidgetActionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWidgetAction, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QWidgetActionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

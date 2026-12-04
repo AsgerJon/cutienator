@@ -145,10 +145,9 @@ class QQuickGradient(QObject):
       The text Qt gave back.
     """
     #  QString QQuickGradient::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickGradient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickGradient2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -166,9 +165,8 @@ class QQuickGradient(QObject):
       no object.
     """
     #  const QMetaObject *QQuickGradient::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN14QQuickGradient20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickGradient20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -361,10 +359,9 @@ class QQuickGradient(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGradient::QQuickGradient(QObject *parent)
-    self._noteCreation(QQuickGradient, lambda: Rituals.call(
-        'ritual_ZN14QQuickGradientC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickGradient, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickGradientC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

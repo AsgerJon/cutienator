@@ -128,10 +128,9 @@ class QRegularExpressionValidator(QValidator):
     """
     #  QString QRegularExpressionValidator::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QRegularExpressionValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QRegularExpressionValidator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,10 +311,9 @@ class QRegularExpressionValidator(QValidator):
     """
     #  QRegularExpressionValidator::QRegularExpressionValidator(QObject
     #      *parent)
-    self._noteCreation(QRegularExpressionValidator, lambda: Rituals.call(
-        'ritual_ZN27QRegularExpressionValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QRegularExpressionValidator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QRegularExpressionValidatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QRegularExpression)
   @overload(QRegularExpression, QObject)
@@ -347,11 +345,10 @@ class QRegularExpressionValidator(QValidator):
     """
     #  QRegularExpressionValidator::QRegularExpressionValidator(const
     #      QRegularExpression &re, QObject *parent)
-    self._noteCreation(QRegularExpressionValidator, lambda: Rituals.call(
+    self._noteCreation(QRegularExpressionValidator, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QRegularExpressionValidatorC1ERK18QRegularExpressionP7Q'
-        'Object',
-        self._valueOf(re), self._addressOf(parent, 'QObject'),
-    ))
+        'Object', self._valueOf(re), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

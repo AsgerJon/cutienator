@@ -310,9 +310,8 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhirenderabletexture.html
     """
     #  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture()
-    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.call(
-        'ritual_ZN24QSSGRhiRenderableTextureC1Ev',
-    ))
+    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRhiRenderableTextureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiRenderableTexture) -> None:
@@ -333,9 +332,9 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture(const
     #      QSSGRhiRenderableTexture &other)
-    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.call(
-        'ritual_ZN24QSSGRhiRenderableTextureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN24QSSGRhiRenderableTextureC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

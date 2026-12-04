@@ -294,10 +294,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZeqN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -324,10 +323,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator!=(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZneN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -353,10 +351,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator<(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZltN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZltN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -383,10 +380,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator<=(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZleN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZleN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -412,10 +408,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator>(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZgtN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgtN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -442,10 +437,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator>=(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZgeN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgeN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -504,9 +498,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  It operator+(It it, difference_type n)
-      address = Rituals.call(
-          'ritual_ZplN14QVersionNumber2ItEx', CuteMixin._valueOf(self), n,
-      )
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_ZplN14QVersionNumber2ItEx',
+          CuteMixin._valueOf(self), n)
       return QVersionNumber.It._cuteOwning(address)
 
     @overload.fallback
@@ -539,9 +533,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  It operator+(difference_type n, It it)
-      address = Rituals.call(
-          'ritual_ZplxN14QVersionNumber2ItE', n, CuteMixin._valueOf(self),
-      )
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_ZplxN14QVersionNumber2ItE', n,
+          CuteMixin._valueOf(self))
       return QVersionNumber.It._cuteOwning(address)
 
     @overload.fallback
@@ -601,9 +595,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  It operator-(It it, difference_type n)
-      address = Rituals.call(
-          'ritual_ZmiN14QVersionNumber2ItEx', CuteMixin._valueOf(self), n,
-      )
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_ZmiN14QVersionNumber2ItEx',
+          CuteMixin._valueOf(self), n)
       return QVersionNumber.It._cuteOwning(address)
 
     @overload(THIS)
@@ -621,10 +615,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  difference_type operator-(It lhs, It rhs)
-      return Rituals.call(
-          'ritual_ZmiN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZmiN14QVersionNumber2ItES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __sub__(self, *args: object) -> object:
@@ -677,9 +670,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QVersionNumber::It::It(const QVersionNumber *vn, qsizetype idx)
-      self._noteCreation(QVersionNumber.It, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber2ItC1EPKS_x', self._addressOf(vn), idx,
-      ))
+      self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QVersionNumber2ItC1EPKS_x',
+          self._addressOf(vn), idx))
 
     @overload()
     def __init__(self) -> None:
@@ -690,9 +683,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qversionnumber-it.html#It
       """
       #  QVersionNumber::It::It()
-      self._noteCreation(QVersionNumber.It, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber2ItC1Ev',
-      ))
+      self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QVersionNumber2ItC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVersionNumber.It) -> None:
@@ -710,9 +702,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QVersionNumber::It::It(const QVersionNumber::It &other)
-      self._noteCreation(QVersionNumber.It, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber2ItC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QVersionNumber2ItC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -819,10 +811,10 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool QVersionNumber::SegmentStorage::dataFitsInline(const int *data,
       #      qsizetype len)
       data = CuteMixin._memoryOf(data, ctypes.c_int, False)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtCore',
           'ritual_ZN14QVersionNumber14SegmentStorage14dataFitsInlineEPKix',
-          data[0], len,
-      )
+          data[0], len)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1113,9 +1105,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qversionnumber-segmentstorage.html
       """
       #  QVersionNumber::SegmentStorage::SegmentStorage()
-      self._noteCreation(QVersionNumber.SegmentStorage, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber14SegmentStorageC1Ev',
-      ))
+      self._noteCreation(
+          QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1Ev'))
 
     @overload(QList[int])
     def __init__(self, seg: QList[int]) -> None:
@@ -1137,10 +1129,11 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       """
       #  QVersionNumber::SegmentStorage::SegmentStorage(const QList<int>
       #      &seg)
-      self._noteCreation(QVersionNumber.SegmentStorage, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber14SegmentStorageC1ERK5QListIiE',
-          self._valueOf(seg),
-      ))
+      self._noteCreation(
+          QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN14QVersionNumber14SegmentStorageC1ERK5QListIiE',
+              self._valueOf(seg)))
 
     @overload(THIS)
     def __init__(self, other: QVersionNumber.SegmentStorage) -> None:
@@ -1161,10 +1154,10 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       """
       #  QVersionNumber::SegmentStorage::SegmentStorage(const SegmentStorage
       #      &other)
-      self._noteCreation(QVersionNumber.SegmentStorage, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber14SegmentStorageC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1ERKS0_',
+              self._valueOf(other)))
 
     @overload(object, object)
     def __init__(self, first: object, last: object) -> None:
@@ -1197,10 +1190,10 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #      const int *last)
       first = self._memoryOf(first, ctypes.c_int, False)
       last = self._memoryOf(last, ctypes.c_int, False)
-      self._noteCreation(QVersionNumber.SegmentStorage, lambda: Rituals.call(
-          'ritual_ZN14QVersionNumber14SegmentStorageC1EPKiS2_',
-          first[0], last[0],
-      ))
+      self._noteCreation(
+          QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1EPKiS2_',
+              first[0], last[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1290,10 +1283,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  int QVersionNumber::compare(const QVersionNumber &v1, const
     #      QVersionNumber &v2)
-    return Rituals.call(
-        'ritual_ZN14QVersionNumber7compareERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumber7compareERKS_S1_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -1323,10 +1315,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber QVersionNumber::commonPrefix(const QVersionNumber &v1,
     #      const QVersionNumber &v2)
-    address = Rituals.call(
-        'ritual_ZN14QVersionNumber12commonPrefixERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumber12commonPrefixERKS_S1_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
     return QVersionNumber._cuteOwning(address)
 
   @staticmethod
@@ -1354,10 +1345,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  QVersionNumber QVersionNumber::fromString(QAnyStringView string,
     #      qsizetype *suffixIndex)
     suffixIndex = ctypes.c_longlong()
-    address = Rituals.call(
-        'ritual_ZN14QVersionNumber10fromStringE14QAnyStringViewPx',
-        string, ctypes.addressof(suffixIndex),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumber10fromStringE14QAnyStringViewPx',
+        string, ctypes.addressof(suffixIndex))
     given = QVersionNumber._cuteOwning(address)
     return given, suffixIndex.value
 
@@ -1565,10 +1555,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1595,10 +1584,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1625,10 +1613,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZltRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1655,10 +1642,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1685,10 +1671,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<=(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZleRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1715,10 +1700,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>=(const QVersionNumber &lhs, const QVersionNumber &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK14QVersionNumberS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1742,9 +1726,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#QVersionNumber
     """
     #  QVersionNumber::QVersionNumber()
-    self._noteCreation(QVersionNumber, lambda: Rituals.call(
-        'ritual_ZN14QVersionNumberC1Ev',
-    ))
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumberC1Ev'))
 
   @overload(int)
   def __init__(self, maj: int) -> None:
@@ -1761,9 +1744,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QVersionNumber::QVersionNumber(int maj)
-    self._noteCreation(QVersionNumber, lambda: Rituals.call(
-        'ritual_ZN14QVersionNumberC1Ei', maj,
-    ))
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumberC1Ei', maj))
 
   @overload(int, int)
   def __init__(self, maj: int, min: int) -> None:
@@ -1783,9 +1765,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QVersionNumber::QVersionNumber(int maj, int min)
-    self._noteCreation(QVersionNumber, lambda: Rituals.call(
-        'ritual_ZN14QVersionNumberC1Eii', maj, min,
-    ))
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumberC1Eii', maj, min))
 
   @overload(int, int, int)
   def __init__(self, maj: int, min: int, mic: int) -> None:
@@ -1808,9 +1789,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QVersionNumber::QVersionNumber(int maj, int min, int mic)
-    self._noteCreation(QVersionNumber, lambda: Rituals.call(
-        'ritual_ZN14QVersionNumberC1Eiii', maj, min, mic,
-    ))
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumberC1Eiii', maj, min, mic))
 
   @overload(THIS)
   def __init__(self, other: QVersionNumber) -> None:
@@ -1828,9 +1808,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVersionNumber::QVersionNumber(const QVersionNumber &other)
-    self._noteCreation(QVersionNumber, lambda: Rituals.call(
-        'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

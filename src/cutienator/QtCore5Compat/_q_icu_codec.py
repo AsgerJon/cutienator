@@ -106,7 +106,8 @@ class QIcuCodec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QIcuCodec::availableCodecs()
-    address = Rituals.call('ritual_ZN9QIcuCodec15availableCodecsEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN9QIcuCodec15availableCodecsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 

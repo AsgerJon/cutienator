@@ -222,9 +222,9 @@ class QTemporaryFileName(CuteMixin, metaclass=MetaCute):
     """
     #  QTemporaryFileName::QTemporaryFileName(const QTemporaryFileName
     #      &other)
-    self._noteCreation(QTemporaryFileName, lambda: Rituals.call(
-        'ritual_ZN18QTemporaryFileNameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTemporaryFileName, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QTemporaryFileNameC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

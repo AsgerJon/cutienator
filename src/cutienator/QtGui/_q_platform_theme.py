@@ -375,10 +375,10 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QPlatformTheme::defaultThemeHint(ThemeHint hint)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN14QPlatformTheme16defaultThemeHintENS_9ThemeHintE',
-        hint.value,
-    )
+        hint.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -405,9 +405,9 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPlatformTheme::defaultStandardButtonText(int button)
-    return Rituals.call(
-        'ritual_ZN14QPlatformTheme25defaultStandardButtonTextEi', button,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPlatformTheme25defaultStandardButtonTextEi',
+        button)
 
   @staticmethod
   @overload(str)
@@ -432,9 +432,9 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPlatformTheme::removeMnemonics(const QString &original)
-    return Rituals.call(
-        'ritual_ZN14QPlatformTheme15removeMnemonicsERK7QString', original,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPlatformTheme15removeMnemonicsERK7QString',
+        original)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1152,9 +1152,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qplatformtheme.html#QPlatformTheme
     """
     #  QPlatformTheme::QPlatformTheme()
-    self._noteCreation(QPlatformTheme, lambda: Rituals.call(
-        'ritual_ZN14QPlatformThemeC1Ev',
-    ))
+    self._noteCreation(QPlatformTheme, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPlatformThemeC1Ev'))
 
   @overload(QPlatformThemePrivate)
   @overload(NoneType)
@@ -1174,10 +1173,9 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPlatformTheme::QPlatformTheme(QPlatformThemePrivate *priv)
-    self._noteCreation(QPlatformTheme, lambda: Rituals.call(
-        'ritual_ZN14QPlatformThemeC1EP21QPlatformThemePrivate',
-        self._addressOf(priv),
-    ))
+    self._noteCreation(QPlatformTheme, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QPlatformThemeC1EP21QPlatformThemePrivate',
+        self._addressOf(priv)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -224,12 +224,12 @@ class QGles2Sampler(QRhiSampler):
     #  QGles2Sampler::QGles2Sampler(QRhiImplementation *rhi, Filter
     #      magFilter, Filter minFilter, Filter mipmapMode, AddressMode u,
     #      AddressMode v, AddressMode w)
-    self._noteCreation(QGles2Sampler, lambda: Rituals.call(
+    self._noteCreation(QGles2Sampler, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QGles2SamplerC1EP18QRhiImplementationN11QRhiSampler6Fil'
-        'terES3_S3_NS2_11AddressModeES4_S4_',
-        self._addressOf(rhi), magFilter.value, minFilter.value,
-        mipmapMode.value, u.value, v.value, w.value,
-    ))
+        'terES3_S3_NS2_11AddressModeES4_S4_', self._addressOf(rhi),
+        magFilter.value, minFilter.value, mipmapMode.value, u.value, v.value,
+        w.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

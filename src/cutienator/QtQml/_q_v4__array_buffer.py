@@ -86,7 +86,8 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
       no object.
     """
     #  const QV4::VTable *QV4::ArrayBuffer::staticVTable()
-    address = Rituals.call('ritual_ZN3QV411ArrayBuffer12staticVTableEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411ArrayBuffer12staticVTableEv')
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -107,10 +108,10 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
       object.
     """
     #  void QV4::ArrayBuffer::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV411ArrayBuffer14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        CuteMixin._addressOf(b))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -141,11 +142,10 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
     """
     #  QV4::Object *QV4::ArrayBuffer::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV411ArrayBuffer16defaultPrototypeEPNS_15ExecutionEngine'
-        'E',
-        CuteMixin._addressOf(e),
-    )
+        'E', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

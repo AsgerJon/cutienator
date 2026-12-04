@@ -292,9 +292,9 @@ class QSqlDriverPrivate(QObjectPrivate):
       QSqlDriver.DbmsType.UnknownDbms.
     """
     #  QSqlDriverPrivate::QSqlDriverPrivate(QSqlDriver::DbmsType type)
-    self._noteCreation(QSqlDriverPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSqlDriverPrivateC1EN10QSqlDriver8DbmsTypeE', type.value,
-    ))
+    self._noteCreation(QSqlDriverPrivate, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlDriverPrivateC1EN10QSqlDriver8DbmsTypeE',
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

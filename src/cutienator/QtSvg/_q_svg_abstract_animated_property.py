@@ -125,11 +125,10 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     #  QSvgAbstractAnimatedProperty
     #      *QSvgAbstractAnimatedProperty::createAnimatedProperty(const
     #      QString &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN28QSvgAbstractAnimatedProperty22createAnimatedPropertyERK'
-        '7QString',
-        name,
-    )
+        '7QString', name)
     return QSvgAbstractAnimatedProperty._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,10 +493,11 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAbstractAnimatedProperty::QSvgAbstractAnimatedProperty(const
     #      QString &name, Type type)
-    self._noteCreation(QSvgAbstractAnimatedProperty, lambda: Rituals.call(
-        'ritual_ZN28QSvgAbstractAnimatedPropertyC1ERK7QStringNS_4TypeE',
-        name, type.value,
-    ))
+    self._noteCreation(
+        QSvgAbstractAnimatedProperty, lambda: Rituals.callFrom(
+            'QtSvg',
+            'ritual_ZN28QSvgAbstractAnimatedPropertyC1ERK7QStringNS_4TypeE',
+            name, type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

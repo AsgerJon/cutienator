@@ -143,9 +143,9 @@ class QShaderDataPropertyReader(Qt3DRender.PropertyReaderInterface):
     https://doc.qt.io/qt-6/qt3drender-qshaderdatapropertyreader.html
     """
     #  Qt3DRender::QShaderDataPropertyReader::QShaderDataPropertyReader()
-    self._noteCreation(QShaderDataPropertyReader, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1Ev',
-    ))
+    self._noteCreation(QShaderDataPropertyReader, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderDataPropertyReader) -> None:
@@ -167,10 +167,10 @@ class QShaderDataPropertyReader(Qt3DRender.PropertyReaderInterface):
     """
     #  Qt3DRender::QShaderDataPropertyReader::QShaderDataPropertyReader(const
     #      Qt3DRender::QShaderDataPropertyReader &other)
-    self._noteCreation(QShaderDataPropertyReader, lambda: Rituals.call(
+    self._noteCreation(QShaderDataPropertyReader, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

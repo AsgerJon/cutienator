@@ -138,10 +138,9 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
     """
     #  QString CandlestickBodyWicksAnimation::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29CandlestickBodyWicksAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN29CandlestickBodyWicksAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,12 +442,13 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
     #  CandlestickBodyWicksAnimation::CandlestickBodyWicksAnimation(
     #      Candlestick *candlestick, CandlestickAnimation *animation, int
     #      duration, QEasingCurve &curve)
-    self._noteCreation(CandlestickBodyWicksAnimation, lambda: Rituals.call(
-        'ritual_ZN29CandlestickBodyWicksAnimationC1EP11CandlestickP20Candle'
-        'stickAnimationiR12QEasingCurve',
-        self._addressOf(candlestick), self._addressOf(animation), duration,
-        self._addressOf(curve),
-    ))
+    self._noteCreation(
+        CandlestickBodyWicksAnimation, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN29CandlestickBodyWicksAnimationC1EP11CandlestickP20Can'
+            'dle' 'stickAnimationiR12QEasingCurve',
+            self._addressOf(candlestick), self._addressOf(animation),
+            duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

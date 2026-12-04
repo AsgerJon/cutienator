@@ -192,9 +192,8 @@ class QQuickLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicklayoutstyleinfo.html#QQuickLayoutStyleInfo
     """
     #  QQuickLayoutStyleInfo::QQuickLayoutStyleInfo()
-    self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN21QQuickLayoutStyleInfoC1Ev',
-    ))
+    self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN21QQuickLayoutStyleInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickLayoutStyleInfo) -> None:
@@ -215,9 +214,9 @@ class QQuickLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickLayoutStyleInfo::QQuickLayoutStyleInfo(const
     #      QQuickLayoutStyleInfo &other)
-    self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN21QQuickLayoutStyleInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN21QQuickLayoutStyleInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

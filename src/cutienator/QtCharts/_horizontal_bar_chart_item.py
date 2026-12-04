@@ -127,10 +127,9 @@ class HorizontalBarChartItem(AbstractBarChartItem):
     """
     #  QString HorizontalBarChartItem::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22HorizontalBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN22HorizontalBarChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,11 +227,11 @@ class HorizontalBarChartItem(AbstractBarChartItem):
     """
     #  HorizontalBarChartItem::HorizontalBarChartItem(QAbstractBarSeries
     #      *series, QGraphicsItem *item)
-    self._noteCreation(HorizontalBarChartItem, lambda: Rituals.call(
+    self._noteCreation(HorizontalBarChartItem, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN22HorizontalBarChartItemC1EP18QAbstractBarSeriesP13QGraph'
-        'icsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+        'icsItem', self._addressOf(series),
+        self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

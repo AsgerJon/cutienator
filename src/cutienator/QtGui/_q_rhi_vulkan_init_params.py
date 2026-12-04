@@ -92,9 +92,9 @@ class QRhiVulkanInitParams(QRhiInitParams):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QByteArrayList QRhiVulkanInitParams::preferredInstanceExtensions()
-    address = Rituals.call(
-        'ritual_ZN20QRhiVulkanInitParams27preferredInstanceExtensionsEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN20QRhiVulkanInitParams27preferredInstanceExtensionsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -115,10 +115,10 @@ class QRhiVulkanInitParams(QRhiInitParams):
     """
     #  QByteArrayList
     #      QRhiVulkanInitParams::preferredExtensionsForImportedDevice()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN20QRhiVulkanInitParams36preferredExtensionsForImportedDev'
-        'iceEv',
-    )
+        'iceEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -277,9 +277,8 @@ class QRhiVulkanInitParams(QRhiInitParams):
     https://doc.qt.io/qt-6/qrhivulkaninitparams.html#QRhiVulkanInitParams
     """
     #  QRhiVulkanInitParams::QRhiVulkanInitParams()
-    self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.call(
-        'ritual_ZN20QRhiVulkanInitParamsC1Ev',
-    ))
+    self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QRhiVulkanInitParamsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiVulkanInitParams) -> None:
@@ -300,9 +299,9 @@ class QRhiVulkanInitParams(QRhiInitParams):
     """
     #  QRhiVulkanInitParams::QRhiVulkanInitParams(const QRhiVulkanInitParams
     #      &other)
-    self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.call(
-        'ritual_ZN20QRhiVulkanInitParamsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QRhiVulkanInitParamsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

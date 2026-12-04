@@ -170,9 +170,8 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextobjecthandler.html#QTextObjectHandler
     """
     #  QTextObjectHandler::QTextObjectHandler()
-    self._noteCreation(QTextObjectHandler, lambda: Rituals.call(
-        'ritual_ZN18QTextObjectHandlerC1Ev',
-    ))
+    self._noteCreation(QTextObjectHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QTextObjectHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextObjectHandler) -> None:
@@ -193,9 +192,9 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QTextObjectHandler::QTextObjectHandler(const QTextObjectHandler
     #      &other)
-    self._noteCreation(QTextObjectHandler, lambda: Rituals.call(
-        'ritual_ZN18QTextObjectHandlerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextObjectHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QTextObjectHandlerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

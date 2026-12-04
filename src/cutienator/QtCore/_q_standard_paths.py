@@ -138,10 +138,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStandardPaths::writableLocation(StandardLocation type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths16writableLocationENS_16StandardLocationE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   @overload(StandardLocation)
@@ -166,11 +166,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QStandardPaths::standardLocations(StandardLocation type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths17standardLocationsENS_16StandardLocation'
-        'E',
-        type.value,
-    )
+        'E', type.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -208,11 +207,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QString QStandardPaths::locate(StandardLocation type, const QString
     #      &fileName, LocateOptions options)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths6locateENS_16StandardLocationERK7QString6'
-        'QFlagsINS_12LocateOptionEE',
-        type.value, fileName, options.value,
-    )
+        'QFlagsINS_12LocateOptionEE', type.value, fileName, options.value)
 
   @staticmethod
   @overload(StandardLocation, str)
@@ -249,11 +247,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QStandardPaths::locateAll(StandardLocation type, const
     #      QString &fileName, LocateOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths9locateAllENS_16StandardLocationERK7QStri'
-        'ng6QFlagsINS_12LocateOptionEE',
-        type.value, fileName, options.value,
-    )
+        'ng6QFlagsINS_12LocateOptionEE', type.value, fileName, options.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -277,10 +274,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QStandardPaths::displayName(StandardLocation type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths11displayNameENS_16StandardLocationE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   @overload(str)
@@ -317,10 +314,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     #      const QStringList &paths)
     if paths is None:
       paths = QStringList()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStandardPaths14findExecutableERK7QStringRK5QListIS0_E',
-        executableName, CuteMixin._valueOf(paths),
-    )
+        executableName, CuteMixin._valueOf(paths))
 
   @staticmethod
   @overload(bool)
@@ -338,7 +335,9 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardPaths::setTestModeEnabled(bool testMode)
-    Rituals.call('ritual_ZN14QStandardPaths18setTestModeEnabledEb', testMode)
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QStandardPaths18setTestModeEnabledEb',
+        testMode)
 
   @staticmethod
   def isTestModeEnabled() -> bool:
@@ -349,7 +348,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstandardpaths.html#isTestModeEnabled
     """
     #  bool QStandardPaths::isTestModeEnabled()
-    return Rituals.call('ritual_ZN14QStandardPaths17isTestModeEnabledEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QStandardPaths17isTestModeEnabledEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,9 +403,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStandardPaths::QStandardPaths(const QStandardPaths &other)
-    self._noteCreation(QStandardPaths, lambda: Rituals.call(
-        'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStandardPaths, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

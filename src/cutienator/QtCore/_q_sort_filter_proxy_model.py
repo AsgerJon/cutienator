@@ -200,10 +200,9 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       The text Qt gave back.
     """
     #  QString QSortFilterProxyModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QSortFilterProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSortFilterProxyModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1738,10 +1737,9 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSortFilterProxyModel::QSortFilterProxyModel(QObject *parent)
-    self._noteCreation(QSortFilterProxyModel, lambda: Rituals.call(
-        'ritual_ZN21QSortFilterProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSortFilterProxyModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSortFilterProxyModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

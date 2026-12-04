@@ -140,9 +140,9 @@ class QBarSeriesPrivate(QAbstractBarSeriesPrivate):
       object.
     """
     #  QBarSeriesPrivate::QBarSeriesPrivate(QBarSeries *q)
-    self._noteCreation(QBarSeriesPrivate, lambda: Rituals.call(
-        'ritual_ZN17QBarSeriesPrivateC1EP10QBarSeries', self._addressOf(q),
-    ))
+    self._noteCreation(QBarSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN17QBarSeriesPrivateC1EP10QBarSeries',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

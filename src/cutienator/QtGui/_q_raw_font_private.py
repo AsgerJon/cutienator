@@ -107,10 +107,9 @@ class QRawFontPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QRawFontPrivate *QRawFontPrivate::get(const QRawFont &font)
-    address = Rituals.call(
-        'ritual_ZN15QRawFontPrivate3getERK8QRawFont',
-        CuteMixin._valueOf(font),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QRawFontPrivate3getERK8QRawFont',
+        CuteMixin._valueOf(font))
     return QRawFontPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,9 +317,8 @@ class QRawFontPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrawfontprivate.html#QRawFontPrivate
     """
     #  QRawFontPrivate::QRawFontPrivate()
-    self._noteCreation(QRawFontPrivate, lambda: Rituals.call(
-        'ritual_ZN15QRawFontPrivateC1Ev',
-    ))
+    self._noteCreation(QRawFontPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QRawFontPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRawFontPrivate) -> None:
@@ -339,9 +337,8 @@ class QRawFontPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRawFontPrivate::QRawFontPrivate(const QRawFontPrivate &other)
-    self._noteCreation(QRawFontPrivate, lambda: Rituals.call(
-        'ritual_ZN15QRawFontPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRawFontPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QRawFontPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

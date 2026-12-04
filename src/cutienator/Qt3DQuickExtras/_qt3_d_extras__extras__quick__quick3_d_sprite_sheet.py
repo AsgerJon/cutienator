@@ -138,10 +138,10 @@ class Quick3DSpriteSheet(QObject):
     """
     #  QString Qt3DExtras::Extras::Quick::Quick3DSpriteSheet::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick18Quick3DSpriteSheet2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,10 +254,10 @@ class Quick3DSpriteSheet(QObject):
     """
     #  Qt3DExtras::Extras::Quick::Quick3DSpriteSheet::Quick3DSpriteSheet(
     #      QObject *parent)
-    self._noteCreation(Quick3DSpriteSheet, lambda: Rituals.call(
+    self._noteCreation(Quick3DSpriteSheet, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick18Quick3DSpriteSheetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

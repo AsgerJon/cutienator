@@ -206,10 +206,9 @@ class QComboBox(QWidget):
       The text Qt gave back.
     """
     #  QString QComboBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QComboBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QComboBox2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1407,9 +1406,9 @@ class QComboBox(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QComboBox::QComboBox(QWidget *parent)
-    self._noteCreation(QComboBox, lambda: Rituals.call(
-        'ritual_ZN9QComboBoxC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QComboBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QComboBoxPrivate, QWidget)
   @overload(QComboBoxPrivate, NoneType)
@@ -1436,10 +1435,9 @@ class QComboBox(QWidget):
       object.
     """
     #  QComboBox::QComboBox(QComboBoxPrivate &a0, QWidget *a1)
-    self._noteCreation(QComboBox, lambda: Rituals.call(
-        'ritual_ZN9QComboBoxC1ER16QComboBoxPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+    self._noteCreation(QComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QComboBoxC1ER16QComboBoxPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -88,9 +88,9 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QtWayland::HardwareLayerIntegrationFactory::keys()
-    address = Rituals.call(
-        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory4keysEv',
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory4keysEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -128,11 +128,10 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  HardwareLayerIntegration
     #      *QtWayland::HardwareLayerIntegrationFactory::create(const QString
     #      &name, const QStringList &args)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory6createERK7QSt'
-        'ringRK5QListIS1_E',
-        name, CuteMixin._valueOf(args),
-    )
+        'ringRK5QListIS1_E', name, CuteMixin._valueOf(args))
     return QtWayland.HardwareLayerIntegration._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,9 +201,10 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QtWayland::HardwareLayerIntegrationFactory::
     #      HardwareLayerIntegrationFactory()
-    self._noteCreation(HardwareLayerIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev',
-    ))
+    self._noteCreation(
+        HardwareLayerIntegrationFactory, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: HardwareLayerIntegrationFactory) -> None:
@@ -228,10 +228,11 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QtWayland::HardwareLayerIntegrationFactory::
     #      HardwareLayerIntegrationFactory(const
     #      QtWayland::HardwareLayerIntegrationFactory &other)
-    self._noteCreation(HardwareLayerIntegrationFactory, lambda: Rituals.call(
-        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        HardwareLayerIntegrationFactory, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

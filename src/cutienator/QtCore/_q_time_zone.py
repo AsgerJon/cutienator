@@ -276,9 +276,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qtimezone-data.html#Data
       """
       #  QTimeZone::Data::Data()
-      self._noteCreation(QTimeZone.Data, lambda: Rituals.call(
-          'ritual_ZN9QTimeZone4DataC1Ev',
-      ))
+      self._noteCreation(QTimeZone.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QTimeZone4DataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,9 +566,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qtimezone-offsetdata.html#OffsetData
       """
       #  QTimeZone::OffsetData::OffsetData()
-      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.call(
-          'ritual_ZN9QTimeZone10OffsetDataC1Ev',
-      ))
+      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QTimeZone10OffsetDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QTimeZone.OffsetData) -> None:
@@ -589,9 +587,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       """
       #  QTimeZone::OffsetData::OffsetData(const QTimeZone::OffsetData
       #      &other)
-      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.call(
-          'ritual_ZN9QTimeZone10OffsetDataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QTimeZone10OffsetDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -791,10 +789,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(ShortData lhs, ShortData rhs)
-      return Rituals.call(
-          'ritual_ZeqN9QTimeZone9ShortDataES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqN9QTimeZone9ShortDataES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -830,10 +827,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         Passed on as it is. May be left out, as in Qt: it is then 0.
       """
       #  QTimeZone::ShortData::ShortData(Qt::TimeSpec spec, int secondsAhead)
-      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.call(
-          'ritual_ZN9QTimeZone9ShortDataC1EN2Qt8TimeSpecEi',
-          spec.value, secondsAhead,
-      ))
+      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QTimeZone9ShortDataC1EN2Qt8TimeSpecEi',
+          spec.value, secondsAhead))
 
     @overload(THIS)
     def __init__(self, other: QTimeZone.ShortData) -> None:
@@ -852,9 +848,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QTimeZone::ShortData::ShortData(const QTimeZone::ShortData &other)
-      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.call(
-          'ritual_ZN9QTimeZone9ShortDataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QTimeZone9ShortDataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -905,11 +901,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     """
     #  QTimeZone QTimeZone::fromDurationAheadOfUtc(std::chrono::seconds
     #      offset)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QTimeZone22fromDurationAheadOfUtcENSt6chrono8durationIlS'
-        't5ratioILl1ELl1EEEE',
-        offset,
-    )
+        't5ratioILl1ELl1EEEE', offset)
     return QTimeZone._cuteOwning(address)
 
   @staticmethod
@@ -934,9 +929,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QTimeZone around the copy Qt gave back. Python owns it.
     """
     #  QTimeZone QTimeZone::fromSecondsAheadOfUtc(int offset)
-    address = Rituals.call(
-        'ritual_ZN9QTimeZone21fromSecondsAheadOfUtcEi', offset,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone21fromSecondsAheadOfUtcEi', offset)
     return QTimeZone._cuteOwning(address)
 
   @staticmethod
@@ -954,9 +948,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QTimeZone::isUtcOrFixedOffset(Qt::TimeSpec spec)
-    return Rituals.call(
-        'ritual_ZN9QTimeZone18isUtcOrFixedOffsetEN2Qt8TimeSpecE', spec.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone18isUtcOrFixedOffsetEN2Qt8TimeSpecE',
+        spec.value)
 
   @overload()
   def isUtcOrFixedOffset(self) -> bool:
@@ -982,7 +976,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QTimeZone::systemTimeZoneId()
-    address = Rituals.call('ritual_ZN9QTimeZone16systemTimeZoneIdEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone16systemTimeZoneIdEv')
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1000,7 +995,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QTimeZone around the copy Qt gave back. Python owns it.
     """
     #  QTimeZone QTimeZone::systemTimeZone()
-    address = Rituals.call('ritual_ZN9QTimeZone14systemTimeZoneEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone14systemTimeZoneEv')
     return QTimeZone._cuteOwning(address)
 
   @staticmethod
@@ -1017,7 +1013,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QTimeZone around the copy Qt gave back. Python owns it.
     """
     #  QTimeZone QTimeZone::utc()
-    address = Rituals.call('ritual_ZN9QTimeZone3utcEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN9QTimeZone3utcEv')
     return QTimeZone._cuteOwning(address)
 
   @staticmethod
@@ -1038,10 +1034,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTimeZone::isTimeZoneIdAvailable(QByteArrayView ianaId)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QTimeZone21isTimeZoneIdAvailableE14QByteArrayView',
-        CuteMixin._valueOf(ianaId),
-    )
+        CuteMixin._valueOf(ianaId))
 
   @staticmethod
   @overload()
@@ -1059,7 +1055,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QTimeZone::availableTimeZoneIds()
-    address = Rituals.call('ritual_ZN9QTimeZone20availableTimeZoneIdsEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone20availableTimeZoneIdsEv')
     from . import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -1086,9 +1083,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QTimeZone::availableTimeZoneIds(int offsetSeconds)
-    address = Rituals.call(
-        'ritual_ZN9QTimeZone20availableTimeZoneIdsEi', offsetSeconds,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone20availableTimeZoneIdsEi',
+        offsetSeconds)
     from . import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -1115,10 +1112,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QTimeZone::ianaIdToWindowsId(const QByteArray &ianaId)
-    address = Rituals.call(
-        'ritual_ZN9QTimeZone17ianaIdToWindowsIdERK10QByteArray',
-        CuteMixin._valueOf(ianaId),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone17ianaIdToWindowsIdERK10QByteArray',
+        CuteMixin._valueOf(ianaId))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1147,10 +1143,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QTimeZone::windowsIdToDefaultIanaId(const QByteArray
     #      &windowsId)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QTimeZone24windowsIdToDefaultIanaIdERK10QByteArray',
-        CuteMixin._valueOf(windowsId),
-    )
+        CuteMixin._valueOf(windowsId))
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1178,10 +1174,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QTimeZone::windowsIdToIanaIds(const QByteArray
     #      &windowsId)
-    address = Rituals.call(
-        'ritual_ZN9QTimeZone18windowsIdToIanaIdsERK10QByteArray',
-        CuteMixin._valueOf(windowsId),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZone18windowsIdToIanaIdsERK10QByteArray',
+        CuteMixin._valueOf(windowsId))
     from . import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -1705,10 +1700,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QTimeZone &lhs, const QTimeZone &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QTimeZoneS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QTimeZoneS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1734,10 +1728,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QTimeZone &lhs, const QTimeZone &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QTimeZoneS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QTimeZoneS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1771,10 +1764,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &ds, const QTimeZone &tz)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK9QTimeZone',
-        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QDataStreamRK9QTimeZone',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self))
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1799,10 +1791,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QTimeZone &tz)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK9QTimeZone',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zls6QDebugRK9QTimeZone', CuteMixin._valueOf(dbg),
+        CuteMixin._valueOf(self))
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1835,9 +1826,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QTimeZone::QTimeZone(ShortData sd)
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1ENS_9ShortDataE', self._valueOf(sd),
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1ENS_9ShortDataE', self._valueOf(sd)))
 
   @overload()
   def __init__(self) -> None:
@@ -1848,9 +1838,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#QTimeZone
     """
     #  QTimeZone::QTimeZone()
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1Ev',
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1Ev'))
 
   @overload(Initialization)
   def __init__(self, spec: Initialization) -> None:
@@ -1867,9 +1856,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QTimeZone::QTimeZone(Initialization spec)
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1ENS_14InitializationE', spec.value,
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1ENS_14InitializationE', spec.value))
 
   @overload(int)
   def __init__(self, offsetSeconds: int) -> None:
@@ -1886,9 +1874,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTimeZone::QTimeZone(int offsetSeconds)
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1Ei', offsetSeconds,
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1Ei', offsetSeconds))
 
   @overload(QByteArray)
   def __init__(self, ianaId: QByteArray) -> None:
@@ -1906,9 +1893,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTimeZone::QTimeZone(const QByteArray &ianaId)
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1ERK10QByteArray', self._valueOf(ianaId),
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1ERK10QByteArray',
+        self._valueOf(ianaId)))
 
   @overload(THIS)
   def __init__(self, other: QTimeZone) -> None:
@@ -1926,9 +1913,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QTimeZone::QTimeZone(const QTimeZone &other)
-    self._noteCreation(QTimeZone, lambda: Rituals.call(
-        'ritual_ZN9QTimeZoneC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeZoneC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

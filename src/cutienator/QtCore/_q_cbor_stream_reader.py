@@ -697,9 +697,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
     """
     #  QCborStreamReader::QCborStreamReader()
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1Ev',
-    ))
+    self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1Ev'))
 
   @overload(bytes)
   def __init__(self, data: bytes) -> None:
@@ -719,9 +718,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
       are.
     """
     #  QCborStreamReader::QCborStreamReader(const char *data, qsizetype len)
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data),
-    ))
+    self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data)))
 
   @overload(QByteArray)
   def __init__(self, data: QByteArray) -> None:
@@ -741,9 +739,9 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCborStreamReader::QCborStreamReader(const QByteArray &data)
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1ERK10QByteArray', self._valueOf(data),
-    ))
+    self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1ERK10QByteArray',
+        self._valueOf(data)))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -764,10 +762,9 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCborStreamReader::QCborStreamReader(QIODevice *device)
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1EP9QIODevice',
-        self._addressOf(device),
-    ))
+    self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1EP9QIODevice',
+        self._addressOf(device)))
 
   @overload(object, int)
   def __init__(self, data: object, len: int) -> None:
@@ -795,9 +792,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
     #      len)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len,
-    ))
+    self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

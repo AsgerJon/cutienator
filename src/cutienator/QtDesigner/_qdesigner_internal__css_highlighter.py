@@ -154,10 +154,10 @@ class CssHighlighter(QSyntaxHighlighter):
     """
     #  QString qdesigner_internal::CssHighlighter::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14CssHighlighter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,11 +266,11 @@ class CssHighlighter(QSyntaxHighlighter):
     """
     #  qdesigner_internal::CssHighlighter::CssHighlighter(const
     #      CssHighlightColors &colors, QTextDocument *document)
-    self._noteCreation(CssHighlighter, lambda: Rituals.call(
+    self._noteCreation(CssHighlighter, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14CssHighlighterC1ERKNS_18CssHighligh'
-        'tColorsEP13QTextDocument',
-        self._valueOf(colors), self._addressOf(document),
-    ))
+        'tColorsEP13QTextDocument', self._valueOf(colors),
+        self._addressOf(document)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

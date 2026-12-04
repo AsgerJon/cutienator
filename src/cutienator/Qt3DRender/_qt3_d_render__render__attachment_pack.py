@@ -175,9 +175,8 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-attachmentpack.html
     """
     #  Qt3DRender::Render::AttachmentPack::AttachmentPack()
-    self._noteCreation(AttachmentPack, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render14AttachmentPackC1Ev',
-    ))
+    self._noteCreation(AttachmentPack, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14AttachmentPackC1Ev'))
 
   @overload(
       WAIT['Qt3DRender.Render.RenderTarget'],
@@ -243,13 +242,12 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
     #      QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)
     if drawBuffers is None:
       drawBuffers = QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]()
-    self._noteCreation(AttachmentPack, lambda: Rituals.call(
+    self._noteCreation(AttachmentPack, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render14AttachmentPackC1EPKNS0_12RenderTarge'
         'tEPNS0_17AttachmentManagerERK5QListINS_19QRenderTargetOutput15Atta'
-        'chmentPointEE',
-        self._addressOf(target), self._addressOf(attachmentManager),
-        self._valueOf(drawBuffers),
-    ))
+        'chmentPointEE', self._addressOf(target),
+        self._addressOf(attachmentManager), self._valueOf(drawBuffers)))
 
   @overload(THIS)
   def __init__(self, other: AttachmentPack) -> None:
@@ -271,10 +269,9 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::AttachmentPack::AttachmentPack(const
     #      Qt3DRender::Render::AttachmentPack &other)
-    self._noteCreation(AttachmentPack, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render14AttachmentPackC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(AttachmentPack, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14AttachmentPackC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

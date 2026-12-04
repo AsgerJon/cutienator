@@ -153,10 +153,9 @@ class QAbstractItemDelegate(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractItemDelegate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QAbstractItemDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QAbstractItemDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,10 +541,9 @@ class QAbstractItemDelegate(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractItemDelegate::QAbstractItemDelegate(QObject *parent)
-    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.call(
-        'ritual_ZN21QAbstractItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QAbstractItemDelegateC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -576,11 +574,11 @@ class QAbstractItemDelegate(QObject):
     """
     #  QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0,
     #      QObject *parent)
-    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.call(
+    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(dd, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

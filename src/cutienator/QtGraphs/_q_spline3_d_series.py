@@ -147,10 +147,9 @@ class QSpline3DSeries(QScatter3DSeries):
       The text Qt gave back.
     """
     #  QString QSpline3DSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QSpline3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN15QSpline3DSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,10 +440,10 @@ class QSpline3DSeries(QScatter3DSeries):
     """
     #  QSpline3DSeries::QSpline3DSeries(QScatterDataProxy *dataProxy, QObject
     #      *parent)
-    self._noteCreation(QSpline3DSeries, lambda: Rituals.call(
+    self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN15QSpline3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -465,10 +464,9 @@ class QSpline3DSeries(QScatter3DSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSpline3DSeries::QSpline3DSeries(QObject *parent)
-    self._noteCreation(QSpline3DSeries, lambda: Rituals.call(
-        'ritual_ZN15QSpline3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN15QSpline3DSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSpline3DSeriesPrivate)
   @overload(QSpline3DSeriesPrivate, QObject)
@@ -499,10 +497,10 @@ class QSpline3DSeries(QScatter3DSeries):
     """
     #  QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
     #      *parent)
-    self._noteCreation(QSpline3DSeries, lambda: Rituals.call(
+    self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN15QSpline3DSeriesC1ER22QSpline3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

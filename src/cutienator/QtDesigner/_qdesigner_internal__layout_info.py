@@ -134,11 +134,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void qdesigner_internal::LayoutInfo::deleteLayout(const
     #      QDesignerFormEditorInterface *core, QWidget *widget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo12deleteLayoutEPK28QDesig'
-        'nerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(widget),
-    )
+        'nerFormEditorInterfaceP7QWidget', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(widget))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -176,11 +176,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Type qdesigner_internal::LayoutInfo::layoutType(const
     #      QDesignerFormEditorInterface *core, const QWidget *w)
-    return LayoutInfo.Type(Rituals.call(
+    return LayoutInfo.Type(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo10layoutTypeEPK28QDesigne'
-        'rFormEditorInterfacePK7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-    ))
+        'rFormEditorInterfacePK7QWidget', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(w)))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QLayout)
@@ -216,11 +216,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Type qdesigner_internal::LayoutInfo::layoutType(const
     #      QDesignerFormEditorInterface *core, const QLayout *layout)
-    return LayoutInfo.Type(Rituals.call(
+    return LayoutInfo.Type(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo10layoutTypeEPK28QDesigne'
-        'rFormEditorInterfacePK7QLayout',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(layout),
-    ))
+        'rFormEditorInterfacePK7QLayout', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(layout)))
 
   @staticmethod
   @overload(str)
@@ -247,10 +247,10 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Type qdesigner_internal::LayoutInfo::layoutType(const QString
     #      &typeName)
-    return LayoutInfo.Type(Rituals.call(
+    return LayoutInfo.Type(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo10layoutTypeERK7QString',
-        typeName,
-    ))
+        typeName))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -302,11 +302,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     #      QDesignerFormEditorInterface *core, const QWidget *w, QLayout
     #      **layout)
     layout = CuteMixin._memoryOf(layout, ctypes.c_void_p, True)
-    return LayoutInfo.Type(Rituals.call(
+    return LayoutInfo.Type(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo17managedLayoutTypeEPK28Q'
         'DesignerFormEditorInterfacePK7QWidgetPP7QLayout',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w), layout[0],
-    ))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w), layout[0]))
 
   @staticmethod
   @overload(Type)
@@ -330,10 +330,10 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString qdesigner_internal::LayoutInfo::layoutName(Type t)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo10layoutNameENS0_4TypeE',
-        t.value,
-    )
+        t.value)
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QLayout)
@@ -371,11 +371,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWidget *qdesigner_internal::LayoutInfo::layoutParent(const
     #      QDesignerFormEditorInterface *core, QLayout *layout)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo12layoutParentEPK28QDesig'
-        'nerFormEditorInterfaceP7QLayout',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(layout),
-    )
+        'nerFormEditorInterfaceP7QLayout', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(layout))
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -432,12 +432,12 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     #      *isManaged, QLayout **layout)
     layout = CuteMixin._memoryOf(layout, ctypes.c_void_p, True)
     isManaged = ctypes.c_bool()
-    given = LayoutInfo.Type(Rituals.call(
+    given = LayoutInfo.Type(Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo17laidoutWidgetTypeEPK28Q'
         'DesignerFormEditorInterfaceP7QWidgetPbPP7QLayout',
         CuteMixin._addressOf(core), CuteMixin._addressOf(widget),
-        ctypes.addressof(isManaged), layout[0],
-    ))
+        ctypes.addressof(isManaged), layout[0]))
     return given, isManaged.value
 
   @staticmethod
@@ -469,11 +469,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool qdesigner_internal::LayoutInfo::isWidgetLaidout(const
     #      QDesignerFormEditorInterface *core, QWidget *widget)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo15isWidgetLaidoutEPK28QDe'
-        'signerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(widget),
-    )
+        'signerFormEditorInterfaceP7QWidget', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(widget))
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -511,11 +511,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QLayout *qdesigner_internal::LayoutInfo::managedLayout(const
     #      QDesignerFormEditorInterface *core, const QWidget *widget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo13managedLayoutEPK28QDesi'
-        'gnerFormEditorInterfacePK7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(widget),
-    )
+        'gnerFormEditorInterfacePK7QWidget', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(widget))
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
 
@@ -553,11 +553,11 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QLayout *qdesigner_internal::LayoutInfo::managedLayout(const
     #      QDesignerFormEditorInterface *core, QLayout *layout)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo13managedLayoutEPK28QDesi'
-        'gnerFormEditorInterfaceP7QLayout',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(layout),
-    )
+        'gnerFormEditorInterfaceP7QLayout', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(layout))
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
 
@@ -588,11 +588,10 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QLayout *qdesigner_internal::LayoutInfo::internalLayout(const QWidget
     #      *widget)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo14internalLayoutEPK7QWidg'
-        'et',
-        CuteMixin._addressOf(widget),
-    )
+        'et', CuteMixin._addressOf(widget))
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
 
@@ -615,11 +614,10 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool qdesigner_internal::LayoutInfo::isEmptyItem(QLayoutItem *item)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal10LayoutInfo11isEmptyItemEP11QLayoutI'
-        'tem',
-        CuteMixin._addressOf(item, 'QLayoutItem'),
-    )
+        'tem', CuteMixin._addressOf(item, 'QLayoutItem'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,9 +683,8 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-layoutinfo.html#LayoutInfo
     """
     #  qdesigner_internal::LayoutInfo::LayoutInfo()
-    self._noteCreation(LayoutInfo, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal10LayoutInfoC1Ev',
-    ))
+    self._noteCreation(LayoutInfo, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10LayoutInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: LayoutInfo) -> None:
@@ -709,10 +706,9 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::LayoutInfo::LayoutInfo(const
     #      qdesigner_internal::LayoutInfo &other)
-    self._noteCreation(LayoutInfo, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal10LayoutInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(LayoutInfo, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal10LayoutInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

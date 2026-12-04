@@ -164,9 +164,8 @@ class QFlag(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QFlag::QFlag(int value)
-    self._noteCreation(QFlag, lambda: Rituals.call(
-        'ritual_ZN5QFlagC1Ei', value,
-    ))
+    self._noteCreation(QFlag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFlagC1Ei', value))
 
   @overload(THIS)
   def __init__(self, other: QFlag) -> None:
@@ -183,9 +182,8 @@ class QFlag(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QFlag, which stays Python's own.
     """
     #  QFlag::QFlag(const QFlag &other)
-    self._noteCreation(QFlag, lambda: Rituals.call(
-        'ritual_ZN5QFlagC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFlag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QFlagC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

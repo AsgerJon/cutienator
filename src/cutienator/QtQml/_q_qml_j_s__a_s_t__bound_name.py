@@ -251,12 +251,11 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::AST::BoundName::BoundName(const QString &id, const
     #      QQmlJS::SourceLocation &location, TypeAnnotation *typeAnnotation,
     #      Type type)
-    self._noteCreation(BoundName, lambda: Rituals.call(
+    self._noteCreation(BoundName, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST9BoundNameC1ERK7QStringRKNS_14SourceLocationEP'
-        'NS0_14TypeAnnotationENS1_4TypeE',
-        id, self._valueOf(location), self._addressOf(typeAnnotation),
-        type.value,
-    ))
+        'NS0_14TypeAnnotationENS1_4TypeE', id, self._valueOf(location),
+        self._addressOf(typeAnnotation), type.value))
 
   @overload()
   def __init__(self) -> None:
@@ -268,9 +267,8 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-ast-boundname.html#BoundName
     """
     #  QQmlJS::AST::BoundName::BoundName()
-    self._noteCreation(BoundName, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST9BoundNameC1Ev',
-    ))
+    self._noteCreation(BoundName, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST9BoundNameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BoundName) -> None:
@@ -289,9 +287,9 @@ class BoundName(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QQmlJS::AST::BoundName::BoundName(const QQmlJS::AST::BoundName &other)
-    self._noteCreation(BoundName, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(BoundName, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

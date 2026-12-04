@@ -185,10 +185,9 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCborStreamWriter::QCborStreamWriter(QIODevice *device)
-    self._noteCreation(QCborStreamWriter, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamWriterC1EP9QIODevice',
-        self._addressOf(device),
-    ))
+    self._noteCreation(QCborStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamWriterC1EP9QIODevice',
+        self._addressOf(device)))
 
   @overload(QByteArray)
   def __init__(self, data: Optional[QByteArray]) -> None:
@@ -208,10 +207,9 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCborStreamWriter::QCborStreamWriter(QByteArray *data)
-    self._noteCreation(QCborStreamWriter, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamWriterC1EP10QByteArray',
-        self._addressOf(data),
-    ))
+    self._noteCreation(QCborStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCborStreamWriterC1EP10QByteArray',
+        self._addressOf(data)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

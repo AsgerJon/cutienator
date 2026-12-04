@@ -486,10 +486,9 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsEllipseItem::QGraphicsEllipseItem(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsEllipseItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QGraphicsEllipseItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(QRectF)
   @overload(QRectF, QGraphicsItem)
@@ -520,10 +519,10 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsEllipseItem::QGraphicsEllipseItem(const QRectF &rect,
     #      QGraphicsItem *parent)
-    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.call(
+    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QGraphicsEllipseItemC1ERK6QRectFP13QGraphicsItem',
-        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem'),
-    ))
+        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem')))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -565,10 +564,10 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     """
     #  QGraphicsEllipseItem::QGraphicsEllipseItem(qreal x, qreal y, qreal w,
     #      qreal h, QGraphicsItem *parent)
-    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.call(
-        'ritual_ZN20QGraphicsEllipseItemC1EddddP13QGraphicsItem',
-        x, y, w, h, self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
+        'QtWidgets',
+        'ritual_ZN20QGraphicsEllipseItemC1EddddP13QGraphicsItem', x, y, w, h,
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

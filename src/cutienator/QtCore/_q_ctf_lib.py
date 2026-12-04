@@ -130,10 +130,9 @@ class QCtfLib(QObject):
       The text Qt gave back.
     """
     #  QString QCtfLib::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QCtfLib2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QCtfLib2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

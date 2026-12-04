@@ -298,9 +298,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         """
         #  QVkCommandBuffer::Command::Args::Args()
         self._noteCreation(
-            QVkCommandBuffer.Command.Args, lambda: Rituals.call(
-                'ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev',
-            ))
+            QVkCommandBuffer.Command.Args, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QVkCommandBuffer.Command.Args) -> None:
@@ -323,10 +322,9 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         #  QVkCommandBuffer::Command::Args::Args(const
         #      QVkCommandBuffer::Command::Args &other)
         self._noteCreation(
-            QVkCommandBuffer.Command.Args, lambda: Rituals.call(
-                'ritual_ZN16QVkCommandBuffer7Command4ArgsC1ERKS1_',
-                self._valueOf(other),
-            ))
+            QVkCommandBuffer.Command.Args, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN16QVkCommandBuffer7Command4ArgsC1ERKS1_',
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,9 +445,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       https://doc.qt.io/qt-6/qvkcommandbuffer-command.html#Command
       """
       #  QVkCommandBuffer::Command::Command()
-      self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.call(
-          'ritual_ZN16QVkCommandBuffer7CommandC1Ev',
-      ))
+      self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QVkCommandBuffer7CommandC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkCommandBuffer.Command) -> None:
@@ -470,10 +467,9 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       """
       #  QVkCommandBuffer::Command::Command(const QVkCommandBuffer::Command
       #      &other)
-      self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.call(
-          'ritual_ZN16QVkCommandBuffer7CommandC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QVkCommandBuffer7CommandC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,10 +725,11 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         #  QVkCommandBuffer::ComputePassState::AccessFlagsAndIsNew::
         #      AccessFlagsAndIsNew()
         self._noteCreation(
-            QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew, lambda: Rituals.call(
+            QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlags'
-                'AndIsNewC1Ev',
-            ))
+                'AndIsNewC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -762,11 +759,11 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         #      QVkCommandBuffer::ComputePassState::AccessFlagsAndIsNew
         #      &other)
         self._noteCreation(
-            QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew, lambda: Rituals.call(
+            QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlags'
-                'AndIsNewC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'AndIsNewC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -857,9 +854,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       """
       #  QVkCommandBuffer::ComputePassState::ComputePassState()
       self._noteCreation(
-          QVkCommandBuffer.ComputePassState, lambda: Rituals.call(
-              'ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev',
-          ))
+          QVkCommandBuffer.ComputePassState, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVkCommandBuffer.ComputePassState) -> None:
@@ -882,10 +878,10 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       #  QVkCommandBuffer::ComputePassState::ComputePassState(const
       #      QVkCommandBuffer::ComputePassState &other)
       self._noteCreation(
-          QVkCommandBuffer.ComputePassState, lambda: Rituals.call(
+          QVkCommandBuffer.ComputePassState, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN16QVkCommandBuffer16ComputePassStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1514,10 +1510,9 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       object.
     """
     #  QVkCommandBuffer::QVkCommandBuffer(QRhiImplementation *rhi)
-    self._noteCreation(QVkCommandBuffer, lambda: Rituals.call(
-        'ritual_ZN16QVkCommandBufferC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QVkCommandBuffer, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QVkCommandBufferC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

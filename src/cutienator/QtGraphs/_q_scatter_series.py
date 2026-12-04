@@ -123,10 +123,9 @@ class QScatterSeries(QXYSeries):
       The text Qt gave back.
     """
     #  QString QScatterSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QScatterSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14QScatterSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,10 +242,10 @@ class QScatterSeries(QXYSeries):
     """
     #  QScatterSeries::QScatterSeries(QScatterSeriesPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QScatterSeries, lambda: Rituals.call(
+    self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN14QScatterSeriesC1ER21QScatterSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -266,10 +265,9 @@ class QScatterSeries(QXYSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScatterSeries::QScatterSeries(QObject *parent)
-    self._noteCreation(QScatterSeries, lambda: Rituals.call(
-        'ritual_ZN14QScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14QScatterSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -212,9 +212,8 @@ class QTextureAtlasPrivate(Qt3DRender.QAbstractTexturePrivate):
     https://doc.qt.io/qt-6/qt3dextras-qtextureatlasprivate.html
     """
     #  Qt3DExtras::QTextureAtlasPrivate::QTextureAtlasPrivate()
-    self._noteCreation(QTextureAtlasPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras20QTextureAtlasPrivateC1Ev',
-    ))
+    self._noteCreation(QTextureAtlasPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QTextureAtlasPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

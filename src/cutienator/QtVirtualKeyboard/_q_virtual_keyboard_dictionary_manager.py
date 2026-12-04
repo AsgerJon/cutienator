@@ -126,10 +126,10 @@ class QVirtualKeyboardDictionaryManager(QObject):
     """
     #  QString QVirtualKeyboardDictionaryManager::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN33QVirtualKeyboardDictionaryManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QVirtualKeyboardDictionaryManager]:
@@ -149,9 +149,9 @@ class QVirtualKeyboardDictionaryManager(QObject):
     """
     #  QVirtualKeyboardDictionaryManager
     #      *QVirtualKeyboardDictionaryManager::instance()
-    address = Rituals.call(
-        'ritual_ZN33QVirtualKeyboardDictionaryManager8instanceEv',
-    )
+    address = Rituals.callFrom(
+        'QtVirtualKeyboard',
+        'ritual_ZN33QVirtualKeyboardDictionaryManager8instanceEv')
     return QVirtualKeyboardDictionaryManager._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,10 +418,10 @@ class QVirtualKeyboardDictionaryManager(QObject):
     #  QVirtualKeyboardDictionaryManager::
     #      QVirtualKeyboardDictionaryManager(QObject *parent)
     self._noteCreation(
-        QVirtualKeyboardDictionaryManager, lambda: Rituals.call(
+        QVirtualKeyboardDictionaryManager, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
             'ritual_ZN33QVirtualKeyboardDictionaryManagerC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

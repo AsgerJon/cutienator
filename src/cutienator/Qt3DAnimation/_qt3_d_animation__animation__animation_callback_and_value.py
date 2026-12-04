@@ -256,9 +256,9 @@ class AnimationCallbackAndValue(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::AnimationCallbackAndValue::
     #      AnimationCallbackAndValue()
-    self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev',
-    ))
+    self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AnimationCallbackAndValue) -> None:
@@ -283,11 +283,10 @@ class AnimationCallbackAndValue(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::AnimationCallbackAndValue::
     #      AnimationCallbackAndValue(const
     #      Qt3DAnimation::Animation::AnimationCallbackAndValue &other)
-    self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.call(
+    self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1ERK'
-        'S1_',
-        self._valueOf(other),
-    ))
+        'S1_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,10 +146,9 @@ class QQuickTabBar(QQuickContainer):
       The text Qt gave back.
     """
     #  QString QQuickTabBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QQuickTabBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN12QQuickTabBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -180,10 +179,10 @@ class QQuickTabBar(QQuickContainer):
     """
     #  QQuickTabBarAttached *QQuickTabBar::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN12QQuickTabBar21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickTabBarAttached
     return QQuickTabBarAttached._cuteAt(address)
 
@@ -359,9 +358,9 @@ class QQuickTabBar(QQuickContainer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTabBar::QQuickTabBar(QQuickItem *parent)
-    self._noteCreation(QQuickTabBar, lambda: Rituals.call(
-        'ritual_ZN12QQuickTabBarC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTabBar, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN12QQuickTabBarC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

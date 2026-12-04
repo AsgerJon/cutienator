@@ -241,10 +241,10 @@ class QDBusListener(QObject):
       """
       #  QDBusListener::ChangeSignal::ChangeSignal(const
       #      QDBusListener::ChangeSignal &other)
-      self._noteCreation(QDBusListener.ChangeSignal, lambda: Rituals.call(
-          'ritual_ZN13QDBusListener12ChangeSignalC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QDBusListener.ChangeSignal, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN13QDBusListener12ChangeSignalC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,9 +461,9 @@ class QDBusListener(QObject):
       """
       #  QDBusListener::DBusKey::DBusKey(const QString &loc, const QString
       #      &k)
-      self._noteCreation(QDBusListener.DBusKey, lambda: Rituals.call(
-          'ritual_ZN13QDBusListener7DBusKeyC1ERK7QStringS3_', loc, k,
-      ))
+      self._noteCreation(QDBusListener.DBusKey, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QDBusListener7DBusKeyC1ERK7QStringS3_', loc,
+          k))
 
     @overload(THIS)
     def __init__(self, other: QDBusListener.DBusKey) -> None:
@@ -482,9 +482,9 @@ class QDBusListener(QObject):
         stays Python's own.
       """
       #  QDBusListener::DBusKey::DBusKey(const QDBusListener::DBusKey &other)
-      self._noteCreation(QDBusListener.DBusKey, lambda: Rituals.call(
-          'ritual_ZN13QDBusListener7DBusKeyC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QDBusListener.DBusKey, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN13QDBusListener7DBusKeyC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

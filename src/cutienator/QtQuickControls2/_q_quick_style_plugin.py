@@ -222,9 +222,9 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       """
       #  QQuickStylePlugin::ObserverDeleter::ObserverDeleter()
       self._noteCreation(
-          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.call(
-              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev',
-          ))
+          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.callFrom(
+              'QtQuickControls2',
+              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickStylePlugin.ObserverDeleter) -> None:
@@ -247,10 +247,10 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       #  QQuickStylePlugin::ObserverDeleter::ObserverDeleter(const
       #      QQuickStylePlugin::ObserverDeleter &other)
       self._noteCreation(
-          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.call(
+          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.callFrom(
+              'QtQuickControls2',
               'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,10 +314,9 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       The text Qt gave back.
     """
     #  QString QQuickStylePlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickStylePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN17QQuickStylePlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,10 +440,9 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStylePlugin::QQuickStylePlugin(QObject *parent)
-    self._noteCreation(QQuickStylePlugin, lambda: Rituals.call(
-        'ritual_ZN17QQuickStylePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickStylePlugin, lambda: Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN17QQuickStylePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

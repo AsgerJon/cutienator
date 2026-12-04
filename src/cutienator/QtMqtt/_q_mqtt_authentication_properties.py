@@ -313,9 +313,9 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttauthenticationproperties.html
     """
     #  QMqttAuthenticationProperties::QMqttAuthenticationProperties()
-    self._noteCreation(QMqttAuthenticationProperties, lambda: Rituals.call(
-        'ritual_ZN29QMqttAuthenticationPropertiesC1Ev',
-    ))
+    self._noteCreation(
+        QMqttAuthenticationProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN29QMqttAuthenticationPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QMqttAuthenticationProperties) -> None:
@@ -336,9 +336,10 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttAuthenticationProperties::QMqttAuthenticationProperties(const
     #      QMqttAuthenticationProperties &a0)
-    self._noteCreation(QMqttAuthenticationProperties, lambda: Rituals.call(
-        'ritual_ZN29QMqttAuthenticationPropertiesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(
+        QMqttAuthenticationProperties, lambda: Rituals.callFrom(
+            'QtMqtt', 'ritual_ZN29QMqttAuthenticationPropertiesC1ERKS_',
+            self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

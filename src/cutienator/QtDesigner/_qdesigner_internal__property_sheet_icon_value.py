@@ -414,10 +414,10 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const PropertySheetIconValue &lhs, const
     #      PropertySheetIconValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_22PropertySheetIconValueES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -446,10 +446,10 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const PropertySheetIconValue &lhs, const
     #      PropertySheetIconValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_22PropertySheetIconValueES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -486,11 +486,10 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PropertySheetIconValue::
     #      PropertySheetIconValue(const PropertySheetPixmapValue &pixmap)
-    self._noteCreation(PropertySheetIconValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetIconValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetIconValueC1ERKNS_24Pro'
-        'pertySheetPixmapValueE',
-        self._valueOf(pixmap),
-    ))
+        'pertySheetPixmapValueE', self._valueOf(pixmap)))
 
   @overload()
   def __init__(self) -> None:
@@ -503,9 +502,9 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-propertysheeticonvalue.html
     """
     #  qdesigner_internal::PropertySheetIconValue::PropertySheetIconValue()
-    self._noteCreation(PropertySheetIconValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal22PropertySheetIconValueC1Ev',
-    ))
+    self._noteCreation(PropertySheetIconValue, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal22PropertySheetIconValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: PropertySheetIconValue) -> None:
@@ -526,10 +525,10 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::PropertySheetIconValue::
     #      PropertySheetIconValue(const PropertySheetIconValue &a0)
-    self._noteCreation(PropertySheetIconValue, lambda: Rituals.call(
+    self._noteCreation(PropertySheetIconValue, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetIconValueC1ERKS0_',
-        self._valueOf(a0),
-    ))
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

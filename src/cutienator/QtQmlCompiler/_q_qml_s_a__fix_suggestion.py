@@ -266,10 +266,9 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const FixSuggestion &lhs, const FixSuggestion &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAeqERKNS_13FixSuggestionES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_13FixSuggestionES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -297,10 +296,9 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const FixSuggestion &lhs, const FixSuggestion &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAneERKNS_13FixSuggestionES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_13FixSuggestionES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -348,11 +346,11 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
     #      QQmlSA::SourceLocation &location, const DocumentEdit
     #      &documentEdit)
-    self._noteCreation(FixSuggestion, lambda: Rituals.call(
+    self._noteCreation(FixSuggestion, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA13FixSuggestionC1ERK7QStringRKNS_14SourceLocationE'
-        'RKNS_12DocumentEditE',
-        description, self._valueOf(location), self._valueOf(documentEdit),
-    ))
+        'RKNS_12DocumentEditE', description, self._valueOf(location),
+        self._valueOf(documentEdit)))
 
   @overload(str, WAIT['QQmlSA.SourceLocation'])
   @overload(
@@ -394,11 +392,11 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     #      &documentEdits)
     if documentEdits is None:
       documentEdits = QList[QQmlSA.DocumentEdit]()
-    self._noteCreation(FixSuggestion, lambda: Rituals.call(
+    self._noteCreation(FixSuggestion, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA13FixSuggestionC1ERK7QStringRKNS_14SourceLocationE'
-        'RK5QListINS_12DocumentEditEE',
-        description, self._valueOf(location), self._valueOf(documentEdits),
-    ))
+        'RK5QListINS_12DocumentEditEE', description, self._valueOf(location),
+        self._valueOf(documentEdits)))
 
   @overload(THIS)
   def __init__(self, other: FixSuggestion) -> None:
@@ -418,9 +416,9 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QQmlSA::FixSuggestion::FixSuggestion(const FixSuggestion &a0)
-    self._noteCreation(FixSuggestion, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA13FixSuggestionC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(FixSuggestion, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA13FixSuggestionC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

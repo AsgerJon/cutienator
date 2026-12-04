@@ -312,9 +312,9 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
     #  QSslPreSharedKeyAuthenticatorPrivate::
     #      QSslPreSharedKeyAuthenticatorPrivate()
     self._noteCreation(
-        QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.call(
-            'ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1Ev',
-        ))
+        QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.callFrom(
+            'QtNetwork',
+            'ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSslPreSharedKeyAuthenticatorPrivate) -> None:
@@ -338,10 +338,10 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
     #      QSslPreSharedKeyAuthenticatorPrivate(const
     #      QSslPreSharedKeyAuthenticatorPrivate &other)
     self._noteCreation(
-        QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.call(
+        QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.callFrom(
+            'QtNetwork',
             'ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

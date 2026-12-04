@@ -325,9 +325,9 @@ class QQmlDelayedCallQueue(QObject):
       """
       #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall()
       self._noteCreation(
-          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
-              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev',
-          ))
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev'))
 
     @overload(WAIT['QV4.PersistentValue'])
     def __init__(self, function: QV4.PersistentValue) -> None:
@@ -349,11 +349,10 @@ class QQmlDelayedCallQueue(QObject):
       #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(
       #      QV4::PersistentValue function)
       self._noteCreation(
-          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1EN3QV4'
-              '15PersistentValueE',
-              self._valueOf(function),
-          ))
+              '15PersistentValueE', self._valueOf(function)))
 
     @overload(THIS)
     def __init__(
@@ -379,10 +378,10 @@ class QQmlDelayedCallQueue(QObject):
       #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(const
       #      QQmlDelayedCallQueue::DelayedFunctionCall &other)
       self._noteCreation(
-          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,11 +477,11 @@ class QQmlDelayedCallQueue(QObject):
     #  QV4::ReturnedValue
     #      QQmlDelayedCallQueue::addUniquelyAndExecuteLater(QV4::
     #      ExecutionEngine *engine, QQmlV4FunctionPtr args)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN20QQmlDelayedCallQueue26addUniquelyAndExecuteLaterEPN3QV4'
-        '15ExecutionEngineEP14QQmlV4Function',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(args),
-    )
+        '15ExecutionEngineEP14QQmlV4Function', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(args))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

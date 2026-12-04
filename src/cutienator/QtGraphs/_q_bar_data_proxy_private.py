@@ -184,9 +184,8 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
     https://doc.qt.io/qt-6/qbardataproxyprivate.html#QBarDataProxyPrivate
     """
     #  QBarDataProxyPrivate::QBarDataProxyPrivate()
-    self._noteCreation(QBarDataProxyPrivate, lambda: Rituals.call(
-        'ritual_ZN20QBarDataProxyPrivateC1Ev',
-    ))
+    self._noteCreation(QBarDataProxyPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QBarDataProxyPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

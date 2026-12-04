@@ -127,9 +127,8 @@ class QSvgAnimator(QSvgAbstractAnimator):
     Qt's own words: https://doc.qt.io/qt-6/qsvganimator.html#QSvgAnimator
     """
     #  QSvgAnimator::QSvgAnimator()
-    self._noteCreation(QSvgAnimator, lambda: Rituals.call(
-        'ritual_ZN12QSvgAnimatorC1Ev',
-    ))
+    self._noteCreation(QSvgAnimator, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN12QSvgAnimatorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

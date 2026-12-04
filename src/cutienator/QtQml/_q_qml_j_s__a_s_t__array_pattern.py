@@ -352,10 +352,10 @@ class ArrayPattern(QQmlJS.AST.Pattern):
       object.
     """
     #  QQmlJS::AST::ArrayPattern::ArrayPattern(PatternElementList *elts)
-    self._noteCreation(ArrayPattern, lambda: Rituals.call(
+    self._noteCreation(ArrayPattern, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST12ArrayPatternC1EPNS0_18PatternElementListE',
-        self._addressOf(pool), self._addressOf(elts),
-    ))
+        self._addressOf(pool), self._addressOf(elts)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

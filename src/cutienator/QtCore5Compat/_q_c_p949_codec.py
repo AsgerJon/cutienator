@@ -83,7 +83,8 @@ class QCP949Codec(QTextCodec):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QCP949Codec::_name()
-    address = Rituals.call('ritual_ZN11QCP949Codec5_nameEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec5_nameEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -101,7 +102,8 @@ class QCP949Codec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QCP949Codec::_aliases()
-    address = Rituals.call('ritual_ZN11QCP949Codec8_aliasesEv')
+    address = Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_aliasesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -113,7 +115,8 @@ class QCP949Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qcp949codec.html#_mibEnum
     """
     #  int QCP949Codec::_mibEnum()
-    return Rituals.call('ritual_ZN11QCP949Codec8_mibEnumEv')
+    return Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_mibEnumEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,9 +306,8 @@ class QCP949Codec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qcp949codec.html#QCP949Codec
     """
     #  QCP949Codec::QCP949Codec()
-    self._noteCreation(QCP949Codec, lambda: Rituals.call(
-        'ritual_ZN11QCP949CodecC1Ev',
-    ))
+    self._noteCreation(QCP949Codec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QCP949CodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,10 +144,9 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString DeclarativeBarSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20DeclarativeBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN20DeclarativeBarSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -180,11 +179,11 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
     """
     #  void DeclarativeBarSeries::appendSeriesChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN20DeclarativeBarSeries20appendSeriesChildrenEP16QQmlListP'
-        'ropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'ropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,10 +398,9 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeBarSeries::DeclarativeBarSeries(QQuickItem *parent)
-    self._noteCreation(DeclarativeBarSeries, lambda: Rituals.call(
-        'ritual_ZN20DeclarativeBarSeriesC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(DeclarativeBarSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN20DeclarativeBarSeriesC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

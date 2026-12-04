@@ -143,10 +143,10 @@ class QPercentBarSeriesPrivate(QAbstractBarSeriesPrivate):
     """
     #  QPercentBarSeriesPrivate::QPercentBarSeriesPrivate(QPercentBarSeries
     #      *q)
-    self._noteCreation(QPercentBarSeriesPrivate, lambda: Rituals.call(
+    self._noteCreation(QPercentBarSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN24QPercentBarSeriesPrivateC1EP17QPercentBarSeries',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

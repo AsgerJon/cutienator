@@ -443,9 +443,8 @@ class QPinchGesturePrivate(QGesturePrivate):
     https://doc.qt.io/qt-6/qpinchgestureprivate.html#QPinchGesturePrivate
     """
     #  QPinchGesturePrivate::QPinchGesturePrivate()
-    self._noteCreation(QPinchGesturePrivate, lambda: Rituals.call(
-        'ritual_ZN20QPinchGesturePrivateC1Ev',
-    ))
+    self._noteCreation(QPinchGesturePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QPinchGesturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

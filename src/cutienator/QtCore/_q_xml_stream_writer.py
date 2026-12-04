@@ -325,9 +325,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamwriter.html#QXmlStreamWriter
     """
     #  QXmlStreamWriter::QXmlStreamWriter()
-    self._noteCreation(QXmlStreamWriter, lambda: Rituals.call(
-        'ritual_ZN16QXmlStreamWriterC1Ev',
-    ))
+    self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QXmlStreamWriterC1Ev'))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -348,9 +347,9 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)
-    self._noteCreation(QXmlStreamWriter, lambda: Rituals.call(
-        'ritual_ZN16QXmlStreamWriterC1EP9QIODevice', self._addressOf(device),
-    ))
+    self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP9QIODevice',
+        self._addressOf(device)))
 
   @overload(QByteArray)
   def __init__(self, array: Optional[QByteArray]) -> None:
@@ -370,10 +369,9 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QXmlStreamWriter::QXmlStreamWriter(QByteArray *array)
-    self._noteCreation(QXmlStreamWriter, lambda: Rituals.call(
-        'ritual_ZN16QXmlStreamWriterC1EP10QByteArray',
-        self._addressOf(array),
-    ))
+    self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP10QByteArray',
+        self._addressOf(array)))
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
@@ -393,9 +391,9 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QXmlStreamWriter::QXmlStreamWriter(QString *string)
-    self._noteCreation(QXmlStreamWriter, lambda: Rituals.call(
-        'ritual_ZN16QXmlStreamWriterC1EP7QString', self._addressOf(string),
-    ))
+    self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP7QString',
+        self._addressOf(string)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -119,10 +119,9 @@ class QEffect(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DRender::QEffect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender7QEffect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender7QEffect2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,10 +239,9 @@ class QEffect(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QEffect::QEffect(Qt3DCore::QNode *parent)
-    self._noteCreation(QEffect, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender7QEffectC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QEffect, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender7QEffectC1EPN8Qt3DCore5QNodeE',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QEffectPrivate'])
   @overload(WAIT['Qt3DRender.QEffectPrivate'], Qt3DCore.QNode)
@@ -273,11 +271,10 @@ class QEffect(Qt3DCore.QNode):
     """
     #  Qt3DRender::QEffect::QEffect(QEffectPrivate &dd, Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QEffect, lambda: Rituals.call(
+    self._noteCreation(QEffect, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender7QEffectC1ERNS_14QEffectPrivateEPN8Qt3DCore5Q'
-        'NodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'NodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

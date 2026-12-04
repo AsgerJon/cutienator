@@ -134,9 +134,10 @@ class ForeignWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebengineextensioninfo.html
     """
     #  ForeignWebEngineExtensionInfo::ForeignWebEngineExtensionInfo()
-    self._noteCreation(ForeignWebEngineExtensionInfo, lambda: Rituals.call(
-        'ritual_ZN29ForeignWebEngineExtensionInfoC1Ev',
-    ))
+    self._noteCreation(
+        ForeignWebEngineExtensionInfo, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN29ForeignWebEngineExtensionInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineExtensionInfo) -> None:
@@ -157,10 +158,11 @@ class ForeignWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineExtensionInfo::ForeignWebEngineExtensionInfo(const
     #      ForeignWebEngineExtensionInfo &other)
-    self._noteCreation(ForeignWebEngineExtensionInfo, lambda: Rituals.call(
-        'ritual_ZN29ForeignWebEngineExtensionInfoC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        ForeignWebEngineExtensionInfo, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN29ForeignWebEngineExtensionInfoC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,10 +142,9 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
     """
     #  QString QQuickRotationAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickRotationAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickRotationAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,10 +333,9 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRotationAnimation::QQuickRotationAnimation(QObject *parent)
-    self._noteCreation(QQuickRotationAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickRotationAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickRotationAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickRotationAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -185,9 +185,8 @@ class QSSGRenderMorphTarget(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrendermorphtarget.html#QSSGRenderMorphTarget
     """
     #  QSSGRenderMorphTarget::QSSGRenderMorphTarget()
-    self._noteCreation(QSSGRenderMorphTarget, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderMorphTargetC1Ev',
-    ))
+    self._noteCreation(QSSGRenderMorphTarget, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRenderMorphTargetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

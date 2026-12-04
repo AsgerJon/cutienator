@@ -369,9 +369,10 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/torusgeometry-geometrydata.html#GeometryData
       """
       #  TorusGeometry::GeometryData::GeometryData()
-      self._noteCreation(TorusGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN13TorusGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          TorusGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN13TorusGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: TorusGeometry.GeometryData) -> None:
@@ -392,10 +393,11 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  TorusGeometry::GeometryData::GeometryData(const
       #      TorusGeometry::GeometryData &other)
-      self._noteCreation(TorusGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN13TorusGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          TorusGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN13TorusGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,10 +461,9 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString TorusGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13TorusGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN13TorusGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, int, float, float)
@@ -504,10 +505,10 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  TorusGeometry::GeometryData TorusGeometry::generateTorusGeometry(int
     #      rings, int segments, float radius, float tubeRadius)
-    address = Rituals.call(
-        'ritual_ZN13TorusGeometry21generateTorusGeometryEiiff',
-        rings, segments, radius, tubeRadius,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
+        'ritual_ZN13TorusGeometry21generateTorusGeometryEiiff', rings,
+        segments, radius, tubeRadius)
     return TorusGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,10 +919,9 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  TorusGeometry::TorusGeometry(QQuick3DObject *parent)
-    self._noteCreation(TorusGeometry, lambda: Rituals.call(
-        'ritual_ZN13TorusGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(TorusGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN13TorusGeometryC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

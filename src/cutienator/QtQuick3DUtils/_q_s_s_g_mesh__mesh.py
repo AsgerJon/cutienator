@@ -275,9 +275,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-mesh-indexbuffer.html#IndexBuffer
       """
       #  QSSGMesh::Mesh::IndexBuffer::IndexBuffer()
-      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev',
-      ))
+      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.IndexBuffer) -> None:
@@ -298,10 +297,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::IndexBuffer::IndexBuffer(const
       #      QSSGMesh::Mesh::IndexBuffer &other)
-      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,9 +489,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-lod.html#Lod
       """
       #  QSSGMesh::Mesh::Lod::Lod()
-      self._noteCreation(Mesh.Lod, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh3LodC1Ev',
-      ))
+      self._noteCreation(Mesh.Lod, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh3LodC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.Lod) -> None:
@@ -511,9 +508,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGMesh::Mesh::Lod::Lod(const QSSGMesh::Mesh::Lod &other)
-      self._noteCreation(Mesh.Lod, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh3LodC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.Lod, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh3LodC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,9 +743,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-subset.html#Subset
       """
       #  QSSGMesh::Mesh::Subset::Subset()
-      self._noteCreation(Mesh.Subset, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev',
-      ))
+      self._noteCreation(Mesh.Subset, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.Subset) -> None:
@@ -766,9 +762,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGMesh::Mesh::Subset::Subset(const QSSGMesh::Mesh::Subset &other)
-      self._noteCreation(Mesh.Subset, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh6SubsetC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.Subset, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh6SubsetC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,9 +961,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-mesh-subsetbounds.html#SubsetBounds
       """
       #  QSSGMesh::Mesh::SubsetBounds::SubsetBounds()
-      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev',
-      ))
+      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.SubsetBounds) -> None:
@@ -989,10 +984,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::SubsetBounds::SubsetBounds(const
       #      QSSGMesh::Mesh::SubsetBounds &other)
-      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1192,9 +1186,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-mesh-targetbuffer.html#TargetBuffer
       """
       #  QSSGMesh::Mesh::TargetBuffer::TargetBuffer()
-      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev',
-      ))
+      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.TargetBuffer) -> None:
@@ -1216,10 +1209,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::TargetBuffer::TargetBuffer(const
       #      QSSGMesh::Mesh::TargetBuffer &other)
-      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1415,9 +1407,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbuffer.html#VertexBuffer
       """
       #  QSSGMesh::Mesh::VertexBuffer::VertexBuffer()
-      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1Ev',
-      ))
+      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.VertexBuffer) -> None:
@@ -1439,10 +1430,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::VertexBuffer::VertexBuffer(const
       #      QSSGMesh::Mesh::VertexBuffer &other)
-      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1726,9 +1716,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbufferentry.html
       """
       #  QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry()
-      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.call(
-          'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1Ev',
-      ))
+      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
+          'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Mesh.VertexBufferEntry) -> None:
@@ -1750,10 +1740,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry(const
       #      QSSGMesh::Mesh::VertexBufferEntry &other)
-      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.call(
+      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.callFrom(
+          'QtQuick3DUtils',
           'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1808,10 +1798,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       A new cute QSSGMesh::Mesh around the copy Qt gave back. Python owns it.
     """
     #  Mesh QSSGMesh::Mesh::loadMesh(QIODevice *device, quint32 id)
-    address = Rituals.call(
-        'ritual_ZN8QSSGMesh4Mesh8loadMeshEP9QIODevicej',
-        CuteMixin._addressOf(device), id,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh8loadMeshEP9QIODevicej',
+        CuteMixin._addressOf(device), id)
     return Mesh._cuteOwning(address)
 
   @staticmethod
@@ -1846,11 +1835,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     """
     #  Mesh QSSGMesh::Mesh::fromRuntimeData(const RuntimeMeshData &data,
     #      QString *error)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh4Mesh15fromRuntimeDataERKNS_15RuntimeMeshDataEP7'
-        'QString',
-        CuteMixin._valueOf(data), CuteMixin._addressOf(error),
-    )
+        'QString', CuteMixin._valueOf(data), CuteMixin._addressOf(error))
     return Mesh._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2188,9 +2176,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#Mesh
     """
     #  QSSGMesh::Mesh::Mesh()
-    self._noteCreation(Mesh, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh4MeshC1Ev',
-    ))
+    self._noteCreation(Mesh, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4MeshC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Mesh) -> None:
@@ -2208,9 +2195,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGMesh::Mesh::Mesh(const QSSGMesh::Mesh &other)
-    self._noteCreation(Mesh, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh4MeshC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Mesh, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4MeshC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -300,9 +300,8 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpluginparsedmetadata.html#QPluginParsedMetaData
     """
     #  QPluginParsedMetaData::QPluginParsedMetaData()
-    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.call(
-        'ritual_ZN21QPluginParsedMetaDataC1Ev',
-    ))
+    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QPluginParsedMetaDataC1Ev'))
 
   @overload(QByteArrayView)
   def __init__(self, input: QByteArrayView) -> None:
@@ -322,10 +321,9 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPluginParsedMetaData::QPluginParsedMetaData(QByteArrayView input)
-    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.call(
-        'ritual_ZN21QPluginParsedMetaDataC1E14QByteArrayView',
-        self._valueOf(input),
-    ))
+    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QPluginParsedMetaDataC1E14QByteArrayView',
+        self._valueOf(input)))
 
   @overload(THIS)
   def __init__(self, other: QPluginParsedMetaData) -> None:
@@ -346,9 +344,9 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QPluginParsedMetaData::QPluginParsedMetaData(const
     #      QPluginParsedMetaData &other)
-    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.call(
-        'ritual_ZN21QPluginParsedMetaDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPluginParsedMetaData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QPluginParsedMetaDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

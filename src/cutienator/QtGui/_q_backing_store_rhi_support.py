@@ -309,9 +309,9 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
       """
       #  QBackingStoreRhiSupport::SwapchainData::SwapchainData()
       self._noteCreation(
-          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.call(
-              'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1Ev',
-          ))
+          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QBackingStoreRhiSupport.SwapchainData) -> None:
@@ -334,10 +334,10 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
       #  QBackingStoreRhiSupport::SwapchainData::SwapchainData(const
       #      QBackingStoreRhiSupport::SwapchainData &other)
       self._noteCreation(
-          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.call(
+          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,11 +406,10 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     #  QSurface::SurfaceType
     #      QBackingStoreRhiSupport::surfaceTypeForConfig(const
     #      QPlatformBackingStoreRhiConfig &config)
-    return QSurface.SurfaceType(Rituals.call(
+    return QSurface.SurfaceType(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QBackingStoreRhiSupport20surfaceTypeForConfigERK30QPlat'
-        'formBackingStoreRhiConfig',
-        CuteMixin._valueOf(config),
-    ))
+        'formBackingStoreRhiConfig', CuteMixin._valueOf(config)))
 
   @staticmethod
   @overload(QPlatformBackingStoreRhiConfig, int)
@@ -444,11 +443,11 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     #  bool QBackingStoreRhiSupport::checkForceRhi(
     #      QPlatformBackingStoreRhiConfig *outConfig, QSurface::SurfaceType
     #      *outType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QBackingStoreRhiSupport13checkForceRhiEP30QPlatformBack'
         'ingStoreRhiConfigPN8QSurface11SurfaceTypeE',
-        CuteMixin._addressOf(outConfig), outType,
-    )
+        CuteMixin._addressOf(outConfig), outType)
 
   @staticmethod
   @overload(QPlatformBackingStoreRhiConfig.Api)
@@ -479,11 +478,10 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi::Implementation QBackingStoreRhiSupport::apiToRhiBackend(
     #      QPlatformBackingStoreRhiConfig::Api api)
-    return QRhi.Implementation(Rituals.call(
+    return QRhi.Implementation(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QBackingStoreRhiSupport15apiToRhiBackendEN30QPlatformBa'
-        'ckingStoreRhiConfig3ApiE',
-        api.value,
-    ))
+        'ckingStoreRhiConfig3ApiE', api.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -790,9 +788,8 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbackingstorerhisupport.html
     """
     #  QBackingStoreRhiSupport::QBackingStoreRhiSupport()
-    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.call(
-        'ritual_ZN23QBackingStoreRhiSupportC1Ev',
-    ))
+    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QBackingStoreRhiSupportC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBackingStoreRhiSupport) -> None:
@@ -813,9 +810,9 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QBackingStoreRhiSupport::QBackingStoreRhiSupport(const
     #      QBackingStoreRhiSupport &other)
-    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.call(
-        'ritual_ZN23QBackingStoreRhiSupportC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QBackingStoreRhiSupportC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

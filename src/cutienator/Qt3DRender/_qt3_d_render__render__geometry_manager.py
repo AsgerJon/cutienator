@@ -96,9 +96,8 @@ class GeometryManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-geometrymanager.html
     """
     #  Qt3DRender::Render::GeometryManager::GeometryManager()
-    self._noteCreation(GeometryManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render15GeometryManagerC1Ev',
-    ))
+    self._noteCreation(GeometryManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15GeometryManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

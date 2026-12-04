@@ -128,9 +128,8 @@ class ChartThemeHighContrast(ChartTheme):
     https://doc.qt.io/qt-6/chartthemehighcontrast.html#ChartThemeHighContrast
     """
     #  ChartThemeHighContrast::ChartThemeHighContrast()
-    self._noteCreation(ChartThemeHighContrast, lambda: Rituals.call(
-        'ritual_ZN22ChartThemeHighContrastC1Ev',
-    ))
+    self._noteCreation(ChartThemeHighContrast, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN22ChartThemeHighContrastC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeHighContrast) -> None:
@@ -151,9 +150,9 @@ class ChartThemeHighContrast(ChartTheme):
     """
     #  ChartThemeHighContrast::ChartThemeHighContrast(const
     #      ChartThemeHighContrast &other)
-    self._noteCreation(ChartThemeHighContrast, lambda: Rituals.call(
-        'ritual_ZN22ChartThemeHighContrastC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeHighContrast, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN22ChartThemeHighContrastC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

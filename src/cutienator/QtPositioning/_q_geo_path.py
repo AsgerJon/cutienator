@@ -397,10 +397,9 @@ class QGeoPath(QGeoShape):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoPath &path)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK8QGeoPath',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK8QGeoPath',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -426,9 +425,8 @@ class QGeoPath(QGeoShape):
     Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#QGeoPath
     """
     #  QGeoPath::QGeoPath()
-    self._noteCreation(QGeoPath, lambda: Rituals.call(
-        'ritual_ZN8QGeoPathC1Ev',
-    ))
+    self._noteCreation(QGeoPath, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN8QGeoPathC1Ev'))
 
   @overload(QList[QGeoCoordinate])
   @overload(QList[QGeoCoordinate], float)
@@ -457,10 +455,10 @@ class QGeoPath(QGeoShape):
     """
     #  QGeoPath::QGeoPath(const QList<QGeoCoordinate> &path, const qreal
     #      &width)
-    self._noteCreation(QGeoPath, lambda: Rituals.call(
+    self._noteCreation(QGeoPath, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN8QGeoPathC1ERK5QListI14QGeoCoordinateERKd',
-        self._valueOf(path), width,
-    ))
+        self._valueOf(path), width))
 
   @overload(THIS)
   def __init__(self, other: QGeoPath) -> None:
@@ -478,9 +476,8 @@ class QGeoPath(QGeoShape):
       own.
     """
     #  QGeoPath::QGeoPath(const QGeoPath &other)
-    self._noteCreation(QGeoPath, lambda: Rituals.call(
-        'ritual_ZN8QGeoPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPath, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN8QGeoPathC1ERKS_', self._valueOf(other)))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -498,9 +495,9 @@ class QGeoPath(QGeoShape):
       own.
     """
     #  QGeoPath::QGeoPath(const QGeoShape &other)
-    self._noteCreation(QGeoPath, lambda: Rituals.call(
-        'ritual_ZN8QGeoPathC1ERK9QGeoShape', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPath, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN8QGeoPathC1ERK9QGeoShape',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

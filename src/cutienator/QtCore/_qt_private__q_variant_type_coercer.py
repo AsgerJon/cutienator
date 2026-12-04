@@ -177,9 +177,8 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qvarianttypecoercer.html
     """
     #  QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer()
-    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate19QVariantTypeCoercerC1Ev',
-    ))
+    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate19QVariantTypeCoercerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVariantTypeCoercer) -> None:
@@ -201,10 +200,9 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer(const
     #      QtPrivate::QVariantTypeCoercer &other)
-    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate19QVariantTypeCoercerC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate19QVariantTypeCoercerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,9 +264,8 @@ class QLottieFill(QLottieShape):
       Python's own.
     """
     #  QLottieFill::QLottieFill(const QLottieFill &other)
-    self._noteCreation(QLottieFill, lambda: Rituals.call(
-        'ritual_ZN11QLottieFillC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieFill, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieFillC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -286,9 +285,9 @@ class QLottieFill(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieFill::QLottieFill(QLottieBase *parent)
-    self._noteCreation(QLottieFill, lambda: Rituals.call(
-        'ritual_ZN11QLottieFillC1EP11QLottieBase', self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieFill, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN11QLottieFillC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

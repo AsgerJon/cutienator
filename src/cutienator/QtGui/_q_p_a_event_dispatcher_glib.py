@@ -128,10 +128,9 @@ class QPAEventDispatcherGlib(QEventDispatcherGlib):
     """
     #  QString QPAEventDispatcherGlib::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QPAEventDispatcherGlib2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPAEventDispatcherGlib2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,10 +248,9 @@ class QPAEventDispatcherGlib(QEventDispatcherGlib):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPAEventDispatcherGlib::QPAEventDispatcherGlib(QObject *parent)
-    self._noteCreation(QPAEventDispatcherGlib, lambda: Rituals.call(
-        'ritual_ZN22QPAEventDispatcherGlibC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPAEventDispatcherGlib, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPAEventDispatcherGlibC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -562,9 +562,9 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
     https://doc.qt.io/qt-6/qbasicplatformvulkaninstance.html
     """
     #  QBasicPlatformVulkanInstance::QBasicPlatformVulkanInstance()
-    self._noteCreation(QBasicPlatformVulkanInstance, lambda: Rituals.call(
-        'ritual_ZN28QBasicPlatformVulkanInstanceC1Ev',
-    ))
+    self._noteCreation(
+        QBasicPlatformVulkanInstance, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QBasicPlatformVulkanInstanceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -220,10 +220,9 @@ class QGraphicsItemGroup(QGraphicsItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsItemGroup::QGraphicsItemGroup(QGraphicsItem *parent)
-    self._noteCreation(QGraphicsItemGroup, lambda: Rituals.call(
-        'ritual_ZN18QGraphicsItemGroupC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsItemGroup, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QGraphicsItemGroupC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

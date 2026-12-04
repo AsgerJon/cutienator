@@ -90,9 +90,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
       back no address.
     """
     #  void *Qt3DCore::AlignedAllocator::allocate(uint size)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore16AlignedAllocator8allocateEj', size,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator8allocateEj', size)
 
   @staticmethod
   @overload(object)
@@ -115,7 +114,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  void Qt3DCore::AlignedAllocator::release(void *p)
     p = CuteMixin._memoryOf(p, None, True)
-    Rituals.call('ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv', p[0])
+    Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv', p[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,9 +181,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-alignedallocator.html#AlignedAllocator
     """
     #  Qt3DCore::AlignedAllocator::AlignedAllocator()
-    self._noteCreation(AlignedAllocator, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev',
-    ))
+    self._noteCreation(AlignedAllocator, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AlignedAllocator) -> None:
@@ -204,9 +203,9 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::AlignedAllocator::AlignedAllocator(const
     #      Qt3DCore::AlignedAllocator &other)
-    self._noteCreation(AlignedAllocator, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AlignedAllocator, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,9 +138,8 @@ class QQmlTypeLoaderSharedData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmltypeloadershareddata.html
     """
     #  QQmlTypeLoaderSharedData::QQmlTypeLoaderSharedData()
-    self._noteCreation(QQmlTypeLoaderSharedData, lambda: Rituals.call(
-        'ritual_ZN24QQmlTypeLoaderSharedDataC1Ev',
-    ))
+    self._noteCreation(QQmlTypeLoaderSharedData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlTypeLoaderSharedDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,10 +135,10 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     #  QQuickRenderControlPrivate
     #      *QQuickRenderControlPrivate::get(QQuickRenderControl
     #      *renderControl)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate3getEP19QQuickRenderControl',
-        CuteMixin._addressOf(renderControl),
-    )
+        CuteMixin._addressOf(renderControl))
     return QQuickRenderControlPrivate._cuteAt(address)
 
   @staticmethod
@@ -171,11 +171,11 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     """
     #  bool QQuickRenderControlPrivate::isRenderWindowFor(QQuickWindow
     #      *quickWin, const QWindow *renderWin)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate17isRenderWindowForEP12QQuick'
-        'WindowPK7QWindow',
-        CuteMixin._addressOf(quickWin), CuteMixin._addressOf(renderWin),
-    )
+        'WindowPK7QWindow', CuteMixin._addressOf(quickWin),
+        CuteMixin._addressOf(renderWin))
 
   @staticmethod
   @overload(QQuickWindow, QWindow)
@@ -207,11 +207,11 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     """
     #  bool QQuickRenderControlPrivate::isFocusWindowFor(QQuickWindow
     #      *quickWindow, const QWindow *focusWindow)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate16isFocusWindowForEP12QQuickW'
-        'indowPK7QWindow',
-        CuteMixin._addressOf(quickWindow), CuteMixin._addressOf(focusWindow),
-    )
+        'indowPK7QWindow', CuteMixin._addressOf(quickWindow),
+        CuteMixin._addressOf(focusWindow))
 
   @staticmethod
   def cleanup() -> None:
@@ -222,7 +222,8 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickrendercontrolprivate.html#cleanup
     """
     #  void QQuickRenderControlPrivate::cleanup()
-    Rituals.call('ritual_ZN26QQuickRenderControlPrivate7cleanupEv')
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickRenderControlPrivate7cleanupEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,10 +597,10 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     """
     #  QQuickRenderControlPrivate::QQuickRenderControlPrivate(
     #      QQuickRenderControl *renderControl)
-    self._noteCreation(QQuickRenderControlPrivate, lambda: Rituals.call(
+    self._noteCreation(QQuickRenderControlPrivate, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivateC1EP19QQuickRenderControl',
-        self._addressOf(renderControl),
-    ))
+        self._addressOf(renderControl)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

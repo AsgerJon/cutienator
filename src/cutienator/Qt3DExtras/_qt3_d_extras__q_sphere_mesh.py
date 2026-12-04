@@ -119,10 +119,9 @@ class QSphereMesh(Qt3DRender.QGeometryRenderer):
     """
     #  QString Qt3DExtras::QSphereMesh::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras11QSphereMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras11QSphereMesh2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,10 +327,10 @@ class QSphereMesh(Qt3DRender.QGeometryRenderer):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::QSphereMesh::QSphereMesh(Qt3DCore::QNode *parent)
-    self._noteCreation(QSphereMesh, lambda: Rituals.call(
+    self._noteCreation(QSphereMesh, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras11QSphereMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,9 +218,8 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsequentialiterable.html#QSequentialIterable
     """
     #  QSequentialIterable::QSequentialIterable()
-    self._noteCreation(QSequentialIterable, lambda: Rituals.call(
-        'ritual_ZN19QSequentialIterableC1Ev',
-    ))
+    self._noteCreation(QSequentialIterable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QSequentialIterableC1Ev'))
 
   @overload(QMetaSequence, QMetaType, object)
   def __init__(
@@ -259,10 +258,10 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     #  QSequentialIterable::QSequentialIterable(const QMetaSequence
     #      &metaSequence, const QMetaType &metaType, void *iterable)
     iterable = self._memoryOf(iterable, None, True)
-    self._noteCreation(QSequentialIterable, lambda: Rituals.call(
+    self._noteCreation(QSequentialIterable, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QSequentialIterableC1ERK13QMetaSequenceRK9QMetaTypePv',
-        self._valueOf(metaSequence), self._valueOf(metaType), iterable[0],
-    ))
+        self._valueOf(metaSequence), self._valueOf(metaType), iterable[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

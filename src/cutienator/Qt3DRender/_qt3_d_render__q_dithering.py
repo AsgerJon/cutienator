@@ -117,10 +117,9 @@ class QDithering(Qt3DRender.QRenderState):
     """
     #  QString Qt3DRender::QDithering::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QDithering2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QDithering2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,10 +204,10 @@ class QDithering(Qt3DRender.QRenderState):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QDithering::QDithering(Qt3DCore::QNode *parent)
-    self._noteCreation(QDithering, lambda: Rituals.call(
+    self._noteCreation(QDithering, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QDitheringC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

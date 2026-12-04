@@ -199,9 +199,9 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcontactspermission-shortdata.html#ShortData
       """
       #  QContactsPermission::ShortData::ShortData()
-      self._noteCreation(QContactsPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QContactsPermission9ShortDataC1Ev',
-      ))
+      self._noteCreation(
+          QContactsPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QContactsPermission9ShortDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QContactsPermission.ShortData) -> None:
@@ -223,10 +223,10 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QContactsPermission::ShortData::ShortData(const
       #      QContactsPermission::ShortData &other)
-      self._noteCreation(QContactsPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN19QContactsPermission9ShortDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QContactsPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QContactsPermission9ShortDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,9 +376,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qcontactspermission-u.html#U
       """
       #  QContactsPermission::U::U()
-      self._noteCreation(QContactsPermission.U, lambda: Rituals.call(
-          'ritual_ZN19QContactsPermission1UC1Ev',
-      ))
+      self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN19QContactsPermission1UC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QContactsPermission.U) -> None:
@@ -396,9 +395,9 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QContactsPermission::U::U(const QContactsPermission::U &other)
-      self._noteCreation(QContactsPermission.U, lambda: Rituals.call(
-          'ritual_ZN19QContactsPermission1UC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN19QContactsPermission1UC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(int)
     @overload(NoneType)
@@ -419,10 +418,10 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
         on as no address.
       """
       #  QContactsPermission::U::U(QContactsPermissionPrivate *_d)
-      self._noteCreation(QContactsPermission.U, lambda: Rituals.call(
+      self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
+          'QtCore',
           'ritual_ZN19QContactsPermission1UC1EP26QContactsPermissionPrivate',
-          _d,
-      ))
+          _d))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,9 +551,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcontactspermission.html#QContactsPermission
     """
     #  QContactsPermission::QContactsPermission()
-    self._noteCreation(QContactsPermission, lambda: Rituals.call(
-        'ritual_ZN19QContactsPermissionC1Ev',
-    ))
+    self._noteCreation(QContactsPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QContactsPermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QContactsPermission) -> None:
@@ -575,9 +573,9 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QContactsPermission::QContactsPermission(const QContactsPermission
     #      &other)
-    self._noteCreation(QContactsPermission, lambda: Rituals.call(
-        'ritual_ZN19QContactsPermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QContactsPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QContactsPermissionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,10 +128,9 @@ class QHelpIndexWidget(QListView):
       The text Qt gave back.
     """
     #  QString QHelpIndexWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QHelpIndexWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN16QHelpIndexWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,9 +204,8 @@ class QHelpIndexWidget(QListView):
     https://doc.qt.io/qt-6/qhelpindexwidget.html#QHelpIndexWidget
     """
     #  QHelpIndexWidget::QHelpIndexWidget()
-    self._noteCreation(QHelpIndexWidget, lambda: Rituals.call(
-        'ritual_ZN16QHelpIndexWidgetC1Ev',
-    ))
+    self._noteCreation(QHelpIndexWidget, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN16QHelpIndexWidgetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,10 +140,9 @@ class QQmlImageProviderBase(QObject):
       The text Qt gave back.
     """
     #  QString QQmlImageProviderBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQmlImageProviderBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlImageProviderBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,9 +271,8 @@ class QQmlImageProviderBase(QObject):
     https://doc.qt.io/qt-6/qqmlimageproviderbase.html#QQmlImageProviderBase
     """
     #  QQmlImageProviderBase::QQmlImageProviderBase()
-    self._noteCreation(QQmlImageProviderBase, lambda: Rituals.call(
-        'ritual_ZN21QQmlImageProviderBaseC1Ev',
-    ))
+    self._noteCreation(QQmlImageProviderBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlImageProviderBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

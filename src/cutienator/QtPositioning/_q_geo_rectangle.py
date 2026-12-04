@@ -592,10 +592,9 @@ class QGeoRectangle(QGeoShape):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoRectangle
     #      &rectangle)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK13QGeoRectangle',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK13QGeoRectangle',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -621,9 +620,8 @@ class QGeoRectangle(QGeoShape):
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
     """
     #  QGeoRectangle::QGeoRectangle()
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
-        'ritual_ZN13QGeoRectangleC1Ev',
-    ))
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QGeoRectangleC1Ev'))
 
   @overload(QGeoCoordinate, float, float)
   def __init__(
@@ -654,10 +652,9 @@ class QGeoRectangle(QGeoShape):
     """
     #  QGeoRectangle::QGeoRectangle(const QGeoCoordinate &center, double
     #      degreesWidth, double degreesHeight)
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
-        'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinatedd',
-        self._valueOf(center), degreesWidth, degreesHeight,
-    ))
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinatedd',
+        self._valueOf(center), degreesWidth, degreesHeight))
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -685,10 +682,9 @@ class QGeoRectangle(QGeoShape):
     """
     #  QGeoRectangle::QGeoRectangle(const QGeoCoordinate &topLeft, const
     #      QGeoCoordinate &bottomRight)
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
-        'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinateS2_',
-        self._valueOf(topLeft), self._valueOf(bottomRight),
-    ))
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinateS2_',
+        self._valueOf(topLeft), self._valueOf(bottomRight)))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, coordinates: QList[QGeoCoordinate]) -> None:
@@ -707,10 +703,10 @@ class QGeoRectangle(QGeoShape):
       an element does not fit.
     """
     #  QGeoRectangle::QGeoRectangle(const QList<QGeoCoordinate> &coordinates)
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN13QGeoRectangleC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(coordinates),
-    ))
+        self._valueOf(coordinates)))
 
   @overload(THIS)
   def __init__(self, other: QGeoRectangle) -> None:
@@ -728,9 +724,9 @@ class QGeoRectangle(QGeoShape):
       Python's own.
     """
     #  QGeoRectangle::QGeoRectangle(const QGeoRectangle &other)
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
-        'ritual_ZN13QGeoRectangleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -748,9 +744,9 @@ class QGeoRectangle(QGeoShape):
       own.
     """
     #  QGeoRectangle::QGeoRectangle(const QGeoShape &other)
-    self._noteCreation(QGeoRectangle, lambda: Rituals.call(
-        'ritual_ZN13QGeoRectangleC1ERK9QGeoShape', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRectangle, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK9QGeoShape',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

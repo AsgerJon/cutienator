@@ -129,9 +129,8 @@ class QCameraForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcameraforeign.html#QCameraForeign
     """
     #  QCameraForeign::QCameraForeign()
-    self._noteCreation(QCameraForeign, lambda: Rituals.call(
-        'ritual_ZN14QCameraForeignC1Ev',
-    ))
+    self._noteCreation(QCameraForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN14QCameraForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraForeign) -> None:
@@ -149,9 +148,9 @@ class QCameraForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCameraForeign::QCameraForeign(const QCameraForeign &other)
-    self._noteCreation(QCameraForeign, lambda: Rituals.call(
-        'ritual_ZN14QCameraForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCameraForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN14QCameraForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

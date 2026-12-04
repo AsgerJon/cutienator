@@ -143,10 +143,9 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
     """
     #  QString QQuick3DParticleWander::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuick3DParticleWander2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN22QQuick3DParticleWander2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -864,10 +863,10 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleWander::QQuick3DParticleWander(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleWander, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleWander, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN22QQuick3DParticleWanderC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

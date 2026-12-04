@@ -148,10 +148,9 @@ class QLabel(QFrame):
       The text Qt gave back.
     """
     #  QString QLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN6QLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN6QLabel2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -854,10 +853,10 @@ class QLabel(QFrame):
       Qt.WindowFlags().
     """
     #  QLabel::QLabel(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QLabel, lambda: Rituals.call(
+    self._noteCreation(QLabel, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QLabelC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   @overload(str)
   @overload(str, QWidget)
@@ -892,10 +891,10 @@ class QLabel(QFrame):
     """
     #  QLabel::QLabel(const QString &text, QWidget *parent, Qt::WindowFlags
     #      f)
-    self._noteCreation(QLabel, lambda: Rituals.call(
+    self._noteCreation(QLabel, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN6QLabelC1ERK7QStringP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        text, self._addressOf(parent), f.value,
-    ))
+        text, self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

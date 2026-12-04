@@ -288,9 +288,9 @@ class ObjectPattern(QQmlJS.AST.Pattern):
       object.
     """
     #  QQmlJS::AST::ObjectPattern::ObjectPattern()
-    self._noteCreation(ObjectPattern, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST13ObjectPatternC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(ObjectPattern, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST13ObjectPatternC1Ev',
+        self._addressOf(pool)))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PatternPropertyList'],
@@ -323,10 +323,10 @@ class ObjectPattern(QQmlJS.AST.Pattern):
       object.
     """
     #  QQmlJS::AST::ObjectPattern::ObjectPattern(PatternPropertyList *plist)
-    self._noteCreation(ObjectPattern, lambda: Rituals.call(
+    self._noteCreation(ObjectPattern, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST13ObjectPatternC1EPNS0_19PatternPropertyListE',
-        self._addressOf(pool), self._addressOf(plist),
-    ))
+        self._addressOf(pool), self._addressOf(plist)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

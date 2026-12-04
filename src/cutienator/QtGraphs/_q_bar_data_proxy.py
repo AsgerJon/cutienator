@@ -175,10 +175,9 @@ class QBarDataProxy(QAbstractDataProxy):
       The text Qt gave back.
     """
     #  QString QBarDataProxy::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QBarDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13QBarDataProxy2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,10 +504,9 @@ class QBarDataProxy(QAbstractDataProxy):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
-    self._noteCreation(QBarDataProxy, lambda: Rituals.call(
-        'ritual_ZN13QBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN13QBarDataProxyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QBarDataProxyPrivate)
   @overload(QBarDataProxyPrivate, QObject)
@@ -537,10 +535,10 @@ class QBarDataProxy(QAbstractDataProxy):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject *parent)
-    self._noteCreation(QBarDataProxy, lambda: Rituals.call(
+    self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN13QBarDataProxyC1ER20QBarDataProxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

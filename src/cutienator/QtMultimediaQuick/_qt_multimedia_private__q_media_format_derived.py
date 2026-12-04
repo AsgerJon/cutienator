@@ -141,9 +141,9 @@ class QMediaFormatDerived(QMediaFormat):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatderived.html
     """
     #  QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived()
-    self._noteCreation(QMediaFormatDerived, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate19QMediaFormatDerivedC1Ev',
-    ))
+    self._noteCreation(QMediaFormatDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaFormatDerived) -> None:
@@ -165,10 +165,10 @@ class QMediaFormatDerived(QMediaFormat):
     """
     #  QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived(const
     #      QtMultimediaPrivate::QMediaFormatDerived &other)
-    self._noteCreation(QMediaFormatDerived, lambda: Rituals.call(
+    self._noteCreation(QMediaFormatDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate19QMediaFormatDerivedC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

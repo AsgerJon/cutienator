@@ -299,12 +299,12 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     #  QHttpServerRouterRule::QHttpServerRouterRule(const QString
     #      &pathPattern, const QHttpServerRequest::Methods methods, const
     #      QObject *context, QtPrivate::QSlotObjectBase *slotObjRaw)
-    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN21QHttpServerRouterRuleC1ERK7QString6QFlagsIN18QHttpServe'
         'rRequest6MethodEEPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
         pathPattern, methods.value, self._addressOf(context, 'QObject'),
-        self._addressOf(slotObjRaw, 'QtPrivate::QSlotObjectBase'),
-    ))
+        self._addressOf(slotObjRaw, 'QtPrivate::QSlotObjectBase')))
 
   @overload(QHttpServerRouterRulePrivate)
   @overload(NoneType)
@@ -326,10 +326,10 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerRouterRule::QHttpServerRouterRule(
     #      QHttpServerRouterRulePrivate *d)
-    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN21QHttpServerRouterRuleC1EP28QHttpServerRouterRulePrivate',
-        self._addressOf(d),
-    ))
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

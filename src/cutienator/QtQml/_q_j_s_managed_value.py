@@ -974,9 +974,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjsmanagedvalue.html#QJSManagedValue
     """
     #  QJSManagedValue::QJSManagedValue()
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
-        'ritual_ZN15QJSManagedValueC1Ev',
-    ))
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSManagedValueC1Ev'))
 
   @overload(QJSValue, QJSEngine)
   @overload(QJSValue, NoneType)
@@ -1000,10 +999,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine *engine)
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
-        'ritual_ZN15QJSManagedValueC1E8QJSValueP9QJSEngine',
-        self._valueOf(value), self._addressOf(engine),
-    ))
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSManagedValueC1E8QJSValueP9QJSEngine',
+        self._valueOf(value), self._addressOf(engine)))
 
   @overload(QJSPrimitiveValue, QJSEngine)
   @overload(QJSPrimitiveValue, NoneType)
@@ -1033,10 +1031,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue &value,
     #      QJSEngine *engine)
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QJSManagedValueC1ERK17QJSPrimitiveValueP9QJSEngine',
-        self._valueOf(value), self._addressOf(engine),
-    ))
+        self._valueOf(value), self._addressOf(engine)))
 
   @overload(QVariant, QJSEngine)
   @overload(QVariant, NoneType)
@@ -1061,10 +1059,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSManagedValue::QJSManagedValue(const QVariant &variant, QJSEngine
     #      *engine)
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
-        'ritual_ZN15QJSManagedValueC1ERK8QVariantP9QJSEngine',
-        self._valueOf(variant), self._addressOf(engine),
-    ))
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSManagedValueC1ERK8QVariantP9QJSEngine',
+        self._valueOf(variant), self._addressOf(engine)))
 
   @overload(str, QJSEngine)
   @overload(str, NoneType)
@@ -1088,10 +1085,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSManagedValue::QJSManagedValue(const QString &string, QJSEngine
     #      *engine)
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
-        'ritual_ZN15QJSManagedValueC1ERK7QStringP9QJSEngine',
-        string, self._addressOf(engine),
-    ))
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSManagedValueC1ERK7QStringP9QJSEngine',
+        string, self._addressOf(engine)))
 
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)
@@ -1112,10 +1108,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QJSManagedValue::QJSManagedValue(QV4::ExecutionEngine *engine)
-    self._noteCreation(QJSManagedValue, lambda: Rituals.call(
-        'ritual_ZN15QJSManagedValueC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QJSManagedValueC1EPN3QV415ExecutionEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

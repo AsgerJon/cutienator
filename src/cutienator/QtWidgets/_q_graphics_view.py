@@ -237,10 +237,9 @@ class QGraphicsView(QAbstractScrollArea):
       The text Qt gave back.
     """
     #  QString QGraphicsView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QGraphicsView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1792,9 +1791,9 @@ class QGraphicsView(QAbstractScrollArea):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsView::QGraphicsView(QWidget *parent)
-    self._noteCreation(QGraphicsView, lambda: Rituals.call(
-        'ritual_ZN13QGraphicsViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QGraphicsScene)
   @overload(QGraphicsScene, QWidget)
@@ -1825,10 +1824,9 @@ class QGraphicsView(QAbstractScrollArea):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsView::QGraphicsView(QGraphicsScene *scene, QWidget *parent)
-    self._noteCreation(QGraphicsView, lambda: Rituals.call(
-        'ritual_ZN13QGraphicsViewC1EP14QGraphicsSceneP7QWidget',
-        self._addressOf(scene), self._addressOf(parent),
-    ))
+    self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsViewC1EP14QGraphicsSceneP7QWidget',
+        self._addressOf(scene), self._addressOf(parent)))
 
   @overload(QGraphicsViewPrivate)
   @overload(QGraphicsViewPrivate, QWidget)
@@ -1858,10 +1856,10 @@ class QGraphicsView(QAbstractScrollArea):
     """
     #  QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
     #      *parent)
-    self._noteCreation(QGraphicsView, lambda: Rituals.call(
+    self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN13QGraphicsViewC1ER20QGraphicsViewPrivateP7QWidget',
-        self._addressOf(a0), self._addressOf(parent),
-    ))
+        self._addressOf(a0), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

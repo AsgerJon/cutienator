@@ -190,10 +190,9 @@ class QPlatformMediaIntegration(QObject):
     """
     #  QString QPlatformMediaIntegration::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QPlatformMediaIntegration2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN25QPlatformMediaIntegration2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QPlatformMediaIntegration]:
@@ -212,7 +211,8 @@ class QPlatformMediaIntegration(QObject):
       no object.
     """
     #  QPlatformMediaIntegration *QPlatformMediaIntegration::instance()
-    address = Rituals.call('ritual_ZN25QPlatformMediaIntegration8instanceEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN25QPlatformMediaIntegration8instanceEv')
     return QPlatformMediaIntegration._cuteAt(address)
 
   @staticmethod
@@ -230,9 +230,9 @@ class QPlatformMediaIntegration(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPlatformMediaIntegration::availableBackends()
-    address = Rituals.call(
-        'ritual_ZN25QPlatformMediaIntegration17availableBackendsEv',
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN25QPlatformMediaIntegration17availableBackendsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -250,9 +250,9 @@ class QPlatformMediaIntegration(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformMediaIntegration::defaultBackend()
-    return Rituals.call(
-        'ritual_ZN25QPlatformMediaIntegration14defaultBackendEv',
-    )
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN25QPlatformMediaIntegration14defaultBackendEv')
 
   @staticmethod
   @overload(str)
@@ -271,10 +271,10 @@ class QPlatformMediaIntegration(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPlatformMediaIntegration::setBackend(const QString &backend)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN25QPlatformMediaIntegration10setBackendERK7QString',
-        backend,
-    )
+        backend)
 
   @staticmethod
   def audioBackendName() -> QLatin1String:
@@ -291,9 +291,9 @@ class QPlatformMediaIntegration(QObject):
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
     """
     #  QLatin1String QPlatformMediaIntegration::audioBackendName()
-    address = Rituals.call(
-        'ritual_ZN25QPlatformMediaIntegration16audioBackendNameEv',
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN25QPlatformMediaIntegration16audioBackendNameEv')
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -534,10 +534,10 @@ class QPlatformMediaIntegration(QObject):
       Python's own.
     """
     #  QPlatformMediaIntegration::QPlatformMediaIntegration(QLatin1String a0)
-    self._noteCreation(QPlatformMediaIntegration, lambda: Rituals.call(
+    self._noteCreation(QPlatformMediaIntegration, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN25QPlatformMediaIntegrationC1E13QLatin1String',
-        self._valueOf(name),
-    ))
+        self._valueOf(name)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

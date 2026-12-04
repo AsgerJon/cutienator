@@ -127,9 +127,8 @@ class EnumName(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-enumname.html#EnumName
     """
     #  QtMultimediaPrivate::EnumName::EnumName()
-    self._noteCreation(EnumName, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate8EnumNameC1Ev',
-    ))
+    self._noteCreation(EnumName, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QtMultimediaPrivate8EnumNameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumName) -> None:
@@ -150,10 +149,9 @@ class EnumName(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::EnumName::EnumName(const
     #      QtMultimediaPrivate::EnumName &other)
-    self._noteCreation(EnumName, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate8EnumNameC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(EnumName, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QtMultimediaPrivate8EnumNameC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

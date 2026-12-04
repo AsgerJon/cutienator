@@ -122,10 +122,9 @@ class QVXYModelMapper(QXYModelMapper):
       The text Qt gave back.
     """
     #  QString QVXYModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QVXYModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QVXYModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,10 +388,9 @@ class QVXYModelMapper(QXYModelMapper):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVXYModelMapper::QVXYModelMapper(QObject *parent)
-    self._noteCreation(QVXYModelMapper, lambda: Rituals.call(
-        'ritual_ZN15QVXYModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVXYModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QVXYModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

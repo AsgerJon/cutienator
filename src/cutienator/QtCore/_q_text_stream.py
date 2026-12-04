@@ -1067,9 +1067,8 @@ class QTextStream(QIODeviceBase):
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#QTextStream
     """
     #  QTextStream::QTextStream()
-    self._noteCreation(QTextStream, lambda: Rituals.call(
-        'ritual_ZN11QTextStreamC1Ev',
-    ))
+    self._noteCreation(QTextStream, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QTextStreamC1Ev'))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -1088,9 +1087,9 @@ class QTextStream(QIODeviceBase):
       object.
     """
     #  QTextStream::QTextStream(QIODevice *device)
-    self._noteCreation(QTextStream, lambda: Rituals.call(
-        'ritual_ZN11QTextStreamC1EP9QIODevice', self._addressOf(device),
-    ))
+    self._noteCreation(QTextStream, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QTextStreamC1EP9QIODevice',
+        self._addressOf(device)))
 
   @overload(QString)
   @overload(QString, QIODeviceBase.OpenMode)
@@ -1118,11 +1117,10 @@ class QTextStream(QIODeviceBase):
       QIODeviceBase.OpenMode.ReadWrite.
     """
     #  QTextStream::QTextStream(QString *string, OpenMode openMode)
-    self._noteCreation(QTextStream, lambda: Rituals.call(
+    self._noteCreation(QTextStream, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QTextStreamC1EP7QString6QFlagsIN13QIODeviceBase12OpenMo'
-        'deFlagEE',
-        self._addressOf(string), openMode.value,
-    ))
+        'deFlagEE', self._addressOf(string), openMode.value))
 
   @overload(QByteArray)
   @overload(QByteArray, QIODeviceBase.OpenMode)
@@ -1149,11 +1147,10 @@ class QTextStream(QIODeviceBase):
       QIODeviceBase.OpenMode.ReadWrite.
     """
     #  QTextStream::QTextStream(QByteArray *array, OpenMode openMode)
-    self._noteCreation(QTextStream, lambda: Rituals.call(
+    self._noteCreation(QTextStream, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QTextStreamC1EP10QByteArray6QFlagsIN13QIODeviceBase12Op'
-        'enModeFlagEE',
-        self._addressOf(array), openMode.value,
-    ))
+        'enModeFlagEE', self._addressOf(array), openMode.value))
 
   @overload(int)
   @overload(int, QIODeviceBase.OpenMode)
@@ -1180,11 +1177,10 @@ class QTextStream(QIODeviceBase):
       QIODeviceBase.OpenMode.ReadWrite.
     """
     #  QTextStream::QTextStream(FILE *fileHandle, OpenMode openMode)
-    self._noteCreation(QTextStream, lambda: Rituals.call(
+    self._noteCreation(QTextStream, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN11QTextStreamC1EP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenM'
-        'odeFlagEE',
-        fileHandle, openMode.value,
-    ))
+        'odeFlagEE', fileHandle, openMode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

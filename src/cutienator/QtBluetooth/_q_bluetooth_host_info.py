@@ -104,10 +104,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QBluetoothHostInfo::equals(const QBluetoothHostInfo &a, const
     #      QBluetoothHostInfo &b)
-    return Rituals.call(
-        'ritual_ZN18QBluetoothHostInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfo6equalsERKS_S1_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,10 +281,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QBluetoothHostInfo &a, const QBluetoothHostInfo
     #      &b)
-    return Rituals.call(
-        'ritual_ZeqRK18QBluetoothHostInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZeqRK18QBluetoothHostInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -313,10 +311,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QBluetoothHostInfo &a, const QBluetoothHostInfo
     #      &b)
-    return Rituals.call(
-        'ritual_ZneRK18QBluetoothHostInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZneRK18QBluetoothHostInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -342,9 +339,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbluetoothhostinfo.html#QBluetoothHostInfo
     """
     #  QBluetoothHostInfo::QBluetoothHostInfo()
-    self._noteCreation(QBluetoothHostInfo, lambda: Rituals.call(
-        'ritual_ZN18QBluetoothHostInfoC1Ev',
-    ))
+    self._noteCreation(QBluetoothHostInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothHostInfo) -> None:
@@ -365,9 +361,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothHostInfo::QBluetoothHostInfo(const QBluetoothHostInfo
     #      &other)
-    self._noteCreation(QBluetoothHostInfo, lambda: Rituals.call(
-        'ritual_ZN18QBluetoothHostInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBluetoothHostInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

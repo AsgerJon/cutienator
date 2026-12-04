@@ -96,9 +96,9 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
     """
     #  const QEglImageFunctions
     #      &QtMultimediaPrivate::QEglImageFunctions::instance()
-    address = Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate18QEglImageFunctions8instanceEv',
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate18QEglImageFunctions8instanceEv')
     return QEglImageFunctions._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,9 +201,9 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qeglimagefunctions.html
     """
     #  QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions()
-    self._noteCreation(QEglImageFunctions, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1Ev',
-    ))
+    self._noteCreation(QEglImageFunctions, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEglImageFunctions) -> None:
@@ -225,10 +225,10 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions(const
     #      QtMultimediaPrivate::QEglImageFunctions &other)
-    self._noteCreation(QEglImageFunctions, lambda: Rituals.call(
+    self._noteCreation(QEglImageFunctions, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

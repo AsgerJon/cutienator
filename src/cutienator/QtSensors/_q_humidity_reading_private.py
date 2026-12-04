@@ -184,9 +184,8 @@ class QHumidityReadingPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhumidityreadingprivate.html
     """
     #  QHumidityReadingPrivate::QHumidityReadingPrivate()
-    self._noteCreation(QHumidityReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN23QHumidityReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QHumidityReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN23QHumidityReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHumidityReadingPrivate) -> None:
@@ -207,9 +206,9 @@ class QHumidityReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QHumidityReadingPrivate::QHumidityReadingPrivate(const
     #      QHumidityReadingPrivate &other)
-    self._noteCreation(QHumidityReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN23QHumidityReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHumidityReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN23QHumidityReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

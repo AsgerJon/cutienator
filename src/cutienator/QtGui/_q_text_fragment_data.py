@@ -177,9 +177,8 @@ class QTextFragmentData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextfragmentdata.html#QTextFragmentData
     """
     #  QTextFragmentData::QTextFragmentData()
-    self._noteCreation(QTextFragmentData, lambda: Rituals.call(
-        'ritual_ZN17QTextFragmentDataC1Ev',
-    ))
+    self._noteCreation(QTextFragmentData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QTextFragmentDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextFragmentData) -> None:
@@ -199,9 +198,9 @@ class QTextFragmentData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextFragmentData::QTextFragmentData(const QTextFragmentData &other)
-    self._noteCreation(QTextFragmentData, lambda: Rituals.call(
-        'ritual_ZN17QTextFragmentDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextFragmentData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QTextFragmentDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

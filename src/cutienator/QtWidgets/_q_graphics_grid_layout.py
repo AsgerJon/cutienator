@@ -1047,10 +1047,10 @@ class QGraphicsGridLayout(QGraphicsLayout):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsGridLayout::QGraphicsGridLayout(QGraphicsLayoutItem *parent)
-    self._noteCreation(QGraphicsGridLayout, lambda: Rituals.call(
+    self._noteCreation(QGraphicsGridLayout, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN19QGraphicsGridLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
+        self._addressOf(parent, 'QGraphicsLayoutItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

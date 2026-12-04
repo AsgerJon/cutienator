@@ -191,11 +191,10 @@ class QNmeaSatelliteReader(CuteMixin, metaclass=MetaCute):
     """
     #  QNmeaSatelliteReader::QNmeaSatelliteReader(
     #      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)
-    self._noteCreation(QNmeaSatelliteReader, lambda: Rituals.call(
+    self._noteCreation(QNmeaSatelliteReader, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN20QNmeaSatelliteReaderC1EP31QNmeaSatelliteInfoSourcePriva'
-        'te',
-        self._addressOf(sourcePrivate),
-    ))
+        'te', self._addressOf(sourcePrivate)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

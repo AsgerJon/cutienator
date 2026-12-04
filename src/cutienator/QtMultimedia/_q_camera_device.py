@@ -344,9 +344,8 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcameradevice.html#QCameraDevice
     """
     #  QCameraDevice::QCameraDevice()
-    self._noteCreation(QCameraDevice, lambda: Rituals.call(
-        'ritual_ZN13QCameraDeviceC1Ev',
-    ))
+    self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraDevice) -> None:
@@ -364,9 +363,9 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCameraDevice::QCameraDevice(const QCameraDevice &other)
-    self._noteCreation(QCameraDevice, lambda: Rituals.call(
-        'ritual_ZN13QCameraDeviceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QCameraDevicePrivate)
   @overload(NoneType)
@@ -386,10 +385,9 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QCameraDevice::QCameraDevice(QCameraDevicePrivate *p)
-    self._noteCreation(QCameraDevice, lambda: Rituals.call(
-        'ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate',
-        self._addressOf(p),
-    ))
+    self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate',
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -100,10 +100,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  int QPoint::dotProduct(const QPoint &p1, const QPoint &p2)
-    return Rituals.call(
-        'ritual_ZN6QPoint10dotProductERKS_S1_',
-        CuteMixin._valueOf(p1), CuteMixin._valueOf(p2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QPoint10dotProductERKS_S1_',
+        CuteMixin._valueOf(p1), CuteMixin._valueOf(p2))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,10 +390,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QPoint &lhs, const QPoint &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK6QPointS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK6QPointS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -420,10 +418,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QPoint &lhs, const QPoint &rhs)
-    return Rituals.call(
-        'ritual_ZneRK6QPointS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK6QPointS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -455,10 +452,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator+(const QPoint &p1, const QPoint &p2)
-    address = Rituals.call(
-        'ritual_ZplRK6QPointS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZplRK6QPointS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(p2))
     return QPoint._cuteOwning(address)
 
   @overload.fallback
@@ -491,10 +487,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator-(const QPoint &p1, const QPoint &p2)
-    address = Rituals.call(
-        'ritual_ZmiRK6QPointS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmiRK6QPointS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(p2))
     return QPoint._cuteOwning(address)
 
   @overload.fallback
@@ -526,9 +521,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(const QPoint &p, float factor)
-    address = Rituals.call(
-        'ritual_ZmlRK6QPointf', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmlRK6QPointf', CuteMixin._valueOf(self), factor)
     return QPoint._cuteOwning(address)
 
   @overload(int)
@@ -551,9 +545,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(const QPoint &p, int factor)
-    address = Rituals.call(
-        'ritual_ZmlRK6QPointi', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmlRK6QPointi', CuteMixin._valueOf(self), factor)
     return QPoint._cuteOwning(address)
 
   @overload.fallback
@@ -585,9 +578,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(float factor, const QPoint &p)
-    address = Rituals.call(
-        'ritual_ZmlfRK6QPoint', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmlfRK6QPoint', factor, CuteMixin._valueOf(self))
     return QPoint._cuteOwning(address)
 
   @overload(int)
@@ -610,9 +602,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(int factor, const QPoint &p)
-    address = Rituals.call(
-        'ritual_ZmliRK6QPoint', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZmliRK6QPoint', factor, CuteMixin._valueOf(self))
     return QPoint._cuteOwning(address)
 
   @overload.fallback
@@ -637,7 +628,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator+(const QPoint &p)
-    address = Rituals.call('ritual_ZpsRK6QPoint', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZpsRK6QPoint', CuteMixin._valueOf(self))
     return QPoint._cuteOwning(address)
 
   def __neg__(self) -> QPoint:
@@ -653,7 +645,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator-(const QPoint &p)
-    address = Rituals.call('ritual_ZngRK6QPoint', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZngRK6QPoint', CuteMixin._valueOf(self))
     return QPoint._cuteOwning(address)
 
   @overload(float)
@@ -676,9 +669,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator/(const QPoint &p, qreal c)
-    address = Rituals.call(
-        'ritual_ZdvRK6QPointd', CuteMixin._valueOf(self), c,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZdvRK6QPointd', CuteMixin._valueOf(self), c)
     return QPoint._cuteOwning(address)
 
   @overload.fallback
@@ -703,7 +695,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpoint.html#QPoint
     """
     #  QPoint::QPoint()
-    self._noteCreation(QPoint, lambda: Rituals.call('ritual_ZN6QPointC1Ev'))
+    self._noteCreation(QPoint, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QPointC1Ev'))
 
   @overload(int, int)
   def __init__(self, xpos: int, ypos: int) -> None:
@@ -723,9 +716,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QPoint::QPoint(int xpos, int ypos)
-    self._noteCreation(QPoint, lambda: Rituals.call(
-        'ritual_ZN6QPointC1Eii', xpos, ypos,
-    ))
+    self._noteCreation(QPoint, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QPointC1Eii', xpos, ypos))
 
   @overload(THIS)
   def __init__(self, other: QPoint) -> None:
@@ -743,9 +735,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPoint::QPoint(const QPoint &other)
-    self._noteCreation(QPoint, lambda: Rituals.call(
-        'ritual_ZN6QPointC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPoint, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN6QPointC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

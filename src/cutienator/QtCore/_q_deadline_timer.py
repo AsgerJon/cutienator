@@ -111,10 +111,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     """
     #  QDeadlineTimer QDeadlineTimer::addNSecs(QDeadlineTimer dt, qint64
     #      nsecs)
-    address = Rituals.call(
-        'ritual_ZN14QDeadlineTimer8addNSecsES_x',
-        CuteMixin._valueOf(dt), nsecs,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimer8addNSecsES_x',
+        CuteMixin._valueOf(dt), nsecs)
     return QDeadlineTimer._cuteOwning(address)
 
   @staticmethod
@@ -143,9 +142,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       A new cute QDeadlineTimer around the copy Qt gave back. Python owns it.
     """
     #  QDeadlineTimer QDeadlineTimer::current(Qt::TimerType timerType)
-    address = Rituals.call(
-        'ritual_ZN14QDeadlineTimer7currentEN2Qt9TimerTypeE', timerType.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimer7currentEN2Qt9TimerTypeE',
+        timerType.value)
     return QDeadlineTimer._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,9 +549,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       A new cute QDeadlineTimer around the copy Qt gave back. Python owns it.
     """
     #  QDeadlineTimer operator+(QDeadlineTimer dt, qint64 msecs)
-    address = Rituals.call(
-        'ritual_Zpl14QDeadlineTimerx', CuteMixin._valueOf(self), msecs,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zpl14QDeadlineTimerx', CuteMixin._valueOf(self),
+        msecs)
     return QDeadlineTimer._cuteOwning(address)
 
   @overload.fallback
@@ -584,9 +583,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       A new cute QDeadlineTimer around the copy Qt gave back. Python owns it.
     """
     #  QDeadlineTimer operator+(qint64 msecs, QDeadlineTimer dt)
-    address = Rituals.call(
-        'ritual_Zplx14QDeadlineTimer', msecs, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zplx14QDeadlineTimer', msecs,
+        CuteMixin._valueOf(self))
     return QDeadlineTimer._cuteOwning(address)
 
   @overload.fallback
@@ -618,9 +617,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       A new cute QDeadlineTimer around the copy Qt gave back. Python owns it.
     """
     #  QDeadlineTimer operator-(QDeadlineTimer dt, qint64 msecs)
-    address = Rituals.call(
-        'ritual_Zmi14QDeadlineTimerx', CuteMixin._valueOf(self), msecs,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zmi14QDeadlineTimerx', CuteMixin._valueOf(self),
+        msecs)
     return QDeadlineTimer._cuteOwning(address)
 
   @overload(THIS)
@@ -638,10 +637,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  qint64 operator-(QDeadlineTimer dt1, QDeadlineTimer dt2)
-    return Rituals.call(
-        'ritual_Zmi14QDeadlineTimerS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(dt2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmi14QDeadlineTimerS_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(dt2))
 
   @overload.fallback
   def __sub__(self, *args: object) -> object:
@@ -720,10 +718,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -750,10 +747,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -780,10 +776,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZltRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -810,10 +805,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -840,10 +834,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<=(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZleRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -870,10 +863,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>=(const QDeadlineTimer &lhs, const QDeadlineTimer &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK14QDeadlineTimerS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK14QDeadlineTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -897,9 +889,8 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdeadlinetimer.html#QDeadlineTimer
     """
     #  QDeadlineTimer::QDeadlineTimer()
-    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
-        'ritual_ZN14QDeadlineTimerC1Ev',
-    ))
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimerC1Ev'))
 
   @overload(Qt.TimerType)
   def __init__(self, type_: Qt.TimerType) -> None:
@@ -917,9 +908,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QDeadlineTimer::QDeadlineTimer(Qt::TimerType type_)
-    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
-        'ritual_ZN14QDeadlineTimerC1EN2Qt9TimerTypeE', type_.value,
-    ))
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimerC1EN2Qt9TimerTypeE',
+        type_.value))
 
   @overload(ForeverConstant)
   @overload(ForeverConstant, Qt.TimerType)
@@ -947,10 +938,10 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     """
     #  QDeadlineTimer::QDeadlineTimer(ForeverConstant a0, Qt::TimerType
     #      type_)
-    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QDeadlineTimerC1ENS_15ForeverConstantEN2Qt9TimerTypeE',
-        msecs.value, type_.value,
-    ))
+        msecs.value, type_.value))
 
   @overload(int)
   @overload(int, Qt.TimerType)
@@ -976,9 +967,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Qt.TimerType.CoarseTimer.
     """
     #  QDeadlineTimer::QDeadlineTimer(qint64 msecs, Qt::TimerType type)
-    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
-        'ritual_ZN14QDeadlineTimerC1ExN2Qt9TimerTypeE', msecs, type.value,
-    ))
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimerC1ExN2Qt9TimerTypeE', msecs,
+        type.value))
 
   @overload(THIS)
   def __init__(self, other: QDeadlineTimer) -> None:
@@ -996,9 +987,8 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDeadlineTimer::QDeadlineTimer(const QDeadlineTimer &other)
-    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
-        'ritual_ZN14QDeadlineTimerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QDeadlineTimerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

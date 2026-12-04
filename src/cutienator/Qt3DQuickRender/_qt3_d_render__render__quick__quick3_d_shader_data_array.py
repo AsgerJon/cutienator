@@ -137,11 +137,10 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DShaderDataArray::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DShaderDataArray2trEPKcS'
-        '4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,11 +247,10 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
     """
     #  Qt3DRender::Render::Quick::Quick3DShaderDataArray::
     #      Quick3DShaderDataArray(Qt3DCore::QNode *parent)
-    self._noteCreation(Quick3DShaderDataArray, lambda: Rituals.call(
+    self._noteCreation(Quick3DShaderDataArray, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DShaderDataArrayC1EPN8Qt'
-        '3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        '3DCore5QNodeE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

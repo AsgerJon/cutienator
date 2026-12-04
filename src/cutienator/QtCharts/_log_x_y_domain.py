@@ -142,10 +142,9 @@ class LogXYDomain(AbstractDomain):
       The text Qt gave back.
     """
     #  QString LogXYDomain::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11LogXYDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11LogXYDomain2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,10 +435,9 @@ class LogXYDomain(AbstractDomain):
       object. May be left out, as in Qt: it is then None.
     """
     #  LogXYDomain::LogXYDomain(QObject *object)
-    self._noteCreation(LogXYDomain, lambda: Rituals.call(
-        'ritual_ZN11LogXYDomainC1EP7QObject',
-        self._addressOf(object, 'QObject'),
-    ))
+    self._noteCreation(LogXYDomain, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11LogXYDomainC1EP7QObject',
+        self._addressOf(object, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

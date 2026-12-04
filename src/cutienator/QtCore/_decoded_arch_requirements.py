@@ -186,10 +186,10 @@ class DecodedArchRequirements(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(DecodedArchRequirements r1, DecodedArchRequirements
     #      r2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN12_GLOBAL__N_1eqENS_23DecodedArchRequirementsES0_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(r2),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(r2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -215,9 +215,8 @@ class DecodedArchRequirements(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/decodedarchrequirements.html
     """
     #  DecodedArchRequirements::DecodedArchRequirements()
-    self._noteCreation(DecodedArchRequirements, lambda: Rituals.call(
-        'ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1Ev',
-    ))
+    self._noteCreation(DecodedArchRequirements, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DecodedArchRequirements) -> None:
@@ -238,10 +237,9 @@ class DecodedArchRequirements(CuteMixin, metaclass=MetaCute):
     """
     #  DecodedArchRequirements::DecodedArchRequirements(const
     #      DecodedArchRequirements &other)
-    self._noteCreation(DecodedArchRequirements, lambda: Rituals.call(
-        'ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(DecodedArchRequirements, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

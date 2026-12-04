@@ -142,10 +142,9 @@ class QQmlPropertyMap(QObject):
       The text Qt gave back.
     """
     #  QString QQmlPropertyMap::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQmlPropertyMap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlPropertyMap2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -172,10 +171,9 @@ class QQmlPropertyMap(QObject):
       no object.
     """
     #  QQmlPropertyMap *QQmlPropertyMap::create(QObject *parent)
-    address = Rituals.call(
-        'ritual_ZN15QQmlPropertyMap6createEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlPropertyMap6createEP7QObject',
+        CuteMixin._addressOf(parent, 'QObject'))
     return QQmlPropertyMap._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,10 +386,9 @@ class QQmlPropertyMap(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlPropertyMap::QQmlPropertyMap(QObject *parent)
-    self._noteCreation(QQmlPropertyMap, lambda: Rituals.call(
-        'ritual_ZN15QQmlPropertyMapC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlPropertyMapC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QMetaObject, QObject)
   @overload(QMetaObject, NoneType)
@@ -423,11 +420,10 @@ class QQmlPropertyMap(QObject):
     """
     #  QQmlPropertyMap::QQmlPropertyMap(const QMetaObject *staticMetaObject,
     #      QObject *parent)
-    self._noteCreation(QQmlPropertyMap, lambda: Rituals.call(
-        'ritual_ZN15QQmlPropertyMapC1EPK11QMetaObjectP7QObject',
+    self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlPropertyMapC1EPK11QMetaObjectP7QObject',
         self._addressOf(staticMetaObject, 'QMetaObject'),
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -250,9 +250,8 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
       Passed on as it is. May be left out, as in Qt: it is then 0.0.
     """
     #  QQuickTimeLineValue::QQuickTimeLineValue(qreal v)
-    self._noteCreation(QQuickTimeLineValue, lambda: Rituals.call(
-        'ritual_ZN19QQuickTimeLineValueC1Ed', v,
-    ))
+    self._noteCreation(QQuickTimeLineValue, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickTimeLineValueC1Ed', v))
 
   @overload(THIS)
   def __init__(self, other: QQuickTimeLineValue) -> None:
@@ -273,9 +272,9 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
     """
     #  QQuickTimeLineValue::QQuickTimeLineValue(const QQuickTimeLineValue
     #      &other)
-    self._noteCreation(QQuickTimeLineValue, lambda: Rituals.call(
-        'ritual_ZN19QQuickTimeLineValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickTimeLineValue, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickTimeLineValueC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

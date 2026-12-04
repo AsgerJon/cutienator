@@ -101,7 +101,8 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
       owns it.
     """
     #  QOperatingSystemVersion QOperatingSystemVersion::current()
-    address = Rituals.call('ritual_ZN23QOperatingSystemVersion7currentEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QOperatingSystemVersion7currentEv')
     return QOperatingSystemVersion._cuteOwning(address)
 
   @staticmethod
@@ -120,9 +121,8 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
       no name it is the member without a name that 'OSType(number)' gives.
     """
     #  OSType QOperatingSystemVersion::currentType()
-    return QOperatingSystemVersion.OSType(Rituals.call(
-        'ritual_ZN23QOperatingSystemVersion11currentTypeEv',
-    ))
+    return QOperatingSystemVersion.OSType(Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QOperatingSystemVersion11currentTypeEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,9 +220,9 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
     """
     #  QOperatingSystemVersion::QOperatingSystemVersion(const
     #      QOperatingSystemVersion &other)
-    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.call(
-        'ritual_ZN23QOperatingSystemVersionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QOperatingSystemVersionC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, osversion: QOperatingSystemVersionBase) -> None:
@@ -244,11 +244,10 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
     """
     #  QOperatingSystemVersion::QOperatingSystemVersion(const
     #      QOperatingSystemVersionBase &osversion)
-    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.call(
+    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QOperatingSystemVersionC1ERK27QOperatingSystemVersionBa'
-        'se',
-        self._valueOf(osversion),
-    ))
+        'se', self._valueOf(osversion)))
 
   @overload(OSType, int)
   @overload(OSType, int, int)
@@ -285,10 +284,9 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
     """
     #  QOperatingSystemVersion::QOperatingSystemVersion(OSType osType, int
     #      vmajor, int vminor, int vmicro)
-    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.call(
-        'ritual_ZN23QOperatingSystemVersionC1ENS_6OSTypeEiii',
-        osType.value, vmajor, vminor, vmicro,
-    ))
+    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QOperatingSystemVersionC1ENS_6OSTypeEiii',
+        osType.value, vmajor, vminor, vmicro))
 
   @overload()
   def __init__(self) -> None:
@@ -301,9 +299,8 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
     https://doc.qt.io/qt-6/qoperatingsystemversion.html
     """
     #  QOperatingSystemVersion::QOperatingSystemVersion()
-    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.call(
-        'ritual_ZN23QOperatingSystemVersionC1Ev',
-    ))
+    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QOperatingSystemVersionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

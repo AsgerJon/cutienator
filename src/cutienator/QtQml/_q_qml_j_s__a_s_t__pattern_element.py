@@ -702,11 +702,10 @@ class PatternElement(QQmlJS.AST.Node):
       Type.Literal.
     """
     #  QQmlJS::AST::PatternElement::PatternElement(ExpressionNode *i, Type t)
-    self._noteCreation(PatternElement, lambda: Rituals.call(
+    self._noteCreation(PatternElement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_14ExpressionNodeENS1_4'
-        'TypeE',
-        self._addressOf(pool), self._addressOf(i), t.value,
-    ))
+        'TypeE', self._addressOf(pool), self._addressOf(i), t.value))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str)
   @overload(NoneType, str)
@@ -797,12 +796,11 @@ class PatternElement(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::PatternElement::PatternElement(QStringView n,
     #      TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)
-    self._noteCreation(PatternElement, lambda: Rituals.call(
+    self._noteCreation(PatternElement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1E11QStringViewPNS0_14TypeAnn'
-        'otationEPNS0_14ExpressionNodeENS1_4TypeE',
-        self._addressOf(pool), n, self._addressOf(typeAnnotation),
-        self._addressOf(i), t.value,
-    ))
+        'otationEPNS0_14ExpressionNodeENS1_4TypeE', self._addressOf(pool), n,
+        self._addressOf(typeAnnotation), self._addressOf(i), t.value))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'])
   @overload(NoneType, WAIT['QQmlJS.AST.Pattern'])
@@ -877,12 +875,11 @@ class PatternElement(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern,
     #      ExpressionNode *i, Type t)
-    self._noteCreation(PatternElement, lambda: Rituals.call(
+    self._noteCreation(PatternElement, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_7PatternEPNS0_14Expres'
-        'sionNodeENS1_4TypeE',
-        self._addressOf(pool), self._addressOf(pattern), self._addressOf(i),
-        t.value,
-    ))
+        'sionNodeENS1_4TypeE', self._addressOf(pool),
+        self._addressOf(pattern), self._addressOf(i), t.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

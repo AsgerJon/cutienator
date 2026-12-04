@@ -236,10 +236,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(Range lhs, Range rhs)
-      return Rituals.call(
-          'ritual_ZeqN11QPageRanges5RangeES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZeqN11QPageRanges5RangeES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -266,10 +265,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator!=(Range lhs, Range rhs)
-      return Rituals.call(
-          'ritual_ZneN11QPageRanges5RangeES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZneN11QPageRanges5RangeES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -295,10 +293,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator<(Range lhs, Range rhs)
-      return Rituals.call(
-          'ritual_ZltN11QPageRanges5RangeES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtGui', 'ritual_ZltN11QPageRanges5RangeES0_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -322,9 +319,8 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qpageranges-range.html#Range
       """
       #  QPageRanges::Range::Range()
-      self._noteCreation(QPageRanges.Range, lambda: Rituals.call(
-          'ritual_ZN11QPageRanges5RangeC1Ev',
-      ))
+      self._noteCreation(QPageRanges.Range, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QPageRanges5RangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPageRanges.Range) -> None:
@@ -342,9 +338,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QPageRanges::Range::Range(const QPageRanges::Range &other)
-      self._noteCreation(QPageRanges.Range, lambda: Rituals.call(
-          'ritual_ZN11QPageRanges5RangeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QPageRanges.Range, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QPageRanges5RangeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,9 +399,8 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
       A new cute QPageRanges around the copy Qt gave back. Python owns it.
     """
     #  QPageRanges QPageRanges::fromString(const QString &ranges)
-    address = Rituals.call(
-        'ritual_ZN11QPageRanges10fromStringERK7QString', ranges,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPageRanges10fromStringERK7QString', ranges)
     return QPageRanges._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,10 +561,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QPageRanges &lhs, const QPageRanges &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QPageRangesS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK11QPageRangesS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -596,10 +590,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QPageRanges &lhs, const QPageRanges &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QPageRangesS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK11QPageRangesS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -623,9 +616,8 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpageranges.html#QPageRanges
     """
     #  QPageRanges::QPageRanges()
-    self._noteCreation(QPageRanges, lambda: Rituals.call(
-        'ritual_ZN11QPageRangesC1Ev',
-    ))
+    self._noteCreation(QPageRanges, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPageRangesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPageRanges) -> None:
@@ -643,9 +635,8 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPageRanges::QPageRanges(const QPageRanges &other)
-    self._noteCreation(QPageRanges, lambda: Rituals.call(
-        'ritual_ZN11QPageRangesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPageRanges, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPageRangesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

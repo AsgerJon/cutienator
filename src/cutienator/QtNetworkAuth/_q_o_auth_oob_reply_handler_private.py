@@ -100,9 +100,9 @@ class QOAuthOobReplyHandlerPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qoauthoobreplyhandlerprivate.html
     """
     #  QOAuthOobReplyHandlerPrivate::QOAuthOobReplyHandlerPrivate()
-    self._noteCreation(QOAuthOobReplyHandlerPrivate, lambda: Rituals.call(
-        'ritual_ZN28QOAuthOobReplyHandlerPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QOAuthOobReplyHandlerPrivate, lambda: Rituals.callFrom(
+            'QtNetworkAuth', 'ritual_ZN28QOAuthOobReplyHandlerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

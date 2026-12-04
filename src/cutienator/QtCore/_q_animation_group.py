@@ -124,10 +124,9 @@ class QAnimationGroup(QAbstractAnimation):
       The text Qt gave back.
     """
     #  QString QAnimationGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QAnimationGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +276,9 @@ class QAnimationGroup(QAbstractAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAnimationGroup::QAnimationGroup(QObject *parent)
-    self._noteCreation(QAnimationGroup, lambda: Rituals.call(
-        'ritual_ZN15QAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QAnimationGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAnimationGroupPrivate, QObject)
   @overload(QAnimationGroupPrivate, NoneType)
@@ -310,10 +308,10 @@ class QAnimationGroup(QAbstractAnimation):
     """
     #  QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QAnimationGroup, lambda: Rituals.call(
+    self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN15QAnimationGroupC1ER22QAnimationGroupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

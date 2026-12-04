@@ -323,9 +323,8 @@ class QAxisAccumulatorPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3dinput-qaxisaccumulatorprivate.html
     """
     #  Qt3DInput::QAxisAccumulatorPrivate::QAxisAccumulatorPrivate()
-    self._noteCreation(QAxisAccumulatorPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput23QAxisAccumulatorPrivateC1Ev',
-    ))
+    self._noteCreation(QAxisAccumulatorPrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput23QAxisAccumulatorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

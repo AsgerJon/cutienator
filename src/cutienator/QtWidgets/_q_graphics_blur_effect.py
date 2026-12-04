@@ -143,10 +143,9 @@ class QGraphicsBlurEffect(QGraphicsEffect):
       The text Qt gave back.
     """
     #  QString QGraphicsBlurEffect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QGraphicsBlurEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QGraphicsBlurEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +338,9 @@ class QGraphicsBlurEffect(QGraphicsEffect):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsBlurEffect::QGraphicsBlurEffect(QObject *parent)
-    self._noteCreation(QGraphicsBlurEffect, lambda: Rituals.call(
-        'ritual_ZN19QGraphicsBlurEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsBlurEffect, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QGraphicsBlurEffectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

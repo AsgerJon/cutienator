@@ -188,9 +188,8 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html
     """
     #  Qt3DCore::QBackendNodeMapper::QBackendNodeMapper()
-    self._noteCreation(QBackendNodeMapper, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev',
-    ))
+    self._noteCreation(QBackendNodeMapper, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

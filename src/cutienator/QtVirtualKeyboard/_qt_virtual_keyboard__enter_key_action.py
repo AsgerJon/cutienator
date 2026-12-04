@@ -155,10 +155,10 @@ class EnterKeyAction(QObject):
     """
     #  QString QtVirtualKeyboard::EnterKeyAction::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard14EnterKeyAction2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -191,11 +191,10 @@ class EnterKeyAction(QObject):
     #  EnterKeyActionAttachedType
     #      *QtVirtualKeyboard::EnterKeyAction::qmlAttachedProperties(QObject
     #      *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard14EnterKeyAction21qmlAttachedPropertie'
-        'sEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'sEP7QObject', CuteMixin._addressOf(object, 'QObject'))
     return QtVirtualKeyboard.EnterKeyActionAttachedType._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,9 +272,9 @@ class EnterKeyAction(QObject):
     https://doc.qt.io/qt-6/qtvirtualkeyboard-enterkeyaction.html
     """
     #  QtVirtualKeyboard::EnterKeyAction::EnterKeyAction()
-    self._noteCreation(EnterKeyAction, lambda: Rituals.call(
-        'ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev',
-    ))
+    self._noteCreation(EnterKeyAction, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
+        'ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

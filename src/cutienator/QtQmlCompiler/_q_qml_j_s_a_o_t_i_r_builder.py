@@ -202,9 +202,8 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
     https://doc.qt.io/qt-6/qqmljsaotirbuilder.html#QQmlJSAOTIRBuilder
     """
     #  QQmlJSAOTIRBuilder::QQmlJSAOTIRBuilder()
-    self._noteCreation(QQmlJSAOTIRBuilder, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSAOTIRBuilderC1Ev',
-    ))
+    self._noteCreation(QQmlJSAOTIRBuilder, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSAOTIRBuilderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAOTIRBuilder) -> None:
@@ -225,9 +224,9 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
     """
     #  QQmlJSAOTIRBuilder::QQmlJSAOTIRBuilder(const QQmlJSAOTIRBuilder
     #      &other)
-    self._noteCreation(QQmlJSAOTIRBuilder, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSAOTIRBuilder, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

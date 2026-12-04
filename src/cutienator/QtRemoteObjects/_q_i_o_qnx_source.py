@@ -125,10 +125,9 @@ class QIOQnxSource(QIODevice):
       The text Qt gave back.
     """
     #  QString QIOQnxSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QIOQnxSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN12QIOQnxSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,10 +267,9 @@ class QIOQnxSource(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QIOQnxSource::QIOQnxSource(int rcvid, QObject *parent)
-    self._noteCreation(QIOQnxSource, lambda: Rituals.call(
-        'ritual_ZN12QIOQnxSourceC1EiP7QObject',
-        rcvid, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QIOQnxSource, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN12QIOQnxSourceC1EiP7QObject', rcvid,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

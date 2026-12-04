@@ -138,10 +138,9 @@ class QDoubleValidator(QValidator):
       The text Qt gave back.
     """
     #  QString QDoubleValidator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QDoubleValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDoubleValidator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,10 +497,9 @@ class QDoubleValidator(QValidator):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDoubleValidator::QDoubleValidator(QObject *parent)
-    self._noteCreation(QDoubleValidator, lambda: Rituals.call(
-        'ritual_ZN16QDoubleValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDoubleValidatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(float, float, int)
   @overload(float, float, int, QObject)
@@ -539,10 +537,9 @@ class QDoubleValidator(QValidator):
     """
     #  QDoubleValidator::QDoubleValidator(double bottom, double top, int
     #      decimals, QObject *parent)
-    self._noteCreation(QDoubleValidator, lambda: Rituals.call(
-        'ritual_ZN16QDoubleValidatorC1EddiP7QObject',
-        bottom, top, decimals, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QDoubleValidatorC1EddiP7QObject', bottom, top,
+        decimals, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

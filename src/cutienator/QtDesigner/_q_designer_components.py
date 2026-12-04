@@ -136,9 +136,8 @@ class QDesignerComponents(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesignercomponents.html#QDesignerComponents
     """
     #  QDesignerComponents::QDesignerComponents()
-    self._noteCreation(QDesignerComponents, lambda: Rituals.call(
-        'ritual_ZN19QDesignerComponentsC1Ev',
-    ))
+    self._noteCreation(QDesignerComponents, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN19QDesignerComponentsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDesignerComponents) -> None:
@@ -159,9 +158,9 @@ class QDesignerComponents(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerComponents::QDesignerComponents(const QDesignerComponents
     #      &other)
-    self._noteCreation(QDesignerComponents, lambda: Rituals.call(
-        'ritual_ZN19QDesignerComponentsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDesignerComponents, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN19QDesignerComponentsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

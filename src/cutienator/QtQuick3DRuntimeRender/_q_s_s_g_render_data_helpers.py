@@ -166,11 +166,10 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     #  GlobalStateResult
     #      QSSGRenderDataHelpers::updateGlobalNodeState(QSSGRenderNode *node,
     #      const VersionType version)
-    return QSSGRenderDataHelpers.GlobalStateResult(Rituals.call(
+    return QSSGRenderDataHelpers.GlobalStateResult(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRenderDataHelpers21updateGlobalNodeStateEP14QSSGRen'
-        'derNodet',
-        CuteMixin._addressOf(node), version,
-    ))
+        'derNodet', CuteMixin._addressOf(node), version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,9 +243,9 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderDataHelpers::QSSGRenderDataHelpers(const
     #      QSSGRenderDataHelpers &other)
-    self._noteCreation(QSSGRenderDataHelpers, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderDataHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderDataHelpers, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRenderDataHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

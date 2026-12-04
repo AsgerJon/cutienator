@@ -360,9 +360,8 @@ class QSslCipherPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsslcipherprivate.html#QSslCipherPrivate
     """
     #  QSslCipherPrivate::QSslCipherPrivate()
-    self._noteCreation(QSslCipherPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSslCipherPrivateC1Ev',
-    ))
+    self._noteCreation(QSslCipherPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslCipherPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSslCipherPrivate) -> None:
@@ -382,9 +381,9 @@ class QSslCipherPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSslCipherPrivate::QSslCipherPrivate(const QSslCipherPrivate &other)
-    self._noteCreation(QSslCipherPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSslCipherPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslCipherPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QSslCipherPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

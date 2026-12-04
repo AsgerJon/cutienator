@@ -319,10 +319,9 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItemKeyFilter::QQuickItemKeyFilter(QQuickItem *a0)
-    self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.call(
-        'ritual_ZN19QQuickItemKeyFilterC1EP10QQuickItem',
-        self._addressOf(item),
-    ))
+    self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickItemKeyFilterC1EP10QQuickItem',
+        self._addressOf(item)))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemKeyFilter) -> None:
@@ -343,10 +342,9 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickItemKeyFilter::QQuickItemKeyFilter(const QQuickItemKeyFilter
     #      &other)
-    self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.call(
-        'ritual_ZN19QQuickItemKeyFilterC1ERKS_',
-        self._valueOf(other, 'QQuickItemKeyFilter'),
-    ))
+    self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickItemKeyFilterC1ERKS_',
+        self._valueOf(other, 'QQuickItemKeyFilter')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

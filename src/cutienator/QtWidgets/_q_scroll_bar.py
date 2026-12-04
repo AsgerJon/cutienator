@@ -132,10 +132,9 @@ class QScrollBar(QAbstractSlider):
       The text Qt gave back.
     """
     #  QString QScrollBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QScrollBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QScrollBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +247,9 @@ class QScrollBar(QAbstractSlider):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScrollBar::QScrollBar(QWidget *parent)
-    self._noteCreation(QScrollBar, lambda: Rituals.call(
-        'ritual_ZN10QScrollBarC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QScrollBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QScrollBarC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -277,10 +276,9 @@ class QScrollBar(QAbstractSlider):
       object. May be left out, as in Qt: it is then None.
     """
     #  QScrollBar::QScrollBar(Qt::Orientation a0, QWidget *parent)
-    self._noteCreation(QScrollBar, lambda: Rituals.call(
-        'ritual_ZN10QScrollBarC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QScrollBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QScrollBarC1EN2Qt11OrientationEP7QWidget',
+        orientation.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

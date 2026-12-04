@@ -127,9 +127,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()
     self._noteCreation(
-        QGrpcTrailingMetadataInterceptor, lambda: Rituals.call(
-            'ritual_ZN32QGrpcTrailingMetadataInterceptorC1Ev',
-        ))
+        QGrpcTrailingMetadataInterceptor, lambda: Rituals.callFrom(
+            'QtGrpc', 'ritual_ZN32QGrpcTrailingMetadataInterceptorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,9 +264,9 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineHistoryItem::QWebEngineHistoryItem(const
     #      QWebEngineHistoryItem &other)
-    self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.call(
-        'ritual_ZN21QWebEngineHistoryItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineHistoryItemC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QWebEngineHistoryItemPrivate)
   @overload(NoneType)
@@ -288,10 +288,10 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineHistoryItem::QWebEngineHistoryItem(
     #      QWebEngineHistoryItemPrivate *priv)
-    self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.call(
+    self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN21QWebEngineHistoryItemC1EP28QWebEngineHistoryItemPrivate',
-        self._addressOf(priv),
-    ))
+        self._addressOf(priv)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

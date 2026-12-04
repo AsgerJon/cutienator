@@ -147,10 +147,10 @@ class QWaylandCompositorExtension(QWaylandObject):
     """
     #  QString QWaylandCompositorExtension::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +342,8 @@ class QWaylandCompositorExtension(QWaylandObject):
     https://doc.qt.io/qt-6/qwaylandcompositorextension.html
     """
     #  QWaylandCompositorExtension::QWaylandCompositorExtension()
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
-        'ritual_ZN27QWaylandCompositorExtensionC1Ev',
-    ))
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN27QWaylandCompositorExtensionC1Ev'))
 
   @overload(QWaylandObject)
   @overload(NoneType)
@@ -366,10 +365,10 @@ class QWaylandCompositorExtension(QWaylandObject):
     """
     #  QWaylandCompositorExtension::QWaylandCompositorExtension(
     #      QWaylandObject *container)
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObject',
-        self._addressOf(container),
-    ))
+        self._addressOf(container)))
 
   @overload(QWaylandCompositorExtensionPrivate)
   def __init__(self, dd: QWaylandCompositorExtensionPrivate) -> None:
@@ -391,11 +390,10 @@ class QWaylandCompositorExtension(QWaylandObject):
     """
     #  QWaylandCompositorExtension::QWaylandCompositorExtension(
     #      QWaylandCompositorExtensionPrivate &dd)
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1ER34QWaylandCompositorExte'
-        'nsionPrivate',
-        self._addressOf(dd),
-    ))
+        'nsionPrivate', self._addressOf(dd)))
 
   @overload(QWaylandObject, QWaylandCompositorExtensionPrivate)
   @overload(NoneType, QWaylandCompositorExtensionPrivate)
@@ -426,11 +424,11 @@ class QWaylandCompositorExtension(QWaylandObject):
     """
     #  QWaylandCompositorExtension::QWaylandCompositorExtension(
     #      QWaylandObject *container, QWaylandCompositorExtensionPrivate &dd)
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObjectR34QWayl'
-        'andCompositorExtensionPrivate',
-        self._addressOf(container), self._addressOf(dd),
-    ))
+        'andCompositorExtensionPrivate', self._addressOf(container),
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

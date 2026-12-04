@@ -655,9 +655,8 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickitemviewtransitioner.html
     """
     #  QQuickItemViewTransitioner::QQuickItemViewTransitioner()
-    self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.call(
-        'ritual_ZN26QQuickItemViewTransitionerC1Ev',
-    ))
+    self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickItemViewTransitionerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemViewTransitioner) -> None:
@@ -678,9 +677,9 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickItemViewTransitioner::QQuickItemViewTransitioner(const
     #      QQuickItemViewTransitioner &other)
-    self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.call(
-        'ritual_ZN26QQuickItemViewTransitionerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickItemViewTransitionerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

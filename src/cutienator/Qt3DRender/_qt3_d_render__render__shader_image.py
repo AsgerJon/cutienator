@@ -385,9 +385,8 @@ class ShaderImage(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-shaderimage.html#ShaderImage
     """
     #  Qt3DRender::Render::ShaderImage::ShaderImage()
-    self._noteCreation(ShaderImage, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11ShaderImageC1Ev',
-    ))
+    self._noteCreation(ShaderImage, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11ShaderImageC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

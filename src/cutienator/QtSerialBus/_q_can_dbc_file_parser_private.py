@@ -404,9 +404,8 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcandbcfileparserprivate.html
     """
     #  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate()
-    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.call(
-        'ritual_ZN24QCanDbcFileParserPrivateC1Ev',
-    ))
+    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN24QCanDbcFileParserPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanDbcFileParserPrivate) -> None:
@@ -427,9 +426,9 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate(const
     #      QCanDbcFileParserPrivate &other)
-    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.call(
-        'ritual_ZN24QCanDbcFileParserPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN24QCanDbcFileParserPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

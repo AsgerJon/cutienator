@@ -128,10 +128,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
       The text Qt gave back.
     """
     #  QString QTransposeProxyModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QTransposeProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QTransposeProxyModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,10 +632,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTransposeProxyModel::QTransposeProxyModel(QObject *parent)
-    self._noteCreation(QTransposeProxyModel, lambda: Rituals.call(
-        'ritual_ZN20QTransposeProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTransposeProxyModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QTransposeProxyModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QTransposeProxyModelPrivate, QObject)
   @overload(QTransposeProxyModelPrivate, NoneType)
@@ -666,11 +664,10 @@ class QTransposeProxyModel(QAbstractProxyModel):
     """
     #  QTransposeProxyModel::QTransposeProxyModel(QTransposeProxyModelPrivate
     #      &a0, QObject *parent)
-    self._noteCreation(QTransposeProxyModel, lambda: Rituals.call(
+    self._noteCreation(QTransposeProxyModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QTransposeProxyModelC1ER27QTransposeProxyModelPrivateP7'
-        'QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

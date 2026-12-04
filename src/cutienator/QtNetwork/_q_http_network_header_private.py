@@ -439,10 +439,9 @@ class QHttpNetworkHeaderPrivate(QSharedData):
     if newUrl is None:
       from ..QtCore import QUrl
       newUrl = QUrl()
-    self._noteCreation(QHttpNetworkHeaderPrivate, lambda: Rituals.call(
-        'ritual_ZN25QHttpNetworkHeaderPrivateC1ERK4QUrl',
-        self._valueOf(newUrl),
-    ))
+    self._noteCreation(QHttpNetworkHeaderPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN25QHttpNetworkHeaderPrivateC1ERK4QUrl',
+        self._valueOf(newUrl)))
 
   @overload(THIS)
   def __init__(self, other: QHttpNetworkHeaderPrivate) -> None:
@@ -463,10 +462,9 @@ class QHttpNetworkHeaderPrivate(QSharedData):
     """
     #  QHttpNetworkHeaderPrivate::QHttpNetworkHeaderPrivate(const
     #      QHttpNetworkHeaderPrivate &other)
-    self._noteCreation(QHttpNetworkHeaderPrivate, lambda: Rituals.call(
-        'ritual_ZN25QHttpNetworkHeaderPrivateC1ERKS_',
-        self._valueOf(other, 'QHttpNetworkHeaderPrivate'),
-    ))
+    self._noteCreation(QHttpNetworkHeaderPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN25QHttpNetworkHeaderPrivateC1ERKS_',
+        self._valueOf(other, 'QHttpNetworkHeaderPrivate')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

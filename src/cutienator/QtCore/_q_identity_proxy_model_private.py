@@ -284,9 +284,8 @@ class QIdentityProxyModelPrivate(QAbstractProxyModelPrivate):
     https://doc.qt.io/qt-6/qidentityproxymodelprivate.html
     """
     #  QIdentityProxyModelPrivate::QIdentityProxyModelPrivate()
-    self._noteCreation(QIdentityProxyModelPrivate, lambda: Rituals.call(
-        'ritual_ZN26QIdentityProxyModelPrivateC1Ev',
-    ))
+    self._noteCreation(QIdentityProxyModelPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QIdentityProxyModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

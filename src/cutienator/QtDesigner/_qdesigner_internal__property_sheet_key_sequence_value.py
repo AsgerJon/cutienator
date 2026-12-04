@@ -335,11 +335,10 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     """
     #  bool operator==(const PropertySheetKeySequenceValue &lhs, const
     #      PropertySheetKeySequenceValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_29PropertySheetKeySequenceVal'
-        'ueES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'ueES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -369,11 +368,10 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     """
     #  bool operator!=(const PropertySheetKeySequenceValue &lhs, const
     #      PropertySheetKeySequenceValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_29PropertySheetKeySequenceVal'
-        'ueES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        'ueES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -435,11 +433,12 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     #      &comment)
     if value is None:
       value = QKeySequence()
-    self._noteCreation(PropertySheetKeySequenceValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1ERK1'
-        '2QKeySequencebRK7QStringS6_',
-        self._valueOf(value), translatable, disambiguation, comment,
-    ))
+    self._noteCreation(
+        PropertySheetKeySequenceValue, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1E'
+            'RK1' '2QKeySequencebRK7QStringS6_', self._valueOf(value),
+            translatable, disambiguation, comment))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetKeySequenceValue) -> None:
@@ -464,11 +463,11 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     #  qdesigner_internal::PropertySheetKeySequenceValue::
     #      PropertySheetKeySequenceValue(const
     #      qdesigner_internal::PropertySheetKeySequenceValue &other)
-    self._noteCreation(PropertySheetKeySequenceValue, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1ERKS'
-        '0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        PropertySheetKeySequenceValue, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1E'
+            'RKS' '0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

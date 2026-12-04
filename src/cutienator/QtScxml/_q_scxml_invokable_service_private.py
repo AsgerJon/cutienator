@@ -241,10 +241,11 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     """
     #  QScxmlInvokableServicePrivate::QScxmlInvokableServicePrivate(
     #      QScxmlStateMachine *parentStateMachine)
-    self._noteCreation(QScxmlInvokableServicePrivate, lambda: Rituals.call(
-        'ritual_ZN29QScxmlInvokableServicePrivateC1EP18QScxmlStateMachine',
-        self._addressOf(parentStateMachine),
-    ))
+    self._noteCreation(
+        QScxmlInvokableServicePrivate, lambda: Rituals.callFrom(
+            'QtScxml',
+            'ritual_ZN29QScxmlInvokableServicePrivateC1EP18QScxmlStateMachin'
+            'e', self._addressOf(parentStateMachine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -171,9 +171,8 @@ class QPostEventList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qposteventlist.html#QPostEventList
     """
     #  QPostEventList::QPostEventList()
-    self._noteCreation(QPostEventList, lambda: Rituals.call(
-        'ritual_ZN14QPostEventListC1Ev',
-    ))
+    self._noteCreation(QPostEventList, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QPostEventListC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

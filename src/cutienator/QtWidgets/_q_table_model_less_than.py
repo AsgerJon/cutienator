@@ -174,9 +174,8 @@ class QTableModelLessThan(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtablemodellessthan.html#QTableModelLessThan
     """
     #  QTableModelLessThan::QTableModelLessThan()
-    self._noteCreation(QTableModelLessThan, lambda: Rituals.call(
-        'ritual_ZN19QTableModelLessThanC1Ev',
-    ))
+    self._noteCreation(QTableModelLessThan, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QTableModelLessThanC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTableModelLessThan) -> None:
@@ -197,9 +196,9 @@ class QTableModelLessThan(CuteMixin, metaclass=MetaCute):
     """
     #  QTableModelLessThan::QTableModelLessThan(const QTableModelLessThan
     #      &other)
-    self._noteCreation(QTableModelLessThan, lambda: Rituals.call(
-        'ritual_ZN19QTableModelLessThanC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTableModelLessThan, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QTableModelLessThanC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

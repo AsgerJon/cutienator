@@ -583,9 +583,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-node.html#Node
     """
     #  QSGBatchRenderer::Node::Node()
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer4NodeC1Ev',
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer4NodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Node) -> None:
@@ -603,9 +602,9 @@ class Node(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QSGBatchRenderer::Node::Node(const QSGBatchRenderer::Node &other)
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

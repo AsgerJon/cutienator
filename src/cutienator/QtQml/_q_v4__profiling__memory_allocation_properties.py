@@ -233,9 +233,8 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::MemoryAllocationProperties::
     #      MemoryAllocationProperties()
-    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.call(
-        'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev',
-    ))
+    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MemoryAllocationProperties) -> None:
@@ -258,10 +257,10 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
     #  QV4::Profiling::MemoryAllocationProperties::
     #      MemoryAllocationProperties(const
     #      QV4::Profiling::MemoryAllocationProperties &other)
-    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.call(
+    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

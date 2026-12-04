@@ -94,9 +94,8 @@ class Foreach(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Foreach::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent7Foreach4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent7Foreach4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,9 +265,8 @@ class Foreach(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreach.html#Foreach
     """
     #  QScxmlExecutableContent::Foreach::Foreach()
-    self._noteCreation(Foreach, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent7ForeachC1Ev',
-    ))
+    self._noteCreation(Foreach, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent7ForeachC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Foreach) -> None:
@@ -290,10 +288,9 @@ class Foreach(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Foreach::Foreach(const
     #      QScxmlExecutableContent::Foreach &other)
-    self._noteCreation(Foreach, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent7ForeachC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Foreach, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent7ForeachC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

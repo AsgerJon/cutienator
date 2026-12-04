@@ -150,9 +150,8 @@ class QSSGRenderItem2D(QSSGRenderNode):
     https://doc.qt.io/qt-6/qssgrenderitem2d.html#QSSGRenderItem2D
     """
     #  QSSGRenderItem2D::QSSGRenderItem2D()
-    self._noteCreation(QSSGRenderItem2D, lambda: Rituals.call(
-        'ritual_ZN16QSSGRenderItem2DC1Ev',
-    ))
+    self._noteCreation(QSSGRenderItem2D, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderItem2DC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

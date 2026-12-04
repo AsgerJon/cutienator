@@ -187,9 +187,8 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
     https://doc.qt.io/qt-6/qstyleoptionsizegrip.html#QStyleOptionSizeGrip
     """
     #  QStyleOptionSizeGrip::QStyleOptionSizeGrip()
-    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionSizeGripC1Ev',
-    ))
+    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionSizeGripC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionSizeGrip) -> None:
@@ -210,9 +209,9 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
     """
     #  QStyleOptionSizeGrip::QStyleOptionSizeGrip(const QStyleOptionSizeGrip
     #      &other)
-    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionSizeGripC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionSizeGripC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -231,9 +230,8 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
       Passed on as it is.
     """
     #  QStyleOptionSizeGrip::QStyleOptionSizeGrip(int version)
-    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionSizeGripC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionSizeGripC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

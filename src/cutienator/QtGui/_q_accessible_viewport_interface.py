@@ -236,9 +236,9 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html
     """
     #  QAccessibleViewportInterface::QAccessibleViewportInterface()
-    self._noteCreation(QAccessibleViewportInterface, lambda: Rituals.call(
-        'ritual_ZN28QAccessibleViewportInterfaceC1Ev',
-    ))
+    self._noteCreation(
+        QAccessibleViewportInterface, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QAccessibleViewportInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

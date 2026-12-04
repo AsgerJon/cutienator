@@ -132,10 +132,9 @@ class QQuickSplitViewAttached(QObject):
     """
     #  QString QQuickSplitViewAttached::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickSplitViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickSplitViewAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,10 +494,10 @@ class QQuickSplitViewAttached(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSplitViewAttached::QQuickSplitViewAttached(QObject *parent)
-    self._noteCreation(QQuickSplitViewAttached, lambda: Rituals.call(
+    self._noteCreation(QQuickSplitViewAttached, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickSplitViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

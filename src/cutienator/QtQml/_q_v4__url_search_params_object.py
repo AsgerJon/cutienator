@@ -117,11 +117,10 @@ class UrlSearchParamsObject(QV4.Object):
     #  QV4::Object
     #      *QV4::UrlSearchParamsObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV421UrlSearchParamsObject16defaultPrototypeEPNS_15Execu'
-        'tionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'tionEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -167,12 +166,11 @@ class UrlSearchParamsObject(QV4.Object):
     #  PropertyAttributes
     #      QV4::UrlSearchParamsObject::virtualGetOwnProperty(const Managed
     #      *m, PropertyKey id, Property *p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV421UrlSearchParamsObject21virtualGetOwnPropertyEPKNS_7'
-        'ManagedENS_11PropertyKeyEPNS_8PropertyE',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p),
-    )
+        'ManagedENS_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
     return QV4.PropertyAttributes._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

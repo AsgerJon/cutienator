@@ -107,10 +107,9 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QStringIterator::less(const QChar *lhs, const QChar *rhs)
-    return Rituals.call(
-        'ritual_ZN15QStringIterator4lessEPK5QCharS2_',
-        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QStringIterator4lessEPK5QCharS2_',
+        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,9 +396,9 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QStringIterator::QStringIterator(QStringView string, qsizetype idx)
-    self._noteCreation(QStringIterator, lambda: Rituals.call(
-        'ritual_ZN15QStringIteratorC1E11QStringViewx', string, idx,
-    ))
+    self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QStringIteratorC1E11QStringViewx', string,
+        idx))
 
   @overload(QChar, QChar)
   @overload(QChar, NoneType)
@@ -425,10 +424,9 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QStringIterator::QStringIterator(const QChar *begin, const QChar *end)
-    self._noteCreation(QStringIterator, lambda: Rituals.call(
-        'ritual_ZN15QStringIteratorC1EPK5QCharS2_',
-        self._addressOf(begin), self._addressOf(end),
-    ))
+    self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QStringIteratorC1EPK5QCharS2_',
+        self._addressOf(begin), self._addressOf(end)))
 
   @overload(QChar, int, QChar)
   @overload(QChar, int, NoneType)
@@ -464,10 +462,9 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QStringIterator::QStringIterator(const QChar *begin, qsizetype idx,
     #      const QChar *end)
-    self._noteCreation(QStringIterator, lambda: Rituals.call(
-        'ritual_ZN15QStringIteratorC1EPK5QCharxS2_',
-        self._addressOf(begin), idx, self._addressOf(end),
-    ))
+    self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QStringIteratorC1EPK5QCharxS2_',
+        self._addressOf(begin), idx, self._addressOf(end)))
 
   @overload(THIS)
   def __init__(self, other: QStringIterator) -> None:
@@ -486,9 +483,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringIterator::QStringIterator(const QStringIterator &other)
-    self._noteCreation(QStringIterator, lambda: Rituals.call(
-        'ritual_ZN15QStringIteratorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QStringIteratorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

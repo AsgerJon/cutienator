@@ -386,9 +386,9 @@ class QDBusConnectionPrivate(QObject):
       """
       #  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules()
       self._noteCreation(
-          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1Ev',
-          ))
+          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.callFrom(
+              'QtDBus',
+              'ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDBusConnectionPrivate.ArgMatchRules) -> None:
@@ -411,10 +411,10 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules(const
       #      QDBusConnectionPrivate::ArgMatchRules &other)
       self._noteCreation(
-          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.call(
+          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,9 +706,9 @@ class QDBusConnectionPrivate(QObject):
       """
       #  QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode()
       self._noteCreation(
-          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1Ev',
-          ))
+          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.callFrom(
+              'QtDBus',
+              'ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1Ev'))
 
     @overload(str)
     def __init__(self, n: str) -> None:
@@ -729,11 +729,10 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode(const QString
       #      &n)
       self._noteCreation(
-          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.call(
+          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1ERK7QStri'
-              'ng',
-              n,
-          ))
+              'ng', n))
 
     @overload(THIS)
     def __init__(self, other: QDBusConnectionPrivate.ObjectTreeNode) -> None:
@@ -756,10 +755,10 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode(const
       #      QDBusConnectionPrivate::ObjectTreeNode &other)
       self._noteCreation(
-          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.call(
+          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1113,9 +1112,8 @@ class QDBusConnectionPrivate(QObject):
       """
       #  QDBusConnectionPrivate::SignalHook::SignalHook()
       self._noteCreation(
-          QDBusConnectionPrivate.SignalHook, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate10SignalHookC1Ev',
-          ))
+          QDBusConnectionPrivate.SignalHook, lambda: Rituals.callFrom(
+              'QtDBus', 'ritual_ZN22QDBusConnectionPrivate10SignalHookC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDBusConnectionPrivate.SignalHook) -> None:
@@ -1138,10 +1136,10 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::SignalHook::SignalHook(const
       #      QDBusConnectionPrivate::SignalHook &other)
       self._noteCreation(
-          QDBusConnectionPrivate.SignalHook, lambda: Rituals.call(
+          QDBusConnectionPrivate.SignalHook, lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate10SignalHookC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1349,9 +1347,10 @@ class QDBusConnectionPrivate(QObject):
       """
       #  QDBusConnectionPrivate::WatchedServiceData::WatchedServiceData()
       self._noteCreation(
-          QDBusConnectionPrivate.WatchedServiceData, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate18WatchedServiceDataC1Ev',
-          ))
+          QDBusConnectionPrivate.WatchedServiceData,
+          lambda: Rituals.callFrom(
+              'QtDBus',
+              'ritual_ZN22QDBusConnectionPrivate18WatchedServiceDataC1Ev'))
 
     @overload(str)
     @overload(str, int)
@@ -1376,11 +1375,11 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::WatchedServiceData::WatchedServiceData(const
       #      QString &owner, int refcount)
       self._noteCreation(
-          QDBusConnectionPrivate.WatchedServiceData, lambda: Rituals.call(
+          QDBusConnectionPrivate.WatchedServiceData,
+          lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate18WatchedServiceDataC1ERK7Q'
-              'Stringi',
-              owner, refcount,
-          ))
+              'Stringi', owner, refcount))
 
     @overload(THIS)
     def __init__(
@@ -1406,11 +1405,11 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::WatchedServiceData::WatchedServiceData(const
       #      QDBusConnectionPrivate::WatchedServiceData &other)
       self._noteCreation(
-          QDBusConnectionPrivate.WatchedServiceData, lambda: Rituals.call(
+          QDBusConnectionPrivate.WatchedServiceData,
+          lambda: Rituals.callFrom(
+              'QtDBus',
               'ritual_ZN22QDBusConnectionPrivate18WatchedServiceDataC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1627,9 +1626,8 @@ class QDBusConnectionPrivate(QObject):
       """
       #  QDBusConnectionPrivate::Watcher::Watcher()
       self._noteCreation(
-          QDBusConnectionPrivate.Watcher, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate7WatcherC1Ev',
-          ))
+          QDBusConnectionPrivate.Watcher, lambda: Rituals.callFrom(
+              'QtDBus', 'ritual_ZN22QDBusConnectionPrivate7WatcherC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QDBusConnectionPrivate.Watcher) -> None:
@@ -1652,10 +1650,9 @@ class QDBusConnectionPrivate(QObject):
       #  QDBusConnectionPrivate::Watcher::Watcher(const
       #      QDBusConnectionPrivate::Watcher &other)
       self._noteCreation(
-          QDBusConnectionPrivate.Watcher, lambda: Rituals.call(
-              'ritual_ZN22QDBusConnectionPrivate7WatcherC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QDBusConnectionPrivate.Watcher, lambda: Rituals.callFrom(
+              'QtDBus', 'ritual_ZN22QDBusConnectionPrivate7WatcherC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1726,13 +1723,12 @@ class QDBusConnectionPrivate(QObject):
     #  int QDBusConnectionPrivate::findSlot(QObject *obj, const QByteArray
     #      &normalizedName, QList<QMetaType> &params, QString &errorMsg)
     errorMsg = Rituals.holdText(errorMsg)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN22QDBusConnectionPrivate8findSlotEP7QObjectRK10QByteArray'
-        'R5QListI9QMetaTypeER7QString',
-        CuteMixin._addressOf(obj, 'QObject'),
+        'R5QListI9QMetaTypeER7QString', CuteMixin._addressOf(obj, 'QObject'),
         CuteMixin._valueOf(normalizedName), CuteMixin._valueOf(params),
-        errorMsg,
-    )
+        errorMsg)
     return given, params, Rituals.releaseText(errorMsg)
 
   @staticmethod
@@ -1834,14 +1830,14 @@ class QDBusConnectionPrivate(QObject):
     #      *signal, int minMIdx, bool buildSignature, QString &errorMsg)
     key = Rituals.holdText(key)
     errorMsg = Rituals.holdText(errorMsg)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN22QDBusConnectionPrivate11prepareHookERNS_10SignalHookER7'
         'QStringRKS2_S5_S5_S5_RKNS_13ArgMatchRulesEP7QObjectPKcibS3_',
         CuteMixin._addressOf(hook), key, service, path, interface, name,
-        CuteMixin._valueOf(argMatch), CuteMixin._addressOf(receiver,
-        'QObject'), CuteMixin._bytesOf(signal), minMIdx, buildSignature,
-        errorMsg,
-    )
+        CuteMixin._valueOf(argMatch),
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._bytesOf(signal), minMIdx, buildSignature, errorMsg)
     return given, Rituals.releaseText(key), Rituals.releaseText(errorMsg)
 
   @staticmethod
@@ -1869,10 +1865,9 @@ class QDBusConnectionPrivate(QObject):
     """
     #  QDBusConnectionPrivate *QDBusConnectionPrivate::d(const
     #      QDBusConnection &q)
-    address = Rituals.call(
-        'ritual_ZN22QDBusConnectionPrivate1dERK15QDBusConnection',
-        CuteMixin._valueOf(q),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN22QDBusConnectionPrivate1dERK15QDBusConnection',
+        CuteMixin._valueOf(q))
     return QDBusConnectionPrivate._cuteAt(address)
 
   @staticmethod
@@ -1901,10 +1896,9 @@ class QDBusConnectionPrivate(QObject):
     """
     #  QDBusConnection QDBusConnectionPrivate::q(QDBusConnectionPrivate
     #      *connection)
-    address = Rituals.call(
-        'ritual_ZN22QDBusConnectionPrivate1qEPS_',
-        CuteMixin._addressOf(connection),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN22QDBusConnectionPrivate1qEPS_',
+        CuteMixin._addressOf(connection))
     return QDBusConnection._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -44,7 +44,7 @@ class TestCuteCuteMap(BaseTest):
     root, 'self.root', with no kinds yet. 'self.Item' is a made-up
     value class, crossing as a copy, and 'self.Thing' a made-up class
     crossing by its address.
-  - No ritual is run. 'Rituals.call' runs the rituals of the map on a
+  - No ritual is run. 'Rituals.callFrom' runs the rituals of the map on a
     dict of Python per made-up address, in 'self.maps'. The value Qt
     makes from nothing, for a key a map does not have, is at
     'self.blank'.
@@ -75,12 +75,19 @@ class TestCuteCuteMap(BaseTest):
     class Thing(CuteMixin, metaclass=MetaCute):
       __qt_class__ = 'Thing'
 
+    #  The made-up classes of Qt lie in the made-up part 'QtFake', so their
+    #  maps run their rituals from it; worktoy keeps a body from binding
+    #  '__module__'.
+    for made in (Item, Thing):
+      type.__setattr__(made, '__module__', 'cutienator.QtFake._made')
     self.root, self.Item, self.Thing = FakeMap, Item, Thing
     self.maps = dict()  # type: Dict[int, Dict[Any, Any]]
     self.blank = self._address()
     self.seen = []
     for patcher in (
-        mock.patch.object(Rituals, 'call', self._call),
+        mock.patch.object(
+            Rituals, 'callFrom',
+            lambda partName, name, *args: self._call(name, *args)),
         mock.patch.object(Rituals, 'getComponents',
                           return_value=('QtEmpty', 'QtFake')),
         mock.patch.object(
@@ -143,6 +150,7 @@ class TestCuteCuteMap(BaseTest):
         __qt_class__ = name
 
       Brought.__name__ = name
+      type.__setattr__(Brought, '__module__', 'cutienator.QtFake._brought')
       if name == 'Later':
         test.root.createKind(int, Brought, 'value', **_RITUALS)
       setattr(part, name, Brought)
@@ -268,7 +276,7 @@ class TestCuteCuteMap(BaseTest):
         self.assertIn("Qt has no 'FakeMap[", str(caught.exception))
     with self.assertRaises(TypeError) as caught:
       kind[int, self.Item]
-    self.assertIn('is the class of one kind of map already',
+    self.assertIn('is one specialization of a map already',
                   str(caught.exception))
 
   def test_a_kind_is_completed_by_bringing_in_its_class(self) -> None:
@@ -350,7 +358,7 @@ class TestCuteCuteMap(BaseTest):
     item = self._made(self.Item)
     with self.assertRaises(TypeError) as caught:
       kind({True: item})
-    self.assertIn("has 'int' for its keys and nothing else, but was "
+    self.assertIn("holds 'int' for its keys and nothing else, but was "
                   "handed 'bool'", str(caught.exception))
     roles = kind()
     with self.assertRaises(TypeError):
@@ -363,8 +371,8 @@ class TestCuteCuteMap(BaseTest):
     """A value of another class is refused where it is handed over."""
     with self.assertRaises(TypeError) as caught:
       self._items()({1: 'one'})
-    self.assertIn("holds 'Item' and nothing else, but was handed 'str'",
-                  str(caught.exception))
+    self.assertIn("holds 'Item' for its values and nothing else, but was "
+                  "handed 'str'", str(caught.exception))
 
   def test_values_crossing_by_their_address(self) -> None:
     """A value crossing by its address is handed over by it, Python

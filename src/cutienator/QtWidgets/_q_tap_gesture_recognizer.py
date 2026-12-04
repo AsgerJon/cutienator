@@ -152,9 +152,8 @@ class QTapGestureRecognizer(QGestureRecognizer):
     https://doc.qt.io/qt-6/qtapgesturerecognizer.html#QTapGestureRecognizer
     """
     #  QTapGestureRecognizer::QTapGestureRecognizer()
-    self._noteCreation(QTapGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN21QTapGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QTapGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QTapGestureRecognizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTapGestureRecognizer) -> None:
@@ -175,9 +174,9 @@ class QTapGestureRecognizer(QGestureRecognizer):
     """
     #  QTapGestureRecognizer::QTapGestureRecognizer(const
     #      QTapGestureRecognizer &other)
-    self._noteCreation(QTapGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN21QTapGestureRecognizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTapGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QTapGestureRecognizerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

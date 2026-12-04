@@ -188,9 +188,9 @@ class QQuickAbstractPaletteProvider(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickabstractpaletteprovider.html
     """
     #  QQuickAbstractPaletteProvider::QQuickAbstractPaletteProvider()
-    self._noteCreation(QQuickAbstractPaletteProvider, lambda: Rituals.call(
-        'ritual_ZN29QQuickAbstractPaletteProviderC1Ev',
-    ))
+    self._noteCreation(
+        QQuickAbstractPaletteProvider, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN29QQuickAbstractPaletteProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

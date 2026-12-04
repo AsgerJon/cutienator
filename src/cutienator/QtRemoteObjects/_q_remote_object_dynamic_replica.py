@@ -152,9 +152,8 @@ class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
     https://doc.qt.io/qt-6/qremoteobjectdynamicreplica.html
     """
     #  QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica()
-    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.call(
-        'ritual_ZN27QRemoteObjectDynamicReplicaC1Ev',
-    ))
+    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN27QRemoteObjectDynamicReplicaC1Ev'))
 
   @overload(QRemoteObjectNode, str)
   @overload(NoneType, str)
@@ -180,11 +179,10 @@ class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
     """
     #  QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica(
     #      QRemoteObjectNode *node, const QString &name)
-    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN27QRemoteObjectDynamicReplicaC1EP17QRemoteObjectNodeRK7QS'
-        'tring',
-        self._addressOf(node), name,
-    ))
+        'tring', self._addressOf(node), name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

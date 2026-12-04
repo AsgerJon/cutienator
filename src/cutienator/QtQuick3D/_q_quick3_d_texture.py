@@ -229,10 +229,9 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
       The text Qt gave back.
     """
     #  QString QQuick3DTexture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuick3DTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN15QQuick3DTexture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2049,10 +2048,9 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DTexture::QQuick3DTexture(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DTexture, lambda: Rituals.call(
-        'ritual_ZN15QQuick3DTextureC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DTexture, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN15QQuick3DTextureC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, QQuick3DObject)
@@ -2083,11 +2081,10 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     """
     #  QQuick3DTexture::QQuick3DTexture(QQuick3DObjectPrivate &dd,
     #      QQuick3DObject *parent)
-    self._noteCreation(QQuick3DTexture, lambda: Rituals.call(
+    self._noteCreation(QQuick3DTexture, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN15QQuick3DTextureC1ER21QQuick3DObjectPrivateP14QQuick3DOb'
-        'ject',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ject', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

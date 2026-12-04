@@ -565,9 +565,8 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qshaderformat.html#QShaderFormat
     """
     #  Qt3DRender::QShaderFormat::QShaderFormat()
-    self._noteCreation(QShaderFormat, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender13QShaderFormatC1Ev',
-    ))
+    self._noteCreation(QShaderFormat, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QShaderFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderFormat) -> None:
@@ -588,9 +587,9 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderFormat::QShaderFormat(const
     #      Qt3DRender::QShaderFormat &other)
-    self._noteCreation(QShaderFormat, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender13QShaderFormatC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderFormat, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QShaderFormatC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

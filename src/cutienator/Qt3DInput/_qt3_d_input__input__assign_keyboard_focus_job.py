@@ -213,11 +213,10 @@ class AssignKeyboardFocusJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DInput::Input::AssignKeyboardFocusJob::AssignKeyboardFocusJob(
     #      Qt3DCore::QNodeId keyboardDevice)
-    self._noteCreation(AssignKeyboardFocusJob, lambda: Rituals.call(
+    self._noteCreation(AssignKeyboardFocusJob, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input22AssignKeyboardFocusJobC1EN8Qt3DCore7QNo'
-        'deIdE',
-        self._valueOf(keyboardDevice),
-    ))
+        'deIdE', self._valueOf(keyboardDevice)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

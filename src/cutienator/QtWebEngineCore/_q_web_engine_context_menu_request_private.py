@@ -812,9 +812,9 @@ class QWebEngineContextMenuRequestPrivate(CuteMixin, metaclass=MetaCute):
     #  QWebEngineContextMenuRequestPrivate::
     #      QWebEngineContextMenuRequestPrivate()
     self._noteCreation(
-        QWebEngineContextMenuRequestPrivate, lambda: Rituals.call(
-            'ritual_ZN35QWebEngineContextMenuRequestPrivateC1Ev',
-        ))
+        QWebEngineContextMenuRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN35QWebEngineContextMenuRequestPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineContextMenuRequestPrivate) -> None:
@@ -838,10 +838,10 @@ class QWebEngineContextMenuRequestPrivate(CuteMixin, metaclass=MetaCute):
     #      QWebEngineContextMenuRequestPrivate(const
     #      QWebEngineContextMenuRequestPrivate &other)
     self._noteCreation(
-        QWebEngineContextMenuRequestPrivate, lambda: Rituals.call(
+        QWebEngineContextMenuRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN35QWebEngineContextMenuRequestPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

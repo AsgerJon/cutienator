@@ -249,10 +249,9 @@ class TypeAnnotation(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::TypeAnnotation::TypeAnnotation(Type *type)
-    self._noteCreation(TypeAnnotation, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14TypeAnnotationC1EPNS0_4TypeE',
-        self._addressOf(pool), self._addressOf(type),
-    ))
+    self._noteCreation(TypeAnnotation, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14TypeAnnotationC1EPNS0_4TypeE',
+        self._addressOf(pool), self._addressOf(type)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

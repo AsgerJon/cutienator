@@ -122,10 +122,10 @@ class StyleSheetEditor(QTextEdit):
     """
     #  QString qdesigner_internal::StyleSheetEditor::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16StyleSheetEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,10 +219,10 @@ class StyleSheetEditor(QTextEdit):
     """
     #  qdesigner_internal::StyleSheetEditor::StyleSheetEditor(QWidget
     #      *parent)
-    self._noteCreation(StyleSheetEditor, lambda: Rituals.call(
+    self._noteCreation(StyleSheetEditor, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16StyleSheetEditorC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

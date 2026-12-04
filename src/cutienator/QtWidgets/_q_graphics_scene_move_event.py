@@ -209,9 +209,8 @@ class QGraphicsSceneMoveEvent(QGraphicsSceneEvent):
     https://doc.qt.io/qt-6/qgraphicsscenemoveevent.html
     """
     #  QGraphicsSceneMoveEvent::QGraphicsSceneMoveEvent()
-    self._noteCreation(QGraphicsSceneMoveEvent, lambda: Rituals.call(
-        'ritual_ZN23QGraphicsSceneMoveEventC1Ev',
-    ))
+    self._noteCreation(QGraphicsSceneMoveEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QGraphicsSceneMoveEventC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

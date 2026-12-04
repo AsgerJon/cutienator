@@ -182,10 +182,9 @@ class Bars3DRenderer(Abstract3DRenderer):
       The text Qt gave back.
     """
     #  QString Bars3DRenderer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14Bars3DRenderer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN14Bars3DRenderer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

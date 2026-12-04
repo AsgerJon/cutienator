@@ -123,11 +123,10 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderMaterialAdapter *QSSGShaderMaterialAdapter::create(const
     #      QSSGRenderGraphObject &materialNode)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGShaderMaterialAdapter6createERK21QSSGRenderGraphObj'
-        'ect',
-        CuteMixin._addressOf(materialNode),
-    )
+        'ect', CuteMixin._addressOf(materialNode))
     return QSSGShaderMaterialAdapter._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,9 +575,9 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
     #  QSSGShaderMaterialAdapter::QSSGShaderMaterialAdapter()
-    self._noteCreation(QSSGShaderMaterialAdapter, lambda: Rituals.call(
-        'ritual_ZN25QSSGShaderMaterialAdapterC1Ev',
-    ))
+    self._noteCreation(QSSGShaderMaterialAdapter, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGShaderMaterialAdapterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

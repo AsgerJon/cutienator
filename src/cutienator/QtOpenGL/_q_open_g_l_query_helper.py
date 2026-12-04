@@ -348,10 +348,9 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QOpenGLQueryHelper::QOpenGLQueryHelper(QOpenGLContext *context)
-    self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLQueryHelperC1EP14QOpenGLContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLQueryHelperC1EP14QOpenGLContext',
+        self._addressOf(context)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLQueryHelper) -> None:
@@ -372,9 +371,9 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLQueryHelper::QOpenGLQueryHelper(const QOpenGLQueryHelper
     #      &other)
-    self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.call(
-        'ritual_ZN18QOpenGLQueryHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN18QOpenGLQueryHelperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

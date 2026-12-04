@@ -286,9 +286,8 @@ class QQuickPropertyActionPrivate(QQuickAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qquickpropertyactionprivate.html
     """
     #  QQuickPropertyActionPrivate::QQuickPropertyActionPrivate()
-    self._noteCreation(QQuickPropertyActionPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickPropertyActionPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickPropertyActionPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickPropertyActionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

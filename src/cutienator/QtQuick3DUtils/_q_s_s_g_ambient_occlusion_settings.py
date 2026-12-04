@@ -285,9 +285,9 @@ class QSSGAmbientOcclusionSettings(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgambientocclusionsettings.html
     """
     #  QSSGAmbientOcclusionSettings::QSSGAmbientOcclusionSettings()
-    self._noteCreation(QSSGAmbientOcclusionSettings, lambda: Rituals.call(
-        'ritual_ZN28QSSGAmbientOcclusionSettingsC1Ev',
-    ))
+    self._noteCreation(
+        QSSGAmbientOcclusionSettings, lambda: Rituals.callFrom(
+            'QtQuick3DUtils', 'ritual_ZN28QSSGAmbientOcclusionSettingsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGAmbientOcclusionSettings) -> None:
@@ -308,10 +308,11 @@ class QSSGAmbientOcclusionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAmbientOcclusionSettings::QSSGAmbientOcclusionSettings(const
     #      QSSGAmbientOcclusionSettings &other)
-    self._noteCreation(QSSGAmbientOcclusionSettings, lambda: Rituals.call(
-        'ritual_ZN28QSSGAmbientOcclusionSettingsC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGAmbientOcclusionSettings, lambda: Rituals.callFrom(
+            'QtQuick3DUtils',
+            'ritual_ZN28QSSGAmbientOcclusionSettingsC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

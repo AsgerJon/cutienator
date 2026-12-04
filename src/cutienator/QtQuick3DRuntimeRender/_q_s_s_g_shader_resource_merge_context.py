@@ -354,9 +354,10 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGShaderResourceMergeContext::BlockMember::BlockMember()
       self._noteCreation(
-          QSSGShaderResourceMergeContext.BlockMember, lambda: Rituals.call(
-              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev',
-          ))
+          QSSGShaderResourceMergeContext.BlockMember,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -383,11 +384,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       #  QSSGShaderResourceMergeContext::BlockMember::BlockMember(const
       #      QSSGShaderResourceMergeContext::BlockMember &other)
       self._noteCreation(
-          QSSGShaderResourceMergeContext.BlockMember, lambda: Rituals.call(
+          QSSGShaderResourceMergeContext.BlockMember,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,9 +598,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGShaderResourceMergeContext::Image::Image()
       self._noteCreation(
-          QSSGShaderResourceMergeContext.Image, lambda: Rituals.call(
-              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev',
-          ))
+          QSSGShaderResourceMergeContext.Image, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGShaderResourceMergeContext.Image) -> None:
@@ -622,10 +623,10 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       #  QSSGShaderResourceMergeContext::Image::Image(const
       #      QSSGShaderResourceMergeContext::Image &other)
       self._noteCreation(
-          QSSGShaderResourceMergeContext.Image, lambda: Rituals.call(
+          QSSGShaderResourceMergeContext.Image, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -993,9 +994,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGShaderResourceMergeContext::InOutVar::InOutVar()
       self._noteCreation(
-          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.call(
-              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev',
-          ))
+          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1021,10 +1022,10 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       #  QSSGShaderResourceMergeContext::InOutVar::InOutVar(const
       #      QSSGShaderResourceMergeContext::InOutVar &other)
       self._noteCreation(
-          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.call(
+          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1339,9 +1340,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGShaderResourceMergeContext::Sampler::Sampler()
       self._noteCreation(
-          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.call(
-              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev',
-          ))
+          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1367,10 +1368,10 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       #  QSSGShaderResourceMergeContext::Sampler::Sampler(const
       #      QSSGShaderResourceMergeContext::Sampler &other)
       self._noteCreation(
-          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.call(
+          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1560,10 +1561,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext(const
     #      QSSGShaderResourceMergeContext &other)
-    self._noteCreation(QSSGShaderResourceMergeContext, lambda: Rituals.call(
-        'ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGShaderResourceMergeContext, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

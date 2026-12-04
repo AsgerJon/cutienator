@@ -113,11 +113,10 @@ class QSslConfigurationPrivate(QSharedData):
     """
     #  bool QSslConfigurationPrivate::peerSessionWasShared(const
     #      QSslConfiguration &configuration)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN24QSslConfigurationPrivate20peerSessionWasSharedERK17QSsl'
-        'Configuration',
-        CuteMixin._valueOf(configuration),
-    )
+        'Configuration', CuteMixin._valueOf(configuration))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1094,9 +1093,9 @@ class QSslConfigurationPrivate(QSharedData):
     """
     #  QSslConfigurationPrivate::QSslConfigurationPrivate(const
     #      QSslConfigurationPrivate &other)
-    self._noteCreation(QSslConfigurationPrivate, lambda: Rituals.call(
-        'ritual_ZN24QSslConfigurationPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslConfigurationPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QSslConfigurationPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

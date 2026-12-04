@@ -129,12 +129,12 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     #      targetMetaType, void *target, const QV4::Value &source,
     #      QV4::ExecutionEngine *engine)
     target = CuteMixin._memoryOf(target, None, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvRK'
         'N3QV45ValueEPNS2_15ExecutionEngineE',
         CuteMixin._valueOf(targetMetaType), target[0],
-        CuteMixin._valueOf(source), CuteMixin._addressOf(engine),
-    )
+        CuteMixin._valueOf(source), CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(
@@ -190,13 +190,12 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     #      *source, QV4::ExecutionEngine *engine)
     target = CuteMixin._memoryOf(target, None, True)
     source = CuteMixin._memoryOf(source, None, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvS0'
-        '_S1_PN3QV415ExecutionEngineE',
-        CuteMixin._valueOf(targetMetaType), target[0],
-        CuteMixin._valueOf(sourceMetaType), source[0],
-        CuteMixin._addressOf(engine),
-    )
+        '_S1_PN3QV415ExecutionEngineE', CuteMixin._valueOf(targetMetaType),
+        target[0], CuteMixin._valueOf(sourceMetaType), source[0],
+        CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(QQmlType, WAIT['QV4.Value'], WAIT['QV4.ExecutionEngine'])
@@ -239,12 +238,12 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     #  void *QQmlValueTypeProvider::heapCreateValueType(const QQmlType
     #      &targetType, const QV4::Value &source, QV4::ExecutionEngine
     #      *engine)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider19heapCreateValueTypeERK8QQmlTypeR'
         'KN3QV45ValueEPNS3_15ExecutionEngineE',
         CuteMixin._valueOf(targetType), CuteMixin._valueOf(source),
-        CuteMixin._addressOf(engine),
-    )
+        CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(QMetaType, QMetaObject, int, object)
@@ -294,13 +293,12 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     #      targetMetaType, const QMetaObject *targetMetaObject, int
     #      ctorIndex, void **args)
     args = CuteMixin._memoryOf(args, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider18constructValueTypeE9QMetaTypePK1'
-        '1QMetaObjectiPPv',
-        CuteMixin._valueOf(targetMetaType),
+        '1QMetaObjectiPPv', CuteMixin._valueOf(targetMetaType),
         CuteMixin._addressOf(targetMetaObject, 'QMetaObject'), ctorIndex,
-        args[0],
-    )
+        args[0])
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -333,11 +331,10 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlValueTypeProvider::createValueType(const QJSValue &a0,
     #      QMetaType a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QJSValue9QMet'
-        'aType',
-        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
-    )
+        'aType', CuteMixin._valueOf(s), CuteMixin._valueOf(metaType))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -369,11 +366,10 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlValueTypeProvider::createValueType(const QString &a0,
     #      QMetaType a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK7QString9QMeta'
-        'Type',
-        s, CuteMixin._valueOf(metaType),
-    )
+        'Type', s, CuteMixin._valueOf(metaType))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -415,12 +411,11 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlValueTypeProvider::createValueType(const QV4::Value &a0,
     #      QMetaType a1, QV4::ExecutionEngine *a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider15createValueTypeERKN3QV45ValueE9Q'
-        'MetaTypePNS0_15ExecutionEngineE',
-        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
-        CuteMixin._addressOf(engine),
-    )
+        'MetaTypePNS0_15ExecutionEngineE', CuteMixin._valueOf(s),
+        CuteMixin._valueOf(metaType), CuteMixin._addressOf(engine))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -462,12 +457,11 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlValueTypeProvider::createValueType(const QVariant &a0,
     #      QMetaType a1, QV4::ExecutionEngine *a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QVariant9QMet'
-        'aTypePN3QV415ExecutionEngineE',
-        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
-        CuteMixin._addressOf(engine),
-    )
+        'aTypePN3QV415ExecutionEngineE', CuteMixin._valueOf(s),
+        CuteMixin._valueOf(metaType), CuteMixin._addressOf(engine))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -535,9 +529,8 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#QQmlValueTypeProvider
     """
     #  QQmlValueTypeProvider::QQmlValueTypeProvider()
-    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.call(
-        'ritual_ZN21QQmlValueTypeProviderC1Ev',
-    ))
+    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlValueTypeProviderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlValueTypeProvider) -> None:
@@ -558,9 +551,9 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlValueTypeProvider::QQmlValueTypeProvider(const
     #      QQmlValueTypeProvider &other)
-    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.call(
-        'ritual_ZN21QQmlValueTypeProviderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlValueTypeProviderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

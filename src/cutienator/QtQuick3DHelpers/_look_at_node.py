@@ -122,10 +122,9 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString LookAtNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10LookAtNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN10LookAtNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,9 +266,8 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/lookatnode.html#LookAtNode
     """
     #  LookAtNode::LookAtNode()
-    self._noteCreation(LookAtNode, lambda: Rituals.call(
-        'ritual_ZN10LookAtNodeC1Ev',
-    ))
+    self._noteCreation(LookAtNode, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN10LookAtNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

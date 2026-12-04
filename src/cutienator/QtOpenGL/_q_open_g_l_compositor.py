@@ -153,10 +153,9 @@ class QOpenGLCompositor(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLCompositor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QOpenGLCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN17QOpenGLCompositor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QOpenGLCompositor]:
@@ -173,7 +172,8 @@ class QOpenGLCompositor(QObject):
       no object.
     """
     #  QOpenGLCompositor *QOpenGLCompositor::instance()
-    address = Rituals.call('ritual_ZN17QOpenGLCompositor8instanceEv')
+    address = Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN17QOpenGLCompositor8instanceEv')
     return QOpenGLCompositor._cuteAt(address)
 
   @staticmethod
@@ -184,7 +184,7 @@ class QOpenGLCompositor(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qopenglcompositor.html#destroy
     """
     #  void QOpenGLCompositor::destroy()
-    Rituals.call('ritual_ZN17QOpenGLCompositor7destroyEv')
+    Rituals.callFrom('QtOpenGL', 'ritual_ZN17QOpenGLCompositor7destroyEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,9 +578,8 @@ class QOpenGLCompositor(QObject):
     https://doc.qt.io/qt-6/qopenglcompositor.html#QOpenGLCompositor
     """
     #  QOpenGLCompositor::QOpenGLCompositor()
-    self._noteCreation(QOpenGLCompositor, lambda: Rituals.call(
-        'ritual_ZN17QOpenGLCompositorC1Ev',
-    ))
+    self._noteCreation(QOpenGLCompositor, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN17QOpenGLCompositorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

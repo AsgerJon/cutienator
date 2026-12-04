@@ -183,9 +183,9 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture-typeinfo.html
       """
       #  QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo()
-      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev',
-      ))
+      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGOpenGLTexture.TypeInfo) -> None:
@@ -208,10 +208,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo(const
       #      QNativeInterface::QSGOpenGLTexture::TypeInfo &other)
-      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.call(
+      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,12 +285,12 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     #  QSGTexture *QNativeInterface::QSGOpenGLTexture::fromNative(GLuint
     #      textureId, QQuickWindow *window, const QSize &size,
     #      QQuickWindow::CreateTextureOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QNativeInterface16QSGOpenGLTexture10fromNativeEjP12QQui'
-        'ckWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE',
-        textureId, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
-        options.value,
-    )
+        'ckWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE', textureId,
+        CuteMixin._addressOf(window), CuteMixin._valueOf(size),
+        options.value)
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
@@ -343,12 +343,12 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     #      *QNativeInterface::QSGOpenGLTexture::fromNativeExternalOES(GLuint
     #      textureId, QQuickWindow *window, const QSize &size,
     #      QQuickWindow::CreateTextureOptions options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QNativeInterface16QSGOpenGLTexture21fromNativeExternalO'
         'ESEjP12QQuickWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE',
         textureId, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
-        options.value,
-    )
+        options.value)
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
@@ -428,9 +428,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture.html
     """
     #  QNativeInterface::QSGOpenGLTexture::QSGOpenGLTexture()
-    self._noteCreation(QSGOpenGLTexture, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface16QSGOpenGLTextureC1Ev',
-    ))
+    self._noteCreation(QSGOpenGLTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QNativeInterface16QSGOpenGLTextureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

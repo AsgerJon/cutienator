@@ -126,9 +126,8 @@ class ChartThemeSystem(ChartTheme):
     https://doc.qt.io/qt-6/chartthemesystem.html#ChartThemeSystem
     """
     #  ChartThemeSystem::ChartThemeSystem()
-    self._noteCreation(ChartThemeSystem, lambda: Rituals.call(
-        'ritual_ZN16ChartThemeSystemC1Ev',
-    ))
+    self._noteCreation(ChartThemeSystem, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16ChartThemeSystemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeSystem) -> None:
@@ -147,9 +146,9 @@ class ChartThemeSystem(ChartTheme):
       Python's own.
     """
     #  ChartThemeSystem::ChartThemeSystem(const ChartThemeSystem &other)
-    self._noteCreation(ChartThemeSystem, lambda: Rituals.call(
-        'ritual_ZN16ChartThemeSystemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeSystem, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16ChartThemeSystemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

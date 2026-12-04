@@ -145,9 +145,8 @@ class QQuickTextForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicktextforeign.html#QQuickTextForeign
     """
     #  QQuickTextForeign::QQuickTextForeign()
-    self._noteCreation(QQuickTextForeign, lambda: Rituals.call(
-        'ritual_ZN17QQuickTextForeignC1Ev',
-    ))
+    self._noteCreation(QQuickTextForeign, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN17QQuickTextForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickTextForeign) -> None:
@@ -167,9 +166,9 @@ class QQuickTextForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickTextForeign::QQuickTextForeign(const QQuickTextForeign &other)
-    self._noteCreation(QQuickTextForeign, lambda: Rituals.call(
-        'ritual_ZN17QQuickTextForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickTextForeign, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN17QQuickTextForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

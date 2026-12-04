@@ -312,9 +312,8 @@ class QPdfLinkPrivate(QSharedData):
     https://doc.qt.io/qt-6/qpdflinkprivate.html#QPdfLinkPrivate
     """
     #  QPdfLinkPrivate::QPdfLinkPrivate()
-    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.call(
-        'ritual_ZN15QPdfLinkPrivateC1Ev',
-    ))
+    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfLinkPrivateC1Ev'))
 
   @overload(int, QPointF, float)
   def __init__(self, page: int, location: QPointF, zoom: float) -> None:
@@ -340,10 +339,9 @@ class QPdfLinkPrivate(QSharedData):
     """
     #  QPdfLinkPrivate::QPdfLinkPrivate(int page, QPointF location, qreal
     #      zoom)
-    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.call(
-        'ritual_ZN15QPdfLinkPrivateC1Ei7QPointFd',
-        page, self._valueOf(location, 'QPointF'), zoom,
-    ))
+    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfLinkPrivateC1Ei7QPointFd', page,
+        self._valueOf(location, 'QPointF'), zoom))
 
   @overload(int, QList[QRectF], str, str)
   def __init__(
@@ -380,10 +378,9 @@ class QPdfLinkPrivate(QSharedData):
     """
     #  QPdfLinkPrivate::QPdfLinkPrivate(int page, QList<QRectF> rects,
     #      QString contextBefore, QString contextAfter)
-    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.call(
-        'ritual_ZN15QPdfLinkPrivateC1Ei5QListI6QRectFE7QStringS3_',
-        page, self._valueOf(rects), contextBefore, contextAfter,
-    ))
+    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfLinkPrivateC1Ei5QListI6QRectFE7QStringS3_',
+        page, self._valueOf(rects), contextBefore, contextAfter))
 
   @overload(THIS)
   def __init__(self, other: QPdfLinkPrivate) -> None:
@@ -402,9 +399,8 @@ class QPdfLinkPrivate(QSharedData):
       Python's own.
     """
     #  QPdfLinkPrivate::QPdfLinkPrivate(const QPdfLinkPrivate &other)
-    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.call(
-        'ritual_ZN15QPdfLinkPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPdfLinkPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfLinkPrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

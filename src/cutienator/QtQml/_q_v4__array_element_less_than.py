@@ -230,11 +230,10 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ArrayElementLessThan::ArrayElementLessThan(ExecutionEngine
     #      *engine, const Value &comparefn)
-    self._noteCreation(ArrayElementLessThan, lambda: Rituals.call(
+    self._noteCreation(ArrayElementLessThan, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV420ArrayElementLessThanC1EPNS_15ExecutionEngineERKNS_5'
-        'ValueE',
-        self._addressOf(engine), self._valueOf(comparefn),
-    ))
+        'ValueE', self._addressOf(engine), self._valueOf(comparefn)))
 
   @overload(THIS)
   def __init__(self, other: ArrayElementLessThan) -> None:
@@ -255,9 +254,9 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ArrayElementLessThan::ArrayElementLessThan(const
     #      QV4::ArrayElementLessThan &other)
-    self._noteCreation(ArrayElementLessThan, lambda: Rituals.call(
-        'ritual_ZN3QV420ArrayElementLessThanC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ArrayElementLessThan, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV420ArrayElementLessThanC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

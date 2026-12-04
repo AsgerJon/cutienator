@@ -145,9 +145,8 @@ class CppQAbstractAxis(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqabstractaxis.html#CppQAbstractAxis
     """
     #  CppQAbstractAxis::CppQAbstractAxis()
-    self._noteCreation(CppQAbstractAxis, lambda: Rituals.call(
-        'ritual_ZN16CppQAbstractAxisC1Ev',
-    ))
+    self._noteCreation(CppQAbstractAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN16CppQAbstractAxisC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQAbstractAxis) -> None:
@@ -166,9 +165,9 @@ class CppQAbstractAxis(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CppQAbstractAxis::CppQAbstractAxis(const CppQAbstractAxis &other)
-    self._noteCreation(CppQAbstractAxis, lambda: Rituals.call(
-        'ritual_ZN16CppQAbstractAxisC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQAbstractAxis, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN16CppQAbstractAxisC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

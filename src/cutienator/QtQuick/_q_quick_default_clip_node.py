@@ -304,9 +304,9 @@ class QQuickDefaultClipNode(QSGClipNode):
       own.
     """
     #  QQuickDefaultClipNode::QQuickDefaultClipNode(const QRectF &a0)
-    self._noteCreation(QQuickDefaultClipNode, lambda: Rituals.call(
-        'ritual_ZN21QQuickDefaultClipNodeC1ERK6QRectF', self._valueOf(rect),
-    ))
+    self._noteCreation(QQuickDefaultClipNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QQuickDefaultClipNodeC1ERK6QRectF',
+        self._valueOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

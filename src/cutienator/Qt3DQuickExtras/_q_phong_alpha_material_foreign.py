@@ -134,9 +134,8 @@ class QPhongAlphaMaterialForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qphongalphamaterialforeign.html
     """
     #  QPhongAlphaMaterialForeign::QPhongAlphaMaterialForeign()
-    self._noteCreation(QPhongAlphaMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN26QPhongAlphaMaterialForeignC1Ev',
-    ))
+    self._noteCreation(QPhongAlphaMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN26QPhongAlphaMaterialForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPhongAlphaMaterialForeign) -> None:
@@ -157,9 +156,9 @@ class QPhongAlphaMaterialForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPhongAlphaMaterialForeign::QPhongAlphaMaterialForeign(const
     #      QPhongAlphaMaterialForeign &other)
-    self._noteCreation(QPhongAlphaMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN26QPhongAlphaMaterialForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPhongAlphaMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN26QPhongAlphaMaterialForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

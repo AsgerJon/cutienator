@@ -501,10 +501,10 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::FunctionRangeFinder::
     #      FunctionRangeFinder(const
     #      Qt3DAnimation::Animation::FunctionRangeFinder &other)
-    self._noteCreation(FunctionRangeFinder, lambda: Rituals.call(
+    self._noteCreation(FunctionRangeFinder, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -526,11 +526,10 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::FunctionRangeFinder::
     #      FunctionRangeFinder(QList<float> *x)
-    self._noteCreation(FunctionRangeFinder, lambda: Rituals.call(
+    self._noteCreation(FunctionRangeFinder, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1EP5QListI'
-        'fE',
-        x,
-    ))
+        'fE', x))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

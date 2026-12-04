@@ -118,11 +118,10 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  int QDeclarativeCircleMapItemPrivate::crossEarthPole(const
     #      QGeoCoordinate &center, qreal distance)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN32QDeclarativeCircleMapItemPrivate14crossEarthPoleERK14QG'
-        'eoCoordinated',
-        CuteMixin._valueOf(center), distance,
-    )
+        'eoCoordinated', CuteMixin._valueOf(center), distance)
 
   @staticmethod
   @overload(
@@ -170,13 +169,12 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     #  void QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(
     #      QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
     #      distance, const QGeoProjectionWebMercator &p)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN32QDeclarativeCircleMapItemPrivate20includeOnePoleInPathE'
         'R5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25QGeoProjectionWeb'
-        'Mercator',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
-        CuteMixin._addressOf(p),
-    )
+        'Mercator', CuteMixin._valueOf(path), CuteMixin._valueOf(center),
+        distance, CuteMixin._addressOf(p))
     return path
 
   @staticmethod
@@ -231,13 +229,12 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     #      QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(
     #      QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
     #      distance, const QGeoProjectionWebMercator &p, int steps)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN32QDeclarativeCircleMapItemPrivate31calculatePeripheralPo'
         'intsSimpleER5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25QGeoPr'
-        'ojectionWebMercatori',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
-        CuteMixin._addressOf(p), steps,
-    )
+        'ojectionWebMercatori', CuteMixin._valueOf(path),
+        CuteMixin._valueOf(center), distance, CuteMixin._addressOf(p), steps)
     return path
 
   @staticmethod
@@ -292,13 +289,12 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     #      calculatePeripheralPointsGreatCircle(QList<QDoubleVector2D> &path,
     #      const QGeoCoordinate &center, qreal distance, const
     #      QGeoProjectionWebMercator &p, int steps)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN32QDeclarativeCircleMapItemPrivate36calculatePeripheralPo'
         'intsGreatCircleER5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25Q'
-        'GeoProjectionWebMercatori',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
-        CuteMixin._addressOf(p), steps,
-    )
+        'GeoProjectionWebMercatori', CuteMixin._valueOf(path),
+        CuteMixin._valueOf(center), distance, CuteMixin._addressOf(p), steps)
     return path
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,11 +505,10 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     #      QDeclarativeCircleMapItemPrivate(QDeclarativeCircleMapItem
     #      &circle)
     self._noteCreation(
-        QDeclarativeCircleMapItemPrivate, lambda: Rituals.call(
+        QDeclarativeCircleMapItemPrivate, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN32QDeclarativeCircleMapItemPrivateC1ER25QDeclarativeC'
-            'ircleMapItem',
-            self._addressOf(circle),
-        ))
+            'ircleMapItem', self._addressOf(circle)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

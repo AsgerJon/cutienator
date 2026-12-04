@@ -779,9 +779,8 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-registertypeandrevisions.html
     """
     #  QQmlPrivate::RegisterTypeAndRevisions::RegisterTypeAndRevisions()
-    self._noteCreation(RegisterTypeAndRevisions, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1Ev',
-    ))
+    self._noteCreation(RegisterTypeAndRevisions, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterTypeAndRevisions) -> None:
@@ -803,10 +802,9 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterTypeAndRevisions::RegisterTypeAndRevisions(const
     #      QQmlPrivate::RegisterTypeAndRevisions &other)
-    self._noteCreation(RegisterTypeAndRevisions, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RegisterTypeAndRevisions, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

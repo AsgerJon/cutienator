@@ -238,9 +238,9 @@ class QAdditiveClipBlendPrivate(Qt3DAnimation.QAbstractClipBlendNodePrivate):
     https://doc.qt.io/qt-6/qt3danimation-qadditiveclipblendprivate.html
     """
     #  Qt3DAnimation::QAdditiveClipBlendPrivate::QAdditiveClipBlendPrivate()
-    self._noteCreation(QAdditiveClipBlendPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation25QAdditiveClipBlendPrivateC1Ev',
-    ))
+    self._noteCreation(QAdditiveClipBlendPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation25QAdditiveClipBlendPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

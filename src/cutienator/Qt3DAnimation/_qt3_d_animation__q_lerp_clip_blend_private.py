@@ -232,9 +232,9 @@ class QLerpClipBlendPrivate(Qt3DAnimation.QAbstractClipBlendNodePrivate):
     https://doc.qt.io/qt-6/qt3danimation-qlerpclipblendprivate.html
     """
     #  Qt3DAnimation::QLerpClipBlendPrivate::QLerpClipBlendPrivate()
-    self._noteCreation(QLerpClipBlendPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation21QLerpClipBlendPrivateC1Ev',
-    ))
+    self._noteCreation(QLerpClipBlendPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation21QLerpClipBlendPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

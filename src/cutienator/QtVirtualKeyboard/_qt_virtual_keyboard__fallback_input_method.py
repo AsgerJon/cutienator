@@ -126,10 +126,10 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QString QtVirtualKeyboard::FallbackInputMethod::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethod2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,10 +279,10 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QtVirtualKeyboard::FallbackInputMethod::FallbackInputMethod(QObject
     #      *parent)
-    self._noteCreation(FallbackInputMethod, lambda: Rituals.call(
+    self._noteCreation(FallbackInputMethod, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

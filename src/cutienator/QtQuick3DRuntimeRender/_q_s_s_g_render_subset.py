@@ -239,9 +239,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qssgrendersubset-lod.html#Lod
       """
       #  QSSGRenderSubset::Lod::Lod()
-      self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.call(
-          'ritual_ZN16QSSGRenderSubset3LodC1Ev',
-      ))
+      self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubset3LodC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderSubset.Lod) -> None:
@@ -259,9 +258,9 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGRenderSubset::Lod::Lod(const QSSGRenderSubset::Lod &other)
-      self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.call(
-          'ritual_ZN16QSSGRenderSubset3LodC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN16QSSGRenderSubset3LodC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,9 +487,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrendersubset.html#QSSGRenderSubset
     """
     #  QSSGRenderSubset::QSSGRenderSubset()
-    self._noteCreation(QSSGRenderSubset, lambda: Rituals.call(
-        'ritual_ZN16QSSGRenderSubsetC1Ev',
-    ))
+    self._noteCreation(QSSGRenderSubset, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubsetC1Ev'))
 
   @overload(THIS)
   def __init__(self, inOther: QSSGRenderSubset) -> None:
@@ -509,9 +507,9 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRenderSubset::QSSGRenderSubset(const QSSGRenderSubset &inOther)
-    self._noteCreation(QSSGRenderSubset, lambda: Rituals.call(
-        'ritual_ZN16QSSGRenderSubsetC1ERKS_', self._valueOf(inOther),
-    ))
+    self._noteCreation(QSSGRenderSubset, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubsetC1ERKS_',
+        self._valueOf(inOther)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

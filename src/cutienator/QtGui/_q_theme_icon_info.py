@@ -144,9 +144,8 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qthemeiconinfo.html#QThemeIconInfo
     """
     #  QThemeIconInfo::QThemeIconInfo()
-    self._noteCreation(QThemeIconInfo, lambda: Rituals.call(
-        'ritual_ZN14QThemeIconInfoC1Ev',
-    ))
+    self._noteCreation(QThemeIconInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QThemeIconInfoC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

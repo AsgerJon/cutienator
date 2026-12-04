@@ -123,9 +123,8 @@ class QRhiNullInitParams(QRhiInitParams):
     https://doc.qt.io/qt-6/qrhinullinitparams.html#QRhiNullInitParams
     """
     #  QRhiNullInitParams::QRhiNullInitParams()
-    self._noteCreation(QRhiNullInitParams, lambda: Rituals.call(
-        'ritual_ZN18QRhiNullInitParamsC1Ev',
-    ))
+    self._noteCreation(QRhiNullInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QRhiNullInitParamsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiNullInitParams) -> None:
@@ -146,9 +145,9 @@ class QRhiNullInitParams(QRhiInitParams):
     """
     #  QRhiNullInitParams::QRhiNullInitParams(const QRhiNullInitParams
     #      &other)
-    self._noteCreation(QRhiNullInitParams, lambda: Rituals.call(
-        'ritual_ZN18QRhiNullInitParamsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiNullInitParams, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QRhiNullInitParamsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

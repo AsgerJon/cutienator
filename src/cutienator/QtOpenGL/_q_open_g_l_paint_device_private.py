@@ -111,10 +111,10 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPaintDevicePrivate
     #      *QOpenGLPaintDevicePrivate::get(QOpenGLPaintDevice *dev)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN25QOpenGLPaintDevicePrivate3getEP18QOpenGLPaintDevice',
-        CuteMixin._addressOf(dev),
-    )
+        CuteMixin._addressOf(dev))
     return QOpenGLPaintDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,10 +402,9 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPaintDevicePrivate::QOpenGLPaintDevicePrivate(const QSize
     #      &size)
-    self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN25QOpenGLPaintDevicePrivateC1ERK5QSize',
-        self._valueOf(size),
-    ))
+    self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN25QOpenGLPaintDevicePrivateC1ERK5QSize',
+        self._valueOf(size)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLPaintDevicePrivate) -> None:
@@ -426,9 +425,9 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPaintDevicePrivate::QOpenGLPaintDevicePrivate(const
     #      QOpenGLPaintDevicePrivate &other)
-    self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN25QOpenGLPaintDevicePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN25QOpenGLPaintDevicePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

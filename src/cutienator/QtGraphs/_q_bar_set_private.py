@@ -544,9 +544,8 @@ class QBarSetPrivate(QObjectPrivate):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QBarSetPrivate::QBarSetPrivate(const QString &label)
-    self._noteCreation(QBarSetPrivate, lambda: Rituals.call(
-        'ritual_ZN14QBarSetPrivateC1ERK7QString', label,
-    ))
+    self._noteCreation(QBarSetPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN14QBarSetPrivateC1ERK7QString', label))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

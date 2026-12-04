@@ -242,9 +242,9 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qgraphicsscenebsptree-node.html#Node
       """
       #  QGraphicsSceneBspTree::Node::Node()
-      self._noteCreation(QGraphicsSceneBspTree.Node, lambda: Rituals.call(
-          'ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev',
-      ))
+      self._noteCreation(
+          QGraphicsSceneBspTree.Node, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsSceneBspTree.Node) -> None:
@@ -264,10 +264,10 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
       """
       #  QGraphicsSceneBspTree::Node::Node(const QGraphicsSceneBspTree::Node
       #      &other)
-      self._noteCreation(QGraphicsSceneBspTree.Node, lambda: Rituals.call(
-          'ritual_ZN21QGraphicsSceneBspTree4NodeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QGraphicsSceneBspTree.Node, lambda: Rituals.callFrom(
+              'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTree4NodeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,9 +553,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgraphicsscenebsptree.html#QGraphicsSceneBspTree
     """
     #  QGraphicsSceneBspTree::QGraphicsSceneBspTree()
-    self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.call(
-        'ritual_ZN21QGraphicsSceneBspTreeC1Ev',
-    ))
+    self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTreeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsSceneBspTree) -> None:
@@ -576,9 +575,9 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsSceneBspTree::QGraphicsSceneBspTree(const
     #      QGraphicsSceneBspTree &other)
-    self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.call(
-        'ritual_ZN21QGraphicsSceneBspTreeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTreeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

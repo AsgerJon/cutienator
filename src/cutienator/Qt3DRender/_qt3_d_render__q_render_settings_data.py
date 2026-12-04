@@ -342,9 +342,8 @@ class QRenderSettingsData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qrendersettingsdata.html
     """
     #  Qt3DRender::QRenderSettingsData::QRenderSettingsData()
-    self._noteCreation(QRenderSettingsData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QRenderSettingsDataC1Ev',
-    ))
+    self._noteCreation(QRenderSettingsData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QRenderSettingsDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRenderSettingsData) -> None:
@@ -366,10 +365,9 @@ class QRenderSettingsData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QRenderSettingsData::QRenderSettingsData(const
     #      Qt3DRender::QRenderSettingsData &other)
-    self._noteCreation(QRenderSettingsData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QRenderSettingsDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QRenderSettingsData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QRenderSettingsDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -372,10 +372,9 @@ class State(DocumentModel.AbstractState, DocumentModel.StateOrTransition):
       which stays Python's own.
     """
     #  DocumentModel::State::State(const XmlLocation &xmlLocation)
-    self._noteCreation(State, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel5StateC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(State, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel5StateC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

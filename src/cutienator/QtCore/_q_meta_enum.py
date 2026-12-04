@@ -275,9 +275,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#Data
       """
       #  QMetaEnum::Data::Data()
-      self._noteCreation(QMetaEnum.Data, lambda: Rituals.call(
-          'ritual_ZN9QMetaEnum4DataC1Ev',
-      ))
+      self._noteCreation(QMetaEnum.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QMetaEnum4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QMetaEnum.Data) -> None:
@@ -295,9 +294,9 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QMetaEnum::Data::Data(const QMetaEnum::Data &other)
-      self._noteCreation(QMetaEnum.Data, lambda: Rituals.call(
-          'ritual_ZN9QMetaEnum4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QMetaEnum.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QMetaEnum4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,9 +797,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#QMetaEnum
     """
     #  QMetaEnum::QMetaEnum()
-    self._noteCreation(QMetaEnum, lambda: Rituals.call(
-        'ritual_ZN9QMetaEnumC1Ev',
-    ))
+    self._noteCreation(QMetaEnum, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaEnumC1Ev'))
 
   @overload(QMetaObject, int)
   @overload(NoneType, int)
@@ -822,10 +820,9 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QMetaEnum::QMetaEnum(const QMetaObject *mobj, int index)
-    self._noteCreation(QMetaEnum, lambda: Rituals.call(
-        'ritual_ZN9QMetaEnumC1EPK11QMetaObjecti',
-        self._addressOf(mobj, 'QMetaObject'), index,
-    ))
+    self._noteCreation(QMetaEnum, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaEnumC1EPK11QMetaObjecti',
+        self._addressOf(mobj, 'QMetaObject'), index))
 
   @overload(THIS)
   def __init__(self, other: QMetaEnum) -> None:
@@ -843,9 +840,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMetaEnum::QMetaEnum(const QMetaEnum &other)
-    self._noteCreation(QMetaEnum, lambda: Rituals.call(
-        'ritual_ZN9QMetaEnumC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaEnum, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMetaEnumC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

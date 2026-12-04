@@ -155,10 +155,10 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
     """
     #  QString QQuick3DParticleScaleAffector::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN29QQuick3DParticleScaleAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,10 +573,11 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
     """
     #  QQuick3DParticleScaleAffector::QQuick3DParticleScaleAffector(
     #      QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleScaleAffector, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DParticleScaleAffectorC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DParticleScaleAffector, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN29QQuick3DParticleScaleAffectorC1EP12QQuick3DNode',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

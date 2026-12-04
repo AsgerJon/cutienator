@@ -128,10 +128,9 @@ class QChangeArbiter(QObject):
     """
     #  QString Qt3DCore::QChangeArbiter::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore14QChangeArbiter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QChangeArbiter2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,10 +371,9 @@ class QChangeArbiter(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QChangeArbiter::QChangeArbiter(QObject *parent)
-    self._noteCreation(QChangeArbiter, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore14QChangeArbiterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QChangeArbiter, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QChangeArbiterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

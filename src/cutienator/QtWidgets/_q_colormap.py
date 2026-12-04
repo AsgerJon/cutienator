@@ -92,7 +92,7 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolormap.html#initialize
     """
     #  void QColormap::initialize()
-    Rituals.call('ritual_ZN9QColormap10initializeEv')
+    Rituals.callFrom('QtWidgets', 'ritual_ZN9QColormap10initializeEv')
 
   @staticmethod
   def cleanup() -> None:
@@ -102,7 +102,7 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolormap.html#cleanup
     """
     #  void QColormap::cleanup()
-    Rituals.call('ritual_ZN9QColormap7cleanupEv')
+    Rituals.callFrom('QtWidgets', 'ritual_ZN9QColormap7cleanupEv')
 
   @staticmethod
   @overload()
@@ -126,7 +126,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
       A new cute QColormap around the copy Qt gave back. Python owns it.
     """
     #  QColormap QColormap::instance(int screen)
-    address = Rituals.call('ritual_ZN9QColormap8instanceEi', screen)
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QColormap8instanceEi', screen)
     return QColormap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,9 +305,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QColormap::QColormap(const QColormap &colormap)
-    self._noteCreation(QColormap, lambda: Rituals.call(
-        'ritual_ZN9QColormapC1ERKS_', self._valueOf(colormap),
-    ))
+    self._noteCreation(QColormap, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QColormapC1ERKS_', self._valueOf(colormap)))
 
   @overload()
   def __init__(self) -> None:
@@ -317,9 +317,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolormap.html#QColormap
     """
     #  QColormap::QColormap()
-    self._noteCreation(QColormap, lambda: Rituals.call(
-        'ritual_ZN9QColormapC1Ev',
-    ))
+    self._noteCreation(QColormap, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QColormapC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

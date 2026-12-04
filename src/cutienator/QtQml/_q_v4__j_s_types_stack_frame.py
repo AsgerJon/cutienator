@@ -97,10 +97,10 @@ class JSTypesStackFrame(QV4.CppStackFrame):
       Passed on as it is.
     """
     #  uint QV4::JSTypesStackFrame::requiredJSStackFrameSize(uint nRegisters)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417JSTypesStackFrame24requiredJSStackFrameSizeEj',
-        nRegisters,
-    )
+        nRegisters)
 
   @staticmethod
   @overload(WAIT['QV4.Function'])
@@ -122,11 +122,10 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     """
     #  uint QV4::JSTypesStackFrame::requiredJSStackFrameSize(Function
     #      *v4Function)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV417JSTypesStackFrame24requiredJSStackFrameSizeEPNS_8Fu'
-        'nctionE',
-        CuteMixin._addressOf(v4Function),
-    )
+        'nctionE', CuteMixin._addressOf(v4Function))
 
   @overload()
   def requiredJSStackFrameSize(self) -> int:
@@ -465,9 +464,8 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     https://doc.qt.io/qt-6/qv4-jstypesstackframe.html#JSTypesStackFrame
     """
     #  QV4::JSTypesStackFrame::JSTypesStackFrame()
-    self._noteCreation(JSTypesStackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV417JSTypesStackFrameC1Ev',
-    ))
+    self._noteCreation(JSTypesStackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV417JSTypesStackFrameC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: JSTypesStackFrame) -> None:
@@ -488,9 +486,9 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     """
     #  QV4::JSTypesStackFrame::JSTypesStackFrame(const QV4::JSTypesStackFrame
     #      &other)
-    self._noteCreation(JSTypesStackFrame, lambda: Rituals.call(
-        'ritual_ZN3QV417JSTypesStackFrameC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(JSTypesStackFrame, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV417JSTypesStackFrameC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

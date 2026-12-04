@@ -141,10 +141,9 @@ class QTipLabel(QLabel):
       The text Qt gave back.
     """
     #  QString QTipLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QTipLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTipLabel2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPoint, QWidget)
@@ -175,10 +174,9 @@ class QTipLabel(QLabel):
       no object.
     """
     #  QScreen *QTipLabel::getTipScreen(const QPoint &pos, QWidget *w)
-    address = Rituals.call(
-        'ritual_ZN9QTipLabel12getTipScreenERK6QPointP7QWidget',
-        CuteMixin._valueOf(pos), CuteMixin._addressOf(w),
-    )
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTipLabel12getTipScreenERK6QPointP7QWidget',
+        CuteMixin._valueOf(pos), CuteMixin._addressOf(w))
     from ..QtGui import QScreen
     return QScreen._cuteAt(address)
 
@@ -391,10 +389,9 @@ class QTipLabel(QLabel):
     """
     #  QTipLabel::QTipLabel(const QString &text, const QPoint &pos, QWidget
     #      *w, int msecDisplayTime)
-    self._noteCreation(QTipLabel, lambda: Rituals.call(
-        'ritual_ZN9QTipLabelC1ERK7QStringRK6QPointP7QWidgeti',
-        text, self._valueOf(pos), self._addressOf(w), msecDisplayTime,
-    ))
+    self._noteCreation(QTipLabel, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QTipLabelC1ERK7QStringRK6QPointP7QWidgeti',
+        text, self._valueOf(pos), self._addressOf(w), msecDisplayTime))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

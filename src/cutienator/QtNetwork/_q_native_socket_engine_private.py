@@ -354,9 +354,8 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
     https://doc.qt.io/qt-6/qnativesocketengineprivate.html
     """
     #  QNativeSocketEnginePrivate::QNativeSocketEnginePrivate()
-    self._noteCreation(QNativeSocketEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN26QNativeSocketEnginePrivateC1Ev',
-    ))
+    self._noteCreation(QNativeSocketEnginePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN26QNativeSocketEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

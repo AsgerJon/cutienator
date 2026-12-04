@@ -483,10 +483,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateeqERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateeqERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __eq__(self, rhs: str) -> bool:
@@ -503,10 +502,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator==(const XmlStringRef &lhs, QStringView rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateeqERKNS_12XmlStringRefE11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateeqERKNS_12XmlStringRefE11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -534,10 +532,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateneERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateneERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ne__(self, rhs: str) -> bool:
@@ -554,10 +551,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator!=(const XmlStringRef &lhs, QStringView rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateneERKNS_12XmlStringRefE11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateneERKNS_12XmlStringRefE11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -585,10 +581,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator<=(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateleERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateleERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __le__(self, rhs: str) -> bool:
@@ -605,10 +600,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<=(const XmlStringRef &lhs, QStringView rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateleERKNS_12XmlStringRefE11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateleERKNS_12XmlStringRefE11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -636,10 +630,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator>=(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivategeERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivategeERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ge__(self, lhs: str) -> bool:
@@ -656,10 +649,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<=(QStringView lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateleE11QStringViewRKNS_12XmlStringRefE',
-        lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateleE11QStringViewRKNS_12XmlStringRefE',
+        lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -687,10 +679,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator<(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateltERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateltERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __lt__(self, rhs: str) -> bool:
@@ -707,10 +698,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<(const XmlStringRef &lhs, QStringView rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateltERKNS_12XmlStringRefE11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateltERKNS_12XmlStringRefE11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -738,10 +728,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator>(const XmlStringRef &lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivategtERKNS_12XmlStringRefES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivategtERKNS_12XmlStringRefES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __gt__(self, lhs: str) -> bool:
@@ -758,10 +747,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<(QStringView lhs, const XmlStringRef &rhs)
-    return Rituals.call(
-        'ritual_ZN9QtPrivateltE11QStringViewRKNS_12XmlStringRefE',
-        lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivateltE11QStringViewRKNS_12XmlStringRefE',
+        lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -786,9 +774,8 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#XmlStringRef
     """
     #  QtPrivate::XmlStringRef::XmlStringRef()
-    self._noteCreation(XmlStringRef, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12XmlStringRefC1Ev',
-    ))
+    self._noteCreation(XmlStringRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12XmlStringRefC1Ev'))
 
   @overload(QString, int, int)
   @overload(NoneType, int, int)
@@ -821,10 +808,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::XmlStringRef::XmlStringRef(const QString *string, qsizetype
     #      pos, qsizetype length)
-    self._noteCreation(XmlStringRef, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12XmlStringRefC1EPK7QStringxx',
-        self._addressOf(string), pos, length,
-    ))
+    self._noteCreation(XmlStringRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12XmlStringRefC1EPK7QStringxx',
+        self._addressOf(string), pos, length))
 
   @overload(QString)
   @overload(NoneType)
@@ -845,10 +831,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QtPrivate::XmlStringRef::XmlStringRef(const QString *string)
-    self._noteCreation(XmlStringRef, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12XmlStringRefC1EPK7QString',
-        self._addressOf(string),
-    ))
+    self._noteCreation(XmlStringRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12XmlStringRefC1EPK7QString',
+        self._addressOf(string)))
 
   @overload(THIS)
   def __init__(self, other: XmlStringRef) -> None:
@@ -869,9 +854,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::XmlStringRef::XmlStringRef(const QtPrivate::XmlStringRef
     #      &other)
-    self._noteCreation(XmlStringRef, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate12XmlStringRefC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(XmlStringRef, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate12XmlStringRefC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

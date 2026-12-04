@@ -129,10 +129,9 @@ class HorizontalStackedBarChartItem(AbstractBarChartItem):
     """
     #  QString HorizontalStackedBarChartItem::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29HorizontalStackedBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN29HorizontalStackedBarChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,11 +231,12 @@ class HorizontalStackedBarChartItem(AbstractBarChartItem):
     """
     #  HorizontalStackedBarChartItem::HorizontalStackedBarChartItem(
     #      QAbstractBarSeries *series, QGraphicsItem *item)
-    self._noteCreation(HorizontalStackedBarChartItem, lambda: Rituals.call(
-        'ritual_ZN29HorizontalStackedBarChartItemC1EP18QAbstractBarSeriesP1'
-        '3QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
-    ))
+    self._noteCreation(
+        HorizontalStackedBarChartItem, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN29HorizontalStackedBarChartItemC1EP18QAbstractBarSerie'
+            'sP1' '3QGraphicsItem', self._addressOf(series),
+            self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

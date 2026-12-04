@@ -272,10 +272,10 @@ class QAccessibleQuickFlickable(QAccessibleQuickItem, QAccessibleViewportInterfa
     """
     #  QAccessibleQuickFlickable::QAccessibleQuickFlickable(QQuickFlickable
     #      *flickable)
-    self._noteCreation(QAccessibleQuickFlickable, lambda: Rituals.call(
+    self._noteCreation(QAccessibleQuickFlickable, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN25QAccessibleQuickFlickableC1EP15QQuickFlickable',
-        self._addressOf(flickable),
-    ))
+        self._addressOf(flickable)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

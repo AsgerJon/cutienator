@@ -280,9 +280,8 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgbasetypeproperty.html#QSSGBaseTypeProperty
     """
     #  QSSGBaseTypeProperty::QSSGBaseTypeProperty()
-    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.call(
-        'ritual_ZN20QSSGBaseTypePropertyC1Ev',
-    ))
+    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN20QSSGBaseTypePropertyC1Ev'))
 
   @overload(QByteArray, QByteArray, QVariant, QSSGRenderShaderValue.Type)
   @overload(
@@ -329,12 +328,12 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     #  QSSGBaseTypeProperty::QSSGBaseTypeProperty(const QByteArray &name,
     #      const QByteArray &typeName, const QVariant &value,
     #      QSSGRenderShaderValue::Type shaderDataType, int pid)
-    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.call(
+    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN20QSSGBaseTypePropertyC1ERK10QByteArrayS2_RK8QVariantN21Q'
-        'SSGRenderShaderValue4TypeEi',
-        self._valueOf(name), self._valueOf(typeName), self._valueOf(value),
-        shaderDataType.value, pid,
-    ))
+        'SSGRenderShaderValue4TypeEi', self._valueOf(name),
+        self._valueOf(typeName), self._valueOf(value), shaderDataType.value,
+        pid))
 
   @overload(THIS)
   def __init__(self, other: QSSGBaseTypeProperty) -> None:
@@ -355,9 +354,9 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBaseTypeProperty::QSSGBaseTypeProperty(const QSSGBaseTypeProperty
     #      &other)
-    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.call(
-        'ritual_ZN20QSSGBaseTypePropertyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN20QSSGBaseTypePropertyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

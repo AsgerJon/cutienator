@@ -141,10 +141,9 @@ class QBlendTreeNode(QObject):
       The text Qt gave back.
     """
     #  QString QBlendTreeNode::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QBlendTreeNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTimelineBlendTrees', 'ritual_ZN14QBlendTreeNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,10 +273,9 @@ class QBlendTreeNode(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBlendTreeNode::QBlendTreeNode(QObject *parent)
-    self._noteCreation(QBlendTreeNode, lambda: Rituals.call(
-        'ritual_ZN14QBlendTreeNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBlendTreeNode, lambda: Rituals.callFrom(
+        'QtQuickTimelineBlendTrees', 'ritual_ZN14QBlendTreeNodeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -231,10 +231,10 @@ class QSvgCssStepsEasing(QSvgCssEasing):
     """
     #  QSvgCssStepsEasing::QSvgCssStepsEasing(quint32 stops,
     #      QSvgCssValues::StepPosition position)
-    self._noteCreation(QSvgCssStepsEasing, lambda: Rituals.call(
+    self._noteCreation(QSvgCssStepsEasing, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN18QSvgCssStepsEasingC1EjN13QSvgCssValues12StepPositionE',
-        stops, position.value,
-    ))
+        stops, position.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

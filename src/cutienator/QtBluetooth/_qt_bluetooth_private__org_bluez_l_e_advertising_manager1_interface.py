@@ -118,10 +118,10 @@ class OrgBluezLEAdvertisingManager1Interface(CuteMixin, metaclass=MetaCute):
     #  const char
     #      *QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface::
     #      staticInterfaceName()
-    chars = Rituals.call(
+    chars = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN18QtBluetoothPrivate38OrgBluezLEAdvertisingManager1Interf'
-        'ace19staticInterfaceNameEv',
-    )
+        'ace19staticInterfaceNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

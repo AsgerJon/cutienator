@@ -461,10 +461,9 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaContentFilterElement &lhs, const
     #      QOpcUaContentFilterElement &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK26QOpcUaContentFilterElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK26QOpcUaContentFilterElementS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -493,10 +492,9 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaContentFilterElement &lhs, const
     #      QOpcUaContentFilterElement &rhs)
-    return Rituals.call(
-        'ritual_ZneRK26QOpcUaContentFilterElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK26QOpcUaContentFilterElementS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -522,9 +520,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuacontentfilterelement.html
     """
     #  QOpcUaContentFilterElement::QOpcUaContentFilterElement()
-    self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.call(
-        'ritual_ZN26QOpcUaContentFilterElementC1Ev',
-    ))
+    self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaContentFilterElement) -> None:
@@ -545,9 +542,9 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaContentFilterElement::QOpcUaContentFilterElement(const
     #      QOpcUaContentFilterElement &a0)
-    self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.call(
-        'ritual_ZN26QOpcUaContentFilterElementC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1ERKS_',
+        self._valueOf(rhs)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

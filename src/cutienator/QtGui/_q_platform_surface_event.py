@@ -242,10 +242,9 @@ class QPlatformSurfaceEvent(QEvent):
     """
     #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
     #      QPlatformSurfaceEvent &a0)
-    self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.call(
-        'ritual_ZN21QPlatformSurfaceEventC1ERKS_',
-        self._valueOf(surfaceEventType),
-    ))
+    self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformSurfaceEventC1ERKS_',
+        self._valueOf(surfaceEventType)))
 
   @overload(SurfaceEventType)
   def __init__(self, surfaceEventType: SurfaceEventType) -> None:
@@ -265,10 +264,9 @@ class QPlatformSurfaceEvent(QEvent):
     """
     #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(SurfaceEventType
     #      surfaceEventType)
-    self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.call(
-        'ritual_ZN21QPlatformSurfaceEventC1ENS_16SurfaceEventTypeE',
-        surfaceEventType.value,
-    ))
+    self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QPlatformSurfaceEventC1ENS_16SurfaceEventTypeE',
+        surfaceEventType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

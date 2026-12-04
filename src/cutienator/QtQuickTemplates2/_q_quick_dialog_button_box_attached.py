@@ -127,10 +127,10 @@ class QQuickDialogButtonBoxAttached(QObject):
     """
     #  QString QQuickDialogButtonBoxAttached::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN29QQuickDialogButtonBoxAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,10 +283,11 @@ class QQuickDialogButtonBoxAttached(QObject):
     """
     #  QQuickDialogButtonBoxAttached::QQuickDialogButtonBoxAttached(QObject
     #      *parent)
-    self._noteCreation(QQuickDialogButtonBoxAttached, lambda: Rituals.call(
-        'ritual_ZN29QQuickDialogButtonBoxAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickDialogButtonBoxAttached, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN29QQuickDialogButtonBoxAttachedC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

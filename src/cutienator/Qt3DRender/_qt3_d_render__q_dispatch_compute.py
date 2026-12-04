@@ -123,10 +123,9 @@ class QDispatchCompute(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QDispatchCompute::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender16QDispatchCompute2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QDispatchCompute2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +315,10 @@ class QDispatchCompute(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QDispatchCompute::QDispatchCompute(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QDispatchCompute, lambda: Rituals.call(
+    self._noteCreation(QDispatchCompute, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QDispatchComputeC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-qrenderplugin.html#QRenderPlugin
     """
     #  Qt3DRender::Render::QRenderPlugin::QRenderPlugin()
-    self._noteCreation(QRenderPlugin, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev',
-    ))
+    self._noteCreation(QRenderPlugin, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

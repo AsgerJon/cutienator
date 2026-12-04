@@ -124,10 +124,9 @@ class QHelpContentWidget(QTreeView):
       The text Qt gave back.
     """
     #  QString QHelpContentWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QHelpContentWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN18QHelpContentWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,9 +233,8 @@ class QHelpContentWidget(QTreeView):
     https://doc.qt.io/qt-6/qhelpcontentwidget.html#QHelpContentWidget
     """
     #  QHelpContentWidget::QHelpContentWidget()
-    self._noteCreation(QHelpContentWidget, lambda: Rituals.call(
-        'ritual_ZN18QHelpContentWidgetC1Ev',
-    ))
+    self._noteCreation(QHelpContentWidget, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN18QHelpContentWidgetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

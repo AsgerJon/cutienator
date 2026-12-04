@@ -97,9 +97,9 @@ class SkeletonManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-skeletonmanager.html
     """
     #  Qt3DAnimation::Animation::SkeletonManager::SkeletonManager()
-    self._noteCreation(SkeletonManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation15SkeletonManagerC1Ev',
-    ))
+    self._noteCreation(SkeletonManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation15SkeletonManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

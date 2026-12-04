@@ -204,10 +204,10 @@ class QGles2RenderPassDescriptor(QRhiRenderPassDescriptor):
     """
     #  QGles2RenderPassDescriptor::QGles2RenderPassDescriptor(
     #      QRhiImplementation *rhi)
-    self._noteCreation(QGles2RenderPassDescriptor, lambda: Rituals.call(
+    self._noteCreation(QGles2RenderPassDescriptor, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN26QGles2RenderPassDescriptorC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

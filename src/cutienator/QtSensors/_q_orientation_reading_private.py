@@ -160,9 +160,8 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qorientationreadingprivate.html
     """
     #  QOrientationReadingPrivate::QOrientationReadingPrivate()
-    self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN26QOrientationReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN26QOrientationReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOrientationReadingPrivate) -> None:
@@ -183,9 +182,9 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOrientationReadingPrivate::QOrientationReadingPrivate(const
     #      QOrientationReadingPrivate &other)
-    self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN26QOrientationReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN26QOrientationReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

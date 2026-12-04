@@ -491,11 +491,10 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::LoadSceneJob::LoadSceneJob(const QUrl &source,
     #      Qt3DCore::QNodeId sceneComponent)
-    self._noteCreation(LoadSceneJob, lambda: Rituals.call(
+    self._noteCreation(LoadSceneJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12LoadSceneJobC1ERK4QUrlN8Qt3DCore7QNo'
-        'deIdE',
-        self._valueOf(source), self._valueOf(sceneComponent),
-    ))
+        'deIdE', self._valueOf(source), self._valueOf(sceneComponent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

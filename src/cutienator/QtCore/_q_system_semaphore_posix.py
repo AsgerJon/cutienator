@@ -101,10 +101,10 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSystemSemaphorePosix::supports(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN21QSystemSemaphorePosix8supportsEN13QNativeIpcKey4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -115,9 +115,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphoreposix.html#runtimeSupportCheck
     """
     #  bool QSystemSemaphorePosix::runtimeSupportCheck()
-    return Rituals.call(
-        'ritual_ZN21QSystemSemaphorePosix19runtimeSupportCheckEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphorePosix19runtimeSupportCheckEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +220,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsystemsemaphoreposix.html#QSystemSemaphorePosix
     """
     #  QSystemSemaphorePosix::QSystemSemaphorePosix()
-    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.call(
-        'ritual_ZN21QSystemSemaphorePosixC1Ev',
-    ))
+    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphorePosixC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphorePosix) -> None:
@@ -244,9 +242,9 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphorePosix::QSystemSemaphorePosix(const
     #      QSystemSemaphorePosix &other)
-    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.call(
-        'ritual_ZN21QSystemSemaphorePosixC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QSystemSemaphorePosixC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,9 +136,8 @@ class QrcMedia(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qrcmedia.html#QrcMedia
     """
     #  QtMultimediaPrivate::QrcMedia::QrcMedia()
-    self._noteCreation(QrcMedia, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate8QrcMediaC1Ev',
-    ))
+    self._noteCreation(QrcMedia, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN19QtMultimediaPrivate8QrcMediaC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

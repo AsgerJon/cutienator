@@ -118,11 +118,11 @@ class QWindowsStylePrivate(QCommonStylePrivate):
     """
     #  int QWindowsStylePrivate::pixelMetricFromSystemDp(QStyle::PixelMetric
     #      pm, const QStyleOption *option, const QWidget *widget)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QWindowsStylePrivate23pixelMetricFromSystemDpEN6QStyle1'
-        '1PixelMetricEPK12QStyleOptionPK7QWidget',
-        pm.value, CuteMixin._addressOf(option), CuteMixin._addressOf(widget),
-    )
+        '1PixelMetricEPK12QStyleOptionPK7QWidget', pm.value,
+        CuteMixin._addressOf(option), CuteMixin._addressOf(widget))
 
   @staticmethod
   @overload(QStyle.PixelMetric)
@@ -141,11 +141,10 @@ class QWindowsStylePrivate(QCommonStylePrivate):
       Passed on as its number.
     """
     #  int QWindowsStylePrivate::fixedPixelMetric(QStyle::PixelMetric pm)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QWindowsStylePrivate16fixedPixelMetricEN6QStyle11PixelM'
-        'etricE',
-        pm.value,
-    )
+        'etricE', pm.value)
 
   @staticmethod
   @overload()
@@ -168,11 +167,10 @@ class QWindowsStylePrivate(QCommonStylePrivate):
     """
     #  qreal QWindowsStylePrivate::nativeMetricScaleFactor(const QWidget
     #      *widget)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN20QWindowsStylePrivate23nativeMetricScaleFactorEPK7QWidge'
-        't',
-        CuteMixin._addressOf(widget),
-    )
+        't', CuteMixin._addressOf(widget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,9 +448,8 @@ class QWindowsStylePrivate(QCommonStylePrivate):
     https://doc.qt.io/qt-6/qwindowsstyleprivate.html#QWindowsStylePrivate
     """
     #  QWindowsStylePrivate::QWindowsStylePrivate()
-    self._noteCreation(QWindowsStylePrivate, lambda: Rituals.call(
-        'ritual_ZN20QWindowsStylePrivateC1Ev',
-    ))
+    self._noteCreation(QWindowsStylePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QWindowsStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

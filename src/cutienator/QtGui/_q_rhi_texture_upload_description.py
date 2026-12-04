@@ -242,9 +242,9 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhitextureuploaddescription.html
     """
     #  QRhiTextureUploadDescription::QRhiTextureUploadDescription()
-    self._noteCreation(QRhiTextureUploadDescription, lambda: Rituals.call(
-        'ritual_ZN28QRhiTextureUploadDescriptionC1Ev',
-    ))
+    self._noteCreation(
+        QRhiTextureUploadDescription, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QRhiTextureUploadDescriptionC1Ev'))
 
   @overload(QRhiTextureUploadEntry)
   def __init__(self, entry: QRhiTextureUploadEntry) -> None:
@@ -265,11 +265,11 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTextureUploadDescription::QRhiTextureUploadDescription(const
     #      QRhiTextureUploadEntry &entry)
-    self._noteCreation(QRhiTextureUploadDescription, lambda: Rituals.call(
-        'ritual_ZN28QRhiTextureUploadDescriptionC1ERK22QRhiTextureUploadEnt'
-        'ry',
-        self._valueOf(entry),
-    ))
+    self._noteCreation(
+        QRhiTextureUploadDescription, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN28QRhiTextureUploadDescriptionC1ERK22QRhiTextureUpload'
+            'Ent' 'ry', self._valueOf(entry)))
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureUploadDescription) -> None:
@@ -290,10 +290,10 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTextureUploadDescription::QRhiTextureUploadDescription(const
     #      QRhiTextureUploadDescription &other)
-    self._noteCreation(QRhiTextureUploadDescription, lambda: Rituals.call(
-        'ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QRhiTextureUploadDescription, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

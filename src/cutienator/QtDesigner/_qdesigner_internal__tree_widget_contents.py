@@ -348,11 +348,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator==(const ItemContents &lhs, const ItemContents &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtDesigner',
           'ritual_ZN18qdesigner_internaleqERKNS_18TreeWidgetContents12ItemC'
-          'ontentsES3_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+          'ontentsES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -381,11 +380,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  bool operator!=(const ItemContents &lhs, const ItemContents &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtDesigner',
           'ritual_ZN18qdesigner_internalneERKNS_18TreeWidgetContents12ItemC'
-          'ontentsES3_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+          'ontentsES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -412,10 +410,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
       """
       #  qdesigner_internal::TreeWidgetContents::ItemContents::ItemContents()
       self._noteCreation(
-          TreeWidgetContents.ItemContents, lambda: Rituals.call(
+          TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1Ev',
-          ))
+              'ntsC1Ev'))
 
     @overload(QTreeWidgetItem, bool)
     @overload(NoneType, bool)
@@ -446,11 +444,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
       #  qdesigner_internal::TreeWidgetContents::ItemContents::
       #      ItemContents(const QTreeWidgetItem *item, bool editor)
       self._noteCreation(
-          TreeWidgetContents.ItemContents, lambda: Rituals.call(
+          TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1EPK15QTreeWidgetItemb',
-              self._addressOf(item), editor,
-          ))
+              'ntsC1EPK15QTreeWidgetItemb', self._addressOf(item), editor))
 
     @overload(THIS)
     def __init__(self, other: TreeWidgetContents.ItemContents) -> None:
@@ -475,11 +472,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
       #      ItemContents(const
       #      qdesigner_internal::TreeWidgetContents::ItemContents &other)
       self._noteCreation(
-          TreeWidgetContents.ItemContents, lambda: Rituals.call(
+          TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
+              'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1ERKS1_',
-              self._valueOf(other),
-          ))
+              'ntsC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -665,10 +661,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const TreeWidgetContents &lhs, const
     #      TreeWidgetContents &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_18TreeWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -697,10 +693,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const TreeWidgetContents &lhs, const
     #      TreeWidgetContents &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_18TreeWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -726,9 +722,9 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-treewidgetcontents.html
     """
     #  qdesigner_internal::TreeWidgetContents::TreeWidgetContents()
-    self._noteCreation(TreeWidgetContents, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev',
-    ))
+    self._noteCreation(TreeWidgetContents, lambda: Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: TreeWidgetContents) -> None:
@@ -750,10 +746,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::TreeWidgetContents::TreeWidgetContents(const
     #      qdesigner_internal::TreeWidgetContents &other)
-    self._noteCreation(TreeWidgetContents, lambda: Rituals.call(
+    self._noteCreation(TreeWidgetContents, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

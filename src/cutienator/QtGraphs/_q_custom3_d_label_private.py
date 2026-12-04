@@ -367,9 +367,8 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
     https://doc.qt.io/qt-6/qcustom3dlabelprivate.html#QCustom3DLabelPrivate
     """
     #  QCustom3DLabelPrivate::QCustom3DLabelPrivate()
-    self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.call(
-        'ritual_ZN21QCustom3DLabelPrivateC1Ev',
-    ))
+    self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN21QCustom3DLabelPrivateC1Ev'))
 
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion)
   def __init__(
@@ -413,12 +412,12 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
     #  QCustom3DLabelPrivate::QCustom3DLabelPrivate(const QString &text,
     #      const QFont &font, QVector3D position, QVector3D scaling, const
     #      QQuaternion &rotation)
-    self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.call(
+    self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN21QCustom3DLabelPrivateC1ERK7QStringRK5QFont9QVector3DS6_'
-        'RK11QQuaternion',
-        text, self._valueOf(font), self._valueOf(position),
-        self._valueOf(scaling), self._valueOf(rotation),
-    ))
+        'RK11QQuaternion', text, self._valueOf(font),
+        self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

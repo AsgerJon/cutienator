@@ -193,9 +193,8 @@ class QtWidgetsActionPrivate(QActionPrivate):
     https://doc.qt.io/qt-6/qtwidgetsactionprivate.html#QtWidgetsActionPrivate
     """
     #  QtWidgetsActionPrivate::QtWidgetsActionPrivate()
-    self._noteCreation(QtWidgetsActionPrivate, lambda: Rituals.call(
-        'ritual_ZN22QtWidgetsActionPrivateC1Ev',
-    ))
+    self._noteCreation(QtWidgetsActionPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QtWidgetsActionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -166,9 +166,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qthreadpipe.html#QThreadPipe
     """
     #  QThreadPipe::QThreadPipe()
-    self._noteCreation(QThreadPipe, lambda: Rituals.call(
-        'ritual_ZN11QThreadPipeC1Ev',
-    ))
+    self._noteCreation(QThreadPipe, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadPipeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QThreadPipe) -> None:
@@ -186,9 +185,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QThreadPipe::QThreadPipe(const QThreadPipe &other)
-    self._noteCreation(QThreadPipe, lambda: Rituals.call(
-        'ritual_ZN11QThreadPipeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QThreadPipe, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QThreadPipeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

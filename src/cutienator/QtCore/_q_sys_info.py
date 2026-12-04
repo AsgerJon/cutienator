@@ -90,7 +90,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::buildCpuArchitecture()
-    return Rituals.call('ritual_ZN8QSysInfo20buildCpuArchitectureEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo20buildCpuArchitectureEv')
 
   @staticmethod
   def currentCpuArchitecture() -> str:
@@ -107,7 +108,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::currentCpuArchitecture()
-    return Rituals.call('ritual_ZN8QSysInfo22currentCpuArchitectureEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo22currentCpuArchitectureEv')
 
   @staticmethod
   def buildAbi() -> str:
@@ -123,7 +125,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::buildAbi()
-    return Rituals.call('ritual_ZN8QSysInfo8buildAbiEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QSysInfo8buildAbiEv')
 
   @staticmethod
   def kernelType() -> str:
@@ -139,7 +141,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::kernelType()
-    return Rituals.call('ritual_ZN8QSysInfo10kernelTypeEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QSysInfo10kernelTypeEv')
 
   @staticmethod
   def kernelVersion() -> str:
@@ -155,7 +157,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::kernelVersion()
-    return Rituals.call('ritual_ZN8QSysInfo13kernelVersionEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QSysInfo13kernelVersionEv')
 
   @staticmethod
   def productType() -> str:
@@ -171,7 +173,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::productType()
-    return Rituals.call('ritual_ZN8QSysInfo11productTypeEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QSysInfo11productTypeEv')
 
   @staticmethod
   def productVersion() -> str:
@@ -187,7 +189,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::productVersion()
-    return Rituals.call('ritual_ZN8QSysInfo14productVersionEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN8QSysInfo14productVersionEv')
 
   @staticmethod
   def prettyProductName() -> str:
@@ -203,7 +205,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::prettyProductName()
-    return Rituals.call('ritual_ZN8QSysInfo17prettyProductNameEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo17prettyProductNameEv')
 
   @staticmethod
   def machineHostName() -> str:
@@ -219,7 +222,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSysInfo::machineHostName()
-    return Rituals.call('ritual_ZN8QSysInfo15machineHostNameEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo15machineHostNameEv')
 
   @staticmethod
   def machineUniqueId() -> QByteArray:
@@ -235,7 +239,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSysInfo::machineUniqueId()
-    address = Rituals.call('ritual_ZN8QSysInfo15machineUniqueIdEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo15machineUniqueIdEv')
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -253,7 +258,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSysInfo::bootUniqueId()
-    address = Rituals.call('ritual_ZN8QSysInfo12bootUniqueIdEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfo12bootUniqueIdEv')
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -317,9 +323,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsysinfo.html#QSysInfo
     """
     #  QSysInfo::QSysInfo()
-    self._noteCreation(QSysInfo, lambda: Rituals.call(
-        'ritual_ZN8QSysInfoC1Ev',
-    ))
+    self._noteCreation(QSysInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSysInfo) -> None:
@@ -337,9 +342,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSysInfo::QSysInfo(const QSysInfo &other)
-    self._noteCreation(QSysInfo, lambda: Rituals.call(
-        'ritual_ZN8QSysInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSysInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QSysInfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

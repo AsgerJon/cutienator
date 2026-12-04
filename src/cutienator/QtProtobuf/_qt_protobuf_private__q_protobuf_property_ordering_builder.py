@@ -164,11 +164,10 @@ class QProtobufPropertyOrderingBuilder(CuteMixin, metaclass=MetaCute):
     #  QtProtobufPrivate::QProtobufPropertyOrderingBuilder::
     #      QProtobufPropertyOrderingBuilder(QByteArray packageName)
     self._noteCreation(
-        QProtobufPropertyOrderingBuilder, lambda: Rituals.call(
+        QProtobufPropertyOrderingBuilder, lambda: Rituals.callFrom(
+            'QtProtobuf',
             'ritual_ZN17QtProtobufPrivate32QProtobufPropertyOrderingBuilder'
-            'C1E10QByteArray',
-            self._valueOf(packageName),
-        ))
+            'C1E10QByteArray', self._valueOf(packageName)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -270,9 +270,8 @@ class QActionGroupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qactiongroupprivate.html#QActionGroupPrivate
     """
     #  QActionGroupPrivate::QActionGroupPrivate()
-    self._noteCreation(QActionGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN19QActionGroupPrivateC1Ev',
-    ))
+    self._noteCreation(QActionGroupPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QActionGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

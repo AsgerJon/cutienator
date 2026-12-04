@@ -203,9 +203,8 @@ class QDBusPendingReplyBase(QDBusPendingCall):
     https://doc.qt.io/qt-6/qdbuspendingreplybase.html#QDBusPendingReplyBase
     """
     #  QDBusPendingReplyBase::QDBusPendingReplyBase()
-    self._noteCreation(QDBusPendingReplyBase, lambda: Rituals.call(
-        'ritual_ZN21QDBusPendingReplyBaseC1Ev',
-    ))
+    self._noteCreation(QDBusPendingReplyBase, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN21QDBusPendingReplyBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QDBusPendingReplyBase) -> None:
@@ -226,9 +225,9 @@ class QDBusPendingReplyBase(QDBusPendingCall):
     """
     #  QDBusPendingReplyBase::QDBusPendingReplyBase(const
     #      QDBusPendingReplyBase &a0)
-    self._noteCreation(QDBusPendingReplyBase, lambda: Rituals.call(
-        'ritual_ZN21QDBusPendingReplyBaseC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QDBusPendingReplyBase, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN21QDBusPendingReplyBaseC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

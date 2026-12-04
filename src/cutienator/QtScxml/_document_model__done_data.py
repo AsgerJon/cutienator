@@ -206,10 +206,9 @@ class DoneData(DocumentModel.Node):
       which stays Python's own.
     """
     #  DocumentModel::DoneData::DoneData(const XmlLocation &xmlLocation)
-    self._noteCreation(DoneData, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel8DoneDataC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(DoneData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel8DoneDataC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

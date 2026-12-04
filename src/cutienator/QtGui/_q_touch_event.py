@@ -346,9 +346,8 @@ class QTouchEvent(QPointerEvent):
       Python's own.
     """
     #  QTouchEvent::QTouchEvent(const QTouchEvent &a0)
-    self._noteCreation(QTouchEvent, lambda: Rituals.call(
-        'ritual_ZN11QTouchEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QTouchEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QTouchEventC1ERKS_', self._valueOf(a0)))
 
   @overload(QEvent.Type)
   @overload(QEvent.Type, QPointingDevice)
@@ -399,12 +398,12 @@ class QTouchEvent(QPointerEvent):
     #      &touchPoints)
     if touchPoints is None:
       touchPoints = QList[QEventPoint]()
-    self._noteCreation(QTouchEvent, lambda: Rituals.call(
+    self._noteCreation(QTouchEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QTouchEventC1EN6QEvent4TypeEPK15QPointingDevice6QFlagsI'
-        'N2Qt16KeyboardModifierEERK5QListI11QEventPointE',
-        eventType.value, self._addressOf(device), modifiers.value,
-        self._valueOf(touchPoints),
-    ))
+        'N2Qt16KeyboardModifierEERK5QListI11QEventPointE', eventType.value,
+        self._addressOf(device), modifiers.value,
+        self._valueOf(touchPoints)))
 
   @overload(
       QEvent.Type, QPointingDevice, Qt.KeyboardModifiers, QEventPoint.States,
@@ -461,12 +460,12 @@ class QTouchEvent(QPointerEvent):
     #      touchPointStates, const QList<QEventPoint> &touchPoints)
     if touchPoints is None:
       touchPoints = QList[QEventPoint]()
-    self._noteCreation(QTouchEvent, lambda: Rituals.call(
+    self._noteCreation(QTouchEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QTouchEventC1EN6QEvent4TypeEPK15QPointingDevice6QFlagsI'
         'N2Qt16KeyboardModifierEES5_IN11QEventPoint5StateEERK5QListIS9_E',
         eventType.value, self._addressOf(device), modifiers.value,
-        touchPointStates.value, self._valueOf(touchPoints),
-    ))
+        touchPointStates.value, self._valueOf(touchPoints)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

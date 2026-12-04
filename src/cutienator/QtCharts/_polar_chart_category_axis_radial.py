@@ -131,10 +131,9 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
     """
     #  QString PolarChartCategoryAxisRadial::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN28PolarChartCategoryAxisRadial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN28PolarChartCategoryAxisRadial2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,11 +250,12 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
     """
     #  PolarChartCategoryAxisRadial::PolarChartCategoryAxisRadial(
     #      QCategoryAxis *axis, QGraphicsItem *item)
-    self._noteCreation(PolarChartCategoryAxisRadial, lambda: Rituals.call(
-        'ritual_ZN28PolarChartCategoryAxisRadialC1EP13QCategoryAxisP13QGrap'
-        'hicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-    ))
+    self._noteCreation(
+        PolarChartCategoryAxisRadial, lambda: Rituals.callFrom(
+            'QtCharts',
+            'ritual_ZN28PolarChartCategoryAxisRadialC1EP13QCategoryAxisP13QG'
+            'rap' 'hicsItem', self._addressOf(axis),
+            self._addressOf(item, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

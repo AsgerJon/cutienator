@@ -212,10 +212,9 @@ class QTextDocumentPrivate(QObjectPrivate):
     """
     #  const QTextBlockData *QTextDocumentPrivate::block(const QTextBlock
     #      &it)
-    address = Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate5blockERK10QTextBlock',
-        CuteMixin._valueOf(it),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivate5blockERK10QTextBlock',
+        CuteMixin._valueOf(it))
     from . import QTextBlockData
     return QTextBlockData._cuteAt(address)
 
@@ -237,10 +236,9 @@ class QTextDocumentPrivate(QObjectPrivate):
       object.
     """
     #  void QTextDocumentPrivate::clearFrame(QTextFrame *f)
-    Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate10clearFrameEP10QTextFrame',
-        CuteMixin._addressOf(f),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivate10clearFrameEP10QTextFrame',
+        CuteMixin._addressOf(f))
 
   @staticmethod
   @overload(QTextDocument)
@@ -270,10 +268,9 @@ class QTextDocumentPrivate(QObjectPrivate):
     """
     #  const QTextDocumentPrivate *QTextDocumentPrivate::get(const
     #      QTextDocument *document)
-    address = Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate3getEPK13QTextDocument',
-        CuteMixin._addressOf(document),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivate3getEPK13QTextDocument',
+        CuteMixin._addressOf(document))
     return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
@@ -300,10 +297,9 @@ class QTextDocumentPrivate(QObjectPrivate):
       no object.
     """
     #  QTextDocumentPrivate *QTextDocumentPrivate::get(QTextBlock &block)
-    address = Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate3getER10QTextBlock',
-        CuteMixin._addressOf(block),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivate3getER10QTextBlock',
+        CuteMixin._addressOf(block))
     return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
@@ -330,10 +326,9 @@ class QTextDocumentPrivate(QObjectPrivate):
       no object.
     """
     #  QTextDocumentPrivate *QTextDocumentPrivate::get(QTextObject *object)
-    address = Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate3getEP11QTextObject',
-        CuteMixin._addressOf(object),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivate3getEP11QTextObject',
+        CuteMixin._addressOf(object))
     return QTextDocumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2064,9 +2059,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qtextdocumentprivate.html#QTextDocumentPrivate
     """
     #  QTextDocumentPrivate::QTextDocumentPrivate()
-    self._noteCreation(QTextDocumentPrivate, lambda: Rituals.call(
-        'ritual_ZN20QTextDocumentPrivateC1Ev',
-    ))
+    self._noteCreation(QTextDocumentPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, m: QTextDocumentPrivate) -> None:
@@ -2087,9 +2081,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     """
     #  QTextDocumentPrivate::QTextDocumentPrivate(const QTextDocumentPrivate
     #      &m)
-    self._noteCreation(QTextDocumentPrivate, lambda: Rituals.call(
-        'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._valueOf(m),
-    ))
+    self._noteCreation(QTextDocumentPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._valueOf(m)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

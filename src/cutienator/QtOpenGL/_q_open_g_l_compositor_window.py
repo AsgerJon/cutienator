@@ -248,9 +248,8 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglcompositorwindow.html
     """
     #  QOpenGLCompositorWindow::QOpenGLCompositorWindow()
-    self._noteCreation(QOpenGLCompositorWindow, lambda: Rituals.call(
-        'ritual_ZN23QOpenGLCompositorWindowC1Ev',
-    ))
+    self._noteCreation(QOpenGLCompositorWindow, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN23QOpenGLCompositorWindowC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

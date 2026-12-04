@@ -158,9 +158,8 @@ class QBoolStdVectorForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qboolstdvectorforeign.html#QBoolStdVectorForeign
     """
     #  QBoolStdVectorForeign::QBoolStdVectorForeign()
-    self._noteCreation(QBoolStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN21QBoolStdVectorForeignC1Ev',
-    ))
+    self._noteCreation(QBoolStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QBoolStdVectorForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBoolStdVectorForeign) -> None:
@@ -181,9 +180,9 @@ class QBoolStdVectorForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QBoolStdVectorForeign::QBoolStdVectorForeign(const
     #      QBoolStdVectorForeign &other)
-    self._noteCreation(QBoolStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN21QBoolStdVectorForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBoolStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QBoolStdVectorForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

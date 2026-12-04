@@ -182,9 +182,8 @@ class String(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbinaryjsonprivate-string-data.html#Data
       """
       #  QBinaryJsonPrivate::String::Data::Data()
-      self._noteCreation(String.Data, lambda: Rituals.call(
-          'ritual_ZN18QBinaryJsonPrivate6String4DataC1Ev',
-      ))
+      self._noteCreation(String.Data, lambda: Rituals.callFrom(
+          'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6String4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: String.Data) -> None:
@@ -206,10 +205,10 @@ class String(CuteMixin, metaclass=MetaCute):
       """
       #  QBinaryJsonPrivate::String::Data::Data(const
       #      QBinaryJsonPrivate::String::Data &other)
-      self._noteCreation(String.Data, lambda: Rituals.call(
+      self._noteCreation(String.Data, lambda: Rituals.callFrom(
+          'QtCore5Compat',
           'ritual_ZN18QBinaryJsonPrivate6String4DataC1ERKS1_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,10 +259,10 @@ class String(CuteMixin, metaclass=MetaCute):
     """
     #  void QBinaryJsonPrivate::String::copy(char *dest, QStringView str)
     dest = CuteMixin._memoryOf(dest, ctypes.c_char, True)
-    Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate6String4copyEPc11QStringView',
-        dest[0], str,
-    )
+    Rituals.callFrom(
+        'QtCore5Compat',
+        'ritual_ZN18QBinaryJsonPrivate6String4copyEPc11QStringView', dest[0],
+        str)
 
   @staticmethod
   @overload(Data)
@@ -284,11 +283,10 @@ class String(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QBinaryJsonPrivate::String::fillTrailingZeros(Data *data)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate6String17fillTrailingZerosEPNS0_4Data'
-        'E',
-        CuteMixin._addressOf(data),
-    )
+        'E', CuteMixin._addressOf(data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,9 +489,9 @@ class String(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QBinaryJsonPrivate::String::String(const char *data)
-    self._noteCreation(String, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate6StringC1EPKc', self._bytesOf(data),
-    ))
+    self._noteCreation(String, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6StringC1EPKc',
+        self._bytesOf(data)))
 
   @overload(THIS)
   def __init__(self, other: String) -> None:
@@ -513,9 +511,9 @@ class String(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::String::String(const QBinaryJsonPrivate::String
     #      &other)
-    self._noteCreation(String, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate6StringC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(String, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6StringC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

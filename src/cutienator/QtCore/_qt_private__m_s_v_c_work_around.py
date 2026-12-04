@@ -120,9 +120,8 @@ class MSVCWorkAround(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-msvcworkaround.html#MSVCWorkAround
     """
     #  QtPrivate::MSVCWorkAround::MSVCWorkAround()
-    self._noteCreation(MSVCWorkAround, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14MSVCWorkAroundC1Ev',
-    ))
+    self._noteCreation(MSVCWorkAround, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14MSVCWorkAroundC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MSVCWorkAround) -> None:
@@ -143,9 +142,9 @@ class MSVCWorkAround(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::MSVCWorkAround::MSVCWorkAround(const
     #      QtPrivate::MSVCWorkAround &other)
-    self._noteCreation(MSVCWorkAround, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14MSVCWorkAroundC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(MSVCWorkAround, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14MSVCWorkAroundC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

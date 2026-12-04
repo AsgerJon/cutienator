@@ -129,11 +129,10 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLoadedTexture *QSSGLoadedTexture::load(const QString &inPath,
     #      const QSSGRenderTextureFormat &inFormat, bool inFlipY)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture4loadERK7QStringRK23QSSGRenderTextureF'
-        'ormatb',
-        inPath, CuteMixin._valueOf(inFormat), inFlipY,
-    )
+        'ormatb', inPath, CuteMixin._valueOf(inFormat), inFlipY)
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -166,10 +165,10 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLoadedTexture *QSSGLoadedTexture::loadQImage(const QString
     #      &inPath, qint32 flipVertical)
-    address = Rituals.call(
-        'ritual_ZN17QSSGLoadedTexture10loadQImageERK7QStringi',
-        inPath, flipVertical,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGLoadedTexture10loadQImageERK7QStringi', inPath,
+        flipVertical)
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -197,10 +196,10 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLoadedTexture *QSSGLoadedTexture::loadCompressedImage(const
     #      QString &inPath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture19loadCompressedImageERK7QString',
-        inPath,
-    )
+        inPath)
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -233,11 +232,10 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     #  QSSGLoadedTexture
     #      *QSSGLoadedTexture::loadTextureData(QSSGRenderTextureData
     #      *textureData)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture15loadTextureDataEP21QSSGRenderTexture'
-        'Data',
-        CuteMixin._addressOf(textureData),
-    )
+        'Data', CuteMixin._addressOf(textureData))
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -278,11 +276,10 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     #  QSSGLoadedTexture *QSSGLoadedTexture::loadLightmapImage(const QString
     #      &inPath, const QSSGRenderTextureFormat &inFormat, const QString
     #      &key)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture17loadLightmapImageERK7QStringRK23QSSG'
-        'RenderTextureFormatS2_',
-        inPath, CuteMixin._valueOf(inFormat), key,
-    )
+        'RenderTextureFormatS2_', inPath, CuteMixin._valueOf(inFormat), key)
     return QSSGLoadedTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,9 +620,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgloadedtexture.html#QSSGLoadedTexture
     """
     #  QSSGLoadedTexture::QSSGLoadedTexture()
-    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.call(
-        'ritual_ZN17QSSGLoadedTextureC1Ev',
-    ))
+    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLoadedTextureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGLoadedTexture) -> None:
@@ -645,9 +641,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGLoadedTexture::QSSGLoadedTexture(const QSSGLoadedTexture &other)
-    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.call(
-        'ritual_ZN17QSSGLoadedTextureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLoadedTextureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

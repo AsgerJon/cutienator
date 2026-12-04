@@ -207,10 +207,10 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection QDBusConnection::connectToBus(BusType type, const
     #      QString &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN15QDBusConnection12connectToBusENS_7BusTypeERK7QString',
-        type.value, name,
-    )
+        type.value, name)
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -240,10 +240,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection QDBusConnection::connectToBus(const QString &address,
     #      const QString &name)
-    address = Rituals.call(
-        'ritual_ZN15QDBusConnection12connectToBusERK7QStringS2_',
-        address, name,
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection12connectToBusERK7QStringS2_',
+        address, name)
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -273,10 +272,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection QDBusConnection::connectToPeer(const QString &address,
     #      const QString &name)
-    address = Rituals.call(
-        'ritual_ZN15QDBusConnection13connectToPeerERK7QStringS2_',
-        address, name,
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection13connectToPeerERK7QStringS2_',
+        address, name)
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -296,9 +294,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDBusConnection::disconnectFromBus(const QString &name)
-    Rituals.call(
-        'ritual_ZN15QDBusConnection17disconnectFromBusERK7QString', name,
-    )
+    Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection17disconnectFromBusERK7QString',
+        name)
 
   @staticmethod
   @overload(str)
@@ -317,9 +315,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDBusConnection::disconnectFromPeer(const QString &name)
-    Rituals.call(
-        'ritual_ZN15QDBusConnection18disconnectFromPeerERK7QString', name,
-    )
+    Rituals.callFrom(
+        'QtDBus',
+        'ritual_ZN15QDBusConnection18disconnectFromPeerERK7QString', name)
 
   @staticmethod
   def localMachineId() -> QByteArray:
@@ -336,7 +334,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QDBusConnection::localMachineId()
-    address = Rituals.call('ritual_ZN15QDBusConnection14localMachineIdEv')
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection14localMachineIdEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -355,7 +354,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QDBusConnection QDBusConnection::sessionBus()
-    address = Rituals.call('ritual_ZN15QDBusConnection10sessionBusEv')
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection10sessionBusEv')
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -373,7 +373,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QDBusConnection QDBusConnection::systemBus()
-    address = Rituals.call('ritual_ZN15QDBusConnection9systemBusEv')
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnection9systemBusEv')
     return QDBusConnection._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,9 +846,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QDBusConnection::QDBusConnection(const QString &name)
-    self._noteCreation(QDBusConnection, lambda: Rituals.call(
-        'ritual_ZN15QDBusConnectionC1ERK7QString', name,
-    ))
+    self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERK7QString', name))
 
   @overload(THIS)
   def __init__(self, other: QDBusConnection) -> None:
@@ -866,9 +866,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusConnection::QDBusConnection(const QDBusConnection &other)
-    self._noteCreation(QDBusConnection, lambda: Rituals.call(
-        'ritual_ZN15QDBusConnectionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERKS_', self._valueOf(other)))
 
   @overload(QDBusConnectionPrivate)
   @overload(NoneType)
@@ -889,10 +888,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDBusConnection::QDBusConnection(QDBusConnectionPrivate *dd)
-    self._noteCreation(QDBusConnection, lambda: Rituals.call(
-        'ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

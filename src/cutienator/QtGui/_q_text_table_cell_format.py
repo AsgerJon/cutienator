@@ -852,10 +852,9 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  QDataStream &operator<<(QDataStream &a0, const QTextTableCellFormat
     #      &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK20QTextTableCellFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK20QTextTableCellFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -883,9 +882,8 @@ class QTextTableCellFormat(QTextCharFormat):
     https://doc.qt.io/qt-6/qtexttablecellformat.html#QTextTableCellFormat
     """
     #  QTextTableCellFormat::QTextTableCellFormat()
-    self._noteCreation(QTextTableCellFormat, lambda: Rituals.call(
-        'ritual_ZN20QTextTableCellFormatC1Ev',
-    ))
+    self._noteCreation(QTextTableCellFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextTableCellFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextTableCellFormat) -> None:
@@ -906,9 +904,9 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  QTextTableCellFormat::QTextTableCellFormat(const QTextTableCellFormat
     #      &other)
-    self._noteCreation(QTextTableCellFormat, lambda: Rituals.call(
-        'ritual_ZN20QTextTableCellFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextTableCellFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextTableCellFormatC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -928,10 +926,9 @@ class QTextTableCellFormat(QTextCharFormat):
       Python's own.
     """
     #  QTextTableCellFormat::QTextTableCellFormat(const QTextFormat &fmt)
-    self._noteCreation(QTextTableCellFormat, lambda: Rituals.call(
-        'ritual_ZN20QTextTableCellFormatC1ERK11QTextFormat',
-        self._valueOf(fmt),
-    ))
+    self._noteCreation(QTextTableCellFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextTableCellFormatC1ERK11QTextFormat',
+        self._valueOf(fmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -164,11 +164,10 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
       """
       #  void QQuickDragGrabber::Item::objectDestroyedImpl(QQmlGuardImpl
       #      *guard)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtQuick',
           'ritual_ZN17QQuickDragGrabber4Item19objectDestroyedImplEP13QQmlGu'
-          'ardImpl',
-          CuteMixin._addressOf(guard),
-      )
+          'ardImpl', CuteMixin._addressOf(guard))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,10 +285,9 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
         object.
       """
       #  QQuickDragGrabber::Item::Item(QQuickItem *item)
-      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.call(
-          'ritual_ZN17QQuickDragGrabber4ItemC1EP10QQuickItem',
-          self._addressOf(item),
-      ))
+      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN17QQuickDragGrabber4ItemC1EP10QQuickItem',
+          self._addressOf(item)))
 
     @overload(THIS)
     def __init__(self, other: QQuickDragGrabber.Item) -> None:
@@ -307,9 +305,9 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQuickDragGrabber::Item::Item(const QQuickDragGrabber::Item &other)
-      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.call(
-          'ritual_ZN17QQuickDragGrabber4ItemC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN17QQuickDragGrabber4ItemC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,9 +475,8 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickdraggrabber.html#QQuickDragGrabber
     """
     #  QQuickDragGrabber::QQuickDragGrabber()
-    self._noteCreation(QQuickDragGrabber, lambda: Rituals.call(
-        'ritual_ZN17QQuickDragGrabberC1Ev',
-    ))
+    self._noteCreation(QQuickDragGrabber, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickDragGrabberC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickDragGrabber) -> None:
@@ -499,9 +496,9 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickDragGrabber::QQuickDragGrabber(const QQuickDragGrabber &other)
-    self._noteCreation(QQuickDragGrabber, lambda: Rituals.call(
-        'ritual_ZN17QQuickDragGrabberC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickDragGrabber, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickDragGrabberC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

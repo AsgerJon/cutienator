@@ -1823,9 +1823,8 @@ class QRhiGles2(QRhiImplementation):
       Qt's own words: https://doc.qt.io/qt-6/qrhigles2-caps.html#Caps
       """
       #  QRhiGles2::Caps::Caps()
-      self._noteCreation(QRhiGles2.Caps, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles24CapsC1Ev',
-      ))
+      self._noteCreation(QRhiGles2.Caps, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiGles24CapsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGles2.Caps) -> None:
@@ -1843,9 +1842,8 @@ class QRhiGles2(QRhiImplementation):
         Python's own.
       """
       #  QRhiGles2::Caps::Caps(const QRhiGles2::Caps &other)
-      self._noteCreation(QRhiGles2.Caps, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles24CapsC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QRhiGles2.Caps, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiGles24CapsC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2025,9 +2023,8 @@ class QRhiGles2(QRhiImplementation):
       """
       #  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry()
       self._noteCreation(
-          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.call(
-              'ritual_ZN9QRhiGles220DeferredReleaseEntryC1Ev',
-          ))
+          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN9QRhiGles220DeferredReleaseEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGles2.DeferredReleaseEntry) -> None:
@@ -2050,10 +2047,9 @@ class QRhiGles2(QRhiImplementation):
       #  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry(const
       #      QRhiGles2::DeferredReleaseEntry &other)
       self._noteCreation(
-          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.call(
-              'ritual_ZN9QRhiGles220DeferredReleaseEntryC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN9QRhiGles220DeferredReleaseEntryC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2216,10 +2212,10 @@ class QRhiGles2(QRhiImplementation):
         object.
       """
       #  QRhiGles2::OffscreenFrame::OffscreenFrame(QRhiImplementation *rhi)
-      self._noteCreation(QRhiGles2.OffscreenFrame, lambda: Rituals.call(
+      self._noteCreation(QRhiGles2.OffscreenFrame, lambda: Rituals.callFrom(
+          'QtGui',
           'ritual_ZN9QRhiGles214OffscreenFrameC1EP18QRhiImplementation',
-          self._addressOf(rhi),
-      ))
+          self._addressOf(rhi)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2410,9 +2406,9 @@ class QRhiGles2(QRhiImplementation):
       https://doc.qt.io/qt-6/qrhigles2-pipelinecachedata.html
       """
       #  QRhiGles2::PipelineCacheData::PipelineCacheData()
-      self._noteCreation(QRhiGles2.PipelineCacheData, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles217PipelineCacheDataC1Ev',
-      ))
+      self._noteCreation(
+          QRhiGles2.PipelineCacheData, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN9QRhiGles217PipelineCacheDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGles2.PipelineCacheData) -> None:
@@ -2434,10 +2430,10 @@ class QRhiGles2(QRhiImplementation):
       """
       #  QRhiGles2::PipelineCacheData::PipelineCacheData(const
       #      QRhiGles2::PipelineCacheData &other)
-      self._noteCreation(QRhiGles2.PipelineCacheData, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles217PipelineCacheDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRhiGles2.PipelineCacheData, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN9QRhiGles217PipelineCacheDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2676,9 +2672,8 @@ class QRhiGles2(QRhiImplementation):
         """
         #  QRhiGles2::Scratch::SeparateSampler::SeparateSampler()
         self._noteCreation(
-            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.call(
-                'ritual_ZN9QRhiGles27Scratch15SeparateSamplerC1Ev',
-            ))
+            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN9QRhiGles27Scratch15SeparateSamplerC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QRhiGles2.Scratch.SeparateSampler) -> None:
@@ -2701,10 +2696,10 @@ class QRhiGles2(QRhiImplementation):
         #  QRhiGles2::Scratch::SeparateSampler::SeparateSampler(const
         #      QRhiGles2::Scratch::SeparateSampler &other)
         self._noteCreation(
-            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.call(
+            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN9QRhiGles27Scratch15SeparateSamplerC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2933,9 +2928,8 @@ class QRhiGles2(QRhiImplementation):
         """
         #  QRhiGles2::Scratch::SeparateTexture::SeparateTexture()
         self._noteCreation(
-            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.call(
-                'ritual_ZN9QRhiGles27Scratch15SeparateTextureC1Ev',
-            ))
+            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN9QRhiGles27Scratch15SeparateTextureC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QRhiGles2.Scratch.SeparateTexture) -> None:
@@ -2958,10 +2952,10 @@ class QRhiGles2(QRhiImplementation):
         #  QRhiGles2::Scratch::SeparateTexture::SeparateTexture(const
         #      QRhiGles2::Scratch::SeparateTexture &other)
         self._noteCreation(
-            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.call(
+            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN9QRhiGles27Scratch15SeparateTextureC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3137,9 +3131,9 @@ class QRhiGles2(QRhiImplementation):
         https://doc.qt.io/qt-6/qrhigles2-scratch-data32_t.html#data32_t
         """
         #  QRhiGles2::Scratch::data32_t::data32_t()
-        self._noteCreation(QRhiGles2.Scratch.data32_t, lambda: Rituals.call(
-            'ritual_ZN9QRhiGles27Scratch8data32_tC1Ev',
-        ))
+        self._noteCreation(
+            QRhiGles2.Scratch.data32_t, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN9QRhiGles27Scratch8data32_tC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QRhiGles2.Scratch.data32_t) -> None:
@@ -3161,10 +3155,10 @@ class QRhiGles2(QRhiImplementation):
         """
         #  QRhiGles2::Scratch::data32_t::data32_t(const
         #      QRhiGles2::Scratch::data32_t &other)
-        self._noteCreation(QRhiGles2.Scratch.data32_t, lambda: Rituals.call(
-            'ritual_ZN9QRhiGles27Scratch8data32_tC1ERKS1_',
-            self._valueOf(other),
-        ))
+        self._noteCreation(
+            QRhiGles2.Scratch.data32_t, lambda: Rituals.callFrom(
+                'QtGui', 'ritual_ZN9QRhiGles27Scratch8data32_tC1ERKS1_',
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3252,9 +3246,8 @@ class QRhiGles2(QRhiImplementation):
       Qt's own words: https://doc.qt.io/qt-6/qrhigles2-scratch.html#Scratch
       """
       #  QRhiGles2::Scratch::Scratch()
-      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles27ScratchC1Ev',
-      ))
+      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiGles27ScratchC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiGles2.Scratch) -> None:
@@ -3272,9 +3265,9 @@ class QRhiGles2(QRhiImplementation):
         stays Python's own.
       """
       #  QRhiGles2::Scratch::Scratch(const QRhiGles2::Scratch &other)
-      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.call(
-          'ritual_ZN9QRhiGles27ScratchC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN9QRhiGles27ScratchC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

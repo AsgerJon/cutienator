@@ -122,10 +122,9 @@ class QSceneImportPlugin(QObject):
     """
     #  QString Qt3DRender::QSceneImportPlugin::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender18QSceneImportPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QSceneImportPlugin2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,10 +225,10 @@ class QSceneImportPlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QSceneImportPlugin::QSceneImportPlugin(QObject *parent)
-    self._noteCreation(QSceneImportPlugin, lambda: Rituals.call(
+    self._noteCreation(QSceneImportPlugin, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender18QSceneImportPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

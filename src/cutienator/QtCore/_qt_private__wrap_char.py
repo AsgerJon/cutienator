@@ -117,9 +117,8 @@ class wrap_char(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtprivate-wrap_char.html#wrap_char
     """
     #  QtPrivate::wrap_char::wrap_char()
-    self._noteCreation(wrap_char, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate9wrap_charC1Ev',
-    ))
+    self._noteCreation(wrap_char, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate9wrap_charC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: wrap_char) -> None:
@@ -137,9 +136,9 @@ class wrap_char(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtPrivate::wrap_char::wrap_char(const QtPrivate::wrap_char &other)
-    self._noteCreation(wrap_char, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate9wrap_charC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(wrap_char, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate9wrap_charC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,9 +170,8 @@ class QDepthRangePrivate(Qt3DRender.QRenderStatePrivate):
     https://doc.qt.io/qt-6/qt3drender-qdepthrangeprivate.html
     """
     #  Qt3DRender::QDepthRangePrivate::QDepthRangePrivate()
-    self._noteCreation(QDepthRangePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender18QDepthRangePrivateC1Ev',
-    ))
+    self._noteCreation(QDepthRangePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QDepthRangePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

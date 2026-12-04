@@ -97,11 +97,10 @@ class QSslCertificatePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSslCertificatePrivate::isBlacklisted(const QSslCertificate
     #      &certificate)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QSslCertificatePrivate13isBlacklistedERK15QSslCertifica'
-        'te',
-        CuteMixin._valueOf(certificate),
-    )
+        'te', CuteMixin._valueOf(certificate))
 
   @staticmethod
   @overload(QSslCertificate.SubjectInfo)
@@ -129,11 +128,10 @@ class QSslCertificatePrivate(CuteMixin, metaclass=MetaCute):
     #  QByteArray
     #      QSslCertificatePrivate::subjectInfoToString(QSslCertificate::
     #      SubjectInfo info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QSslCertificatePrivate19subjectInfoToStringEN15QSslCert'
-        'ificate11SubjectInfoE',
-        info.value,
-    )
+        'ificate11SubjectInfoE', info.value)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 

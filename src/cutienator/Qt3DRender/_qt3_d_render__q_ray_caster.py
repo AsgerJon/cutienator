@@ -125,10 +125,9 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
     """
     #  QString Qt3DRender::QRayCaster::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QRayCaster2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QRayCaster2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +325,10 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QRayCaster::QRayCaster(QNode *parent)
-    self._noteCreation(QRayCaster, lambda: Rituals.call(
+    self._noteCreation(QRayCaster, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QRayCasterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
@@ -360,11 +359,11 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
     """
     #  Qt3DRender::QRayCaster::QRayCaster(QAbstractRayCasterPrivate &dd,
     #      QNode *parent)
-    self._noteCreation(QRayCaster, lambda: Rituals.call(
+    self._noteCreation(QRayCaster, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QRayCasterC1ERNS_25QAbstractRayCasterPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,10 +123,9 @@ class QRenderPass(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QRenderPass::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender11QRenderPass2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QRenderPass2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,10 +322,10 @@ class QRenderPass(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QRenderPass::QRenderPass(Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderPass, lambda: Rituals.call(
+    self._noteCreation(QRenderPass, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QRenderPassC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QRenderPassPrivate'])
   @overload(WAIT['Qt3DRender.QRenderPassPrivate'], Qt3DCore.QNode)
@@ -357,11 +356,10 @@ class QRenderPass(Qt3DCore.QNode):
     """
     #  Qt3DRender::QRenderPass::QRenderPass(QRenderPassPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderPass, lambda: Rituals.call(
+    self._noteCreation(QRenderPass, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender11QRenderPassC1ERNS_18QRenderPassPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

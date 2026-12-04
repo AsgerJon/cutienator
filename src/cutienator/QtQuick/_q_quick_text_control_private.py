@@ -1219,9 +1219,8 @@ class QQuickTextControlPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquicktextcontrolprivate.html
     """
     #  QQuickTextControlPrivate::QQuickTextControlPrivate()
-    self._noteCreation(QQuickTextControlPrivate, lambda: Rituals.call(
-        'ritual_ZN24QQuickTextControlPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTextControlPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickTextControlPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -303,9 +303,8 @@ class TextureImage(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-textureimage.html#TextureImage
     """
     #  Qt3DRender::Render::TextureImage::TextureImage()
-    self._noteCreation(TextureImage, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12TextureImageC1Ev',
-    ))
+    self._noteCreation(TextureImage, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12TextureImageC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -107,10 +107,10 @@ class QVideoFramePrivate(QSharedData):
       no object.
     """
     #  QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame &frame)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate6handleER11QVideoFrame',
-        CuteMixin._addressOf(frame),
-    )
+        CuteMixin._addressOf(frame))
     return QVideoFramePrivate._cuteAt(address)
 
   @staticmethod
@@ -137,10 +137,10 @@ class QVideoFramePrivate(QSharedData):
       no object.
     """
     #  QHwVideoBuffer *QVideoFramePrivate::hwBuffer(const QVideoFrame &frame)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate8hwBufferERK11QVideoFrame',
-        CuteMixin._valueOf(frame),
-    )
+        CuteMixin._valueOf(frame))
     from . import QHwVideoBuffer
     return QHwVideoBuffer._cuteAt(address)
 
@@ -161,10 +161,10 @@ class QVideoFramePrivate(QSharedData):
       Python's own.
     """
     #  bool QVideoFramePrivate::hasDmaBuf(const QVideoFrame &frame)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate9hasDmaBufERK11QVideoFrame',
-        CuteMixin._valueOf(frame),
-    )
+        CuteMixin._valueOf(frame))
 
   @staticmethod
   @overload(QVideoFrame)
@@ -191,10 +191,10 @@ class QVideoFramePrivate(QSharedData):
     """
     #  QAbstractVideoBuffer *QVideoFramePrivate::buffer(const QVideoFrame
     #      &frame)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate6bufferERK11QVideoFrame',
-        CuteMixin._valueOf(frame),
-    )
+        CuteMixin._valueOf(frame))
     return QAbstractVideoBuffer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,9 +515,8 @@ class QVideoFramePrivate(QSharedData):
     https://doc.qt.io/qt-6/qvideoframeprivate.html#QVideoFramePrivate
     """
     #  QVideoFramePrivate::QVideoFramePrivate()
-    self._noteCreation(QVideoFramePrivate, lambda: Rituals.call(
-        'ritual_ZN18QVideoFramePrivateC1Ev',
-    ))
+    self._noteCreation(QVideoFramePrivate, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QVideoFramePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

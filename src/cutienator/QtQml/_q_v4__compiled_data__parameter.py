@@ -167,9 +167,8 @@ class Parameter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-parameter.html#Parameter
     """
     #  QV4::CompiledData::Parameter::Parameter()
-    self._noteCreation(Parameter, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData9ParameterC1Ev',
-    ))
+    self._noteCreation(Parameter, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData9ParameterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Parameter) -> None:
@@ -190,10 +189,9 @@ class Parameter(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Parameter::Parameter(const
     #      QV4::CompiledData::Parameter &other)
-    self._noteCreation(Parameter, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData9ParameterC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Parameter, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData9ParameterC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

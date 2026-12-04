@@ -339,9 +339,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       """
       #  QAbstractItemModelPrivate::Change::Change()
       self._noteCreation(
-          QAbstractItemModelPrivate.Change, lambda: Rituals.call(
-              'ritual_ZN25QAbstractItemModelPrivate6ChangeC1Ev',
-          ))
+          QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN25QAbstractItemModelPrivate6ChangeC1Ev'))
 
     @overload(QModelIndex, int, int)
     def __init__(self, p: QModelIndex, f: int, l: int) -> None:
@@ -369,11 +368,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       #  QAbstractItemModelPrivate::Change::Change(const QModelIndex &p, int
       #      f, int l)
       self._noteCreation(
-          QAbstractItemModelPrivate.Change, lambda: Rituals.call(
+          QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERK11QModelInde'
-              'xii',
-              self._valueOf(p), f, l,
-          ))
+              'xii', self._valueOf(p), f, l))
 
     @overload(THIS)
     def __init__(self, other: QAbstractItemModelPrivate.Change) -> None:
@@ -396,10 +394,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       #  QAbstractItemModelPrivate::Change::Change(const
       #      QAbstractItemModelPrivate::Change &other)
       self._noteCreation(
-          QAbstractItemModelPrivate.Change, lambda: Rituals.call(
+          QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,9 +539,9 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       """
       #  QAbstractItemModelPrivate::Persistent::Persistent()
       self._noteCreation(
-          QAbstractItemModelPrivate.Persistent, lambda: Rituals.call(
-              'ritual_ZN25QAbstractItemModelPrivate10PersistentC1Ev',
-          ))
+          QAbstractItemModelPrivate.Persistent, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN25QAbstractItemModelPrivate10PersistentC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QAbstractItemModelPrivate.Persistent) -> None:
@@ -566,10 +564,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       #  QAbstractItemModelPrivate::Persistent::Persistent(const
       #      QAbstractItemModelPrivate::Persistent &other)
       self._noteCreation(
-          QAbstractItemModelPrivate.Persistent, lambda: Rituals.call(
+          QAbstractItemModelPrivate.Persistent, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate10PersistentC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -657,10 +655,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     """
     #  const QAbstractItemModelPrivate *QAbstractItemModelPrivate::get(const
     #      QAbstractItemModel *model)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractItemModelPrivate3getEPK18QAbstractItemModel',
-        CuteMixin._addressOf(model),
-    )
+        CuteMixin._addressOf(model))
     return QAbstractItemModelPrivate._cuteAt(address)
 
   @staticmethod
@@ -680,9 +678,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       no object.
     """
     #  QAbstractItemModel *QAbstractItemModelPrivate::staticEmptyModel()
-    address = Rituals.call(
-        'ritual_ZN25QAbstractItemModelPrivate16staticEmptyModelEv',
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16staticEmptyModelEv')
     from . import QAbstractItemModel
     return QAbstractItemModel._cuteAt(address)
 
@@ -709,11 +706,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     """
     #  bool QAbstractItemModelPrivate::variantLessThan(const QVariant &v1,
     #      const QVariant &v2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN25QAbstractItemModelPrivate15variantLessThanERK8QVariantS'
-        '2_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
-    )
+        '2_', CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
 
   @staticmethod
   def defaultRoleNames() -> QHash[int, QByteArray]:
@@ -732,9 +728,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     """
     #  const QHash<int, QByteArray>
     #      &QAbstractItemModelPrivate::defaultRoleNames()
-    address = Rituals.call(
-        'ritual_ZN25QAbstractItemModelPrivate16defaultRoleNamesEv',
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16defaultRoleNamesEv')
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -937,9 +932,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractitemmodelprivate.html
     """
     #  QAbstractItemModelPrivate::QAbstractItemModelPrivate()
-    self._noteCreation(QAbstractItemModelPrivate, lambda: Rituals.call(
-        'ritual_ZN25QAbstractItemModelPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractItemModelPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

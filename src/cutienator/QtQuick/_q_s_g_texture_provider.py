@@ -112,10 +112,9 @@ class QSGTextureProvider(QObject):
       The text Qt gave back.
     """
     #  QString QSGTextureProvider::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QSGTextureProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGTextureProvider2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,9 +221,8 @@ class QSGTextureProvider(QObject):
     https://doc.qt.io/qt-6/qsgtextureprovider.html#QSGTextureProvider
     """
     #  QSGTextureProvider::QSGTextureProvider()
-    self._noteCreation(QSGTextureProvider, lambda: Rituals.call(
-        'ritual_ZN18QSGTextureProviderC1Ev',
-    ))
+    self._noteCreation(QSGTextureProvider, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGTextureProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -210,10 +210,9 @@ class QFileDevice(QIODevice):
       The text Qt gave back.
     """
     #  QString QFileDevice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QFileDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QFileDevice2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,9 +505,8 @@ class QFileDevice(QIODevice):
     Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#QFileDevice
     """
     #  QFileDevice::QFileDevice()
-    self._noteCreation(QFileDevice, lambda: Rituals.call(
-        'ritual_ZN11QFileDeviceC1Ev',
-    ))
+    self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QFileDeviceC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -527,10 +525,9 @@ class QFileDevice(QIODevice):
       object.
     """
     #  QFileDevice::QFileDevice(QObject *parent)
-    self._noteCreation(QFileDevice, lambda: Rituals.call(
-        'ritual_ZN11QFileDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QFileDeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QFileDevicePrivate)
   @overload(QFileDevicePrivate, QObject)
@@ -559,10 +556,9 @@ class QFileDevice(QIODevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)
-    self._noteCreation(QFileDevice, lambda: Rituals.call(
-        'ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

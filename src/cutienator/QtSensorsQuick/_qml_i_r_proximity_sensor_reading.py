@@ -155,10 +155,10 @@ class QmlIRProximitySensorReading(QmlSensorReading):
     """
     #  QString QmlIRProximitySensorReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlIRProximitySensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_reflectance_offset() -> int:
@@ -171,10 +171,10 @@ class QmlIRProximitySensorReading(QmlSensorReading):
     """
     #  size_t
     #      QmlIRProximitySensorReading::_qt_property_m_reflectance_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlIRProximitySensorReading33_qt_property_m_reflectance'
-        '_offsetEv',
-    )
+        '_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,10 +334,10 @@ class QmlIRProximitySensorReading(QmlSensorReading):
     """
     #  QmlIRProximitySensorReading::QmlIRProximitySensorReading(
     #      QIRProximitySensor *sensor)
-    self._noteCreation(QmlIRProximitySensorReading, lambda: Rituals.call(
+    self._noteCreation(QmlIRProximitySensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN27QmlIRProximitySensorReadingC1EP18QIRProximitySensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

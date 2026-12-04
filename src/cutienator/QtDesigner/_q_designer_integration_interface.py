@@ -165,10 +165,9 @@ class QDesignerIntegrationInterface(QObject):
     """
     #  QString QDesignerIntegrationInterface::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QDesignerIntegrationInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN29QDesignerIntegrationInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,11 +712,12 @@ class QDesignerIntegrationInterface(QObject):
     """
     #  QDesignerIntegrationInterface::QDesignerIntegrationInterface(
     #      QDesignerFormEditorInterface *core, QObject *parent)
-    self._noteCreation(QDesignerIntegrationInterface, lambda: Rituals.call(
-        'ritual_ZN29QDesignerIntegrationInterfaceC1EP28QDesignerFormEditorI'
-        'nterfaceP7QObject',
-        self._addressOf(core), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QDesignerIntegrationInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN29QDesignerIntegrationInterfaceC1EP28QDesignerFormEdit'
+            'orI' 'nterfaceP7QObject', self._addressOf(core),
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

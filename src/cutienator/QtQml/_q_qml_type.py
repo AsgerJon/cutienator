@@ -296,9 +296,8 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlType::SingletonInstanceInfo::SingletonInstanceInfo()
       self._noteCreation(
-          QQmlType.SingletonInstanceInfo, lambda: Rituals.call(
-              'ritual_ZN8QQmlType21SingletonInstanceInfoC1Ev',
-          ))
+          QQmlType.SingletonInstanceInfo, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN8QQmlType21SingletonInstanceInfoC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,10 +351,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQmlType::refHandle(const QQmlTypePrivate *priv)
-    Rituals.call(
-        'ritual_ZN8QQmlType9refHandleEPK15QQmlTypePrivate',
-        CuteMixin._addressOf(priv),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlType9refHandleEPK15QQmlTypePrivate',
+        CuteMixin._addressOf(priv))
 
   @staticmethod
   @overload(QQmlTypePrivate)
@@ -374,10 +372,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQmlType::derefHandle(const QQmlTypePrivate *priv)
-    Rituals.call(
-        'ritual_ZN8QQmlType11derefHandleEPK15QQmlTypePrivate',
-        CuteMixin._addressOf(priv),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlType11derefHandleEPK15QQmlTypePrivate',
+        CuteMixin._addressOf(priv))
 
   @staticmethod
   @overload(QQmlTypePrivate)
@@ -396,10 +393,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  int QQmlType::refCount(const QQmlTypePrivate *priv)
-    return Rituals.call(
-        'ritual_ZN8QQmlType8refCountEPK15QQmlTypePrivate',
-        CuteMixin._addressOf(priv),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlType8refCountEPK15QQmlTypePrivate',
+        CuteMixin._addressOf(priv))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1947,10 +1943,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QQmlType &a, const QQmlType &b)
-    return Rituals.call(
-        'ritual_ZeqRK8QQmlTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZeqRK8QQmlTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1976,10 +1971,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QQmlType &a, const QQmlType &b)
-    return Rituals.call(
-        'ritual_ZneRK8QQmlTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZneRK8QQmlTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2003,9 +1997,8 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#QQmlType
     """
     #  QQmlType::QQmlType()
-    self._noteCreation(QQmlType, lambda: Rituals.call(
-        'ritual_ZN8QQmlTypeC1Ev',
-    ))
+    self._noteCreation(QQmlType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlType) -> None:
@@ -2023,9 +2016,8 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QQmlType::QQmlType(const QQmlType &other)
-    self._noteCreation(QQmlType, lambda: Rituals.call(
-        'ritual_ZN8QQmlTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlTypeC1ERKS_', self._valueOf(other)))
 
   @overload(QQmlTypePrivate)
   @overload(NoneType)
@@ -2044,9 +2036,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlType::QQmlType(const QQmlTypePrivate *priv)
-    self._noteCreation(QQmlType, lambda: Rituals.call(
-        'ritual_ZN8QQmlTypeC1EPK15QQmlTypePrivate', self._addressOf(priv),
-    ))
+    self._noteCreation(QQmlType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN8QQmlTypeC1EPK15QQmlTypePrivate',
+        self._addressOf(priv)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

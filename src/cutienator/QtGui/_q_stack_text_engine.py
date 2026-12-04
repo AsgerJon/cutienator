@@ -183,10 +183,9 @@ class QStackTextEngine(QTextEngine):
     """
     #  QStackTextEngine::QStackTextEngine(const QString &string, const QFont
     #      &f)
-    self._noteCreation(QStackTextEngine, lambda: Rituals.call(
-        'ritual_ZN16QStackTextEngineC1ERK7QStringRK5QFont',
-        string, self._valueOf(f),
-    ))
+    self._noteCreation(QStackTextEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QStackTextEngineC1ERK7QStringRK5QFont', string,
+        self._valueOf(f)))
 
   @overload(THIS)
   def __init__(self, other: QStackTextEngine) -> None:
@@ -205,9 +204,8 @@ class QStackTextEngine(QTextEngine):
       Python's own.
     """
     #  QStackTextEngine::QStackTextEngine(const QStackTextEngine &other)
-    self._noteCreation(QStackTextEngine, lambda: Rituals.call(
-        'ritual_ZN16QStackTextEngineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStackTextEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QStackTextEngineC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

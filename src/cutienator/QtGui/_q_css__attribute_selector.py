@@ -223,9 +223,8 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcss-attributeselector.html#AttributeSelector
     """
     #  QCss::AttributeSelector::AttributeSelector()
-    self._noteCreation(AttributeSelector, lambda: Rituals.call(
-        'ritual_ZN4QCss17AttributeSelectorC1Ev',
-    ))
+    self._noteCreation(AttributeSelector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss17AttributeSelectorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AttributeSelector) -> None:
@@ -246,9 +245,9 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::AttributeSelector::AttributeSelector(const
     #      QCss::AttributeSelector &other)
-    self._noteCreation(AttributeSelector, lambda: Rituals.call(
-        'ritual_ZN4QCss17AttributeSelectorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AttributeSelector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss17AttributeSelectorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

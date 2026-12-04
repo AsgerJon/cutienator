@@ -158,10 +158,9 @@ class QQuickView(QQuickWindow):
       The text Qt gave back.
     """
     #  QString QQuickView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickView2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,9 +503,9 @@ class QQuickView(QQuickWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickView::QQuickView(QWindow *parent)
-    self._noteCreation(QQuickView, lambda: Rituals.call(
-        'ritual_ZN10QQuickViewC1EP7QWindow', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickViewC1EP7QWindow',
+        self._addressOf(parent)))
 
   @overload(QQmlEngine, QWindow)
   @overload(QQmlEngine, NoneType)
@@ -535,10 +534,9 @@ class QQuickView(QQuickWindow):
       object.
     """
     #  QQuickView::QQuickView(QQmlEngine *engine, QWindow *parent)
-    self._noteCreation(QQuickView, lambda: Rituals.call(
-        'ritual_ZN10QQuickViewC1EP10QQmlEngineP7QWindow',
-        self._addressOf(engine), self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickViewC1EP10QQmlEngineP7QWindow',
+        self._addressOf(engine), self._addressOf(parent)))
 
   @overload(QUrl)
   @overload(QUrl, QWindow)
@@ -561,10 +559,9 @@ class QQuickView(QQuickWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickView::QQuickView(const QUrl &source, QWindow *parent)
-    self._noteCreation(QQuickView, lambda: Rituals.call(
-        'ritual_ZN10QQuickViewC1ERK4QUrlP7QWindow',
-        self._valueOf(source), self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickViewC1ERK4QUrlP7QWindow',
+        self._valueOf(source), self._addressOf(parent)))
 
   @overload(str, str)
   @overload(str, str, QWindow)
@@ -597,10 +594,9 @@ class QQuickView(QQuickWindow):
     """
     #  QQuickView::QQuickView(QAnyStringView uri, QAnyStringView typeName,
     #      QWindow *parent)
-    self._noteCreation(QQuickView, lambda: Rituals.call(
-        'ritual_ZN10QQuickViewC1E14QAnyStringViewS0_P7QWindow',
-        uri, typeName, self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickViewC1E14QAnyStringViewS0_P7QWindow',
+        uri, typeName, self._addressOf(parent)))
 
   @overload(QUrl, QQuickRenderControl)
   def __init__(
@@ -627,10 +623,9 @@ class QQuickView(QQuickWindow):
     """
     #  QQuickView::QQuickView(const QUrl &source, QQuickRenderControl
     #      *renderControl)
-    self._noteCreation(QQuickView, lambda: Rituals.call(
-        'ritual_ZN10QQuickViewC1ERK4QUrlP19QQuickRenderControl',
-        self._valueOf(source), self._addressOf(renderControl),
-    ))
+    self._noteCreation(QQuickView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN10QQuickViewC1ERK4QUrlP19QQuickRenderControl',
+        self._valueOf(source), self._addressOf(renderControl)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

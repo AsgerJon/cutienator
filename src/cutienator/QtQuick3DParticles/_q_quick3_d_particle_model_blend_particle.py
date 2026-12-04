@@ -377,10 +377,11 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
       """
       #  QQuick3DParticleModelBlendParticle::PerEmitterData::PerEmitterData()
       self._noteCreation(
-          QQuick3DParticleModelBlendParticle.PerEmitterData, lambda: Rituals.call(
+          QQuick3DParticleModelBlendParticle.PerEmitterData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
-              'aC1Ev',
-          ))
+              'aC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -408,11 +409,11 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
       #      PerEmitterData(const
       #      QQuick3DParticleModelBlendParticle::PerEmitterData &other)
       self._noteCreation(
-          QQuick3DParticleModelBlendParticle.PerEmitterData, lambda: Rituals.call(
+          QQuick3DParticleModelBlendParticle.PerEmitterData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
-              'aC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'aC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -813,10 +814,11 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
       #  QQuick3DParticleModelBlendParticle::TriangleParticleData::
       #      TriangleParticleData()
       self._noteCreation(
-          QQuick3DParticleModelBlendParticle.TriangleParticleData, lambda: Rituals.call(
+          QQuick3DParticleModelBlendParticle.TriangleParticleData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
-              'cleDataC1Ev',
-          ))
+              'cleDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -845,11 +847,11 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
       #      TriangleParticleData(const
       #      QQuick3DParticleModelBlendParticle::TriangleParticleData &other)
       self._noteCreation(
-          QQuick3DParticleModelBlendParticle.TriangleParticleData, lambda: Rituals.call(
+          QQuick3DParticleModelBlendParticle.TriangleParticleData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
-              'cleDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'cleDataC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,10 +917,10 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     """
     #  QString QQuick3DParticleModelBlendParticle::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN34QQuick3DParticleModelBlendParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2090,11 +2092,10 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     #  QQuick3DParticleModelBlendParticle::
     #      QQuick3DParticleModelBlendParticle(QQuick3DNode *parent)
     self._noteCreation(
-        QQuick3DParticleModelBlendParticle, lambda: Rituals.call(
+        QQuick3DParticleModelBlendParticle, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
             'ritual_ZN34QQuick3DParticleModelBlendParticleC1EP12QQuick3DNod'
-            'e',
-            self._addressOf(parent),
-        ))
+            'e', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

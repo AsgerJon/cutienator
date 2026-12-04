@@ -302,10 +302,11 @@ class QAudioEnginePrivate(QObjectPrivate):
       #  QAudioEnginePrivate::SmallestRoomForListenerResult::
       #      SmallestRoomForListenerResult()
       self._noteCreation(
-          QAudioEnginePrivate.SmallestRoomForListenerResult, lambda: Rituals.call(
+          QAudioEnginePrivate.SmallestRoomForListenerResult,
+          lambda: Rituals.callFrom(
+              'QtSpatialAudio',
               'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
-              'tC1Ev',
-          ))
+              'tC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -334,11 +335,11 @@ class QAudioEnginePrivate(QObjectPrivate):
       #      SmallestRoomForListenerResult(const
       #      QAudioEnginePrivate::SmallestRoomForListenerResult &other)
       self._noteCreation(
-          QAudioEnginePrivate.SmallestRoomForListenerResult, lambda: Rituals.call(
+          QAudioEnginePrivate.SmallestRoomForListenerResult,
+          lambda: Rituals.callFrom(
+              'QtSpatialAudio',
               'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
-              'tC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'tC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,10 +390,10 @@ class QAudioEnginePrivate(QObjectPrivate):
       no object.
     """
     #  QAudioEnginePrivate *QAudioEnginePrivate::get(QAudioEngine *engine)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSpatialAudio',
         'ritual_ZN19QAudioEnginePrivate3getEP12QAudioEngine',
-        CuteMixin._addressOf(engine),
-    )
+        CuteMixin._addressOf(engine))
     return QAudioEnginePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

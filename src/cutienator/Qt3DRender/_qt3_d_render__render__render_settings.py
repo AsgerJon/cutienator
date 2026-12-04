@@ -536,9 +536,8 @@ class RenderSettings(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-rendersettings.html
     """
     #  Qt3DRender::Render::RenderSettings::RenderSettings()
-    self._noteCreation(RenderSettings, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render14RenderSettingsC1Ev',
-    ))
+    self._noteCreation(RenderSettings, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14RenderSettingsC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -303,9 +303,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsslcipher.html#QSslCipher
     """
     #  QSslCipher::QSslCipher()
-    self._noteCreation(QSslCipher, lambda: Rituals.call(
-        'ritual_ZN10QSslCipherC1Ev',
-    ))
+    self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslCipherC1Ev'))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -322,9 +321,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QSslCipher::QSslCipher(const QString &name)
-    self._noteCreation(QSslCipher, lambda: Rituals.call(
-        'ritual_ZN10QSslCipherC1ERK7QString', name,
-    ))
+    self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslCipherC1ERK7QString', name))
 
   @overload(str, QSsl.SslProtocol)
   def __init__(self, name: str, protocol: QSsl.SslProtocol) -> None:
@@ -345,10 +343,10 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCipher::QSslCipher(const QString &name, QSsl::SslProtocol
     #      protocol)
-    self._noteCreation(QSslCipher, lambda: Rituals.call(
-        'ritual_ZN10QSslCipherC1ERK7QStringN4QSsl11SslProtocolE',
-        name, protocol.value,
-    ))
+    self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN10QSslCipherC1ERK7QStringN4QSsl11SslProtocolE', name,
+        protocol.value))
 
   @overload(THIS)
   def __init__(self, other: QSslCipher) -> None:
@@ -366,9 +364,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSslCipher::QSslCipher(const QSslCipher &other)
-    self._noteCreation(QSslCipher, lambda: Rituals.call(
-        'ritual_ZN10QSslCipherC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslCipherC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

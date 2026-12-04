@@ -474,9 +474,8 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuawriteitem.html#QOpcUaWriteItem
     """
     #  QOpcUaWriteItem::QOpcUaWriteItem()
-    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.call(
-        'ritual_ZN15QOpcUaWriteItemC1Ev',
-    ))
+    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaWriteItem) -> None:
@@ -495,9 +494,9 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaWriteItem::QOpcUaWriteItem(const QOpcUaWriteItem &other)
-    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.call(
-        'ritual_ZN15QOpcUaWriteItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1ERKS_',
+        self._valueOf(other)))
 
   @overload(str, QOpcUa.NodeAttribute, QVariant)
   @overload(str, QOpcUa.NodeAttribute, QVariant, QOpcUa.Types)
@@ -543,12 +542,11 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
     #  QOpcUaWriteItem::QOpcUaWriteItem(const QString &nodeId,
     #      QOpcUa::NodeAttribute attribute, const QVariant &value,
     #      QOpcUa::Types type, const QString &indexRange)
-    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.call(
+    self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN15QOpcUaWriteItemC1ERK7QStringN6QOpcUa13NodeAttributeERK8'
-        'QVariantNS3_5TypesES2_',
-        nodeId, attribute.value, self._valueOf(value), type.value,
-        indexRange,
-    ))
+        'QVariantNS3_5TypesES2_', nodeId, attribute.value,
+        self._valueOf(value), type.value, indexRange))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

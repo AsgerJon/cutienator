@@ -169,10 +169,9 @@ class QAbstractAxis(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QAbstractAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN13QAbstractAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1281,10 +1280,10 @@ class QAbstractAxis(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject *parent)
-    self._noteCreation(QAbstractAxis, lambda: Rituals.call(
+    self._noteCreation(QAbstractAxis, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -529,10 +529,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator==(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -561,10 +560,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -590,9 +588,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbytearray-frombase64result.html
       """
       #  QByteArray::FromBase64Result::FromBase64Result()
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QByteArray.FromBase64Result) -> None:
@@ -614,10 +612,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  QByteArray::FromBase64Result::FromBase64Result(const
       #      QByteArray::FromBase64Result &other)
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,10 +703,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator==(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -737,10 +734,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -766,9 +762,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbytearray-frombase64result.html
       """
       #  QByteArray::FromBase64Result::FromBase64Result()
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QByteArray.FromBase64Result) -> None:
@@ -790,10 +786,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  QByteArray::FromBase64Result::FromBase64Result(const
       #      QByteArray::FromBase64Result &other)
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -881,10 +877,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator==(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -913,10 +908,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -942,9 +936,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbytearray-frombase64result.html
       """
       #  QByteArray::FromBase64Result::FromBase64Result()
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QByteArray.FromBase64Result) -> None:
@@ -966,10 +960,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  QByteArray::FromBase64Result::FromBase64Result(const
       #      QByteArray::FromBase64Result &other)
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1057,10 +1051,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator==(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -1089,10 +1082,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
       #      QByteArray::FromBase64Result &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -1118,9 +1110,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qbytearray-frombase64result.html
       """
       #  QByteArray::FromBase64Result::FromBase64Result()
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QByteArray.FromBase64Result) -> None:
@@ -1142,10 +1134,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       """
       #  QByteArray::FromBase64Result::FromBase64Result(const
       #      QByteArray::FromBase64Result &other)
-      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
-          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QByteArray.FromBase64Result, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1220,7 +1212,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::number(int a0, int base)
-    address = Rituals.call('ritual_ZN10QByteArray6numberEii', n, base)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray6numberEii', n, base)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1253,10 +1246,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::number(double a0, char format, int precision)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray6numberEdci',
-        n, format.encode('latin-1'), precision,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray6numberEdci', n,
+        format.encode('latin-1'), precision)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1282,9 +1274,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::fromRawData(const char *data, qsizetype size)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray11fromRawDataEPKcx', data, len(data),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray11fromRawDataEPKcx', data, len(data))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1320,11 +1311,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  FromBase64Result QByteArray::fromBase64Encoding(const QByteArray
     #      &base64, Base64Options options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QByteArray18fromBase64EncodingERKS_6QFlagsINS_12Base64O'
-        'ptionEE',
-        CuteMixin._valueOf(base64), options.value,
-    )
+        'ptionEE', CuteMixin._valueOf(base64), options.value)
     return QByteArray.FromBase64Result._cuteOwning(address)
 
   @staticmethod
@@ -1359,10 +1349,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QByteArray::fromBase64(const QByteArray &base64,
     #      Base64Options options)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QByteArray10fromBase64ERKS_6QFlagsINS_12Base64OptionEE',
-        CuteMixin._valueOf(base64), options.value,
-    )
+        CuteMixin._valueOf(base64), options.value)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1388,9 +1378,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::fromHex(const QByteArray &hexEncoded)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray7fromHexERKS_', CuteMixin._valueOf(hexEncoded),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray7fromHexERKS_',
+        CuteMixin._valueOf(hexEncoded))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1425,10 +1415,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QByteArray::fromPercentEncoding(const QByteArray
     #      &pctEncoded, char percent)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray19fromPercentEncodingERKS_c',
-        CuteMixin._valueOf(pctEncoded), percent.encode('latin-1'),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray19fromPercentEncodingERKS_c',
+        CuteMixin._valueOf(pctEncoded), percent.encode('latin-1'))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1439,7 +1428,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#maxSize
     """
     #  qsizetype QByteArray::maxSize()
-    return Rituals.call('ritual_ZN10QByteArray7maxSizeEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN10QByteArray7maxSizeEv')
 
   @staticmethod
   @overload(THIS, int, int)
@@ -1471,10 +1460,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype pos,
     #      qsizetype n)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray13sliced_helperERS_xx',
-        CuteMixin._addressOf(a), pos, n,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray13sliced_helperERS_xx',
+        CuteMixin._addressOf(a), pos, n)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1499,9 +1487,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::toLower_helper(const QByteArray &a)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray14toLower_helperERKS_', CuteMixin._valueOf(a),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray14toLower_helperERKS_',
+        CuteMixin._valueOf(a))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1526,9 +1514,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::toUpper_helper(const QByteArray &a)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray14toUpper_helperERKS_', CuteMixin._valueOf(a),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray14toUpper_helperERKS_',
+        CuteMixin._valueOf(a))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1553,9 +1541,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::trimmed_helper(const QByteArray &a)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray14trimmed_helperERKS_', CuteMixin._valueOf(a),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray14trimmed_helperERKS_',
+        CuteMixin._valueOf(a))
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -1581,10 +1569,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::simplified_helper(const QByteArray &a)
-    address = Rituals.call(
-        'ritual_ZN10QByteArray17simplified_helperERKS_',
-        CuteMixin._valueOf(a),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArray17simplified_helperERKS_',
+        CuteMixin._valueOf(a))
     return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3274,10 +3261,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __eq__(self, rhs: str) -> bool:
@@ -3294,10 +3280,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator==(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __eq__(self, rhs: QChar) -> bool:
@@ -3313,10 +3298,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator==(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __eq__(self, rhs: int) -> bool:
@@ -3332,9 +3316,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator==(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -3361,10 +3345,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ne__(self, rhs: str) -> bool:
@@ -3381,10 +3364,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator!=(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __ne__(self, rhs: QChar) -> bool:
@@ -3400,10 +3382,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator!=(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __ne__(self, rhs: int) -> bool:
@@ -3419,9 +3400,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator!=(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -3448,10 +3429,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __lt__(self, rhs: str) -> bool:
@@ -3468,10 +3448,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator<(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __lt__(self, rhs: QChar) -> bool:
@@ -3487,10 +3466,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator<(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __lt__(self, rhs: int) -> bool:
@@ -3506,9 +3484,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -3535,10 +3513,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __gt__(self, rhs: str) -> bool:
@@ -3555,10 +3532,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator>(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __gt__(self, rhs: QChar) -> bool:
@@ -3574,10 +3550,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator>(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __gt__(self, rhs: int) -> bool:
@@ -3593,9 +3568,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -3622,10 +3597,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<=(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __le__(self, rhs: str) -> bool:
@@ -3642,10 +3616,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator<=(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __le__(self, rhs: QChar) -> bool:
@@ -3661,10 +3634,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator<=(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __le__(self, rhs: int) -> bool:
@@ -3680,9 +3652,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<=(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -3709,10 +3681,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>=(const QByteArray &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QByteArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QByteArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ge__(self, rhs: str) -> bool:
@@ -3729,10 +3700,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  bool operator>=(const QByteArray &lhs, const char &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QByteArrayRKc', CuteMixin._valueOf(self),
+        rhs.encode('latin-1'))
 
   @overload(QChar)
   def __ge__(self, rhs: QChar) -> bool:
@@ -3748,10 +3718,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator>=(const QByteArray &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QByteArrayRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QByteArrayRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(int)
   def __ge__(self, rhs: int) -> bool:
@@ -3767,9 +3736,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>=(const QByteArray &lhs, const char16_t &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QByteArrayRKDs', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QByteArrayRKDs', CuteMixin._valueOf(self),
+        rhs)
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -3793,9 +3762,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#QByteArray
     """
     #  QByteArray::QByteArray()
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1Ev',
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1Ev'))
 
   @overload(bytes)
   def __init__(self, a0: bytes) -> None:
@@ -3813,9 +3781,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       are.
     """
     #  QByteArray::QByteArray(const char *a0, qsizetype size)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1EPKcx', a0, len(a0),
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1EPKcx', a0, len(a0)))
 
   @overload(int, str)
   def __init__(self, size: int, c: str) -> None:
@@ -3836,9 +3803,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       for it.
     """
     #  QByteArray::QByteArray(qsizetype size, char c)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1Exc', size, c.encode('latin-1'),
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1Exc', size, c.encode('latin-1')))
 
   @overload(int, Qt.Initialization)
   def __init__(self, size: int, a1: Qt.Initialization) -> None:
@@ -3858,9 +3824,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QByteArray::QByteArray(qsizetype size, Qt::Initialization a1)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1ExN2Qt14InitializationE', size, a1.value,
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1ExN2Qt14InitializationE', size,
+        a1.value))
 
   @overload(QByteArrayView)
   def __init__(self, v: QByteArrayView) -> None:
@@ -3878,9 +3844,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QByteArray::QByteArray(QByteArrayView v)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1E14QByteArrayView', self._valueOf(v),
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1E14QByteArrayView',
+        self._valueOf(v)))
 
   @overload(THIS)
   def __init__(self, a0: QByteArray) -> None:
@@ -3898,9 +3864,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QByteArray::QByteArray(const QByteArray &a0)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QByteArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QByteArrayC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

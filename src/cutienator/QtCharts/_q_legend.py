@@ -159,10 +159,9 @@ class QLegend(QGraphicsWidget):
       The text Qt gave back.
     """
     #  QString QLegend::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QLegend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN7QLegend2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,9 +663,8 @@ class QLegend(QGraphicsWidget):
       object.
     """
     #  QLegend::QLegend(QChart *chart)
-    self._noteCreation(QLegend, lambda: Rituals.call(
-        'ritual_ZN7QLegendC1EP6QChart', self._addressOf(chart),
-    ))
+    self._noteCreation(QLegend, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN7QLegendC1EP6QChart', self._addressOf(chart)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

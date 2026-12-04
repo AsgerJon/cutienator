@@ -96,9 +96,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  Flags QVulkanDefaultInstance::flags()
-    return QVulkanDefaultInstance.Flags(Rituals.call(
-        'ritual_ZN22QVulkanDefaultInstance5flagsEv',
-    ))
+    return QVulkanDefaultInstance.Flags(Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance5flagsEv'))
 
   @staticmethod
   @overload(Flag)
@@ -120,10 +119,9 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QVulkanDefaultInstance::setFlag(Flag flag, bool on)
-    Rituals.call(
-        'ritual_ZN22QVulkanDefaultInstance7setFlagENS_4FlagEb',
-        flag.value, on,
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance7setFlagENS_4FlagEb',
+        flag.value, on)
 
   @staticmethod
   def hasInstance() -> bool:
@@ -134,7 +132,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvulkandefaultinstance.html#hasInstance
     """
     #  bool QVulkanDefaultInstance::hasInstance()
-    return Rituals.call('ritual_ZN22QVulkanDefaultInstance11hasInstanceEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance11hasInstanceEv')
 
   @staticmethod
   def instance() -> Optional[QVulkanInstance]:
@@ -152,7 +151,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QVulkanInstance *QVulkanDefaultInstance::instance()
-    address = Rituals.call('ritual_ZN22QVulkanDefaultInstance8instanceEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance8instanceEv')
     from . import QVulkanInstance
     return QVulkanInstance._cuteAt(address)
 
@@ -165,7 +165,7 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvulkandefaultinstance.html#cleanup
     """
     #  void QVulkanDefaultInstance::cleanup()
-    Rituals.call('ritual_ZN22QVulkanDefaultInstance7cleanupEv')
+    Rituals.callFrom('QtGui', 'ritual_ZN22QVulkanDefaultInstance7cleanupEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,9 +231,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvulkandefaultinstance.html#QVulkanDefaultInstance
     """
     #  QVulkanDefaultInstance::QVulkanDefaultInstance()
-    self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.call(
-        'ritual_ZN22QVulkanDefaultInstanceC1Ev',
-    ))
+    self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstanceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVulkanDefaultInstance) -> None:
@@ -254,9 +253,9 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanDefaultInstance::QVulkanDefaultInstance(const
     #      QVulkanDefaultInstance &other)
-    self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.call(
-        'ritual_ZN22QVulkanDefaultInstanceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstanceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

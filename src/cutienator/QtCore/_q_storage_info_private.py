@@ -392,9 +392,9 @@ class QStorageInfoPrivate(QSharedData):
       https://doc.qt.io/qt-6/qstorageinfoprivate-mountinfo.html#MountInfo
       """
       #  QStorageInfoPrivate::MountInfo::MountInfo()
-      self._noteCreation(QStorageInfoPrivate.MountInfo, lambda: Rituals.call(
-          'ritual_ZN19QStorageInfoPrivate9MountInfoC1Ev',
-      ))
+      self._noteCreation(
+          QStorageInfoPrivate.MountInfo, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QStorageInfoPrivate9MountInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStorageInfoPrivate.MountInfo) -> None:
@@ -416,10 +416,10 @@ class QStorageInfoPrivate(QSharedData):
       """
       #  QStorageInfoPrivate::MountInfo::MountInfo(const
       #      QStorageInfoPrivate::MountInfo &other)
-      self._noteCreation(QStorageInfoPrivate.MountInfo, lambda: Rituals.call(
-          'ritual_ZN19QStorageInfoPrivate9MountInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QStorageInfoPrivate.MountInfo, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QStorageInfoPrivate9MountInfoC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,7 +459,8 @@ class QStorageInfoPrivate(QSharedData):
       A new cute QStorageInfo around the copy Qt gave back. Python owns it.
     """
     #  QStorageInfo QStorageInfoPrivate::root()
-    address = Rituals.call('ritual_ZN19QStorageInfoPrivate4rootEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QStorageInfoPrivate4rootEv')
     from . import QStorageInfo
     return QStorageInfo._cuteOwning(address)
 
@@ -485,11 +486,10 @@ class QStorageInfoPrivate(QSharedData):
     """
     #  bool QStorageInfoPrivate::shouldIncludeFs(const QString &mountDir,
     #      const QByteArray &fsType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QStorageInfoPrivate15shouldIncludeFsERK7QStringRK10QByt'
-        'eArray',
-        mountDir, CuteMixin._valueOf(fsType),
-    )
+        'eArray', mountDir, CuteMixin._valueOf(fsType))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -833,9 +833,8 @@ class QStorageInfoPrivate(QSharedData):
     https://doc.qt.io/qt-6/qstorageinfoprivate.html#QStorageInfoPrivate
     """
     #  QStorageInfoPrivate::QStorageInfoPrivate()
-    self._noteCreation(QStorageInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN19QStorageInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QStorageInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QStorageInfoPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStorageInfoPrivate) -> None:
@@ -856,9 +855,9 @@ class QStorageInfoPrivate(QSharedData):
     """
     #  QStorageInfoPrivate::QStorageInfoPrivate(const QStorageInfoPrivate
     #      &other)
-    self._noteCreation(QStorageInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN19QStorageInfoPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStorageInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QStorageInfoPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

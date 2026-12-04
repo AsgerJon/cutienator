@@ -658,9 +658,9 @@ class Scene2D(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-quick-scene2d.html#Scene2D
     """
     #  Qt3DRender::Render::Quick::Scene2D::Scene2D()
-    self._noteCreation(Scene2D, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render5Quick7Scene2DC1Ev',
-    ))
+    self._noteCreation(Scene2D, lambda: Rituals.callFrom(
+        'Qt3DQuickScene2D',
+        'ritual_ZN10Qt3DRender6Render5Quick7Scene2DC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

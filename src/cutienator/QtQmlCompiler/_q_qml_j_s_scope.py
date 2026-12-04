@@ -434,9 +434,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmljsscope-annotatedscope.html#AnnotatedScope
       """
       #  QQmlJSScope::AnnotatedScope::AnnotatedScope()
-      self._noteCreation(QQmlJSScope.AnnotatedScope, lambda: Rituals.call(
-          'ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev',
-      ))
+      self._noteCreation(
+          QQmlJSScope.AnnotatedScope, lambda: Rituals.callFrom(
+              'QtQmlCompiler', 'ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSScope.AnnotatedScope) -> None:
@@ -457,10 +457,11 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSScope::AnnotatedScope::AnnotatedScope(const
       #      QQmlJSScope::AnnotatedScope &other)
-      self._noteCreation(QQmlJSScope.AnnotatedScope, lambda: Rituals.call(
-          'ritual_ZN11QQmlJSScope14AnnotatedScopeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlJSScope.AnnotatedScope, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN11QQmlJSScope14AnnotatedScopeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -700,9 +701,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier()
       self._noteCreation(
-          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.call(
-              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev',
-          ))
+          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSScope.JavaScriptIdentifier) -> None:
@@ -725,10 +726,10 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       #  QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier(const
       #      QQmlJSScope::JavaScriptIdentifier &other)
       self._noteCreation(
-          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.call(
+          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -933,9 +934,10 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       #  QQmlJSScope::QmlIRCompatibilityBindingData::
       #      QmlIRCompatibilityBindingData()
       self._noteCreation(
-          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
-              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev',
-          ))
+          QQmlJSScope.QmlIRCompatibilityBindingData,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev'))
 
     @overload(str, int)
     def __init__(self, name: str, offset: int) -> None:
@@ -961,11 +963,11 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       #      QmlIRCompatibilityBindingData(const QString &name, quint32
       #      offset)
       self._noteCreation(
-          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
+          QQmlJSScope.QmlIRCompatibilityBindingData,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERK7Q'
-              'Stringj',
-              name, offset,
-          ))
+              'Stringj', name, offset))
 
     @overload(THIS)
     def __init__(
@@ -993,11 +995,11 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       #      QmlIRCompatibilityBindingData(const
       #      QQmlJSScope::QmlIRCompatibilityBindingData &other)
       self._noteCreation(
-          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
+          QQmlJSScope.QmlIRCompatibilityBindingData,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1058,9 +1060,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQmlJSScope::prettyName(QAnyStringView name)
-    return Rituals.call(
-        'ritual_ZN11QQmlJSScope10prettyNameE14QAnyStringView', name,
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN11QQmlJSScope10prettyNameE14QAnyStringView', name)
 
   @staticmethod
   def sizeofQQmlSAElement() -> int:
@@ -1071,7 +1073,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljsscope.html#sizeofQQmlSAElement
     """
     #  qsizetype QQmlJSScope::sizeofQQmlSAElement()
-    return Rituals.call('ritual_ZN11QQmlJSScope19sizeofQQmlSAElementEv')
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScope19sizeofQQmlSAElementEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4137,9 +4140,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJSScope::QQmlJSScope(const QString &internalName)
-    self._noteCreation(QQmlJSScope, lambda: Rituals.call(
-        'ritual_ZN11QQmlJSScopeC1ERK7QString', internalName,
-    ))
+    self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1ERK7QString',
+        internalName))
 
   @overload()
   def __init__(self) -> None:
@@ -4150,9 +4153,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljsscope.html#QQmlJSScope
     """
     #  QQmlJSScope::QQmlJSScope()
-    self._noteCreation(QQmlJSScope, lambda: Rituals.call(
-        'ritual_ZN11QQmlJSScopeC1Ev',
-    ))
+    self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1Ev'))
 
   @overload(THIS)
   def __init__(self, internalName: QQmlJSScope) -> None:
@@ -4170,9 +4172,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)
-    self._noteCreation(QQmlJSScope, lambda: Rituals.call(
-        'ritual_ZN11QQmlJSScopeC1ERKS_', self._valueOf(internalName),
-    ))
+    self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1ERKS_',
+        self._valueOf(internalName)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

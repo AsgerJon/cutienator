@@ -173,9 +173,8 @@ class ExceptionStore(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-exceptionstore.html#ExceptionStore
     """
     #  QtPrivate::ExceptionStore::ExceptionStore()
-    self._noteCreation(ExceptionStore, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14ExceptionStoreC1Ev',
-    ))
+    self._noteCreation(ExceptionStore, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14ExceptionStoreC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ExceptionStore) -> None:
@@ -196,9 +195,9 @@ class ExceptionStore(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ExceptionStore::ExceptionStore(const
     #      QtPrivate::ExceptionStore &other)
-    self._noteCreation(ExceptionStore, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ExceptionStore, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -636,9 +636,8 @@ class QDomElement(QDomNode):
     Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#QDomElement
     """
     #  QDomElement::QDomElement()
-    self._noteCreation(QDomElement, lambda: Rituals.call(
-        'ritual_ZN11QDomElementC1Ev',
-    ))
+    self._noteCreation(QDomElement, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN11QDomElementC1Ev'))
 
   @overload(THIS)
   def __init__(self, element: QDomElement) -> None:
@@ -656,9 +655,8 @@ class QDomElement(QDomNode):
       Python's own.
     """
     #  QDomElement::QDomElement(const QDomElement &element)
-    self._noteCreation(QDomElement, lambda: Rituals.call(
-        'ritual_ZN11QDomElementC1ERKS_', self._valueOf(element),
-    ))
+    self._noteCreation(QDomElement, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN11QDomElementC1ERKS_', self._valueOf(element)))
 
   @overload(QDomElementPrivate)
   @overload(NoneType)
@@ -678,10 +676,9 @@ class QDomElement(QDomNode):
       object.
     """
     #  QDomElement::QDomElement(QDomElementPrivate *a0)
-    self._noteCreation(QDomElement, lambda: Rituals.call(
-        'ritual_ZN11QDomElementC1EP18QDomElementPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomElement, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN11QDomElementC1EP18QDomElementPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

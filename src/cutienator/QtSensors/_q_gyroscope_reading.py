@@ -115,10 +115,9 @@ class QGyroscopeReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QGyroscopeReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QGyroscopeReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN17QGyroscopeReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,10 +275,9 @@ class QGyroscopeReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGyroscopeReading::QGyroscopeReading(QObject *parent)
-    self._noteCreation(QGyroscopeReading, lambda: Rituals.call(
-        'ritual_ZN17QGyroscopeReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGyroscopeReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN17QGyroscopeReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,10 +170,9 @@ class QSensor(QObject):
       The text Qt gave back.
     """
     #  QString QSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN7QSensor2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def sensorTypes() -> QList[QByteArray]:
@@ -189,7 +188,8 @@ class QSensor(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QSensor::sensorTypes()
-    address = Rituals.call('ritual_ZN7QSensor11sensorTypesEv')
+    address = Rituals.callFrom(
+        'QtSensors', 'ritual_ZN7QSensor11sensorTypesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -216,10 +216,9 @@ class QSensor(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QSensor::sensorsForType(const QByteArray &type)
-    address = Rituals.call(
-        'ritual_ZN7QSensor14sensorsForTypeERK10QByteArray',
-        CuteMixin._valueOf(type),
-    )
+    address = Rituals.callFrom(
+        'QtSensors', 'ritual_ZN7QSensor14sensorsForTypeERK10QByteArray',
+        CuteMixin._valueOf(type))
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -246,10 +245,10 @@ class QSensor(QObject):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSensor::defaultSensorForType(const QByteArray &type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN7QSensor20defaultSensorForTypeERK10QByteArray',
-        CuteMixin._valueOf(type),
-    )
+        CuteMixin._valueOf(type))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -839,10 +838,9 @@ class QSensor(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSensor::QSensor(const QByteArray &type, QObject *parent)
-    self._noteCreation(QSensor, lambda: Rituals.call(
-        'ritual_ZN7QSensorC1ERK10QByteArrayP7QObject',
-        self._valueOf(type), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSensor, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN7QSensorC1ERK10QByteArrayP7QObject',
+        self._valueOf(type), self._addressOf(parent, 'QObject')))
 
   @overload(QByteArray, QSensorPrivate)
   @overload(QByteArray, QSensorPrivate, QObject)
@@ -876,11 +874,11 @@ class QSensor(QObject):
     """
     #  QSensor::QSensor(const QByteArray &type, QSensorPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QSensor, lambda: Rituals.call(
+    self._noteCreation(QSensor, lambda: Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN7QSensorC1ERK10QByteArrayR14QSensorPrivateP7QObject',
-        self._valueOf(type), self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._valueOf(type), self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

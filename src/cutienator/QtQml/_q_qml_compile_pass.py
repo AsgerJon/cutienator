@@ -238,10 +238,9 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlCompilePass::QQmlCompilePass(QQmlTypeCompiler *typeCompiler)
-    self._noteCreation(QQmlCompilePass, lambda: Rituals.call(
-        'ritual_ZN15QQmlCompilePassC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler),
-    ))
+    self._noteCreation(QQmlCompilePass, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlCompilePassC1EP16QQmlTypeCompiler',
+        self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(self, other: QQmlCompilePass) -> None:
@@ -260,9 +259,8 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlCompilePass::QQmlCompilePass(const QQmlCompilePass &other)
-    self._noteCreation(QQmlCompilePass, lambda: Rituals.call(
-        'ritual_ZN15QQmlCompilePassC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlCompilePass, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlCompilePassC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

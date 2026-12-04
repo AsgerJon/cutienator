@@ -248,10 +248,9 @@ class QGraphsTheme(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QGraphsTheme::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QGraphsTheme2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN12QGraphsTheme2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuickGraphsColor)
@@ -285,11 +284,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     #  void QGraphsTheme::appendBaseColorsFunc(
     #      QQmlListProperty<QQuickGraphsColor> *list, QQuickGraphsColor
     #      *color)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme20appendBaseColorsFuncEP16QQmlListPropertyI'
-        '17QQuickGraphsColorEPS1_',
-        list, CuteMixin._addressOf(color),
-    )
+        '17QQuickGraphsColorEPS1_', list, CuteMixin._addressOf(color))
 
   @staticmethod
   @overload(int)
@@ -313,11 +311,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  qsizetype QGraphsTheme::countBaseColorsFunc(
     #      QQmlListProperty<QQuickGraphsColor> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme19countBaseColorsFuncEP16QQmlListPropertyI1'
-        '7QQuickGraphsColorE',
-        list,
-    )
+        '7QQuickGraphsColorE', list)
 
   @staticmethod
   @overload(int, int)
@@ -353,11 +350,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  QQuickGraphsColor *QGraphsTheme::atBaseColorsFunc(
     #      QQmlListProperty<QQuickGraphsColor> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme16atBaseColorsFuncEP16QQmlListPropertyI17QQ'
-        'uickGraphsColorEx',
-        list, index,
-    )
+        'uickGraphsColorEx', list, index)
     from . import QQuickGraphsColor
     return QQuickGraphsColor._cuteAt(address)
 
@@ -383,11 +379,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  void QGraphsTheme::clearBaseColorsFunc(
     #      QQmlListProperty<QQuickGraphsColor> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme19clearBaseColorsFuncEP16QQmlListPropertyI1'
-        '7QQuickGraphsColorE',
-        list,
-    )
+        '7QQuickGraphsColorE', list)
 
   @staticmethod
   @overload(int, QQuickGradient)
@@ -420,11 +415,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  void QGraphsTheme::appendBaseGradientsFunc(
     #      QQmlListProperty<QQuickGradient> *list, QQuickGradient *gradient)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme23appendBaseGradientsFuncEP16QQmlListProper'
-        'tyI14QQuickGradientEPS1_',
-        list, CuteMixin._addressOf(gradient),
-    )
+        'tyI14QQuickGradientEPS1_', list, CuteMixin._addressOf(gradient))
 
   @staticmethod
   @overload(int)
@@ -448,11 +442,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  qsizetype QGraphsTheme::countBaseGradientsFunc(
     #      QQmlListProperty<QQuickGradient> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme22countBaseGradientsFuncEP16QQmlListPropert'
-        'yI14QQuickGradientE',
-        list,
-    )
+        'yI14QQuickGradientE', list)
 
   @staticmethod
   @overload(int, int)
@@ -489,11 +482,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  QQuickGradient *QGraphsTheme::atBaseGradientsFunc(
     #      QQmlListProperty<QQuickGradient> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme19atBaseGradientsFuncEP16QQmlListPropertyI1'
-        '4QQuickGradientEx',
-        list, index,
-    )
+        '4QQuickGradientEx', list, index)
     from ..QtQuick import QQuickGradient
     return QQuickGradient._cuteAt(address)
 
@@ -519,11 +511,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  void QGraphsTheme::clearBaseGradientsFunc(
     #      QQmlListProperty<QQuickGradient> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme22clearBaseGradientsFuncEP16QQmlListPropert'
-        'yI14QQuickGradientE',
-        list,
-    )
+        'yI14QQuickGradientE', list)
 
   @staticmethod
   @overload(int, QObject)
@@ -556,11 +547,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     """
     #  void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject>
     #      *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsTheme19appendThemeChildrenEP16QQmlListPropertyI7'
-        'QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'QObjectEPS1_', list, CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1949,10 +1939,9 @@ class QGraphsTheme(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphsTheme::QGraphsTheme(QObject *parent)
-    self._noteCreation(QGraphsTheme, lambda: Rituals.call(
-        'ritual_ZN12QGraphsThemeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphsTheme, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN12QGraphsThemeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGraphsThemePrivate)
   @overload(QGraphsThemePrivate, QObject)
@@ -1981,10 +1970,10 @@ class QGraphsTheme(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphsTheme::QGraphsTheme(QGraphsThemePrivate &dd, QObject *parent)
-    self._noteCreation(QGraphsTheme, lambda: Rituals.call(
+    self._noteCreation(QGraphsTheme, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN12QGraphsThemeC1ER19QGraphsThemePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

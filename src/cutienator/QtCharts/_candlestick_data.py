@@ -405,9 +405,8 @@ class CandlestickData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/candlestickdata.html#CandlestickData
     """
     #  CandlestickData::CandlestickData()
-    self._noteCreation(CandlestickData, lambda: Rituals.call(
-        'ritual_ZN15CandlestickDataC1Ev',
-    ))
+    self._noteCreation(CandlestickData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15CandlestickDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CandlestickData) -> None:
@@ -426,9 +425,9 @@ class CandlestickData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CandlestickData::CandlestickData(const CandlestickData &other)
-    self._noteCreation(CandlestickData, lambda: Rituals.call(
-        'ritual_ZN15CandlestickDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CandlestickData, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15CandlestickDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

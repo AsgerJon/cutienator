@@ -180,9 +180,9 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
     """
     #  QThreadStorageData::QThreadStorageData(const QThreadStorageData
     #      &other)
-    self._noteCreation(QThreadStorageData, lambda: Rituals.call(
-        'ritual_ZN18QThreadStorageDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QThreadStorageData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QThreadStorageDataC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   @overload(NoneType)
@@ -203,9 +203,8 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
       a number: an int, passed on as it is. None is passed on as no address.
     """
     #  QThreadStorageData::QThreadStorageData(void (*)(void *) func)
-    self._noteCreation(QThreadStorageData, lambda: Rituals.call(
-        'ritual_ZN18QThreadStorageDataC1EPFvPvE', func,
-    ))
+    self._noteCreation(QThreadStorageData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QThreadStorageDataC1EPFvPvE', func))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -178,10 +178,9 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickTextSelection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickTextSelection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickTextSelection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -698,10 +697,9 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTextSelection::QQuickTextSelection(QObject *parent)
-    self._noteCreation(QQuickTextSelection, lambda: Rituals.call(
-        'ritual_ZN19QQuickTextSelectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickTextSelection, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickTextSelectionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

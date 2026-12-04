@@ -135,11 +135,10 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     """
     #  QString QQmlEnumTypeResolver::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN20QQmlEnumTypeResolver2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlEnumTypeResolver2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,10 +324,9 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     """
     #  QQmlEnumTypeResolver::QQmlEnumTypeResolver(QQmlTypeCompiler
     #      *typeCompiler)
-    self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.call(
-        'ritual_ZN20QQmlEnumTypeResolverC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler),
-    ))
+    self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlEnumTypeResolverC1EP16QQmlTypeCompiler',
+        self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(self, other: QQmlEnumTypeResolver) -> None:
@@ -349,9 +347,9 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     """
     #  QQmlEnumTypeResolver::QQmlEnumTypeResolver(const QQmlEnumTypeResolver
     #      &other)
-    self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.call(
-        'ritual_ZN20QQmlEnumTypeResolverC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlEnumTypeResolverC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

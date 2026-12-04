@@ -508,9 +508,8 @@ class QTorusGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qtorusgeometryprivate.html
     """
     #  Qt3DExtras::QTorusGeometryPrivate::QTorusGeometryPrivate()
-    self._noteCreation(QTorusGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras21QTorusGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QTorusGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras21QTorusGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

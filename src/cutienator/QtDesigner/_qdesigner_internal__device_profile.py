@@ -124,11 +124,10 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     #      int *dpiY)
     dpiX = ctypes.c_int()
     dpiY = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13DeviceProfile16systemResolutionEPiS'
-        '1_',
-        ctypes.addressof(dpiX), ctypes.addressof(dpiY),
-    )
+        '1_', ctypes.addressof(dpiX), ctypes.addressof(dpiY))
     return dpiX.value, dpiY.value
 
   @staticmethod
@@ -160,12 +159,11 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     #      *w, int *dpiX, int *dpiY)
     dpiX = ctypes.c_int()
     dpiY = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13DeviceProfile16widgetResolutionEPK7'
-        'QWidgetPiS4_',
-        CuteMixin._addressOf(w), ctypes.addressof(dpiX),
-        ctypes.addressof(dpiY),
-    )
+        'QWidgetPiS4_', CuteMixin._addressOf(w), ctypes.addressof(dpiX),
+        ctypes.addressof(dpiY))
     return dpiX.value, dpiY.value
 
   @staticmethod
@@ -194,10 +192,10 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     """
     #  void qdesigner_internal::DeviceProfile::applyDPI(int dpiX, int dpiY,
     #      QWidget *widget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13DeviceProfile8applyDPIEiiP7QWidget',
-        dpiX, dpiY, CuteMixin._addressOf(widget),
-    )
+        dpiX, dpiY, CuteMixin._addressOf(widget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,10 +526,10 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
       qdesigner_internal::DeviceProfile, which stays Python's own.
     """
     #  bool operator==(const DeviceProfile &lhs, const DeviceProfile &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_13DeviceProfileES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -559,10 +557,10 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
       qdesigner_internal::DeviceProfile, which stays Python's own.
     """
     #  bool operator!=(const DeviceProfile &lhs, const DeviceProfile &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_13DeviceProfileES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -588,9 +586,8 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-deviceprofile.html
     """
     #  qdesigner_internal::DeviceProfile::DeviceProfile()
-    self._noteCreation(DeviceProfile, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal13DeviceProfileC1Ev',
-    ))
+    self._noteCreation(DeviceProfile, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal13DeviceProfileC1Ev'))
 
   @overload(THIS)
   def __init__(self, o: DeviceProfile) -> None:
@@ -611,10 +608,9 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::DeviceProfile::DeviceProfile(const DeviceProfile
     #      &a0)
-    self._noteCreation(DeviceProfile, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal13DeviceProfileC1ERKS0_',
-        self._valueOf(o),
-    ))
+    self._noteCreation(DeviceProfile, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal13DeviceProfileC1ERKS0_',
+        self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

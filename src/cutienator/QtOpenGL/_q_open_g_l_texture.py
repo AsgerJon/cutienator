@@ -532,10 +532,10 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  GLuint QOpenGLTexture::boundTextureId(BindingTarget target)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN14QOpenGLTexture14boundTextureIdENS_13BindingTargetE',
-        target.value,
-    )
+        target.value)
 
   @staticmethod
   @overload(int, BindingTarget)
@@ -556,10 +556,10 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  GLuint QOpenGLTexture::boundTextureId(uint unit, BindingTarget target)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN14QOpenGLTexture14boundTextureIdEjNS_13BindingTargetE',
-        unit, target.value,
-    )
+        unit, target.value)
 
   @staticmethod
   @overload(Feature)
@@ -576,9 +576,9 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QOpenGLTexture::hasFeature(Feature feature)
-    return Rituals.call(
-        'ritual_ZN14QOpenGLTexture10hasFeatureENS_7FeatureE', feature.value,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN14QOpenGLTexture10hasFeatureENS_7FeatureE',
+        feature.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2770,9 +2770,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QOpenGLTexture::QOpenGLTexture(Target target)
-    self._noteCreation(QOpenGLTexture, lambda: Rituals.call(
-        'ritual_ZN14QOpenGLTextureC1ENS_6TargetE', target.value,
-    ))
+    self._noteCreation(QOpenGLTexture, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN14QOpenGLTextureC1ENS_6TargetE', target.value))
 
   @overload(QImage)
   @overload(QImage, MipMapGeneration)
@@ -2801,10 +2800,10 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTexture::QOpenGLTexture(const QImage &image, MipMapGeneration
     #      genMipMaps)
-    self._noteCreation(QOpenGLTexture, lambda: Rituals.call(
+    self._noteCreation(QOpenGLTexture, lambda: Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN14QOpenGLTextureC1ERK6QImageNS_16MipMapGenerationE',
-        self._valueOf(image), genMipMaps.value,
-    ))
+        self._valueOf(image), genMipMaps.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,12 +130,12 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     #      Qt3DRender::Render::AbstractPickingJob::intersectionRay(const
     #      QPoint &pos, const Matrix4x4 &viewMatrix, const Matrix4x4
     #      &projectionMatrix, const QRect &viewport)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18AbstractPickingJob15intersectionRayE'
-        'RK6QPointRK10QMatrix4x4S7_RK5QRect',
-        CuteMixin._valueOf(pos), CuteMixin._valueOf(viewMatrix),
-        CuteMixin._valueOf(projectionMatrix), CuteMixin._valueOf(viewport),
-    )
+        'RK6QPointRK10QMatrix4x4S7_RK5QRect', CuteMixin._valueOf(pos),
+        CuteMixin._valueOf(viewMatrix), CuteMixin._valueOf(projectionMatrix),
+        CuteMixin._valueOf(viewport))
     return Qt3DRender.RayCasting.QRay3D._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,9 +591,9 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3drender-render-abstractpickingjob.html
     """
     #  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob()
-    self._noteCreation(AbstractPickingJob, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev',
-    ))
+    self._noteCreation(AbstractPickingJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev'))
 
   @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
   def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
@@ -614,11 +614,10 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob(
     #      Qt3DCore::QAspectJobPrivate &dd)
-    self._noteCreation(AbstractPickingJob, lambda: Rituals.call(
+    self._noteCreation(AbstractPickingJob, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1ERN8Qt3DCore17QA'
-        'spectJobPrivateE',
-        self._addressOf(dd),
-    ))
+        'spectJobPrivateE', self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

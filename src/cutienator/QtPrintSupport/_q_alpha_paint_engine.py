@@ -197,11 +197,11 @@ class QAlphaPaintEngine(QPaintEngine):
     """
     #  QAlphaPaintEngine::QAlphaPaintEngine(QAlphaPaintEnginePrivate &data,
     #      PaintEngineFeatures devcaps)
-    self._noteCreation(QAlphaPaintEngine, lambda: Rituals.call(
+    self._noteCreation(QAlphaPaintEngine, lambda: Rituals.callFrom(
+        'QtPrintSupport',
         'ritual_ZN17QAlphaPaintEngineC1ER24QAlphaPaintEnginePrivate6QFlagsI'
-        'N12QPaintEngine18PaintEngineFeatureEE',
-        self._addressOf(data), devcaps.value,
-    ))
+        'N12QPaintEngine18PaintEngineFeatureEE', self._addressOf(data),
+        devcaps.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,10 +136,9 @@ class QToolBar(QWidget):
       The text Qt gave back.
     """
     #  QString QToolBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QToolBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolBar2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,10 +598,9 @@ class QToolBar(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QToolBar::QToolBar(const QString &title, QWidget *parent)
-    self._noteCreation(QToolBar, lambda: Rituals.call(
-        'ritual_ZN8QToolBarC1ERK7QStringP7QWidget',
-        title, self._addressOf(parent),
-    ))
+    self._noteCreation(QToolBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolBarC1ERK7QStringP7QWidget', title,
+        self._addressOf(parent)))
 
   @overload()
   @overload(QWidget)
@@ -622,9 +620,9 @@ class QToolBar(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QToolBar::QToolBar(QWidget *parent)
-    self._noteCreation(QToolBar, lambda: Rituals.call(
-        'ritual_ZN8QToolBarC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QToolBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolBarC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -361,9 +361,8 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsimplex.html#QSimplex
     """
     #  QSimplex::QSimplex()
-    self._noteCreation(QSimplex, lambda: Rituals.call(
-        'ritual_ZN8QSimplexC1Ev',
-    ))
+    self._noteCreation(QSimplex, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QSimplexC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,9 +132,8 @@ class QRenderCaptureForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrendercaptureforeign.html#QRenderCaptureForeign
     """
     #  QRenderCaptureForeign::QRenderCaptureForeign()
-    self._noteCreation(QRenderCaptureForeign, lambda: Rituals.call(
-        'ritual_ZN21QRenderCaptureForeignC1Ev',
-    ))
+    self._noteCreation(QRenderCaptureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QRenderCaptureForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRenderCaptureForeign) -> None:
@@ -155,9 +154,9 @@ class QRenderCaptureForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRenderCaptureForeign::QRenderCaptureForeign(const
     #      QRenderCaptureForeign &other)
-    self._noteCreation(QRenderCaptureForeign, lambda: Rituals.call(
-        'ritual_ZN21QRenderCaptureForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRenderCaptureForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QRenderCaptureForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

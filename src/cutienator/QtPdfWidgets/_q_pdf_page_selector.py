@@ -125,10 +125,9 @@ class QPdfPageSelector(QWidget):
       The text Qt gave back.
     """
     #  QString QPdfPageSelector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QPdfPageSelector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN16QPdfPageSelector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,9 +290,8 @@ class QPdfPageSelector(QWidget):
     https://doc.qt.io/qt-6/qpdfpageselector.html#QPdfPageSelector
     """
     #  QPdfPageSelector::QPdfPageSelector()
-    self._noteCreation(QPdfPageSelector, lambda: Rituals.call(
-        'ritual_ZN16QPdfPageSelectorC1Ev',
-    ))
+    self._noteCreation(QPdfPageSelector, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN16QPdfPageSelectorC1Ev'))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -314,9 +312,9 @@ class QPdfPageSelector(QWidget):
       object.
     """
     #  QPdfPageSelector::QPdfPageSelector(QWidget *parent)
-    self._noteCreation(QPdfPageSelector, lambda: Rituals.call(
-        'ritual_ZN16QPdfPageSelectorC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QPdfPageSelector, lambda: Rituals.callFrom(
+        'QtPdfWidgets', 'ritual_ZN16QPdfPageSelectorC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

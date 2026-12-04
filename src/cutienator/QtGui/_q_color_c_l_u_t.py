@@ -109,10 +109,9 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     """
     #  QColorVector QColorCLUT::interpolate(const QColorVector &a, const
     #      QColorVector &b, float t)
-    address = Rituals.call(
-        'ritual_ZN10QColorCLUT11interpolateERK12QColorVectorS2_f',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b), t,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QColorCLUT11interpolateERK12QColorVectorS2_f',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b), t)
     from . import QColorVector
     return QColorVector._cuteOwning(address)
 
@@ -141,10 +140,10 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorCLUT::interpolateIn(QColorVector &a, const QColorVector &b,
     #      float t)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QColorCLUT13interpolateInER12QColorVectorRKS0_f',
-        CuteMixin._addressOf(a), CuteMixin._valueOf(b), t,
-    )
+        CuteMixin._addressOf(a), CuteMixin._valueOf(b), t)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,9 +353,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcolorclut.html#QColorCLUT
     """
     #  QColorCLUT::QColorCLUT()
-    self._noteCreation(QColorCLUT, lambda: Rituals.call(
-        'ritual_ZN10QColorCLUTC1Ev',
-    ))
+    self._noteCreation(QColorCLUT, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QColorCLUTC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QColorCLUT) -> None:
@@ -374,9 +372,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QColorCLUT::QColorCLUT(const QColorCLUT &other)
-    self._noteCreation(QColorCLUT, lambda: Rituals.call(
-        'ritual_ZN10QColorCLUTC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QColorCLUT, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QColorCLUTC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,9 +125,8 @@ class QLinearGradientData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlineargradientdata.html#QLinearGradientData
     """
     #  QLinearGradientData::QLinearGradientData()
-    self._noteCreation(QLinearGradientData, lambda: Rituals.call(
-        'ritual_ZN19QLinearGradientDataC1Ev',
-    ))
+    self._noteCreation(QLinearGradientData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QLinearGradientDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLinearGradientData) -> None:
@@ -148,9 +147,9 @@ class QLinearGradientData(CuteMixin, metaclass=MetaCute):
     """
     #  QLinearGradientData::QLinearGradientData(const QLinearGradientData
     #      &other)
-    self._noteCreation(QLinearGradientData, lambda: Rituals.call(
-        'ritual_ZN19QLinearGradientDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLinearGradientData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QLinearGradientDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

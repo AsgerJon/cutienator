@@ -173,10 +173,9 @@ class Log(DocumentModel.Instruction):
       which stays Python's own.
     """
     #  DocumentModel::Log::Log(const XmlLocation &xmlLocation)
-    self._noteCreation(Log, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel3LogC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(Log, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel3LogC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

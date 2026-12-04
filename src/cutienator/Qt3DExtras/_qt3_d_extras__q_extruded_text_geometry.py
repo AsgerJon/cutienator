@@ -131,10 +131,10 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     """
     #  QString Qt3DExtras::QExtrudedTextGeometry::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras21QExtrudedTextGeometry2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,10 +405,10 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     """
     #  Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.call(
+    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras21QExtrudedTextGeometryC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'])
   @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'], Qt3DCore.QNode)
@@ -440,11 +440,11 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     """
     #  Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
     #      QExtrudedTextGeometryPrivate &dd, QNode *parent)
-    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.call(
+    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras21QExtrudedTextGeometryC1ERNS_28QExtrudedText'
-        'GeometryPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'GeometryPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

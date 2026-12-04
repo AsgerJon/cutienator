@@ -158,9 +158,8 @@ class QItemSelectionForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qitemselectionforeign.html#QItemSelectionForeign
     """
     #  QItemSelectionForeign::QItemSelectionForeign()
-    self._noteCreation(QItemSelectionForeign, lambda: Rituals.call(
-        'ritual_ZN21QItemSelectionForeignC1Ev',
-    ))
+    self._noteCreation(QItemSelectionForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN21QItemSelectionForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QItemSelectionForeign) -> None:
@@ -181,9 +180,9 @@ class QItemSelectionForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QItemSelectionForeign::QItemSelectionForeign(const
     #      QItemSelectionForeign &other)
-    self._noteCreation(QItemSelectionForeign, lambda: Rituals.call(
-        'ritual_ZN21QItemSelectionForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QItemSelectionForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN21QItemSelectionForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

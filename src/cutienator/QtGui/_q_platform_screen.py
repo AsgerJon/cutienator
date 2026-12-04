@@ -285,9 +285,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qplatformscreen-mode.html#Mode
       """
       #  QPlatformScreen::Mode::Mode()
-      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.call(
-          'ritual_ZN15QPlatformScreen4ModeC1Ev',
-      ))
+      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN15QPlatformScreen4ModeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPlatformScreen.Mode) -> None:
@@ -305,9 +304,9 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QPlatformScreen::Mode::Mode(const QPlatformScreen::Mode &other)
-      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.call(
-          'ritual_ZN15QPlatformScreen4ModeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN15QPlatformScreen4ModeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,10 +373,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformScreen *QPlatformScreen::platformScreenForWindow(const
     #      QWindow *window)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformScreen23platformScreenForWindowEPK7QWindow',
-        CuteMixin._addressOf(window),
-    )
+        CuteMixin._addressOf(window))
     return QPlatformScreen._cuteAt(address)
 
   @staticmethod
@@ -400,11 +399,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     """
     #  int QPlatformScreen::angleBetween(Qt::ScreenOrientation a,
     #      Qt::ScreenOrientation b)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformScreen12angleBetweenEN2Qt17ScreenOrientationES'
-        '1_',
-        a.value, b.value,
-    )
+        '1_', a.value, b.value)
 
   @staticmethod
   @overload(Qt.ScreenOrientation, Qt.ScreenOrientation, QRect)
@@ -441,11 +439,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     """
     #  QTransform QPlatformScreen::transformBetween(Qt::ScreenOrientation a,
     #      Qt::ScreenOrientation b, const QRect &target)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformScreen16transformBetweenEN2Qt17ScreenOrientati'
-        'onES1_RK5QRect',
-        a.value, b.value, CuteMixin._valueOf(target),
-    )
+        'onES1_RK5QRect', a.value, b.value, CuteMixin._valueOf(target))
     from . import QTransform
     return QTransform._cuteOwning(address)
 
@@ -482,11 +479,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     """
     #  QRect QPlatformScreen::mapBetween(Qt::ScreenOrientation a,
     #      Qt::ScreenOrientation b, const QRect &rect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformScreen10mapBetweenEN2Qt17ScreenOrientationES1_'
-        'RK5QRect',
-        a.value, b.value, CuteMixin._valueOf(rect),
-    )
+        'RK5QRect', a.value, b.value, CuteMixin._valueOf(rect))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -1249,9 +1245,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformscreen.html#QPlatformScreen
     """
     #  QPlatformScreen::QPlatformScreen()
-    self._noteCreation(QPlatformScreen, lambda: Rituals.call(
-        'ritual_ZN15QPlatformScreenC1Ev',
-    ))
+    self._noteCreation(QPlatformScreen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformScreenC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

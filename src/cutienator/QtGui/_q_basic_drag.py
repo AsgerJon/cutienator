@@ -575,9 +575,8 @@ class QBasicDrag(QPlatformDrag, QObject):
     Qt's own words: https://doc.qt.io/qt-6/qbasicdrag.html#QBasicDrag
     """
     #  QBasicDrag::QBasicDrag()
-    self._noteCreation(QBasicDrag, lambda: Rituals.call(
-        'ritual_ZN10QBasicDragC1Ev',
-    ))
+    self._noteCreation(QBasicDrag, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QBasicDragC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

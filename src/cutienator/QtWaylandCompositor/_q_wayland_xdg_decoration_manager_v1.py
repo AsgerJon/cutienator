@@ -114,10 +114,10 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandXdgDecorationManagerV1::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN30QWaylandXdgDecorationManagerV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -136,9 +136,9 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandXdgDecorationManagerV1::interface()
-    return Rituals.call(
-        'ritual_ZN30QWaylandXdgDecorationManagerV19interfaceEv',
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN30QWaylandXdgDecorationManagerV19interfaceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,9 +278,10 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandxdgdecorationmanagerv1.html
     """
     #  QWaylandXdgDecorationManagerV1::QWaylandXdgDecorationManagerV1()
-    self._noteCreation(QWaylandXdgDecorationManagerV1, lambda: Rituals.call(
-        'ritual_ZN30QWaylandXdgDecorationManagerV1C1Ev',
-    ))
+    self._noteCreation(
+        QWaylandXdgDecorationManagerV1, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN30QWaylandXdgDecorationManagerV1C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

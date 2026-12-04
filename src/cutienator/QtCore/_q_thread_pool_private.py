@@ -412,9 +412,8 @@ class QThreadPoolPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qthreadpoolprivate.html#QThreadPoolPrivate
     """
     #  QThreadPoolPrivate::QThreadPoolPrivate()
-    self._noteCreation(QThreadPoolPrivate, lambda: Rituals.call(
-        'ritual_ZN18QThreadPoolPrivateC1Ev',
-    ))
+    self._noteCreation(QThreadPoolPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QThreadPoolPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

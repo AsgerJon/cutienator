@@ -421,9 +421,9 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner()
       self._noteCreation(
-          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.call(
-              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev',
-          ))
+          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.callFrom(
+              'QtQuickShapesDesignHelpers',
+              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -449,10 +449,10 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
       #  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner(const
       #      QQuickEllipseShapePrivate::RoundedCorner &other)
       self._noteCreation(
-          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.call(
+          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.callFrom(
+              'QtQuickShapesDesignHelpers',
               'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,9 +656,11 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray()
       self._noteCreation(
-          QQuickEllipseShapePrivate.RoundedCornerArray, lambda: Rituals.call(
-              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1Ev',
-          ))
+          QQuickEllipseShapePrivate.RoundedCornerArray,
+          lambda: Rituals.callFrom(
+              'QtQuickShapesDesignHelpers',
+              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -686,11 +688,11 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
       #      RoundedCornerArray(const
       #      QQuickEllipseShapePrivate::RoundedCornerArray &other)
       self._noteCreation(
-          QQuickEllipseShapePrivate.RoundedCornerArray, lambda: Rituals.call(
+          QQuickEllipseShapePrivate.RoundedCornerArray,
+          lambda: Rituals.callFrom(
+              'QtQuickShapesDesignHelpers',
               'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -954,9 +956,9 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickellipseshapeprivate.html
     """
     #  QQuickEllipseShapePrivate::QQuickEllipseShapePrivate()
-    self._noteCreation(QQuickEllipseShapePrivate, lambda: Rituals.call(
-        'ritual_ZN25QQuickEllipseShapePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickEllipseShapePrivate, lambda: Rituals.callFrom(
+        'QtQuickShapesDesignHelpers',
+        'ritual_ZN25QQuickEllipseShapePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

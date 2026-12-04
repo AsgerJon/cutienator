@@ -151,12 +151,11 @@ class QIconModeViewBase(QCommonListViewBase):
     """
     #  void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect &area,
     #      uint visited, QBspTree::Data data)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QIconModeViewBase7addLeafER5QListIiERK5QRectjN8QBspTree'
-        '4DataE',
-        CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
-        CuteMixin._valueOf(data),
-    )
+        '4DataE', CuteMixin._valueOf(leaf), CuteMixin._valueOf(area),
+        visited, CuteMixin._valueOf(data))
     return leaf
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,10 +649,10 @@ class QIconModeViewBase(QCommonListViewBase):
     """
     #  QIconModeViewBase::QIconModeViewBase(QListView *q, QListViewPrivate
     #      *d)
-    self._noteCreation(QIconModeViewBase, lambda: Rituals.call(
+    self._noteCreation(QIconModeViewBase, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QIconModeViewBaseC1EP9QListViewP16QListViewPrivate',
-        self._addressOf(q), self._addressOf(d),
-    ))
+        self._addressOf(q), self._addressOf(d)))
 
   @overload(THIS)
   def __init__(self, other: QIconModeViewBase) -> None:
@@ -673,9 +672,9 @@ class QIconModeViewBase(QCommonListViewBase):
       Python's own.
     """
     #  QIconModeViewBase::QIconModeViewBase(const QIconModeViewBase &other)
-    self._noteCreation(QIconModeViewBase, lambda: Rituals.call(
-        'ritual_ZN17QIconModeViewBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIconModeViewBase, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QIconModeViewBaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

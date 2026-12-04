@@ -98,7 +98,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickStylePrivate::style()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate5styleEv')
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate5styleEv')
 
   @staticmethod
   @overload(str)
@@ -124,10 +125,10 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickStylePrivate::effectiveStyleName(const QString
     #      &styleName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickControls2',
         'ritual_ZN18QQuickStylePrivate18effectiveStyleNameERK7QString',
-        styleName,
-    )
+        styleName)
 
   @staticmethod
   def fallbackStyle() -> str:
@@ -144,7 +145,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickStylePrivate::fallbackStyle()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate13fallbackStyleEv')
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate13fallbackStyleEv')
 
   @staticmethod
   def isCustomStyle() -> bool:
@@ -155,7 +157,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstyleprivate.html#isCustomStyle
     """
     #  bool QQuickStylePrivate::isCustomStyle()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate13isCustomStyleEv')
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate13isCustomStyleEv')
 
   @staticmethod
   def isResolved() -> bool:
@@ -165,7 +168,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickstyleprivate.html#isResolved
     """
     #  bool QQuickStylePrivate::isResolved()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate10isResolvedEv')
+    return Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate10isResolvedEv')
 
   @staticmethod
   def isUsingDefaultStyle() -> bool:
@@ -176,9 +180,9 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstyleprivate.html#isUsingDefaultStyle
     """
     #  bool QQuickStylePrivate::isUsingDefaultStyle()
-    return Rituals.call(
-        'ritual_ZN18QQuickStylePrivate19isUsingDefaultStyleEv',
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate19isUsingDefaultStyleEv')
 
   @staticmethod
   def init() -> None:
@@ -188,7 +192,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickstyleprivate.html#init
     """
     #  void QQuickStylePrivate::init()
-    Rituals.call('ritual_ZN18QQuickStylePrivate4initEv')
+    Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate4initEv')
 
   @staticmethod
   def reset() -> None:
@@ -198,7 +203,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickstyleprivate.html#reset
     """
     #  void QQuickStylePrivate::reset()
-    Rituals.call('ritual_ZN18QQuickStylePrivate5resetEv')
+    Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate5resetEv')
 
   @staticmethod
   def configFilePath() -> str:
@@ -215,7 +221,9 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickStylePrivate::configFilePath()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate14configFilePathEv')
+    return Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate14configFilePathEv')
 
   @staticmethod
   def isDarkSystemTheme() -> bool:
@@ -226,7 +234,9 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstyleprivate.html#isDarkSystemTheme
     """
     #  bool QQuickStylePrivate::isDarkSystemTheme()
-    return Rituals.call('ritual_ZN18QQuickStylePrivate17isDarkSystemThemeEv')
+    return Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate17isDarkSystemThemeEv')
 
   @staticmethod
   def builtInStyles() -> QStringList:
@@ -243,7 +253,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQuickStylePrivate::builtInStyles()
-    address = Rituals.call('ritual_ZN18QQuickStylePrivate13builtInStylesEv')
+    address = Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivate13builtInStylesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,9 +321,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickstyleprivate.html#QQuickStylePrivate
     """
     #  QQuickStylePrivate::QQuickStylePrivate()
-    self._noteCreation(QQuickStylePrivate, lambda: Rituals.call(
-        'ritual_ZN18QQuickStylePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickStylePrivate, lambda: Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickStylePrivate) -> None:
@@ -333,9 +343,9 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStylePrivate::QQuickStylePrivate(const QQuickStylePrivate
     #      &other)
-    self._noteCreation(QQuickStylePrivate, lambda: Rituals.call(
-        'ritual_ZN18QQuickStylePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickStylePrivate, lambda: Rituals.callFrom(
+        'QtQuickControls2', 'ritual_ZN18QQuickStylePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

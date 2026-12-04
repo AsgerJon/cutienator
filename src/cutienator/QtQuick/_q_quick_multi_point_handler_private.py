@@ -118,11 +118,10 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     """
     #  QQuickMultiPointHandlerPrivate
     #      *QQuickMultiPointHandlerPrivate::get(QQuickMultiPointHandler *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN30QQuickMultiPointHandlerPrivate3getEP23QQuickMultiPointH'
-        'andler',
-        CuteMixin._addressOf(q),
-    )
+        'andler', CuteMixin._addressOf(q))
     return QQuickMultiPointHandlerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,10 +435,10 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     """
     #  QQuickMultiPointHandlerPrivate::QQuickMultiPointHandlerPrivate(int
     #      minPointCount, int maxPointCount)
-    self._noteCreation(QQuickMultiPointHandlerPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickMultiPointHandlerPrivateC1Eii',
-        minPointCount, maxPointCount,
-    ))
+    self._noteCreation(
+        QQuickMultiPointHandlerPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN30QQuickMultiPointHandlerPrivateC1Eii',
+            minPointCount, maxPointCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

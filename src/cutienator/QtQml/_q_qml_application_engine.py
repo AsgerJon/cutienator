@@ -127,10 +127,9 @@ class QQmlApplicationEngine(QQmlEngine):
       The text Qt gave back.
     """
     #  QString QQmlApplicationEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQmlApplicationEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlApplicationEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +295,9 @@ class QQmlApplicationEngine(QQmlEngine):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlApplicationEngine::QQmlApplicationEngine(QObject *parent)
-    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.call(
-        'ritual_ZN21QQmlApplicationEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlApplicationEngineC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QUrl)
   @overload(QUrl, QObject)
@@ -325,10 +323,9 @@ class QQmlApplicationEngine(QQmlEngine):
     """
     #  QQmlApplicationEngine::QQmlApplicationEngine(const QUrl &url, QObject
     #      *parent)
-    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.call(
-        'ritual_ZN21QQmlApplicationEngineC1ERK4QUrlP7QObject',
-        self._valueOf(url), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlApplicationEngineC1ERK4QUrlP7QObject',
+        self._valueOf(url), self._addressOf(parent, 'QObject')))
 
   @overload(str, str)
   @overload(str, str, QObject)
@@ -363,10 +360,10 @@ class QQmlApplicationEngine(QQmlEngine):
     """
     #  QQmlApplicationEngine::QQmlApplicationEngine(QAnyStringView uri,
     #      QAnyStringView typeName, QObject *parent)
-    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.call(
+    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN21QQmlApplicationEngineC1E14QAnyStringViewS0_P7QObject',
-        uri, typeName, self._addressOf(parent, 'QObject'),
-    ))
+        uri, typeName, self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -396,10 +393,9 @@ class QQmlApplicationEngine(QQmlEngine):
     """
     #  QQmlApplicationEngine::QQmlApplicationEngine(const QString &filePath,
     #      QObject *parent)
-    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.call(
-        'ritual_ZN21QQmlApplicationEngineC1ERK7QStringP7QObject',
-        filePath, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN21QQmlApplicationEngineC1ERK7QStringP7QObject',
+        filePath, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -263,9 +263,9 @@ class QQmlVMEVariantQObjectPtr(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlVMEVariantQObjectPtr::QQmlVMEVariantQObjectPtr(const
     #      QQmlVMEVariantQObjectPtr &other)
-    self._noteCreation(QQmlVMEVariantQObjectPtr, lambda: Rituals.call(
-        'ritual_ZN24QQmlVMEVariantQObjectPtrC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlVMEVariantQObjectPtr, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlVMEVariantQObjectPtrC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

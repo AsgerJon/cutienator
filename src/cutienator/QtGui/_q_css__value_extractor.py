@@ -723,11 +723,10 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     if pal is None:
       from . import QPalette
       pal = QPalette()
-    self._noteCreation(ValueExtractor, lambda: Rituals.call(
+    self._noteCreation(ValueExtractor, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QCss14ValueExtractorC1ERK5QListINS_11DeclarationEERK8QPa'
-        'lette',
-        self._valueOf(declarations), self._valueOf(pal),
-    ))
+        'lette', self._valueOf(declarations), self._valueOf(pal)))
 
   @overload(THIS)
   def __init__(self, other: ValueExtractor) -> None:
@@ -748,9 +747,9 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ValueExtractor::ValueExtractor(const QCss::ValueExtractor
     #      &other)
-    self._noteCreation(ValueExtractor, lambda: Rituals.call(
-        'ritual_ZN4QCss14ValueExtractorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ValueExtractor, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss14ValueExtractorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

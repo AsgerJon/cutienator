@@ -273,11 +273,10 @@ class KeyboardHandlerFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DInput::Input::KeyboardHandlerFunctor::KeyboardHandlerFunctor(
     #      InputHandler *handler)
-    self._noteCreation(KeyboardHandlerFunctor, lambda: Rituals.call(
+    self._noteCreation(KeyboardHandlerFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input22KeyboardHandlerFunctorC1EPNS0_12InputHa'
-        'ndlerE',
-        self._addressOf(handler),
-    ))
+        'ndlerE', self._addressOf(handler)))
 
   @overload(THIS)
   def __init__(self, other: KeyboardHandlerFunctor) -> None:
@@ -299,10 +298,10 @@ class KeyboardHandlerFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DInput::Input::KeyboardHandlerFunctor::KeyboardHandlerFunctor(const
     #      Qt3DInput::Input::KeyboardHandlerFunctor &other)
-    self._noteCreation(KeyboardHandlerFunctor, lambda: Rituals.call(
+    self._noteCreation(KeyboardHandlerFunctor, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input22KeyboardHandlerFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

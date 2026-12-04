@@ -266,12 +266,12 @@ class AxisAccumulatorJob(Qt3DCore.QAspectJob):
     #  Qt3DInput::Input::AxisAccumulatorJob::AxisAccumulatorJob(
     #      AxisAccumulatorManager *axisAccumulatormanager, AxisManager
     #      *axisManager)
-    self._noteCreation(AxisAccumulatorJob, lambda: Rituals.call(
+    self._noteCreation(AxisAccumulatorJob, lambda: Rituals.callFrom(
+        'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input18AxisAccumulatorJobC1EPNS0_22AxisAccumul'
         'atorManagerEPNS0_11AxisManagerE',
         self._addressOf(axisAccumulatormanager),
-        self._addressOf(axisManager),
-    ))
+        self._addressOf(axisManager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

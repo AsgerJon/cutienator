@@ -92,9 +92,9 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractfileiconproviderprivate.html
     """
     #  void QAbstractFileIconProviderPrivate::clearIconTypeCache()
-    Rituals.call(
-        'ritual_ZN32QAbstractFileIconProviderPrivate18clearIconTypeCacheEv',
-    )
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN32QAbstractFileIconProviderPrivate18clearIconTypeCacheEv')
 
   @staticmethod
   @overload(QFileInfo)
@@ -121,11 +121,10 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAbstractFileIconProviderPrivate::getFileType(const QFileInfo
     #      &info)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN32QAbstractFileIconProviderPrivate11getFileTypeERK9QFileI'
-        'nfo',
-        CuteMixin._valueOf(info),
-    )
+        'nfo', CuteMixin._valueOf(info))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,11 +389,10 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
     #  QAbstractFileIconProviderPrivate::
     #      QAbstractFileIconProviderPrivate(QAbstractFileIconProvider *q)
     self._noteCreation(
-        QAbstractFileIconProviderPrivate, lambda: Rituals.call(
+        QAbstractFileIconProviderPrivate, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN32QAbstractFileIconProviderPrivateC1EP25QAbstractFile'
-            'IconProvider',
-            self._addressOf(q),
-        ))
+            'IconProvider', self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

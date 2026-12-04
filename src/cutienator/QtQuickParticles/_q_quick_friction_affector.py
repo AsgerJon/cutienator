@@ -131,10 +131,9 @@ class QQuickFrictionAffector(QQuickParticleAffector):
     """
     #  QString QQuickFrictionAffector::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickFrictionAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN22QQuickFrictionAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,10 +322,10 @@ class QQuickFrictionAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFrictionAffector::QQuickFrictionAffector(QQuickItem *parent)
-    self._noteCreation(QQuickFrictionAffector, lambda: Rituals.call(
+    self._noteCreation(QQuickFrictionAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN22QQuickFrictionAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

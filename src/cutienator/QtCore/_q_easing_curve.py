@@ -181,10 +181,9 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       A new cute QEasingCurve around the copy Qt gave back. Python owns it.
     """
     #  QEasingCurve QEasingCurve::fromCubicBezier(QPointF c1, QPointF c2)
-    address = Rituals.call(
-        'ritual_ZN12QEasingCurve15fromCubicBezierE7QPointFS0_',
-        CuteMixin._valueOf(c1, 'QPointF'), CuteMixin._valueOf(c2, 'QPointF'),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QEasingCurve15fromCubicBezierE7QPointFS0_',
+        CuteMixin._valueOf(c1, 'QPointF'), CuteMixin._valueOf(c2, 'QPointF'))
     return QEasingCurve._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,10 +454,9 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QEasingCurve &item)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QEasingCurve',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zls6QDebugRK12QEasingCurve',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -485,10 +483,9 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &a0, const QEasingCurve &a1)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK12QEasingCurve',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QDataStreamRK12QEasingCurve',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -517,10 +514,9 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QEasingCurve &lhs, const QEasingCurve &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QEasingCurveS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK12QEasingCurveS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -547,10 +543,9 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QEasingCurve &lhs, const QEasingCurve &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QEasingCurveS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK12QEasingCurveS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -582,9 +577,8 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       Type.Linear.
     """
     #  QEasingCurve::QEasingCurve(Type type)
-    self._noteCreation(QEasingCurve, lambda: Rituals.call(
-        'ritual_ZN12QEasingCurveC1ENS_4TypeE', type.value,
-    ))
+    self._noteCreation(QEasingCurve, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QEasingCurveC1ENS_4TypeE', type.value))
 
   @overload(THIS)
   def __init__(self, other: QEasingCurve) -> None:
@@ -602,9 +596,8 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QEasingCurve::QEasingCurve(const QEasingCurve &other)
-    self._noteCreation(QEasingCurve, lambda: Rituals.call(
-        'ritual_ZN12QEasingCurveC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEasingCurve, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QEasingCurveC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -286,9 +286,9 @@ class QQmlTypeData(QQmlNotifyingBlob):
       https://doc.qt.io/qt-6/qqmltypedata-scriptreference.html
       """
       #  QQmlTypeData::ScriptReference::ScriptReference()
-      self._noteCreation(QQmlTypeData.ScriptReference, lambda: Rituals.call(
-          'ritual_ZN12QQmlTypeData15ScriptReferenceC1Ev',
-      ))
+      self._noteCreation(
+          QQmlTypeData.ScriptReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlTypeData15ScriptReferenceC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeData.ScriptReference) -> None:
@@ -310,10 +310,10 @@ class QQmlTypeData(QQmlNotifyingBlob):
       """
       #  QQmlTypeData::ScriptReference::ScriptReference(const
       #      QQmlTypeData::ScriptReference &other)
-      self._noteCreation(QQmlTypeData.ScriptReference, lambda: Rituals.call(
-          'ritual_ZN12QQmlTypeData15ScriptReferenceC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlTypeData.ScriptReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlTypeData15ScriptReferenceC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,9 +661,9 @@ class QQmlTypeData(QQmlNotifyingBlob):
       https://doc.qt.io/qt-6/qqmltypedata-typereference.html#TypeReference
       """
       #  QQmlTypeData::TypeReference::TypeReference()
-      self._noteCreation(QQmlTypeData.TypeReference, lambda: Rituals.call(
-          'ritual_ZN12QQmlTypeData13TypeReferenceC1Ev',
-      ))
+      self._noteCreation(
+          QQmlTypeData.TypeReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlTypeData13TypeReferenceC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeData.TypeReference) -> None:
@@ -684,10 +684,10 @@ class QQmlTypeData(QQmlNotifyingBlob):
       """
       #  QQmlTypeData::TypeReference::TypeReference(const
       #      QQmlTypeData::TypeReference &other)
-      self._noteCreation(QQmlTypeData.TypeReference, lambda: Rituals.call(
-          'ritual_ZN12QQmlTypeData13TypeReferenceC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlTypeData.TypeReference, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN12QQmlTypeData13TypeReferenceC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,11 +769,10 @@ class QQmlTypeData(QQmlNotifyingBlob):
     """
     #  QString QQmlTypeData::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN12QQmlTypeData2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlTypeData2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

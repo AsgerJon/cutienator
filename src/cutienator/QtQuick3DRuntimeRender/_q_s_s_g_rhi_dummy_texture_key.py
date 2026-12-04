@@ -242,9 +242,8 @@ class QSSGRhiDummyTextureKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhidummytexturekey.html#QSSGRhiDummyTextureKey
     """
     #  QSSGRhiDummyTextureKey::QSSGRhiDummyTextureKey()
-    self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.call(
-        'ritual_ZN22QSSGRhiDummyTextureKeyC1Ev',
-    ))
+    self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDummyTextureKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiDummyTextureKey) -> None:
@@ -265,9 +264,9 @@ class QSSGRhiDummyTextureKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiDummyTextureKey::QSSGRhiDummyTextureKey(const
     #      QSSGRhiDummyTextureKey &other)
-    self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.call(
-        'ritual_ZN22QSSGRhiDummyTextureKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDummyTextureKeyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

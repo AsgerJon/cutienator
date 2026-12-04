@@ -97,11 +97,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::GlobalExtensions::init(Object *globalObject,
     #      QJSEngine::Extensions extensions)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions4initEPNS_6ObjectE6QFlagsIN9QJSEngi'
-        'ne9ExtensionEE',
-        CuteMixin._addressOf(globalObject), extensions.value,
-    )
+        'ne9ExtensionEE', CuteMixin._addressOf(globalObject),
+        extensions.value)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -133,11 +133,10 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  QString
     #      QV4::GlobalExtensions::currentTranslationContext(ExecutionEngine
     #      *engine)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions25currentTranslationContextEPNS_15E'
-        'xecutionEngineE',
-        CuteMixin._addressOf(engine),
-    )
+        'xecutionEngineE', CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(
@@ -185,12 +184,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_qsTranslate(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions18method_qsTranslateEPKNS_14Functio'
-        'nObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'nObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -238,12 +236,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_qsTranslateNoOp(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions22method_qsTranslateNoOpEPKNS_14Fun'
-        'ctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -290,12 +287,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::GlobalExtensions::method_qsTr(const FunctionObject
     #      *b, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions11method_qsTrEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -343,12 +339,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_qsTrNoOp(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions15method_qsTrNoOpEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -396,12 +391,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_qsTrId(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions13method_qsTrIdEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -449,12 +443,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_qsTrIdNoOp(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions17method_qsTrIdNoOpEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -501,12 +494,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     """
     #  ReturnedValue QV4::GlobalExtensions::method_gc(const FunctionObject
     #      *b, const Value *thisObject, const Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions9method_gcEPKNS_14FunctionObjectEPK'
-        'NS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'NS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   @staticmethod
   @overload(
@@ -554,12 +546,11 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     #  ReturnedValue QV4::GlobalExtensions::method_string_arg(const
     #      FunctionObject *b, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV416GlobalExtensions17method_string_argEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -625,9 +616,8 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-globalextensions.html#GlobalExtensions
     """
     #  QV4::GlobalExtensions::GlobalExtensions()
-    self._noteCreation(GlobalExtensions, lambda: Rituals.call(
-        'ritual_ZN3QV416GlobalExtensionsC1Ev',
-    ))
+    self._noteCreation(GlobalExtensions, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV416GlobalExtensionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: GlobalExtensions) -> None:
@@ -648,9 +638,9 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::GlobalExtensions::GlobalExtensions(const QV4::GlobalExtensions
     #      &other)
-    self._noteCreation(GlobalExtensions, lambda: Rituals.call(
-        'ritual_ZN3QV416GlobalExtensionsC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(GlobalExtensions, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV416GlobalExtensionsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

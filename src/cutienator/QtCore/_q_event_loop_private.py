@@ -233,9 +233,8 @@ class QEventLoopPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qeventloopprivate.html#QEventLoopPrivate
     """
     #  QEventLoopPrivate::QEventLoopPrivate()
-    self._noteCreation(QEventLoopPrivate, lambda: Rituals.call(
-        'ritual_ZN17QEventLoopPrivateC1Ev',
-    ))
+    self._noteCreation(QEventLoopPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QEventLoopPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

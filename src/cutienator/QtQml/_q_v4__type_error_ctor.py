@@ -96,11 +96,10 @@ class TypeErrorCtor(QV4.ErrorCtor):
     """
     #  QV4::Object *QV4::TypeErrorCtor::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV413TypeErrorCtor16defaultPrototypeEPNS_15ExecutionEngi'
-        'neE',
-        CuteMixin._addressOf(e),
-    )
+        'neE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

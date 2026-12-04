@@ -152,10 +152,9 @@ class QmlHumidityReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlHumidityReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QmlHumidityReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN18QmlHumidityReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_relativeHumidity_offset() -> int:
@@ -167,10 +166,10 @@ class QmlHumidityReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlhumidityreading.html
     """
     #  size_t QmlHumidityReading::_qt_property_m_relativeHumidity_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReading38_qt_property_m_relativeHumidity_off'
-        'setEv',
-    )
+        'setEv')
 
   @staticmethod
   def _qt_property_m_absoluteHumidity_offset() -> int:
@@ -182,10 +181,10 @@ class QmlHumidityReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlhumidityreading.html
     """
     #  size_t QmlHumidityReading::_qt_property_m_absoluteHumidity_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReading38_qt_property_m_absoluteHumidity_off'
-        'setEv',
-    )
+        'setEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,10 +344,10 @@ class QmlHumidityReading(QmlSensorReading):
       object.
     """
     #  QmlHumidityReading::QmlHumidityReading(QHumiditySensor *sensor)
-    self._noteCreation(QmlHumidityReading, lambda: Rituals.call(
+    self._noteCreation(QmlHumidityReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReadingC1EP15QHumiditySensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

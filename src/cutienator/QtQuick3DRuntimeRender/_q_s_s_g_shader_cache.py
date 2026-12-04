@@ -154,7 +154,9 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSSGShaderCache::resourceFolder()
-    address = Rituals.call('ritual_ZN15QSSGShaderCache14resourceFolderEv')
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN15QSSGShaderCache14resourceFolderEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -173,9 +175,9 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSSGShaderCache::shaderCollectionFile()
-    address = Rituals.call(
-        'ritual_ZN15QSSGShaderCache20shaderCollectionFileEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN15QSSGShaderCache20shaderCollectionFileEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -194,9 +196,9 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QSSGShaderCache::particleShaderCollectionFile()
-    address = Rituals.call(
-        'ritual_ZN15QSSGShaderCache28particleShaderCollectionFileEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN15QSSGShaderCache28particleShaderCollectionFileEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -229,11 +231,10 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGShaderCache::initBakerForPersistentUse(QShaderBaker *baker,
     #      QRhi *rhi)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGShaderCache25initBakerForPersistentUseEP12QShaderBa'
-        'kerP4QRhi',
-        CuteMixin._addressOf(baker), CuteMixin._addressOf(rhi),
-    )
+        'kerP4QRhi', CuteMixin._addressOf(baker), CuteMixin._addressOf(rhi))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -233,9 +233,8 @@ class QProtobufJsonSerializer(QAbstractProtobufSerializer):
     https://doc.qt.io/qt-6/qprotobufjsonserializer.html
     """
     #  QProtobufJsonSerializer::QProtobufJsonSerializer()
-    self._noteCreation(QProtobufJsonSerializer, lambda: Rituals.call(
-        'ritual_ZN23QProtobufJsonSerializerC1Ev',
-    ))
+    self._noteCreation(QProtobufJsonSerializer, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN23QProtobufJsonSerializerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

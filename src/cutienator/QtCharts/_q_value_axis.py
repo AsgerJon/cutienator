@@ -139,10 +139,9 @@ class QValueAxis(QAbstractAxis):
       The text Qt gave back.
     """
     #  QString QValueAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QValueAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QValueAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,10 +501,9 @@ class QValueAxis(QAbstractAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QValueAxis::QValueAxis(QValueAxisPrivate &d, QObject *parent)
-    self._noteCreation(QValueAxis, lambda: Rituals.call(
-        'ritual_ZN10QValueAxisC1ER17QValueAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QValueAxisC1ER17QValueAxisPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -525,10 +523,9 @@ class QValueAxis(QAbstractAxis):
       object. May be left out, as in Qt: it is then None.
     """
     #  QValueAxis::QValueAxis(QObject *parent)
-    self._noteCreation(QValueAxis, lambda: Rituals.call(
-        'ritual_ZN10QValueAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN10QValueAxisC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

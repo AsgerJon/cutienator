@@ -154,10 +154,9 @@ class QPieSlice(QObject):
       The text Qt gave back.
     """
     #  QString QPieSlice::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QPieSlice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9QPieSlice2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,10 +710,9 @@ class QPieSlice(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPieSlice::QPieSlice(QObject *parent)
-    self._noteCreation(QPieSlice, lambda: Rituals.call(
-        'ritual_ZN9QPieSliceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9QPieSliceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, float)
   @overload(str, float, QObject)
@@ -745,10 +743,9 @@ class QPieSlice(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPieSlice::QPieSlice(QString label, qreal value, QObject *parent)
-    self._noteCreation(QPieSlice, lambda: Rituals.call(
-        'ritual_ZN9QPieSliceC1E7QStringdP7QObject',
-        label, value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN9QPieSliceC1E7QStringdP7QObject', label, value,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

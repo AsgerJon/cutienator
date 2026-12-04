@@ -204,9 +204,8 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
     https://doc.qt.io/qt-6/qtprivate-metaanddataentries.html
     """
     #  QtPrivate::MetaAndDataEntries::MetaAndDataEntries()
-    self._noteCreation(MetaAndDataEntries, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18MetaAndDataEntriesC1Ev',
-    ))
+    self._noteCreation(MetaAndDataEntries, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate18MetaAndDataEntriesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MetaAndDataEntries) -> None:
@@ -227,10 +226,9 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
     """
     #  QtPrivate::MetaAndDataEntries::MetaAndDataEntries(const
     #      QtPrivate::MetaAndDataEntries &other)
-    self._noteCreation(MetaAndDataEntries, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate18MetaAndDataEntriesC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(MetaAndDataEntries, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate18MetaAndDataEntriesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

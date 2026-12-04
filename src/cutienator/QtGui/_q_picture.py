@@ -334,10 +334,9 @@ class QPicture(QPaintDevice):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &in, const QPicture &p)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK8QPicture',
-        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZlsR11QDataStreamRK8QPicture',
+        CuteMixin._addressOf(in_), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -370,9 +369,8 @@ class QPicture(QPaintDevice):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QPicture::QPicture(int formatVersion)
-    self._noteCreation(QPicture, lambda: Rituals.call(
-        'ritual_ZN8QPictureC1Ei', formatVersion,
-    ))
+    self._noteCreation(QPicture, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPictureC1Ei', formatVersion))
 
   @overload(THIS)
   def __init__(self, a0: QPicture) -> None:
@@ -390,9 +388,8 @@ class QPicture(QPaintDevice):
       own.
     """
     #  QPicture::QPicture(const QPicture &a0)
-    self._noteCreation(QPicture, lambda: Rituals.call(
-        'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QPicture, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0)))
 
   @overload(QPicturePrivate)
   def __init__(self, data: QPicturePrivate) -> None:
@@ -410,9 +407,9 @@ class QPicture(QPaintDevice):
       change: the change is seen in the object.
     """
     #  QPicture::QPicture(QPicturePrivate &data)
-    self._noteCreation(QPicture, lambda: Rituals.call(
-        'ritual_ZN8QPictureC1ER15QPicturePrivate', self._addressOf(data),
-    ))
+    self._noteCreation(QPicture, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPictureC1ER15QPicturePrivate',
+        self._addressOf(data)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

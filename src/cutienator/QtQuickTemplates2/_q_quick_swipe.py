@@ -150,10 +150,9 @@ class QQuickSwipe(QObject):
       The text Qt gave back.
     """
     #  QString QQuickSwipe::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickSwipe2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN11QQuickSwipe2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,10 +583,10 @@ class QQuickSwipe(QObject):
       object.
     """
     #  QQuickSwipe::QQuickSwipe(QQuickSwipeDelegate *control)
-    self._noteCreation(QQuickSwipe, lambda: Rituals.call(
+    self._noteCreation(QQuickSwipe, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN11QQuickSwipeC1EP19QQuickSwipeDelegate',
-        self._addressOf(control),
-    ))
+        self._addressOf(control)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

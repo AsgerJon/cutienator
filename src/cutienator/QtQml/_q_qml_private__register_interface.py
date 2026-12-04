@@ -321,9 +321,8 @@ class RegisterInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-registerinterface.html
     """
     #  QQmlPrivate::RegisterInterface::RegisterInterface()
-    self._noteCreation(RegisterInterface, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate17RegisterInterfaceC1Ev',
-    ))
+    self._noteCreation(RegisterInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate17RegisterInterfaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegisterInterface) -> None:
@@ -345,10 +344,9 @@ class RegisterInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterInterface::RegisterInterface(const
     #      QQmlPrivate::RegisterInterface &other)
-    self._noteCreation(RegisterInterface, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate17RegisterInterfaceC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RegisterInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate17RegisterInterfaceC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

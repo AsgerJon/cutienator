@@ -79,10 +79,10 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtuniquehandletraits-filedescriptorhandletraits.html
     """
     #  Type QtUniqueHandleTraits::FileDescriptorHandleTraits::invalidValue()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraits12inval'
-        'idValueEv',
-    )
+        'idValueEv')
 
   @staticmethod
   @overload(int)
@@ -102,11 +102,10 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     """
     #  bool QtUniqueHandleTraits::FileDescriptorHandleTraits::close(Type
     #      handle)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraits5closeE'
-        'i',
-        handle,
-    )
+        'i', handle)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,9 +174,9 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     """
     #  QtUniqueHandleTraits::FileDescriptorHandleTraits::
     #      FileDescriptorHandleTraits()
-    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.call(
-        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev',
-    ))
+    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FileDescriptorHandleTraits) -> None:
@@ -202,11 +201,10 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     #  QtUniqueHandleTraits::FileDescriptorHandleTraits::
     #      FileDescriptorHandleTraits(const
     #      QtUniqueHandleTraits::FileDescriptorHandleTraits &other)
-    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.call(
+    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1ERKS0'
-        '_',
-        self._valueOf(other),
-    ))
+        '_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,10 +139,10 @@ class QDiffuseSpecularMaterial(Qt3DRender.QMaterial):
     """
     #  QString Qt3DExtras::QDiffuseSpecularMaterial::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras24QDiffuseSpecularMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,11 +527,10 @@ class QDiffuseSpecularMaterial(Qt3DRender.QMaterial):
     """
     #  Qt3DExtras::QDiffuseSpecularMaterial::QDiffuseSpecularMaterial(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QDiffuseSpecularMaterial, lambda: Rituals.call(
+    self._noteCreation(QDiffuseSpecularMaterial, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras24QDiffuseSpecularMaterialC1EPN8Qt3DCore5QNod'
-        'eE',
-        self._addressOf(parent),
-    ))
+        'eE', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -102,10 +102,10 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSamplerDescription QSGSamplerDescription::fromTexture(QSGTexture
     #      *t)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN21QSGSamplerDescription11fromTextureEP10QSGTexture',
-        CuteMixin._addressOf(t),
-    )
+        CuteMixin._addressOf(t))
     return QSGSamplerDescription._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,9 +318,8 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgsamplerdescription.html#QSGSamplerDescription
     """
     #  QSGSamplerDescription::QSGSamplerDescription()
-    self._noteCreation(QSGSamplerDescription, lambda: Rituals.call(
-        'ritual_ZN21QSGSamplerDescriptionC1Ev',
-    ))
+    self._noteCreation(QSGSamplerDescription, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGSamplerDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSGSamplerDescription) -> None:
@@ -341,9 +340,9 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSamplerDescription::QSGSamplerDescription(const
     #      QSGSamplerDescription &other)
-    self._noteCreation(QSGSamplerDescription, lambda: Rituals.call(
-        'ritual_ZN21QSGSamplerDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGSamplerDescription, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGSamplerDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

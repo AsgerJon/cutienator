@@ -149,10 +149,9 @@ class QStandardItemModel(QAbstractItemModel):
       The text Qt gave back.
     """
     #  QString QStandardItemModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QStandardItemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QStandardItemModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1281,10 +1280,9 @@ class QStandardItemModel(QAbstractItemModel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QStandardItemModel::QStandardItemModel(QObject *parent)
-    self._noteCreation(QStandardItemModel, lambda: Rituals.call(
-        'ritual_ZN18QStandardItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QStandardItemModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(int, int)
   @overload(int, int, QObject)
@@ -1318,10 +1316,9 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  QStandardItemModel::QStandardItemModel(int rows, int columns, QObject
     #      *parent)
-    self._noteCreation(QStandardItemModel, lambda: Rituals.call(
-        'ritual_ZN18QStandardItemModelC1EiiP7QObject',
-        rows, columns, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QStandardItemModelC1EiiP7QObject', rows,
+        columns, self._addressOf(parent, 'QObject')))
 
   @overload(QStandardItemModelPrivate)
   @overload(QStandardItemModelPrivate, QObject)
@@ -1352,11 +1349,10 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  QStandardItemModel::QStandardItemModel(QStandardItemModelPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QStandardItemModel, lambda: Rituals.call(
+    self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QStandardItemModelC1ER25QStandardItemModelPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

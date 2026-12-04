@@ -227,9 +227,8 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrenderimagetexture.html#QSSGRenderImageTexture
     """
     #  QSSGRenderImageTexture::QSSGRenderImageTexture()
-    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.call(
-        'ritual_ZN22QSSGRenderImageTextureC1Ev',
-    ))
+    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRenderImageTextureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderImageTexture) -> None:
@@ -250,9 +249,9 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderImageTexture::QSSGRenderImageTexture(const
     #      QSSGRenderImageTexture &other)
-    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.call(
-        'ritual_ZN22QSSGRenderImageTextureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRenderImageTextureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

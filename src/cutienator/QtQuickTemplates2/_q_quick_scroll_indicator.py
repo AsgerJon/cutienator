@@ -137,10 +137,9 @@ class QQuickScrollIndicator(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickScrollIndicator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickScrollIndicator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN21QQuickScrollIndicator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -171,10 +170,10 @@ class QQuickScrollIndicator(QQuickControl):
     """
     #  QQuickScrollIndicatorAttached
     #      *QQuickScrollIndicator::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN21QQuickScrollIndicator21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickScrollIndicatorAttached
     return QQuickScrollIndicatorAttached._cuteAt(address)
 
@@ -491,10 +490,10 @@ class QQuickScrollIndicator(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickScrollIndicator::QQuickScrollIndicator(QQuickItem *parent)
-    self._noteCreation(QQuickScrollIndicator, lambda: Rituals.call(
+    self._noteCreation(QQuickScrollIndicator, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN21QQuickScrollIndicatorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

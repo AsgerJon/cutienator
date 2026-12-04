@@ -252,9 +252,9 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QRestReply::QRestReply(QNetworkReply *reply)
-    self._noteCreation(QRestReply, lambda: Rituals.call(
-        'ritual_ZN10QRestReplyC1EP13QNetworkReply', self._addressOf(reply),
-    ))
+    self._noteCreation(QRestReply, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QRestReplyC1EP13QNetworkReply',
+        self._addressOf(reply)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

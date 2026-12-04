@@ -167,9 +167,8 @@ class QAbstractExtensionFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractextensionfactory.html
     """
     #  QAbstractExtensionFactory::QAbstractExtensionFactory()
-    self._noteCreation(QAbstractExtensionFactory, lambda: Rituals.call(
-        'ritual_ZN25QAbstractExtensionFactoryC1Ev',
-    ))
+    self._noteCreation(QAbstractExtensionFactory, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QAbstractExtensionFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

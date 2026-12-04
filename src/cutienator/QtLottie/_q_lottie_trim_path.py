@@ -306,9 +306,9 @@ class QLottieTrimPath(QLottieShape):
       Python's own.
     """
     #  QLottieTrimPath::QLottieTrimPath(const QLottieTrimPath &other)
-    self._noteCreation(QLottieTrimPath, lambda: Rituals.call(
-        'ritual_ZN15QLottieTrimPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieTrimPath, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottieTrimPathC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -330,10 +330,9 @@ class QLottieTrimPath(QLottieShape):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieTrimPath::QLottieTrimPath(QLottieBase *parent)
-    self._noteCreation(QLottieTrimPath, lambda: Rituals.call(
-        'ritual_ZN15QLottieTrimPathC1EP11QLottieBase',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieTrimPath, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN15QLottieTrimPathC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

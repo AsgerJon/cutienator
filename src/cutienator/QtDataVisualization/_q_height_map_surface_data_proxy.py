@@ -132,10 +132,10 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QString QHeightMapSurfaceDataProxy::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QHeightMapSurfaceDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,11 +601,11 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(
     #      QHeightMapSurfaceDataProxyPrivate *d, QObject *parent)
-    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1EP33QHeightMapSurfaceDataPr'
-        'oxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        'oxyPrivateP7QObject', self._addressOf(d),
+        self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -628,10 +628,10 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(QObject
     #      *parent)
-    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QImage)
   @overload(QImage, QObject)
@@ -662,10 +662,10 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(const QImage
     #      &image, QObject *parent)
-    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1ERK6QImageP7QObject',
-        self._valueOf(image), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(image), self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -695,10 +695,10 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     """
     #  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(const QString
     #      &filename, QObject *parent)
-    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1ERK7QStringP7QObject',
-        filename, self._addressOf(parent, 'QObject'),
-    ))
+        filename, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

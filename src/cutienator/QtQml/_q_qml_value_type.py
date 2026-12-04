@@ -298,9 +298,8 @@ class QQmlValueType(QDynamicMetaObjectData):
     Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#QQmlValueType
     """
     #  QQmlValueType::QQmlValueType()
-    self._noteCreation(QQmlValueType, lambda: Rituals.call(
-        'ritual_ZN13QQmlValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlValueTypeC1Ev'))
 
   @overload(QMetaType, QMetaObject)
   @overload(QMetaType, NoneType)
@@ -329,11 +328,10 @@ class QQmlValueType(QDynamicMetaObjectData):
     """
     #  QQmlValueType::QQmlValueType(QMetaType type, const QMetaObject
     #      *staticMetaObject)
-    self._noteCreation(QQmlValueType, lambda: Rituals.call(
-        'ritual_ZN13QQmlValueTypeC1E9QMetaTypePK11QMetaObject',
-        self._valueOf(type), self._addressOf(staticMetaObject,
-        'QMetaObject'),
-    ))
+    self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlValueTypeC1E9QMetaTypePK11QMetaObject',
+        self._valueOf(type),
+        self._addressOf(staticMetaObject, 'QMetaObject')))
 
   @overload(THIS)
   def __init__(self, other: QQmlValueType) -> None:
@@ -351,9 +349,8 @@ class QQmlValueType(QDynamicMetaObjectData):
       Python's own.
     """
     #  QQmlValueType::QQmlValueType(const QQmlValueType &other)
-    self._noteCreation(QQmlValueType, lambda: Rituals.call(
-        'ritual_ZN13QQmlValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QQmlValueTypeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

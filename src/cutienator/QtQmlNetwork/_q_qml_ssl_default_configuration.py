@@ -136,9 +136,8 @@ class QQmlSslDefaultConfiguration(QQmlSslConfiguration):
     https://doc.qt.io/qt-6/qqmlssldefaultconfiguration.html
     """
     #  QQmlSslDefaultConfiguration::QQmlSslDefaultConfiguration()
-    self._noteCreation(QQmlSslDefaultConfiguration, lambda: Rituals.call(
-        'ritual_ZN27QQmlSslDefaultConfigurationC1Ev',
-    ))
+    self._noteCreation(QQmlSslDefaultConfiguration, lambda: Rituals.callFrom(
+        'QtQmlNetwork', 'ritual_ZN27QQmlSslDefaultConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlSslDefaultConfiguration) -> None:
@@ -159,10 +158,9 @@ class QQmlSslDefaultConfiguration(QQmlSslConfiguration):
     """
     #  QQmlSslDefaultConfiguration::QQmlSslDefaultConfiguration(const
     #      QQmlSslDefaultConfiguration &other)
-    self._noteCreation(QQmlSslDefaultConfiguration, lambda: Rituals.call(
-        'ritual_ZN27QQmlSslDefaultConfigurationC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQmlSslDefaultConfiguration, lambda: Rituals.callFrom(
+        'QtQmlNetwork', 'ritual_ZN27QQmlSslDefaultConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

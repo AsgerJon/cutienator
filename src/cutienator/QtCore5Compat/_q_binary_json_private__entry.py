@@ -336,9 +336,8 @@ class Entry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbinaryjsonprivate-entry.html#Entry
     """
     #  QBinaryJsonPrivate::Entry::Entry()
-    self._noteCreation(Entry, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5EntryC1Ev',
-    ))
+    self._noteCreation(Entry, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5EntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Entry) -> None:
@@ -358,9 +357,9 @@ class Entry(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Entry::Entry(const QBinaryJsonPrivate::Entry
     #      &other)
-    self._noteCreation(Entry, lambda: Rituals.call(
-        'ritual_ZN18QBinaryJsonPrivate5EntryC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Entry, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5EntryC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

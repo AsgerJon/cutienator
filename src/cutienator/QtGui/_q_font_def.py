@@ -535,9 +535,8 @@ class QFontDef(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfontdef.html#QFontDef
     """
     #  QFontDef::QFontDef()
-    self._noteCreation(QFontDef, lambda: Rituals.call(
-        'ritual_ZN8QFontDefC1Ev',
-    ))
+    self._noteCreation(QFontDef, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QFontDefC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QFontDef) -> None:
@@ -555,9 +554,8 @@ class QFontDef(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QFontDef::QFontDef(const QFontDef &other)
-    self._noteCreation(QFontDef, lambda: Rituals.call(
-        'ritual_ZN8QFontDefC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFontDef, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QFontDefC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

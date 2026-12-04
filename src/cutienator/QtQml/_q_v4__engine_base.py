@@ -532,9 +532,8 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-enginebase.html#EngineBase
     """
     #  QV4::EngineBase::EngineBase()
-    self._noteCreation(EngineBase, lambda: Rituals.call(
-        'ritual_ZN3QV410EngineBaseC1Ev',
-    ))
+    self._noteCreation(EngineBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410EngineBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EngineBase) -> None:
@@ -552,9 +551,8 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::EngineBase::EngineBase(const QV4::EngineBase &other)
-    self._noteCreation(EngineBase, lambda: Rituals.call(
-        'ritual_ZN3QV410EngineBaseC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(EngineBase, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410EngineBaseC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,9 @@ class QQuickMultiEffect(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickMultiEffect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickMultiEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickEffects', 'ritual_ZN17QQuickMultiEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1154,10 +1153,9 @@ class QQuickMultiEffect(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMultiEffect::QQuickMultiEffect(QQuickItem *parent)
-    self._noteCreation(QQuickMultiEffect, lambda: Rituals.call(
-        'ritual_ZN17QQuickMultiEffectC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickMultiEffect, lambda: Rituals.callFrom(
+        'QtQuickEffects', 'ritual_ZN17QQuickMultiEffectC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

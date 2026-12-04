@@ -130,10 +130,10 @@ class QQmlGrpcCallOptions(QObject):
     """
     #  QString QtGrpcQuickPrivate::QQmlGrpcCallOptions::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGrpcQuick',
         'ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,10 +335,10 @@ class QQmlGrpcCallOptions(QObject):
     """
     #  QtGrpcQuickPrivate::QQmlGrpcCallOptions::QQmlGrpcCallOptions(QObject
     #      *parent)
-    self._noteCreation(QQmlGrpcCallOptions, lambda: Rituals.call(
+    self._noteCreation(QQmlGrpcCallOptions, lambda: Rituals.callFrom(
+        'QtGrpcQuick',
         'ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptionsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

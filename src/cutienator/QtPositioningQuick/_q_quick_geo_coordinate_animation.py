@@ -156,10 +156,10 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     """
     #  QString QQuickGeoCoordinateAnimation::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN28QQuickGeoCoordinateAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,10 +380,11 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     """
     #  QQuickGeoCoordinateAnimation::QQuickGeoCoordinateAnimation(QObject
     #      *parent)
-    self._noteCreation(QQuickGeoCoordinateAnimation, lambda: Rituals.call(
-        'ritual_ZN28QQuickGeoCoordinateAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickGeoCoordinateAnimation, lambda: Rituals.callFrom(
+            'QtPositioningQuick',
+            'ritual_ZN28QQuickGeoCoordinateAnimationC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

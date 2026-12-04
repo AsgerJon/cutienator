@@ -126,10 +126,10 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     """
     #  QString QQuickWebEngineFaviconDBProvider::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN32QQuickWebEngineFaviconDBProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def identifier() -> str:
@@ -146,9 +146,9 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
       The text Qt gave back.
     """
     #  QString QQuickWebEngineFaviconDBProvider::identifier()
-    return Rituals.call(
-        'ritual_ZN32QQuickWebEngineFaviconDBProvider10identifierEv',
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
+        'ritual_ZN32QQuickWebEngineFaviconDBProvider10identifierEv')
 
   @staticmethod
   @overload(QUrl)
@@ -174,11 +174,10 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     """
     #  QUrl QQuickWebEngineFaviconDBProvider::faviconProviderUrl(const QUrl
     #      &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN32QQuickWebEngineFaviconDBProvider18faviconProviderUrlERK'
-        '4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        '4QUrl', CuteMixin._valueOf(url))
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -271,9 +270,9 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     """
     #  QQuickWebEngineFaviconDBProvider::QQuickWebEngineFaviconDBProvider()
     self._noteCreation(
-        QQuickWebEngineFaviconDBProvider, lambda: Rituals.call(
-            'ritual_ZN32QQuickWebEngineFaviconDBProviderC1Ev',
-        ))
+        QQuickWebEngineFaviconDBProvider, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN32QQuickWebEngineFaviconDBProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

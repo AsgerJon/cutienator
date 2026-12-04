@@ -304,10 +304,9 @@ class QAbstractItemView(QAbstractScrollArea):
       The text Qt gave back.
     """
     #  QString QAbstractItemView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QAbstractItemView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QAbstractItemView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2305,9 +2304,9 @@ class QAbstractItemView(QAbstractScrollArea):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractItemView::QAbstractItemView(QWidget *parent)
-    self._noteCreation(QAbstractItemView, lambda: Rituals.call(
-        'ritual_ZN17QAbstractItemViewC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QAbstractItemView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QAbstractItemViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QAbstractItemViewPrivate)
   @overload(QAbstractItemViewPrivate, QWidget)
@@ -2338,11 +2337,10 @@ class QAbstractItemView(QAbstractScrollArea):
     """
     #  QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
     #      QWidget *parent)
-    self._noteCreation(QAbstractItemView, lambda: Rituals.call(
+    self._noteCreation(QAbstractItemView, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidge'
-        't',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        't', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

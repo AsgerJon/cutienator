@@ -134,9 +134,10 @@ class QShaderProgramBuilderForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qshaderprogrambuilderforeign.html
     """
     #  QShaderProgramBuilderForeign::QShaderProgramBuilderForeign()
-    self._noteCreation(QShaderProgramBuilderForeign, lambda: Rituals.call(
-        'ritual_ZN28QShaderProgramBuilderForeignC1Ev',
-    ))
+    self._noteCreation(
+        QShaderProgramBuilderForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
+            'ritual_ZN28QShaderProgramBuilderForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderProgramBuilderForeign) -> None:
@@ -157,10 +158,11 @@ class QShaderProgramBuilderForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderProgramBuilderForeign::QShaderProgramBuilderForeign(const
     #      QShaderProgramBuilderForeign &other)
-    self._noteCreation(QShaderProgramBuilderForeign, lambda: Rituals.call(
-        'ritual_ZN28QShaderProgramBuilderForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QShaderProgramBuilderForeign, lambda: Rituals.callFrom(
+            'Qt3DQuickRender',
+            'ritual_ZN28QShaderProgramBuilderForeignC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

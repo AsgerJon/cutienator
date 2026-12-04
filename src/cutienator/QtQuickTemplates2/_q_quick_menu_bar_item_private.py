@@ -112,10 +112,10 @@ class QQuickMenuBarItemPrivate(QQuickAbstractButtonPrivate):
     """
     #  QQuickMenuBarItemPrivate
     #      *QQuickMenuBarItemPrivate::get(QQuickMenuBarItem *item)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN24QQuickMenuBarItemPrivate3getEP17QQuickMenuBarItem',
-        CuteMixin._addressOf(item),
-    )
+        CuteMixin._addressOf(item))
     return QQuickMenuBarItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,9 +302,8 @@ class QQuickMenuBarItemPrivate(QQuickAbstractButtonPrivate):
     https://doc.qt.io/qt-6/qquickmenubaritemprivate.html
     """
     #  QQuickMenuBarItemPrivate::QQuickMenuBarItemPrivate()
-    self._noteCreation(QQuickMenuBarItemPrivate, lambda: Rituals.call(
-        'ritual_ZN24QQuickMenuBarItemPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickMenuBarItemPrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN24QQuickMenuBarItemPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,9 +129,8 @@ class QBindingStatusAccessToken(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qbindingstatusaccesstoken.html
     """
     #  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken()
-    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1Ev',
-    ))
+    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBindingStatusAccessToken) -> None:
@@ -153,10 +152,9 @@ class QBindingStatusAccessToken(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken(const
     #      QtPrivate::QBindingStatusAccessToken &other)
-    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,10 +139,9 @@ class QQuick3DFog(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DFog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuick3DFog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN11QQuick3DFog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -844,9 +843,8 @@ class QQuick3DFog(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qquick3dfog.html#QQuick3DFog
     """
     #  QQuick3DFog::QQuick3DFog()
-    self._noteCreation(QQuick3DFog, lambda: Rituals.call(
-        'ritual_ZN11QQuick3DFogC1Ev',
-    ))
+    self._noteCreation(QQuick3DFog, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN11QQuick3DFogC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

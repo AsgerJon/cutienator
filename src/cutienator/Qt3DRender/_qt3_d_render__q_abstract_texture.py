@@ -343,10 +343,9 @@ class QAbstractTexture(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QAbstractTexture::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender16QAbstractTexture2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QAbstractTexture2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1129,10 +1128,10 @@ class QAbstractTexture(Qt3DCore.QNode):
     """
     #  Qt3DRender::QAbstractTexture::QAbstractTexture(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QAbstractTexture, lambda: Rituals.call(
+    self._noteCreation(QAbstractTexture, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QAbstractTextureC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(Target)
   @overload(Target, Qt3DCore.QNode)
@@ -1162,11 +1161,10 @@ class QAbstractTexture(Qt3DCore.QNode):
     """
     #  Qt3DRender::QAbstractTexture::QAbstractTexture(Target target,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractTexture, lambda: Rituals.call(
+    self._noteCreation(QAbstractTexture, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QAbstractTextureC1ENS0_6TargetEPN8Qt3DCore5'
-        'QNodeE',
-        target.value, self._addressOf(parent),
-    ))
+        'QNodeE', target.value, self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'])
   @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'], Qt3DCore.QNode)
@@ -1197,11 +1195,11 @@ class QAbstractTexture(Qt3DCore.QNode):
     """
     #  Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
     #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractTexture, lambda: Rituals.call(
+    self._noteCreation(QAbstractTexture, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QAbstractTextureC1ERNS_23QAbstractTexturePr'
-        'ivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'ivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

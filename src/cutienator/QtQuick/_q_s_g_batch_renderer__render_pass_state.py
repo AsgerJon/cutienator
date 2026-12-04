@@ -299,9 +299,8 @@ class RenderPassState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-renderpassstate.html
     """
     #  QSGBatchRenderer::RenderPassState::RenderPassState()
-    self._noteCreation(RenderPassState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer15RenderPassStateC1Ev',
-    ))
+    self._noteCreation(RenderPassState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer15RenderPassStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RenderPassState) -> None:
@@ -323,10 +322,9 @@ class RenderPassState(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::RenderPassState::RenderPassState(const
     #      QSGBatchRenderer::RenderPassState &other)
-    self._noteCreation(RenderPassState, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer15RenderPassStateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RenderPassState, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer15RenderPassStateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

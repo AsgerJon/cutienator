@@ -125,10 +125,9 @@ class QParameter(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QParameter::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QParameter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QParameter2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,10 +294,10 @@ class QParameter(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QParameter::QParameter(Qt3DCore::QNode *parent)
-    self._noteCreation(QParameter, lambda: Rituals.call(
+    self._noteCreation(QParameter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(str, QVariant)
   @overload(str, QVariant, Qt3DCore.QNode)
@@ -333,11 +332,10 @@ class QParameter(Qt3DCore.QNode):
     """
     #  Qt3DRender::QParameter::QParameter(const QString &name, const QVariant
     #      &value, Qt3DCore::QNode *parent)
-    self._noteCreation(QParameter, lambda: Rituals.call(
+    self._noteCreation(QParameter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERK7QStringRK8QVariantPN8Qt3DCo'
-        're5QNodeE',
-        name, self._valueOf(value), self._addressOf(parent),
-    ))
+        're5QNodeE', name, self._valueOf(value), self._addressOf(parent)))
 
   @overload(str, WAIT['Qt3DRender.QAbstractTexture'])
   @overload(str, NoneType)
@@ -375,11 +373,11 @@ class QParameter(Qt3DCore.QNode):
     """
     #  Qt3DRender::QParameter::QParameter(const QString &name,
     #      QAbstractTexture *texture, Qt3DCore::QNode *parent)
-    self._noteCreation(QParameter, lambda: Rituals.call(
+    self._noteCreation(QParameter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERK7QStringPNS_16QAbstractTextu'
-        'reEPN8Qt3DCore5QNodeE',
-        name, self._addressOf(texture), self._addressOf(parent),
-    ))
+        'reEPN8Qt3DCore5QNodeE', name, self._addressOf(texture),
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QParameterPrivate'])
   @overload(WAIT['Qt3DRender.QParameterPrivate'], Qt3DCore.QNode)
@@ -410,11 +408,10 @@ class QParameter(Qt3DCore.QNode):
     """
     #  Qt3DRender::QParameter::QParameter(QParameterPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QParameter, lambda: Rituals.call(
+    self._noteCreation(QParameter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERNS_17QParameterPrivateEPN8Qt3'
-        'DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

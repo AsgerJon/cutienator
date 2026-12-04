@@ -211,10 +211,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
       object.
     """
     #  QBlitterPaintEngine::QBlitterPaintEngine(QBlittablePlatformPixmap *p)
-    self._noteCreation(QBlitterPaintEngine, lambda: Rituals.call(
+    self._noteCreation(QBlitterPaintEngine, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN19QBlitterPaintEngineC1EP24QBlittablePlatformPixmap',
-        self._addressOf(p),
-    ))
+        self._addressOf(p)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

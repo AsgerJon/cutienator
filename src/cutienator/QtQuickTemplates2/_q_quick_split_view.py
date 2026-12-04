@@ -158,10 +158,9 @@ class QQuickSplitView(QQuickContainer):
       The text Qt gave back.
     """
     #  QString QQuickSplitView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickSplitView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickSplitView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -192,10 +191,10 @@ class QQuickSplitView(QQuickContainer):
     """
     #  QQuickSplitViewAttached
     #      *QQuickSplitView::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN15QQuickSplitView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickSplitViewAttached
     return QQuickSplitViewAttached._cuteAt(address)
 
@@ -393,10 +392,9 @@ class QQuickSplitView(QQuickContainer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickSplitView::QQuickSplitView(QQuickItem *parent)
-    self._noteCreation(QQuickSplitView, lambda: Rituals.call(
-        'ritual_ZN15QQuickSplitViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickSplitView, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN15QQuickSplitViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

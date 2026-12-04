@@ -153,9 +153,8 @@ class QStringViewArg(QtPrivate.ArgBase):
     https://doc.qt.io/qt-6/qtprivate-qstringviewarg.html#QStringViewArg
     """
     #  QtPrivate::QStringViewArg::QStringViewArg()
-    self._noteCreation(QStringViewArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14QStringViewArgC1Ev',
-    ))
+    self._noteCreation(QStringViewArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14QStringViewArgC1Ev'))
 
   @overload(str)
   def __init__(self, v: str) -> None:
@@ -174,9 +173,8 @@ class QStringViewArg(QtPrivate.ArgBase):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QtPrivate::QStringViewArg::QStringViewArg(QStringView v)
-    self._noteCreation(QStringViewArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14QStringViewArgC1E11QStringView', v,
-    ))
+    self._noteCreation(QStringViewArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14QStringViewArgC1E11QStringView', v))
 
   @overload(THIS)
   def __init__(self, other: QStringViewArg) -> None:
@@ -197,9 +195,9 @@ class QStringViewArg(QtPrivate.ArgBase):
     """
     #  QtPrivate::QStringViewArg::QStringViewArg(const
     #      QtPrivate::QStringViewArg &other)
-    self._noteCreation(QStringViewArg, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate14QStringViewArgC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStringViewArg, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate14QStringViewArgC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,10 +125,9 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QDBusArgumentPrivate::checkRead(QDBusArgumentPrivate *d)
-    return Rituals.call(
-        'ritual_ZN20QDBusArgumentPrivate9checkReadEPS_',
-        CuteMixin._addressOf(d),
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN20QDBusArgumentPrivate9checkReadEPS_',
+        CuteMixin._addressOf(d))
 
   @staticmethod
   @overload(THIS)
@@ -154,10 +153,9 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
       A new cute QDBusArgument around the copy Qt gave back. Python owns it.
     """
     #  QDBusArgument QDBusArgumentPrivate::create(QDBusArgumentPrivate *d)
-    address = Rituals.call(
-        'ritual_ZN20QDBusArgumentPrivate6createEPS_',
-        CuteMixin._addressOf(d),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN20QDBusArgumentPrivate6createEPS_',
+        CuteMixin._addressOf(d))
     from . import QDBusArgument
     return QDBusArgument._cuteOwning(address)
 
@@ -185,10 +183,9 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)
-    address = Rituals.call(
-        'ritual_ZN20QDBusArgumentPrivate1dER13QDBusArgument',
-        CuteMixin._addressOf(q),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN20QDBusArgumentPrivate1dER13QDBusArgument',
+        CuteMixin._addressOf(q))
     return QDBusArgumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

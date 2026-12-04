@@ -132,12 +132,12 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #      QDesignerFormWindowInterface *formWindow, QWidget *w, int
     #      *ptrToCurrentType)
     ptrToCurrentType = ctypes.c_int()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18MorphLayoutCommand8canMorphEPK28QDe'
         'signerFormWindowInterfaceP7QWidgetPi',
         CuteMixin._addressOf(formWindow), CuteMixin._addressOf(w),
-        ctypes.addressof(ptrToCurrentType),
-    )
+        ctypes.addressof(ptrToCurrentType))
     return given, ptrToCurrentType.value
 
   @staticmethod
@@ -186,12 +186,12 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  QString qdesigner_internal::MorphLayoutCommand::formatDescription(
     #      QDesignerFormEditorInterface *core, const QWidget *w, int oldType,
     #      int newType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18MorphLayoutCommand17formatDescripti'
         'onEP28QDesignerFormEditorInterfacePK7QWidgetii',
         CuteMixin._addressOf(core), CuteMixin._addressOf(w), oldType,
-        newType,
-    )
+        newType)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,11 +438,10 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     #  qdesigner_internal::MorphLayoutCommand::MorphLayoutCommand(
     #      QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(MorphLayoutCommand, lambda: Rituals.call(
+    self._noteCreation(MorphLayoutCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18MorphLayoutCommandC1EP28QDesignerFo'
-        'rmWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'rmWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

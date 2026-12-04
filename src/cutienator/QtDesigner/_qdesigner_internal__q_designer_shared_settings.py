@@ -131,10 +131,10 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     """
     #  const QStringList &qdesigner_internal::QDesignerSharedSettings::
     #      defaultFormTemplatePaths()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettings24defaultFor'
-        'mTemplatePathsEv',
-    )
+        'mTemplatePathsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -147,10 +147,10 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignersharedsettings.html
     """
     #  void qdesigner_internal::QDesignerSharedSettings::migrateTemplates()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettings16migrateTem'
-        'platesEv',
-    )
+        'platesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,11 +915,10 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::QDesignerSharedSettings::
     #      QDesignerSharedSettings(QDesignerFormEditorInterface *core)
-    self._noteCreation(QDesignerSharedSettings, lambda: Rituals.call(
+    self._noteCreation(QDesignerSharedSettings, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1EP28QDesig'
-        'nerFormEditorInterface',
-        self._addressOf(core),
-    ))
+        'nerFormEditorInterface', self._addressOf(core)))
 
   @overload(THIS)
   def __init__(self, other: QDesignerSharedSettings) -> None:
@@ -942,10 +941,10 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::QDesignerSharedSettings::
     #      QDesignerSharedSettings(const
     #      qdesigner_internal::QDesignerSharedSettings &other)
-    self._noteCreation(QDesignerSharedSettings, lambda: Rituals.call(
+    self._noteCreation(QDesignerSharedSettings, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

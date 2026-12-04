@@ -212,9 +212,8 @@ class Selector(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-selector.html#Selector
     """
     #  QCss::Selector::Selector()
-    self._noteCreation(Selector, lambda: Rituals.call(
-        'ritual_ZN4QCss8SelectorC1Ev',
-    ))
+    self._noteCreation(Selector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss8SelectorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Selector) -> None:
@@ -232,9 +231,8 @@ class Selector(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Selector::Selector(const QCss::Selector &other)
-    self._noteCreation(Selector, lambda: Rituals.call(
-        'ritual_ZN4QCss8SelectorC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Selector, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss8SelectorC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

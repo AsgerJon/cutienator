@@ -129,9 +129,8 @@ class MemberFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-memberfunctionoffsetstruct.html
     """
     #  QV4::Heap::MemberFunctionOffsetStruct::MemberFunctionOffsetStruct()
-    self._noteCreation(MemberFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap26MemberFunctionOffsetStructC1Ev',
-    ))
+    self._noteCreation(MemberFunctionOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap26MemberFunctionOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MemberFunctionOffsetStruct) -> None:
@@ -153,10 +152,9 @@ class MemberFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::MemberFunctionOffsetStruct::MemberFunctionOffsetStruct(
     #      const QV4::Heap::MemberFunctionOffsetStruct &other)
-    self._noteCreation(MemberFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap26MemberFunctionOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::MemberFunctionOffsetStruct'),
-    ))
+    self._noteCreation(MemberFunctionOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap26MemberFunctionOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::MemberFunctionOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

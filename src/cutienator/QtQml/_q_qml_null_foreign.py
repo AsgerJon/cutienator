@@ -147,9 +147,8 @@ class QQmlNullForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlnullforeign.html#QQmlNullForeign
     """
     #  QQmlNullForeign::QQmlNullForeign()
-    self._noteCreation(QQmlNullForeign, lambda: Rituals.call(
-        'ritual_ZN15QQmlNullForeignC1Ev',
-    ))
+    self._noteCreation(QQmlNullForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlNullForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlNullForeign) -> None:
@@ -168,9 +167,8 @@ class QQmlNullForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlNullForeign::QQmlNullForeign(const QQmlNullForeign &other)
-    self._noteCreation(QQmlNullForeign, lambda: Rituals.call(
-        'ritual_ZN15QQmlNullForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlNullForeign, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlNullForeignC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

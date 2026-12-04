@@ -128,10 +128,9 @@ class QSslServer(QTcpServer):
       The text Qt gave back.
     """
     #  QString QSslServer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QSslServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,10 +287,9 @@ class QSslServer(QTcpServer):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSslServer::QSslServer(QObject *parent)
-    self._noteCreation(QSslServer, lambda: Rituals.call(
-        'ritual_ZN10QSslServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSslServer, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN10QSslServerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

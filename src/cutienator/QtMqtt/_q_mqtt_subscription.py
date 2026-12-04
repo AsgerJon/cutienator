@@ -146,10 +146,9 @@ class QMqttSubscription(QObject):
       The text Qt gave back.
     """
     #  QString QMqttSubscription::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QMqttSubscription2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN17QMqttSubscription2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,10 +483,9 @@ class QMqttSubscription(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMqttSubscription::QMqttSubscription(QObject *parent)
-    self._noteCreation(QMqttSubscription, lambda: Rituals.call(
-        'ritual_ZN17QMqttSubscriptionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMqttSubscription, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN17QMqttSubscriptionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

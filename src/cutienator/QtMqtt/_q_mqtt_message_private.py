@@ -347,9 +347,8 @@ class QMqttMessagePrivate(QSharedData):
     https://doc.qt.io/qt-6/qmqttmessageprivate.html#QMqttMessagePrivate
     """
     #  QMqttMessagePrivate::QMqttMessagePrivate()
-    self._noteCreation(QMqttMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QMqttMessagePrivateC1Ev',
-    ))
+    self._noteCreation(QMqttMessagePrivate, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN19QMqttMessagePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMqttMessagePrivate) -> None:
@@ -370,9 +369,9 @@ class QMqttMessagePrivate(QSharedData):
     """
     #  QMqttMessagePrivate::QMqttMessagePrivate(const QMqttMessagePrivate
     #      &other)
-    self._noteCreation(QMqttMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QMqttMessagePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMqttMessagePrivate, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN19QMqttMessagePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

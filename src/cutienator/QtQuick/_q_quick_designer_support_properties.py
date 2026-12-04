@@ -128,12 +128,12 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportProperties::createNewDynamicProperty(QObject
     #      *object, QQmlEngine *engine, const QString &name)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties24createNewDynamicProper'
         'tyEP7QObjectP10QQmlEngineRK7QString',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(engine), name,
-    )
+        CuteMixin._addressOf(engine), name)
 
   @staticmethod
   @overload(QObject, QQmlEngine)
@@ -165,12 +165,12 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportProperties::registerNodeInstanceMetaObject(
     #      QObject *object, QQmlEngine *engine)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties30registerNodeInstanceMe'
         'taObjectEP7QObjectP10QQmlEngine',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(engine),
-    )
+        CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(QObject)
@@ -192,11 +192,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportProperties::registerCustomData(QObject
     #      *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties18registerCustomDataEP7Q'
-        'Object',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'Object', CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QObject, QByteArray)
@@ -232,12 +231,11 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQuickDesignerSupportProperties::getResetValue(QObject
     #      *object, const QQuickDesignerSupport::PropertyName &propertyName)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties13getResetValueEP7QObjec'
-        'tRK10QByteArray',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._valueOf(propertyName),
-    )
+        'tRK10QByteArray', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(propertyName))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -277,12 +275,12 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportProperties::doResetProperty(QObject *object,
     #      QQmlContext *context, const QQuickDesignerSupport::PropertyName
     #      &propertyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties15doResetPropertyEP7QObj'
         'ectP11QQmlContextRK10QByteArray',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName),
-    )
+        CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName))
 
   @staticmethod
   @overload(QObject, QByteArray)
@@ -312,12 +310,11 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickDesignerSupportProperties::hasValidResetBinding(QObject
     #      *object, const QQuickDesignerSupport::PropertyName &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties20hasValidResetBindingEP'
-        '7QObjectRK10QByteArray',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._valueOf(propertyName),
-    )
+        '7QObjectRK10QByteArray', CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(propertyName))
 
   @staticmethod
   @overload(QObject, QQmlContext, QByteArray)
@@ -364,13 +361,13 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     #      QQuickDesignerSupport::PropertyName &propertyName, bool
     #      *hasChanged)
     hasChanged = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties21hasBindingForPropertyE'
         'P7QObjectP11QQmlContextRK10QByteArrayPb',
         CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName),
-        ctypes.addressof(hasChanged),
-    )
+        ctypes.addressof(hasChanged))
     return given, hasChanged.value
 
   @staticmethod
@@ -415,13 +412,13 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     #      *object, QQmlContext *context, const
     #      QQuickDesignerSupport::PropertyName &propertyName, const QString
     #      &expression)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties18setPropertyBindingEP7Q'
         'ObjectP11QQmlContextRK10QByteArrayRK7QString',
         CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName),
-        expression,
-    )
+        expression)
 
   @staticmethod
   @overload(QObject, QQmlContext, QByteArray)
@@ -460,12 +457,12 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportProperties::keepBindingFromGettingDeleted(
     #      QObject *object, QQmlContext *context, const
     #      QQuickDesignerSupport::PropertyName &propertyName)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties29keepBindingFromGetting'
         'DeletedEP7QObjectP11QQmlContextRK10QByteArray',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName),
-    )
+        CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName))
 
   @staticmethod
   @overload(QMetaProperty)
@@ -486,11 +483,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickDesignerSupportProperties::isPropertyQObject(const
     #      QMetaProperty &metaProperty)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties17isPropertyQObjectERK13'
-        'QMetaProperty',
-        CuteMixin._valueOf(metaProperty),
-    )
+        'QMetaProperty', CuteMixin._valueOf(metaProperty))
 
   @staticmethod
   @overload(QMetaProperty, QObject)
@@ -527,12 +523,11 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QQuickDesignerSupportProperties::readQObjectProperty(const
     #      QMetaProperty &metaProperty, QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties19readQObjectPropertyERK'
-        '13QMetaPropertyP7QObject',
-        CuteMixin._valueOf(metaProperty), CuteMixin._addressOf(object,
-        'QObject'),
-    )
+        '13QMetaPropertyP7QObject', CuteMixin._valueOf(metaProperty),
+        CuteMixin._addressOf(object, 'QObject'))
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -556,11 +551,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickDesignerSupportProperties::getPropertyCache(QObject
     #      *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties16getPropertyCacheEP7QOb'
-        'ject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'ject', CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(QByteArray)
@@ -582,11 +576,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickDesignerSupportProperties::isPropertyBlackListed(const
     #      QQuickDesignerSupport::PropertyName &propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties21isPropertyBlackListedE'
-        'RK10QByteArray',
-        CuteMixin._valueOf(propertyName),
-    )
+        'RK10QByteArray', CuteMixin._valueOf(propertyName))
 
   @staticmethod
   @overload(QObject)
@@ -618,11 +611,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     #  QQuickDesignerSupport::PropertyNameList
     #      QQuickDesignerSupportProperties::
     #      propertyNameListForWritableProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties37propertyNameListForWri'
-        'tablePropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        'tablePropertiesEP7QObject', CuteMixin._addressOf(object, 'QObject'))
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -686,12 +678,12 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     if baseName is None:
       from ..QtCore import QByteArray
       baseName = QByteArray()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties16allPropertyNamesEP7QOb'
         'jectRK10QByteArrayP5QListIS1_Ei',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._valueOf(baseName), inspectedObjects, depth,
-    )
+        CuteMixin._valueOf(baseName), inspectedObjects, depth)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -715,11 +707,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickDesignerSupportProperties::hasFullImplementedListInterface(
     #      const QQmlListReference &list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickDesignerSupportProperties31hasFullImplementedList'
-        'InterfaceERK17QQmlListReference',
-        CuteMixin._valueOf(list),
-    )
+        'InterfaceERK17QQmlListReference', CuteMixin._valueOf(list))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -785,9 +776,9 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickdesignersupportproperties.html
     """
     #  QQuickDesignerSupportProperties::QQuickDesignerSupportProperties()
-    self._noteCreation(QQuickDesignerSupportProperties, lambda: Rituals.call(
-        'ritual_ZN31QQuickDesignerSupportPropertiesC1Ev',
-    ))
+    self._noteCreation(
+        QQuickDesignerSupportProperties, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN31QQuickDesignerSupportPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupportProperties) -> None:
@@ -809,10 +800,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDesignerSupportProperties::QQuickDesignerSupportProperties(const
     #      QQuickDesignerSupportProperties &other)
-    self._noteCreation(QQuickDesignerSupportProperties, lambda: Rituals.call(
-        'ritual_ZN31QQuickDesignerSupportPropertiesC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuickDesignerSupportProperties, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN31QQuickDesignerSupportPropertiesC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

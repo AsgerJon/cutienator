@@ -206,10 +206,9 @@ class QGraphicsScene(QObject):
       The text Qt gave back.
     """
     #  QString QGraphicsScene::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QGraphicsScene2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsScene2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1752,10 +1751,9 @@ class QGraphicsScene(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsScene::QGraphicsScene(QObject *parent)
-    self._noteCreation(QGraphicsScene, lambda: Rituals.call(
-        'ritual_ZN14QGraphicsSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QRectF)
   @overload(QRectF, QObject)
@@ -1784,10 +1782,9 @@ class QGraphicsScene(QObject):
     """
     #  QGraphicsScene::QGraphicsScene(const QRectF &sceneRect, QObject
     #      *parent)
-    self._noteCreation(QGraphicsScene, lambda: Rituals.call(
-        'ritual_ZN14QGraphicsSceneC1ERK6QRectFP7QObject',
-        self._valueOf(sceneRect), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsSceneC1ERK6QRectFP7QObject',
+        self._valueOf(sceneRect), self._addressOf(parent, 'QObject')))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QObject)
@@ -1828,10 +1825,9 @@ class QGraphicsScene(QObject):
     """
     #  QGraphicsScene::QGraphicsScene(qreal x, qreal y, qreal width, qreal
     #      height, QObject *parent)
-    self._noteCreation(QGraphicsScene, lambda: Rituals.call(
-        'ritual_ZN14QGraphicsSceneC1EddddP7QObject',
-        x, y, width, height, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EddddP7QObject', x, y,
+        width, height, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1236,9 +1236,8 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#ByteCodeHandler
     """
     #  QV4::Moth::ByteCodeHandler::ByteCodeHandler()
-    self._noteCreation(ByteCodeHandler, lambda: Rituals.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev',
-    ))
+    self._noteCreation(ByteCodeHandler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

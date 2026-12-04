@@ -372,11 +372,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
         own.
       """
       #  bool operator==(const QLastCursorPosition &p1, const QPointF &p2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtGui',
           'ritual_ZeqRKN22QGuiApplicationPrivate19QLastCursorPositionERK7QP'
-          'ointF',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(p2, 'QPointF'),
-      )
+          'ointF', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(p2, 'QPointF'))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -404,11 +404,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
         own.
       """
       #  bool operator!=(const QLastCursorPosition &p1, const QPointF &p2)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtGui',
           'ritual_ZneRKN22QGuiApplicationPrivate19QLastCursorPositionERK7QP'
-          'ointF',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(p2, 'QPointF'),
-      )
+          'ointF', CuteMixin._valueOf(self),
+          CuteMixin._valueOf(p2, 'QPointF'))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -435,9 +435,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       """
       #  QGuiApplicationPrivate::QLastCursorPosition::QLastCursorPosition()
       self._noteCreation(
-          QGuiApplicationPrivate.QLastCursorPosition, lambda: Rituals.call(
-              'ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1Ev',
-          ))
+          QGuiApplicationPrivate.QLastCursorPosition,
+          lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1Ev'))
 
     @overload(QPointF)
     def __init__(self, p: QPointF) -> None:
@@ -459,11 +460,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #  QGuiApplicationPrivate::QLastCursorPosition::
       #      QLastCursorPosition(QPointF p)
       self._noteCreation(
-          QGuiApplicationPrivate.QLastCursorPosition, lambda: Rituals.call(
+          QGuiApplicationPrivate.QLastCursorPosition,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1E7QP'
-              'ointF',
-              self._valueOf(p, 'QPointF'),
-          ))
+              'ointF', self._valueOf(p, 'QPointF')))
 
     @overload(THIS)
     def __init__(
@@ -491,11 +492,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #      QLastCursorPosition(const
       #      QGuiApplicationPrivate::QLastCursorPosition &other)
       self._noteCreation(
-          QGuiApplicationPrivate.QLastCursorPosition, lambda: Rituals.call(
+          QGuiApplicationPrivate.QLastCursorPosition,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -753,12 +754,12 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #      SynthesizedMouseData(const QPointF &p, const QPointF &sp,
       #      QWindow *w)
       self._noteCreation(
-          QGuiApplicationPrivate.SynthesizedMouseData, lambda: Rituals.call(
+          QGuiApplicationPrivate.SynthesizedMouseData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataC1ERK'
-              '7QPointFS3_P7QWindow',
-              self._valueOf(p, 'QPointF'), self._valueOf(sp, 'QPointF'),
-              self._addressOf(w),
-          ))
+              '7QPointFS3_P7QWindow', self._valueOf(p, 'QPointF'),
+              self._valueOf(sp, 'QPointF'), self._addressOf(w)))
 
     @overload(THIS)
     def __init__(
@@ -786,11 +787,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #      SynthesizedMouseData(const
       #      QGuiApplicationPrivate::SynthesizedMouseData &other)
       self._noteCreation(
-          QGuiApplicationPrivate.SynthesizedMouseData, lambda: Rituals.call(
+          QGuiApplicationPrivate.SynthesizedMouseData,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,10 +1038,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #  QGuiApplicationPrivate::TabletPointData::TabletPointData(qint64
       #      devId)
       self._noteCreation(
-          QGuiApplicationPrivate.TabletPointData, lambda: Rituals.call(
+          QGuiApplicationPrivate.TabletPointData, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1Ex',
-              devId,
-          ))
+              devId))
 
     @overload(THIS)
     def __init__(
@@ -1066,10 +1067,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       #  QGuiApplicationPrivate::TabletPointData::TabletPointData(const
       #      QGuiApplicationPrivate::TabletPointData &other)
       self._noteCreation(
-          QGuiApplicationPrivate.TabletPointData, lambda: Rituals.call(
+          QGuiApplicationPrivate.TabletPointData, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1114,11 +1115,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  void QGuiApplicationPrivate::captureGlobalModifierState(QEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate26captureGlobalModifierStateEP6QE'
-        'vent',
-        CuteMixin._addressOf(e),
-    )
+        'vent', CuteMixin._addressOf(e))
 
   @staticmethod
   def platformIntegration() -> Optional[QPlatformIntegration]:
@@ -1137,9 +1137,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QPlatformIntegration *QGuiApplicationPrivate::platformIntegration()
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate19platformIntegrationEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate19platformIntegrationEv')
     from . import QPlatformIntegration
     return QPlatformIntegration._cuteAt(address)
 
@@ -1159,9 +1158,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QPlatformTheme *QGuiApplicationPrivate::platformTheme()
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate13platformThemeEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate13platformThemeEv')
     from . import QPlatformTheme
     return QPlatformTheme._cuteAt(address)
 
@@ -1187,11 +1185,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processMouseEvent(
     #      QWindowSystemInterfacePrivate::MouseEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processMouseEventEPN29QWindowSy'
-        'stemInterfacePrivate10MouseEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10MouseEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.KeyEvent)
@@ -1216,11 +1213,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processKeyEvent(
     #      QWindowSystemInterfacePrivate::KeyEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate15processKeyEventEPN29QWindowSyst'
-        'emInterfacePrivate8KeyEventE',
-        CuteMixin._addressOf(e),
-    )
+        'emInterfacePrivate8KeyEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WheelEvent)
@@ -1244,11 +1240,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processWheelEvent(
     #      QWindowSystemInterfacePrivate::WheelEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processWheelEventEPN29QWindowSy'
-        'stemInterfacePrivate10WheelEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10WheelEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.TouchEvent)
@@ -1272,11 +1267,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processTouchEvent(
     #      QWindowSystemInterfacePrivate::TouchEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processTouchEventEPN29QWindowSy'
-        'stemInterfacePrivate10TouchEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10TouchEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.CloseEvent)
@@ -1300,11 +1294,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processCloseEvent(
     #      QWindowSystemInterfacePrivate::CloseEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processCloseEventEPN29QWindowSy'
-        'stemInterfacePrivate10CloseEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10CloseEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.GeometryChangeEvent)
@@ -1328,11 +1321,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processGeometryChangeEvent(
     #      QWindowSystemInterfacePrivate::GeometryChangeEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate26processGeometryChangeEventEPN29'
         'QWindowSystemInterfacePrivate19GeometryChangeEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.EnterEvent)
@@ -1356,11 +1349,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processEnterEvent(
     #      QWindowSystemInterfacePrivate::EnterEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processEnterEventEPN29QWindowSy'
-        'stemInterfacePrivate10EnterEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10EnterEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.LeaveEvent)
@@ -1384,11 +1376,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processLeaveEvent(
     #      QWindowSystemInterfacePrivate::LeaveEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processLeaveEventEPN29QWindowSy'
-        'stemInterfacePrivate10LeaveEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10LeaveEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.FocusWindowEvent)
@@ -1412,11 +1403,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processFocusWindowEvent(
     #      QWindowSystemInterfacePrivate::FocusWindowEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate23processFocusWindowEventEPN29QWi'
         'ndowSystemInterfacePrivate16FocusWindowEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WindowStateChangedEvent)
@@ -1440,11 +1431,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processWindowStateChangedEvent(
     #      QWindowSystemInterfacePrivate::WindowStateChangedEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate30processWindowStateChangedEventE'
         'PN29QWindowSystemInterfacePrivate23WindowStateChangedEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WindowScreenChangedEvent)
@@ -1468,11 +1459,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processWindowScreenChangedEvent(
     #      QWindowSystemInterfacePrivate::WindowScreenChangedEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate31processWindowScreenChangedEvent'
         'EPN29QWindowSystemInterfacePrivate24WindowScreenChangedEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent)
@@ -1499,12 +1490,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #      QGuiApplicationPrivate::processWindowDevicePixelRatioChangedEvent(
     #      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent
     #      *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate41processWindowDevicePixelRatioCh'
         'angedEventEPN29QWindowSystemInterfacePrivate34WindowDevicePixelRat'
-        'ioChangedEventE',
-        CuteMixin._addressOf(e),
-    )
+        'ioChangedEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent)
@@ -1529,12 +1519,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processSafeAreaMarginsChangedEvent(
     #      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate34processSafeAreaMarginsChangedEv'
         'entEPN29QWindowSystemInterfacePrivate27SafeAreaMarginsChangedEvent'
-        'E',
-        CuteMixin._addressOf(e),
-    )
+        'E', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WindowSystemEvent)
@@ -1558,11 +1547,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processWindowSystemEvent(
     #      QWindowSystemInterfacePrivate::WindowSystemEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate24processWindowSystemEventEPN29QW'
         'indowSystemInterfacePrivate17WindowSystemEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.WindowSystemEvent)
@@ -1586,11 +1575,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processApplicationTermination(
     #      QWindowSystemInterfacePrivate::WindowSystemEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate29processApplicationTerminationEP'
         'N29QWindowSystemInterfacePrivate17WindowSystemEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ScreenOrientationEvent)
@@ -1614,11 +1603,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processScreenOrientationChange(
     #      QWindowSystemInterfacePrivate::ScreenOrientationEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate30processScreenOrientationChangeE'
         'PN29QWindowSystemInterfacePrivate22ScreenOrientationEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ScreenGeometryEvent)
@@ -1642,11 +1631,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processScreenGeometryChange(
     #      QWindowSystemInterfacePrivate::ScreenGeometryEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate27processScreenGeometryChangeEPN2'
         '9QWindowSystemInterfacePrivate19ScreenGeometryEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent)
@@ -1671,12 +1660,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processScreenLogicalDotsPerInchChange(
     #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate37processScreenLogicalDotsPerInch'
         'ChangeEPN29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInch'
-        'EventE',
-        CuteMixin._addressOf(e),
-    )
+        'EventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ScreenRefreshRateEvent)
@@ -1700,11 +1688,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processScreenRefreshRateChange(
     #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate30processScreenRefreshRateChangeE'
         'PN29QWindowSystemInterfacePrivate22ScreenRefreshRateEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ThemeChangeEvent)
@@ -1728,11 +1716,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processThemeChanged(
     #      QWindowSystemInterfacePrivate::ThemeChangeEvent *tce)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate19processThemeChangedEPN29QWindow'
         'SystemInterfacePrivate16ThemeChangeEventE',
-        CuteMixin._addressOf(tce),
-    )
+        CuteMixin._addressOf(tce))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ExposeEvent)
@@ -1756,11 +1744,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processExposeEvent(
     #      QWindowSystemInterfacePrivate::ExposeEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate18processExposeEventEPN29QWindowS'
-        'ystemInterfacePrivate11ExposeEventE',
-        CuteMixin._addressOf(e),
-    )
+        'ystemInterfacePrivate11ExposeEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.PaintEvent)
@@ -1784,11 +1771,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processPaintEvent(
     #      QWindowSystemInterfacePrivate::PaintEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate17processPaintEventEPN29QWindowSy'
-        'stemInterfacePrivate10PaintEventE',
-        CuteMixin._addressOf(e),
-    )
+        'stemInterfacePrivate10PaintEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.FileOpenEvent)
@@ -1812,11 +1798,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processFileOpenEvent(
     #      QWindowSystemInterfacePrivate::FileOpenEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate20processFileOpenEventEPN29QWindo'
-        'wSystemInterfacePrivate13FileOpenEventE',
-        CuteMixin._addressOf(e),
-    )
+        'wSystemInterfacePrivate13FileOpenEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.TabletEvent)
@@ -1840,11 +1825,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processTabletEvent(
     #      QWindowSystemInterfacePrivate::TabletEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate18processTabletEventEPN29QWindowS'
-        'ystemInterfacePrivate11TabletEventE',
-        CuteMixin._addressOf(e),
-    )
+        'ystemInterfacePrivate11TabletEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.TabletEnterProximityEvent)
@@ -1869,11 +1853,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processTabletEnterProximityEvent(
     #      QWindowSystemInterfacePrivate::TabletEnterProximityEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate32processTabletEnterProximityEven'
         'tEPN29QWindowSystemInterfacePrivate25TabletEnterProximityEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.TabletLeaveProximityEvent)
@@ -1898,11 +1882,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processTabletLeaveProximityEvent(
     #      QWindowSystemInterfacePrivate::TabletLeaveProximityEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate32processTabletLeaveProximityEven'
         'tEPN29QWindowSystemInterfacePrivate25TabletLeaveProximityEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.GestureEvent)
@@ -1926,11 +1910,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processGestureEvent(
     #      QWindowSystemInterfacePrivate::GestureEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate19processGestureEventEPN29QWindow'
-        'SystemInterfacePrivate12GestureEventE',
-        CuteMixin._addressOf(e),
-    )
+        'SystemInterfacePrivate12GestureEventE', CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.PlatformPanelEvent)
@@ -1954,11 +1937,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processPlatformPanelEvent(
     #      QWindowSystemInterfacePrivate::PlatformPanelEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate25processPlatformPanelEventEPN29Q'
         'WindowSystemInterfacePrivate18PlatformPanelEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(QWindowSystemInterfacePrivate.ContextMenuEvent)
@@ -1982,11 +1965,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::processContextMenuEvent(
     #      QWindowSystemInterfacePrivate::ContextMenuEvent *e)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate23processContextMenuEventEPN29QWi'
         'ndowSystemInterfacePrivate16ContextMenuEventE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
 
   @staticmethod
   @overload(
@@ -2057,14 +2040,13 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #      *w, const QMimeData *dropData, const QPoint &p, Qt::DropActions
     #      supportedActions, Qt::MouseButtons buttons, Qt::KeyboardModifiers
     #      modifiers)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate11processDragEP7QWindowPK9QMimeDa'
         'taRK6QPoint6QFlagsIN2Qt10DropActionEES8_INS9_11MouseButtonEES8_INS'
-        '9_16KeyboardModifierEE',
-        CuteMixin._addressOf(w), CuteMixin._addressOf(dropData),
-        CuteMixin._valueOf(p), supportedActions.value, buttons.value,
-        modifiers.value,
-    )
+        '9_16KeyboardModifierEE', CuteMixin._addressOf(w),
+        CuteMixin._addressOf(dropData), CuteMixin._valueOf(p),
+        supportedActions.value, buttons.value, modifiers.value)
     from . import QPlatformDragQtResponse
     return QPlatformDragQtResponse._cuteOwning(address)
 
@@ -2137,14 +2119,13 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #      *w, const QMimeData *dropData, const QPoint &p, Qt::DropActions
     #      supportedActions, Qt::MouseButtons buttons, Qt::KeyboardModifiers
     #      modifiers)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate11processDropEP7QWindowPK9QMimeDa'
         'taRK6QPoint6QFlagsIN2Qt10DropActionEES8_INS9_11MouseButtonEES8_INS'
-        '9_16KeyboardModifierEE',
-        CuteMixin._addressOf(w), CuteMixin._addressOf(dropData),
-        CuteMixin._valueOf(p), supportedActions.value, buttons.value,
-        modifiers.value,
-    )
+        '9_16KeyboardModifierEE', CuteMixin._addressOf(w),
+        CuteMixin._addressOf(dropData), CuteMixin._valueOf(p),
+        supportedActions.value, buttons.value, modifiers.value)
     from . import QPlatformDropQtResponse
     return QPlatformDropQtResponse._cuteOwning(address)
 
@@ -2191,12 +2172,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #      QByteArray &eventType, void *message, qintptr *result)
     message = CuteMixin._memoryOf(message, None, True)
     result = ctypes.c_longlong()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate18processNativeEventEP7QWindowRK1'
-        '0QByteArrayPvPx',
-        CuteMixin._addressOf(window), CuteMixin._valueOf(eventType),
-        message[0], ctypes.addressof(result),
-    )
+        '0QByteArrayPvPx', CuteMixin._addressOf(window),
+        CuteMixin._valueOf(eventType), message[0], ctypes.addressof(result))
     return given, result.value
 
   @staticmethod
@@ -2229,11 +2209,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  bool QGuiApplicationPrivate::sendQWindowEventToQPlatformWindow(QWindow
     #      *window, QEvent *event)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate33sendQWindowEventToQPlatformWind'
-        'owEP7QWindowP6QEvent',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(event),
-    )
+        'owEP7QWindowP6QEvent', CuteMixin._addressOf(window),
+        CuteMixin._addressOf(event))
 
   @staticmethod
   @overload(QEvent)
@@ -2255,11 +2235,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  bool QGuiApplicationPrivate::maybeForwardEventToVirtualKeyboard(QEvent
     #      *e)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate34maybeForwardEventToVirtualKeybo'
-        'ardEP6QEvent',
-        CuteMixin._addressOf(e),
-    )
+        'ardEP6QEvent', CuteMixin._addressOf(e))
 
   @staticmethod
   def isUsingVirtualKeyboard() -> bool:
@@ -2270,9 +2249,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html#isUsingVirtualKeyboard
     """
     #  bool QGuiApplicationPrivate::isUsingVirtualKeyboard()
-    return Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate22isUsingVirtualKeyboardEv',
-    )
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QGuiApplicationPrivate22isUsingVirtualKeyboardEv')
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment)
@@ -2306,11 +2285,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Qt::Alignment
     #      QGuiApplicationPrivate::visualAlignment(Qt::LayoutDirection
     #      direction, Qt::Alignment alignment)
-    return Qt.Alignment(Rituals.call(
+    return Qt.Alignment(Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate15visualAlignmentEN2Qt15LayoutDir'
-        'ectionE6QFlagsINS0_13AlignmentFlagEE',
-        direction.value, alignment.value,
-    ))
+        'ectionE6QFlagsINS0_13AlignmentFlagEE', direction.value,
+        alignment.value))
 
   @staticmethod
   def instance() -> Optional[QGuiApplicationPrivate]:
@@ -2328,7 +2307,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QGuiApplicationPrivate *QGuiApplicationPrivate::instance()
-    address = Rituals.call('ritual_ZN22QGuiApplicationPrivate8instanceEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate8instanceEv')
     return QGuiApplicationPrivate._cuteAt(address)
 
   @staticmethod
@@ -2350,10 +2330,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  void QGuiApplicationPrivate::showModalWindow(QWindow *window)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate15showModalWindowEP7QWindow',
-        CuteMixin._addressOf(window),
-    )
+        CuteMixin._addressOf(window))
 
   @staticmethod
   @overload(QWindow)
@@ -2374,10 +2354,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  void QGuiApplicationPrivate::hideModalWindow(QWindow *window)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate15hideModalWindowEP7QWindow',
-        CuteMixin._addressOf(window),
-    )
+        CuteMixin._addressOf(window))
 
   @staticmethod
   @overload(QWindow)
@@ -2398,10 +2378,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  void QGuiApplicationPrivate::updateBlockedStatus(QWindow *window)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate19updateBlockedStatusEP7QWindow',
-        CuteMixin._addressOf(window),
-    )
+        CuteMixin._addressOf(window))
 
   @staticmethod
   def popupCount() -> int:
@@ -2412,7 +2392,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html#popupCount
     """
     #  qsizetype QGuiApplicationPrivate::popupCount()
-    return Rituals.call('ritual_ZN22QGuiApplicationPrivate10popupCountEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate10popupCountEv')
 
   @staticmethod
   def activePopupWindow() -> Optional[QWindow]:
@@ -2430,9 +2411,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QWindow *QGuiApplicationPrivate::activePopupWindow()
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate17activePopupWindowEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate17activePopupWindowEv')
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -2454,10 +2434,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  void QGuiApplicationPrivate::activatePopup(QWindow *popup)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate13activatePopupEP7QWindow',
-        CuteMixin._addressOf(popup),
-    )
+        CuteMixin._addressOf(popup))
 
   @staticmethod
   @overload(QWindow)
@@ -2477,10 +2457,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       object.
     """
     #  bool QGuiApplicationPrivate::closePopup(QWindow *popup)
-    return Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate10closePopupEP7QWindow',
-        CuteMixin._addressOf(popup),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate10closePopupEP7QWindow',
+        CuteMixin._addressOf(popup))
 
   @staticmethod
   def closeAllPopups() -> bool:
@@ -2491,9 +2470,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html#closeAllPopups
     """
     #  bool QGuiApplicationPrivate::closeAllPopups()
-    return Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate14closeAllPopupsEv',
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate14closeAllPopupsEv')
 
   @staticmethod
   @overload(int)
@@ -2520,9 +2498,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  TabletPointData &QGuiApplicationPrivate::tabletDevicePoint(qint64
     #      deviceId)
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate17tabletDevicePointEx', deviceId,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate17tabletDevicePointEx',
+        deviceId)
     return QGuiApplicationPrivate.TabletPointData._cuteAt(address)
 
   @staticmethod
@@ -2542,9 +2520,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QInputDeviceManager *QGuiApplicationPrivate::inputDeviceManager()
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate18inputDeviceManagerEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate18inputDeviceManagerEv')
     from . import QInputDeviceManager
     return QInputDeviceManager._cuteAt(address)
 
@@ -2570,11 +2547,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  void
     #      QGuiApplicationPrivate::applyWindowGeometrySpecificationTo(QWindow
     #      *window)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate34applyWindowGeometrySpecificatio'
-        'nToEP7QWindow',
-        CuteMixin._addressOf(window),
-    )
+        'nToEP7QWindow', CuteMixin._addressOf(window))
 
   @staticmethod
   @overload(Qt.ApplicationState)
@@ -2602,11 +2578,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::setApplicationState(Qt::ApplicationState
     #      state, bool forcePropagate)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QGuiApplicationPrivate19setApplicationStateEN2Qt16Appli'
-        'cationStateEb',
-        state.value, forcePropagate,
-    )
+        'cationStateEb', state.value, forcePropagate)
 
   @staticmethod
   def resetCachedDevicePixelRatio() -> None:
@@ -2617,9 +2592,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html
     """
     #  void QGuiApplicationPrivate::resetCachedDevicePixelRatio()
-    Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate27resetCachedDevicePixelRatioEv',
-    )
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QGuiApplicationPrivate27resetCachedDevicePixelRatioEv')
 
   @staticmethod
   def updatePalette() -> None:
@@ -2630,7 +2605,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html#updatePalette
     """
     #  void QGuiApplicationPrivate::updatePalette()
-    Rituals.call('ritual_ZN22QGuiApplicationPrivate13updatePaletteEv')
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate13updatePaletteEv')
 
   @staticmethod
   def contextMenuEventType() -> QEvent.Type:
@@ -2649,9 +2625,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       gives.
     """
     #  QEvent::Type QGuiApplicationPrivate::contextMenuEventType()
-    return QEvent.Type(Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate20contextMenuEventTypeEv',
-    ))
+    return QEvent.Type(Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QGuiApplicationPrivate20contextMenuEventTypeEv'))
 
   @staticmethod
   def qtGuiThreadPool() -> Optional[QThreadPool]:
@@ -2669,9 +2645,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       no object.
     """
     #  QThreadPool *QGuiApplicationPrivate::qtGuiThreadPool()
-    address = Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate15qtGuiThreadPoolEv',
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate15qtGuiThreadPoolEv')
     from ..QtCore import QThreadPool
     return QThreadPool._cuteAt(address)
 
@@ -2693,10 +2668,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       own.
     """
     #  bool QGuiApplicationPrivate::setPalette(const QPalette &palette)
-    return Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivate10setPaletteERK8QPalette',
-        CuteMixin._valueOf(palette),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate10setPaletteERK8QPalette',
+        CuteMixin._valueOf(palette))
 
   @staticmethod
   def clearPalette() -> None:
@@ -2707,7 +2681,8 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     https://doc.qt.io/qt-6/qguiapplicationprivate.html#clearPalette
     """
     #  void QGuiApplicationPrivate::clearPalette()
-    Rituals.call('ritual_ZN22QGuiApplicationPrivate12clearPaletteEv')
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivate12clearPaletteEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3366,10 +3341,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       takes them: how many they are, and where the first one is.
     """
     #  QGuiApplicationPrivate::QGuiApplicationPrivate(int &argc, char **argv)
-    self._noteCreation(QGuiApplicationPrivate, lambda: Rituals.call(
-        'ritual_ZN22QGuiApplicationPrivateC1ERiPPc',
-        *self._startTextsOf(argv),
-    ))
+    self._noteCreation(QGuiApplicationPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QGuiApplicationPrivateC1ERiPPc',
+        *self._startTextsOf(argv)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

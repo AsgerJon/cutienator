@@ -243,10 +243,10 @@ class QTextEditMimeData(QMimeData):
     """
     #  QTextEditMimeData::QTextEditMimeData(const QTextDocumentFragment
     #      &aFragment)
-    self._noteCreation(QTextEditMimeData, lambda: Rituals.call(
+    self._noteCreation(QTextEditMimeData, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN17QTextEditMimeDataC1ERK21QTextDocumentFragment',
-        self._valueOf(aFragment),
-    ))
+        self._valueOf(aFragment)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

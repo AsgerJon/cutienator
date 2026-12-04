@@ -138,10 +138,9 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickParticleGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickParticleGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN19QQuickParticleGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +338,9 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickParticleGroup::QQuickParticleGroup(QObject *parent)
-    self._noteCreation(QQuickParticleGroup, lambda: Rituals.call(
-        'ritual_ZN19QQuickParticleGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickParticleGroup, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN19QQuickParticleGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

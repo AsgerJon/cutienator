@@ -152,10 +152,9 @@ class QmlProximitySensorReading(QmlSensorReading):
     """
     #  QString QmlProximitySensorReading::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QmlProximitySensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN25QmlProximitySensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_near_offset() -> int:
@@ -167,9 +166,9 @@ class QmlProximitySensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlproximitysensorreading.html
     """
     #  size_t QmlProximitySensorReading::_qt_property_m_near_offset()
-    return Rituals.call(
-        'ritual_ZN25QmlProximitySensorReading26_qt_property_m_near_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN25QmlProximitySensorReading26_qt_property_m_near_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +325,10 @@ class QmlProximitySensorReading(QmlSensorReading):
     """
     #  QmlProximitySensorReading::QmlProximitySensorReading(QProximitySensor
     #      *sensor)
-    self._noteCreation(QmlProximitySensorReading, lambda: Rituals.call(
+    self._noteCreation(QmlProximitySensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN25QmlProximitySensorReadingC1EP16QProximitySensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

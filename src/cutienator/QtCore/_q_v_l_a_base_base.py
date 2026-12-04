@@ -199,9 +199,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qvlabasebase-free_deleter.html#free_deleter
       """
       #  QVLABaseBase::free_deleter::free_deleter()
-      self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.call(
-          'ritual_ZN12QVLABaseBase12free_deleterC1Ev',
-      ))
+      self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVLABaseBase.free_deleter) -> None:
@@ -222,10 +221,9 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
       """
       #  QVLABaseBase::free_deleter::free_deleter(const
       #      QVLABaseBase::free_deleter &other)
-      self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.call(
-          'ritual_ZN12QVLABaseBase12free_deleterC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,9 +390,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvlabasebase.html#QVLABaseBase
     """
     #  QVLABaseBase::QVLABaseBase()
-    self._noteCreation(QVLABaseBase, lambda: Rituals.call(
-        'ritual_ZN12QVLABaseBaseC1Ev',
-    ))
+    self._noteCreation(QVLABaseBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QVLABaseBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QVLABaseBase) -> None:
@@ -412,9 +409,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVLABaseBase::QVLABaseBase(const QVLABaseBase &a0)
-    self._noteCreation(QVLABaseBase, lambda: Rituals.call(
-        'ritual_ZN12QVLABaseBaseC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QVLABaseBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QVLABaseBaseC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

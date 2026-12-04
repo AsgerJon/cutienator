@@ -276,9 +276,9 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(QJsonValue::Type type)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
-        'ritual_ZN16QBinaryJsonValueC1EN10QJsonValue4TypeE', type.value,
-    ))
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QBinaryJsonValueC1EN10QJsonValue4TypeE',
+        type.value))
 
   @overload(bool)
   def __init__(self, b: bool) -> None:
@@ -296,9 +296,8 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(bool b)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
-        'ritual_ZN16QBinaryJsonValueC1Eb', b,
-    ))
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QBinaryJsonValueC1Eb', b))
 
   @overload(float)
   def __init__(self, n: float) -> None:
@@ -316,9 +315,8 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(double n)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
-        'ritual_ZN16QBinaryJsonValueC1Ed', n,
-    ))
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QBinaryJsonValueC1Ed', n))
 
   @overload(str)
   def __init__(self, s: str) -> None:
@@ -337,9 +335,8 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(QString s)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
-        'ritual_ZN16QBinaryJsonValueC1E7QString', s,
-    ))
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QBinaryJsonValueC1E7QString', s))
 
   @overload(QBinaryJsonArray)
   def __init__(self, a: QBinaryJsonArray) -> None:
@@ -358,10 +355,10 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonArray &a)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN16QBinaryJsonValueC1ERK16QBinaryJsonArray',
-        self._addressOf(a),
-    ))
+        self._addressOf(a)))
 
   @overload(QBinaryJsonObject)
   def __init__(self, o: QBinaryJsonObject) -> None:
@@ -380,10 +377,10 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonObject &o)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN16QBinaryJsonValueC1ERK17QBinaryJsonObject',
-        self._addressOf(o),
-    ))
+        self._addressOf(o)))
 
   @overload(
       WAIT['QBinaryJsonPrivate.MutableData'],
@@ -431,11 +428,11 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
     #  QBinaryJsonValue::QBinaryJsonValue(QBinaryJsonPrivate::MutableData *d,
     #      QBinaryJsonPrivate::Base *parent, const QBinaryJsonPrivate::Value
     #      &v)
-    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN16QBinaryJsonValueC1EPN18QBinaryJsonPrivate11MutableDataE'
-        'PNS0_4BaseERKNS0_5ValueE',
-        self._addressOf(d), self._addressOf(parent), self._valueOf(v),
-    ))
+        'PNS0_4BaseERKNS0_5ValueE', self._addressOf(d),
+        self._addressOf(parent), self._valueOf(v)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -124,10 +124,9 @@ class QQmlFileSelector(QObject):
       The text Qt gave back.
     """
     #  QString QQmlFileSelector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlFileSelector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlFileSelector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQmlEngine)
@@ -153,10 +152,9 @@ class QQmlFileSelector(QObject):
       no object.
     """
     #  QQmlFileSelector *QQmlFileSelector::get(QQmlEngine *a0)
-    address = Rituals.call(
-        'ritual_ZN16QQmlFileSelector3getEP10QQmlEngine',
-        CuteMixin._addressOf(engine),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlFileSelector3getEP10QQmlEngine',
+        CuteMixin._addressOf(engine))
     return QQmlFileSelector._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,10 +312,9 @@ class QQmlFileSelector(QObject):
     """
     #  QQmlFileSelector::QQmlFileSelector(QQmlEngine *engine, QObject
     #      *parent)
-    self._noteCreation(QQmlFileSelector, lambda: Rituals.call(
-        'ritual_ZN16QQmlFileSelectorC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlFileSelector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlFileSelectorC1EP10QQmlEngineP7QObject',
+        self._addressOf(engine), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

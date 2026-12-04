@@ -156,10 +156,9 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     """
     #  QString QDeclarativeGeoMapItemView::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QDeclarativeGeoMapItemView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN26QDeclarativeGeoMapItemView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,10 +855,10 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     """
     #  QDeclarativeGeoMapItemView::QDeclarativeGeoMapItemView(QQuickItem
     #      *parent)
-    self._noteCreation(QDeclarativeGeoMapItemView, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoMapItemView, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN26QDeclarativeGeoMapItemViewC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

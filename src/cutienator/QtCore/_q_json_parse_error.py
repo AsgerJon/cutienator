@@ -217,9 +217,8 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qjsonparseerror.html#QJsonParseError
     """
     #  QJsonParseError::QJsonParseError()
-    self._noteCreation(QJsonParseError, lambda: Rituals.call(
-        'ritual_ZN15QJsonParseErrorC1Ev',
-    ))
+    self._noteCreation(QJsonParseError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJsonParseErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QJsonParseError) -> None:
@@ -238,9 +237,8 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QJsonParseError::QJsonParseError(const QJsonParseError &other)
-    self._noteCreation(QJsonParseError, lambda: Rituals.call(
-        'ritual_ZN15QJsonParseErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QJsonParseError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJsonParseErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -278,9 +278,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcosmeticstroker-point.html#Point
       """
       #  QCosmeticStroker::Point::Point()
-      self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.call(
-          'ritual_ZN16QCosmeticStroker5PointC1Ev',
-      ))
+      self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QCosmeticStroker5PointC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCosmeticStroker.Point) -> None:
@@ -299,9 +298,9 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QCosmeticStroker::Point::Point(const QCosmeticStroker::Point &other)
-      self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.call(
-          'ritual_ZN16QCosmeticStroker5PointC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QCosmeticStroker5PointC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,9 +474,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcosmeticstroker-pointf.html#PointF
       """
       #  QCosmeticStroker::PointF::PointF()
-      self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.call(
-          'ritual_ZN16QCosmeticStroker6PointFC1Ev',
-      ))
+      self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QCosmeticStroker6PointFC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCosmeticStroker.PointF) -> None:
@@ -497,9 +495,9 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       """
       #  QCosmeticStroker::PointF::PointF(const QCosmeticStroker::PointF
       #      &other)
-      self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.call(
-          'ritual_ZN16QCosmeticStroker6PointFC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN16QCosmeticStroker6PointFC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1017,9 +1015,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCosmeticStroker::QCosmeticStroker(const QCosmeticStroker &other)
-    self._noteCreation(QCosmeticStroker, lambda: Rituals.call(
-        'ritual_ZN16QCosmeticStrokerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCosmeticStroker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QCosmeticStrokerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -185,10 +185,10 @@ class QProcessEnvironmentPrivate(QSharedData):
       #  QProcessEnvironmentPrivate::MutexLocker::MutexLocker(const
       #      QProcessEnvironmentPrivate *d)
       self._noteCreation(
-          QProcessEnvironmentPrivate.MutexLocker, lambda: Rituals.call(
+          QProcessEnvironmentPrivate.MutexLocker, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN26QProcessEnvironmentPrivate11MutexLockerC1EPKS_',
-              self._addressOf(d),
-          ))
+              self._addressOf(d)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,11 +320,11 @@ class QProcessEnvironmentPrivate(QSharedData):
       #      OrderedMutexLocker(const QProcessEnvironmentPrivate *d1, const
       #      QProcessEnvironmentPrivate *d2)
       self._noteCreation(
-          QProcessEnvironmentPrivate.OrderedMutexLocker, lambda: Rituals.call(
+          QProcessEnvironmentPrivate.OrderedMutexLocker,
+          lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN26QProcessEnvironmentPrivate18OrderedMutexLockerC1E'
-              'PKS_S2_',
-              self._addressOf(d1), self._addressOf(d2),
-          ))
+              'PKS_S2_', self._addressOf(d1), self._addressOf(d2)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,10 +377,10 @@ class QProcessEnvironmentPrivate(QSharedData):
     """
     #  QProcessEnvironment QProcessEnvironmentPrivate::fromList(const
     #      QStringList &list)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN26QProcessEnvironmentPrivate8fromListERK5QListI7QStringE',
-        CuteMixin._valueOf(list),
-    )
+        CuteMixin._valueOf(list))
     from . import QProcessEnvironment
     return QProcessEnvironment._cuteOwning(address)
 
@@ -605,9 +605,8 @@ class QProcessEnvironmentPrivate(QSharedData):
     https://doc.qt.io/qt-6/qprocessenvironmentprivate.html
     """
     #  QProcessEnvironmentPrivate::QProcessEnvironmentPrivate()
-    self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.call(
-        'ritual_ZN26QProcessEnvironmentPrivateC1Ev',
-    ))
+    self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QProcessEnvironmentPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QProcessEnvironmentPrivate) -> None:
@@ -628,9 +627,9 @@ class QProcessEnvironmentPrivate(QSharedData):
     """
     #  QProcessEnvironmentPrivate::QProcessEnvironmentPrivate(const
     #      QProcessEnvironmentPrivate &other)
-    self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.call(
-        'ritual_ZN26QProcessEnvironmentPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QProcessEnvironmentPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -349,10 +349,10 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(const QGeoTileSpec
     #      &spec)
-    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN24QGeoTiledMapReplyPrivateC1ERK12QGeoTileSpec',
-        self._valueOf(spec),
-    ))
+        self._valueOf(spec)))
 
   @overload(QGeoTiledMapReply.Error, str)
   def __init__(
@@ -380,11 +380,10 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(
     #      QGeoTiledMapReply::Error error, const QString &errorString)
-    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN24QGeoTiledMapReplyPrivateC1EN17QGeoTiledMapReply5ErrorER'
-        'K7QString',
-        error.value, errorString,
-    ))
+        'K7QString', error.value, errorString))
 
   @overload(THIS)
   def __init__(self, other: QGeoTiledMapReplyPrivate) -> None:
@@ -405,9 +404,9 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(const
     #      QGeoTiledMapReplyPrivate &other)
-    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN24QGeoTiledMapReplyPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QGeoTiledMapReplyPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

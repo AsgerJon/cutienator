@@ -135,10 +135,9 @@ class QVideoWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QVideoWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QVideoWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimediaWidgets', 'ritual_ZN12QVideoWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +345,9 @@ class QVideoWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVideoWidget::QVideoWidget(QWidget *parent)
-    self._noteCreation(QVideoWidget, lambda: Rituals.call(
-        'ritual_ZN12QVideoWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QVideoWidget, lambda: Rituals.callFrom(
+        'QtMultimediaWidgets', 'ritual_ZN12QVideoWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

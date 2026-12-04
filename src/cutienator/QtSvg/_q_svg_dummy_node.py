@@ -145,9 +145,8 @@ class QSvgDummyNode(QSvgNode):
     Qt's own words: https://doc.qt.io/qt-6/qsvgdummynode.html#QSvgDummyNode
     """
     #  QSvgDummyNode::QSvgDummyNode()
-    self._noteCreation(QSvgDummyNode, lambda: Rituals.call(
-        'ritual_ZN13QSvgDummyNodeC1Ev',
-    ))
+    self._noteCreation(QSvgDummyNode, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgDummyNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

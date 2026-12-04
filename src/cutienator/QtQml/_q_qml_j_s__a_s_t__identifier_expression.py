@@ -248,10 +248,10 @@ class IdentifierExpression(QQmlJS.AST.LeftHandSideExpression):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJS::AST::IdentifierExpression::IdentifierExpression(QStringView n)
-    self._noteCreation(IdentifierExpression, lambda: Rituals.call(
+    self._noteCreation(IdentifierExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST20IdentifierExpressionC1E11QStringView',
-        self._addressOf(pool), n,
-    ))
+        self._addressOf(pool), n))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

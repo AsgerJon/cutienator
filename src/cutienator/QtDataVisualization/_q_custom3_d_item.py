@@ -132,10 +132,9 @@ class QCustom3DItem(QObject):
       The text Qt gave back.
     """
     #  QString QCustom3DItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QCustom3DItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN13QCustom3DItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,10 +565,10 @@ class QCustom3DItem(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate *d, QObject *parent)
-    self._noteCreation(QCustom3DItem, lambda: Rituals.call(
+    self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN13QCustom3DItemC1EP20QCustom3DItemPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -589,10 +588,9 @@ class QCustom3DItem(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCustom3DItem::QCustom3DItem(QObject *parent)
-    self._noteCreation(QCustom3DItem, lambda: Rituals.call(
-        'ritual_ZN13QCustom3DItemC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN13QCustom3DItemC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, QVector3D, QVector3D, QQuaternion, QImage)
   @overload(str, QVector3D, QVector3D, QQuaternion, QImage, QObject)
@@ -643,13 +641,12 @@ class QCustom3DItem(QObject):
     #  QCustom3DItem::QCustom3DItem(const QString &meshFile, const QVector3D
     #      &position, const QVector3D &scaling, const QQuaternion &rotation,
     #      const QImage &texture, QObject *parent)
-    self._noteCreation(QCustom3DItem, lambda: Rituals.call(
+    self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN13QCustom3DItemC1ERK7QStringRK9QVector3DS5_RK11QQuaternio'
-        'nRK6QImageP7QObject',
-        meshFile, self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation), self._valueOf(texture),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'nRK6QImageP7QObject', meshFile, self._valueOf(position),
+        self._valueOf(scaling), self._valueOf(rotation),
+        self._valueOf(texture), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

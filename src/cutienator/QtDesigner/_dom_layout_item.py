@@ -821,9 +821,8 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domlayoutitem.html#DomLayoutItem
     """
     #  DomLayoutItem::DomLayoutItem()
-    self._noteCreation(DomLayoutItem, lambda: Rituals.call(
-        'ritual_ZN13DomLayoutItemC1Ev',
-    ))
+    self._noteCreation(DomLayoutItem, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13DomLayoutItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,10 +150,9 @@ class QmlLightSensorReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlLightSensorReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QmlLightSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN21QmlLightSensorReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_illuminance_offset() -> int:
@@ -165,10 +164,10 @@ class QmlLightSensorReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmllightsensorreading.html
     """
     #  size_t QmlLightSensorReading::_qt_property_m_illuminance_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN21QmlLightSensorReading33_qt_property_m_illuminance_offse'
-        'tEv',
-    )
+        'tEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,10 +320,10 @@ class QmlLightSensorReading(QmlSensorReading):
       object.
     """
     #  QmlLightSensorReading::QmlLightSensorReading(QLightSensor *sensor)
-    self._noteCreation(QmlLightSensorReading, lambda: Rituals.call(
+    self._noteCreation(QmlLightSensorReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN21QmlLightSensorReadingC1EP12QLightSensor',
-        self._addressOf(sensor),
-    ))
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

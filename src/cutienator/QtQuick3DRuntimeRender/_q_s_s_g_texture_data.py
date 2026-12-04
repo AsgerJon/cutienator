@@ -199,9 +199,8 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgtexturedata.html#QSSGTextureData
     """
     #  QSSGTextureData::QSSGTextureData()
-    self._noteCreation(QSSGTextureData, lambda: Rituals.call(
-        'ritual_ZN15QSSGTextureDataC1Ev',
-    ))
+    self._noteCreation(QSSGTextureData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGTextureDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGTextureData) -> None:
@@ -220,9 +219,9 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGTextureData::QSSGTextureData(const QSSGTextureData &other)
-    self._noteCreation(QSSGTextureData, lambda: Rituals.call(
-        'ritual_ZN15QSSGTextureDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGTextureData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGTextureDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

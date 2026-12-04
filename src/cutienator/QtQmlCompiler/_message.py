@@ -245,9 +245,8 @@ class Message(QQmlJS.DiagnosticMessage):
     Qt's own words: https://doc.qt.io/qt-6/message.html#Message
     """
     #  Message::Message()
-    self._noteCreation(Message, lambda: Rituals.call(
-        'ritual_ZN7MessageC1Ev',
-    ))
+    self._noteCreation(Message, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN7MessageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Message) -> None:
@@ -265,9 +264,8 @@ class Message(QQmlJS.DiagnosticMessage):
       own.
     """
     #  Message::Message(const Message &other)
-    self._noteCreation(Message, lambda: Rituals.call(
-        'ritual_ZN7MessageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Message, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN7MessageC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

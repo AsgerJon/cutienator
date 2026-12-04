@@ -409,11 +409,11 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
     """
     #  QtGraphicsAnchorLayout::AnchorVertexPair::AnchorVertexPair(
     #      AnchorVertex *v1, AnchorVertex *v2, AnchorData *data)
-    self._noteCreation(AnchorVertexPair, lambda: Rituals.call(
+    self._noteCreation(AnchorVertexPair, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1EPNS_12Anchor'
-        'VertexES2_PNS_10AnchorDataE',
-        self._addressOf(v1), self._addressOf(v2), self._addressOf(data),
-    ))
+        'VertexES2_PNS_10AnchorDataE', self._addressOf(v1),
+        self._addressOf(v2), self._addressOf(data)))
 
   @overload(THIS)
   def __init__(self, other: AnchorVertexPair) -> None:
@@ -435,10 +435,10 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
     """
     #  QtGraphicsAnchorLayout::AnchorVertexPair::AnchorVertexPair(const
     #      QtGraphicsAnchorLayout::AnchorVertexPair &other)
-    self._noteCreation(AnchorVertexPair, lambda: Rituals.call(
+    self._noteCreation(AnchorVertexPair, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

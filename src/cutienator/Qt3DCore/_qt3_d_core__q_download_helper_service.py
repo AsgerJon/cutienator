@@ -138,10 +138,9 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
     """
     #  QString Qt3DCore::QDownloadHelperService::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore22QDownloadHelperService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore22QDownloadHelperService2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QUrl)
@@ -167,11 +166,10 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
     """
     #  QString Qt3DCore::QDownloadHelperService::urlToLocalFileOrQrc(const
     #      QUrl &url)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore22QDownloadHelperService19urlToLocalFileOrQrcERK'
-        '4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        '4QUrl', CuteMixin._valueOf(url))
 
   @staticmethod
   @overload(QUrl)
@@ -190,10 +188,10 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  bool Qt3DCore::QDownloadHelperService::isLocal(const QUrl &url)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore22QDownloadHelperService7isLocalERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        CuteMixin._valueOf(url))
 
   @staticmethod
   @overload(WAIT['Qt3DCore.QAspectEngine'])
@@ -225,11 +223,10 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
     #  QDownloadHelperService
     #      *Qt3DCore::QDownloadHelperService::getService(QAspectEngine
     #      *engine)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore22QDownloadHelperService10getServiceEPNS_13QAspe'
-        'ctEngineE',
-        CuteMixin._addressOf(engine),
-    )
+        'ctEngineE', CuteMixin._addressOf(engine))
     return QDownloadHelperService._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +313,10 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
     """
     #  Qt3DCore::QDownloadHelperService::QDownloadHelperService(const QString
     #      &description)
-    self._noteCreation(QDownloadHelperService, lambda: Rituals.call(
+    self._noteCreation(QDownloadHelperService, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore22QDownloadHelperServiceC1ERK7QString',
-        description,
-    ))
+        description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

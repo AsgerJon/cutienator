@@ -865,10 +865,10 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutItem::QGridLayoutItem(int row, int column, int rowSpan, int
     #      columnSpan, Qt::Alignment alignment)
-    self._noteCreation(QGridLayoutItem, lambda: Rituals.call(
+    self._noteCreation(QGridLayoutItem, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QGridLayoutItemC1Eiiii6QFlagsIN2Qt13AlignmentFlagEE',
-        row, column, rowSpan, columnSpan, alignment.value,
-    ))
+        row, column, rowSpan, columnSpan, alignment.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

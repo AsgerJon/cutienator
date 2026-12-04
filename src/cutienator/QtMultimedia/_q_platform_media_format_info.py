@@ -300,10 +300,10 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
         A new cute QDebug around the copy Qt gave back. Python owns it.
       """
       #  QDebug operator<<(QDebug dbg, const CodecMap &m)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtMultimedia',
           'ritual_Zls6QDebugRKN24QPlatformMediaFormatInfo8CodecMapE',
-          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-      )
+          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -332,9 +332,9 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QPlatformMediaFormatInfo::CodecMap::CodecMap()
       self._noteCreation(
-          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.call(
-              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1Ev',
-          ))
+          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QPlatformMediaFormatInfo.CodecMap) -> None:
@@ -357,10 +357,10 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
       #  QPlatformMediaFormatInfo::CodecMap::CodecMap(const
       #      QPlatformMediaFormatInfo::CodecMap &other)
       self._noteCreation(
-          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.call(
+          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,9 +724,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformmediaformatinfo.html
     """
     #  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo()
-    self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.call(
-        'ritual_ZN24QPlatformMediaFormatInfoC1Ev',
-    ))
+    self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN24QPlatformMediaFormatInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformMediaFormatInfo) -> None:
@@ -747,9 +746,9 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo(const
     #      QPlatformMediaFormatInfo &other)
-    self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.call(
-        'ritual_ZN24QPlatformMediaFormatInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN24QPlatformMediaFormatInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

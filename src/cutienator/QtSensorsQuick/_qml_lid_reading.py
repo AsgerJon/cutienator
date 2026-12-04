@@ -152,10 +152,9 @@ class QmlLidReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlLidReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QmlLidReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN13QmlLidReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_backClosed_offset() -> int:
@@ -166,9 +165,9 @@ class QmlLidReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmllidreading.html
     """
     #  size_t QmlLidReading::_qt_property_m_backClosed_offset()
-    return Rituals.call(
-        'ritual_ZN13QmlLidReading32_qt_property_m_backClosed_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN13QmlLidReading32_qt_property_m_backClosed_offsetEv')
 
   @staticmethod
   def _qt_property_m_frontClosed_offset() -> int:
@@ -179,9 +178,9 @@ class QmlLidReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmllidreading.html
     """
     #  size_t QmlLidReading::_qt_property_m_frontClosed_offset()
-    return Rituals.call(
-        'ritual_ZN13QmlLidReading33_qt_property_m_frontClosed_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN13QmlLidReading33_qt_property_m_frontClosed_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,9 +330,9 @@ class QmlLidReading(QmlSensorReading):
       object.
     """
     #  QmlLidReading::QmlLidReading(QLidSensor *sensor)
-    self._noteCreation(QmlLidReading, lambda: Rituals.call(
-        'ritual_ZN13QmlLidReadingC1EP10QLidSensor', self._addressOf(sensor),
-    ))
+    self._noteCreation(QmlLidReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN13QmlLidReadingC1EP10QLidSensor',
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

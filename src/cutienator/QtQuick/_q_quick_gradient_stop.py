@@ -127,10 +127,9 @@ class QQuickGradientStop(QObject):
       The text Qt gave back.
     """
     #  QString QQuickGradientStop::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickGradientStop2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickGradientStop2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,10 +331,9 @@ class QQuickGradientStop(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGradientStop::QQuickGradientStop(QObject *parent)
-    self._noteCreation(QQuickGradientStop, lambda: Rituals.call(
-        'ritual_ZN18QQuickGradientStopC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickGradientStop, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickGradientStopC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

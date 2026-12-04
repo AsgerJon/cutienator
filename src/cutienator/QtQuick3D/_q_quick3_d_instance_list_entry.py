@@ -141,10 +141,9 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     """
     #  QString QQuick3DInstanceListEntry::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QQuick3DInstanceListEntry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN25QQuick3DInstanceListEntry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -716,10 +715,10 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     """
     #  QQuick3DInstanceListEntry::QQuick3DInstanceListEntry(QQuick3DObject
     #      *parent)
-    self._noteCreation(QQuick3DInstanceListEntry, lambda: Rituals.call(
+    self._noteCreation(QQuick3DInstanceListEntry, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN25QQuick3DInstanceListEntryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

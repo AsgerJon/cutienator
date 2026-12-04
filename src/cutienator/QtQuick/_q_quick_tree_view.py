@@ -133,10 +133,9 @@ class QQuickTreeView(QQuickTableView):
       The text Qt gave back.
     """
     #  QString QQuickTreeView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickTreeView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTreeView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,9 +383,9 @@ class QQuickTreeView(QQuickTableView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTreeView::QQuickTreeView(QQuickItem *parent)
-    self._noteCreation(QQuickTreeView, lambda: Rituals.call(
-        'ritual_ZN14QQuickTreeViewC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickTreeView, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTreeViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

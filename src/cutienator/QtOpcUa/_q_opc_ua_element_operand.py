@@ -160,10 +160,9 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaElementOperand &lhs, const
     #      QOpcUaElementOperand &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK20QOpcUaElementOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK20QOpcUaElementOperandS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -192,10 +191,9 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaElementOperand &lhs, const
     #      QOpcUaElementOperand &rhs)
-    return Rituals.call(
-        'ritual_ZneRK20QOpcUaElementOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK20QOpcUaElementOperandS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -221,9 +219,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaelementoperand.html#QOpcUaElementOperand
     """
     #  QOpcUaElementOperand::QOpcUaElementOperand()
-    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaElementOperandC1Ev',
-    ))
+    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QOpcUaElementOperand) -> None:
@@ -244,9 +241,9 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaElementOperand::QOpcUaElementOperand(const QOpcUaElementOperand
     #      &a0)
-    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaElementOperandC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(int)
   def __init__(self, index: int) -> None:
@@ -265,9 +262,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QOpcUaElementOperand::QOpcUaElementOperand(quint32 index)
-    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaElementOperandC1Ej', index,
-    ))
+    self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ej', index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

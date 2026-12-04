@@ -254,10 +254,9 @@ class QAccessibleMainWindow(QAccessibleWidgetV2):
       object.
     """
     #  QAccessibleMainWindow::QAccessibleMainWindow(QWidget *widget)
-    self._noteCreation(QAccessibleMainWindow, lambda: Rituals.call(
-        'ritual_ZN21QAccessibleMainWindowC1EP7QWidget',
-        self._addressOf(widget),
-    ))
+    self._noteCreation(QAccessibleMainWindow, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QAccessibleMainWindowC1EP7QWidget',
+        self._addressOf(widget)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

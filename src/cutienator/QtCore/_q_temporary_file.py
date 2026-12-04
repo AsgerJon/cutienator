@@ -117,10 +117,9 @@ class QTemporaryFile(QFile):
       The text Qt gave back.
     """
     #  QString QTemporaryFile::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QTemporaryFile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFile2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -147,9 +146,9 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile *QTemporaryFile::createNativeFile(const QString
     #      &fileName)
-    address = Rituals.call(
-        'ritual_ZN14QTemporaryFile16createNativeFileERK7QString', fileName,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFile16createNativeFileERK7QString',
+        fileName)
     return QTemporaryFile._cuteAt(address)
 
   @staticmethod
@@ -177,10 +176,9 @@ class QTemporaryFile(QFile):
       no object.
     """
     #  QTemporaryFile *QTemporaryFile::createNativeFile(QFile &file)
-    address = Rituals.call(
-        'ritual_ZN14QTemporaryFile16createNativeFileER5QFile',
-        CuteMixin._addressOf(file),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFile16createNativeFileER5QFile',
+        CuteMixin._addressOf(file))
     return QTemporaryFile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,9 +326,8 @@ class QTemporaryFile(QFile):
     Qt's own words: https://doc.qt.io/qt-6/qtemporaryfile.html#QTemporaryFile
     """
     #  QTemporaryFile::QTemporaryFile()
-    self._noteCreation(QTemporaryFile, lambda: Rituals.call(
-        'ritual_ZN14QTemporaryFileC1Ev',
-    ))
+    self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFileC1Ev'))
 
   @overload(str)
   def __init__(self, templateName: str) -> None:
@@ -347,9 +344,8 @@ class QTemporaryFile(QFile):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QTemporaryFile::QTemporaryFile(const QString &templateName)
-    self._noteCreation(QTemporaryFile, lambda: Rituals.call(
-        'ritual_ZN14QTemporaryFileC1ERK7QString', templateName,
-    ))
+    self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QString', templateName))
 
   @overload(QObject)
   @overload(NoneType)
@@ -368,10 +364,9 @@ class QTemporaryFile(QFile):
       object.
     """
     #  QTemporaryFile::QTemporaryFile(QObject *parent)
-    self._noteCreation(QTemporaryFile, lambda: Rituals.call(
-        'ritual_ZN14QTemporaryFileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFileC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, QObject)
   @overload(str, NoneType)
@@ -395,10 +390,9 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile::QTemporaryFile(const QString &templateName, QObject
     #      *parent)
-    self._noteCreation(QTemporaryFile, lambda: Rituals.call(
-        'ritual_ZN14QTemporaryFileC1ERK7QStringP7QObject',
-        templateName, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QStringP7QObject',
+        templateName, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

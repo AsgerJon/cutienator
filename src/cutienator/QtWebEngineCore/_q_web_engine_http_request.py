@@ -451,9 +451,9 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineHttpRequest::QWebEngineHttpRequest(const
     #      QWebEngineHttpRequest &other)
-    self._noteCreation(QWebEngineHttpRequest, lambda: Rituals.call(
-        'ritual_ZN21QWebEngineHttpRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWebEngineHttpRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineHttpRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -277,11 +277,10 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
     #  QSpatialAudioPrivate::QSpatialAudioPlaybackState::
     #      QSpatialAudioPlaybackState(QAudioBuffer buffer, bool playing, int
     #      loops)
-    self._noteCreation(QSpatialAudioPlaybackState, lambda: Rituals.call(
+    self._noteCreation(QSpatialAudioPlaybackState, lambda: Rituals.callFrom(
+        'QtSpatialAudio',
         'ritual_ZN20QSpatialAudioPrivate26QSpatialAudioPlaybackStateC1E12QA'
-        'udioBufferbi',
-        self._valueOf(buffer), playing, loops,
-    ))
+        'udioBufferbi', self._valueOf(buffer), playing, loops))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -113,10 +113,9 @@ class QGyroscope(QSensor):
       The text Qt gave back.
     """
     #  QString QGyroscope::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QGyroscope2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QGyroscope2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,10 +212,9 @@ class QGyroscope(QSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGyroscope::QGyroscope(QObject *parent)
-    self._noteCreation(QGyroscope, lambda: Rituals.call(
-        'ritual_ZN10QGyroscopeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGyroscope, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QGyroscopeC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

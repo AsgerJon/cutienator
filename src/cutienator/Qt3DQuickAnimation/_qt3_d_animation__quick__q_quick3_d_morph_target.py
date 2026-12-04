@@ -130,10 +130,10 @@ class QQuick3DMorphTarget(QObject):
     """
     #  QString Qt3DAnimation::Quick::QQuick3DMorphTarget::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick19QQuick3DMorphTarget2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,10 +251,10 @@ class QQuick3DMorphTarget(QObject):
     """
     #  Qt3DAnimation::Quick::QQuick3DMorphTarget::QQuick3DMorphTarget(QObject
     #      *parent)
-    self._noteCreation(QQuick3DMorphTarget, lambda: Rituals.call(
+    self._noteCreation(QQuick3DMorphTarget, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick19QQuick3DMorphTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

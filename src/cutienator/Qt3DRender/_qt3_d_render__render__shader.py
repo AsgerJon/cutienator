@@ -457,9 +457,8 @@ class Shader(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-shader.html#Shader
     """
     #  Qt3DRender::Render::Shader::Shader()
-    self._noteCreation(Shader, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render6ShaderC1Ev',
-    ))
+    self._noteCreation(Shader, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6ShaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

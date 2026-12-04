@@ -393,9 +393,8 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compiler-stringtablegenerator.html
     """
     #  QV4::Compiler::StringTableGenerator::StringTableGenerator()
-    self._noteCreation(StringTableGenerator, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler20StringTableGeneratorC1Ev',
-    ))
+    self._noteCreation(StringTableGenerator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler20StringTableGeneratorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StringTableGenerator) -> None:
@@ -417,10 +416,9 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::StringTableGenerator::StringTableGenerator(const
     #      QV4::Compiler::StringTableGenerator &other)
-    self._noteCreation(StringTableGenerator, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler20StringTableGeneratorC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StringTableGenerator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler20StringTableGeneratorC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

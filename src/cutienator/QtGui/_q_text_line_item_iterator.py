@@ -607,12 +607,11 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
     if pos is None:
       from ..QtCore import QPointF
       pos = QPointF()
-    self._noteCreation(QTextLineItemIterator, lambda: Rituals.call(
+    self._noteCreation(QTextLineItemIterator, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QTextLineItemIteratorC1EP11QTextEngineiRK7QPointFPKN11Q'
-        'TextLayout11FormatRangeE',
-        self._addressOf(eng), lineNum, self._valueOf(pos, 'QPointF'),
-        self._addressOf(_selection),
-    ))
+        'TextLayout11FormatRangeE', self._addressOf(eng), lineNum,
+        self._valueOf(pos, 'QPointF'), self._addressOf(_selection)))
 
   @overload(THIS)
   def __init__(self, other: QTextLineItemIterator) -> None:
@@ -633,9 +632,9 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLineItemIterator::QTextLineItemIterator(const
     #      QTextLineItemIterator &other)
-    self._noteCreation(QTextLineItemIterator, lambda: Rituals.call(
-        'ritual_ZN21QTextLineItemIteratorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextLineItemIterator, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QTextLineItemIteratorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

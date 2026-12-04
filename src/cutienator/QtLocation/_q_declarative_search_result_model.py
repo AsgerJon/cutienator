@@ -201,10 +201,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  QString QDeclarativeSearchResultModel::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN29QDeclarativeSearchResultModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN29QDeclarativeSearchResultModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QDeclarativeCategory)
@@ -238,11 +237,11 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     #  void QDeclarativeSearchResultModel::categories_append(
     #      QQmlListProperty<QDeclarativeCategory> *list, QDeclarativeCategory
     #      *category)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel17categories_appendEP16QQm'
-        'lListPropertyI20QDeclarativeCategoryEPS1_',
-        list, CuteMixin._addressOf(category),
-    )
+        'lListPropertyI20QDeclarativeCategoryEPS1_', list,
+        CuteMixin._addressOf(category))
 
   @staticmethod
   @overload(int)
@@ -265,11 +264,10 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  qsizetype QDeclarativeSearchResultModel::categories_count(
     #      QQmlListProperty<QDeclarativeCategory> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel16categories_countEP16QQml'
-        'ListPropertyI20QDeclarativeCategoryE',
-        list,
-    )
+        'ListPropertyI20QDeclarativeCategoryE', list)
 
   @staticmethod
   @overload(int, int)
@@ -306,11 +304,10 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  QDeclarativeCategory *QDeclarativeSearchResultModel::category_at(
     #      QQmlListProperty<QDeclarativeCategory> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel11category_atEP16QQmlListP'
-        'ropertyI20QDeclarativeCategoryEx',
-        list, index,
-    )
+        'ropertyI20QDeclarativeCategoryEx', list, index)
     from . import QDeclarativeCategory
     return QDeclarativeCategory._cuteAt(address)
 
@@ -335,11 +332,10 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  void QDeclarativeSearchResultModel::categories_clear(
     #      QQmlListProperty<QDeclarativeCategory> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel16categories_clearEP16QQml'
-        'ListPropertyI20QDeclarativeCategoryE',
-        list,
-    )
+        'ListPropertyI20QDeclarativeCategoryE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1203,10 +1199,11 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  QDeclarativeSearchResultModel::QDeclarativeSearchResultModel(QObject
     #      *parent)
-    self._noteCreation(QDeclarativeSearchResultModel, lambda: Rituals.call(
-        'ritual_ZN29QDeclarativeSearchResultModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QDeclarativeSearchResultModel, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN29QDeclarativeSearchResultModelC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

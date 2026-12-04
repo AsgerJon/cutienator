@@ -144,10 +144,9 @@ class Q3DScenePrivate(QObject):
       The text Qt gave back.
     """
     #  QString Q3DScenePrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15Q3DScenePrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15Q3DScenePrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -955,9 +954,9 @@ class Q3DScenePrivate(QObject):
       object.
     """
     #  Q3DScenePrivate::Q3DScenePrivate(Q3DScene *q)
-    self._noteCreation(Q3DScenePrivate, lambda: Rituals.call(
-        'ritual_ZN15Q3DScenePrivateC1EP8Q3DScene', self._addressOf(q),
-    ))
+    self._noteCreation(Q3DScenePrivate, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN15Q3DScenePrivateC1EP8Q3DScene',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

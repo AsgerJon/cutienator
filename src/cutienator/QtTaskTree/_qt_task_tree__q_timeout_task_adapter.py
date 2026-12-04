@@ -176,9 +176,8 @@ class QTimeoutTaskAdapter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qttasktree-qtimeouttaskadapter.html
     """
     #  QtTaskTree::QTimeoutTaskAdapter::QTimeoutTaskAdapter()
-    self._noteCreation(QTimeoutTaskAdapter, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree19QTimeoutTaskAdapterC1Ev',
-    ))
+    self._noteCreation(QTimeoutTaskAdapter, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QTimeoutTaskAdapterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

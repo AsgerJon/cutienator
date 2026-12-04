@@ -602,9 +602,9 @@ class QSSGLayerRenderPreparationResultFlags(CuteMixin, metaclass=MetaCute):
     #  QSSGLayerRenderPreparationResultFlags::
     #      QSSGLayerRenderPreparationResultFlags()
     self._noteCreation(
-        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.call(
-            'ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1Ev',
-        ))
+        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGLayerRenderPreparationResultFlags) -> None:
@@ -628,10 +628,10 @@ class QSSGLayerRenderPreparationResultFlags(CuteMixin, metaclass=MetaCute):
     #      QSSGLayerRenderPreparationResultFlags(const
     #      QSSGLayerRenderPreparationResultFlags &other)
     self._noteCreation(
-        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.call(
+        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

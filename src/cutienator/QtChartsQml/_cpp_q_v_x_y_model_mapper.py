@@ -131,9 +131,8 @@ class CppQVXYModelMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqvxymodelmapper.html#CppQVXYModelMapper
     """
     #  CppQVXYModelMapper::CppQVXYModelMapper()
-    self._noteCreation(CppQVXYModelMapper, lambda: Rituals.call(
-        'ritual_ZN18CppQVXYModelMapperC1Ev',
-    ))
+    self._noteCreation(CppQVXYModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQVXYModelMapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQVXYModelMapper) -> None:
@@ -154,9 +153,9 @@ class CppQVXYModelMapper(CuteMixin, metaclass=MetaCute):
     """
     #  CppQVXYModelMapper::CppQVXYModelMapper(const CppQVXYModelMapper
     #      &other)
-    self._noteCreation(CppQVXYModelMapper, lambda: Rituals.call(
-        'ritual_ZN18CppQVXYModelMapperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CppQVXYModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18CppQVXYModelMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -189,9 +189,8 @@ class QCCachedPath(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qccachedpath.html#QCCachedPath
     """
     #  QCCachedPath::QCCachedPath()
-    self._noteCreation(QCCachedPath, lambda: Rituals.call(
-        'ritual_ZN12QCCachedPathC1Ev',
-    ))
+    self._noteCreation(QCCachedPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCCachedPathC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCCachedPath) -> None:
@@ -209,9 +208,9 @@ class QCCachedPath(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCCachedPath::QCCachedPath(const QCCachedPath &other)
-    self._noteCreation(QCCachedPath, lambda: Rituals.call(
-        'ritual_ZN12QCCachedPathC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCCachedPath, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCCachedPathC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

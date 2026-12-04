@@ -161,9 +161,8 @@ class QModelIndexStdVectorForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmodelindexstdvectorforeign.html
     """
     #  QModelIndexStdVectorForeign::QModelIndexStdVectorForeign()
-    self._noteCreation(QModelIndexStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN27QModelIndexStdVectorForeignC1Ev',
-    ))
+    self._noteCreation(QModelIndexStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN27QModelIndexStdVectorForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QModelIndexStdVectorForeign) -> None:
@@ -184,10 +183,9 @@ class QModelIndexStdVectorForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QModelIndexStdVectorForeign::QModelIndexStdVectorForeign(const
     #      QModelIndexStdVectorForeign &other)
-    self._noteCreation(QModelIndexStdVectorForeign, lambda: Rituals.call(
-        'ritual_ZN27QModelIndexStdVectorForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QModelIndexStdVectorForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN27QModelIndexStdVectorForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

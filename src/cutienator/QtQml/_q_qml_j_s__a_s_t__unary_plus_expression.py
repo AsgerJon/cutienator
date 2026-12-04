@@ -259,10 +259,10 @@ class UnaryPlusExpression(QQmlJS.AST.ExpressionNode):
     """
     #  QQmlJS::AST::UnaryPlusExpression::UnaryPlusExpression(ExpressionNode
     #      *e)
-    self._noteCreation(UnaryPlusExpression, lambda: Rituals.call(
+    self._noteCreation(UnaryPlusExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST19UnaryPlusExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e),
-    ))
+        self._addressOf(pool), self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

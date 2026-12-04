@@ -170,10 +170,9 @@ class QGeoPositionInfoSource(QObject):
     """
     #  QString QGeoPositionInfoSource::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QGeoPositionInfoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN22QGeoPositionInfoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -204,10 +203,10 @@ class QGeoPositionInfoSource(QObject):
     """
     #  QGeoPositionInfoSource
     #      *QGeoPositionInfoSource::createDefaultSource(QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoPositionInfoSource._cuteAt(address)
 
   @staticmethod
@@ -247,12 +246,11 @@ class QGeoPositionInfoSource(QObject):
     #  QGeoPositionInfoSource
     #      *QGeoPositionInfoSource::createDefaultSource(const QVariantMap
     #      &parameters, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceERK4QMapI7QS'
-        'tring8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent,
-        'QObject'),
-    )
+        'tring8QVariantEP7QObject', CuteMixin._valueOf(parameters),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoPositionInfoSource._cuteAt(address)
 
   @staticmethod
@@ -289,11 +287,10 @@ class QGeoPositionInfoSource(QObject):
     """
     #  QGeoPositionInfoSource *QGeoPositionInfoSource::createSource(const
     #      QString &sourceName, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringP7QObjec'
-        't',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'),
-    )
+        't', sourceName, CuteMixin._addressOf(parent, 'QObject'))
     return QGeoPositionInfoSource._cuteAt(address)
 
   @staticmethod
@@ -337,12 +334,11 @@ class QGeoPositionInfoSource(QObject):
     #  QGeoPositionInfoSource *QGeoPositionInfoSource::createSource(const
     #      QString &sourceName, const QVariantMap &parameters, QObject
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringRK4QMapI'
-        'S0_8QVariantEP7QObject',
-        sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        'S0_8QVariantEP7QObject', sourceName, CuteMixin._valueOf(parameters),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoPositionInfoSource._cuteAt(address)
 
   @staticmethod
@@ -360,9 +356,9 @@ class QGeoPositionInfoSource(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGeoPositionInfoSource::availableSources()
-    address = Rituals.call(
-        'ritual_ZN22QGeoPositionInfoSource16availableSourcesEv',
-    )
+    address = Rituals.callFrom(
+        'QtPositioning',
+        'ritual_ZN22QGeoPositionInfoSource16availableSourcesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,10 +769,9 @@ class QGeoPositionInfoSource(QObject):
       object.
     """
     #  QGeoPositionInfoSource::QGeoPositionInfoSource(QObject *parent)
-    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.call(
-        'ritual_ZN22QGeoPositionInfoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN22QGeoPositionInfoSourceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoPositionInfoSourcePrivate, QObject)
   @overload(QGeoPositionInfoSourcePrivate, NoneType)
@@ -807,11 +802,11 @@ class QGeoPositionInfoSource(QObject):
     """
     #  QGeoPositionInfoSource::QGeoPositionInfoSource(
     #      QGeoPositionInfoSourcePrivate &dd, QObject *parent)
-    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.call(
+    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSourceC1ER29QGeoPositionInfoSourcePriva'
-        'teP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'teP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

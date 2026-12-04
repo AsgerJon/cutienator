@@ -230,9 +230,8 @@ class QIconvCodec(QTextCodec):
       """
       #  QIconvCodec::IconvState::IconvState(iconv_t x)
       x = self._memoryOf(x, None, True)
-      self._noteCreation(QIconvCodec.IconvState, lambda: Rituals.call(
-          'ritual_ZN11QIconvCodec10IconvStateC1EPv', x[0],
-      ))
+      self._noteCreation(QIconvCodec.IconvState, lambda: Rituals.callFrom(
+          'QtCore5Compat', 'ritual_ZN11QIconvCodec10IconvStateC1EPv', x[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,9 +478,8 @@ class QIconvCodec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qiconvcodec.html#QIconvCodec
     """
     #  QIconvCodec::QIconvCodec()
-    self._noteCreation(QIconvCodec, lambda: Rituals.call(
-        'ritual_ZN11QIconvCodecC1Ev',
-    ))
+    self._noteCreation(QIconvCodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QIconvCodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

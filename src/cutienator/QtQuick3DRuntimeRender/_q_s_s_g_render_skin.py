@@ -142,9 +142,8 @@ class QSSGRenderSkin(QSSGRenderTextureData):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderskin.html#QSSGRenderSkin
     """
     #  QSSGRenderSkin::QSSGRenderSkin()
-    self._noteCreation(QSSGRenderSkin, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderSkinC1Ev',
-    ))
+    self._noteCreation(QSSGRenderSkin, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderSkinC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

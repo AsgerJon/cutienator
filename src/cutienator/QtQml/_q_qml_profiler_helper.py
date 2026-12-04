@@ -191,10 +191,9 @@ class QQmlProfilerHelper(QQmlProfilerDefinitions):
       object.
     """
     #  QQmlProfilerHelper::QQmlProfilerHelper(QQmlProfiler *profiler)
-    self._noteCreation(QQmlProfilerHelper, lambda: Rituals.call(
-        'ritual_ZN18QQmlProfilerHelperC1EP12QQmlProfiler',
-        self._addressOf(profiler),
-    ))
+    self._noteCreation(QQmlProfilerHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlProfilerHelperC1EP12QQmlProfiler',
+        self._addressOf(profiler)))
 
   @overload(THIS)
   def __init__(self, other: QQmlProfilerHelper) -> None:
@@ -215,9 +214,9 @@ class QQmlProfilerHelper(QQmlProfilerDefinitions):
     """
     #  QQmlProfilerHelper::QQmlProfilerHelper(const QQmlProfilerHelper
     #      &other)
-    self._noteCreation(QQmlProfilerHelper, lambda: Rituals.call(
-        'ritual_ZN18QQmlProfilerHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlProfilerHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlProfilerHelperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,10 +156,9 @@ class QWaylandClient(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandClient::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWaylandClient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandClient2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWaylandCompositor, int)
@@ -197,11 +196,10 @@ class QWaylandClient(QObject):
     """
     #  QWaylandClient *QWaylandClient::fromWlClient(QWaylandCompositor
     #      *compositor, wl_client *wlClient)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandClient12fromWlClientEP18QWaylandCompositorP9wl_'
-        'client',
-        CuteMixin._addressOf(compositor), wlClient,
-    )
+        'client', CuteMixin._addressOf(compositor), wlClient)
     return QWaylandClient._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,10 +392,10 @@ class QWaylandClient(QObject):
     """
     #  QWaylandClient::QWaylandClient(QWaylandCompositor *compositor,
     #      wl_client *client)
-    self._noteCreation(QWaylandClient, lambda: Rituals.call(
+    self._noteCreation(QWaylandClient, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandClientC1EP18QWaylandCompositorP9wl_client',
-        self._addressOf(compositor), client,
-    ))
+        self._addressOf(compositor), client))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

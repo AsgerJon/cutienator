@@ -133,10 +133,9 @@ class QTextureWrapMode(QObject):
     """
     #  QString Qt3DRender::QTextureWrapMode::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender16QTextureWrapMode2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QTextureWrapMode2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +347,10 @@ class QTextureWrapMode(QObject):
     """
     #  Qt3DRender::QTextureWrapMode::QTextureWrapMode(WrapMode wrapMode,
     #      QObject *parent)
-    self._noteCreation(QTextureWrapMode, lambda: Rituals.call(
+    self._noteCreation(QTextureWrapMode, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeEP7QObject',
-        wrapMode.value, self._addressOf(parent, 'QObject'),
-    ))
+        wrapMode.value, self._addressOf(parent, 'QObject')))
 
   @overload(WrapMode, WrapMode, WrapMode)
   @overload(WrapMode, WrapMode, WrapMode, QObject)
@@ -389,11 +388,11 @@ class QTextureWrapMode(QObject):
     """
     #  Qt3DRender::QTextureWrapMode::QTextureWrapMode(WrapMode x, WrapMode y,
     #      WrapMode z, QObject *parent)
-    self._noteCreation(QTextureWrapMode, lambda: Rituals.call(
+    self._noteCreation(QTextureWrapMode, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeES1_S1_P7QO'
-        'bject',
-        x.value, y.value, z.value, self._addressOf(parent, 'QObject'),
-    ))
+        'bject', x.value, y.value, z.value,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

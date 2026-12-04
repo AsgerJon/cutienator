@@ -115,12 +115,11 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     #  bool QQuickPressHandler::isSignalConnected(QQuickItem *item, const
     #      char *signalName, int &signalIndex)
     signalIndex = ctypes.c_int(signalIndex)
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN18QQuickPressHandler17isSignalConnectedEP10QQuickItemPKcR'
-        'i',
-        CuteMixin._addressOf(item), CuteMixin._bytesOf(signalName),
-        ctypes.addressof(signalIndex),
-    )
+        'i', CuteMixin._addressOf(item), CuteMixin._bytesOf(signalName),
+        ctypes.addressof(signalIndex))
     return given, signalIndex.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,9 +321,8 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickpresshandler.html#QQuickPressHandler
     """
     #  QQuickPressHandler::QQuickPressHandler()
-    self._noteCreation(QQuickPressHandler, lambda: Rituals.call(
-        'ritual_ZN18QQuickPressHandlerC1Ev',
-    ))
+    self._noteCreation(QQuickPressHandler, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN18QQuickPressHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

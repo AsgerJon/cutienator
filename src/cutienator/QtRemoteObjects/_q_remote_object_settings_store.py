@@ -128,10 +128,10 @@ class QRemoteObjectSettingsStore(QRemoteObjectAbstractPersistedStore):
     """
     #  QString QRemoteObjectSettingsStore::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectSettingsStore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,10 +224,10 @@ class QRemoteObjectSettingsStore(QRemoteObjectAbstractPersistedStore):
     """
     #  QRemoteObjectSettingsStore::QRemoteObjectSettingsStore(QObject
     #      *parent)
-    self._noteCreation(QRemoteObjectSettingsStore, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectSettingsStore, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectSettingsStoreC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

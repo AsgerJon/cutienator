@@ -162,9 +162,8 @@ class QException(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qexception.html#QException
     """
     #  QException::QException()
-    self._noteCreation(QException, lambda: Rituals.call(
-        'ritual_ZN10QExceptionC1Ev',
-    ))
+    self._noteCreation(QException, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QExceptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QException) -> None:
@@ -182,9 +181,8 @@ class QException(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QException::QException(const QException &a0)
-    self._noteCreation(QException, lambda: Rituals.call(
-        'ritual_ZN10QExceptionC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QException, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QExceptionC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

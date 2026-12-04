@@ -193,9 +193,8 @@ class QSGVertexColorMaterial(QSGMaterial):
     https://doc.qt.io/qt-6/qsgvertexcolormaterial.html#QSGVertexColorMaterial
     """
     #  QSGVertexColorMaterial::QSGVertexColorMaterial()
-    self._noteCreation(QSGVertexColorMaterial, lambda: Rituals.call(
-        'ritual_ZN22QSGVertexColorMaterialC1Ev',
-    ))
+    self._noteCreation(QSGVertexColorMaterial, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QSGVertexColorMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

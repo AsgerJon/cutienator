@@ -350,9 +350,8 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlatin1stringmatcher.html#QLatin1StringMatcher
     """
     #  QLatin1StringMatcher::QLatin1StringMatcher()
-    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.call(
-        'ritual_ZN20QLatin1StringMatcherC1Ev',
-    ))
+    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QLatin1StringMatcherC1Ev'))
 
   @overload(QLatin1String)
   @overload(QLatin1String, Qt.CaseSensitivity)
@@ -382,11 +381,10 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringMatcher::QLatin1StringMatcher(QLatin1StringView pattern,
     #      Qt::CaseSensitivity cs)
-    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.call(
+    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QLatin1StringMatcherC1E13QLatin1StringN2Qt15CaseSensiti'
-        'vityE',
-        self._valueOf(pattern), cs.value,
-    ))
+        'vityE', self._valueOf(pattern), cs.value))
 
   @overload(THIS)
   def __init__(self, other: QLatin1StringMatcher) -> None:
@@ -407,9 +405,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
     #      &other)
-    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.call(
-        'ritual_ZN20QLatin1StringMatcherC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QLatin1StringMatcherC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

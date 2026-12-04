@@ -124,10 +124,9 @@ class QWebEngineClientHints(QObject):
       The text Qt gave back.
     """
     #  QString QWebEngineClientHints::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QWebEngineClientHints2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineClientHints2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,11 +591,10 @@ class QWebEngineClientHints(QObject):
     """
     #  QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
     #      ProfileAdapter *profileAdapter)
-    self._noteCreation(QWebEngineClientHints, lambda: Rituals.call(
+    self._noteCreation(QWebEngineClientHints, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN21QWebEngineClientHintsC1EPN15QtWebEngineCore14ProfileAda'
-        'pterE',
-        profileAdapter,
-    ))
+        'pterE', profileAdapter))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

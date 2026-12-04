@@ -146,10 +146,10 @@ class QDeclarativeGeoLocation(QObject):
     """
     #  QString QDeclarativeGeoLocation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_address_offset() -> int:
@@ -161,10 +161,10 @@ class QDeclarativeGeoLocation(QObject):
     https://doc.qt.io/qt-6/qdeclarativegeolocation.html
     """
     #  size_t QDeclarativeGeoLocation::_qt_property_m_address_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation29_qt_property_m_address_offsetE'
-        'v',
-    )
+        'v')
 
   @staticmethod
   def _qt_property_m_boundingShape_offset() -> int:
@@ -176,10 +176,10 @@ class QDeclarativeGeoLocation(QObject):
     https://doc.qt.io/qt-6/qdeclarativegeolocation.html
     """
     #  size_t QDeclarativeGeoLocation::_qt_property_m_boundingShape_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation35_qt_property_m_boundingShape_o'
-        'ffsetEv',
-    )
+        'ffsetEv')
 
   @staticmethod
   def _qt_property_m_coordinate_offset() -> int:
@@ -191,10 +191,10 @@ class QDeclarativeGeoLocation(QObject):
     https://doc.qt.io/qt-6/qdeclarativegeolocation.html
     """
     #  size_t QDeclarativeGeoLocation::_qt_property_m_coordinate_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation32_qt_property_m_coordinate_offs'
-        'etEv',
-    )
+        'etEv')
 
   @staticmethod
   def _qt_property_m_extendedAttributes_offset() -> int:
@@ -208,10 +208,10 @@ class QDeclarativeGeoLocation(QObject):
     #  size_t
     #      QDeclarativeGeoLocation::_qt_property_m_extendedAttributes_offset(
     #      )
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation40_qt_property_m_extendedAttribu'
-        'tes_offsetEv',
-    )
+        'tes_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,10 +541,10 @@ class QDeclarativeGeoLocation(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeGeoLocation::QDeclarativeGeoLocation(QObject *parent)
-    self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoLocation)
   @overload(QGeoLocation, QObject)
@@ -575,10 +575,10 @@ class QDeclarativeGeoLocation(QObject):
     """
     #  QDeclarativeGeoLocation::QDeclarativeGeoLocation(const QGeoLocation
     #      &src, QObject *parent)
-    self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocationC1ERK12QGeoLocationP7QObject',
-        self._valueOf(src), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(src), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

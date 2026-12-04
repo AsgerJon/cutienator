@@ -131,10 +131,9 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
     """
     #  QString QPlatformVideoFrameInput::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QPlatformVideoFrameInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN24QPlatformVideoFrameInput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,10 +424,10 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
     if format is None:
       from . import QVideoFrameFormat
       format = QVideoFrameFormat()
-    self._noteCreation(QPlatformVideoFrameInput, lambda: Rituals.call(
+    self._noteCreation(QPlatformVideoFrameInput, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN24QPlatformVideoFrameInputC1E17QVideoFrameFormat',
-        self._valueOf(format),
-    ))
+        self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

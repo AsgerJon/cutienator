@@ -498,10 +498,10 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     #  QGraphicsItemEffectSourcePrivate::
     #      QGraphicsItemEffectSourcePrivate(QGraphicsItem *i)
     self._noteCreation(
-        QGraphicsItemEffectSourcePrivate, lambda: Rituals.call(
+        QGraphicsItemEffectSourcePrivate, lambda: Rituals.callFrom(
+            'QtWidgets',
             'ritual_ZN32QGraphicsItemEffectSourcePrivateC1EP13QGraphicsItem',
-            self._addressOf(i, 'QGraphicsItem'),
-        ))
+            self._addressOf(i, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,11 +121,10 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
     #  qsizetype
     #      QQuickLabsPlatformMenuBar::data_count(QQmlListProperty<QObject>
     #      *property)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN25QQuickLabsPlatformMenuBar10data_countEP16QQmlListProper'
-        'tyI7QObjectE',
-        property,
-    )
+        'tyI7QObjectE', property)
 
   @staticmethod
   @overload(int, int)
@@ -159,11 +158,10 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QQuickLabsPlatformMenuBar::data_at(QQmlListProperty<QObject>
     #      *property, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN25QQuickLabsPlatformMenuBar7data_atEP16QQmlListPropertyI7'
-        'QObjectEx',
-        property, index,
-    )
+        'QObjectEx', property, index)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -189,11 +187,10 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickLabsPlatformMenuBar::data_clear(QQmlListProperty<QObject>
     #      *property)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN25QQuickLabsPlatformMenuBar10data_clearEP16QQmlListProper'
-        'tyI7QObjectE',
-        property,
-    )
+        'tyI7QObjectE', property)
 
   @staticmethod
   @overload(int)
@@ -216,11 +213,10 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QQuickLabsPlatformMenuBar::menus_count(
     #      QQmlListProperty<QQuickLabsPlatformMenu> *property)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN25QQuickLabsPlatformMenuBar11menus_countEP16QQmlListPrope'
-        'rtyI22QQuickLabsPlatformMenuE',
-        property,
-    )
+        'rtyI22QQuickLabsPlatformMenuE', property)
 
   @staticmethod
   @overload(int, int)
@@ -257,11 +253,10 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
     #  QQuickLabsPlatformMenu *QQuickLabsPlatformMenuBar::menus_at(
     #      QQmlListProperty<QQuickLabsPlatformMenu> *property, qsizetype
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
         'ritual_ZN25QQuickLabsPlatformMenuBar8menus_atEP16QQmlListPropertyI'
-        '22QQuickLabsPlatformMenuEx',
-        property, index,
-    )
+        '22QQuickLabsPlatformMenuEx', property, index)
     from . import QQuickLabsPlatformMenu
     return QQuickLabsPlatformMenu._cuteAt(address)
 

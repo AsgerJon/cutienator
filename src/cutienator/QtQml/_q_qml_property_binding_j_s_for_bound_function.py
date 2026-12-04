@@ -158,9 +158,8 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
     #  QQmlPropertyBindingJSForBoundFunction::
     #      QQmlPropertyBindingJSForBoundFunction()
     self._noteCreation(
-        QQmlPropertyBindingJSForBoundFunction, lambda: Rituals.call(
-            'ritual_ZN37QQmlPropertyBindingJSForBoundFunctionC1Ev',
-        ))
+        QQmlPropertyBindingJSForBoundFunction, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN37QQmlPropertyBindingJSForBoundFunctionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

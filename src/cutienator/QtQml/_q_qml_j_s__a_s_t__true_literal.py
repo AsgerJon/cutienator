@@ -212,9 +212,9 @@ class TrueLiteral(QQmlJS.AST.LeftHandSideExpression):
       object.
     """
     #  QQmlJS::AST::TrueLiteral::TrueLiteral()
-    self._noteCreation(TrueLiteral, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST11TrueLiteralC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(TrueLiteral, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST11TrueLiteralC1Ev',
+        self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -223,9 +223,8 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
     https://doc.qt.io/qt-6/qxmldefaulthandler.html#QXmlDefaultHandler
     """
     #  QXmlDefaultHandler::QXmlDefaultHandler()
-    self._noteCreation(QXmlDefaultHandler, lambda: Rituals.call(
-        'ritual_ZN18QXmlDefaultHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlDefaultHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QXmlDefaultHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

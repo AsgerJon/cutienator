@@ -136,10 +136,10 @@ class QWaylandQuickShellEventFilter(QObject):
     """
     #  QString QWaylandQuickShellEventFilter::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN29QWaylandQuickShellEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def cancelFilter() -> None:
@@ -150,7 +150,9 @@ class QWaylandQuickShellEventFilter(QObject):
     https://doc.qt.io/qt-6/qwaylandquickshelleventfilter.html#cancelFilter
     """
     #  void QWaylandQuickShellEventFilter::cancelFilter()
-    Rituals.call('ritual_ZN29QWaylandQuickShellEventFilter12cancelFilterEv')
+    Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN29QWaylandQuickShellEventFilter12cancelFilterEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,10 +302,11 @@ class QWaylandQuickShellEventFilter(QObject):
     """
     #  QWaylandQuickShellEventFilter::QWaylandQuickShellEventFilter(QObject
     #      *parent)
-    self._noteCreation(QWaylandQuickShellEventFilter, lambda: Rituals.call(
-        'ritual_ZN29QWaylandQuickShellEventFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QWaylandQuickShellEventFilter, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN29QWaylandQuickShellEventFilterC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

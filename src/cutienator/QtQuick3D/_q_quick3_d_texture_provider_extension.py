@@ -163,10 +163,10 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
     """
     #  QString QQuick3DTextureProviderExtension::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN32QQuick3DTextureProviderExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,11 +302,10 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
     #  QQuick3DTextureProviderExtension::
     #      QQuick3DTextureProviderExtension(QQuick3DObject *parent)
     self._noteCreation(
-        QQuick3DTextureProviderExtension, lambda: Rituals.call(
+        QQuick3DTextureProviderExtension, lambda: Rituals.callFrom(
+            'QtQuick3D',
             'ritual_ZN32QQuick3DTextureProviderExtensionC1EP14QQuick3DObjec'
-            't',
-            self._addressOf(parent),
-        ))
+            't', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

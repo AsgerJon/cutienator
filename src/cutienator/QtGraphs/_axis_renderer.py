@@ -953,9 +953,9 @@ class AxisRenderer(QQuickItem):
       https://doc.qt.io/qt-6/axisrenderer-axisproperties.html#AxisProperties
       """
       #  AxisRenderer::AxisProperties::AxisProperties()
-      self._noteCreation(AxisRenderer.AxisProperties, lambda: Rituals.call(
-          'ritual_ZN12AxisRenderer14AxisPropertiesC1Ev',
-      ))
+      self._noteCreation(
+          AxisRenderer.AxisProperties, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN12AxisRenderer14AxisPropertiesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: AxisRenderer.AxisProperties) -> None:
@@ -977,10 +977,10 @@ class AxisRenderer(QQuickItem):
       """
       #  AxisRenderer::AxisProperties::AxisProperties(const
       #      AxisRenderer::AxisProperties &other)
-      self._noteCreation(AxisRenderer.AxisProperties, lambda: Rituals.call(
-          'ritual_ZN12AxisRenderer14AxisPropertiesC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          AxisRenderer.AxisProperties, lambda: Rituals.callFrom(
+              'QtGraphs', 'ritual_ZN12AxisRenderer14AxisPropertiesC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1247,9 +1247,8 @@ class AxisRenderer(QQuickItem):
       https://doc.qt.io/qt-6/axisrenderer-dragstate.html#DragState
       """
       #  AxisRenderer::DragState::DragState()
-      self._noteCreation(AxisRenderer.DragState, lambda: Rituals.call(
-          'ritual_ZN12AxisRenderer9DragStateC1Ev',
-      ))
+      self._noteCreation(AxisRenderer.DragState, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN12AxisRenderer9DragStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: AxisRenderer.DragState) -> None:
@@ -1270,9 +1269,9 @@ class AxisRenderer(QQuickItem):
       """
       #  AxisRenderer::DragState::DragState(const AxisRenderer::DragState
       #      &other)
-      self._noteCreation(AxisRenderer.DragState, lambda: Rituals.call(
-          'ritual_ZN12AxisRenderer9DragStateC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(AxisRenderer.DragState, lambda: Rituals.callFrom(
+          'QtGraphs', 'ritual_ZN12AxisRenderer9DragStateC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -255,9 +255,9 @@ class QAnimationGroupPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qt3danimation-qanimationgroupprivate.html
     """
     #  Qt3DAnimation::QAnimationGroupPrivate::QAnimationGroupPrivate()
-    self._noteCreation(QAnimationGroupPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation22QAnimationGroupPrivateC1Ev',
-    ))
+    self._noteCreation(QAnimationGroupPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation22QAnimationGroupPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

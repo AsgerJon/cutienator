@@ -2589,9 +2589,8 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QOpenGLFunctionsPrivate::Functions::Functions()
       self._noteCreation(
-          QOpenGLFunctionsPrivate.Functions, lambda: Rituals.call(
-              'ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1Ev',
-          ))
+          QOpenGLFunctionsPrivate.Functions, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QOpenGLFunctionsPrivate.Functions) -> None:
@@ -2614,10 +2613,10 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
       #  QOpenGLFunctionsPrivate::Functions::Functions(const
       #      QOpenGLFunctionsPrivate::Functions &other)
       self._noteCreation(
-          QOpenGLFunctionsPrivate.Functions, lambda: Rituals.call(
+          QOpenGLFunctionsPrivate.Functions, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2715,9 +2714,9 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLFunctionsPrivate::QOpenGLFunctionsPrivate(const
     #      QOpenGLFunctionsPrivate &other)
-    self._noteCreation(QOpenGLFunctionsPrivate, lambda: Rituals.call(
-        'ritual_ZN23QOpenGLFunctionsPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLFunctionsPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QOpenGLFunctionsPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

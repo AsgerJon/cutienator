@@ -132,10 +132,9 @@ class QQuickViewPrivate(QQuickWindowPrivate):
       no object.
     """
     #  QQuickViewPrivate *QQuickViewPrivate::get(QQuickView *view)
-    address = Rituals.call(
-        'ritual_ZN17QQuickViewPrivate3getEP10QQuickView',
-        CuteMixin._addressOf(view),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickViewPrivate3getEP10QQuickView',
+        CuteMixin._addressOf(view))
     return QQuickViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,9 +427,8 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     https://doc.qt.io/qt-6/qquickviewprivate.html#QQuickViewPrivate
     """
     #  QQuickViewPrivate::QQuickViewPrivate()
-    self._noteCreation(QQuickViewPrivate, lambda: Rituals.call(
-        'ritual_ZN17QQuickViewPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickViewPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickViewPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

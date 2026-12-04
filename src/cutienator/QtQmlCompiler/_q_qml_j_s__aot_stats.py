@@ -107,10 +107,10 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const
     #      QString &aotstatsPath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlJS8AotStats17parseAotstatsFileERK7QString',
-        aotstatsPath,
-    )
+        aotstatsPath)
     if address is None:
       return None
     return AotStats._cuteOwning(address)
@@ -141,10 +141,10 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<AotStats> QQmlJS::AotStats::aggregateAotstatsList(const
     #      QString &aotstatsListPath)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlJS8AotStats21aggregateAotstatsListERK7QString',
-        aotstatsListPath,
-    )
+        aotstatsListPath)
     if address is None:
       return None
     return AotStats._cuteOwning(address)
@@ -175,10 +175,10 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const
     #      QJsonDocument &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlJS8AotStats16fromJsonDocumentERK13QJsonDocument',
-        CuteMixin._valueOf(document),
-    )
+        CuteMixin._valueOf(document))
     if address is None:
       return None
     return AotStats._cuteOwning(address)
@@ -284,9 +284,8 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-aotstats.html#AotStats
     """
     #  QQmlJS::AotStats::AotStats()
-    self._noteCreation(AotStats, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS8AotStatsC1Ev',
-    ))
+    self._noteCreation(AotStats, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS8AotStatsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AotStats) -> None:
@@ -304,9 +303,9 @@ class AotStats(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlJS::AotStats::AotStats(const QQmlJS::AotStats &other)
-    self._noteCreation(AotStats, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS8AotStatsC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AotStats, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS8AotStatsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

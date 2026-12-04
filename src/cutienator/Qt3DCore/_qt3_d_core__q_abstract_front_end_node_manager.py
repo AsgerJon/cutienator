@@ -219,9 +219,10 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qabstractfrontendnodemanager.html
     """
     #  Qt3DCore::QAbstractFrontEndNodeManager::QAbstractFrontEndNodeManager()
-    self._noteCreation(QAbstractFrontEndNodeManager, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrontEndNodeManagerC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractFrontEndNodeManager, lambda: Rituals.callFrom(
+            'Qt3DCore',
+            'ritual_ZN8Qt3DCore28QAbstractFrontEndNodeManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

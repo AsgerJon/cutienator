@@ -157,10 +157,9 @@ class QRemoteObjectReplica(QObject):
       The text Qt gave back.
     """
     #  QString QRemoteObjectReplica::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QRemoteObjectReplica2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectReplica2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,9 +439,9 @@ class QRemoteObjectReplica(QObject):
       ConstructorType.DefaultConstructor.
     """
     #  QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)
-    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE', t.value,
-    ))
+    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE', t.value))
 
   @overload(QObjectPrivate, QObject)
   @overload(QObjectPrivate, NoneType)
@@ -472,11 +471,11 @@ class QRemoteObjectReplica(QObject):
     """
     #  QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr,
     #      QObject *parent)
-    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectReplicaC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dptr, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(dptr, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

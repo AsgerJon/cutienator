@@ -152,10 +152,10 @@ class QQuickWebEngineClientCertificateOption(QObject):
     """
     #  QString QQuickWebEngineClientCertificateOption::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN38QQuickWebEngineClientCertificateOption2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,11 +413,11 @@ class QQuickWebEngineClientCertificateOption(QObject):
     #      QQuickWebEngineClientCertificateOption(
     #      QQuickWebEngineClientCertificateSelection *selection, int index)
     self._noteCreation(
-        QQuickWebEngineClientCertificateOption, lambda: Rituals.call(
+        QQuickWebEngineClientCertificateOption, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN38QQuickWebEngineClientCertificateOptionC1EP41QQuickW'
             'ebEngineClientCertificateSelectioni',
-            self._addressOf(selection), index,
-        ))
+            self._addressOf(selection), index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

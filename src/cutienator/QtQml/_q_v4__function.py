@@ -210,9 +210,9 @@ class Function(QV4.FunctionData):
       https://doc.qt.io/qt-6/qv4-function-aotcompiledfunction.html
       """
       #  QV4::Function::AOTCompiledFunction::AOTCompiledFunction()
-      self._noteCreation(Function.AOTCompiledFunction, lambda: Rituals.call(
-          'ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev',
-      ))
+      self._noteCreation(
+          Function.AOTCompiledFunction, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Function.AOTCompiledFunction) -> None:
@@ -234,10 +234,10 @@ class Function(QV4.FunctionData):
       """
       #  QV4::Function::AOTCompiledFunction::AOTCompiledFunction(const
       #      QV4::Function::AOTCompiledFunction &other)
-      self._noteCreation(Function.AOTCompiledFunction, lambda: Rituals.call(
-          'ritual_ZN3QV48Function19AOTCompiledFunctionC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Function.AOTCompiledFunction, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV48Function19AOTCompiledFunctionC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,9 +365,8 @@ class Function(QV4.FunctionData):
       https://doc.qt.io/qt-6/qv4-function-jstypedfunction.html
       """
       #  QV4::Function::JSTypedFunction::JSTypedFunction()
-      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.call(
-          'ritual_ZN3QV48Function15JSTypedFunctionC1Ev',
-      ))
+      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Function15JSTypedFunctionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Function.JSTypedFunction) -> None:
@@ -389,10 +388,9 @@ class Function(QV4.FunctionData):
       """
       #  QV4::Function::JSTypedFunction::JSTypedFunction(const
       #      QV4::Function::JSTypedFunction &other)
-      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.call(
-          'ritual_ZN3QV48Function15JSTypedFunctionC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Function15JSTypedFunctionC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,13 +515,13 @@ class Function(QV4.FunctionData):
     #  Function *QV4::Function::create(ExecutionEngine *engine,
     #      ExecutableCompilationUnit *unit, const CompiledData::Function
     #      *function, const QQmlPrivate::AOTCompiledFunction *aotFunction)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48Function6createEPNS_15ExecutionEngineEPNS_25Executab'
         'leCompilationUnitEPKNS_12CompiledData8FunctionEPKN11QQmlPrivate19A'
-        'OTCompiledFunctionE',
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(unit),
-        CuteMixin._addressOf(function), CuteMixin._addressOf(aotFunction),
-    )
+        'OTCompiledFunctionE', CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(unit), CuteMixin._addressOf(function),
+        CuteMixin._addressOf(aotFunction))
     return Function._cuteAt(address)
 
   @staticmethod
@@ -558,10 +556,9 @@ class Function(QV4.FunctionData):
     #  QString QV4::Function::prettyName(const Function *function, const void
     #      *address)
     address = CuteMixin._memoryOf(address, None, False)
-    return Rituals.call(
-        'ritual_ZN3QV48Function10prettyNameEPKS0_PKv',
-        CuteMixin._addressOf(function), address[0],
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Function10prettyNameEPKS0_PKv',
+        CuteMixin._addressOf(function), address[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1029,13 +1026,12 @@ class Function(QV4.FunctionData):
     #  QV4::Function::Function(ExecutionEngine *engine,
     #      ExecutableCompilationUnit *unit, const CompiledData::Function
     #      *function, const QQmlPrivate::AOTCompiledFunction *aotFunction)
-    self._noteCreation(Function, lambda: Rituals.call(
+    self._noteCreation(Function, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48FunctionC1EPNS_15ExecutionEngineEPNS_25ExecutableCom'
         'pilationUnitEPKNS_12CompiledData8FunctionEPKN11QQmlPrivate19AOTCom'
-        'piledFunctionE',
-        self._addressOf(engine), self._addressOf(unit),
-        self._addressOf(function), self._addressOf(aotFunction),
-    ))
+        'piledFunctionE', self._addressOf(engine), self._addressOf(unit),
+        self._addressOf(function), self._addressOf(aotFunction)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

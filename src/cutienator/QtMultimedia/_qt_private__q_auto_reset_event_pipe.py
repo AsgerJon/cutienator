@@ -129,10 +129,10 @@ class QAutoResetEventPipe(QObject):
     """
     #  QString QtPrivate::QAutoResetEventPipe::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN9QtPrivate19QAutoResetEventPipe2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,10 +286,10 @@ class QAutoResetEventPipe(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtPrivate::QAutoResetEventPipe::QAutoResetEventPipe(QObject *parent)
-    self._noteCreation(QAutoResetEventPipe, lambda: Rituals.call(
+    self._noteCreation(QAutoResetEventPipe, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN9QtPrivate19QAutoResetEventPipeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

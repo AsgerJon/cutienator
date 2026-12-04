@@ -208,9 +208,8 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgdepthstencilbuffer.html#QSGDepthStencilBuffer
     """
     #  QSGDepthStencilBuffer::QSGDepthStencilBuffer()
-    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.call(
-        'ritual_ZN21QSGDepthStencilBufferC1Ev',
-    ))
+    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGDepthStencilBufferC1Ev'))
 
   @overload(QRhiRenderBuffer)
   @overload(NoneType)
@@ -231,10 +230,9 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSGDepthStencilBuffer::QSGDepthStencilBuffer(QRhiRenderBuffer *ds)
-    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.call(
-        'ritual_ZN21QSGDepthStencilBufferC1EP16QRhiRenderBuffer',
-        self._addressOf(ds),
-    ))
+    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGDepthStencilBufferC1EP16QRhiRenderBuffer',
+        self._addressOf(ds)))
 
   @overload(THIS)
   def __init__(self, other: QSGDepthStencilBuffer) -> None:
@@ -255,9 +253,9 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QSGDepthStencilBuffer::QSGDepthStencilBuffer(const
     #      QSGDepthStencilBuffer &other)
-    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.call(
-        'ritual_ZN21QSGDepthStencilBufferC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN21QSGDepthStencilBufferC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

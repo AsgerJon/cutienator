@@ -537,10 +537,9 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(QDomNodePrivate *a0)
-    self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.call(
-        'ritual_ZN23QDomNamedNodeMapPrivateC1EP15QDomNodePrivate',
-        self._addressOf(pimpl),
-    ))
+    self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN23QDomNamedNodeMapPrivateC1EP15QDomNodePrivate',
+        self._addressOf(pimpl)))
 
   @overload(THIS)
   def __init__(self, other: QDomNamedNodeMapPrivate) -> None:
@@ -561,9 +560,9 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(const
     #      QDomNamedNodeMapPrivate &other)
-    self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.call(
-        'ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

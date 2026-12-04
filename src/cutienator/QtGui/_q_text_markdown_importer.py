@@ -835,11 +835,10 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextMarkdownImporter::QTextMarkdownImporter(QTextDocument *doc,
     #      Features features)
-    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.call(
+    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QTextMarkdownImporterC1EP13QTextDocument6QFlagsINS_7Fea'
-        'tureEE',
-        self._addressOf(doc), features.value,
-    ))
+        'tureEE', self._addressOf(doc), features.value))
 
   @overload(QTextDocument, QTextDocument.MarkdownFeatures)
   @overload(NoneType, QTextDocument.MarkdownFeatures)
@@ -869,11 +868,10 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextMarkdownImporter::QTextMarkdownImporter(QTextDocument *doc,
     #      QTextDocument::MarkdownFeatures features)
-    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.call(
+    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QTextMarkdownImporterC1EP13QTextDocument6QFlagsINS0_15M'
-        'arkdownFeatureEE',
-        self._addressOf(doc), features.value,
-    ))
+        'arkdownFeatureEE', self._addressOf(doc), features.value))
 
   @overload(THIS)
   def __init__(self, other: QTextMarkdownImporter) -> None:
@@ -894,9 +892,9 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextMarkdownImporter::QTextMarkdownImporter(const
     #      QTextMarkdownImporter &other)
-    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.call(
-        'ritual_ZN21QTextMarkdownImporterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QTextMarkdownImporterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

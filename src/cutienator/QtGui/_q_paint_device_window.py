@@ -129,10 +129,9 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
       The text Qt gave back.
     """
     #  QString QPaintDeviceWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QPaintDeviceWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QPaintDeviceWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,11 +271,10 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     """
     #  QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate &dd,
     #      QWindow *parent)
-    self._noteCreation(QPaintDeviceWindow, lambda: Rituals.call(
+    self._noteCreation(QPaintDeviceWindow, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QPaintDeviceWindowC1ER25QPaintDeviceWindowPrivateP7QWin'
-        'dow',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'dow', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

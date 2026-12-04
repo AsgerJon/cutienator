@@ -290,10 +290,11 @@ class QQmlListModelWorkerAgent(QObject):
         object.
       """
       #  QQmlListModelWorkerAgent::Sync::Sync(QQmlListModel *l)
-      self._noteCreation(QQmlListModelWorkerAgent.Sync, lambda: Rituals.call(
-          'ritual_ZN24QQmlListModelWorkerAgent4SyncC1EP13QQmlListModel',
-          self._addressOf(l),
-      ))
+      self._noteCreation(
+          QQmlListModelWorkerAgent.Sync, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN24QQmlListModelWorkerAgent4SyncC1EP13QQmlListModel',
+              self._addressOf(l)))
 
     @overload(THIS)
     def __init__(self, other: QQmlListModelWorkerAgent.Sync) -> None:
@@ -315,10 +316,11 @@ class QQmlListModelWorkerAgent(QObject):
       """
       #  QQmlListModelWorkerAgent::Sync::Sync(const
       #      QQmlListModelWorkerAgent::Sync &other)
-      self._noteCreation(QQmlListModelWorkerAgent.Sync, lambda: Rituals.call(
-          'ritual_ZN24QQmlListModelWorkerAgent4SyncC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlListModelWorkerAgent.Sync, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN24QQmlListModelWorkerAgent4SyncC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

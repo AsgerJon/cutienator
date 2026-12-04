@@ -141,10 +141,9 @@ class QWaylandXdgOutputV1(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandXdgOutputV1::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QWaylandXdgOutputV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgOutputV12trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -174,11 +173,10 @@ class QWaylandXdgOutputV1(QObject):
     """
     #  void QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject>
     #      *list, QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgOutputV114appendFunctionEP16QQmlListProperty'
-        'I7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
-    )
+        'I7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -201,11 +199,10 @@ class QWaylandXdgOutputV1(QObject):
     """
     #  qsizetype QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgOutputV113countFunctionEP16QQmlListPropertyI'
-        '7QObjectE',
-        list,
-    )
+        '7QObjectE', list)
 
   @staticmethod
   @overload(int, int)
@@ -239,11 +236,10 @@ class QWaylandXdgOutputV1(QObject):
     """
     #  QObject *QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgOutputV110atFunctionEP16QQmlListPropertyI7QO'
-        'bjectEx',
-        list, index,
-    )
+        'bjectEx', list, index)
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -267,11 +263,10 @@ class QWaylandXdgOutputV1(QObject):
     """
     #  void QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject>
     #      *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgOutputV113clearFunctionEP16QQmlListPropertyI'
-        '7QObjectE',
-        list,
-    )
+        '7QObjectE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,9 +595,8 @@ class QWaylandXdgOutputV1(QObject):
     https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#QWaylandXdgOutputV1
     """
     #  QWaylandXdgOutputV1::QWaylandXdgOutputV1()
-    self._noteCreation(QWaylandXdgOutputV1, lambda: Rituals.call(
-        'ritual_ZN19QWaylandXdgOutputV1C1Ev',
-    ))
+    self._noteCreation(QWaylandXdgOutputV1, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgOutputV1C1Ev'))
 
   @overload(QWaylandOutput, QWaylandXdgOutputManagerV1)
   @overload(QWaylandOutput, NoneType)
@@ -634,11 +628,10 @@ class QWaylandXdgOutputV1(QObject):
     """
     #  QWaylandXdgOutputV1::QWaylandXdgOutputV1(QWaylandOutput *output,
     #      QWaylandXdgOutputManagerV1 *manager)
-    self._noteCreation(QWaylandXdgOutputV1, lambda: Rituals.call(
+    self._noteCreation(QWaylandXdgOutputV1, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgOutputV1C1EP14QWaylandOutputP26QWaylandXdgOu'
-        'tputManagerV1',
-        self._addressOf(output), self._addressOf(manager),
-    ))
+        'tputManagerV1', self._addressOf(output), self._addressOf(manager)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

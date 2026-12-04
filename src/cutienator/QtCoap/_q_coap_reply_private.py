@@ -122,11 +122,11 @@ class QCoapReplyPrivate(QIODevicePrivate):
     """
     #  QCoapReply *QCoapReplyPrivate::createCoapReply(const QCoapRequest
     #      &request, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN17QCoapReplyPrivate15createCoapReplyERK12QCoapRequestP7QO'
-        'bject',
-        CuteMixin._valueOf(request), CuteMixin._addressOf(parent, 'QObject'),
-    )
+        'bject', CuteMixin._valueOf(request),
+        CuteMixin._addressOf(parent, 'QObject'))
     from . import QCoapReply
     return QCoapReply._cuteAt(address)
 
@@ -383,10 +383,9 @@ class QCoapReplyPrivate(QIODevicePrivate):
       Python's own.
     """
     #  QCoapReplyPrivate::QCoapReplyPrivate(const QCoapRequest &request)
-    self._noteCreation(QCoapReplyPrivate, lambda: Rituals.call(
-        'ritual_ZN17QCoapReplyPrivateC1ERK12QCoapRequest',
-        self._valueOf(request),
-    ))
+    self._noteCreation(QCoapReplyPrivate, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN17QCoapReplyPrivateC1ERK12QCoapRequest',
+        self._valueOf(request)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

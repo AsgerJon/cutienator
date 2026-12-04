@@ -122,10 +122,10 @@ class StateOrTransition(DocumentModel.Node):
     """
     #  DocumentModel::StateOrTransition::StateOrTransition(const XmlLocation
     #      &xmlLocation)
-    self._noteCreation(StateOrTransition, lambda: Rituals.call(
+    self._noteCreation(StateOrTransition, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN13DocumentModel17StateOrTransitionC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

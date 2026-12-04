@@ -310,9 +310,8 @@ class QCustomItemDirtyBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcustomitemdirtybitfield.html
     """
     #  QCustomItemDirtyBitField::QCustomItemDirtyBitField()
-    self._noteCreation(QCustomItemDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN24QCustomItemDirtyBitFieldC1Ev',
-    ))
+    self._noteCreation(QCustomItemDirtyBitField, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN24QCustomItemDirtyBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCustomItemDirtyBitField) -> None:
@@ -333,9 +332,9 @@ class QCustomItemDirtyBitField(CuteMixin, metaclass=MetaCute):
     """
     #  QCustomItemDirtyBitField::QCustomItemDirtyBitField(const
     #      QCustomItemDirtyBitField &other)
-    self._noteCreation(QCustomItemDirtyBitField, lambda: Rituals.call(
-        'ritual_ZN24QCustomItemDirtyBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCustomItemDirtyBitField, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN24QCustomItemDirtyBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

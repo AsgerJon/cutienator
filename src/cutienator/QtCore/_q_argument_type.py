@@ -243,10 +243,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QArgumentType &lhs, const QArgumentType &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QArgumentTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QArgumentTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -273,10 +272,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QArgumentType &lhs, const QArgumentType &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QArgumentTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QArgumentTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -300,9 +298,8 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qargumenttype.html#QArgumentType
     """
     #  QArgumentType::QArgumentType()
-    self._noteCreation(QArgumentType, lambda: Rituals.call(
-        'ritual_ZN13QArgumentTypeC1Ev',
-    ))
+    self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QArgumentTypeC1Ev'))
 
   @overload(QMetaType)
   def __init__(self, metaType: QMetaType) -> None:
@@ -320,9 +317,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QArgumentType::QArgumentType(QMetaType metaType)
-    self._noteCreation(QArgumentType, lambda: Rituals.call(
-        'ritual_ZN13QArgumentTypeC1E9QMetaType', self._valueOf(metaType),
-    ))
+    self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QArgumentTypeC1E9QMetaType',
+        self._valueOf(metaType)))
 
   @overload(THIS)
   def __init__(self, other: QArgumentType) -> None:
@@ -340,9 +337,8 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QArgumentType::QArgumentType(const QArgumentType &other)
-    self._noteCreation(QArgumentType, lambda: Rituals.call(
-        'ritual_ZN13QArgumentTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QArgumentTypeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

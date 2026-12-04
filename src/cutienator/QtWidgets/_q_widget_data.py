@@ -522,9 +522,8 @@ class QWidgetData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwidgetdata.html#QWidgetData
     """
     #  QWidgetData::QWidgetData()
-    self._noteCreation(QWidgetData, lambda: Rituals.call(
-        'ritual_ZN11QWidgetDataC1Ev',
-    ))
+    self._noteCreation(QWidgetData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QWidgetDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWidgetData) -> None:
@@ -542,9 +541,8 @@ class QWidgetData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QWidgetData::QWidgetData(const QWidgetData &other)
-    self._noteCreation(QWidgetData, lambda: Rituals.call(
-        'ritual_ZN11QWidgetDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWidgetData, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QWidgetDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,10 +138,9 @@ class QThreadPooler(QObject):
     """
     #  QString Qt3DCore::QThreadPooler::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore13QThreadPooler2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QThreadPooler2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,10 +343,9 @@ class QThreadPooler(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QThreadPooler::QThreadPooler(QObject *parent)
-    self._noteCreation(QThreadPooler, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QThreadPoolerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QThreadPooler, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QThreadPoolerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

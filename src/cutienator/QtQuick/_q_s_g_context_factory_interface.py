@@ -219,9 +219,8 @@ class QSGContextFactoryInterface(QFactoryInterface):
     https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html
     """
     #  QSGContextFactoryInterface::QSGContextFactoryInterface()
-    self._noteCreation(QSGContextFactoryInterface, lambda: Rituals.call(
-        'ritual_ZN26QSGContextFactoryInterfaceC1Ev',
-    ))
+    self._noteCreation(QSGContextFactoryInterface, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QSGContextFactoryInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

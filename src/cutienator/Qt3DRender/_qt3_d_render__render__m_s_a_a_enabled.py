@@ -156,9 +156,8 @@ class MSAAEnabled(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-msaaenabled.html#MSAAEnabled
     """
     #  Qt3DRender::Render::MSAAEnabled::MSAAEnabled()
-    self._noteCreation(MSAAEnabled, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11MSAAEnabledC1Ev',
-    ))
+    self._noteCreation(MSAAEnabled, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11MSAAEnabledC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MSAAEnabled) -> None:
@@ -180,10 +179,9 @@ class MSAAEnabled(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::MSAAEnabled::MSAAEnabled(const
     #      Qt3DRender::Render::MSAAEnabled &other)
-    self._noteCreation(MSAAEnabled, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render11MSAAEnabledC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(MSAAEnabled, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11MSAAEnabledC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

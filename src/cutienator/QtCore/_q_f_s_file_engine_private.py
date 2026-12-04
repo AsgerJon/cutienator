@@ -297,9 +297,9 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
       """
       #  QFSFileEnginePrivate::StartAndLength::StartAndLength()
       self._noteCreation(
-          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.call(
-              'ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1Ev',
-          ))
+          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFSFileEnginePrivate.StartAndLength) -> None:
@@ -322,10 +322,10 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
       #  QFSFileEnginePrivate::StartAndLength::StartAndLength(const
       #      QFSFileEnginePrivate::StartAndLength &other)
       self._noteCreation(
-          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.call(
+          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,11 +369,10 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     """
     #  bool QFSFileEnginePrivate::openModeCanCreate(QIODevice::OpenMode
     #      openMode)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QFSFileEnginePrivate17openModeCanCreateE6QFlagsIN13QIOD'
-        'eviceBase12OpenModeFlagEE',
-        openMode.value,
-    )
+        'eviceBase12OpenModeFlagEE', openMode.value)
 
   @staticmethod
   @overload(QIODeviceBase.OpenMode)
@@ -393,11 +392,10 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     """
     #  int QFSFileEnginePrivate::openModeToOpenFlags(QIODevice::OpenMode
     #      mode)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QFSFileEnginePrivate19openModeToOpenFlagsE6QFlagsIN13QI'
-        'ODeviceBase12OpenModeFlagEE',
-        mode.value,
-    )
+        'ODeviceBase12OpenModeFlagEE', mode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -782,10 +780,9 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
       object.
     """
     #  QFSFileEnginePrivate::QFSFileEnginePrivate(QAbstractFileEngine *q)
-    self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN20QFSFileEnginePrivateC1EP19QAbstractFileEngine',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFSFileEnginePrivateC1EP19QAbstractFileEngine',
+        self._addressOf(q)))
 
   @overload(THIS)
   def __init__(self, other: QFSFileEnginePrivate) -> None:
@@ -806,9 +803,9 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     """
     #  QFSFileEnginePrivate::QFSFileEnginePrivate(const QFSFileEnginePrivate
     #      &other)
-    self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN20QFSFileEnginePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFSFileEnginePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

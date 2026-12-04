@@ -346,9 +346,9 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerCustomWidgetData::QDesignerCustomWidgetData(const QString
     #      &pluginPath)
-    self._noteCreation(QDesignerCustomWidgetData, lambda: Rituals.call(
-        'ritual_ZN25QDesignerCustomWidgetDataC1ERK7QString', pluginPath,
-    ))
+    self._noteCreation(QDesignerCustomWidgetData, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QDesignerCustomWidgetDataC1ERK7QString',
+        pluginPath))
 
   @overload(THIS)
   def __init__(self, a0: QDesignerCustomWidgetData) -> None:
@@ -369,9 +369,9 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerCustomWidgetData::QDesignerCustomWidgetData(const
     #      QDesignerCustomWidgetData &a0)
-    self._noteCreation(QDesignerCustomWidgetData, lambda: Rituals.call(
-        'ritual_ZN25QDesignerCustomWidgetDataC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QDesignerCustomWidgetData, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN25QDesignerCustomWidgetDataC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

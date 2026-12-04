@@ -383,9 +383,8 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbindingstorage.html#QBindingStorage
     """
     #  QBindingStorage::QBindingStorage()
-    self._noteCreation(QBindingStorage, lambda: Rituals.call(
-        'ritual_ZN15QBindingStorageC1Ev',
-    ))
+    self._noteCreation(QBindingStorage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QBindingStorageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBindingStorage) -> None:
@@ -404,9 +403,8 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QBindingStorage::QBindingStorage(const QBindingStorage &other)
-    self._noteCreation(QBindingStorage, lambda: Rituals.call(
-        'ritual_ZN15QBindingStorageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBindingStorage, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QBindingStorageC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

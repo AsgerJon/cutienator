@@ -132,9 +132,8 @@ class QBlitFramebufferForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qblitframebufferforeign.html
     """
     #  QBlitFramebufferForeign::QBlitFramebufferForeign()
-    self._noteCreation(QBlitFramebufferForeign, lambda: Rituals.call(
-        'ritual_ZN23QBlitFramebufferForeignC1Ev',
-    ))
+    self._noteCreation(QBlitFramebufferForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QBlitFramebufferForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBlitFramebufferForeign) -> None:
@@ -155,9 +154,9 @@ class QBlitFramebufferForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QBlitFramebufferForeign::QBlitFramebufferForeign(const
     #      QBlitFramebufferForeign &other)
-    self._noteCreation(QBlitFramebufferForeign, lambda: Rituals.call(
-        'ritual_ZN23QBlitFramebufferForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBlitFramebufferForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QBlitFramebufferForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

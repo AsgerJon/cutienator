@@ -80,9 +80,9 @@ class QStylePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqc2-qstyleprivate.html#useFullScreenForPopup
     """
     #  bool QQC2::QStylePrivate::useFullScreenForPopup()
-    return Rituals.call(
-        'ritual_ZN4QQC213QStylePrivate21useFullScreenForPopupEv',
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
+        'ritual_ZN4QQC213QStylePrivate21useFullScreenForPopupEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +190,8 @@ class QStylePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qqc2-qstyleprivate.html#QStylePrivate
     """
     #  QQC2::QStylePrivate::QStylePrivate()
-    self._noteCreation(QStylePrivate, lambda: Rituals.call(
-        'ritual_ZN4QQC213QStylePrivateC1Ev',
-    ))
+    self._noteCreation(QStylePrivate, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC213QStylePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

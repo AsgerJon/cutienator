@@ -207,9 +207,8 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qlogicaldevicedata.html
     """
     #  Qt3DInput::QLogicalDeviceData::QLogicalDeviceData()
-    self._noteCreation(QLogicalDeviceData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1Ev',
-    ))
+    self._noteCreation(QLogicalDeviceData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLogicalDeviceData) -> None:
@@ -230,10 +229,9 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QLogicalDeviceData::QLogicalDeviceData(const
     #      Qt3DInput::QLogicalDeviceData &other)
-    self._noteCreation(QLogicalDeviceData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QLogicalDeviceData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

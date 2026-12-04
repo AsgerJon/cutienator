@@ -91,7 +91,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qint32> QSerialPortInfo::standardBaudRates()
-    address = Rituals.call('ritual_ZN15QSerialPortInfo17standardBaudRatesEv')
+    address = Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfo17standardBaudRatesEv')
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -109,7 +110,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSerialPortInfo> QSerialPortInfo::availablePorts()
-    address = Rituals.call('ritual_ZN15QSerialPortInfo14availablePortsEv')
+    address = Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfo14availablePortsEv')
     return QList[QSerialPortInfo]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +318,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qserialportinfo.html#QSerialPortInfo
     """
     #  QSerialPortInfo::QSerialPortInfo()
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
-        'ritual_ZN15QSerialPortInfoC1Ev',
-    ))
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1Ev'))
 
   @overload(QSerialPort)
   def __init__(self, port: QSerialPort) -> None:
@@ -337,10 +338,9 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QSerialPortInfo::QSerialPortInfo(const QSerialPort &port)
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
-        'ritual_ZN15QSerialPortInfoC1ERK11QSerialPort',
-        self._addressOf(port),
-    ))
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERK11QSerialPort',
+        self._addressOf(port)))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -358,9 +358,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QSerialPortInfo::QSerialPortInfo(const QString &name)
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
-        'ritual_ZN15QSerialPortInfoC1ERK7QString', name,
-    ))
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERK7QString', name))
 
   @overload(THIS)
   def __init__(self, other: QSerialPortInfo) -> None:
@@ -379,9 +378,9 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSerialPortInfo::QSerialPortInfo(const QSerialPortInfo &other)
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
-        'ritual_ZN15QSerialPortInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
+        'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QSerialPortInfoPrivate)
   def __init__(self, dd: QSerialPortInfoPrivate) -> None:
@@ -400,10 +399,10 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QSerialPortInfo::QSerialPortInfo(const QSerialPortInfoPrivate &dd)
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
+        'QtSerialPort',
         'ritual_ZN15QSerialPortInfoC1ERK22QSerialPortInfoPrivate',
-        self._valueOf(dd),
-    ))
+        self._valueOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

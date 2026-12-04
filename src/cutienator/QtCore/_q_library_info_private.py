@@ -281,9 +281,8 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QLibraryInfoPrivate::LocationInfo::LocationInfo()
       self._noteCreation(
-          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.call(
-              'ritual_ZN19QLibraryInfoPrivate12LocationInfoC1Ev',
-          ))
+          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN19QLibraryInfoPrivate12LocationInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLibraryInfoPrivate.LocationInfo) -> None:
@@ -306,10 +305,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       #  QLibraryInfoPrivate::LocationInfo::LocationInfo(const
       #      QLibraryInfoPrivate::LocationInfo &other)
       self._noteCreation(
-          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.call(
+          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN19QLibraryInfoPrivate12LocationInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +350,8 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSettings *QLibraryInfoPrivate::configuration()
-    address = Rituals.call('ritual_ZN19QLibraryInfoPrivate13configurationEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QLibraryInfoPrivate13configurationEv')
     from . import QSettings
     return QSettings._cuteAt(address)
 
@@ -375,10 +375,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QLibraryInfoPrivate::setQtconfManualPath(const QString
     #      *qtconfManualPath)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate19setQtconfManualPathEPK7QString',
-        CuteMixin._addressOf(qtconfManualPath),
-    )
+        CuteMixin._addressOf(qtconfManualPath))
 
   @staticmethod
   @overload(str)
@@ -403,9 +403,9 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfoPrivate::expandEnvVariables(QString path)
-    return Rituals.call(
-        'ritual_ZN19QLibraryInfoPrivate18expandEnvVariablesE7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN19QLibraryInfoPrivate18expandEnvVariablesE7QString', path)
 
   @staticmethod
   def reload() -> None:
@@ -415,7 +415,7 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlibraryinfoprivate.html#reload
     """
     #  void QLibraryInfoPrivate::reload()
-    Rituals.call('ritual_ZN19QLibraryInfoPrivate6reloadEv')
+    Rituals.callFrom('QtCore', 'ritual_ZN19QLibraryInfoPrivate6reloadEv')
 
   @staticmethod
   @overload(QLibraryInfo.LibraryPath)
@@ -442,11 +442,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  LocationInfo
     #      QLibraryInfoPrivate::locationInfo(QLibraryInfo::LibraryPath loc)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate12locationInfoEN12QLibraryInfo11Libr'
-        'aryPathE',
-        loc.value,
-    )
+        'aryPathE', loc.value)
     return QLibraryInfoPrivate.LocationInfo._cuteOwning(address)
 
   @staticmethod
@@ -471,10 +470,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfoPrivate::path(QLibraryInfo::LibraryPath p)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate4pathEN12QLibraryInfo11LibraryPathE',
-        p.value,
-    )
+        p.value)
 
   @staticmethod
   @overload(QLibraryInfo.LibraryPath)
@@ -498,10 +497,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QLibraryInfoPrivate::paths(QLibraryInfo::LibraryPath p)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate5pathsEN12QLibraryInfo11LibraryPathE',
-        p.value,
-    )
+        p.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -528,11 +527,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QLibraryInfoPrivate::qtConfPaths(QLibraryInfo::LibraryPath
     #      location)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate11qtConfPathsEN12QLibraryInfo11Libra'
-        'ryPathE',
-        location.value,
-    )
+        'ryPathE', location.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -558,11 +556,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QLibraryInfoPrivate::appPaths(QLibraryInfo::LibraryPath
     #      location)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate8appPathsEN12QLibraryInfo11LibraryPa'
-        'thE',
-        location.value,
-    )
+        'thE', location.value)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -588,11 +585,10 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QLibraryInfoPrivate::qtPaths(QLibraryInfo::LibraryPath
     #      location)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QLibraryInfoPrivate7qtPathsEN12QLibraryInfo11LibraryPat'
-        'hE',
-        location.value,
-    )
+        'hE', location.value)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,9 +655,8 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlibraryinfoprivate.html#QLibraryInfoPrivate
     """
     #  QLibraryInfoPrivate::QLibraryInfoPrivate()
-    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN19QLibraryInfoPrivateC1Ev',
-    ))
+    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QLibraryInfoPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLibraryInfoPrivate) -> None:
@@ -682,9 +677,9 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QLibraryInfoPrivate::QLibraryInfoPrivate(const QLibraryInfoPrivate
     #      &other)
-    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN19QLibraryInfoPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QLibraryInfoPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

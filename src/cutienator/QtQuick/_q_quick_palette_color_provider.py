@@ -304,9 +304,8 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickpalettecolorprovider.html
     """
     #  QQuickPaletteColorProvider::QQuickPaletteColorProvider()
-    self._noteCreation(QQuickPaletteColorProvider, lambda: Rituals.call(
-        'ritual_ZN26QQuickPaletteColorProviderC1Ev',
-    ))
+    self._noteCreation(QQuickPaletteColorProvider, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickPaletteColorProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

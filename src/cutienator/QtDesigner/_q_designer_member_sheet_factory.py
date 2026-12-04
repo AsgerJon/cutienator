@@ -127,10 +127,9 @@ class QDesignerMemberSheetFactory(QExtensionFactory):
     """
     #  QString QDesignerMemberSheetFactory::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QDesignerMemberSheetFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN27QDesignerMemberSheetFactory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +276,10 @@ class QDesignerMemberSheetFactory(QExtensionFactory):
     """
     #  QDesignerMemberSheetFactory::QDesignerMemberSheetFactory(
     #      QExtensionManager *parent)
-    self._noteCreation(QDesignerMemberSheetFactory, lambda: Rituals.call(
+    self._noteCreation(QDesignerMemberSheetFactory, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN27QDesignerMemberSheetFactoryC1EP17QExtensionManager',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

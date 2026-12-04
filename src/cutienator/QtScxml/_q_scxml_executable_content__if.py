@@ -88,9 +88,8 @@ class If(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::If::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent2If4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent2If4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,9 +187,8 @@ class If(QScxmlExecutableContent.Instruction):
     Qt's own words: https://doc.qt.io/qt-6/qscxmlexecutablecontent-if.html#If
     """
     #  QScxmlExecutableContent::If::If()
-    self._noteCreation(If, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent2IfC1Ev',
-    ))
+    self._noteCreation(If, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent2IfC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: If) -> None:
@@ -209,10 +207,9 @@ class If(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::If::If(const QScxmlExecutableContent::If
     #      &other)
-    self._noteCreation(If, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent2IfC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(If, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent2IfC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

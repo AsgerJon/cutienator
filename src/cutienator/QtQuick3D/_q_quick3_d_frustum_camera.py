@@ -130,10 +130,9 @@ class QQuick3DFrustumCamera(QQuick3DPerspectiveCamera):
       The text Qt gave back.
     """
     #  QString QQuick3DFrustumCamera::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DFrustumCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DFrustumCamera2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,10 +406,9 @@ class QQuick3DFrustumCamera(QQuick3DPerspectiveCamera):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DFrustumCamera::QQuick3DFrustumCamera(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DFrustumCamera, lambda: Rituals.call(
-        'ritual_ZN21QQuick3DFrustumCameraC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DFrustumCamera, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN21QQuick3DFrustumCameraC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

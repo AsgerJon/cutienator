@@ -155,9 +155,9 @@ class ForeignWebEngineContextMenuRequest(CuteMixin, metaclass=MetaCute):
     #  ForeignWebEngineContextMenuRequest::
     #      ForeignWebEngineContextMenuRequest()
     self._noteCreation(
-        ForeignWebEngineContextMenuRequest, lambda: Rituals.call(
-            'ritual_ZN34ForeignWebEngineContextMenuRequestC1Ev',
-        ))
+        ForeignWebEngineContextMenuRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN34ForeignWebEngineContextMenuRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineContextMenuRequest) -> None:
@@ -181,10 +181,10 @@ class ForeignWebEngineContextMenuRequest(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEngineContextMenuRequest(const
     #      ForeignWebEngineContextMenuRequest &other)
     self._noteCreation(
-        ForeignWebEngineContextMenuRequest, lambda: Rituals.call(
+        ForeignWebEngineContextMenuRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN34ForeignWebEngineContextMenuRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

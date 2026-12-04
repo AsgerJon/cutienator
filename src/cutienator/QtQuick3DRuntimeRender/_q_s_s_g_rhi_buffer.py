@@ -309,12 +309,12 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
     #  QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context, QRhiBuffer::Type
     #      type, QRhiBuffer::UsageFlags usageMask, quint32 stride, qsizetype
     #      size, QRhiCommandBuffer::IndexFormat indexFormat)
-    self._noteCreation(QSSGRhiBuffer, lambda: Rituals.call(
+    self._noteCreation(QSSGRhiBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRhiBufferC1ER14QSSGRhiContextN10QRhiBuffer4TypeE6QF'
         'lagsINS2_9UsageFlagEEjxN17QRhiCommandBuffer11IndexFormatE',
         self._addressOf(context), type.value, usageMask.value, stride, size,
-        indexFormat.value,
-    ))
+        indexFormat.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,9 +130,8 @@ class QSetFenceForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsetfenceforeign.html#QSetFenceForeign
     """
     #  QSetFenceForeign::QSetFenceForeign()
-    self._noteCreation(QSetFenceForeign, lambda: Rituals.call(
-        'ritual_ZN16QSetFenceForeignC1Ev',
-    ))
+    self._noteCreation(QSetFenceForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QSetFenceForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSetFenceForeign) -> None:
@@ -151,9 +150,9 @@ class QSetFenceForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSetFenceForeign::QSetFenceForeign(const QSetFenceForeign &other)
-    self._noteCreation(QSetFenceForeign, lambda: Rituals.call(
-        'ritual_ZN16QSetFenceForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSetFenceForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN16QSetFenceForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

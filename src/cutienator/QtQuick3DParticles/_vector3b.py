@@ -187,9 +187,8 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/vector3b.html#Vector3b
     """
     #  Vector3b::Vector3b()
-    self._noteCreation(Vector3b, lambda: Rituals.call(
-        'ritual_ZN8Vector3bC1Ev',
-    ))
+    self._noteCreation(Vector3b, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN8Vector3bC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Vector3b) -> None:
@@ -207,9 +206,9 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  Vector3b::Vector3b(const Vector3b &other)
-    self._noteCreation(Vector3b, lambda: Rituals.call(
-        'ritual_ZN8Vector3bC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Vector3b, lambda: Rituals.callFrom(
+        'QtQuick3DParticles', 'ritual_ZN8Vector3bC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

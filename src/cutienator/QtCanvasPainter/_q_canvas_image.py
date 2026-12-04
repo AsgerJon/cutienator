@@ -253,10 +253,9 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QCanvasImage &lhs, const QCanvasImage &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QCanvasImageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZeqRK12QCanvasImageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -283,10 +282,9 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QCanvasImage &lhs, const QCanvasImage &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QCanvasImageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZneRK12QCanvasImageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -318,10 +316,9 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QCanvasImage &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QCanvasImage',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_Zls6QDebugRK12QCanvasImage',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -347,9 +344,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvasimage.html#QCanvasImage
     """
     #  QCanvasImage::QCanvasImage()
-    self._noteCreation(QCanvasImage, lambda: Rituals.call(
-        'ritual_ZN12QCanvasImageC1Ev',
-    ))
+    self._noteCreation(QCanvasImage, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCanvasImageC1Ev'))
 
   @overload(THIS)
   def __init__(self, image: QCanvasImage) -> None:
@@ -367,9 +363,9 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCanvasImage::QCanvasImage(const QCanvasImage &image)
-    self._noteCreation(QCanvasImage, lambda: Rituals.call(
-        'ritual_ZN12QCanvasImageC1ERKS_', self._valueOf(image),
-    ))
+    self._noteCreation(QCanvasImage, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN12QCanvasImageC1ERKS_',
+        self._valueOf(image)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

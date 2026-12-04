@@ -157,9 +157,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isNodeType(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject10isNodeTypeENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject10isNodeTypeENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -176,9 +176,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isLight(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject7isLightENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject7isLightENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -196,9 +196,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isCamera(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject8isCameraENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject8isCameraENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -216,9 +216,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isMaterial(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject10isMaterialENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject10isMaterialENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -236,9 +236,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isTexture(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject9isTextureENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject9isTextureENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -256,10 +256,10 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isRenderable(Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRenderGraphObject12isRenderableENS_4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   @overload(Type)
@@ -277,9 +277,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isResource(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject10isResourceENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject10isResourceENS_4TypeE', type.value)
 
   @staticmethod
   @overload(Type)
@@ -297,10 +297,10 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isExtension(Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRenderGraphObject11isExtensionENS_4TypeE',
-        type.value,
-    )
+        type.value)
 
   @staticmethod
   @overload(Type)
@@ -318,9 +318,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QSSGRenderGraphObject::isUserType(Type type)
-    return Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObject10isUserTypeENS_4TypeE', type.value,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObject10isUserTypeENS_4TypeE', type.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,9 +451,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderGraphObject::QSSGRenderGraphObject(
     #      QSSGRenderGraphObject::Type inType)
-    self._noteCreation(QSSGRenderGraphObject, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObjectC1ENS_4TypeE', inType.value,
-    ))
+    self._noteCreation(QSSGRenderGraphObject, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObjectC1ENS_4TypeE', inType.value))
 
   @overload(Type, int)
   def __init__(self, inType: Type, inFlags: int) -> None:
@@ -476,10 +476,10 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderGraphObject::QSSGRenderGraphObject(
     #      QSSGRenderGraphObject::Type inType, FlagT inFlags)
-    self._noteCreation(QSSGRenderGraphObject, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderGraphObjectC1ENS_4TypeEj',
-        inType.value, inFlags,
-    ))
+    self._noteCreation(QSSGRenderGraphObject, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN21QSSGRenderGraphObjectC1ENS_4TypeEj', inType.value,
+        inFlags))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

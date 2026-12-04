@@ -97,11 +97,10 @@ class ForInIteratorObject(QV4.Object):
     #  QV4::Object
     #      *QV4::ForInIteratorObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV419ForInIteratorObject16defaultPrototypeEPNS_15Executi'
-        'onEngineE',
-        CuteMixin._addressOf(e),
-    )
+        'onEngineE', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -123,10 +122,10 @@ class ForInIteratorObject(QV4.Object):
       object.
     """
     #  void QV4::ForInIteratorObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV419ForInIteratorObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        CuteMixin._addressOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

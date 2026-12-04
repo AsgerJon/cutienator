@@ -287,11 +287,10 @@ class QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItemPrivate):
     #      QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItem
     #      &circle)
     self._noteCreation(
-        QDeclarativeCircleMapItemPrivateCPU, lambda: Rituals.call(
+        QDeclarativeCircleMapItemPrivateCPU, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN35QDeclarativeCircleMapItemPrivateCPUC1ER25QDeclarati'
-            'veCircleMapItem',
-            self._addressOf(circle),
-        ))
+            'veCircleMapItem', self._addressOf(circle)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

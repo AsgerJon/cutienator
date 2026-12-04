@@ -130,10 +130,9 @@ class QBoxShape(QAbstractCollisionShape):
       The text Qt gave back.
     """
     #  QString QBoxShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QBoxShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN9QBoxShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,9 +296,8 @@ class QBoxShape(QAbstractCollisionShape):
     Qt's own words: https://doc.qt.io/qt-6/qboxshape.html#QBoxShape
     """
     #  QBoxShape::QBoxShape()
-    self._noteCreation(QBoxShape, lambda: Rituals.call(
-        'ritual_ZN9QBoxShapeC1Ev',
-    ))
+    self._noteCreation(QBoxShape, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN9QBoxShapeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

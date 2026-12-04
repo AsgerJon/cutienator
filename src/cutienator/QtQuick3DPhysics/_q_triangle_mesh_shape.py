@@ -116,10 +116,9 @@ class QTriangleMeshShape(QMeshShape):
       The text Qt gave back.
     """
     #  QString QTriangleMeshShape::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QTriangleMeshShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN18QTriangleMeshShape2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +220,8 @@ class QTriangleMeshShape(QMeshShape):
     https://doc.qt.io/qt-6/qtrianglemeshshape.html#QTriangleMeshShape
     """
     #  QTriangleMeshShape::QTriangleMeshShape()
-    self._noteCreation(QTriangleMeshShape, lambda: Rituals.call(
-        'ritual_ZN18QTriangleMeshShapeC1Ev',
-    ))
+    self._noteCreation(QTriangleMeshShape, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN18QTriangleMeshShapeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

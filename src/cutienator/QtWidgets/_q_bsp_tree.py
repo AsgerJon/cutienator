@@ -202,9 +202,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QBspTree::Data::Data(int n)
-      self._noteCreation(QBspTree.Data, lambda: Rituals.call(
-          'ritual_ZN8QBspTree4DataC1Ei', n,
-      ))
+      self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN8QBspTree4DataC1Ei', n))
 
     @overload(THIS)
     def __init__(self, other: QBspTree.Data) -> None:
@@ -222,9 +221,9 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QBspTree::Data::Data(const QBspTree::Data &other)
-      self._noteCreation(QBspTree.Data, lambda: Rituals.call(
-          'ritual_ZN8QBspTree4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN8QBspTree4DataC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(object)
     def __init__(self, p: object) -> None:
@@ -246,9 +245,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       """
       #  QBspTree::Data::Data(void *p)
       p = self._memoryOf(p, None, True)
-      self._noteCreation(QBspTree.Data, lambda: Rituals.call(
-          'ritual_ZN8QBspTree4DataC1EPv', p[0],
-      ))
+      self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN8QBspTree4DataC1EPv', p[0]))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,9 +431,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qbsptree-node.html#Node
       """
       #  QBspTree::Node::Node()
-      self._noteCreation(QBspTree.Node, lambda: Rituals.call(
-          'ritual_ZN8QBspTree4NodeC1Ev',
-      ))
+      self._noteCreation(QBspTree.Node, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN8QBspTree4NodeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QBspTree.Node) -> None:
@@ -453,9 +450,9 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QBspTree::Node::Node(const QBspTree::Node &other)
-      self._noteCreation(QBspTree.Node, lambda: Rituals.call(
-          'ritual_ZN8QBspTree4NodeC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QBspTree.Node, lambda: Rituals.callFrom(
+          'QtWidgets', 'ritual_ZN8QBspTree4NodeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,11 +529,11 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
     #      visited, QBspTreeData data)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN8QBspTree6insertER5QListIiERK5QRectjNS_4DataE',
         CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
-        CuteMixin._valueOf(data),
-    )
+        CuteMixin._valueOf(data))
     return leaf
 
   @staticmethod
@@ -578,11 +575,11 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
     #      visited, QBspTreeData data)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN8QBspTree6removeER5QListIiERK5QRectjNS_4DataE',
         CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
-        CuteMixin._valueOf(data),
-    )
+        CuteMixin._valueOf(data))
     return leaf
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -756,9 +753,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#QBspTree
     """
     #  QBspTree::QBspTree()
-    self._noteCreation(QBspTree, lambda: Rituals.call(
-        'ritual_ZN8QBspTreeC1Ev',
-    ))
+    self._noteCreation(QBspTree, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QBspTreeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QBspTree) -> None:
@@ -776,9 +772,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QBspTree::QBspTree(const QBspTree &other)
-    self._noteCreation(QBspTree, lambda: Rituals.call(
-        'ritual_ZN8QBspTreeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBspTree, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QBspTreeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

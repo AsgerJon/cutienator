@@ -348,10 +348,9 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlatformBackingStoreRhiConfig &a, const
     #      QPlatformBackingStoreRhiConfig &b)
-    return Rituals.call(
-        'ritual_ZeqRK30QPlatformBackingStoreRhiConfigS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK30QPlatformBackingStoreRhiConfigS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -377,9 +376,9 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformbackingstorerhiconfig.html
     """
     #  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig()
-    self._noteCreation(QPlatformBackingStoreRhiConfig, lambda: Rituals.call(
-        'ritual_ZN30QPlatformBackingStoreRhiConfigC1Ev',
-    ))
+    self._noteCreation(
+        QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1Ev'))
 
   @overload(Api)
   def __init__(self, api: Api) -> None:
@@ -399,9 +398,10 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig(Api
     #      api)
-    self._noteCreation(QPlatformBackingStoreRhiConfig, lambda: Rituals.call(
-        'ritual_ZN30QPlatformBackingStoreRhiConfigC1ENS_3ApiE', api.value,
-    ))
+    self._noteCreation(
+        QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1ENS_3ApiE',
+            api.value))
 
   @overload(THIS)
   def __init__(self, other: QPlatformBackingStoreRhiConfig) -> None:
@@ -423,10 +423,10 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig(const
     #      QPlatformBackingStoreRhiConfig &other)
-    self._noteCreation(QPlatformBackingStoreRhiConfig, lambda: Rituals.call(
-        'ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

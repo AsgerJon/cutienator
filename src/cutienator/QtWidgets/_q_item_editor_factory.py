@@ -95,7 +95,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QItemEditorFactory *QItemEditorFactory::defaultFactory()
-    address = Rituals.call('ritual_ZN18QItemEditorFactory14defaultFactoryEv')
+    address = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemEditorFactory14defaultFactoryEv')
     return QItemEditorFactory._cuteAt(address)
 
   @staticmethod
@@ -118,10 +119,9 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     """
     #  void QItemEditorFactory::setDefaultFactory(QItemEditorFactory
     #      *factory)
-    Rituals.call(
-        'ritual_ZN18QItemEditorFactory17setDefaultFactoryEPS_',
-        CuteMixin._addressOf(factory),
-    )
+    Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemEditorFactory17setDefaultFactoryEPS_',
+        CuteMixin._addressOf(factory))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,9 +327,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qitemeditorfactory.html#QItemEditorFactory
     """
     #  QItemEditorFactory::QItemEditorFactory()
-    self._noteCreation(QItemEditorFactory, lambda: Rituals.call(
-        'ritual_ZN18QItemEditorFactoryC1Ev',
-    ))
+    self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QItemEditorFactory) -> None:
@@ -350,9 +349,9 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory
     #      &other)
-    self._noteCreation(QItemEditorFactory, lambda: Rituals.call(
-        'ritual_ZN18QItemEditorFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

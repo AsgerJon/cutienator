@@ -136,9 +136,8 @@ class QSvgAnimateColor(QSvgAnimateNode):
     https://doc.qt.io/qt-6/qsvganimatecolor.html#QSvgAnimateColor
     """
     #  QSvgAnimateColor::QSvgAnimateColor()
-    self._noteCreation(QSvgAnimateColor, lambda: Rituals.call(
-        'ritual_ZN16QSvgAnimateColorC1Ev',
-    ))
+    self._noteCreation(QSvgAnimateColor, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgAnimateColorC1Ev'))
 
   @overload(QSvgNode)
   @overload(NoneType)
@@ -159,9 +158,9 @@ class QSvgAnimateColor(QSvgAnimateNode):
       object.
     """
     #  QSvgAnimateColor::QSvgAnimateColor(QSvgNode *parent)
-    self._noteCreation(QSvgAnimateColor, lambda: Rituals.call(
-        'ritual_ZN16QSvgAnimateColorC1EP8QSvgNode', self._addressOf(parent),
-    ))
+    self._noteCreation(QSvgAnimateColor, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgAnimateColorC1EP8QSvgNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

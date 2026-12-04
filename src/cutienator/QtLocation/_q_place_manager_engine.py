@@ -144,10 +144,9 @@ class QPlaceManagerEngine(QObject):
       The text Qt gave back.
     """
     #  QString QPlaceManagerEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QPlaceManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN19QPlaceManagerEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,11 +743,10 @@ class QPlaceManagerEngine(QObject):
     """
     #  QPlaceManagerEngine::QPlaceManagerEngine(const QVariantMap
     #      &parameters, QObject *parent)
-    self._noteCreation(QPlaceManagerEngine, lambda: Rituals.call(
+    self._noteCreation(QPlaceManagerEngine, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN19QPlaceManagerEngineC1ERK4QMapI7QString8QVariantEP7QObje'
-        'ct',
-        self._valueOf(parameters), self._addressOf(parent, 'QObject'),
-    ))
+        'ct', self._valueOf(parameters), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

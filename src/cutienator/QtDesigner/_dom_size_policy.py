@@ -597,9 +597,8 @@ class DomSizePolicy(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domsizepolicy.html#DomSizePolicy
     """
     #  DomSizePolicy::DomSizePolicy()
-    self._noteCreation(DomSizePolicy, lambda: Rituals.call(
-        'ritual_ZN13DomSizePolicyC1Ev',
-    ))
+    self._noteCreation(DomSizePolicy, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN13DomSizePolicyC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

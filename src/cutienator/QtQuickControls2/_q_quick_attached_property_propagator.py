@@ -127,10 +127,10 @@ class QQuickAttachedPropertyPropagator(QObject):
     """
     #  QString QQuickAttachedPropertyPropagator::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickControls2',
         'ritual_ZN32QQuickAttachedPropertyPropagator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,10 +279,10 @@ class QQuickAttachedPropertyPropagator(QObject):
     #  QQuickAttachedPropertyPropagator::
     #      QQuickAttachedPropertyPropagator(QObject *parent)
     self._noteCreation(
-        QQuickAttachedPropertyPropagator, lambda: Rituals.call(
+        QQuickAttachedPropertyPropagator, lambda: Rituals.callFrom(
+            'QtQuickControls2',
             'ritual_ZN32QQuickAttachedPropertyPropagatorC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

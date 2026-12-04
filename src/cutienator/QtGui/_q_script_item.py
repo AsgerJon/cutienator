@@ -362,9 +362,9 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScriptItem::QScriptItem(int p, QScriptAnalysis a)
-    self._noteCreation(QScriptItem, lambda: Rituals.call(
-        'ritual_ZN11QScriptItemC1Ei15QScriptAnalysis', p, self._valueOf(a),
-    ))
+    self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScriptItemC1Ei15QScriptAnalysis', p,
+        self._valueOf(a)))
 
   @overload()
   def __init__(self) -> None:
@@ -375,9 +375,8 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscriptitem.html#QScriptItem
     """
     #  QScriptItem::QScriptItem()
-    self._noteCreation(QScriptItem, lambda: Rituals.call(
-        'ritual_ZN11QScriptItemC1Ev',
-    ))
+    self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScriptItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QScriptItem) -> None:
@@ -395,9 +394,8 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScriptItem::QScriptItem(const QScriptItem &other)
-    self._noteCreation(QScriptItem, lambda: Rituals.call(
-        'ritual_ZN11QScriptItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QScriptItemC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

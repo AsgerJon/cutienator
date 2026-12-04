@@ -238,9 +238,8 @@ class QQmlFilterCompositorPrivate(QQmlFilterBasePrivate):
     https://doc.qt.io/qt-6/qqmlfiltercompositorprivate.html
     """
     #  QQmlFilterCompositorPrivate::QQmlFilterCompositorPrivate()
-    self._noteCreation(QQmlFilterCompositorPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQmlFilterCompositorPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlFilterCompositorPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN27QQmlFilterCompositorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

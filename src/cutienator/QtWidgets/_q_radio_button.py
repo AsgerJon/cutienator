@@ -128,10 +128,9 @@ class QRadioButton(QAbstractButton):
       The text Qt gave back.
     """
     #  QString QRadioButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QRadioButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QRadioButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,9 +283,9 @@ class QRadioButton(QAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRadioButton::QRadioButton(QWidget *parent)
-    self._noteCreation(QRadioButton, lambda: Rituals.call(
-        'ritual_ZN12QRadioButtonC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QRadioButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QRadioButtonC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(str)
   @overload(str, QWidget)
@@ -309,10 +308,9 @@ class QRadioButton(QAbstractButton):
       object. May be left out, as in Qt: it is then None.
     """
     #  QRadioButton::QRadioButton(const QString &text, QWidget *parent)
-    self._noteCreation(QRadioButton, lambda: Rituals.call(
-        'ritual_ZN12QRadioButtonC1ERK7QStringP7QWidget',
-        text, self._addressOf(parent),
-    ))
+    self._noteCreation(QRadioButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QRadioButtonC1ERK7QStringP7QWidget', text,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

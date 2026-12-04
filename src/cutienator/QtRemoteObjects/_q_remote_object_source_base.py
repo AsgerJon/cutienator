@@ -435,11 +435,11 @@ class QRemoteObjectSourceBase(QObject):
       #  QRemoteObjectSourceBase::Private::Private(QRemoteObjectSourceIo *io,
       #      QRemoteObjectRootSource *root)
       self._noteCreation(
-          QRemoteObjectSourceBase.Private, lambda: Rituals.call(
+          QRemoteObjectSourceBase.Private, lambda: Rituals.callFrom(
+              'QtRemoteObjects',
               'ritual_ZN23QRemoteObjectSourceBase7PrivateC1EP21QRemoteObjec'
-              'tSourceIoP23QRemoteObjectRootSource',
-              self._addressOf(io), self._addressOf(root),
-          ))
+              'tSourceIoP23QRemoteObjectRootSource', self._addressOf(io),
+              self._addressOf(root)))
 
     @overload(THIS)
     def __init__(self, other: QRemoteObjectSourceBase.Private) -> None:
@@ -462,10 +462,10 @@ class QRemoteObjectSourceBase(QObject):
       #  QRemoteObjectSourceBase::Private::Private(const
       #      QRemoteObjectSourceBase::Private &other)
       self._noteCreation(
-          QRemoteObjectSourceBase.Private, lambda: Rituals.call(
+          QRemoteObjectSourceBase.Private, lambda: Rituals.callFrom(
+              'QtRemoteObjects',
               'ritual_ZN23QRemoteObjectSourceBase7PrivateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

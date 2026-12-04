@@ -167,9 +167,9 @@ class QUnhandledException(QException):
     """
     #  QUnhandledException::QUnhandledException(const QUnhandledException
     #      &other)
-    self._noteCreation(QUnhandledException, lambda: Rituals.call(
-        'ritual_ZN19QUnhandledExceptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUnhandledException, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QUnhandledExceptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

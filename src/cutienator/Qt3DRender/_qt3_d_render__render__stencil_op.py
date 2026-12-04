@@ -156,9 +156,8 @@ class StencilOp(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-stencilop.html#StencilOp
     """
     #  Qt3DRender::Render::StencilOp::StencilOp()
-    self._noteCreation(StencilOp, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9StencilOpC1Ev',
-    ))
+    self._noteCreation(StencilOp, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9StencilOpC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StencilOp) -> None:
@@ -179,10 +178,9 @@ class StencilOp(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::StencilOp::StencilOp(const
     #      Qt3DRender::Render::StencilOp &other)
-    self._noteCreation(StencilOp, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9StencilOpC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StencilOp, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9StencilOpC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

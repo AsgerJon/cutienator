@@ -219,10 +219,9 @@ class QFileDialogListView(QListView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileDialogListView::QFileDialogListView(QWidget *parent)
-    self._noteCreation(QFileDialogListView, lambda: Rituals.call(
-        'ritual_ZN19QFileDialogListViewC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QFileDialogListView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QFileDialogListViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

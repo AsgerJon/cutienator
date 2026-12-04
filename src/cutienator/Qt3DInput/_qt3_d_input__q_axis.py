@@ -118,10 +118,9 @@ class QAxis(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DInput::QAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput5QAxis2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5QAxis2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,10 +228,9 @@ class QAxis(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QAxis::QAxis(Qt3DCore::QNode *parent)
-    self._noteCreation(QAxis, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5QAxisC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QAxis, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5QAxisC1EPN8Qt3DCore5QNodeE',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

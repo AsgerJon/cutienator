@@ -601,9 +601,8 @@ class QXmlSimpleReader(QXmlReader):
     https://doc.qt.io/qt-6/qxmlsimplereader.html#QXmlSimpleReader
     """
     #  QXmlSimpleReader::QXmlSimpleReader()
-    self._noteCreation(QXmlSimpleReader, lambda: Rituals.call(
-        'ritual_ZN16QXmlSimpleReaderC1Ev',
-    ))
+    self._noteCreation(QXmlSimpleReader, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN16QXmlSimpleReaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

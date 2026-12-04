@@ -132,10 +132,9 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
       The text Qt gave back.
     """
     #  QString QEventDispatcherGlib::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QEventDispatcherGlib2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QEventDispatcherGlib2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def versionSupported() -> bool:
@@ -146,9 +145,8 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     https://doc.qt.io/qt-6/qeventdispatcherglib.html#versionSupported
     """
     #  bool QEventDispatcherGlib::versionSupported()
-    return Rituals.call(
-        'ritual_ZN20QEventDispatcherGlib16versionSupportedEv',
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QEventDispatcherGlib16versionSupportedEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,10 +293,9 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
       object. May be left out, as in Qt: it is then None.
     """
     #  QEventDispatcherGlib::QEventDispatcherGlib(QObject *parent)
-    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.call(
-        'ritual_ZN20QEventDispatcherGlibC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QEventDispatcherGlibC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QEventDispatcherGlibPrivate, QObject)
   @overload(QEventDispatcherGlibPrivate, NoneType)
@@ -328,11 +325,10 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     """
     #  QEventDispatcherGlib::QEventDispatcherGlib(QEventDispatcherGlibPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.call(
+    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QEventDispatcherGlibC1ER27QEventDispatcherGlibPrivateP7'
-        'QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -365,10 +361,10 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     """
     #  QEventDispatcherGlib::QEventDispatcherGlib(GMainContext *context,
     #      QObject *parent)
-    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.call(
+    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN20QEventDispatcherGlibC1EP13_GMainContextP7QObject',
-        context, self._addressOf(parent, 'QObject'),
-    ))
+        context, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

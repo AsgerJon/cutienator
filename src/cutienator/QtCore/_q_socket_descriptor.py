@@ -164,10 +164,9 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QSocketDescriptor &lhs, const QSocketDescriptor
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK17QSocketDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK17QSocketDescriptorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -195,10 +194,9 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QSocketDescriptor &lhs, const QSocketDescriptor
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK17QSocketDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK17QSocketDescriptorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -231,9 +229,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QSocketDescriptor::QSocketDescriptor(DescriptorType descriptor)
-    self._noteCreation(QSocketDescriptor, lambda: Rituals.call(
-        'ritual_ZN17QSocketDescriptorC1Ei', descriptor,
-    ))
+    self._noteCreation(QSocketDescriptor, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QSocketDescriptorC1Ei', descriptor))
 
   @overload(THIS)
   def __init__(self, other: QSocketDescriptor) -> None:
@@ -253,9 +250,9 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)
-    self._noteCreation(QSocketDescriptor, lambda: Rituals.call(
-        'ritual_ZN17QSocketDescriptorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSocketDescriptor, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QSocketDescriptorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

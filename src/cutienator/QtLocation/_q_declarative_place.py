@@ -202,10 +202,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QDeclarativePlace::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QDeclarativePlace2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN17QDeclarativePlace2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QDeclarativeCategory)
@@ -239,11 +238,10 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     #  void QDeclarativePlace::category_append(
     #      QQmlListProperty<QDeclarativeCategory> *prop, QDeclarativeCategory
     #      *value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QDeclarativePlace15category_appendEP16QQmlListPropertyI'
-        '20QDeclarativeCategoryEPS1_',
-        prop, CuteMixin._addressOf(value),
-    )
+        '20QDeclarativeCategoryEPS1_', prop, CuteMixin._addressOf(value))
 
   @staticmethod
   @overload(int)
@@ -267,11 +265,10 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     """
     #  qsizetype QDeclarativePlace::category_count(
     #      QQmlListProperty<QDeclarativeCategory> *prop)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QDeclarativePlace14category_countEP16QQmlListPropertyI2'
-        '0QDeclarativeCategoryE',
-        prop,
-    )
+        '0QDeclarativeCategoryE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -307,11 +304,10 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     """
     #  QDeclarativeCategory *QDeclarativePlace::category_at(
     #      QQmlListProperty<QDeclarativeCategory> *prop, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QDeclarativePlace11category_atEP16QQmlListPropertyI20QD'
-        'eclarativeCategoryEx',
-        prop, index,
-    )
+        'eclarativeCategoryEx', prop, index)
     from . import QDeclarativeCategory
     return QDeclarativeCategory._cuteAt(address)
 
@@ -337,11 +333,10 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     """
     #  void QDeclarativePlace::category_clear(
     #      QQmlListProperty<QDeclarativeCategory> *prop)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QDeclarativePlace14category_clearEP16QQmlListPropertyI2'
-        '0QDeclarativeCategoryE',
-        prop,
-    )
+        '0QDeclarativeCategoryE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1644,10 +1639,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativePlace::QDeclarativePlace(QObject *parent)
-    self._noteCreation(QDeclarativePlace, lambda: Rituals.call(
-        'ritual_ZN17QDeclarativePlaceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDeclarativePlace, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN17QDeclarativePlaceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QPlace, QDeclarativeGeoServiceProvider)
   @overload(QPlace, NoneType)
@@ -1687,12 +1681,11 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     """
     #  QDeclarativePlace::QDeclarativePlace(const QPlace &src,
     #      QDeclarativeGeoServiceProvider *plugin, QObject *parent)
-    self._noteCreation(QDeclarativePlace, lambda: Rituals.call(
+    self._noteCreation(QDeclarativePlace, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN17QDeclarativePlaceC1ERK6QPlaceP30QDeclarativeGeoServiceP'
-        'roviderP7QObject',
-        self._valueOf(src), self._addressOf(plugin), self._addressOf(parent,
-        'QObject'),
-    ))
+        'roviderP7QObject', self._valueOf(src), self._addressOf(plugin),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -380,9 +380,8 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstringconverterbase.html#QStringConverterBase
     """
     #  QStringConverterBase::QStringConverterBase()
-    self._noteCreation(QStringConverterBase, lambda: Rituals.call(
-        'ritual_ZN20QStringConverterBaseC1Ev',
-    ))
+    self._noteCreation(QStringConverterBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QStringConverterBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

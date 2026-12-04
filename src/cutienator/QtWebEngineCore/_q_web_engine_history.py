@@ -133,10 +133,9 @@ class QWebEngineHistory(QObject):
       The text Qt gave back.
     """
     #  QString QWebEngineHistory::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QWebEngineHistory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN17QWebEngineHistory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,10 +486,10 @@ class QWebEngineHistory(QObject):
       object.
     """
     #  QWebEngineHistory::QWebEngineHistory(QWebEngineHistoryPrivate *d)
-    self._noteCreation(QWebEngineHistory, lambda: Rituals.call(
+    self._noteCreation(QWebEngineHistory, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
         'ritual_ZN17QWebEngineHistoryC1EP24QWebEngineHistoryPrivate',
-        self._addressOf(d),
-    ))
+        self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -164,10 +164,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QHttpHeaderRangeSet &ranges)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK19QHttpHeaderRangeSet',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_Zls6QDebugRK19QHttpHeaderRangeSet',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -198,10 +197,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QHttpHeaderRangeSet &lhs, const
     #      QHttpHeaderRangeSet &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QHttpHeaderRangeSetS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZeqRK19QHttpHeaderRangeSetS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -230,10 +228,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QHttpHeaderRangeSet &lhs, const
     #      QHttpHeaderRangeSet &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QHttpHeaderRangeSetS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZneRK19QHttpHeaderRangeSetS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -259,9 +256,8 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpheaderrangeset.html#QHttpHeaderRangeSet
     """
     #  QHttpHeaderRangeSet::QHttpHeaderRangeSet()
-    self._noteCreation(QHttpHeaderRangeSet, lambda: Rituals.call(
-        'ritual_ZN19QHttpHeaderRangeSetC1Ev',
-    ))
+    self._noteCreation(QHttpHeaderRangeSet, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttpHeaderRangeSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSet) -> None:
@@ -282,9 +278,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpHeaderRangeSet::QHttpHeaderRangeSet(const QHttpHeaderRangeSet
     #      &other)
-    self._noteCreation(QHttpHeaderRangeSet, lambda: Rituals.call(
-        'ritual_ZN19QHttpHeaderRangeSetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpHeaderRangeSet, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttpHeaderRangeSetC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

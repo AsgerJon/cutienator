@@ -205,9 +205,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlsa-binding-bindings.html#Bindings
       """
       #  QQmlSA::Binding::Bindings::Bindings()
-      self._noteCreation(Binding.Bindings, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA7Binding8BindingsC1Ev',
-      ))
+      self._noteCreation(Binding.Bindings, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN6QQmlSA7Binding8BindingsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Binding.Bindings) -> None:
@@ -227,9 +226,9 @@ class Binding(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  QQmlSA::Binding::Bindings::Bindings(const Bindings &a0)
-      self._noteCreation(Binding.Bindings, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_', self._valueOf(other),
-      ))
+      self._noteCreation(Binding.Bindings, lambda: Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,10 +359,10 @@ class Binding(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QQmlSA::Binding::isLiteralBinding(BindingType a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA7Binding16isLiteralBindingENS_11BindingTypeE',
-        bindingType.value,
-    )
+        bindingType.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -655,10 +654,9 @@ class Binding(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const Binding &lhs, const Binding &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAeqERKNS_7BindingES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_7BindingES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -684,10 +682,9 @@ class Binding(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const Binding &lhs, const Binding &rhs)
-    return Rituals.call(
-        'ritual_ZN6QQmlSAneERKNS_7BindingES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_7BindingES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -711,9 +708,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-binding.html#Binding
     """
     #  QQmlSA::Binding::Binding()
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA7BindingC1Ev',
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA7BindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Binding) -> None:
@@ -731,9 +727,9 @@ class Binding(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlSA::Binding::Binding(const Binding &a0)
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA7BindingC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA7BindingC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

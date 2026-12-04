@@ -937,9 +937,9 @@ class StateVariant(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qt3drender-render-statevariant-u_data.html
       """
       #  Qt3DRender::Render::StateVariant::u_Data::u_Data()
-      self._noteCreation(StateVariant.u_Data, lambda: Rituals.call(
-          'ritual_ZN10Qt3DRender6Render12StateVariant6u_DataC1Ev',
-      ))
+      self._noteCreation(StateVariant.u_Data, lambda: Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_ZN10Qt3DRender6Render12StateVariant6u_DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: StateVariant.u_Data) -> None:
@@ -960,10 +960,10 @@ class StateVariant(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::Render::StateVariant::u_Data::u_Data(const u_Data
       #      &other)
-      self._noteCreation(StateVariant.u_Data, lambda: Rituals.call(
+      self._noteCreation(StateVariant.u_Data, lambda: Rituals.callFrom(
+          'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render12StateVariant6u_DataC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1171,9 +1171,8 @@ class StateVariant(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-statevariant.html#StateVariant
     """
     #  Qt3DRender::Render::StateVariant::StateVariant()
-    self._noteCreation(StateVariant, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12StateVariantC1Ev',
-    ))
+    self._noteCreation(StateVariant, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12StateVariantC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StateVariant) -> None:
@@ -1195,10 +1194,9 @@ class StateVariant(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::StateVariant::StateVariant(const
     #      Qt3DRender::Render::StateVariant &other)
-    self._noteCreation(StateVariant, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12StateVariantC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(StateVariant, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12StateVariantC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -688,9 +688,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         """
         #  QQmlTypeLoader::Blob::PendingImport::PendingImport()
         self._noteCreation(
-            QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.call(
-                'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1Ev',
-            ))
+            QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.callFrom(
+                'QtQml',
+                'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: QQmlTypeLoader.Blob.PendingImport) -> None:
@@ -713,10 +713,10 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         #  QQmlTypeLoader::Blob::PendingImport::PendingImport(const
         #      QQmlTypeLoader::Blob::PendingImport &other)
         self._noteCreation(
-            QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.call(
+            QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.callFrom(
+                'QtQml',
                 'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1ERKS1_',
-                self._valueOf(other),
-            ))
+                self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -956,10 +956,10 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypeLoader::Blob::Blob(const QUrl &url, QQmlDataBlob::Type type,
       #      QQmlTypeLoader *loader)
-      self._noteCreation(QQmlTypeLoader.Blob, lambda: Rituals.call(
+      self._noteCreation(QQmlTypeLoader.Blob, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN14QQmlTypeLoader4BlobC1ERK4QUrlN12QQmlDataBlob4TypeEPS_',
-          self._valueOf(url), type.value, self._addressOf(loader),
-      ))
+          self._valueOf(url), type.value, self._addressOf(loader)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1301,11 +1301,10 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlTypeLoader::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlTypeLoader2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeLoader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   @staticmethod
   @overload(QString)
@@ -1325,10 +1324,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQmlTypeLoader::sanitizeUNCPath(QString *path)
-    Rituals.call(
-        'ritual_ZN14QQmlTypeLoader15sanitizeUNCPathEP7QString',
-        CuteMixin._addressOf(path),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeLoader15sanitizeUNCPathEP7QString',
+        CuteMixin._addressOf(path))
 
   @staticmethod
   @overload(str)
@@ -1345,9 +1343,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlTypeLoader::isResource(const QString &path)
-    return Rituals.call(
-        'ritual_ZN14QQmlTypeLoader10isResourceERK7QString', path,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeLoader10isResourceERK7QString', path)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1947,10 +1944,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlTypeLoader::QQmlTypeLoader(QV4::ExecutionEngine *engine)
-    self._noteCreation(QQmlTypeLoader, lambda: Rituals.call(
-        'ritual_ZN14QQmlTypeLoaderC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(QQmlTypeLoader, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeLoaderC1EPN3QV415ExecutionEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

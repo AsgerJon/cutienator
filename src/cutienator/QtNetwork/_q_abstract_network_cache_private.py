@@ -100,9 +100,9 @@ class QAbstractNetworkCachePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qabstractnetworkcacheprivate.html
     """
     #  QAbstractNetworkCachePrivate::QAbstractNetworkCachePrivate()
-    self._noteCreation(QAbstractNetworkCachePrivate, lambda: Rituals.call(
-        'ritual_ZN28QAbstractNetworkCachePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QAbstractNetworkCachePrivate, lambda: Rituals.callFrom(
+            'QtNetwork', 'ritual_ZN28QAbstractNetworkCachePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

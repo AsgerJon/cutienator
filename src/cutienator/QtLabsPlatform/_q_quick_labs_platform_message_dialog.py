@@ -116,9 +116,9 @@ class QQuickLabsPlatformMessageDialog(QQuickLabsPlatformDialog):
     """
     #  const QMetaObject
     #      *QQuickLabsPlatformMessageDialog::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN31QQuickLabsPlatformMessageDialog20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtLabsPlatform',
+        'ritual_ZN31QQuickLabsPlatformMessageDialog20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

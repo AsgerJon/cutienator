@@ -111,11 +111,10 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     """
     #  Condition QSSGRenderShaderMetadata::Uniform::conditionFromString(const
     #      QString &condition)
-    return Uniform.Condition(Rituals.call(
+    return Uniform.Condition(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata7Uniform19conditionFromStringER'
-        'K7QString',
-        condition,
-    ))
+        'K7QString', condition))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,9 +347,9 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrendershadermetadata-uniform.html#Uniform
     """
     #  QSSGRenderShaderMetadata::Uniform::Uniform()
-    self._noteCreation(Uniform, lambda: Rituals.call(
-        'ritual_ZN24QSSGRenderShaderMetadata7UniformC1Ev',
-    ))
+    self._noteCreation(Uniform, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN24QSSGRenderShaderMetadata7UniformC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Uniform) -> None:
@@ -372,10 +371,10 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderShaderMetadata::Uniform::Uniform(const
     #      QSSGRenderShaderMetadata::Uniform &other)
-    self._noteCreation(Uniform, lambda: Rituals.call(
+    self._noteCreation(Uniform, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata7UniformC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

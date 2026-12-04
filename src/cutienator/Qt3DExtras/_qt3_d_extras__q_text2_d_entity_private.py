@@ -276,9 +276,9 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
       """
       #  Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry()
       self._noteCreation(
-          QText2DEntityPrivate.CacheEntry, lambda: Rituals.call(
-              'ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1Ev',
-          ))
+          QText2DEntityPrivate.CacheEntry, lambda: Rituals.callFrom(
+              'Qt3DExtras',
+              'ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QText2DEntityPrivate.CacheEntry) -> None:
@@ -302,11 +302,10 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
       #  Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry(const
       #      Qt3DExtras::QText2DEntityPrivate::CacheEntry &other)
       self._noteCreation(
-          QText2DEntityPrivate.CacheEntry, lambda: Rituals.call(
+          QText2DEntityPrivate.CacheEntry, lambda: Rituals.callFrom(
+              'Qt3DExtras',
               'ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1ERK'
-              'S1_',
-              self._valueOf(other),
-          ))
+              'S1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

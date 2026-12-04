@@ -132,10 +132,9 @@ class BoxPlotAnimation(QObject):
       The text Qt gave back.
     """
     #  QString BoxPlotAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16BoxPlotAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16BoxPlotAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,10 +337,10 @@ class BoxPlotAnimation(QObject):
     """
     #  BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int
     #      duration, QEasingCurve &curve)
-    self._noteCreation(BoxPlotAnimation, lambda: Rituals.call(
+    self._noteCreation(BoxPlotAnimation, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN16BoxPlotAnimationC1EP16BoxPlotChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve),
-    ))
+        self._addressOf(item), duration, self._addressOf(curve)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,9 +227,8 @@ class QtFontFallbacksCacheKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtfontfallbackscachekey.html
     """
     #  QtFontFallbacksCacheKey::QtFontFallbacksCacheKey()
-    self._noteCreation(QtFontFallbacksCacheKey, lambda: Rituals.call(
-        'ritual_ZN23QtFontFallbacksCacheKeyC1Ev',
-    ))
+    self._noteCreation(QtFontFallbacksCacheKey, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QtFontFallbacksCacheKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QtFontFallbacksCacheKey) -> None:
@@ -250,9 +249,9 @@ class QtFontFallbacksCacheKey(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontFallbacksCacheKey::QtFontFallbacksCacheKey(const
     #      QtFontFallbacksCacheKey &other)
-    self._noteCreation(QtFontFallbacksCacheKey, lambda: Rituals.call(
-        'ritual_ZN23QtFontFallbacksCacheKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtFontFallbacksCacheKey, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QtFontFallbacksCacheKeyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

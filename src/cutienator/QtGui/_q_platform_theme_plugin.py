@@ -115,10 +115,9 @@ class QPlatformThemePlugin(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformThemePlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QPlatformThemePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QPlatformThemePlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,10 +216,9 @@ class QPlatformThemePlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlatformThemePlugin::QPlatformThemePlugin(QObject *parent)
-    self._noteCreation(QPlatformThemePlugin, lambda: Rituals.call(
-        'ritual_ZN20QPlatformThemePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlatformThemePlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QPlatformThemePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

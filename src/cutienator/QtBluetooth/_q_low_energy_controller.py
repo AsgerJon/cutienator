@@ -197,10 +197,9 @@ class QLowEnergyController(QObject):
       The text Qt gave back.
     """
     #  QString QLowEnergyController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QLowEnergyController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN20QLowEnergyController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QBluetoothDeviceInfo)
@@ -238,12 +237,11 @@ class QLowEnergyController(QObject):
     """
     #  QLowEnergyController *QLowEnergyController::createCentral(const
     #      QBluetoothDeviceInfo &remoteDevice, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyController13createCentralERK20QBluetoothDevic'
-        'eInfoP7QObject',
-        CuteMixin._valueOf(remoteDevice), CuteMixin._addressOf(parent,
-        'QObject'),
-    )
+        'eInfoP7QObject', CuteMixin._valueOf(remoteDevice),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QLowEnergyController._cuteAt(address)
 
   @staticmethod
@@ -288,12 +286,12 @@ class QLowEnergyController(QObject):
     #  QLowEnergyController *QLowEnergyController::createCentral(const
     #      QBluetoothDeviceInfo &remoteDevice, const QBluetoothAddress
     #      &localDevice, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyController13createCentralERK20QBluetoothDevic'
         'eInfoRK17QBluetoothAddressP7QObject',
         CuteMixin._valueOf(remoteDevice), CuteMixin._valueOf(localDevice),
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QLowEnergyController._cuteAt(address)
 
   @staticmethod
@@ -332,12 +330,11 @@ class QLowEnergyController(QObject):
     """
     #  QLowEnergyController *QLowEnergyController::createPeripheral(const
     #      QBluetoothAddress &localDevice, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyController16createPeripheralERK17QBluetoothAd'
-        'dressP7QObject',
-        CuteMixin._valueOf(localDevice), CuteMixin._addressOf(parent,
-        'QObject'),
-    )
+        'dressP7QObject', CuteMixin._valueOf(localDevice),
+        CuteMixin._addressOf(parent, 'QObject'))
     return QLowEnergyController._cuteAt(address)
 
   @staticmethod
@@ -370,10 +367,10 @@ class QLowEnergyController(QObject):
     """
     #  QLowEnergyController *QLowEnergyController::createPeripheral(QObject
     #      *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyController16createPeripheralEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QLowEnergyController._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,10 +735,10 @@ class QLowEnergyController(QObject):
     """
     #  QLowEnergyController::QLowEnergyController(const QBluetoothAddress
     #      &localDevice, QObject *parent)
-    self._noteCreation(QLowEnergyController, lambda: Rituals.call(
+    self._noteCreation(QLowEnergyController, lambda: Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyControllerC1ERK17QBluetoothAddressP7QObject',
-        self._valueOf(localDevice), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(localDevice), self._addressOf(parent, 'QObject')))
 
   @overload(QBluetoothDeviceInfo, QBluetoothAddress)
   @overload(QBluetoothDeviceInfo, QBluetoothAddress, QObject)
@@ -779,12 +776,11 @@ class QLowEnergyController(QObject):
     #  QLowEnergyController::QLowEnergyController(const QBluetoothDeviceInfo
     #      &remoteDevice, const QBluetoothAddress &localDevice, QObject
     #      *parent)
-    self._noteCreation(QLowEnergyController, lambda: Rituals.call(
+    self._noteCreation(QLowEnergyController, lambda: Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QLowEnergyControllerC1ERK20QBluetoothDeviceInfoRK17QBlu'
-        'etoothAddressP7QObject',
-        self._valueOf(remoteDevice), self._valueOf(localDevice),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'etoothAddressP7QObject', self._valueOf(remoteDevice),
+        self._valueOf(localDevice), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

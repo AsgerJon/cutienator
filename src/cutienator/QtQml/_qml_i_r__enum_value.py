@@ -164,9 +164,8 @@ class EnumValue(QV4.CompiledData.EnumValue):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-enumvalue.html#EnumValue
     """
     #  QmlIR::EnumValue::EnumValue()
-    self._noteCreation(EnumValue, lambda: Rituals.call(
-        'ritual_ZN5QmlIR9EnumValueC1Ev',
-    ))
+    self._noteCreation(EnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumValue) -> None:
@@ -184,9 +183,8 @@ class EnumValue(QV4.CompiledData.EnumValue):
       Python's own.
     """
     #  QmlIR::EnumValue::EnumValue(const QmlIR::EnumValue &other)
-    self._noteCreation(EnumValue, lambda: Rituals.call(
-        'ritual_ZN5QmlIR9EnumValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(EnumValue, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

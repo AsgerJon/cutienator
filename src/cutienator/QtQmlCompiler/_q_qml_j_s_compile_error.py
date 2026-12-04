@@ -185,9 +185,8 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljscompileerror.html#QQmlJSCompileError
     """
     #  QQmlJSCompileError::QQmlJSCompileError()
-    self._noteCreation(QQmlJSCompileError, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSCompileErrorC1Ev',
-    ))
+    self._noteCreation(QQmlJSCompileError, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSCompileErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSCompileError) -> None:
@@ -208,9 +207,9 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSCompileError::QQmlJSCompileError(const QQmlJSCompileError
     #      &other)
-    self._noteCreation(QQmlJSCompileError, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSCompileErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlJSCompileError, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSCompileErrorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

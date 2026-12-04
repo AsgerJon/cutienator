@@ -263,9 +263,8 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qloggingrule.html#QLoggingRule
     """
     #  QLoggingRule::QLoggingRule()
-    self._noteCreation(QLoggingRule, lambda: Rituals.call(
-        'ritual_ZN12QLoggingRuleC1Ev',
-    ))
+    self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLoggingRuleC1Ev'))
 
   @overload(str, bool)
   def __init__(self, pattern: str, enabled: bool) -> None:
@@ -285,9 +284,9 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QLoggingRule::QLoggingRule(QStringView pattern, bool enabled)
-    self._noteCreation(QLoggingRule, lambda: Rituals.call(
-        'ritual_ZN12QLoggingRuleC1E11QStringViewb', pattern, enabled,
-    ))
+    self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLoggingRuleC1E11QStringViewb', pattern,
+        enabled))
 
   @overload(THIS)
   def __init__(self, other: QLoggingRule) -> None:
@@ -305,9 +304,8 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLoggingRule::QLoggingRule(const QLoggingRule &other)
-    self._noteCreation(QLoggingRule, lambda: Rituals.call(
-        'ritual_ZN12QLoggingRuleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QLoggingRuleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -158,10 +158,9 @@ class QOpcUaKeyPair(QObject):
       The text Qt gave back.
     """
     #  QString QOpcUaKeyPair::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QOpcUaKeyPair2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN13QOpcUaKeyPair2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,10 +333,9 @@ class QOpcUaKeyPair(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpcUaKeyPair::QOpcUaKeyPair(QObject *parent)
-    self._noteCreation(QOpcUaKeyPair, lambda: Rituals.call(
-        'ritual_ZN13QOpcUaKeyPairC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpcUaKeyPair, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN13QOpcUaKeyPairC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

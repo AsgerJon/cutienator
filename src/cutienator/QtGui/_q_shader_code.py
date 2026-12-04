@@ -269,9 +269,8 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshadercode.html#QShaderCode
     """
     #  QShaderCode::QShaderCode()
-    self._noteCreation(QShaderCode, lambda: Rituals.call(
-        'ritual_ZN11QShaderCodeC1Ev',
-    ))
+    self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QShaderCodeC1Ev'))
 
   @overload(QByteArray)
   @overload(QByteArray, QByteArray)
@@ -302,10 +301,9 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
     if entry is None:
       from ..QtCore import QByteArray
       entry = QByteArray()
-    self._noteCreation(QShaderCode, lambda: Rituals.call(
-        'ritual_ZN11QShaderCodeC1ERK10QByteArrayS2_',
-        self._valueOf(code), self._valueOf(entry),
-    ))
+    self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QShaderCodeC1ERK10QByteArrayS2_',
+        self._valueOf(code), self._valueOf(entry)))
 
   @overload(THIS)
   def __init__(self, other: QShaderCode) -> None:
@@ -323,9 +321,8 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QShaderCode::QShaderCode(const QShaderCode &other)
-    self._noteCreation(QShaderCode, lambda: Rituals.call(
-        'ritual_ZN11QShaderCodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QShaderCodeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

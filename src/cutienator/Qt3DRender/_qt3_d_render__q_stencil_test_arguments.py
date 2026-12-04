@@ -156,10 +156,10 @@ class QStencilTestArguments(QObject):
     """
     #  QString Qt3DRender::QStencilTestArguments::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QStencilTestArguments2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,11 +397,10 @@ class QStencilTestArguments(QObject):
     """
     #  Qt3DRender::QStencilTestArguments::QStencilTestArguments(
     #      StencilFaceMode face, QObject *parent)
-    self._noteCreation(QStencilTestArguments, lambda: Rituals.call(
+    self._noteCreation(QStencilTestArguments, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QStencilTestArgumentsC1ENS0_15StencilFaceMo'
-        'deEP7QObject',
-        face.value, self._addressOf(parent, 'QObject'),
-    ))
+        'deEP7QObject', face.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

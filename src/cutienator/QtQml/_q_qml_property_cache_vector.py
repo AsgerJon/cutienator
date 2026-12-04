@@ -219,9 +219,8 @@ class QQmlPropertyCacheVector(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlpropertycachevector.html
     """
     #  QQmlPropertyCacheVector::QQmlPropertyCacheVector()
-    self._noteCreation(QQmlPropertyCacheVector, lambda: Rituals.call(
-        'ritual_ZN23QQmlPropertyCacheVectorC1Ev',
-    ))
+    self._noteCreation(QQmlPropertyCacheVector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlPropertyCacheVectorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

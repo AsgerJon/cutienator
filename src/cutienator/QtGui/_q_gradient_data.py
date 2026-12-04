@@ -216,9 +216,8 @@ class QGradientData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qgradientdata.html#QGradientData
     """
     #  QGradientData::QGradientData()
-    self._noteCreation(QGradientData, lambda: Rituals.call(
-        'ritual_ZN13QGradientDataC1Ev',
-    ))
+    self._noteCreation(QGradientData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QGradientDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGradientData) -> None:
@@ -236,9 +235,8 @@ class QGradientData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGradientData::QGradientData(const QGradientData &other)
-    self._noteCreation(QGradientData, lambda: Rituals.call(
-        'ritual_ZN13QGradientDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGradientData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QGradientDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

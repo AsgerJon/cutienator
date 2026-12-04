@@ -97,9 +97,9 @@ class ButtonAxisInputManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-input-buttonaxisinputmanager.html
     """
     #  Qt3DInput::Input::ButtonAxisInputManager::ButtonAxisInputManager()
-    self._noteCreation(ButtonAxisInputManager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input22ButtonAxisInputManagerC1Ev',
-    ))
+    self._noteCreation(ButtonAxisInputManager, lambda: Rituals.callFrom(
+        'Qt3DInput',
+        'ritual_ZN9Qt3DInput5Input22ButtonAxisInputManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,10 +125,10 @@ class QRendererPlugin(QObject):
     """
     #  QString Qt3DRender::Render::QRendererPlugin::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15QRendererPlugin2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,10 +229,10 @@ class QRendererPlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::Render::QRendererPlugin::QRendererPlugin(QObject *parent)
-    self._noteCreation(QRendererPlugin, lambda: Rituals.call(
+    self._noteCreation(QRendererPlugin, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15QRendererPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

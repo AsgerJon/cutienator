@@ -149,10 +149,9 @@ class QSharedMemory(QObject):
       The text Qt gave back.
     """
     #  QString QSharedMemory::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QSharedMemory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QSharedMemory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QNativeIpcKey.Type)
@@ -171,11 +170,10 @@ class QSharedMemory(QObject):
       Passed on as its number.
     """
     #  bool QSharedMemory::isKeyTypeSupported(QNativeIpcKey::Type type)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QSharedMemory18isKeyTypeSupportedEN13QNativeIpcKey4Type'
-        'E',
-        type.value,
-    )
+        'E', type.value)
 
   @staticmethod
   @overload(str)
@@ -208,11 +206,10 @@ class QSharedMemory(QObject):
     """
     #  QNativeIpcKey QSharedMemory::platformSafeKey(const QString &key,
     #      QNativeIpcKey::Type type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QSharedMemory15platformSafeKeyERK7QStringN13QNativeIpcK'
-        'ey4TypeE',
-        key, type.value,
-    )
+        'ey4TypeE', key, type.value)
     return QNativeIpcKey._cuteOwning(address)
 
   @staticmethod
@@ -241,11 +238,10 @@ class QSharedMemory(QObject):
     """
     #  QNativeIpcKey QSharedMemory::legacyNativeKey(const QString &key,
     #      QNativeIpcKey::Type type)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QSharedMemory15legacyNativeKeyERK7QStringN13QNativeIpcK'
-        'ey4TypeE',
-        key, type.value,
-    )
+        'ey4TypeE', key, type.value)
     return QNativeIpcKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,10 +502,9 @@ class QSharedMemory(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSharedMemory::QSharedMemory(QObject *parent)
-    self._noteCreation(QSharedMemory, lambda: Rituals.call(
-        'ritual_ZN13QSharedMemoryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QSharedMemoryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QNativeIpcKey)
   @overload(QNativeIpcKey, QObject)
@@ -538,10 +533,9 @@ class QSharedMemory(QObject):
     """
     #  QSharedMemory::QSharedMemory(const QNativeIpcKey &key, QObject
     #      *parent)
-    self._noteCreation(QSharedMemory, lambda: Rituals.call(
-        'ritual_ZN13QSharedMemoryC1ERK13QNativeIpcKeyP7QObject',
-        self._valueOf(key), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QSharedMemoryC1ERK13QNativeIpcKeyP7QObject',
+        self._valueOf(key), self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -564,10 +558,9 @@ class QSharedMemory(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSharedMemory::QSharedMemory(const QString &key, QObject *parent)
-    self._noteCreation(QSharedMemory, lambda: Rituals.call(
-        'ritual_ZN13QSharedMemoryC1ERK7QStringP7QObject',
-        key, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QSharedMemoryC1ERK7QStringP7QObject', key,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

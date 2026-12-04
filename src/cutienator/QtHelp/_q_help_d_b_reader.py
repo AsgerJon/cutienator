@@ -271,9 +271,9 @@ class QHelpDBReader(QObject):
       https://doc.qt.io/qt-6/qhelpdbreader-contentsitem.html#ContentsItem
       """
       #  QHelpDBReader::ContentsItem::ContentsItem()
-      self._noteCreation(QHelpDBReader.ContentsItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader12ContentsItemC1Ev',
-      ))
+      self._noteCreation(
+          QHelpDBReader.ContentsItem, lambda: Rituals.callFrom(
+              'QtHelp', 'ritual_ZN13QHelpDBReader12ContentsItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.ContentsItem) -> None:
@@ -294,10 +294,10 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::ContentsItem::ContentsItem(const
       #      QHelpDBReader::ContentsItem &other)
-      self._noteCreation(QHelpDBReader.ContentsItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader12ContentsItemC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QHelpDBReader.ContentsItem, lambda: Rituals.callFrom(
+              'QtHelp', 'ritual_ZN13QHelpDBReader12ContentsItemC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,9 +517,8 @@ class QHelpDBReader(QObject):
       https://doc.qt.io/qt-6/qhelpdbreader-fileitem.html#FileItem
       """
       #  QHelpDBReader::FileItem::FileItem()
-      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader8FileItemC1Ev',
-      ))
+      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader8FileItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.FileItem) -> None:
@@ -539,9 +538,9 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::FileItem::FileItem(const QHelpDBReader::FileItem
       #      &other)
-      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader8FileItemC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader8FileItemC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -814,9 +813,8 @@ class QHelpDBReader(QObject):
       https://doc.qt.io/qt-6/qhelpdbreader-indexitem.html#IndexItem
       """
       #  QHelpDBReader::IndexItem::IndexItem()
-      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader9IndexItemC1Ev',
-      ))
+      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader9IndexItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.IndexItem) -> None:
@@ -837,9 +835,9 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::IndexItem::IndexItem(const QHelpDBReader::IndexItem
       #      &other)
-      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader9IndexItemC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader9IndexItemC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,9 +1035,8 @@ class QHelpDBReader(QObject):
       https://doc.qt.io/qt-6/qhelpdbreader-indextable.html#IndexTable
       """
       #  QHelpDBReader::IndexTable::IndexTable()
-      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader10IndexTableC1Ev',
-      ))
+      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader10IndexTableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.IndexTable) -> None:
@@ -1060,10 +1057,9 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::IndexTable::IndexTable(const
       #      QHelpDBReader::IndexTable &other)
-      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.call(
-          'ritual_ZN13QHelpDBReader10IndexTableC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.callFrom(
+          'QtHelp', 'ritual_ZN13QHelpDBReader10IndexTableC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1113,10 +1109,9 @@ class QHelpDBReader(QObject):
     """
     #  QVersionNumber QHelpDBReader::versionHeuristic(const QString
     #      &namespaceName)
-    address = Rituals.call(
-        'ritual_ZN13QHelpDBReader16versionHeuristicERK7QString',
-        namespaceName,
-    )
+    address = Rituals.callFrom(
+        'QtHelp', 'ritual_ZN13QHelpDBReader16versionHeuristicERK7QString',
+        namespaceName)
     from ..QtCore import QVersionNumber
     return QVersionNumber._cuteOwning(address)
 

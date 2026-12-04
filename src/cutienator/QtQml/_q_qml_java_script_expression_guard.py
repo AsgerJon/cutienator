@@ -126,12 +126,12 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
     #  QQmlJavaScriptExpressionGuard
     #      *QQmlJavaScriptExpressionGuard::New(QQmlJavaScriptExpression *e,
     #      QQmlEngine *engine)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN29QQmlJavaScriptExpressionGuard3NewEP24QQmlJavaScriptExpr'
         'essionP10QQmlEngine',
         CuteMixin._addressOf(e, 'QQmlJavaScriptExpression'),
-        CuteMixin._addressOf(engine),
-    )
+        CuteMixin._addressOf(engine))
     return QQmlJavaScriptExpressionGuard._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,11 +283,11 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
     """
     #  QQmlJavaScriptExpressionGuard::QQmlJavaScriptExpressionGuard(
     #      QQmlJavaScriptExpression *a0)
-    self._noteCreation(QQmlJavaScriptExpressionGuard, lambda: Rituals.call(
-        'ritual_ZN29QQmlJavaScriptExpressionGuardC1EP24QQmlJavaScriptExpres'
-        'sion',
-        self._addressOf(a0, 'QQmlJavaScriptExpression'),
-    ))
+    self._noteCreation(
+        QQmlJavaScriptExpressionGuard, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN29QQmlJavaScriptExpressionGuardC1EP24QQmlJavaScriptExp'
+            'res' 'sion', self._addressOf(a0, 'QQmlJavaScriptExpression')))
 
   @overload(THIS)
   def __init__(self, other: QQmlJavaScriptExpressionGuard) -> None:
@@ -308,10 +308,10 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
     """
     #  QQmlJavaScriptExpressionGuard::QQmlJavaScriptExpressionGuard(const
     #      QQmlJavaScriptExpressionGuard &other)
-    self._noteCreation(QQmlJavaScriptExpressionGuard, lambda: Rituals.call(
-        'ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQmlJavaScriptExpressionGuard, lambda: Rituals.callFrom(
+            'QtQml', 'ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

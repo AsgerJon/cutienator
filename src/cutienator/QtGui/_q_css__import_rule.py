@@ -180,9 +180,8 @@ class ImportRule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-importrule.html#ImportRule
     """
     #  QCss::ImportRule::ImportRule()
-    self._noteCreation(ImportRule, lambda: Rituals.call(
-        'ritual_ZN4QCss10ImportRuleC1Ev',
-    ))
+    self._noteCreation(ImportRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10ImportRuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ImportRule) -> None:
@@ -200,9 +199,8 @@ class ImportRule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::ImportRule::ImportRule(const QCss::ImportRule &other)
-    self._noteCreation(ImportRule, lambda: Rituals.call(
-        'ritual_ZN4QCss10ImportRuleC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ImportRule, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss10ImportRuleC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

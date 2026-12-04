@@ -368,10 +368,10 @@ class Catch(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::Catch::Catch(PatternElement *p, Block *stmt)
-    self._noteCreation(Catch, lambda: Rituals.call(
+    self._noteCreation(Catch, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST5CatchC1EPNS0_14PatternElementEPNS0_5BlockE',
-        self._addressOf(pool), self._addressOf(p), self._addressOf(stmt),
-    ))
+        self._addressOf(pool), self._addressOf(p), self._addressOf(stmt)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

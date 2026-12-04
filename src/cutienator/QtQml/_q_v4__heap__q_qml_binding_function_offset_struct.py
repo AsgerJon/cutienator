@@ -133,9 +133,10 @@ class QQmlBindingFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QQmlBindingFunctionOffsetStruct::
     #      QQmlBindingFunctionOffsetStruct()
-    self._noteCreation(QQmlBindingFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1Ev',
-    ))
+    self._noteCreation(
+        QQmlBindingFunctionOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlBindingFunctionOffsetStruct) -> None:
@@ -159,10 +160,11 @@ class QQmlBindingFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::QQmlBindingFunctionOffsetStruct::
     #      QQmlBindingFunctionOffsetStruct(const
     #      QV4::Heap::QQmlBindingFunctionOffsetStruct &other)
-    self._noteCreation(QQmlBindingFunctionOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QQmlBindingFunctionOffsetStruct'),
-    ))
+    self._noteCreation(
+        QQmlBindingFunctionOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1ERKS1_',
+            self._valueOf(other, 'QV4::Heap::QQmlBindingFunctionOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

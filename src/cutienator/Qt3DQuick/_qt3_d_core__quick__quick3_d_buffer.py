@@ -134,10 +134,9 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
     """
     #  QString Qt3DCore::Quick::Quick3DBuffer::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick13Quick3DBuffer2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13Quick3DBuffer2trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,10 +329,9 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::Quick::Quick3DBuffer::Quick3DBuffer(Qt3DCore::QNode *parent)
-    self._noteCreation(Quick3DBuffer, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore5Quick13Quick3DBufferC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(Quick3DBuffer, lambda: Rituals.callFrom(
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13Quick3DBufferC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

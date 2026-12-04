@@ -379,10 +379,9 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QScene::QScene(QAspectEngine *engine)
-    self._noteCreation(QScene, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore6QSceneC1EPNS_13QAspectEngineE',
-        self._addressOf(engine),
-    ))
+    self._noteCreation(QScene, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore6QSceneC1EPNS_13QAspectEngineE',
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

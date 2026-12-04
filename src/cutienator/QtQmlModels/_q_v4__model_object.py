@@ -92,10 +92,10 @@ class ModelObject(QV4.QObjectWrapper):
       object.
     """
     #  void QV4::ModelObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN3QV411ModelObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        CuteMixin._addressOf(b))
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -137,12 +137,12 @@ class ModelObject(QV4.QObjectWrapper):
     #  ReturnedValue QV4::ModelObject::virtualGet(const Managed *m,
     #      PropertyKey id, const Value *receiver, bool *hasProperty)
     hasProperty = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11Property'
-        'KeyEPKNS_5ValueEPb',
-        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
-    )
+        'KeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
+        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
+        ctypes.addressof(hasProperty))
     return given, hasProperty.value
 
   @staticmethod
@@ -184,12 +184,11 @@ class ModelObject(QV4.QObjectWrapper):
     """
     #  ReturnedValue QV4::ModelObject::virtualResolveLookupGetter(const
     #      Object *object, ExecutionEngine *engine, Lookup *lookup)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN3QV411ModelObject26virtualResolveLookupGetterEPKNS_6Objec'
-        'tEPNS_15ExecutionEngineEPNS_6LookupE',
-        CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(lookup),
-    )
+        'tEPNS_15ExecutionEngineEPNS_6LookupE', CuteMixin._addressOf(object),
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(lookup))
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -228,11 +227,10 @@ class ModelObject(QV4.QObjectWrapper):
     """
     #  OwnPropertyKeyIterator *QV4::ModelObject::virtualOwnPropertyKeys(const
     #      Object *m, Value *target)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysEPKNS_6ObjectEPN'
-        'S_5ValueE',
-        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
-    )
+        'S_5ValueE', CuteMixin._addressOf(m), CuteMixin._addressOf(target))
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

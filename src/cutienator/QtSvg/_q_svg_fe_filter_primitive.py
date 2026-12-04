@@ -117,11 +117,10 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     #  const QSvgFeFilterPrimitive
     #      *QSvgFeFilterPrimitive::castToFilterPrimitive(const QSvgNode
     #      *node)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN21QSvgFeFilterPrimitive21castToFilterPrimitiveEPK8QSvgNod'
-        'e',
-        CuteMixin._addressOf(node),
-    )
+        'e', CuteMixin._addressOf(node))
     return QSvgFeFilterPrimitive._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,11 +658,10 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     """
     #  QSvgFeFilterPrimitive::QSvgFeFilterPrimitive(QSvgNode *parent, const
     #      QString &input, const QString &result, const QSvgRectF &rect)
-    self._noteCreation(QSvgFeFilterPrimitive, lambda: Rituals.call(
+    self._noteCreation(QSvgFeFilterPrimitive, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN21QSvgFeFilterPrimitiveC1EP8QSvgNodeRK7QStringS4_RK9QSvgR'
-        'ectF',
-        self._addressOf(parent), input, result, self._valueOf(rect),
-    ))
+        'ectF', self._addressOf(parent), input, result, self._valueOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

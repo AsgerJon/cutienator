@@ -144,10 +144,9 @@ class QInputMethod(QObject):
       The text Qt gave back.
     """
     #  QString QInputMethod::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QInputMethod2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QInputMethod2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(Qt.InputMethodQuery, QVariant)
@@ -179,11 +178,10 @@ class QInputMethod(QObject):
     """
     #  QVariant QInputMethod::queryFocusObject(Qt::InputMethodQuery query,
     #      const QVariant &argument)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN12QInputMethod16queryFocusObjectEN2Qt16InputMethodQueryER'
-        'K8QVariant',
-        query.value, CuteMixin._valueOf(argument),
-    )
+        'K8QVariant', query.value, CuteMixin._valueOf(argument))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -490,9 +488,8 @@ class QInputMethod(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qinputmethod.html#QInputMethod
     """
     #  QInputMethod::QInputMethod()
-    self._noteCreation(QInputMethod, lambda: Rituals.call(
-        'ritual_ZN12QInputMethodC1Ev',
-    ))
+    self._noteCreation(QInputMethod, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QInputMethodC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

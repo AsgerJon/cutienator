@@ -165,10 +165,9 @@ class QItemSelectionModel(QObject):
       The text Qt gave back.
     """
     #  QString QItemSelectionModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QItemSelectionModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QItemSelectionModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,10 +673,9 @@ class QItemSelectionModel(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model)
-    self._noteCreation(QItemSelectionModel, lambda: Rituals.call(
-        'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModel',
-        self._addressOf(model),
-    ))
+    self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModel',
+        self._addressOf(model)))
 
   @overload(QAbstractItemModel, QObject)
   @overload(QAbstractItemModel, NoneType)
@@ -709,10 +707,10 @@ class QItemSelectionModel(QObject):
     """
     #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model,
     #      QObject *parent)
-    self._noteCreation(QItemSelectionModel, lambda: Rituals.call(
+    self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(model), self._addressOf(parent, 'QObject')))
 
   @overload(QItemSelectionModelPrivate, QAbstractItemModel)
   @overload(QItemSelectionModelPrivate, NoneType)
@@ -742,11 +740,10 @@ class QItemSelectionModel(QObject):
     """
     #  QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate
     #      &dd, QAbstractItemModel *model)
-    self._noteCreation(QItemSelectionModel, lambda: Rituals.call(
+    self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN19QItemSelectionModelC1ER26QItemSelectionModelPrivateP18Q'
-        'AbstractItemModel',
-        self._addressOf(dd), self._addressOf(model),
-    ))
+        'AbstractItemModel', self._addressOf(dd), self._addressOf(model)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

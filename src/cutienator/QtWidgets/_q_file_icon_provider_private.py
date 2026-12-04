@@ -651,10 +651,10 @@ class QFileIconProviderPrivate(QAbstractFileIconProviderPrivate):
     """
     #  QFileIconProviderPrivate::QFileIconProviderPrivate(QFileIconProvider
     #      *q)
-    self._noteCreation(QFileIconProviderPrivate, lambda: Rituals.call(
+    self._noteCreation(QFileIconProviderPrivate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN24QFileIconProviderPrivateC1EP17QFileIconProvider',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

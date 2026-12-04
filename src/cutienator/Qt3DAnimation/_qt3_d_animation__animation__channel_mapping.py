@@ -851,9 +851,9 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-channelmapping.html
     """
     #  Qt3DAnimation::Animation::ChannelMapping::ChannelMapping()
-    self._noteCreation(ChannelMapping, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation14ChannelMappingC1Ev',
-    ))
+    self._noteCreation(ChannelMapping, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation14ChannelMappingC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

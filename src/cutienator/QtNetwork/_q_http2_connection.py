@@ -234,10 +234,9 @@ class QHttp2Connection(QObject):
       The text Qt gave back.
     """
     #  QString QHttp2Connection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QHttp2Connection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN16QHttp2Connection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QIODevice, QHttp2Configuration)
@@ -274,11 +273,11 @@ class QHttp2Connection(QObject):
     """
     #  QHttp2Connection *QHttp2Connection::createUpgradedConnection(QIODevice
     #      *socket, const QHttp2Configuration &config)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QHttp2Connection24createUpgradedConnectionEP9QIODeviceR'
-        'K19QHttp2Configuration',
-        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
-    )
+        'K19QHttp2Configuration', CuteMixin._addressOf(socket),
+        CuteMixin._valueOf(config))
     return QHttp2Connection._cuteAt(address)
 
   @staticmethod
@@ -316,11 +315,11 @@ class QHttp2Connection(QObject):
     """
     #  QHttp2Connection *QHttp2Connection::createDirectConnection(QIODevice
     #      *socket, const QHttp2Configuration &config)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QHttp2Connection22createDirectConnectionEP9QIODeviceRK1'
-        '9QHttp2Configuration',
-        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
-    )
+        '9QHttp2Configuration', CuteMixin._addressOf(socket),
+        CuteMixin._valueOf(config))
     return QHttp2Connection._cuteAt(address)
 
   @staticmethod
@@ -359,11 +358,11 @@ class QHttp2Connection(QObject):
     #  QHttp2Connection
     #      *QHttp2Connection::createDirectServerConnection(QIODevice *socket,
     #      const QHttp2Configuration &config)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN16QHttp2Connection28createDirectServerConnectionEP9QIODev'
-        'iceRK19QHttp2Configuration',
-        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
-    )
+        'iceRK19QHttp2Configuration', CuteMixin._addressOf(socket),
+        CuteMixin._valueOf(config))
     return QHttp2Connection._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1508,9 +1507,9 @@ class QHttp2Connection(QObject):
       object.
     """
     #  QHttp2Connection::QHttp2Connection(QIODevice *socket)
-    self._noteCreation(QHttp2Connection, lambda: Rituals.call(
-        'ritual_ZN16QHttp2ConnectionC1EP9QIODevice', self._addressOf(socket),
-    ))
+    self._noteCreation(QHttp2Connection, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN16QHttp2ConnectionC1EP9QIODevice',
+        self._addressOf(socket)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

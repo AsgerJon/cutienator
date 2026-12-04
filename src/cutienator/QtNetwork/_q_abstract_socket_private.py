@@ -125,11 +125,10 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
       object.
     """
     #  void QAbstractSocketPrivate::pauseSocketNotifiers(QAbstractSocket *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate20pauseSocketNotifiersEP15QAbstra'
-        'ctSocket',
-        CuteMixin._addressOf(socket),
-    )
+        'ctSocket', CuteMixin._addressOf(socket))
 
   @staticmethod
   @overload(QAbstractSocket)
@@ -151,11 +150,10 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     """
     #  void QAbstractSocketPrivate::resumeSocketNotifiers(QAbstractSocket
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate21resumeSocketNotifiersEP15QAbstr'
-        'actSocket',
-        CuteMixin._addressOf(socket),
-    )
+        'actSocket', CuteMixin._addressOf(socket))
 
   @staticmethod
   @overload(QAbstractSocket)
@@ -186,11 +184,10 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     """
     #  QAbstractSocketEngine
     #      *QAbstractSocketPrivate::getSocketEngine(QAbstractSocket *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate15getSocketEngineEP15QAbstractSoc'
-        'ket',
-        CuteMixin._addressOf(socket),
-    )
+        'ket', CuteMixin._addressOf(socket))
     from . import QAbstractSocketEngine
     return QAbstractSocketEngine._cuteAt(address)
 
@@ -1280,10 +1277,10 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     """
     #  QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(
     #      QObjectPrivateVersion) version)
-    self._noteCreation(QAbstractSocketPrivate, lambda: Rituals.call(
+    self._noteCreation(QAbstractSocketPrivate, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivateC1E16QtPrivate_6_12_0',
-        version.value,
-    ))
+        version.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

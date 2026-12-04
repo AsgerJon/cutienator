@@ -128,10 +128,9 @@ class QSizeGrip(QWidget):
       The text Qt gave back.
     """
     #  QString QSizeGrip::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QSizeGrip2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QSizeGrip2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +247,9 @@ class QSizeGrip(QWidget):
       object.
     """
     #  QSizeGrip::QSizeGrip(QWidget *parent)
-    self._noteCreation(QSizeGrip, lambda: Rituals.call(
-        'ritual_ZN9QSizeGripC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QSizeGrip, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QSizeGripC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

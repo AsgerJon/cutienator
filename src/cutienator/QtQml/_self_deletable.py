@@ -121,9 +121,8 @@ class SelfDeletable(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/selfdeletable.html#SelfDeletable
     """
     #  SelfDeletable::SelfDeletable()
-    self._noteCreation(SelfDeletable, lambda: Rituals.call(
-        'ritual_ZN13SelfDeletableC1Ev',
-    ))
+    self._noteCreation(SelfDeletable, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13SelfDeletableC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SelfDeletable) -> None:
@@ -141,9 +140,8 @@ class SelfDeletable(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  SelfDeletable::SelfDeletable(const SelfDeletable &other)
-    self._noteCreation(SelfDeletable, lambda: Rituals.call(
-        'ritual_ZN13SelfDeletableC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SelfDeletable, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13SelfDeletableC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

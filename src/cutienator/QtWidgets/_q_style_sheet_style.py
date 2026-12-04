@@ -156,11 +156,10 @@ class QStyleSheetStyle(QWindowsStyle):
     """
     #  Qt::Alignment QStyleSheetStyle::resolveAlignment(Qt::LayoutDirection
     #      a0, Qt::Alignment a1)
-    return Qt.Alignment(Rituals.call(
+    return Qt.Alignment(Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QStyleSheetStyle16resolveAlignmentEN2Qt15LayoutDirectio'
-        'nE6QFlagsINS0_13AlignmentFlagEE',
-        layDir.value, src.value,
-    ))
+        'nE6QFlagsINS0_13AlignmentFlagEE', layDir.value, src.value))
 
   @staticmethod
   @overload(QObject)
@@ -180,10 +179,10 @@ class QStyleSheetStyle(QWindowsStyle):
       object.
     """
     #  bool QStyleSheetStyle::isNaturalChild(const QObject *obj)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QStyleSheetStyle14isNaturalChildEPK7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
 
   @staticmethod
   @overload(str, QObject)
@@ -213,10 +212,10 @@ class QStyleSheetStyle(QWindowsStyle):
     """
     #  QPixmap QStyleSheetStyle::loadPixmap(const QString &fileName, const
     #      QObject *context)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN16QStyleSheetStyle10loadPixmapERK7QStringPK7QObject',
-        fileName, CuteMixin._addressOf(context, 'QObject'),
-    )
+        fileName, CuteMixin._addressOf(context, 'QObject'))
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 

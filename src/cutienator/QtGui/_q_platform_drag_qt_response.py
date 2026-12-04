@@ -215,10 +215,10 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
     """
     #  QPlatformDragQtResponse::QPlatformDragQtResponse(bool accepted,
     #      Qt::DropAction acceptedAction, QRect answerRect)
-    self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.call(
+    self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN23QPlatformDragQtResponseC1EbN2Qt10DropActionE5QRect',
-        accepted, acceptedAction.value, self._valueOf(answerRect),
-    ))
+        accepted, acceptedAction.value, self._valueOf(answerRect)))
 
   @overload(THIS)
   def __init__(self, other: QPlatformDragQtResponse) -> None:
@@ -239,9 +239,9 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
     """
     #  QPlatformDragQtResponse::QPlatformDragQtResponse(const
     #      QPlatformDragQtResponse &other)
-    self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.call(
-        'ritual_ZN23QPlatformDragQtResponseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QPlatformDragQtResponseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -214,9 +214,8 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/requesteddata.html#RequestedData
     """
     #  RequestedData::RequestedData()
-    self._noteCreation(RequestedData, lambda: Rituals.call(
-        'ritual_ZN13RequestedDataC1Ev',
-    ))
+    self._noteCreation(RequestedData, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN13RequestedDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RequestedData) -> None:
@@ -234,9 +233,9 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  RequestedData::RequestedData(const RequestedData &other)
-    self._noteCreation(RequestedData, lambda: Rituals.call(
-        'ritual_ZN13RequestedDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(RequestedData, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN13RequestedDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

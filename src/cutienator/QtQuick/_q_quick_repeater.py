@@ -137,10 +137,9 @@ class QQuickRepeater(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickRepeater::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickRepeater2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickRepeater2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,9 +389,9 @@ class QQuickRepeater(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRepeater::QQuickRepeater(QQuickItem *parent)
-    self._noteCreation(QQuickRepeater, lambda: Rituals.call(
-        'ritual_ZN14QQuickRepeaterC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickRepeater, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickRepeaterC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,10 +153,9 @@ class QQuickGridLayoutBase(QQuickLayout):
       The text Qt gave back.
     """
     #  QString QQuickGridLayoutBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickGridLayoutBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN20QQuickGridLayoutBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,9 +496,8 @@ class QQuickGridLayoutBase(QQuickLayout):
     https://doc.qt.io/qt-6/qquickgridlayoutbase.html#QQuickGridLayoutBase
     """
     #  QQuickGridLayoutBase::QQuickGridLayoutBase()
-    self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.call(
-        'ritual_ZN20QQuickGridLayoutBaseC1Ev',
-    ))
+    self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN20QQuickGridLayoutBaseC1Ev'))
 
   @overload(QQuickGridLayoutBasePrivate, Qt.Orientation)
   @overload(QQuickGridLayoutBasePrivate, Qt.Orientation, QQuickItem)
@@ -535,11 +533,11 @@ class QQuickGridLayoutBase(QQuickLayout):
     """
     #  QQuickGridLayoutBase::QQuickGridLayoutBase(QQuickGridLayoutBasePrivate
     #      &dd, Qt::Orientation orientation, QQuickItem *parent)
-    self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.call(
+    self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN20QQuickGridLayoutBaseC1ER27QQuickGridLayoutBasePrivateN2'
-        'Qt11OrientationEP10QQuickItem',
-        self._addressOf(dd), orientation.value, self._addressOf(parent),
-    ))
+        'Qt11OrientationEP10QQuickItem', self._addressOf(dd),
+        orientation.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

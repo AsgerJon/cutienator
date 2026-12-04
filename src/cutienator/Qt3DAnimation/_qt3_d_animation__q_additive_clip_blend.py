@@ -125,10 +125,10 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     """
     #  QString Qt3DAnimation::QAdditiveClipBlend::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAdditiveClipBlend2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +358,10 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     """
     #  Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QAdditiveClipBlend, lambda: Rituals.call(
+    self._noteCreation(QAdditiveClipBlend, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAdditiveClipBlendC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DAnimation.QAdditiveClipBlendPrivate'])
   @overload(WAIT['Qt3DAnimation.QAdditiveClipBlendPrivate'], Qt3DCore.QNode)
@@ -393,11 +393,11 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     """
     #  Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(
     #      QAdditiveClipBlendPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAdditiveClipBlend, lambda: Rituals.call(
+    self._noteCreation(QAdditiveClipBlend, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAdditiveClipBlendC1ERNS_25QAdditiveClip'
-        'BlendPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'BlendPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

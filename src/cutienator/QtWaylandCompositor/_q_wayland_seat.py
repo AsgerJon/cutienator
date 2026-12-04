@@ -172,10 +172,9 @@ class QWaylandSeat(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandSeat::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QWaylandSeat2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN12QWaylandSeat2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -204,9 +203,9 @@ class QWaylandSeat(QWaylandObject):
     """
     #  QWaylandSeat *QWaylandSeat::fromSeatResource(struct ::wl_resource
     #      *resource)
-    address = Rituals.call(
-        'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource', resource,
-    )
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource', resource)
     return QWaylandSeat._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,11 +544,10 @@ class QWaylandSeat(QWaylandObject):
     """
     #  QWaylandSeat::QWaylandSeat(QWaylandCompositor *compositor,
     #      CapabilityFlags capabilityFlags)
-    self._noteCreation(QWaylandSeat, lambda: Rituals.call(
+    self._noteCreation(QWaylandSeat, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN12QWaylandSeatC1EP18QWaylandCompositor6QFlagsINS_14Capabi'
-        'lityFlagEE',
-        self._addressOf(compositor), capabilityFlags.value,
-    ))
+        'lityFlagEE', self._addressOf(compositor), capabilityFlags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -339,11 +339,10 @@ class QAbstractProtocolHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractProtocolHandler::QAbstractProtocolHandler(
     #      QHttpNetworkConnectionChannel *channel)
-    self._noteCreation(QAbstractProtocolHandler, lambda: Rituals.call(
+    self._noteCreation(QAbstractProtocolHandler, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN24QAbstractProtocolHandlerC1EP29QHttpNetworkConnectionCha'
-        'nnel',
-        self._addressOf(channel),
-    ))
+        'nnel', self._addressOf(channel)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

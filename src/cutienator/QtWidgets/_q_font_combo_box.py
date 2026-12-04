@@ -145,10 +145,9 @@ class QFontComboBox(QComboBox):
       The text Qt gave back.
     """
     #  QString QFontComboBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QFontComboBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QFontComboBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,9 +537,9 @@ class QFontComboBox(QComboBox):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFontComboBox::QFontComboBox(QWidget *parent)
-    self._noteCreation(QFontComboBox, lambda: Rituals.call(
-        'ritual_ZN13QFontComboBoxC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QFontComboBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QFontComboBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

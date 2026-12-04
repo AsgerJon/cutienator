@@ -185,10 +185,9 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickAbstractDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickAbstractDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2', 'ritual_ZN20QQuickAbstractDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1015,10 +1014,10 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     """
     #  QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type,
     #      QObject *parent)
-    self._noteCreation(QQuickAbstractDialog, lambda: Rituals.call(
+    self._noteCreation(QQuickAbstractDialog, lambda: Rituals.callFrom(
+        'QtQuickDialogs2',
         'ritual_ZN20QQuickAbstractDialogC1E16QQuickDialogTypeP7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
-    ))
+        type.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

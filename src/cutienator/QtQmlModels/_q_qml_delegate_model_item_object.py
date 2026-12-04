@@ -88,11 +88,10 @@ class QQmlDelegateModelItemObject(QV4.Object):
       object.
     """
     #  void QQmlDelegateModelItemObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN27QQmlDelegateModelItemObject14virtualDestroyEPN3QV44Heap'
-        '4BaseE',
-        CuteMixin._addressOf(b),
-    )
+        '4BaseE', CuteMixin._addressOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,9 +156,8 @@ class DepthTest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-depthtest.html#DepthTest
     """
     #  Qt3DRender::Render::DepthTest::DepthTest()
-    self._noteCreation(DepthTest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9DepthTestC1Ev',
-    ))
+    self._noteCreation(DepthTest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9DepthTestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DepthTest) -> None:
@@ -179,10 +178,9 @@ class DepthTest(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::DepthTest::DepthTest(const
     #      Qt3DRender::Render::DepthTest &other)
-    self._noteCreation(DepthTest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9DepthTestC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(DepthTest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9DepthTestC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

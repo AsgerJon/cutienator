@@ -174,9 +174,8 @@ class QListModelGreaterThan(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlistmodelgreaterthan.html#QListModelGreaterThan
     """
     #  QListModelGreaterThan::QListModelGreaterThan()
-    self._noteCreation(QListModelGreaterThan, lambda: Rituals.call(
-        'ritual_ZN21QListModelGreaterThanC1Ev',
-    ))
+    self._noteCreation(QListModelGreaterThan, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QListModelGreaterThanC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QListModelGreaterThan) -> None:
@@ -197,9 +196,9 @@ class QListModelGreaterThan(CuteMixin, metaclass=MetaCute):
     """
     #  QListModelGreaterThan::QListModelGreaterThan(const
     #      QListModelGreaterThan &other)
-    self._noteCreation(QListModelGreaterThan, lambda: Rituals.call(
-        'ritual_ZN21QListModelGreaterThanC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QListModelGreaterThan, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QListModelGreaterThanC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

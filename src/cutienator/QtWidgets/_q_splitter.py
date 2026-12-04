@@ -133,10 +133,9 @@ class QSplitter(QFrame):
       The text Qt gave back.
     """
     #  QString QSplitter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QSplitter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QSplitter2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,9 +591,9 @@ class QSplitter(QFrame):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSplitter::QSplitter(QWidget *parent)
-    self._noteCreation(QSplitter, lambda: Rituals.call(
-        'ritual_ZN9QSplitterC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QSplitter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QSplitterC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -621,10 +620,9 @@ class QSplitter(QFrame):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSplitter::QSplitter(Qt::Orientation a0, QWidget *parent)
-    self._noteCreation(QSplitter, lambda: Rituals.call(
-        'ritual_ZN9QSplitterC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent),
-    ))
+    self._noteCreation(QSplitter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN9QSplitterC1EN2Qt11OrientationEP7QWidget',
+        orientation.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

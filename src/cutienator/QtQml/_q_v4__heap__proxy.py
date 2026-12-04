@@ -95,10 +95,10 @@ class Proxy(QV4.Heap.FunctionObject, QV4.Heap.ProxyData):
       object.
     """
     #  void QV4::Heap::Proxy::markObjects(Heap::Base *b, MarkStack *stack)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV44Heap5Proxy11markObjectsEPNS0_4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
-    )
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

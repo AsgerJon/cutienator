@@ -127,10 +127,9 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QCoreAspect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore11QCoreAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore11QCoreAspect2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,10 +214,9 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QCoreAspect::QCoreAspect(QObject *parent)
-    self._noteCreation(QCoreAspect, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore11QCoreAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCoreAspect, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore11QCoreAspectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

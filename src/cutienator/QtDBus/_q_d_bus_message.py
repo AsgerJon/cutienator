@@ -136,10 +136,9 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessage QDBusMessage::createSignal(const QString &path, const
     #      QString &interface, const QString &name)
-    address = Rituals.call(
-        'ritual_ZN12QDBusMessage12createSignalERK7QStringS2_S2_',
-        path, interface, name,
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessage12createSignalERK7QStringS2_S2_',
+        path, interface, name)
     return QDBusMessage._cuteOwning(address)
 
   @staticmethod
@@ -182,10 +181,10 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     #  QDBusMessage QDBusMessage::createTargetedSignal(const QString
     #      &service, const QString &path, const QString &interface, const
     #      QString &name)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN12QDBusMessage20createTargetedSignalERK7QStringS2_S2_S2_',
-        service, path, interface, name,
-    )
+        service, path, interface, name)
     return QDBusMessage._cuteOwning(address)
 
   @staticmethod
@@ -227,10 +226,10 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     #  QDBusMessage QDBusMessage::createMethodCall(const QString
     #      &destination, const QString &path, const QString &interface, const
     #      QString &method)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN12QDBusMessage16createMethodCallERK7QStringS2_S2_S2_',
-        destination, path, interface, method,
-    )
+        destination, path, interface, method)
     return QDBusMessage._cuteOwning(address)
 
   @staticmethod
@@ -259,9 +258,9 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessage QDBusMessage::createError(const QString &name, const
     #      QString &msg)
-    address = Rituals.call(
-        'ritual_ZN12QDBusMessage11createErrorERK7QStringS2_', name, msg,
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessage11createErrorERK7QStringS2_', name,
+        msg)
     return QDBusMessage._cuteOwning(address)
 
   @staticmethod
@@ -287,10 +286,9 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
       A new cute QDBusMessage around the copy Qt gave back. Python owns it.
     """
     #  QDBusMessage QDBusMessage::createError(const QDBusError &err)
-    address = Rituals.call(
-        'ritual_ZN12QDBusMessage11createErrorERK10QDBusError',
-        CuteMixin._valueOf(err),
-    )
+    address = Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessage11createErrorERK10QDBusError',
+        CuteMixin._valueOf(err))
     return QDBusMessage._cuteOwning(address)
 
   @staticmethod
@@ -319,11 +317,10 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessage QDBusMessage::createError(QDBusError::ErrorType type,
     #      const QString &msg)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN12QDBusMessage11createErrorEN10QDBusError9ErrorTypeERK7QS'
-        'tring',
-        type.value, msg,
-    )
+        'tring', type.value, msg)
     return QDBusMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,9 +896,8 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#QDBusMessage
     """
     #  QDBusMessage::QDBusMessage()
-    self._noteCreation(QDBusMessage, lambda: Rituals.call(
-        'ritual_ZN12QDBusMessageC1Ev',
-    ))
+    self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessageC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMessage) -> None:
@@ -919,9 +915,8 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDBusMessage::QDBusMessage(const QDBusMessage &other)
-    self._noteCreation(QDBusMessage, lambda: Rituals.call(
-        'ritual_ZN12QDBusMessageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessageC1ERKS_', self._valueOf(other)))
 
   @overload(QDBusMessagePrivate)
   def __init__(self, dd: QDBusMessagePrivate) -> None:
@@ -940,10 +935,9 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)
-    self._noteCreation(QDBusMessage, lambda: Rituals.call(
-        'ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

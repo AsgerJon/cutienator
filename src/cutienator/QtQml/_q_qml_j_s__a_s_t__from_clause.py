@@ -274,10 +274,9 @@ class FromClause(QQmlJS.AST.Node):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlJS::AST::FromClause::FromClause(QStringView moduleSpecifier)
-    self._noteCreation(FromClause, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST10FromClauseC1E11QStringView',
-        self._addressOf(pool), moduleSpecifier,
-    ))
+    self._noteCreation(FromClause, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST10FromClauseC1E11QStringView',
+        self._addressOf(pool), moduleSpecifier))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

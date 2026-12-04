@@ -124,10 +124,10 @@ class Quick3DScene(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DScene::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick12Quick3DScene2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,10 +235,10 @@ class Quick3DScene(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::Render::Quick::Quick3DScene::Quick3DScene(QObject *parent)
-    self._noteCreation(Quick3DScene, lambda: Rituals.call(
+    self._noteCreation(Quick3DScene, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick12Quick3DSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,10 +176,9 @@ class QQuickControl(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickControl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickControl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1137,9 +1136,9 @@ class QQuickControl(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickControl::QQuickControl(QQuickItem *parent)
-    self._noteCreation(QQuickControl, lambda: Rituals.call(
-        'ritual_ZN13QQuickControlC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickControl, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN13QQuickControlC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickControlPrivate, QQuickItem)
   @overload(QQuickControlPrivate, NoneType)
@@ -1168,10 +1167,10 @@ class QQuickControl(QQuickItem):
     """
     #  QQuickControl::QQuickControl(QQuickControlPrivate &dd, QQuickItem
     #      *parent)
-    self._noteCreation(QQuickControl, lambda: Rituals.call(
+    self._noteCreation(QQuickControl, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN13QQuickControlC1ER20QQuickControlPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

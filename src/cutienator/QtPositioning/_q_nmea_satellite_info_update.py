@@ -467,9 +467,8 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnmeasatelliteinfoupdate.html
     """
     #  QNmeaSatelliteInfoUpdate::QNmeaSatelliteInfoUpdate()
-    self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.call(
-        'ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev',
-    ))
+    self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNmeaSatelliteInfoUpdate) -> None:
@@ -490,9 +489,9 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  QNmeaSatelliteInfoUpdate::QNmeaSatelliteInfoUpdate(const
     #      QNmeaSatelliteInfoUpdate &other)
-    self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.call(
-        'ritual_ZN24QNmeaSatelliteInfoUpdateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoUpdateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

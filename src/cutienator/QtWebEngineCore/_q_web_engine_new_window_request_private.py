@@ -315,9 +315,9 @@ class QWebEngineNewWindowRequestPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineNewWindowRequestPrivate::QWebEngineNewWindowRequestPrivate()
     self._noteCreation(
-        QWebEngineNewWindowRequestPrivate, lambda: Rituals.call(
-            'ritual_ZN33QWebEngineNewWindowRequestPrivateC1Ev',
-        ))
+        QWebEngineNewWindowRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN33QWebEngineNewWindowRequestPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineNewWindowRequestPrivate) -> None:
@@ -341,10 +341,10 @@ class QWebEngineNewWindowRequestPrivate(CuteMixin, metaclass=MetaCute):
     #      QWebEngineNewWindowRequestPrivate(const
     #      QWebEngineNewWindowRequestPrivate &other)
     self._noteCreation(
-        QWebEngineNewWindowRequestPrivate, lambda: Rituals.call(
+        QWebEngineNewWindowRequestPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN33QWebEngineNewWindowRequestPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

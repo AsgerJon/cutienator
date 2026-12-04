@@ -153,10 +153,10 @@ class QOpcUaNodePrivate(QObjectPrivate):
     """
     #  QOpcUaNodePrivate::QOpcUaNodePrivate(QOpcUaNodeImpl *impl,
     #      QOpcUaClient *client)
-    self._noteCreation(QOpcUaNodePrivate, lambda: Rituals.call(
+    self._noteCreation(QOpcUaNodePrivate, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN17QOpcUaNodePrivateC1EP14QOpcUaNodeImplP12QOpcUaClient',
-        self._addressOf(impl), self._addressOf(client),
-    ))
+        self._addressOf(impl), self._addressOf(client)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

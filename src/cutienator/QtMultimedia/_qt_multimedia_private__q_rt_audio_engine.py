@@ -236,9 +236,11 @@ class QRtAudioEngine(QObject):
       https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioengine-playcommand.html
       """
       #  QtMultimediaPrivate::QRtAudioEngine::PlayCommand::PlayCommand()
-      self._noteCreation(QRtAudioEngine.PlayCommand, lambda: Rituals.call(
-          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandC1Ev',
-      ))
+      self._noteCreation(
+          QRtAudioEngine.PlayCommand, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandC1'
+              'Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRtAudioEngine.PlayCommand) -> None:
@@ -261,11 +263,11 @@ class QRtAudioEngine(QObject):
       """
       #  QtMultimediaPrivate::QRtAudioEngine::PlayCommand::PlayCommand(const
       #      QtMultimediaPrivate::QRtAudioEngine::PlayCommand &other)
-      self._noteCreation(QRtAudioEngine.PlayCommand, lambda: Rituals.call(
-          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandC1ERK'
-          'S1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRtAudioEngine.PlayCommand, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandC1'
+              'ERK' 'S1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,11 +417,11 @@ class QRtAudioEngine(QObject):
       """
       #  QtMultimediaPrivate::QRtAudioEngine::StopCommand::StopCommand(const
       #      QtMultimediaPrivate::QRtAudioEngine::StopCommand &other)
-      self._noteCreation(QRtAudioEngine.StopCommand, lambda: Rituals.call(
-          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11StopCommandC1ERK'
-          'S1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRtAudioEngine.StopCommand, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11StopCommandC1'
+              'ERK' 'S1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,10 +560,10 @@ class QRtAudioEngine(QObject):
       #  QtMultimediaPrivate::QRtAudioEngine::StopNotification::
       #      StopNotification()
       self._noteCreation(
-          QRtAudioEngine.StopNotification, lambda: Rituals.call(
+          QRtAudioEngine.StopNotification, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine16StopNotifica'
-              'tionC1Ev',
-          ))
+              'tionC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRtAudioEngine.StopNotification) -> None:
@@ -587,11 +589,10 @@ class QRtAudioEngine(QObject):
       #      StopNotification(const
       #      QtMultimediaPrivate::QRtAudioEngine::StopNotification &other)
       self._noteCreation(
-          QRtAudioEngine.StopNotification, lambda: Rituals.call(
+          QRtAudioEngine.StopNotification, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine16StopNotifica'
-              'tionC1ERKS1_',
-              self._valueOf(other),
-          ))
+              'tionC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -741,11 +742,11 @@ class QRtAudioEngine(QObject):
       """
       #  QtMultimediaPrivate::QRtAudioEngine::VisitCommand::VisitCommand(
       #      const QtMultimediaPrivate::QRtAudioEngine::VisitCommand &other)
-      self._noteCreation(QRtAudioEngine.VisitCommand, lambda: Rituals.call(
-          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine12VisitCommandC1ER'
-          'KS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QRtAudioEngine.VisitCommand, lambda: Rituals.callFrom(
+              'QtMultimedia',
+              'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine12VisitCommandC'
+              '1ER' 'KS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -901,11 +902,10 @@ class QRtAudioEngine(QObject):
       #      VisitCommandTrivial(const
       #      QtMultimediaPrivate::QRtAudioEngine::VisitCommandTrivial &other)
       self._noteCreation(
-          QRtAudioEngine.VisitCommandTrivial, lambda: Rituals.call(
+          QRtAudioEngine.VisitCommandTrivial, lambda: Rituals.callFrom(
+              'QtMultimedia',
               'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine19VisitCommand'
-              'TrivialC1ERKS1_',
-              self._valueOf(other),
-          ))
+              'TrivialC1ERKS1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,9 +1039,9 @@ class QRtAudioEngine(QObject):
       https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioengine-visitreply.html
       """
       #  QtMultimediaPrivate::QRtAudioEngine::VisitReply::VisitReply()
-      self._noteCreation(QRtAudioEngine.VisitReply, lambda: Rituals.call(
-          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine10VisitReplyC1Ev',
-      ))
+      self._noteCreation(QRtAudioEngine.VisitReply, lambda: Rituals.callFrom(
+          'QtMultimedia',
+          'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine10VisitReplyC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRtAudioEngine.VisitReply) -> None:
@@ -1064,11 +1064,10 @@ class QRtAudioEngine(QObject):
       """
       #  QtMultimediaPrivate::QRtAudioEngine::VisitReply::VisitReply(const
       #      QtMultimediaPrivate::QRtAudioEngine::VisitReply &other)
-      self._noteCreation(QRtAudioEngine.VisitReply, lambda: Rituals.call(
+      self._noteCreation(QRtAudioEngine.VisitReply, lambda: Rituals.callFrom(
+          'QtMultimedia',
           'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine10VisitReplyC1ERKS'
-          '1_',
-          self._valueOf(other),
-      ))
+          '1_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1134,10 +1133,10 @@ class QRtAudioEngine(QObject):
     """
     #  QString QtMultimediaPrivate::QRtAudioEngine::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

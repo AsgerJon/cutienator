@@ -420,9 +420,8 @@ class QStyleOptionHeader(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptionheader.html#QStyleOptionHeader
     """
     #  QStyleOptionHeader::QStyleOptionHeader()
-    self._noteCreation(QStyleOptionHeader, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionHeaderC1Ev',
-    ))
+    self._noteCreation(QStyleOptionHeader, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionHeaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionHeader) -> None:
@@ -443,9 +442,9 @@ class QStyleOptionHeader(QStyleOption):
     """
     #  QStyleOptionHeader::QStyleOptionHeader(const QStyleOptionHeader
     #      &other)
-    self._noteCreation(QStyleOptionHeader, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionHeaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionHeader, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionHeaderC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -464,9 +463,8 @@ class QStyleOptionHeader(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionHeader::QStyleOptionHeader(int version)
-    self._noteCreation(QStyleOptionHeader, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionHeaderC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionHeader, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionHeaderC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

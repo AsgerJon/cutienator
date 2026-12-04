@@ -106,10 +106,10 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QSSGShaderLibraryManager::getShaderCodeLibraryDirectory()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGShaderLibraryManager29getShaderCodeLibraryDirectory'
-        'Ev',
-    )
+        'Ev')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,9 +338,8 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgshaderlibrarymanager.html
     """
     #  QSSGShaderLibraryManager::QSSGShaderLibraryManager()
-    self._noteCreation(QSSGShaderLibraryManager, lambda: Rituals.call(
-        'ritual_ZN24QSSGShaderLibraryManagerC1Ev',
-    ))
+    self._noteCreation(QSSGShaderLibraryManager, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGShaderLibraryManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

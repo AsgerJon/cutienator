@@ -108,10 +108,10 @@ class QRenderStatePrivate(Qt3DCore.QNodePrivate):
     """
     #  QRenderStatePrivate *Qt3DRender::QRenderStatePrivate::get(QRenderState
     #      *state)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderStatePrivate3getEPNS_12QRenderStateE',
-        CuteMixin._addressOf(state),
-    )
+        CuteMixin._addressOf(state))
     return QRenderStatePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,10 +191,10 @@ class QRenderStatePrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QRenderStatePrivate::QRenderStatePrivate(Render::StateMask
     #      type)
-    self._noteCreation(QRenderStatePrivate, lambda: Rituals.call(
+    self._noteCreation(QRenderStatePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderStatePrivateC1ENS_6Render9StateMaskE',
-        type.value,
-    ))
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

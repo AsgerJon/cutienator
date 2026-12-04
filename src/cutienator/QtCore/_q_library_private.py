@@ -206,9 +206,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qlibraryprivate-deleter.html#Deleter
       """
       #  QLibraryPrivate::Deleter::Deleter()
-      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.call(
-          'ritual_ZN15QLibraryPrivate7DeleterC1Ev',
-      ))
+      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN15QLibraryPrivate7DeleterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QLibraryPrivate.Deleter) -> None:
@@ -228,9 +227,9 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QLibraryPrivate::Deleter::Deleter(const QLibraryPrivate::Deleter
       #      &other)
-      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.call(
-          'ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,7 +269,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QStringView QLibraryPrivate::prefix_sys()
-    return Rituals.call('ritual_ZN15QLibraryPrivate10prefix_sysEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QLibraryPrivate10prefix_sysEv')
 
   @staticmethod
   @overload(QLibrary)
@@ -296,10 +296,9 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QLibraryPrivate *QLibraryPrivate::get(QLibrary *lib)
-    address = Rituals.call(
-        'ritual_ZN15QLibraryPrivate3getEP8QLibrary',
-        CuteMixin._addressOf(lib),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QLibraryPrivate3getEP8QLibrary',
+        CuteMixin._addressOf(lib))
     return QLibraryPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,11 +571,10 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QLibraryPrivate::QLibraryPrivate(const QString &canonicalFileName,
     #      const QString &version, QLibrary::LoadHints loadHints)
-    self._noteCreation(QLibraryPrivate, lambda: Rituals.call(
+    self._noteCreation(QLibraryPrivate, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN15QLibraryPrivateC1ERK7QStringS2_6QFlagsIN8QLibrary8LoadH'
-        'intEE',
-        canonicalFileName, version, loadHints.value,
-    ))
+        'intEE', canonicalFileName, version, loadHints.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

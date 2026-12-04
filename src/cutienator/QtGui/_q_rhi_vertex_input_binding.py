@@ -332,10 +332,9 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRhiVertexInputBinding &a, const
     #      QRhiVertexInputBinding &b)
-    return Rituals.call(
-        'ritual_ZeqRK22QRhiVertexInputBindingS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK22QRhiVertexInputBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -364,10 +363,9 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRhiVertexInputBinding &a, const
     #      QRhiVertexInputBinding &b)
-    return Rituals.call(
-        'ritual_ZneRK22QRhiVertexInputBindingS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK22QRhiVertexInputBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -393,9 +391,8 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhivertexinputbinding.html#QRhiVertexInputBinding
     """
     #  QRhiVertexInputBinding::QRhiVertexInputBinding()
-    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.call(
-        'ritual_ZN22QRhiVertexInputBindingC1Ev',
-    ))
+    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiVertexInputBindingC1Ev'))
 
   @overload(int)
   @overload(int, Classification)
@@ -429,10 +426,10 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputBinding::QRhiVertexInputBinding(quint32 stride,
     #      Classification cls, quint32 stepRate)
-    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.call(
-        'ritual_ZN22QRhiVertexInputBindingC1EjNS_14ClassificationEj',
-        stride, cls.value, stepRate,
-    ))
+    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QRhiVertexInputBindingC1EjNS_14ClassificationEj', stride,
+        cls.value, stepRate))
 
   @overload(THIS)
   def __init__(self, other: QRhiVertexInputBinding) -> None:
@@ -453,9 +450,9 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputBinding::QRhiVertexInputBinding(const
     #      QRhiVertexInputBinding &other)
-    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.call(
-        'ritual_ZN22QRhiVertexInputBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiVertexInputBindingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

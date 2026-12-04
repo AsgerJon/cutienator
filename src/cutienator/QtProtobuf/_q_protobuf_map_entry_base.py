@@ -146,11 +146,11 @@ class QProtobufMapEntryBase(QProtobufMessage):
     """
     #  QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key, QMetaType
     #      value, StaticMetaCallFn metaCall)
-    self._noteCreation(QProtobufMapEntryBase, lambda: Rituals.call(
+    self._noteCreation(QProtobufMapEntryBase, lambda: Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN21QProtobufMapEntryBaseC1E9QMetaTypeS0_PFvP7QObjectN11QMe'
-        'taObject4CallEiPPvE',
-        self._valueOf(key), self._valueOf(value), metaCall,
-    ))
+        'taObject4CallEiPPvE', self._valueOf(key), self._valueOf(value),
+        metaCall))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

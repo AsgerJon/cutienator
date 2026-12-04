@@ -209,11 +209,11 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     #      QDomNodePrivate *parent, const QString &target, const QString
     #      &data)
     self._noteCreation(
-        QDomProcessingInstructionPrivate, lambda: Rituals.call(
+        QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
+            'QtXml',
             'ritual_ZN32QDomProcessingInstructionPrivateC1EP19QDomDocumentP'
-            'rivateP15QDomNodePrivateRK7QStringS6_',
-            self._addressOf(d), self._addressOf(parent), target, data,
-        ))
+            'rivateP15QDomNodePrivateRK7QStringS6_', self._addressOf(d),
+            self._addressOf(parent), target, data))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -245,10 +245,9 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     #      QDomProcessingInstructionPrivate(QDomProcessingInstructionPrivate
     #      *n, bool deep)
     self._noteCreation(
-        QDomProcessingInstructionPrivate, lambda: Rituals.call(
-            'ritual_ZN32QDomProcessingInstructionPrivateC1EPS_b',
-            self._addressOf(n), deep,
-        ))
+        QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
+            'QtXml', 'ritual_ZN32QDomProcessingInstructionPrivateC1EPS_b',
+            self._addressOf(n), deep))
 
   @overload(THIS)
   def __init__(self, other: QDomProcessingInstructionPrivate) -> None:
@@ -272,10 +271,9 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     #      QDomProcessingInstructionPrivate(const
     #      QDomProcessingInstructionPrivate &other)
     self._noteCreation(
-        QDomProcessingInstructionPrivate, lambda: Rituals.call(
-            'ritual_ZN32QDomProcessingInstructionPrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+        QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
+            'QtXml', 'ritual_ZN32QDomProcessingInstructionPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

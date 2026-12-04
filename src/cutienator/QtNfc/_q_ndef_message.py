@@ -94,10 +94,9 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
       A new cute QNdefMessage around the copy Qt gave back. Python owns it.
     """
     #  QNdefMessage QNdefMessage::fromByteArray(const QByteArray &message)
-    address = Rituals.call(
-        'ritual_ZN12QNdefMessage13fromByteArrayERK10QByteArray',
-        CuteMixin._valueOf(message),
-    )
+    address = Rituals.callFrom(
+        'QtNfc', 'ritual_ZN12QNdefMessage13fromByteArrayERK10QByteArray',
+        CuteMixin._valueOf(message))
     return QNdefMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,9 +205,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qndefmessage.html#QNdefMessage
     """
     #  QNdefMessage::QNdefMessage()
-    self._noteCreation(QNdefMessage, lambda: Rituals.call(
-        'ritual_ZN12QNdefMessageC1Ev',
-    ))
+    self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN12QNdefMessageC1Ev'))
 
   @overload(QNdefRecord)
   def __init__(self, record: QNdefRecord) -> None:
@@ -226,9 +224,9 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNdefMessage::QNdefMessage(const QNdefRecord &record)
-    self._noteCreation(QNdefMessage, lambda: Rituals.call(
-        'ritual_ZN12QNdefMessageC1ERK11QNdefRecord', self._valueOf(record),
-    ))
+    self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN12QNdefMessageC1ERK11QNdefRecord',
+        self._valueOf(record)))
 
   @overload(THIS)
   def __init__(self, message: QNdefMessage) -> None:
@@ -246,9 +244,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNdefMessage::QNdefMessage(const QNdefMessage &message)
-    self._noteCreation(QNdefMessage, lambda: Rituals.call(
-        'ritual_ZN12QNdefMessageC1ERKS_', self._valueOf(message),
-    ))
+    self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN12QNdefMessageC1ERKS_', self._valueOf(message)))
 
   @overload(QList[QNdefRecord])
   def __init__(self, records: QList[QNdefRecord]) -> None:
@@ -267,10 +264,9 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  QNdefMessage::QNdefMessage(const QList<QNdefRecord> &records)
-    self._noteCreation(QNdefMessage, lambda: Rituals.call(
-        'ritual_ZN12QNdefMessageC1ERK5QListI11QNdefRecordE',
-        self._valueOf(records),
-    ))
+    self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN12QNdefMessageC1ERK5QListI11QNdefRecordE',
+        self._valueOf(records)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

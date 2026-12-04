@@ -164,10 +164,9 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuick3DRuntimeLoader::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuick3DRuntimeLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN21QQuick3DRuntimeLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportedExtensions() -> QStringList:
@@ -184,9 +183,9 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQuick3DRuntimeLoader::supportedExtensions()
-    address = Rituals.call(
-        'ritual_ZN21QQuick3DRuntimeLoader19supportedExtensionsEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DAssetUtils',
+        'ritual_ZN21QQuick3DRuntimeLoader19supportedExtensionsEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -205,9 +204,9 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QMimeType> QQuick3DRuntimeLoader::supportedMimeTypes()
-    address = Rituals.call(
-        'ritual_ZN21QQuick3DRuntimeLoader18supportedMimeTypesEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DAssetUtils',
+        'ritual_ZN21QQuick3DRuntimeLoader18supportedMimeTypesEv')
     from ..QtCore import QMimeType
     return QList[QMimeType]._cuteOwning(address)
 
@@ -719,10 +718,10 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DRuntimeLoader::QQuick3DRuntimeLoader(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DRuntimeLoader, lambda: Rituals.call(
+    self._noteCreation(QQuick3DRuntimeLoader, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils',
         'ritual_ZN21QQuick3DRuntimeLoaderC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

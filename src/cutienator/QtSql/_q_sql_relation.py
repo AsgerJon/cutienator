@@ -240,9 +240,8 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsqlrelation.html#QSqlRelation
     """
     #  QSqlRelation::QSqlRelation()
-    self._noteCreation(QSqlRelation, lambda: Rituals.call(
-        'ritual_ZN12QSqlRelationC1Ev',
-    ))
+    self._noteCreation(QSqlRelation, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN12QSqlRelationC1Ev'))
 
   @overload(str, str, str)
   def __init__(
@@ -272,10 +271,9 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlRelation::QSqlRelation(const QString &aTableName, const QString
     #      &indexCol, const QString &displayCol)
-    self._noteCreation(QSqlRelation, lambda: Rituals.call(
-        'ritual_ZN12QSqlRelationC1ERK7QStringS2_S2_',
-        aTableName, indexCol, displayCol,
-    ))
+    self._noteCreation(QSqlRelation, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN12QSqlRelationC1ERK7QStringS2_S2_', aTableName,
+        indexCol, displayCol))
 
   @overload(THIS)
   def __init__(self, other: QSqlRelation) -> None:
@@ -293,9 +291,8 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSqlRelation::QSqlRelation(const QSqlRelation &other)
-    self._noteCreation(QSqlRelation, lambda: Rituals.call(
-        'ritual_ZN12QSqlRelationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSqlRelation, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN12QSqlRelationC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

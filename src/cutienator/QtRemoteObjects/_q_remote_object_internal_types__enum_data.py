@@ -325,9 +325,9 @@ class EnumData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectinternaltypes-enumdata.html#EnumData
     """
     #  QRemoteObjectInternalTypes::EnumData::EnumData()
-    self._noteCreation(EnumData, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes8EnumDataC1Ev',
-    ))
+    self._noteCreation(EnumData, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes8EnumDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumData) -> None:
@@ -349,10 +349,10 @@ class EnumData(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::EnumData::EnumData(const
     #      QRemoteObjectInternalTypes::EnumData &other)
-    self._noteCreation(EnumData, lambda: Rituals.call(
+    self._noteCreation(EnumData, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes8EnumDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

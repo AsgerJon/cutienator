@@ -253,9 +253,8 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmimetypexmldata.html#QMimeTypeXMLData
     """
     #  QMimeTypeXMLData::QMimeTypeXMLData()
-    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.call(
-        'ritual_ZN16QMimeTypeXMLDataC1Ev',
-    ))
+    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMimeTypeXMLData) -> None:
@@ -274,9 +273,9 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMimeTypeXMLData::QMimeTypeXMLData(const QMimeTypeXMLData &other)
-    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.call(
-        'ritual_ZN16QMimeTypeXMLDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,11 +127,10 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     #  QQmlJSFixSuggestion
     #      &QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion
     #      &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA20FixSuggestionPrivate13fixSuggestionERNS_13FixSug'
-        'gestionE',
-        CuteMixin._addressOf(saFixSuggestion),
-    )
+        'gestionE', CuteMixin._addressOf(saFixSuggestion))
     from . import QQmlJSFixSuggestion
     return QQmlJSFixSuggestion._cuteAt(address)
 
@@ -165,11 +164,10 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     #  FixSuggestion
     #      QQmlSA::FixSuggestionPrivate::createQQmlSAFixSuggestion(const
     #      QQmlJSFixSuggestion &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA20FixSuggestionPrivate25createQQmlSAFixSuggestionE'
-        'RK19QQmlJSFixSuggestion',
-        CuteMixin._valueOf(jsFix),
-    )
+        'RK19QQmlJSFixSuggestion', CuteMixin._valueOf(jsFix))
     return QQmlSA.FixSuggestion._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,10 +446,10 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0)
-    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionE',
-        self._addressOf(iface),
-    ))
+        self._addressOf(iface)))
 
   @overload(WAIT['QQmlSA.FixSuggestion'], str, WAIT['QQmlSA.SourceLocation'])
   @overload(NoneType, str, WAIT['QQmlSA.SourceLocation'])
@@ -504,12 +502,12 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     #      QList<DocumentEdit> &documentEdits)
     if documentEdits is None:
       documentEdits = QList[QQmlSA.DocumentEdit]()
-    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERK7QS'
         'tringRKNS_14SourceLocationERK5QListINS_12DocumentEditEE',
         self._addressOf(iface), description, self._valueOf(location),
-        self._valueOf(documentEdits),
-    ))
+        self._valueOf(documentEdits)))
 
   @overload(WAIT['QQmlSA.FixSuggestion'], THIS)
   @overload(NoneType, THIS)
@@ -539,10 +537,10 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0,
     #      const FixSuggestionPrivate &a1)
-    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERKS0_',
-        self._addressOf(iface), self._valueOf(other),
-    ))
+        self._addressOf(iface), self._valueOf(other)))
 
   @overload(THIS)
   def __init__(self, other: FixSuggestionPrivate) -> None:
@@ -563,10 +561,9 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(const
     #      QQmlSA::FixSuggestionPrivate &other)
-    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA20FixSuggestionPrivateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA20FixSuggestionPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

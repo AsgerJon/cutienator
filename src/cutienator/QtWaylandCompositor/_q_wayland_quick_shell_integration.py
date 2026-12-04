@@ -116,10 +116,10 @@ class QWaylandQuickShellIntegration(QObject):
     """
     #  QString QWaylandQuickShellIntegration::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN29QWaylandQuickShellIntegration2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,10 +212,11 @@ class QWaylandQuickShellIntegration(QObject):
     """
     #  QWaylandQuickShellIntegration::QWaylandQuickShellIntegration(QObject
     #      *parent)
-    self._noteCreation(QWaylandQuickShellIntegration, lambda: Rituals.call(
-        'ritual_ZN29QWaylandQuickShellIntegrationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QWaylandQuickShellIntegration, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN29QWaylandQuickShellIntegrationC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

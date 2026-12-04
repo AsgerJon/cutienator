@@ -196,9 +196,8 @@ class SceneManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-scenemanager.html#SceneManager
     """
     #  Qt3DRender::Render::SceneManager::SceneManager()
-    self._noteCreation(SceneManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12SceneManagerC1Ev',
-    ))
+    self._noteCreation(SceneManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SceneManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

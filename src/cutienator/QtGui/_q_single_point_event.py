@@ -561,9 +561,8 @@ class QSinglePointEvent(QPointerEvent):
       Python's own.
     """
     #  QSinglePointEvent::QSinglePointEvent(const QSinglePointEvent &a0)
-    self._noteCreation(QSinglePointEvent, lambda: Rituals.call(
-        'ritual_ZN17QSinglePointEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QSinglePointEventC1ERKS_', self._valueOf(a0)))
 
   @overload(
       QEvent.Type, QPointingDevice, QEventPoint, Qt.MouseButton,
@@ -623,13 +622,13 @@ class QSinglePointEvent(QPointerEvent):
     #      *dev, const QEventPoint &point, Qt::MouseButton button,
     #      Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers,
     #      Qt::MouseEventSource source)
-    self._noteCreation(QSinglePointEvent, lambda: Rituals.call(
+    self._noteCreation(QSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QSinglePointEventC1EN6QEvent4TypeEPK15QPointingDeviceRK'
         '11QEventPointN2Qt11MouseButtonE6QFlagsIS9_ESA_INS8_16KeyboardModif'
-        'ierEENS8_16MouseEventSourceE',
-        type.value, self._addressOf(dev), self._valueOf(point), button.value,
-        buttons.value, modifiers.value, source.value,
-    ))
+        'ierEENS8_16MouseEventSourceE', type.value, self._addressOf(dev),
+        self._valueOf(point), button.value, buttons.value, modifiers.value,
+        source.value))
 
   @overload(
       QEvent.Type, QPointingDevice, QPointF, QPointF, QPointF,
@@ -711,15 +710,15 @@ class QSinglePointEvent(QPointerEvent):
     #      QPointF &globalPos, Qt::MouseButton button, Qt::MouseButtons
     #      buttons, Qt::KeyboardModifiers modifiers, Qt::MouseEventSource
     #      source)
-    self._noteCreation(QSinglePointEvent, lambda: Rituals.call(
+    self._noteCreation(QSinglePointEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QSinglePointEventC1EN6QEvent4TypeEPK15QPointingDeviceRK'
         '7QPointFS7_S7_N2Qt11MouseButtonE6QFlagsIS9_ESA_INS8_16KeyboardModi'
-        'fierEENS8_16MouseEventSourceE',
-        type.value, self._addressOf(dev), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
-        'QPointF'), button.value, buttons.value, modifiers.value,
-        source.value,
-    ))
+        'fierEENS8_16MouseEventSourceE', type.value, self._addressOf(dev),
+        self._valueOf(localPos, 'QPointF'),
+        self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(globalPos, 'QPointF'), button.value, buttons.value,
+        modifiers.value, source.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

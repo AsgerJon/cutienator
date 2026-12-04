@@ -407,9 +407,8 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qauthenticator.html#QAuthenticator
     """
     #  QAuthenticator::QAuthenticator()
-    self._noteCreation(QAuthenticator, lambda: Rituals.call(
-        'ritual_ZN14QAuthenticatorC1Ev',
-    ))
+    self._noteCreation(QAuthenticator, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QAuthenticatorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAuthenticator) -> None:
@@ -427,9 +426,9 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QAuthenticator::QAuthenticator(const QAuthenticator &other)
-    self._noteCreation(QAuthenticator, lambda: Rituals.call(
-        'ritual_ZN14QAuthenticatorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAuthenticator, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QAuthenticatorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -301,9 +301,9 @@ class QGraphicsScenePrivate(QObjectPrivate):
       """
       #  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp()
       self._noteCreation(
-          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.call(
-              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev',
-          ))
+          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.callFrom(
+              'QtWidgets',
+              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsScenePrivate.UpdatedRectsCmp) -> None:
@@ -326,10 +326,10 @@ class QGraphicsScenePrivate(QObjectPrivate):
       #  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp(const
       #      QGraphicsScenePrivate::UpdatedRectsCmp &other)
       self._noteCreation(
-          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.call(
+          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.callFrom(
+              'QtWidgets',
               'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,10 +380,10 @@ class QGraphicsScenePrivate(QObjectPrivate):
       no object.
     """
     #  QGraphicsScenePrivate *QGraphicsScenePrivate::get(QGraphicsScene *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QGraphicsScenePrivate3getEP14QGraphicsScene',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QGraphicsScenePrivate._cuteAt(address)
 
   @staticmethod
@@ -416,12 +416,12 @@ class QGraphicsScenePrivate(QObjectPrivate):
     """
     #  void QGraphicsScenePrivate::updateTouchPointsForItem(QGraphicsItem
     #      *item, QTouchEvent *touchEvent)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN21QGraphicsScenePrivate24updateTouchPointsForItemEP13QGra'
         'phicsItemP11QTouchEvent',
         CuteMixin._addressOf(item, 'QGraphicsItem'),
-        CuteMixin._addressOf(touchEvent),
-    )
+        CuteMixin._addressOf(touchEvent))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2555,9 +2555,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgraphicssceneprivate.html#QGraphicsScenePrivate
     """
     #  QGraphicsScenePrivate::QGraphicsScenePrivate()
-    self._noteCreation(QGraphicsScenePrivate, lambda: Rituals.call(
-        'ritual_ZN21QGraphicsScenePrivateC1Ev',
-    ))
+    self._noteCreation(QGraphicsScenePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN21QGraphicsScenePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

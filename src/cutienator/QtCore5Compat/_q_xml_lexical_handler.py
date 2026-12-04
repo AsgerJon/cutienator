@@ -178,9 +178,8 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmllexicalhandler.html#QXmlLexicalHandler
     """
     #  QXmlLexicalHandler::QXmlLexicalHandler()
-    self._noteCreation(QXmlLexicalHandler, lambda: Rituals.call(
-        'ritual_ZN18QXmlLexicalHandlerC1Ev',
-    ))
+    self._noteCreation(QXmlLexicalHandler, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN18QXmlLexicalHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,10 +218,9 @@ class QFileDialogTreeView(QTreeView):
       object.
     """
     #  QFileDialogTreeView::QFileDialogTreeView(QWidget *parent)
-    self._noteCreation(QFileDialogTreeView, lambda: Rituals.call(
-        'ritual_ZN19QFileDialogTreeViewC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QFileDialogTreeView, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QFileDialogTreeViewC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -122,10 +122,9 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromStaticValue(StaticValue staticValue)
-    address = Rituals.call(
-        'ritual_ZN3QV45Value15fromStaticValueENS_11StaticValueE',
-        CuteMixin._valueOf(staticValue),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value15fromStaticValueENS_11StaticValueE',
+        CuteMixin._valueOf(staticValue))
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -142,7 +141,7 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::undefined()
-    address = Rituals.call('ritual_ZN3QV45Value9undefinedEv')
+    address = Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value9undefinedEv')
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -168,10 +167,9 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromHeapObject(HeapBasePtr m)
-    address = Rituals.call(
-        'ritual_ZN3QV45Value14fromHeapObjectEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(m),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value14fromHeapObjectEPNS_4Heap4BaseE',
+        CuteMixin._addressOf(m))
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -190,9 +188,9 @@ class Value(QV4.StaticValue):
       own.
     """
     #  bool QV4::Value::toBooleanImpl(Value val)
-    return Rituals.call(
-        'ritual_ZN3QV45Value13toBooleanImplES0_', CuteMixin._valueOf(val),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value13toBooleanImplES0_',
+        CuteMixin._valueOf(val))
 
   @staticmethod
   @overload(THIS)
@@ -210,9 +208,9 @@ class Value(QV4.StaticValue):
       own.
     """
     #  double QV4::Value::toNumberImpl(Value v)
-    return Rituals.call(
-        'ritual_ZN3QV45Value12toNumberImplES0_', CuteMixin._valueOf(v),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value12toNumberImplES0_',
+        CuteMixin._valueOf(v))
 
   @overload()
   def toNumberImpl(self) -> float:
@@ -245,7 +243,8 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromReturnedValue(ReturnedValue val)
-    address = Rituals.call('ritual_ZN3QV45Value17fromReturnedValueEy', val)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value17fromReturnedValueEy', val)
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -262,7 +261,7 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::emptyValue()
-    address = Rituals.call('ritual_ZN3QV45Value10emptyValueEv')
+    address = Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value10emptyValueEv')
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -286,7 +285,8 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromBoolean(bool b)
-    address = Rituals.call('ritual_ZN3QV45Value11fromBooleanEb', b)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value11fromBooleanEb', b)
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -310,7 +310,7 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromInt32(int i)
-    address = Rituals.call('ritual_ZN3QV45Value9fromInt32Ei', i)
+    address = Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value9fromInt32Ei', i)
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -327,7 +327,8 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::undefinedValue()
-    address = Rituals.call('ritual_ZN3QV45Value14undefinedValueEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value14undefinedValueEv')
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -344,7 +345,7 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::nullValue()
-    address = Rituals.call('ritual_ZN3QV45Value9nullValueEv')
+    address = Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value9nullValueEv')
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -368,7 +369,8 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromDouble(double d)
-    address = Rituals.call('ritual_ZN3QV45Value10fromDoubleEd', d)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value10fromDoubleEd', d)
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -392,7 +394,8 @@ class Value(QV4.StaticValue):
       A new cute QV4::Value around the copy Qt gave back. Python owns it.
     """
     #  Value QV4::Value::fromUInt32(uint i)
-    address = Rituals.call('ritual_ZN3QV45Value10fromUInt32Ej', i)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value10fromUInt32Ej', i)
     return Value._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,7 +587,7 @@ class Value(QV4.StaticValue):
       Passed on as it is.
     """
     #  int QV4::Value::toInt32(double d)
-    return Rituals.call('ritual_ZN3QV45Value7toInt32Ed', d)
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value7toInt32Ed', d)
 
   @overload()
   def toUInt32(self) -> int:
@@ -611,7 +614,7 @@ class Value(QV4.StaticValue):
       Passed on as it is.
     """
     #  unsigned int QV4::Value::toUInt32(double d)
-    return Rituals.call('ritual_ZN3QV45Value8toUInt32Ed', d)
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value8toUInt32Ed', d)
 
   def toLength(self) -> int:
     """
@@ -665,7 +668,7 @@ class Value(QV4.StaticValue):
       Passed on as it is.
     """
     #  double QV4::Value::toInteger(double d)
-    return Rituals.call('ritual_ZN3QV45Value9toIntegerEd', d)
+    return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value9toIntegerEd', d)
 
   def convertedToNumber(self) -> int:
     """
@@ -780,10 +783,9 @@ class Value(QV4.StaticValue):
       no object.
     """
     #  Heap::String *QV4::Value::toString(ExecutionEngine *e, Value val)
-    address = Rituals.call(
-        'ritual_ZN3QV45Value8toStringEPNS_15ExecutionEngineES0_',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(val),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value8toStringEPNS_15ExecutionEngineES0_',
+        CuteMixin._addressOf(e), CuteMixin._valueOf(val))
     return QV4.Heap.String._cuteAt(address)
 
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -884,10 +886,9 @@ class Value(QV4.StaticValue):
       no object.
     """
     #  Heap::Object *QV4::Value::toObject(ExecutionEngine *e, Value val)
-    address = Rituals.call(
-        'ritual_ZN3QV45Value8toObjectEPNS_15ExecutionEngineES0_',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(val),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Value8toObjectEPNS_15ExecutionEngineES0_',
+        CuteMixin._addressOf(e), CuteMixin._valueOf(val))
     return QV4.Heap.Object._cuteAt(address)
 
   def isPrimitive(self) -> bool:
@@ -992,9 +993,8 @@ class Value(QV4.StaticValue):
     Qt's own words: https://doc.qt.io/qt-6/qv4-value.html#Value
     """
     #  QV4::Value::Value()
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN3QV45ValueC1Ev',
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45ValueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -1012,9 +1012,8 @@ class Value(QV4.StaticValue):
       own.
     """
     #  QV4::Value::Value(const QV4::Value &other)
-    self._noteCreation(Value, lambda: Rituals.call(
-        'ritual_ZN3QV45ValueC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Value, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45ValueC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

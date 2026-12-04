@@ -146,9 +146,8 @@ class QQuickDesignerCustomParser(QQmlCustomParser):
     https://doc.qt.io/qt-6/qquickdesignercustomparser.html
     """
     #  QQuickDesignerCustomParser::QQuickDesignerCustomParser()
-    self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.call(
-        'ritual_ZN26QQuickDesignerCustomParserC1Ev',
-    ))
+    self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickDesignerCustomParserC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerCustomParser) -> None:
@@ -169,9 +168,9 @@ class QQuickDesignerCustomParser(QQmlCustomParser):
     """
     #  QQuickDesignerCustomParser::QQuickDesignerCustomParser(const
     #      QQuickDesignerCustomParser &other)
-    self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.call(
-        'ritual_ZN26QQuickDesignerCustomParserC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN26QQuickDesignerCustomParserC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

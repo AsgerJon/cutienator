@@ -371,10 +371,9 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QXmlStreamAttribute &lhs, const
     #      QXmlStreamAttribute &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK19QXmlStreamAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK19QXmlStreamAttributeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -403,10 +402,9 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QXmlStreamAttribute &lhs, const
     #      QXmlStreamAttribute &rhs)
-    return Rituals.call(
-        'ritual_ZneRK19QXmlStreamAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK19QXmlStreamAttributeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -432,9 +430,8 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlstreamattribute.html#QXmlStreamAttribute
     """
     #  QXmlStreamAttribute::QXmlStreamAttribute()
-    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.call(
-        'ritual_ZN19QXmlStreamAttributeC1Ev',
-    ))
+    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QXmlStreamAttributeC1Ev'))
 
   @overload(str, str)
   def __init__(self, qualifiedName: str, value: str) -> None:
@@ -457,10 +454,9 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QString &qualifiedName,
     #      const QString &value)
-    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.call(
-        'ritual_ZN19QXmlStreamAttributeC1ERK7QStringS2_',
-        qualifiedName, value,
-    ))
+    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QXmlStreamAttributeC1ERK7QStringS2_',
+        qualifiedName, value))
 
   @overload(str, str, str)
   def __init__(self, namespaceUri: str, name: str, value: str) -> None:
@@ -487,10 +483,9 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QString &namespaceUri,
     #      const QString &name, const QString &value)
-    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.call(
-        'ritual_ZN19QXmlStreamAttributeC1ERK7QStringS2_S2_',
-        namespaceUri, name, value,
-    ))
+    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QXmlStreamAttributeC1ERK7QStringS2_S2_',
+        namespaceUri, name, value))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamAttribute) -> None:
@@ -511,9 +506,9 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QXmlStreamAttribute
     #      &other)
-    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.call(
-        'ritual_ZN19QXmlStreamAttributeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlStreamAttribute, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QXmlStreamAttributeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1199,9 +1199,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlpropertydata-flags.html#Flags
       """
       #  QQmlPropertyData::Flags::Flags()
-      self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.call(
-          'ritual_ZN16QQmlPropertyData5FlagsC1Ev',
-      ))
+      self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN16QQmlPropertyData5FlagsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlPropertyData.Flags) -> None:
@@ -1220,9 +1219,9 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QQmlPropertyData::Flags::Flags(const QQmlPropertyData::Flags &other)
-      self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.call(
-          'ritual_ZN16QQmlPropertyData5FlagsC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN16QQmlPropertyData5FlagsC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1295,10 +1294,10 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  Flags QQmlPropertyData::flagsForProperty(const QMetaProperty &a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN16QQmlPropertyData16flagsForPropertyERK13QMetaProperty',
-        CuteMixin._valueOf(p),
-    )
+        CuteMixin._valueOf(p))
     return QQmlPropertyData.Flags._cuteOwning(address)
 
   @staticmethod
@@ -1317,9 +1316,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  Flags QQmlPropertyData::defaultSignalFlags()
-    address = Rituals.call(
-        'ritual_ZN16QQmlPropertyData18defaultSignalFlagsEv',
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlPropertyData18defaultSignalFlagsEv')
     return QQmlPropertyData.Flags._cuteOwning(address)
 
   @staticmethod
@@ -1338,7 +1336,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  Flags QQmlPropertyData::defaultSlotFlags()
-    address = Rituals.call('ritual_ZN16QQmlPropertyData16defaultSlotFlagsEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlPropertyData16defaultSlotFlagsEv')
     return QQmlPropertyData.Flags._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2670,9 +2669,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlpropertydata.html#QQmlPropertyData
     """
     #  QQmlPropertyData::QQmlPropertyData()
-    self._noteCreation(QQmlPropertyData, lambda: Rituals.call(
-        'ritual_ZN16QQmlPropertyDataC1Ev',
-    ))
+    self._noteCreation(QQmlPropertyData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlPropertyDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyData) -> None:
@@ -2691,9 +2689,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlPropertyData::QQmlPropertyData(const QQmlPropertyData &other)
-    self._noteCreation(QQmlPropertyData, lambda: Rituals.call(
-        'ritual_ZN16QQmlPropertyDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPropertyData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlPropertyDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

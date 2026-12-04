@@ -132,9 +132,8 @@ class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeosatelliteinfoforeign.html
     """
     #  QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign()
-    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.call(
-        'ritual_ZN24QGeoSatelliteInfoForeignC1Ev',
-    ))
+    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN24QGeoSatelliteInfoForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoSatelliteInfoForeign) -> None:
@@ -155,9 +154,9 @@ class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign(const
     #      QGeoSatelliteInfoForeign &other)
-    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.call(
-        'ritual_ZN24QGeoSatelliteInfoForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN24QGeoSatelliteInfoForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

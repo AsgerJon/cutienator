@@ -195,9 +195,8 @@ class BrushData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-brushdata.html#BrushData
     """
     #  QCss::BrushData::BrushData()
-    self._noteCreation(BrushData, lambda: Rituals.call(
-        'ritual_ZN4QCss9BrushDataC1Ev',
-    ))
+    self._noteCreation(BrushData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9BrushDataC1Ev'))
 
   @overload(QBrush)
   def __init__(self, br: QBrush) -> None:
@@ -215,9 +214,8 @@ class BrushData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCss::BrushData::BrushData(const QBrush &br)
-    self._noteCreation(BrushData, lambda: Rituals.call(
-        'ritual_ZN4QCss9BrushDataC1ERK6QBrush', self._valueOf(br),
-    ))
+    self._noteCreation(BrushData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9BrushDataC1ERK6QBrush', self._valueOf(br)))
 
   @overload(QPalette.ColorRole)
   def __init__(self, r: QPalette.ColorRole) -> None:
@@ -235,9 +233,9 @@ class BrushData(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QCss::BrushData::BrushData(QPalette::ColorRole r)
-    self._noteCreation(BrushData, lambda: Rituals.call(
-        'ritual_ZN4QCss9BrushDataC1EN8QPalette9ColorRoleE', r.value,
-    ))
+    self._noteCreation(BrushData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9BrushDataC1EN8QPalette9ColorRoleE',
+        r.value))
 
   @overload(THIS)
   def __init__(self, other: BrushData) -> None:
@@ -255,9 +253,8 @@ class BrushData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::BrushData::BrushData(const QCss::BrushData &other)
-    self._noteCreation(BrushData, lambda: Rituals.call(
-        'ritual_ZN4QCss9BrushDataC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BrushData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss9BrushDataC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -278,9 +278,9 @@ class NamedImports(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::NamedImports::NamedImports()
-    self._noteCreation(NamedImports, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12NamedImportsC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(NamedImports, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12NamedImportsC1Ev',
+        self._addressOf(pool)))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ImportsList'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -311,10 +311,9 @@ class NamedImports(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::NamedImports::NamedImports(ImportsList *importsList)
-    self._noteCreation(NamedImports, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST12NamedImportsC1EPNS0_11ImportsListE',
-        self._addressOf(pool), self._addressOf(importsList),
-    ))
+    self._noteCreation(NamedImports, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST12NamedImportsC1EPNS0_11ImportsListE',
+        self._addressOf(pool), self._addressOf(importsList)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1294,9 +1294,8 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtexthtmlparsernode.html#QTextHtmlParserNode
     """
     #  QTextHtmlParserNode::QTextHtmlParserNode()
-    self._noteCreation(QTextHtmlParserNode, lambda: Rituals.call(
-        'ritual_ZN19QTextHtmlParserNodeC1Ev',
-    ))
+    self._noteCreation(QTextHtmlParserNode, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextHtmlParserNodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextHtmlParserNode) -> None:
@@ -1317,9 +1316,9 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     """
     #  QTextHtmlParserNode::QTextHtmlParserNode(const QTextHtmlParserNode
     #      &other)
-    self._noteCreation(QTextHtmlParserNode, lambda: Rituals.call(
-        'ritual_ZN19QTextHtmlParserNodeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextHtmlParserNode, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QTextHtmlParserNodeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -92,10 +92,10 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QUrlHelper::urlToLocalFileOrQrc(const QUrl &url)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QUrlHelper19urlToLocalFileOrQrcERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,9 +160,8 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qurlhelper.html#QUrlHelper
     """
     #  Qt3DCore::QUrlHelper::QUrlHelper()
-    self._noteCreation(QUrlHelper, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10QUrlHelperC1Ev',
-    ))
+    self._noteCreation(QUrlHelper, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QUrlHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QUrlHelper) -> None:
@@ -181,9 +180,9 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  Qt3DCore::QUrlHelper::QUrlHelper(const Qt3DCore::QUrlHelper &other)
-    self._noteCreation(QUrlHelper, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QUrlHelper, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

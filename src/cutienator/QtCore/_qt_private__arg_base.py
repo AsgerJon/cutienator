@@ -131,9 +131,8 @@ class ArgBase(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtprivate-argbase.html#ArgBase
     """
     #  QtPrivate::ArgBase::ArgBase()
-    self._noteCreation(ArgBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate7ArgBaseC1Ev',
-    ))
+    self._noteCreation(ArgBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate7ArgBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ArgBase) -> None:
@@ -151,9 +150,9 @@ class ArgBase(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtPrivate::ArgBase::ArgBase(const QtPrivate::ArgBase &other)
-    self._noteCreation(ArgBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate7ArgBaseC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ArgBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate7ArgBaseC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

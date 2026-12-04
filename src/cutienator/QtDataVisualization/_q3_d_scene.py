@@ -132,10 +132,9 @@ class Q3DScene(QObject):
       The text Qt gave back.
     """
     #  QString Q3DScene::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Q3DScene2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DScene2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionPoint() -> QPoint:
@@ -152,7 +151,8 @@ class Q3DScene(QObject):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint Q3DScene::invalidSelectionPoint()
-    address = Rituals.call('ritual_ZN8Q3DScene21invalidSelectionPointEv')
+    address = Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DScene21invalidSelectionPointEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -582,9 +582,9 @@ class Q3DScene(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DScene::Q3DScene(QObject *parent)
-    self._noteCreation(Q3DScene, lambda: Rituals.call(
-        'ritual_ZN8Q3DSceneC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(Q3DScene, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN8Q3DSceneC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

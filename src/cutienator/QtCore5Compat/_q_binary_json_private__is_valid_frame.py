@@ -210,10 +210,10 @@ class IsValidFrame(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QBinaryJsonPrivate::IsValidFrame::IsValidFrame(const Base *b, uint sz)
-    self._noteCreation(IsValidFrame, lambda: Rituals.call(
+    self._noteCreation(IsValidFrame, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate12IsValidFrameC1EPKNS_4BaseEj',
-        self._addressOf(b), sz,
-    ))
+        self._addressOf(b), sz))
 
   @overload(THIS)
   def __init__(self, other: IsValidFrame) -> None:
@@ -235,10 +235,10 @@ class IsValidFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::IsValidFrame::IsValidFrame(const
     #      QBinaryJsonPrivate::IsValidFrame &other)
-    self._noteCreation(IsValidFrame, lambda: Rituals.call(
+    self._noteCreation(IsValidFrame, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate12IsValidFrameC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

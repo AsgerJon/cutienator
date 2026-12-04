@@ -519,11 +519,11 @@ class QDesignerDnDItem(QDesignerDnDItemInterface):
     """
     #  qdesigner_internal::QDesignerDnDItem::QDesignerDnDItem(DropType type,
     #      QWidget *source)
-    self._noteCreation(QDesignerDnDItem, lambda: Rituals.call(
+    self._noteCreation(QDesignerDnDItem, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal16QDesignerDnDItemC1EN25QDesignerDnDI'
-        'temInterface8DropTypeEP7QWidget',
-        type.value, self._addressOf(source),
-    ))
+        'temInterface8DropTypeEP7QWidget', type.value,
+        self._addressOf(source)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

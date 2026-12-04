@@ -625,10 +625,9 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QTextureFileData &d)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK16QTextureFileData',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK16QTextureFileData',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -663,9 +662,8 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
       Mode.ByteArrayMode.
     """
     #  QTextureFileData::QTextureFileData(Mode mode)
-    self._noteCreation(QTextureFileData, lambda: Rituals.call(
-        'ritual_ZN16QTextureFileDataC1ENS_4ModeE', mode.value,
-    ))
+    self._noteCreation(QTextureFileData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextureFileDataC1ENS_4ModeE', mode.value))
 
   @overload(THIS)
   def __init__(self, other: QTextureFileData) -> None:
@@ -684,9 +682,8 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextureFileData::QTextureFileData(const QTextureFileData &other)
-    self._noteCreation(QTextureFileData, lambda: Rituals.call(
-        'ritual_ZN16QTextureFileDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextureFileData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextureFileDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

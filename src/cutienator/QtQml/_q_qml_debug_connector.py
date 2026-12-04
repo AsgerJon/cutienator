@@ -127,10 +127,9 @@ class QQmlDebugConnector(QObject):
       The text Qt gave back.
     """
     #  QString QQmlDebugConnector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQmlDebugConnector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -148,9 +147,9 @@ class QQmlDebugConnector(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlDebugConnector::setPluginKey(const QString &key)
-    Rituals.call(
-        'ritual_ZN18QQmlDebugConnector12setPluginKeyERK7QString', key,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnector12setPluginKeyERK7QString',
+        key)
 
   @staticmethod
   @overload(QStringList)
@@ -171,10 +170,10 @@ class QQmlDebugConnector(QObject):
       an element does not fit.
     """
     #  void QQmlDebugConnector::setServices(const QStringList &services)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN18QQmlDebugConnector11setServicesERK5QListI7QStringE',
-        CuteMixin._valueOf(services),
-    )
+        CuteMixin._valueOf(services))
 
   @staticmethod
   def instance() -> Optional[QQmlDebugConnector]:
@@ -191,7 +190,8 @@ class QQmlDebugConnector(QObject):
       no object.
     """
     #  QQmlDebugConnector *QQmlDebugConnector::instance()
-    address = Rituals.call('ritual_ZN18QQmlDebugConnector8instanceEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnector8instanceEv')
     return QQmlDebugConnector._cuteAt(address)
 
   @staticmethod
@@ -203,7 +203,8 @@ class QQmlDebugConnector(QObject):
     https://doc.qt.io/qt-6/qqmldebugconnector.html#dataStreamVersion
     """
     #  int QQmlDebugConnector::dataStreamVersion()
-    return Rituals.call('ritual_ZN18QQmlDebugConnector17dataStreamVersionEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnector17dataStreamVersionEv')
 
   @staticmethod
   def commandLineArguments() -> str:
@@ -220,9 +221,8 @@ class QQmlDebugConnector(QObject):
       The text Qt gave back.
     """
     #  QString QQmlDebugConnector::commandLineArguments()
-    return Rituals.call(
-        'ritual_ZN18QQmlDebugConnector20commandLineArgumentsEv',
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnector20commandLineArgumentsEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,9 +416,8 @@ class QQmlDebugConnector(QObject):
     https://doc.qt.io/qt-6/qqmldebugconnector.html#QQmlDebugConnector
     """
     #  QQmlDebugConnector::QQmlDebugConnector()
-    self._noteCreation(QQmlDebugConnector, lambda: Rituals.call(
-        'ritual_ZN18QQmlDebugConnectorC1Ev',
-    ))
+    self._noteCreation(QQmlDebugConnector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlDebugConnectorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

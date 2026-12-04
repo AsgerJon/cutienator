@@ -139,10 +139,10 @@ class Quick3DTechnique(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DTechnique::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DTechnique2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,10 +254,10 @@ class Quick3DTechnique(QObject):
     """
     #  Qt3DRender::Render::Quick::Quick3DTechnique::Quick3DTechnique(QObject
     #      *parent)
-    self._noteCreation(Quick3DTechnique, lambda: Rituals.call(
+    self._noteCreation(Quick3DTechnique, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DTechniqueC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

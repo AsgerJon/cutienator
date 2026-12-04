@@ -284,9 +284,8 @@ class QComputeCommandPrivate(Qt3DCore.QComponentPrivate):
     https://doc.qt.io/qt-6/qt3drender-qcomputecommandprivate.html
     """
     #  Qt3DRender::QComputeCommandPrivate::QComputeCommandPrivate()
-    self._noteCreation(QComputeCommandPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender22QComputeCommandPrivateC1Ev',
-    ))
+    self._noteCreation(QComputeCommandPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QComputeCommandPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -167,8 +167,8 @@ class CuteValue:
     if not isinstance(variant, QVariant):
       return variant
     if (variant.typeName() or '') in WRAPPED:
-      address = Rituals.call('ritual_cute_dbus_plain',
-                             variant._addressAs('QVariant'))
+      address = Rituals.callFrom(
+          'QtDBus', 'ritual_cute_dbus_plain', variant._addressAs('QVariant'))
       variant = QVariant._cuteOwning(address)
     typeId = variant.typeId()
     if typeId == BOOL:
@@ -217,8 +217,9 @@ class CuteValue:
       return CuteValue._variantOfSized(value)
     if isinstance(value, int):
       number = ctypes.c_longlong(value)
-      address = Rituals.call('ritual_cute_variant_of', QLONGLONG,
-                             ctypes.addressof(number))
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', QLONGLONG,
+          ctypes.addressof(number))
       return QVariant._cuteOwning(address)
     if isinstance(value, float):
       return QVariant(value)
@@ -234,10 +235,12 @@ class CuteValue:
       return CuteValue._variantOfKind(dict, value)
     qtClass = getattr(type(value), '__qt_class__', None)
     if isinstance(qtClass, str):
-      typeId = Rituals.call('ritual_cute_type_id', qtClass.encode())
+      typeId = Rituals.callFrom(
+          'QtCore', 'ritual_cute_type_id', qtClass.encode())
       if typeId:
-        address = Rituals.call('ritual_cute_variant_of', typeId,
-                               value._addressAs(qtClass))
+        address = Rituals.callFrom(
+            'QtCore', 'ritual_cute_variant_of', typeId,
+            value._addressAs(qtClass))
         return QVariant._cuteOwning(address)
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
@@ -251,9 +254,10 @@ class CuteValue:
     from ._signal import SIZED
     qtType = type(value).__qt_type__
     number = SIZED[qtType](int(value))
-    typeId = Rituals.call('ritual_cute_type_id', qtType.encode())
-    address = Rituals.call('ritual_cute_variant_of', typeId,
-                           ctypes.addressof(number))
+    typeId = Rituals.callFrom(
+        'QtCore', 'ritual_cute_type_id', qtType.encode())
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', typeId, ctypes.addressof(number))
     return QVariant._cuteOwning(address)
 
   @staticmethod
@@ -262,7 +266,8 @@ class CuteValue:
     from ..QtCore import QVariant
     name, cuteClass, _, toCute = CuteValue.findKind(origin)
     held = toCute(value)
-    typeId = Rituals.call('ritual_cute_type_id', name.encode())
-    address = Rituals.call('ritual_cute_variant_of', typeId,
-                           held._addressAs(cuteClass.__qt_class__))
+    typeId = Rituals.callFrom('QtCore', 'ritual_cute_type_id', name.encode())
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', typeId,
+        held._addressAs(cuteClass.__qt_class__))
     return QVariant._cuteOwning(address)

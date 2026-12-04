@@ -130,9 +130,8 @@ class QDepthTestForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdepthtestforeign.html#QDepthTestForeign
     """
     #  QDepthTestForeign::QDepthTestForeign()
-    self._noteCreation(QDepthTestForeign, lambda: Rituals.call(
-        'ritual_ZN17QDepthTestForeignC1Ev',
-    ))
+    self._noteCreation(QDepthTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QDepthTestForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDepthTestForeign) -> None:
@@ -152,9 +151,9 @@ class QDepthTestForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDepthTestForeign::QDepthTestForeign(const QDepthTestForeign &other)
-    self._noteCreation(QDepthTestForeign, lambda: Rituals.call(
-        'ritual_ZN17QDepthTestForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDepthTestForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN17QDepthTestForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

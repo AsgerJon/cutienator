@@ -332,9 +332,8 @@ class SimplePointVertex(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/simplepointvertex.html#SimplePointVertex
     """
     #  SimplePointVertex::SimplePointVertex()
-    self._noteCreation(SimplePointVertex, lambda: Rituals.call(
-        'ritual_ZN17SimplePointVertexC1Ev',
-    ))
+    self._noteCreation(SimplePointVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN17SimplePointVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SimplePointVertex) -> None:
@@ -354,9 +353,9 @@ class SimplePointVertex(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  SimplePointVertex::SimplePointVertex(const SimplePointVertex &other)
-    self._noteCreation(SimplePointVertex, lambda: Rituals.call(
-        'ritual_ZN17SimplePointVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(SimplePointVertex, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN17SimplePointVertexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

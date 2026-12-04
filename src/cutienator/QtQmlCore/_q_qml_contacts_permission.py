@@ -102,9 +102,9 @@ class QQmlContactsPermission(QObject):
       no object.
     """
     #  const QMetaObject *QQmlContactsPermission::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN22QQmlContactsPermission20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQmlCore',
+        'ritual_ZN22QQmlContactsPermission20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

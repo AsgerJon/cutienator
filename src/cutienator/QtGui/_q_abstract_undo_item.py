@@ -118,9 +118,8 @@ class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractundoitem.html#QAbstractUndoItem
     """
     #  QAbstractUndoItem::QAbstractUndoItem()
-    self._noteCreation(QAbstractUndoItem, lambda: Rituals.call(
-        'ritual_ZN17QAbstractUndoItemC1Ev',
-    ))
+    self._noteCreation(QAbstractUndoItem, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QAbstractUndoItemC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

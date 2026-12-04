@@ -378,9 +378,9 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  DocumentModel::ScxmlDocument::ScxmlDocument(const QString &fileName)
-    self._noteCreation(ScxmlDocument, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel13ScxmlDocumentC1ERK7QString', fileName,
-    ))
+    self._noteCreation(ScxmlDocument, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel13ScxmlDocumentC1ERK7QString',
+        fileName))
 
   @overload(THIS)
   def __init__(self, other: ScxmlDocument) -> None:
@@ -401,10 +401,9 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
     """
     #  DocumentModel::ScxmlDocument::ScxmlDocument(const
     #      DocumentModel::ScxmlDocument &other)
-    self._noteCreation(ScxmlDocument, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel13ScxmlDocumentC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ScxmlDocument, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel13ScxmlDocumentC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

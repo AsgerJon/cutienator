@@ -644,9 +644,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     https://doc.qt.io/qt-6/qssgrenderskymaterial.html#QSSGRenderSkyMaterial
     """
     #  QSSGRenderSkyMaterial::QSSGRenderSkyMaterial()
-    self._noteCreation(QSSGRenderSkyMaterial, lambda: Rituals.call(
-        'ritual_ZN21QSSGRenderSkyMaterialC1Ev',
-    ))
+    self._noteCreation(QSSGRenderSkyMaterial, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRenderSkyMaterialC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

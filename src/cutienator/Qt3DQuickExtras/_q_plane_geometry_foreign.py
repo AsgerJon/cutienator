@@ -132,9 +132,8 @@ class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplanegeometryforeign.html#QPlaneGeometryForeign
     """
     #  QPlaneGeometryForeign::QPlaneGeometryForeign()
-    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.call(
-        'ritual_ZN21QPlaneGeometryForeignC1Ev',
-    ))
+    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN21QPlaneGeometryForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaneGeometryForeign) -> None:
@@ -155,9 +154,9 @@ class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaneGeometryForeign::QPlaneGeometryForeign(const
     #      QPlaneGeometryForeign &other)
-    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.call(
-        'ritual_ZN21QPlaneGeometryForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN21QPlaneGeometryForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

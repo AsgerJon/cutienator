@@ -207,10 +207,9 @@ class ESModule(QQmlJS.AST.Node):
       object.
     """
     #  QQmlJS::AST::ESModule::ESModule(StatementList *body)
-    self._noteCreation(ESModule, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST8ESModuleC1EPNS0_13StatementListE',
-        self._addressOf(pool), self._addressOf(body),
-    ))
+    self._noteCreation(ESModule, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST8ESModuleC1EPNS0_13StatementListE',
+        self._addressOf(pool), self._addressOf(body)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

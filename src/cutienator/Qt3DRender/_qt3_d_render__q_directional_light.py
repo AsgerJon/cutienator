@@ -128,10 +128,9 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     """
     #  QString Qt3DRender::QDirectionalLight::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender17QDirectionalLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QDirectionalLight2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,10 +264,10 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     """
     #  Qt3DRender::QDirectionalLight::QDirectionalLight(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QDirectionalLight, lambda: Rituals.call(
+    self._noteCreation(QDirectionalLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QDirectionalLightC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'])
   @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'], Qt3DCore.QNode)
@@ -300,11 +299,11 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     """
     #  Qt3DRender::QDirectionalLight::QDirectionalLight(
     #      QDirectionalLightPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QDirectionalLight, lambda: Rituals.call(
+    self._noteCreation(QDirectionalLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QDirectionalLightC1ERNS_24QDirectionalLight'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

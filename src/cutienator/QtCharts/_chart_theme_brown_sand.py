@@ -128,9 +128,8 @@ class ChartThemeBrownSand(ChartTheme):
     https://doc.qt.io/qt-6/chartthemebrownsand.html#ChartThemeBrownSand
     """
     #  ChartThemeBrownSand::ChartThemeBrownSand()
-    self._noteCreation(ChartThemeBrownSand, lambda: Rituals.call(
-        'ritual_ZN19ChartThemeBrownSandC1Ev',
-    ))
+    self._noteCreation(ChartThemeBrownSand, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN19ChartThemeBrownSandC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeBrownSand) -> None:
@@ -151,9 +150,9 @@ class ChartThemeBrownSand(ChartTheme):
     """
     #  ChartThemeBrownSand::ChartThemeBrownSand(const ChartThemeBrownSand
     #      &other)
-    self._noteCreation(ChartThemeBrownSand, lambda: Rituals.call(
-        'ritual_ZN19ChartThemeBrownSandC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ChartThemeBrownSand, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN19ChartThemeBrownSandC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

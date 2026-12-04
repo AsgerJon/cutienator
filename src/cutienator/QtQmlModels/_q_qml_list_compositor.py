@@ -407,9 +407,8 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-change.html#Change
       """
       #  QQmlListCompositor::Change::Change()
-      self._noteCreation(QQmlListCompositor.Change, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6ChangeC1Ev',
-      ))
+      self._noteCreation(QQmlListCompositor.Change, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6ChangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.Change) -> None:
@@ -430,10 +429,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::Change::Change(const QQmlListCompositor::Change
       #      &other)
-      self._noteCreation(QQmlListCompositor.Change, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6ChangeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlListCompositor.Change, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6ChangeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,9 +561,8 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-insert.html#Insert
       """
       #  QQmlListCompositor::Insert::Insert()
-      self._noteCreation(QQmlListCompositor.Insert, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6InsertC1Ev',
-      ))
+      self._noteCreation(QQmlListCompositor.Insert, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6InsertC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.Insert) -> None:
@@ -586,10 +583,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::Insert::Insert(const QQmlListCompositor::Insert
       #      &other)
-      self._noteCreation(QQmlListCompositor.Insert, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6InsertC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlListCompositor.Insert, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6InsertC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,9 +769,10 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-movedflags.html#MovedFlags
       """
       #  QQmlListCompositor::MovedFlags::MovedFlags()
-      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor10MovedFlagsC1Ev',
-      ))
+      self._noteCreation(
+          QQmlListCompositor.MovedFlags, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN18QQmlListCompositor10MovedFlagsC1Ev'))
 
     @overload(int, int)
     def __init__(self, moveId: int, flags: int) -> None:
@@ -797,9 +794,11 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  QQmlListCompositor::MovedFlags::MovedFlags(int moveId, uint flags)
-      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor10MovedFlagsC1Eij', moveId, flags,
-      ))
+      self._noteCreation(
+          QQmlListCompositor.MovedFlags, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN18QQmlListCompositor10MovedFlagsC1Eij', moveId,
+              flags))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.MovedFlags) -> None:
@@ -821,10 +820,11 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::MovedFlags::MovedFlags(const
       #      QQmlListCompositor::MovedFlags &other)
-      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor10MovedFlagsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlListCompositor.MovedFlags, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN18QQmlListCompositor10MovedFlagsC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1216,9 +1216,8 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-range.html#Range
       """
       #  QQmlListCompositor::Range::Range()
-      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor5RangeC1Ev',
-      ))
+      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor5RangeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.Range) -> None:
@@ -1238,10 +1237,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::Range::Range(const QQmlListCompositor::Range
       #      &other)
-      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor5RangeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor5RangeC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(THIS, object, int, int, int)
     @overload(NoneType, object, int, int, int)
@@ -1287,10 +1285,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       #  QQmlListCompositor::Range::Range(Range *next, void *list, int index,
       #      int count, uint flags)
       list = self._memoryOf(list, None, True)
-      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor5RangeC1EPS0_Pviij',
-          self._addressOf(next), list[0], index, count, flags,
-      ))
+      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor5RangeC1EPS0_Pviij',
+          self._addressOf(next), list[0], index, count, flags))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1420,9 +1417,8 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-remove.html#Remove
       """
       #  QQmlListCompositor::Remove::Remove()
-      self._noteCreation(QQmlListCompositor.Remove, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6RemoveC1Ev',
-      ))
+      self._noteCreation(QQmlListCompositor.Remove, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6RemoveC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.Remove) -> None:
@@ -1443,10 +1439,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::Remove::Remove(const QQmlListCompositor::Remove
       #      &other)
-      self._noteCreation(QQmlListCompositor.Remove, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor6RemoveC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QQmlListCompositor.Remove, lambda: Rituals.callFrom(
+          'QtQmlModels', 'ritual_ZN18QQmlListCompositor6RemoveC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1618,9 +1613,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::insert_iterator::insert_iterator()
       self._noteCreation(
-          QQmlListCompositor.insert_iterator, lambda: Rituals.call(
-              'ritual_ZN18QQmlListCompositor15insert_iteratorC1Ev',
-          ))
+          QQmlListCompositor.insert_iterator, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN18QQmlListCompositor15insert_iteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.insert_iterator) -> None:
@@ -1643,10 +1638,10 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       #  QQmlListCompositor::insert_iterator::insert_iterator(const
       #      QQmlListCompositor::insert_iterator &other)
       self._noteCreation(
-          QQmlListCompositor.insert_iterator, lambda: Rituals.call(
+          QQmlListCompositor.insert_iterator, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN18QQmlListCompositor15insert_iteratorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2029,9 +2024,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmllistcompositor-iterator.html#iterator
       """
       #  QQmlListCompositor::iterator::iterator()
-      self._noteCreation(QQmlListCompositor.iterator, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor8iteratorC1Ev',
-      ))
+      self._noteCreation(
+          QQmlListCompositor.iterator, lambda: Rituals.callFrom(
+              'QtQmlModels', 'ritual_ZN18QQmlListCompositor8iteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlListCompositor.iterator) -> None:
@@ -2053,10 +2048,11 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlListCompositor::iterator::iterator(const
       #      QQmlListCompositor::iterator &other)
-      self._noteCreation(QQmlListCompositor.iterator, lambda: Rituals.call(
-          'ritual_ZN18QQmlListCompositor8iteratorC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QQmlListCompositor.iterator, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN18QQmlListCompositor8iteratorC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2546,9 +2542,8 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmllistcompositor.html#QQmlListCompositor
     """
     #  QQmlListCompositor::QQmlListCompositor()
-    self._noteCreation(QQmlListCompositor, lambda: Rituals.call(
-        'ritual_ZN18QQmlListCompositorC1Ev',
-    ))
+    self._noteCreation(QQmlListCompositor, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlListCompositorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlListCompositor) -> None:
@@ -2569,9 +2564,9 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlListCompositor::QQmlListCompositor(const QQmlListCompositor
     #      &other)
-    self._noteCreation(QQmlListCompositor, lambda: Rituals.call(
-        'ritual_ZN18QQmlListCompositorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlListCompositor, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlListCompositorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

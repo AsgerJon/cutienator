@@ -487,10 +487,9 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QHttpServerConfiguration &lhs, const
     #      QHttpServerConfiguration &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK24QHttpServerConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZeqRK24QHttpServerConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -519,10 +518,9 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QHttpServerConfiguration &lhs, const
     #      QHttpServerConfiguration &rhs)
-    return Rituals.call(
-        'ritual_ZneRK24QHttpServerConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZneRK24QHttpServerConfigurationS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -548,9 +546,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpserverconfiguration.html
     """
     #  QHttpServerConfiguration::QHttpServerConfiguration()
-    self._noteCreation(QHttpServerConfiguration, lambda: Rituals.call(
-        'ritual_ZN24QHttpServerConfigurationC1Ev',
-    ))
+    self._noteCreation(QHttpServerConfiguration, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN24QHttpServerConfigurationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerConfiguration) -> None:
@@ -571,9 +568,9 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerConfiguration::QHttpServerConfiguration(const
     #      QHttpServerConfiguration &other)
-    self._noteCreation(QHttpServerConfiguration, lambda: Rituals.call(
-        'ritual_ZN24QHttpServerConfigurationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerConfiguration, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN24QHttpServerConfigurationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

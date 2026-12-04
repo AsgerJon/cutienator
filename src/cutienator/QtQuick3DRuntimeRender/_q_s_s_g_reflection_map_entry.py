@@ -129,11 +129,10 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     #  QSSGReflectionMapEntry
     #      QSSGReflectionMapEntry::withRhiTexturedCubeMap(quint32 probeIdx,
     #      QRhiTexture *preFiltered)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGReflectionMapEntry22withRhiTexturedCubeMapEjP11QRhi'
-        'Texture',
-        probeIdx, CuteMixin._addressOf(preFiltered),
-    )
+        'Texture', probeIdx, CuteMixin._addressOf(preFiltered))
     return QSSGReflectionMapEntry._cuteOwning(address)
 
   @staticmethod
@@ -187,13 +186,12 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     #  QSSGReflectionMapEntry QSSGReflectionMapEntry::withRhiCubeMap(quint32
     #      probeIdx, QRhiTexture *cube, QRhiTexture *prefiltered,
     #      QRhiRenderBuffer *depthStencil)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGReflectionMapEntry14withRhiCubeMapEjP11QRhiTextureS'
-        '1_P16QRhiRenderBuffer',
-        probeIdx, CuteMixin._addressOf(cube),
+        '1_P16QRhiRenderBuffer', probeIdx, CuteMixin._addressOf(cube),
         CuteMixin._addressOf(prefiltered),
-        CuteMixin._addressOf(depthStencil),
-    )
+        CuteMixin._addressOf(depthStencil))
     return QSSGReflectionMapEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,9 +916,8 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgreflectionmapentry.html#QSSGReflectionMapEntry
     """
     #  QSSGReflectionMapEntry::QSSGReflectionMapEntry()
-    self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.call(
-        'ritual_ZN22QSSGReflectionMapEntryC1Ev',
-    ))
+    self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGReflectionMapEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGReflectionMapEntry) -> None:
@@ -941,9 +938,9 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGReflectionMapEntry::QSSGReflectionMapEntry(const
     #      QSSGReflectionMapEntry &other)
-    self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.call(
-        'ritual_ZN22QSSGReflectionMapEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGReflectionMapEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

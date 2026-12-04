@@ -116,11 +116,10 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     """
     #  void QtProtobufPrivate::QProtobufOneof::ensureMetaType(QMetaType lhs,
     #      QMetaType rhs)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate14QProtobufOneof14ensureMetaTypeE9QMet'
-        'aTypeS1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+        'aTypeS1_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,10 +268,10 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
       QtProtobufPrivate::QProtobufOneof, which stays Python's own.
     """
     #  bool operator==(const QProtobufOneof &lhs, const QProtobufOneof &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN17QtProtobufPrivateeqERKNS_14QProtobufOneofES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -300,10 +299,10 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
       QtProtobufPrivate::QProtobufOneof, which stays Python's own.
     """
     #  bool operator!=(const QProtobufOneof &lhs, const QProtobufOneof &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN17QtProtobufPrivateneERKNS_14QProtobufOneofES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -329,9 +328,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufoneof.html
     """
     #  QtProtobufPrivate::QProtobufOneof::QProtobufOneof()
-    self._noteCreation(QProtobufOneof, lambda: Rituals.call(
-        'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1Ev',
-    ))
+    self._noteCreation(QProtobufOneof, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QProtobufOneof) -> None:
@@ -352,10 +350,9 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     """
     #  QtProtobufPrivate::QProtobufOneof::QProtobufOneof(const QProtobufOneof
     #      &other)
-    self._noteCreation(QProtobufOneof, lambda: Rituals.call(
-        'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QProtobufOneof, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

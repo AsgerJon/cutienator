@@ -207,9 +207,8 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrealrect.html#QRealRect
     """
     #  QRealRect::QRealRect()
-    self._noteCreation(QRealRect, lambda: Rituals.call(
-        'ritual_ZN9QRealRectC1Ev',
-    ))
+    self._noteCreation(QRealRect, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QRealRectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRealRect) -> None:
@@ -227,9 +226,8 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRealRect::QRealRect(const QRealRect &other)
-    self._noteCreation(QRealRect, lambda: Rituals.call(
-        'ritual_ZN9QRealRectC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRealRect, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN9QRealRectC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

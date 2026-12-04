@@ -158,10 +158,9 @@ class QQuickViewSection(QObject):
       The text Qt gave back.
     """
     #  QString QQuickViewSection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickViewSection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickViewSection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,10 +506,9 @@ class QQuickViewSection(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickViewSection::QQuickViewSection(QQuickListView *parent)
-    self._noteCreation(QQuickViewSection, lambda: Rituals.call(
-        'ritual_ZN17QQuickViewSectionC1EP14QQuickListView',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickViewSection, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickViewSectionC1EP14QQuickListView',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

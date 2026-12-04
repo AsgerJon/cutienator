@@ -122,11 +122,11 @@ class QQmlBindableToUnbindablePropertyBinding(QPropertyObserver, QQmlPropertyToU
     """
     #  void QQmlBindableToUnbindablePropertyBinding::update(QPropertyObserver
     #      *observer, QUntypedPropertyData *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN39QQmlBindableToUnbindablePropertyBinding6updateEP17QProp'
         'ertyObserverP20QUntypedPropertyData',
-        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1),
-    )
+        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

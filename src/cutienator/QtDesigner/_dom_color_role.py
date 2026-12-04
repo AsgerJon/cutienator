@@ -321,9 +321,8 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domcolorrole.html#DomColorRole
     """
     #  DomColorRole::DomColorRole()
-    self._noteCreation(DomColorRole, lambda: Rituals.call(
-        'ritual_ZN12DomColorRoleC1Ev',
-    ))
+    self._noteCreation(DomColorRole, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12DomColorRoleC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

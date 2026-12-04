@@ -835,10 +835,9 @@ class QRhiSwapChain(QRhiResource):
       object.
     """
     #  QRhiSwapChain::QRhiSwapChain(QRhiImplementation *rhi)
-    self._noteCreation(QRhiSwapChain, lambda: Rituals.call(
-        'ritual_ZN13QRhiSwapChainC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QRhiSwapChain, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QRhiSwapChainC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

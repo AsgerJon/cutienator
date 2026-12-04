@@ -307,9 +307,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html#CodecBase
     """
     #  QRemoteObjectPackets::CodecBase::CodecBase()
-    self._noteCreation(CodecBase, lambda: Rituals.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev',
-    ))
+    self._noteCreation(CodecBase, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: CodecBase) -> None:
@@ -329,10 +328,10 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QRemoteObjectPackets::CodecBase::CodecBase(const CodecBase &a0)
-    self._noteCreation(CodecBase, lambda: Rituals.call(
+    self._noteCreation(CodecBase, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets9CodecBaseC1ERKS0_',
-        self._addressOf(a0),
-    ))
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

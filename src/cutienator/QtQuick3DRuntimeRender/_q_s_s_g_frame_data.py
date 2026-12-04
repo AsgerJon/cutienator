@@ -285,9 +285,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qssgframedata-result.html#Result
       """
       #  QSSGFrameData::Result::Result()
-      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.call(
-          'ritual_ZN13QSSGFrameData6ResultC1Ev',
-      ))
+      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameData6ResultC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGFrameData.Result) -> None:
@@ -305,9 +304,9 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QSSGFrameData::Result::Result(const QSSGFrameData::Result &other)
-      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.call(
-          'ritual_ZN13QSSGFrameData6ResultC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.callFrom(
+          'QtQuick3DRuntimeRender',
+          'ritual_ZN13QSSGFrameData6ResultC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,9 +596,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#QSSGFrameData
     """
     #  QSSGFrameData::QSSGFrameData()
-    self._noteCreation(QSSGFrameData, lambda: Rituals.call(
-        'ritual_ZN13QSSGFrameDataC1Ev',
-    ))
+    self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameDataC1Ev'))
 
   @overload(QSSGRenderContextInterface)
   @overload(NoneType)
@@ -619,10 +617,10 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSSGFrameData::QSSGFrameData(QSSGRenderContextInterface *ctx)
-    self._noteCreation(QSSGFrameData, lambda: Rituals.call(
+    self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGFrameDataC1EP26QSSGRenderContextInterface',
-        self._addressOf(ctx),
-    ))
+        self._addressOf(ctx)))
 
   @overload(THIS)
   def __init__(self, other: QSSGFrameData) -> None:
@@ -640,9 +638,9 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGFrameData::QSSGFrameData(const QSSGFrameData &other)
-    self._noteCreation(QSSGFrameData, lambda: Rituals.call(
-        'ritual_ZN13QSSGFrameDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

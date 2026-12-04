@@ -157,9 +157,8 @@ class QTapAndHoldGesturePrivate(QGesturePrivate):
     https://doc.qt.io/qt-6/qtapandholdgestureprivate.html
     """
     #  QTapAndHoldGesturePrivate::QTapAndHoldGesturePrivate()
-    self._noteCreation(QTapAndHoldGesturePrivate, lambda: Rituals.call(
-        'ritual_ZN25QTapAndHoldGesturePrivateC1Ev',
-    ))
+    self._noteCreation(QTapAndHoldGesturePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN25QTapAndHoldGesturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

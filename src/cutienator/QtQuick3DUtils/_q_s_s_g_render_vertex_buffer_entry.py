@@ -291,11 +291,11 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry(const
     #      QByteArray &nm, QSSGRenderComponentType type, quint32
     #      numComponents, quint32 firstItemOffset)
-    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN27QSSGRenderVertexBufferEntryC1ERK10QByteArray23QSSGRende'
-        'rComponentTypejj',
-        self._valueOf(nm), type.value, numComponents, firstItemOffset,
-    ))
+        'rComponentTypejj', self._valueOf(nm), type.value, numComponents,
+        firstItemOffset))
 
   @overload()
   def __init__(self) -> None:
@@ -308,9 +308,8 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrendervertexbufferentry.html
     """
     #  QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry()
-    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.call(
-        'ritual_ZN27QSSGRenderVertexBufferEntryC1Ev',
-    ))
+    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN27QSSGRenderVertexBufferEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, inOther: QSSGRenderVertexBufferEntry) -> None:
@@ -331,10 +330,9 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry(const
     #      QSSGRenderVertexBufferEntry &inOther)
-    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.call(
-        'ritual_ZN27QSSGRenderVertexBufferEntryC1ERKS_',
-        self._valueOf(inOther),
-    ))
+    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN27QSSGRenderVertexBufferEntryC1ERKS_',
+        self._valueOf(inOther)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

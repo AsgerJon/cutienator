@@ -208,9 +208,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/icutils-node.html#Node
     """
     #  icutils::Node::Node()
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN7icutils4NodeC1Ev',
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN7icutils4NodeC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: Node) -> None:
@@ -228,9 +227,8 @@ class Node(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  icutils::Node::Node(const Node &a0)
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN7icutils4NodeC1ERKS0_', self._valueOf(a0),
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN7icutils4NodeC1ERKS0_', self._valueOf(a0)))
 
   @overload(int)
   def __init__(self, s: int) -> None:
@@ -247,9 +245,8 @@ class Node(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  icutils::Node::Node(IndexType s)
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN7icutils4NodeC1Em', s,
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN7icutils4NodeC1Em', s))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

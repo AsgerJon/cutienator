@@ -127,9 +127,9 @@ class QSSGShaderLightsUniformData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgshaderlightsuniformdata.html
     """
     #  QSSGShaderLightsUniformData::QSSGShaderLightsUniformData()
-    self._noteCreation(QSSGShaderLightsUniformData, lambda: Rituals.call(
-        'ritual_ZN27QSSGShaderLightsUniformDataC1Ev',
-    ))
+    self._noteCreation(QSSGShaderLightsUniformData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN27QSSGShaderLightsUniformDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderLightsUniformData) -> None:
@@ -150,10 +150,10 @@ class QSSGShaderLightsUniformData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderLightsUniformData::QSSGShaderLightsUniformData(const
     #      QSSGShaderLightsUniformData &other)
-    self._noteCreation(QSSGShaderLightsUniformData, lambda: Rituals.call(
+    self._noteCreation(QSSGShaderLightsUniformData, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGShaderLightsUniformDataC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

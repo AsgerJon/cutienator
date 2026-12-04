@@ -202,10 +202,11 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
     """
     #  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
     #      PointCollisionGathererFunctor()
-    self._noteCreation(PointCollisionGathererFunctor, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGatherer'
-        'FunctorC1Ev',
-    ))
+    self._noteCreation(
+        PointCollisionGathererFunctor, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGathe'
+            'rer' 'FunctorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: PointCollisionGathererFunctor) -> None:
@@ -231,11 +232,11 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
     #      PointCollisionGathererFunctor(const
     #      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor
     #      &other)
-    self._noteCreation(PointCollisionGathererFunctor, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGatherer'
-        'FunctorC1ERKS2_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        PointCollisionGathererFunctor, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGathe'
+            'rer' 'FunctorC1ERKS2_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

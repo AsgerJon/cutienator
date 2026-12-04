@@ -166,10 +166,9 @@ class QGeoAreaMonitorSource(QObject):
       The text Qt gave back.
     """
     #  QString QGeoAreaMonitorSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QGeoAreaMonitorSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN21QGeoAreaMonitorSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -200,10 +199,10 @@ class QGeoAreaMonitorSource(QObject):
     """
     #  QGeoAreaMonitorSource
     #      *QGeoAreaMonitorSource::createDefaultSource(QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN21QGeoAreaMonitorSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QGeoAreaMonitorSource._cuteAt(address)
 
   @staticmethod
@@ -240,10 +239,10 @@ class QGeoAreaMonitorSource(QObject):
     """
     #  QGeoAreaMonitorSource *QGeoAreaMonitorSource::createSource(const
     #      QString &sourceName, QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN21QGeoAreaMonitorSource12createSourceERK7QStringP7QObject',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'),
-    )
+        sourceName, CuteMixin._addressOf(parent, 'QObject'))
     return QGeoAreaMonitorSource._cuteAt(address)
 
   @staticmethod
@@ -261,9 +260,9 @@ class QGeoAreaMonitorSource(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QGeoAreaMonitorSource::availableSources()
-    address = Rituals.call(
-        'ritual_ZN21QGeoAreaMonitorSource16availableSourcesEv',
-    )
+    address = Rituals.callFrom(
+        'QtPositioning',
+        'ritual_ZN21QGeoAreaMonitorSource16availableSourcesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

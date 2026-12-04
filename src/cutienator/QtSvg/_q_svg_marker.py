@@ -141,12 +141,11 @@ class QSvgMarker(QSvgSymbolLike):
     """
     #  void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter *p,
     #      QSvgExtraStates &states)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN10QSvgMarker18drawMarkersForNodeEP8QSvgNodeP8QPainterR15Q'
-        'SvgExtraStates',
-        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
-        CuteMixin._addressOf(states),
-    )
+        'SvgExtraStates', CuteMixin._addressOf(node),
+        CuteMixin._addressOf(p), CuteMixin._addressOf(states))
 
   @staticmethod
   @overload(QSvgNode, QPainter, QSvgExtraStates)
@@ -188,12 +187,11 @@ class QSvgMarker(QSvgSymbolLike):
     """
     #  QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node, QPainter
     #      *p, QSvgExtraStates &states)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN10QSvgMarker20markersBoundsForNodeEPK8QSvgNodeP8QPainterR'
-        '15QSvgExtraStates',
-        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
-        CuteMixin._addressOf(states),
-    )
+        '15QSvgExtraStates', CuteMixin._addressOf(node),
+        CuteMixin._addressOf(p), CuteMixin._addressOf(states))
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -243,12 +241,12 @@ class QSvgMarker(QSvgSymbolLike):
     """
     #  void QSvgMarker::drawHelper(const QSvgNode *node, QPainter *p,
     #      QSvgExtraStates &states, QRectF *boundingRect)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN10QSvgMarker10drawHelperEPK8QSvgNodeP8QPainterR15QSvgExtr'
-        'aStatesP6QRectF',
-        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
-        CuteMixin._addressOf(states), CuteMixin._addressOf(boundingRect),
-    )
+        'aStatesP6QRectF', CuteMixin._addressOf(node),
+        CuteMixin._addressOf(p), CuteMixin._addressOf(states),
+        CuteMixin._addressOf(boundingRect))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,15 +497,14 @@ class QSvgMarker(QSvgSymbolLike):
     #      viewBox, QPointF refP, QSvgSymbolLike::PreserveAspectRatios
     #      pAspectRatios, QSvgSymbolLike::Overflow overflow, Orientation
     #      orientation, qreal orientationAngle, MarkerUnits markerUnits)
-    self._noteCreation(QSvgMarker, lambda: Rituals.call(
+    self._noteCreation(QSvgMarker, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN10QSvgMarkerC1EP8QSvgNode6QRectFS2_7QPointF6QFlagsIN14QSv'
         'gSymbolLike19PreserveAspectRatioEENS5_8OverflowENS_11OrientationEd'
-        'NS_11MarkerUnitsE',
-        self._addressOf(parent), self._valueOf(bounds),
+        'NS_11MarkerUnitsE', self._addressOf(parent), self._valueOf(bounds),
         self._valueOf(viewBox), self._valueOf(refP, 'QPointF'),
         pAspectRatios.value, overflow.value, orientation.value,
-        orientationAngle, markerUnits.value,
-    ))
+        orientationAngle, markerUnits.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -317,9 +317,8 @@ class Function(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-function.html#Function
     """
     #  QmlIR::Function::Function()
-    self._noteCreation(Function, lambda: Rituals.call(
-        'ritual_ZN5QmlIR8FunctionC1Ev',
-    ))
+    self._noteCreation(Function, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR8FunctionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Function) -> None:
@@ -337,9 +336,8 @@ class Function(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QmlIR::Function::Function(const QmlIR::Function &other)
-    self._noteCreation(Function, lambda: Rituals.call(
-        'ritual_ZN5QmlIR8FunctionC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Function, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR8FunctionC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

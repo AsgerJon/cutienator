@@ -532,9 +532,9 @@ class QGraphicsSceneWheelEvent(QGraphicsSceneEvent):
       QEvent.Type.NULL.
     """
     #  QGraphicsSceneWheelEvent::QGraphicsSceneWheelEvent(Type type)
-    self._noteCreation(QGraphicsSceneWheelEvent, lambda: Rituals.call(
-        'ritual_ZN24QGraphicsSceneWheelEventC1EN6QEvent4TypeE', type.value,
-    ))
+    self._noteCreation(QGraphicsSceneWheelEvent, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QGraphicsSceneWheelEventC1EN6QEvent4TypeE',
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

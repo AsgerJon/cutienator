@@ -100,9 +100,9 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::InstructionSequences::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent20InstructionSequences4kindEv',
-    ))
+    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
+        'QtScxml',
+        'ritual_ZN23QScxmlExecutableContent20InstructionSequences4kindEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,9 +306,9 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequences.html
     """
     #  QScxmlExecutableContent::InstructionSequences::InstructionSequences()
-    self._noteCreation(InstructionSequences, lambda: Rituals.call(
-        'ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1Ev',
-    ))
+    self._noteCreation(InstructionSequences, lambda: Rituals.callFrom(
+        'QtScxml',
+        'ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: InstructionSequences) -> None:
@@ -332,10 +332,10 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
     #  QScxmlExecutableContent::InstructionSequences::
     #      InstructionSequences(const
     #      QScxmlExecutableContent::InstructionSequences &other)
-    self._noteCreation(InstructionSequences, lambda: Rituals.call(
+    self._noteCreation(InstructionSequences, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

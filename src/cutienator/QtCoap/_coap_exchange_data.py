@@ -123,9 +123,8 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/coapexchangedata.html#CoapExchangeData
     """
     #  CoapExchangeData::CoapExchangeData()
-    self._noteCreation(CoapExchangeData, lambda: Rituals.call(
-        'ritual_ZN16CoapExchangeDataC1Ev',
-    ))
+    self._noteCreation(CoapExchangeData, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN16CoapExchangeDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CoapExchangeData) -> None:
@@ -144,9 +143,9 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  CoapExchangeData::CoapExchangeData(const CoapExchangeData &other)
-    self._noteCreation(CoapExchangeData, lambda: Rituals.call(
-        'ritual_ZN16CoapExchangeDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(CoapExchangeData, lambda: Rituals.callFrom(
+        'QtCoap', 'ritual_ZN16CoapExchangeDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

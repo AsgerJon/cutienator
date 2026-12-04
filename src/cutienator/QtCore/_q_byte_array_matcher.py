@@ -221,9 +221,8 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qbytearraymatcher-data.html#Data
       """
       #  QByteArrayMatcher::Data::Data()
-      self._noteCreation(QByteArrayMatcher.Data, lambda: Rituals.call(
-          'ritual_ZN17QByteArrayMatcher4DataC1Ev',
-      ))
+      self._noteCreation(QByteArrayMatcher.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN17QByteArrayMatcher4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QByteArrayMatcher.Data) -> None:
@@ -241,9 +240,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QByteArrayMatcher::Data::Data(const QByteArrayMatcher::Data &other)
-      self._noteCreation(QByteArrayMatcher.Data, lambda: Rituals.call(
-          'ritual_ZN17QByteArrayMatcher4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QByteArrayMatcher.Data, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN17QByteArrayMatcher4DataC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,9 +462,8 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbytearraymatcher.html#QByteArrayMatcher
     """
     #  QByteArrayMatcher::QByteArrayMatcher()
-    self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1Ev',
-    ))
+    self._noteCreation(QByteArrayMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QByteArrayMatcherC1Ev'))
 
   @overload(QByteArray)
   def __init__(self, pattern: QByteArray) -> None:
@@ -485,10 +483,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArray &pattern)
-    self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1ERK10QByteArray',
-        self._valueOf(pattern),
-    ))
+    self._noteCreation(QByteArrayMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QByteArrayMatcherC1ERK10QByteArray',
+        self._valueOf(pattern)))
 
   @overload(QByteArrayView)
   def __init__(self, pattern: QByteArrayView) -> None:
@@ -508,10 +505,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QByteArrayMatcher::QByteArrayMatcher(QByteArrayView pattern)
-    self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1E14QByteArrayView',
-        self._valueOf(pattern),
-    ))
+    self._noteCreation(QByteArrayMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QByteArrayMatcherC1E14QByteArrayView',
+        self._valueOf(pattern)))
 
   @overload(bytes)
   def __init__(self, pattern: bytes) -> None:
@@ -532,9 +528,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayMatcher::QByteArrayMatcher(const char *pattern, qsizetype
     #      length)
-    self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1EPKcx', pattern, len(pattern),
-    ))
+    self._noteCreation(QByteArrayMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QByteArrayMatcherC1EPKcx', pattern,
+        len(pattern)))
 
   @overload(THIS)
   def __init__(self, other: QByteArrayMatcher) -> None:
@@ -554,9 +550,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArrayMatcher &other)
-    self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QByteArrayMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QByteArrayMatcherC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

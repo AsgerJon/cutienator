@@ -144,10 +144,9 @@ class QQuickTextLine(QObject):
       The text Qt gave back.
     """
     #  QString QQuickTextLine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickTextLine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTextLine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,9 +488,8 @@ class QQuickTextLine(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qquicktextline.html#QQuickTextLine
     """
     #  QQuickTextLine::QQuickTextLine()
-    self._noteCreation(QQuickTextLine, lambda: Rituals.call(
-        'ritual_ZN14QQuickTextLineC1Ev',
-    ))
+    self._noteCreation(QQuickTextLine, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickTextLineC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

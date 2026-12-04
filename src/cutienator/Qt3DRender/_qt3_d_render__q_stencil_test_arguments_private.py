@@ -288,11 +288,11 @@ class QStencilTestArgumentsPrivate(QObjectPrivate):
     #  Qt3DRender::QStencilTestArgumentsPrivate::
     #      QStencilTestArgumentsPrivate(QStencilTestArguments::
     #      StencilFaceMode face)
-    self._noteCreation(QStencilTestArgumentsPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender28QStencilTestArgumentsPrivateC1ENS_21QStenci'
-        'lTestArguments15StencilFaceModeE',
-        face.value,
-    ))
+    self._noteCreation(
+        QStencilTestArgumentsPrivate, lambda: Rituals.callFrom(
+            'Qt3DRender',
+            'ritual_ZN10Qt3DRender28QStencilTestArgumentsPrivateC1ENS_21QSte'
+            'nci' 'lTestArguments15StencilFaceModeE', face.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

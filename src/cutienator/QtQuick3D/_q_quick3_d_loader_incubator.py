@@ -197,11 +197,10 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
     """
     #  QQuick3DLoaderIncubator::QQuick3DLoaderIncubator(QQuick3DLoader *l,
     #      IncubationMode mode)
-    self._noteCreation(QQuick3DLoaderIncubator, lambda: Rituals.call(
+    self._noteCreation(QQuick3DLoaderIncubator, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN23QQuick3DLoaderIncubatorC1EP14QQuick3DLoaderN13QQmlIncub'
-        'ator14IncubationModeE',
-        self._addressOf(l), mode.value,
-    ))
+        'ator14IncubationModeE', self._addressOf(l), mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

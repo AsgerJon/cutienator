@@ -169,9 +169,8 @@ class StackProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-stackproperties.html#StackProperties
     """
     #  QV4::StackProperties::StackProperties()
-    self._noteCreation(StackProperties, lambda: Rituals.call(
-        'ritual_ZN3QV415StackPropertiesC1Ev',
-    ))
+    self._noteCreation(StackProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415StackPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: StackProperties) -> None:
@@ -192,9 +191,9 @@ class StackProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::StackProperties::StackProperties(const QV4::StackProperties
     #      &other)
-    self._noteCreation(StackProperties, lambda: Rituals.call(
-        'ritual_ZN3QV415StackPropertiesC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(StackProperties, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV415StackPropertiesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

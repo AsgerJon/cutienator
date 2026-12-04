@@ -305,9 +305,8 @@ class QTextImageFormat(QTextCharFormat):
     https://doc.qt.io/qt-6/qtextimageformat.html#QTextImageFormat
     """
     #  QTextImageFormat::QTextImageFormat()
-    self._noteCreation(QTextImageFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextImageFormatC1Ev',
-    ))
+    self._noteCreation(QTextImageFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextImageFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextImageFormat) -> None:
@@ -326,9 +325,8 @@ class QTextImageFormat(QTextCharFormat):
       Python's own.
     """
     #  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
-    self._noteCreation(QTextImageFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextImageFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextImageFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextImageFormatC1ERKS_', self._valueOf(other)))
 
   @overload(QTextFormat)
   def __init__(self, format: QTextFormat) -> None:
@@ -347,10 +345,9 @@ class QTextImageFormat(QTextCharFormat):
       Python's own.
     """
     #  QTextImageFormat::QTextImageFormat(const QTextFormat &format)
-    self._noteCreation(QTextImageFormat, lambda: Rituals.call(
-        'ritual_ZN16QTextImageFormatC1ERK11QTextFormat',
-        self._valueOf(format),
-    ))
+    self._noteCreation(QTextImageFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QTextImageFormatC1ERK11QTextFormat',
+        self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

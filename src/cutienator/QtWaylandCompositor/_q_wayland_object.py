@@ -127,10 +127,9 @@ class QWaylandObject(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWaylandObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,10 +278,9 @@ class QWaylandObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandObject::QWaylandObject(QObject *parent)
-    self._noteCreation(QWaylandObject, lambda: Rituals.call(
-        'ritual_ZN14QWaylandObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandObjectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -311,11 +309,11 @@ class QWaylandObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandObject::QWaylandObject(QObjectPrivate &d, QObject *parent)
-    self._noteCreation(QWaylandObject, lambda: Rituals.call(
+    self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandObjectC1ER14QObjectPrivateP7QObject',
-        self._addressOf(d, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._addressOf(d, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

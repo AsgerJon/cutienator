@@ -453,9 +453,8 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
     https://doc.qt.io/qt-6/qdatetimeaxisprivate.html#QDateTimeAxisPrivate
     """
     #  QDateTimeAxisPrivate::QDateTimeAxisPrivate()
-    self._noteCreation(QDateTimeAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN20QDateTimeAxisPrivateC1Ev',
-    ))
+    self._noteCreation(QDateTimeAxisPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN20QDateTimeAxisPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

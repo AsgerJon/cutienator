@@ -144,11 +144,10 @@ class PreviewConfigurationWidget(QGroupBox):
     """
     #  QString qdesigner_internal::PreviewConfigurationWidget::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26PreviewConfigurationWidget2trEPKcS2'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,11 +268,11 @@ class PreviewConfigurationWidget(QGroupBox):
     #  qdesigner_internal::PreviewConfigurationWidget::
     #      PreviewConfigurationWidget(QDesignerFormEditorInterface *core,
     #      QWidget *parent)
-    self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.call(
+    self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1EP28QDe'
-        'signerFormEditorInterfaceP7QWidget',
-        self._addressOf(core), self._addressOf(parent),
-    ))
+        'signerFormEditorInterfaceP7QWidget', self._addressOf(core),
+        self._addressOf(parent)))
 
   @overload(THIS)
   def __init__(self, other: PreviewConfigurationWidget) -> None:
@@ -297,10 +296,10 @@ class PreviewConfigurationWidget(QGroupBox):
     #  qdesigner_internal::PreviewConfigurationWidget::
     #      PreviewConfigurationWidget(const PreviewConfigurationWidget
     #      &other)
-    self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.call(
+    self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

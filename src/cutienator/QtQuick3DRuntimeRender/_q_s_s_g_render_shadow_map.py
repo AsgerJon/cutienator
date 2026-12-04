@@ -250,10 +250,10 @@ class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderShadowMap::QSSGRenderShadowMap(const
     #      QSSGRenderContextInterface &inContext)
-    self._noteCreation(QSSGRenderShadowMap, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderShadowMap, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRenderShadowMapC1ERK26QSSGRenderContextInterface',
-        self._addressOf(inContext),
-    ))
+        self._addressOf(inContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

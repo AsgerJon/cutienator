@@ -135,10 +135,9 @@ class QPlatformNativeInterface(QObject):
     """
     #  QString QPlatformNativeInterface::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QPlatformNativeInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QPlatformNativeInterface2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,9 +531,8 @@ class QPlatformNativeInterface(QObject):
     https://doc.qt.io/qt-6/qplatformnativeinterface.html
     """
     #  QPlatformNativeInterface::QPlatformNativeInterface()
-    self._noteCreation(QPlatformNativeInterface, lambda: Rituals.call(
-        'ritual_ZN24QPlatformNativeInterfaceC1Ev',
-    ))
+    self._noteCreation(QPlatformNativeInterface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QPlatformNativeInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

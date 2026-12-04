@@ -157,9 +157,8 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanvasrhipaintdriver.html#QCanvasRhiPaintDriver
     """
     #  QCanvasRhiPaintDriver::QCanvasRhiPaintDriver()
-    self._noteCreation(QCanvasRhiPaintDriver, lambda: Rituals.call(
-        'ritual_ZN21QCanvasRhiPaintDriverC1Ev',
-    ))
+    self._noteCreation(QCanvasRhiPaintDriver, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN21QCanvasRhiPaintDriverC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -103,10 +103,10 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAspectJobPrivate *Qt3DCore::QAspectJobPrivate::get(QAspectJob *job)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore17QAspectJobPrivate3getEPNS_10QAspectJobE',
-        CuteMixin._addressOf(job),
-    )
+        CuteMixin._addressOf(job))
     return QAspectJobPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,9 +269,8 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qaspectjobprivate.html#QAspectJobPrivate
     """
     #  Qt3DCore::QAspectJobPrivate::QAspectJobPrivate()
-    self._noteCreation(QAspectJobPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17QAspectJobPrivateC1Ev',
-    ))
+    self._noteCreation(QAspectJobPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QAspectJobPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAspectJobPrivate) -> None:
@@ -292,10 +291,9 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QAspectJobPrivate::QAspectJobPrivate(const
     #      Qt3DCore::QAspectJobPrivate &other)
-    self._noteCreation(QAspectJobPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17QAspectJobPrivateC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAspectJobPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QAspectJobPrivateC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

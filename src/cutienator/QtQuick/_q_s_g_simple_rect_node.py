@@ -244,10 +244,9 @@ class QSGSimpleRectNode(QSGGeometryNode):
     """
     #  QSGSimpleRectNode::QSGSimpleRectNode(const QRectF &rect, const QColor
     #      &color)
-    self._noteCreation(QSGSimpleRectNode, lambda: Rituals.call(
-        'ritual_ZN17QSGSimpleRectNodeC1ERK6QRectFRK6QColor',
-        self._valueOf(rect), self._valueOf(color),
-    ))
+    self._noteCreation(QSGSimpleRectNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGSimpleRectNodeC1ERK6QRectFRK6QColor',
+        self._valueOf(rect), self._valueOf(color)))
 
   @overload()
   def __init__(self) -> None:
@@ -259,9 +258,8 @@ class QSGSimpleRectNode(QSGGeometryNode):
     https://doc.qt.io/qt-6/qsgsimplerectnode.html#QSGSimpleRectNode
     """
     #  QSGSimpleRectNode::QSGSimpleRectNode()
-    self._noteCreation(QSGSimpleRectNode, lambda: Rituals.call(
-        'ritual_ZN17QSGSimpleRectNodeC1Ev',
-    ))
+    self._noteCreation(QSGSimpleRectNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGSimpleRectNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

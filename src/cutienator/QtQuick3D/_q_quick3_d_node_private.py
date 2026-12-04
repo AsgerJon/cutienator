@@ -119,10 +119,9 @@ class QQuick3DNodePrivate(QQuick3DObjectPrivate):
       no object.
     """
     #  QQuick3DNodePrivate *QQuick3DNodePrivate::get(QQuick3DNode *node)
-    address = Rituals.call(
-        'ritual_ZN19QQuick3DNodePrivate3getEP12QQuick3DNode',
-        CuteMixin._addressOf(node),
-    )
+    address = Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DNodePrivate3getEP12QQuick3DNode',
+        CuteMixin._addressOf(node))
     return QQuick3DNodePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -770,11 +769,10 @@ class QQuick3DNodePrivate(QQuick3DObjectPrivate):
     """
     #  QQuick3DNodePrivate::QQuick3DNodePrivate(QQuick3DObjectPrivate::Type
     #      t, QQuick3DContentLayer::LayerFlag layerFlag)
-    self._noteCreation(QQuick3DNodePrivate, lambda: Rituals.call(
+    self._noteCreation(QQuick3DNodePrivate, lambda: Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN19QQuick3DNodePrivateC1EN21QSSGRenderGraphObject4TypeEN20'
-        'QQuick3DContentLayer9LayerFlagE',
-        t.value, layerFlag.value,
-    ))
+        'QQuick3DContentLayer9LayerFlagE', t.value, layerFlag.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,8 +31,7 @@ class Rituals:
   one such shared object for each part.
 
     Rituals.summon()        # after a ritual file changed
-    Rituals.call('ritual_ZNK7QObject6parentEv', address)  # run one
-    Rituals.call('ritual_ZNK7QObject10objectNameEv', address)  # a str
+    Rituals.callFrom('QtCore', 'ritual_ZNK7QObject6parentEv', address)
     Rituals.callFrom('QtGraphs', 'ritual_ZNK10QBarSeries5countEv', address)
 
   Terms
@@ -55,9 +54,9 @@ class Rituals:
     QtGraphs each a 'QBarSeries', and so rituals by one name: each
     lies in the target file of its own part, which is joined to the
     shared object of that part of Qt first and opened by itself, so
-    the one never sees the other. 'call' runs a ritual only one part
-    has. 'callFrom' runs a ritual as a part sees it: its own, else
-    that of the first part in its order; see 'getPartOrder'.
+    the one never sees the other. So a ritual is run only as a part
+    sees it, with 'callFrom': its own, else that of the first part in
+    its order; see 'getPartOrder'. No ritual is run by its name alone.
   - The sigil files of a part whose own header files would find
     another part's file by a bare name, as QtGraphs those of QtCharts,
     say under 'parts first' the parts that part sees first: itself,
@@ -109,16 +108,17 @@ class Rituals:
   What to expect
   --------------
 
-  - Nothing is compiled unless 'summon' is called. 'call' refuses to run
-    when the target file of the part is missing.
+  - Nothing is compiled unless 'summon' is called. 'callFrom' refuses to
+    run when the target file of the part is missing.
   - The target file of a part is opened at the first ritual of that
     part that is called, once.
   - A ritual that no sigil file lists raises 'LookupError' naming it,
-    and so does one that several parts list, given to 'call'.
+    and so does one that several parts list and the part it is seen
+    from sees none of.
   - A ritual a sigil file lists and the target file of its part does
     not offer is one the Qt of this machine has no function for: its
     ritual file has it between Qt's own '#if' lines, and they do not
-    hold here. The target file opens all the same, and 'call' raises
+    hold here. The target file opens all the same, and 'callFrom' raises
     'NotImplementedError' for that ritual alone, when it is called. See
     'getMissing'. So does a ritual 'summon' left out because the
     compiler or the linker refused it on this machine, with what they
@@ -129,7 +129,7 @@ class Rituals:
   - Qt calls some functions itself while a ritual runs, as 'paintEvent'
     while 'app.exec()' runs, and such a function may be one a class of
     a program wrote in Python. An exception raised in it cannot travel
-    up through C++. It is kept and raised by 'call' as soon as the
+    up through C++. It is kept and raised by 'callFrom' as soon as the
     ritual Python was in returns. See 'keepException'.
 
   This class stands in for the metaclass that is planned to collect the
@@ -325,7 +325,7 @@ class Rituals:
     'getRitualFiles' of the parts the Qt of this machine has, as
     'getInstalledParts' finds them. Those of a part it lacks, as Qt3D
     where it is not installed, are left out, and their rituals raise
-    when called; see 'call'.
+    when called; see 'callFrom'.
     """
     installed = {*cls.getInstalledParts()}
     return (*(
@@ -1073,8 +1073,8 @@ class Rituals:
     Gives the opened target file of one part of Qt.
 
     Found for you: it is opened at the first call for that part and
-    kept. The keyword is for the method's own use. 'call' is the usual
-    way in, and this is here for what 'call' does not cover.
+    kept. The keyword is for the method's own use. 'callFrom' is the
+    usual way in, and this is here for what 'callFrom' does not cover.
 
     Parameters
     ----------
@@ -1153,7 +1153,7 @@ class Rituals:
     """
     Says whether an exception is kept that is still to be raised.
 
-    Found for you: 'keepException' keeps one, and 'call' raises it and
+    Found for you: 'keepException' keeps one, and 'callFrom' raises it and
     keeps it no more. While one is kept, no further Python function is
     asked by Qt.
     """
@@ -1433,7 +1433,7 @@ class Rituals:
     if not isinstance(text, str):
       raise TypeError('A text of Qt is written from a str, not %r.' % (
           text,))
-    cls.call(cls.__text_assign_ritual__, address, text)
+    cls.callFrom('QtCore', cls.__text_assign_ritual__, address, text)
 
   @classmethod
   def holdText(cls, text: str) -> int:
@@ -1491,7 +1491,7 @@ class Rituals:
        not: 'exit' then leaves a mark in Qt that ends every loop started
        later at once, and the exception is raised as the call returns
        anyway.
-    4. 'call' raises it as soon as the ritual Python was in returns, as
+    4. 'callFrom' raises it as soon as the ritual Python was in returns, as
        'app.exec()' or 'widget.grab()', and keeps it no more.
 
     Parameters
@@ -1731,8 +1731,8 @@ class Rituals:
   @classmethod
   def _runIn(cls, partName: str, ritualName: str, args: Tuple) -> Any:
     """
-    Runs a ritual in the target file of a part, as 'call' and
-    'callFrom' do once they found the part.
+    Runs a ritual in the target file of a part, as 'callFrom' does once
+    it found the part.
     """
     opened = cls.__opened_targets__.get(partName, None)
     if opened is None:
@@ -1791,15 +1791,23 @@ class Rituals:
       cls._raiseKept()
 
   @classmethod
-  def call(cls, name: str, *args: Any) -> Any:
+  def callFrom(cls, partName: str, name: str, *args: Any) -> Any:
     """
-    Runs one ritual and gives what comes back. It is run in the target
-    file of the one part whose sigil files list it. A ritual several
-    parts list, as one of 'QBarSeries' of QtCharts and of QtGraphs, is
-    run with 'callFrom'.
+    Runs one ritual as a part of Qt sees it, and gives what comes back:
+    in the target file of the one part whose sigil files list it, or,
+    when several do, of the first of them in the order of
+    'getPartOrder' of that part, which is the part itself when it
+    lists the ritual. It is the one way a ritual is run: two parts may
+    have a class of one name, as 'QBarSeries' of QtCharts and of
+    QtGraphs, and so rituals of one name, and only the part tells them
+    apart. A cute object runs its rituals this way through its 'Ugly'.
 
     Parameters
     ----------
+
+    partName : str
+      The part the ritual is seen from, as 'QtGraphs': the part of the
+      class whose ritual file holds it, or one that sees that part.
 
     name : str
       The name of the ritual, as its ritual file has it:
@@ -1820,8 +1828,14 @@ class Rituals:
     Raises
     ------
 
+    TypeException
+      'partName' is not a 'str'. Or something that is no 'str' stands
+      where the ritual takes text.
+
     LookupError
-      Several parts list a ritual of that name.
+      Several parts list the ritual and none of them is installed here.
+      Also when the ritual folder has no folder of the part it is seen
+      from, and several parts list the ritual.
 
     NotImplementedError
       No sigil file lists a ritual of that name, so cutienator ships
@@ -1832,53 +1846,11 @@ class Rituals:
     FileNotFoundError
       The target file of the part is missing.
 
-    TypeException
-      Something that is no 'str' stands where the ritual takes text.
-
     BaseException
       Whatever a Python function raised that Qt called while the ritual
       ran, as a 'paintEvent' a class of a program wrote. See
       'keepException'.
     """
-    return cls._runIn(cls._findPart(name, None), name, args)
-
-  @classmethod
-  def callFrom(cls, partName: str, name: str, *args: Any) -> Any:
-    """
-    Runs one ritual as a part of Qt sees it, and gives what comes back:
-    in the target file of the one part whose sigil files list it, or,
-    when several do, of the first of them in the order of
-    'getPartOrder' of that part, which is the part itself when it
-    lists the ritual. A cute class of a part runs its rituals this way,
-    through its 'Ugly'.
-
-    Parameters
-    ----------
-
-    partName : str
-      The part the ritual is seen from, as 'QtGraphs'.
-
-    name : str
-      The name of the ritual, as for 'call'.
-
-    *args : Any
-      What goes into the ritual, as for 'call'.
-
-    Returns
-    -------
-
-    Any
-      What the ritual returns, as for 'call'.
-
-    Raises
-    ------
-
-    LookupError
-      Several parts list the ritual and none of them is installed here.
-      Also when the ritual folder has no folder of the part it is seen
-      from, and several parts list the ritual.
-
-    NotImplementedError, FileNotFoundError, TypeException, BaseException
-      As for 'call'.
-    """
+    if not isinstance(partName, str):
+      raise TypeException('partName', partName, str)
     return cls._runIn(cls._findPart(name, partName), name, args)

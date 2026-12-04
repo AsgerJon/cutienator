@@ -127,10 +127,10 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QString QtVirtualKeyboard::PlainInputMethod::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethod2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,10 +278,10 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtVirtualKeyboard::PlainInputMethod::PlainInputMethod(QObject *parent)
-    self._noteCreation(PlainInputMethod, lambda: Rituals.call(
+    self._noteCreation(PlainInputMethod, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

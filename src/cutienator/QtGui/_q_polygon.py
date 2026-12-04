@@ -422,9 +422,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#QPolygon
     """
     #  QPolygon::QPolygon()
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1Ev',
-    ))
+    self._noteCreation(QPolygon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPolygonC1Ev'))
 
   @overload(QList[QPoint])
   def __init__(self, v: QList[QPoint]) -> None:
@@ -443,9 +442,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  QPolygon::QPolygon(const QList<QPoint> &v)
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1ERK5QListI6QPointE', self._valueOf(v),
-    ))
+    self._noteCreation(QPolygon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPolygonC1ERK5QListI6QPointE', self._valueOf(v)))
 
   @overload(QRect)
   @overload(QRect, bool)
@@ -466,9 +464,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QPolygon::QPolygon(const QRect &r, bool closed)
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1ERK5QRectb', self._valueOf(r), closed,
-    ))
+    self._noteCreation(QPolygon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPolygonC1ERK5QRectb', self._valueOf(r), closed))
 
   @overload(THIS)
   def __init__(self, other: QPolygon) -> None:
@@ -486,9 +483,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPolygon::QPolygon(const QPolygon &other)
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPolygon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPolygonC1ERKS_', self._valueOf(other)))
 
   @overload(int, object)
   def __init__(self, nPoints: int, points: object) -> None:
@@ -513,9 +509,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygon::QPolygon(int nPoints, const int *points)
     points = self._memoryOf(points, ctypes.c_int, False)
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1EiPKi', nPoints, points[0],
-    ))
+    self._noteCreation(QPolygon, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QPolygonC1EiPKi', nPoints, points[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

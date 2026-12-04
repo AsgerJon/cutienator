@@ -345,11 +345,11 @@ class CameraLensFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::CameraLensFunctor::CameraLensFunctor(
     #      AbstractRenderer *renderer, QRenderAspect *renderAspect)
-    self._noteCreation(CameraLensFunctor, lambda: Rituals.call(
+    self._noteCreation(CameraLensFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17CameraLensFunctorC1EPNS0_16AbstractR'
-        'endererEPNS_13QRenderAspectE',
-        self._addressOf(renderer), self._addressOf(renderAspect),
-    ))
+        'endererEPNS_13QRenderAspectE', self._addressOf(renderer),
+        self._addressOf(renderAspect)))
 
   @overload(THIS)
   def __init__(self, other: CameraLensFunctor) -> None:
@@ -371,10 +371,10 @@ class CameraLensFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::CameraLensFunctor::CameraLensFunctor(const
     #      Qt3DRender::Render::CameraLensFunctor &other)
-    self._noteCreation(CameraLensFunctor, lambda: Rituals.call(
+    self._noteCreation(CameraLensFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17CameraLensFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

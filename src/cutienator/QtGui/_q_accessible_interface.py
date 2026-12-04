@@ -575,9 +575,8 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibleinterface.html#QAccessibleInterface
     """
     #  QAccessibleInterface::QAccessibleInterface()
-    self._noteCreation(QAccessibleInterface, lambda: Rituals.call(
-        'ritual_ZN20QAccessibleInterfaceC1Ev',
-    ))
+    self._noteCreation(QAccessibleInterface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QAccessibleInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -335,10 +335,9 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QRhiShaderStage &a, const QRhiShaderStage &b)
-    return Rituals.call(
-        'ritual_ZeqRK15QRhiShaderStageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK15QRhiShaderStageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -365,10 +364,9 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QRhiShaderStage &a, const QRhiShaderStage &b)
-    return Rituals.call(
-        'ritual_ZneRK15QRhiShaderStageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK15QRhiShaderStageS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -393,9 +391,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhishaderstage.html#QRhiShaderStage
     """
     #  QRhiShaderStage::QRhiShaderStage()
-    self._noteCreation(QRhiShaderStage, lambda: Rituals.call(
-        'ritual_ZN15QRhiShaderStageC1Ev',
-    ))
+    self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QRhiShaderStageC1Ev'))
 
   @overload(Type, QShader)
   @overload(Type, QShader, QShader.Variant)
@@ -429,10 +426,10 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderStage::QRhiShaderStage(Type type, const QShader &shader,
     #      QShader::Variant v)
-    self._noteCreation(QRhiShaderStage, lambda: Rituals.call(
+    self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QRhiShaderStageC1ENS_4TypeERK7QShaderNS1_7VariantE',
-        type.value, self._valueOf(shader), v.value,
-    ))
+        type.value, self._valueOf(shader), v.value))
 
   @overload(THIS)
   def __init__(self, other: QRhiShaderStage) -> None:
@@ -451,9 +448,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRhiShaderStage::QRhiShaderStage(const QRhiShaderStage &other)
-    self._noteCreation(QRhiShaderStage, lambda: Rituals.call(
-        'ritual_ZN15QRhiShaderStageC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QRhiShaderStageC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

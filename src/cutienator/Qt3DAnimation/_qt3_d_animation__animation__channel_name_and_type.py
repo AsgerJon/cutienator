@@ -404,9 +404,9 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-channelnameandtype.html
     """
     #  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType()
-    self._noteCreation(ChannelNameAndType, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1Ev',
-    ))
+    self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1Ev'))
 
   @overload(str, int, int, WAIT['Qt3DCore.QNodeId'], int)
   def __init__(
@@ -448,11 +448,11 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType(const
     #      QString &_name, int _type, int componentCount, Qt3DCore::QNodeId
     #      _mappingId, int _jointIndex)
-    self._noteCreation(ChannelNameAndType, lambda: Rituals.call(
+    self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERK7QStrin'
-        'giiN8Qt3DCore7QNodeIdEi',
-        _name, _type, componentCount, self._valueOf(_mappingId), _jointIndex,
-    ))
+        'giiN8Qt3DCore7QNodeIdEi', _name, _type, componentCount,
+        self._valueOf(_mappingId), _jointIndex))
 
   @overload(str, int, Qt3DAnimation.Animation.JointTransformComponent)
   def __init__(
@@ -485,11 +485,11 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType(const
     #      QString &_name, int _type, JointTransformComponent
     #      _jointTransformComponent)
-    self._noteCreation(ChannelNameAndType, lambda: Rituals.call(
+    self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERK7QStrin'
-        'giNS0_23JointTransformComponentE',
-        _name, _type, _jointTransformComponent.value,
-    ))
+        'giNS0_23JointTransformComponentE', _name, _type,
+        _jointTransformComponent.value))
 
   @overload(THIS)
   def __init__(self, other: ChannelNameAndType) -> None:
@@ -511,10 +511,10 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType(const
     #      Qt3DAnimation::Animation::ChannelNameAndType &other)
-    self._noteCreation(ChannelNameAndType, lambda: Rituals.call(
+    self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

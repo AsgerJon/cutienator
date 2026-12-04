@@ -363,9 +363,8 @@ class QPanGesturePrivate(QGesturePrivate):
     https://doc.qt.io/qt-6/qpangestureprivate.html#QPanGesturePrivate
     """
     #  QPanGesturePrivate::QPanGesturePrivate()
-    self._noteCreation(QPanGesturePrivate, lambda: Rituals.call(
-        'ritual_ZN18QPanGesturePrivateC1Ev',
-    ))
+    self._noteCreation(QPanGesturePrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QPanGesturePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

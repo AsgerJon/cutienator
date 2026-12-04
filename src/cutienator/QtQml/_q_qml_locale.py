@@ -140,10 +140,10 @@ class QQmlLocale(QLocale):
     """
     #  QV4::ReturnedValue QQmlLocale::locale(QV4::ExecutionEngine *engine,
     #      const QString &localeName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QQmlLocale6localeEPN3QV415ExecutionEngineERK7QString',
-        CuteMixin._addressOf(engine), localeName,
-    )
+        CuteMixin._addressOf(engine), localeName)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -167,11 +167,10 @@ class QQmlLocale(QLocale):
     """
     #  void QQmlLocale::registerStringLocaleCompare(QV4::ExecutionEngine
     #      *engine)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QQmlLocale27registerStringLocaleCompareEPN3QV415Executi'
-        'onEngineE',
-        CuteMixin._addressOf(engine),
-    )
+        'onEngineE', CuteMixin._addressOf(engine))
 
   @staticmethod
   @overload(
@@ -219,12 +218,11 @@ class QQmlLocale(QLocale):
     #  QV4::ReturnedValue QQmlLocale::method_localeCompare(const
     #      QV4::FunctionObject *a0, const QV4::Value *thisObject, const
     #      QV4::Value *argv, int argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN10QQmlLocale20method_localeCompareEPKN3QV414FunctionObjec'
-        'tEPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        'tEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,9 +284,8 @@ class QQmlLocale(QLocale):
     Qt's own words: https://doc.qt.io/qt-6/qqmllocale.html#QQmlLocale
     """
     #  QQmlLocale::QQmlLocale()
-    self._noteCreation(QQmlLocale, lambda: Rituals.call(
-        'ritual_ZN10QQmlLocaleC1Ev',
-    ))
+    self._noteCreation(QQmlLocale, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlLocaleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlLocale) -> None:
@@ -306,9 +303,8 @@ class QQmlLocale(QLocale):
       own.
     """
     #  QQmlLocale::QQmlLocale(const QQmlLocale &other)
-    self._noteCreation(QQmlLocale, lambda: Rituals.call(
-        'ritual_ZN10QQmlLocaleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlLocale, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN10QQmlLocaleC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

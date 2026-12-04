@@ -653,9 +653,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
     """
     #  QHostAddress::QHostAddress()
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1Ev',
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1Ev'))
 
   @overload(int)
   def __init__(self, ip4Addr: int) -> None:
@@ -672,9 +671,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QHostAddress::QHostAddress(quint32 ip4Addr)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1Ej', ip4Addr,
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1Ej', ip4Addr))
 
   @overload(QIPv6Address)
   def __init__(self, ip6Addr: QIPv6Address) -> None:
@@ -692,9 +690,9 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHostAddress::QHostAddress(const Q_IPV6ADDR &ip6Addr)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1ERK12QIPv6Address', self._valueOf(ip6Addr),
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ERK12QIPv6Address',
+        self._valueOf(ip6Addr)))
 
   @overload(str)
   def __init__(self, address: str) -> None:
@@ -711,9 +709,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QHostAddress::QHostAddress(const QString &address)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1ERK7QString', address,
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ERK7QString', address))
 
   @overload(THIS)
   def __init__(self, copy: QHostAddress) -> None:
@@ -731,9 +728,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QHostAddress::QHostAddress(const QHostAddress &copy)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1ERKS_', self._valueOf(copy),
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ERKS_', self._valueOf(copy)))
 
   @overload(SpecialAddress)
   def __init__(self, address: SpecialAddress) -> None:
@@ -750,9 +746,9 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QHostAddress::QHostAddress(SpecialAddress address)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1ENS_14SpecialAddressE', address.value,
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ENS_14SpecialAddressE',
+        address.value))
 
   @overload(NoneType)
   def __init__(self, address: Optional[int]) -> None:
@@ -770,9 +766,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
       number: an int, passed on as it is. None is passed on as no address.
     """
     #  QHostAddress::QHostAddress(const sockaddr *address)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1EPK8sockaddr', address,
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1EPK8sockaddr', address))
 
   @overload(object)
   def __init__(self, ip6Addr: object) -> None:
@@ -794,9 +789,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
     ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0],
-    ))
+    self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

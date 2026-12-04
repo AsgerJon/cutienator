@@ -168,10 +168,10 @@ class QMutableTouchEvent(QTouchEvent):
       object.
     """
     #  void QMutableTouchEvent::setTarget(QTouchEvent *e, QObject *target)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QMutableTouchEvent9setTargetEP11QTouchEventP7QObject',
-        CuteMixin._addressOf(e), CuteMixin._addressOf(target, 'QObject'),
-    )
+        CuteMixin._addressOf(e), CuteMixin._addressOf(target, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,12 +250,12 @@ class QMutableTouchEvent(QTouchEvent):
     if touchPoints is None:
       from . import QEventPoint
       touchPoints = QList[QEventPoint]()
-    self._noteCreation(QMutableTouchEvent, lambda: Rituals.call(
+    self._noteCreation(QMutableTouchEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QMutableTouchEventC1EN6QEvent4TypeEPK15QPointingDevice6'
         'QFlagsIN2Qt16KeyboardModifierEERK5QListI11QEventPointE',
         eventType.value, self._addressOf(device), modifiers.value,
-        self._valueOf(touchPoints),
-    ))
+        self._valueOf(touchPoints)))
 
   @overload(THIS)
   def __init__(self, other: QMutableTouchEvent) -> None:
@@ -276,9 +276,9 @@ class QMutableTouchEvent(QTouchEvent):
     """
     #  QMutableTouchEvent::QMutableTouchEvent(const QMutableTouchEvent
     #      &other)
-    self._noteCreation(QMutableTouchEvent, lambda: Rituals.call(
-        'ritual_ZN18QMutableTouchEventC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMutableTouchEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QMutableTouchEventC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,8 +343,7 @@ class QMutableTouchEvent(QTouchEvent):
     """
     #  void QMutableTouchEvent::addPoint(QTouchEvent *e, const QEventPoint
     #      &point)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QMutableTouchEvent8addPointEP11QTouchEventRK11QEventPoi'
-        'nt',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(point),
-    )
+        'nt', CuteMixin._addressOf(e), CuteMixin._valueOf(point))

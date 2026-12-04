@@ -121,10 +121,9 @@ class For(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  Group operator>>(const For &forItem, const Do &doItem)
-    address = Rituals.call(
-        'ritual_ZN10QtTaskTreersERKNS_3ForERKNS_2DoE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem),
-    )
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_3ForERKNS_2DoE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem))
     return QtTaskTree.Group._cuteOwning(address)
 
   @overload.fallback
@@ -156,9 +155,9 @@ class For(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::For::For(const Iterator &loop)
-    self._noteCreation(For, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree3ForC1ERKNS_8IteratorE', self._valueOf(loop),
-    ))
+    self._noteCreation(For, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1ERKNS_8IteratorE',
+        self._valueOf(loop)))
 
   @overload(int)
   def __init__(self, count: int) -> None:
@@ -175,9 +174,8 @@ class For(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QtTaskTree::For::For(qsizetype count)
-    self._noteCreation(For, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree3ForC1Ex', count,
-    ))
+    self._noteCreation(For, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1Ex', count))
 
   @overload(THIS)
   def __init__(self, other: For) -> None:
@@ -195,9 +193,9 @@ class For(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtTaskTree::For::For(const For &other)
-    self._noteCreation(For, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree3ForC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(For, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

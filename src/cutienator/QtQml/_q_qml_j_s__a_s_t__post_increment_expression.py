@@ -260,11 +260,10 @@ class PostIncrementExpression(QQmlJS.AST.ExpressionNode):
     """
     #  QQmlJS::AST::PostIncrementExpression::PostIncrementExpression(
     #      ExpressionNode *b)
-    self._noteCreation(PostIncrementExpression, lambda: Rituals.call(
+    self._noteCreation(PostIncrementExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST23PostIncrementExpressionC1EPNS0_14ExpressionN'
-        'odeE',
-        self._addressOf(pool), self._addressOf(b),
-    ))
+        'odeE', self._addressOf(pool), self._addressOf(b)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

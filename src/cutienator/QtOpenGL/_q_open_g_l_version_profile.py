@@ -262,10 +262,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpenGLVersionProfile &lhs, const
     #      QOpenGLVersionProfile &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK21QOpenGLVersionProfileS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZeqRK21QOpenGLVersionProfileS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -294,10 +293,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpenGLVersionProfile &lhs, const
     #      QOpenGLVersionProfile &rhs)
-    return Rituals.call(
-        'ritual_ZneRK21QOpenGLVersionProfileS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZneRK21QOpenGLVersionProfileS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -323,9 +321,8 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglversionprofile.html#QOpenGLVersionProfile
     """
     #  QOpenGLVersionProfile::QOpenGLVersionProfile()
-    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLVersionProfileC1Ev',
-    ))
+    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN21QOpenGLVersionProfileC1Ev'))
 
   @overload(QSurfaceFormat)
   def __init__(self, format: QSurfaceFormat) -> None:
@@ -346,10 +343,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVersionProfile::QOpenGLVersionProfile(const QSurfaceFormat
     #      &format)
-    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLVersionProfileC1ERK14QSurfaceFormat',
-        self._valueOf(format),
-    ))
+    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN21QOpenGLVersionProfileC1ERK14QSurfaceFormat',
+        self._valueOf(format)))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionProfile) -> None:
@@ -370,9 +366,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVersionProfile::QOpenGLVersionProfile(const
     #      QOpenGLVersionProfile &other)
-    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.call(
-        'ritual_ZN21QOpenGLVersionProfileC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLVersionProfile, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN21QOpenGLVersionProfileC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

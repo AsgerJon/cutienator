@@ -346,9 +346,8 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpropertyobserverpointer.html
     """
     #  QPropertyObserverPointer::QPropertyObserverPointer()
-    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.call(
-        'ritual_ZN24QPropertyObserverPointerC1Ev',
-    ))
+    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN24QPropertyObserverPointerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPropertyObserverPointer) -> None:
@@ -369,9 +368,9 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyObserverPointer::QPropertyObserverPointer(const
     #      QPropertyObserverPointer &other)
-    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.call(
-        'ritual_ZN24QPropertyObserverPointerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN24QPropertyObserverPointerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

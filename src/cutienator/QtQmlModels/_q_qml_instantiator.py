@@ -139,10 +139,9 @@ class QQmlInstantiator(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQmlInstantiator::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlInstantiator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlInstantiator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,10 +453,9 @@ class QQmlInstantiator(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlInstantiator::QQmlInstantiator(QObject *parent)
-    self._noteCreation(QQmlInstantiator, lambda: Rituals.call(
-        'ritual_ZN16QQmlInstantiatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlInstantiator, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN16QQmlInstantiatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

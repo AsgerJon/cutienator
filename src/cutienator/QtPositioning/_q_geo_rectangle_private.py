@@ -376,9 +376,8 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
     https://doc.qt.io/qt-6/qgeorectangleprivate.html#QGeoRectanglePrivate
     """
     #  QGeoRectanglePrivate::QGeoRectanglePrivate()
-    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.call(
-        'ritual_ZN20QGeoRectanglePrivateC1Ev',
-    ))
+    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoRectanglePrivateC1Ev'))
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -408,10 +407,10 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
     """
     #  QGeoRectanglePrivate::QGeoRectanglePrivate(const QGeoCoordinate
     #      &topLeft, const QGeoCoordinate &bottomRight)
-    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.call(
+    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN20QGeoRectanglePrivateC1ERK14QGeoCoordinateS2_',
-        self._valueOf(topLeft), self._valueOf(bottomRight),
-    ))
+        self._valueOf(topLeft), self._valueOf(bottomRight)))
 
   @overload(THIS)
   def __init__(self, other: QGeoRectanglePrivate) -> None:
@@ -432,9 +431,9 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
     """
     #  QGeoRectanglePrivate::QGeoRectanglePrivate(const QGeoRectanglePrivate
     #      &other)
-    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.call(
-        'ritual_ZN20QGeoRectanglePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRectanglePrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoRectanglePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -626,9 +626,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#QSGNode
     """
     #  QSGNode::QSGNode()
-    self._noteCreation(QSGNode, lambda: Rituals.call(
-        'ritual_ZN7QSGNodeC1Ev',
-    ))
+    self._noteCreation(QSGNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN7QSGNodeC1Ev'))
 
   @overload(NodeType)
   def __init__(self, type: NodeType) -> None:
@@ -645,9 +644,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSGNode::QSGNode(NodeType type)
-    self._noteCreation(QSGNode, lambda: Rituals.call(
-        'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value,
-    ))
+    self._noteCreation(QSGNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value))
 
   @overload(QSGNodePrivate, NodeType)
   def __init__(self, dd: QSGNodePrivate, type: NodeType) -> None:
@@ -668,10 +666,9 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)
-    self._noteCreation(QSGNode, lambda: Rituals.call(
-        'ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE',
-        self._addressOf(dd), type.value,
-    ))
+    self._noteCreation(QSGNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE',
+        self._addressOf(dd), type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

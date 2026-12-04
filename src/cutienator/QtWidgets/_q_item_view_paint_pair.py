@@ -189,9 +189,8 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qitemviewpaintpair.html#QItemViewPaintPair
     """
     #  QItemViewPaintPair::QItemViewPaintPair()
-    self._noteCreation(QItemViewPaintPair, lambda: Rituals.call(
-        'ritual_ZN18QItemViewPaintPairC1Ev',
-    ))
+    self._noteCreation(QItemViewPaintPair, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemViewPaintPairC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QItemViewPaintPair) -> None:
@@ -212,9 +211,9 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
     """
     #  QItemViewPaintPair::QItemViewPaintPair(const QItemViewPaintPair
     #      &other)
-    self._noteCreation(QItemViewPaintPair, lambda: Rituals.call(
-        'ritual_ZN18QItemViewPaintPairC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QItemViewPaintPair, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QItemViewPaintPairC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

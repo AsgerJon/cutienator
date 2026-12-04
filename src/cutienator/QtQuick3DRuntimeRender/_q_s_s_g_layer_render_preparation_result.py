@@ -456,9 +456,9 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLayerRenderPreparationResult::QSSGLayerRenderPreparationResult()
     self._noteCreation(
-        QSSGLayerRenderPreparationResult, lambda: Rituals.call(
-            'ritual_ZN32QSSGLayerRenderPreparationResultC1Ev',
-        ))
+        QSSGLayerRenderPreparationResult, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN32QSSGLayerRenderPreparationResultC1Ev'))
 
   @overload(QRectF, QSSGRenderLayer)
   def __init__(self, inViewport: QRectF, inLayer: QSSGRenderLayer) -> None:
@@ -486,11 +486,11 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
     #      QSSGLayerRenderPreparationResult(const QRectF &inViewport,
     #      QSSGRenderLayer &inLayer)
     self._noteCreation(
-        QSSGLayerRenderPreparationResult, lambda: Rituals.call(
+        QSSGLayerRenderPreparationResult, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGLayerRenderPreparationResultC1ERK6QRectFR15QSSG'
-            'RenderLayer',
-            self._valueOf(inViewport), self._addressOf(inLayer),
-        ))
+            'RenderLayer', self._valueOf(inViewport),
+            self._addressOf(inLayer)))
 
   @overload(THIS)
   def __init__(self, other: QSSGLayerRenderPreparationResult) -> None:
@@ -514,10 +514,10 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
     #      QSSGLayerRenderPreparationResult(const
     #      QSSGLayerRenderPreparationResult &other)
     self._noteCreation(
-        QSSGLayerRenderPreparationResult, lambda: Rituals.call(
+        QSSGLayerRenderPreparationResult, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGLayerRenderPreparationResultC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

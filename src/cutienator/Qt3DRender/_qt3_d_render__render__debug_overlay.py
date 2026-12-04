@@ -105,9 +105,8 @@ class DebugOverlay(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-debugoverlay.html#DebugOverlay
     """
     #  Qt3DRender::Render::DebugOverlay::DebugOverlay()
-    self._noteCreation(DebugOverlay, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render12DebugOverlayC1Ev',
-    ))
+    self._noteCreation(DebugOverlay, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12DebugOverlayC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

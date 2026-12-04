@@ -337,9 +337,8 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qglyphlayout.html#QGlyphLayout
     """
     #  QGlyphLayout::QGlyphLayout()
-    self._noteCreation(QGlyphLayout, lambda: Rituals.call(
-        'ritual_ZN12QGlyphLayoutC1Ev',
-    ))
+    self._noteCreation(QGlyphLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QGlyphLayoutC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGlyphLayout) -> None:
@@ -357,10 +356,9 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGlyphLayout::QGlyphLayout(const QGlyphLayout &other)
-    self._noteCreation(QGlyphLayout, lambda: Rituals.call(
-        'ritual_ZN12QGlyphLayoutC1ERKS_',
-        self._valueOf(other, 'QGlyphLayout'),
-    ))
+    self._noteCreation(QGlyphLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QGlyphLayoutC1ERKS_',
+        self._valueOf(other, 'QGlyphLayout')))
 
   @overload(object, int)
   def __init__(self, address: object, totalGlyphs: int) -> None:
@@ -385,9 +383,8 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QGlyphLayout::QGlyphLayout(char *address, int totalGlyphs)
     address = self._memoryOf(address, ctypes.c_char, True)
-    self._noteCreation(QGlyphLayout, lambda: Rituals.call(
-        'ritual_ZN12QGlyphLayoutC1EPci', address[0], totalGlyphs,
-    ))
+    self._noteCreation(QGlyphLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QGlyphLayoutC1EPci', address[0], totalGlyphs))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

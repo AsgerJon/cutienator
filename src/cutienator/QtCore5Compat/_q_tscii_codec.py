@@ -241,9 +241,8 @@ class QTsciiCodec(QTextCodec):
     Qt's own words: https://doc.qt.io/qt-6/qtsciicodec.html#QTsciiCodec
     """
     #  QTsciiCodec::QTsciiCodec()
-    self._noteCreation(QTsciiCodec, lambda: Rituals.call(
-        'ritual_ZN11QTsciiCodecC1Ev',
-    ))
+    self._noteCreation(QTsciiCodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN11QTsciiCodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

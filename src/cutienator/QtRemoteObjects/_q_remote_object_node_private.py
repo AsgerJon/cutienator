@@ -329,9 +329,9 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
       """
       #  QRemoteObjectNodePrivate::SourceInfo::SourceInfo()
       self._noteCreation(
-          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.call(
-              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev',
-          ))
+          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.callFrom(
+              'QtRemoteObjects',
+              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRemoteObjectNodePrivate.SourceInfo) -> None:
@@ -354,10 +354,10 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
       #  QRemoteObjectNodePrivate::SourceInfo::SourceInfo(const
       #      QRemoteObjectNodePrivate::SourceInfo &other)
       self._noteCreation(
-          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.call(
+          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.callFrom(
+              'QtRemoteObjects',
               'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

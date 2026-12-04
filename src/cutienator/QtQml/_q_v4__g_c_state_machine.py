@@ -267,9 +267,9 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-gcstatemachine-gcstateinfo.html#GCStateInfo
       """
       #  QV4::GCStateMachine::GCStateInfo::GCStateInfo()
-      self._noteCreation(GCStateMachine.GCStateInfo, lambda: Rituals.call(
-          'ritual_ZN3QV414GCStateMachine11GCStateInfoC1Ev',
-      ))
+      self._noteCreation(
+          GCStateMachine.GCStateInfo, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV414GCStateMachine11GCStateInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GCStateMachine.GCStateInfo) -> None:
@@ -291,10 +291,10 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::GCStateMachine::GCStateInfo::GCStateInfo(const
       #      QV4::GCStateMachine::GCStateInfo &other)
-      self._noteCreation(GCStateMachine.GCStateInfo, lambda: Rituals.call(
-          'ritual_ZN3QV414GCStateMachine11GCStateInfoC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          GCStateMachine.GCStateInfo, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN3QV414GCStateMachine11GCStateInfoC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,9 +483,8 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-gcstatemachine-steptiming.html#StepTiming
       """
       #  QV4::GCStateMachine::StepTiming::StepTiming()
-      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.call(
-          'ritual_ZN3QV414GCStateMachine10StepTimingC1Ev',
-      ))
+      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV414GCStateMachine10StepTimingC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: GCStateMachine.StepTiming) -> None:
@@ -507,10 +506,9 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::GCStateMachine::StepTiming::StepTiming(const
       #      QV4::GCStateMachine::StepTiming &other)
-      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.call(
-          'ritual_ZN3QV414GCStateMachine10StepTimingC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV414GCStateMachine10StepTimingC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -154,9 +154,8 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QIncompatibleFlag::QIncompatibleFlag(int i)
-    self._noteCreation(QIncompatibleFlag, lambda: Rituals.call(
-        'ritual_ZN17QIncompatibleFlagC1Ei', i,
-    ))
+    self._noteCreation(QIncompatibleFlag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QIncompatibleFlagC1Ei', i))
 
   @overload(THIS)
   def __init__(self, other: QIncompatibleFlag) -> None:
@@ -176,9 +175,9 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QIncompatibleFlag::QIncompatibleFlag(const QIncompatibleFlag &other)
-    self._noteCreation(QIncompatibleFlag, lambda: Rituals.call(
-        'ritual_ZN17QIncompatibleFlagC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QIncompatibleFlag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QIncompatibleFlagC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

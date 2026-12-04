@@ -132,11 +132,10 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     #  QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate *>
     #      *types, QTypeRevision version)
     types = CuteMixin._memoryOf(types, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlTypeModule8findTypeEPK5QListIP15QQmlTypePrivateE13Q'
-        'TypeRevision',
-        types[0], CuteMixin._valueOf(version),
-    )
+        'TypeRevision', types[0], CuteMixin._valueOf(version))
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -455,9 +454,8 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmltypemodule.html#QQmlTypeModule
     """
     #  QQmlTypeModule::QQmlTypeModule()
-    self._noteCreation(QQmlTypeModule, lambda: Rituals.call(
-        'ritual_ZN14QQmlTypeModuleC1Ev',
-    ))
+    self._noteCreation(QQmlTypeModule, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeModuleC1Ev'))
 
   @overload(str, int)
   def __init__(self, uri: str, majorVersion: int) -> None:
@@ -478,9 +476,9 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeModule::QQmlTypeModule(const QString &uri, quint8
     #      majorVersion)
-    self._noteCreation(QQmlTypeModule, lambda: Rituals.call(
-        'ritual_ZN14QQmlTypeModuleC1ERK7QStringh', uri, majorVersion,
-    ))
+    self._noteCreation(QQmlTypeModule, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlTypeModuleC1ERK7QStringh', uri,
+        majorVersion))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

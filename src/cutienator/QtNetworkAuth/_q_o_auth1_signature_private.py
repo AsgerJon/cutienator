@@ -319,9 +319,8 @@ class QOAuth1SignaturePrivate(QSharedData):
     https://doc.qt.io/qt-6/qoauth1signatureprivate.html
     """
     #  QOAuth1SignaturePrivate::QOAuth1SignaturePrivate()
-    self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.call(
-        'ritual_ZN23QOAuth1SignaturePrivateC1Ev',
-    ))
+    self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN23QOAuth1SignaturePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOAuth1SignaturePrivate) -> None:
@@ -342,9 +341,9 @@ class QOAuth1SignaturePrivate(QSharedData):
     """
     #  QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const
     #      QOAuth1SignaturePrivate &other)
-    self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.call(
-        'ritual_ZN23QOAuth1SignaturePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN23QOAuth1SignaturePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

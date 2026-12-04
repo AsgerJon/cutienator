@@ -128,12 +128,11 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     #  void QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem *item,
     #      int *stackingOrder)
     stackingOrder = ctypes.c_int()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9climbTreeEP13QGraphic'
-        'sItemPi',
-        CuteMixin._addressOf(item, 'QGraphicsItem'),
-        ctypes.addressof(stackingOrder),
-    )
+        'sItemPi', CuteMixin._addressOf(item, 'QGraphicsItem'),
+        ctypes.addressof(stackingOrder))
     return stackingOrder.value
 
   @staticmethod
@@ -166,12 +165,12 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     """
     #  bool QGraphicsSceneBspTreeIndexPrivate::closestItemFirst_withCache(
     #      const QGraphicsItem *item1, const QGraphicsItem *item2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate26closestItemFirst_wit'
         'hCacheEPK13QGraphicsItemS2_',
         CuteMixin._addressOf(item1, 'QGraphicsItem'),
-        CuteMixin._addressOf(item2, 'QGraphicsItem'),
-    )
+        CuteMixin._addressOf(item2, 'QGraphicsItem'))
 
   @staticmethod
   @overload(QGraphicsItem, QGraphicsItem)
@@ -204,12 +203,12 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     #  bool
     #      QGraphicsSceneBspTreeIndexPrivate::closestItemLast_withCache(const
     #      QGraphicsItem *item1, const QGraphicsItem *item2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate25closestItemLast_with'
         'CacheEPK13QGraphicsItemS2_',
         CuteMixin._addressOf(item1, 'QGraphicsItem'),
-        CuteMixin._addressOf(item2, 'QGraphicsItem'),
-    )
+        CuteMixin._addressOf(item2, 'QGraphicsItem'))
 
   @staticmethod
   @overload(object, Qt.SortOrder, bool)
@@ -251,11 +250,11 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     #      *> *itemList, Qt::SortOrder order, bool cached, bool
     #      onlyTopLevelItems)
     itemList = CuteMixin._memoryOf(itemList, ctypes.c_void_p, True)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9sortItemsEP5QListIP13'
-        'QGraphicsItemEN2Qt9SortOrderEbb',
-        itemList[0], order.value, cached, onlyTopLevelItems,
-    )
+        'QGraphicsItemEN2Qt9SortOrderEbb', itemList[0], order.value, cached,
+        onlyTopLevelItems)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -790,11 +789,10 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     #  QGraphicsSceneBspTreeIndexPrivate::
     #      QGraphicsSceneBspTreeIndexPrivate(QGraphicsScene *scene)
     self._noteCreation(
-        QGraphicsSceneBspTreeIndexPrivate, lambda: Rituals.call(
+        QGraphicsSceneBspTreeIndexPrivate, lambda: Rituals.callFrom(
+            'QtWidgets',
             'ritual_ZN33QGraphicsSceneBspTreeIndexPrivateC1EP14QGraphicsSce'
-            'ne',
-            self._addressOf(scene),
-        ))
+            'ne', self._addressOf(scene)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

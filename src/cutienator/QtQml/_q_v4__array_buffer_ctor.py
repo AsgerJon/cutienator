@@ -114,12 +114,11 @@ class ArrayBufferCtor(QV4.SharedArrayBufferCtor):
     """
     #  ReturnedValue QV4::ArrayBufferCtor::virtualCallAsConstructor(const
     #      FunctionObject *f, const Value *argv, int argc, const Value *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV415ArrayBufferCtor24virtualCallAsConstructorEPKNS_14Fu'
-        'nctionObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(newTarget),
-    )
+        'nctionObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

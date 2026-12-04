@@ -129,10 +129,9 @@ class QCoapResourceDiscoveryReply(QCoapReply):
     """
     #  QString QCoapResourceDiscoveryReply::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QCoapResourceDiscoveryReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCoap', 'ritual_ZN27QCoapResourceDiscoveryReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,10 +245,10 @@ class QCoapResourceDiscoveryReply(QCoapReply):
     """
     #  QCoapResourceDiscoveryReply::QCoapResourceDiscoveryReply(const
     #      QCoapRequest &request, QObject *parent)
-    self._noteCreation(QCoapResourceDiscoveryReply, lambda: Rituals.call(
+    self._noteCreation(QCoapResourceDiscoveryReply, lambda: Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN27QCoapResourceDiscoveryReplyC1ERK12QCoapRequestP7QObject',
-        self._valueOf(request), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(request), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

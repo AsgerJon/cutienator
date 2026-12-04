@@ -114,9 +114,9 @@ class ElseItem(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtTaskTree::ElseItem::ElseItem(const ElseItem &other)
-    self._noteCreation(ElseItem, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree8ElseItemC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(ElseItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8ElseItemC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

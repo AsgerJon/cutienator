@@ -149,10 +149,9 @@ class QPixmapFilter(QObject):
       The text Qt gave back.
     """
     #  QString QPixmapFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QPixmapFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QPixmapFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,10 +305,9 @@ class QPixmapFilter(QObject):
       object.
     """
     #  QPixmapFilter::QPixmapFilter(FilterType type, QObject *parent)
-    self._noteCreation(QPixmapFilter, lambda: Rituals.call(
-        'ritual_ZN13QPixmapFilterC1ENS_10FilterTypeEP7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPixmapFilter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QPixmapFilterC1ENS_10FilterTypeEP7QObject',
+        type.value, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

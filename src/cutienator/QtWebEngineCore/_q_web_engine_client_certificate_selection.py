@@ -197,10 +197,10 @@ class QWebEngineClientCertificateSelection(CuteMixin, metaclass=MetaCute):
     #      QWebEngineClientCertificateSelection(const
     #      QWebEngineClientCertificateSelection &a0)
     self._noteCreation(
-        QWebEngineClientCertificateSelection, lambda: Rituals.call(
+        QWebEngineClientCertificateSelection, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN36QWebEngineClientCertificateSelectionC1ERKS_',
-            self._valueOf(a0),
-        ))
+            self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

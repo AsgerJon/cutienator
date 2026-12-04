@@ -131,9 +131,8 @@ class QSortPolicyForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsortpolicyforeign.html#QSortPolicyForeign
     """
     #  QSortPolicyForeign::QSortPolicyForeign()
-    self._noteCreation(QSortPolicyForeign, lambda: Rituals.call(
-        'ritual_ZN18QSortPolicyForeignC1Ev',
-    ))
+    self._noteCreation(QSortPolicyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QSortPolicyForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSortPolicyForeign) -> None:
@@ -154,9 +153,9 @@ class QSortPolicyForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSortPolicyForeign::QSortPolicyForeign(const QSortPolicyForeign
     #      &other)
-    self._noteCreation(QSortPolicyForeign, lambda: Rituals.call(
-        'ritual_ZN18QSortPolicyForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSortPolicyForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QSortPolicyForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

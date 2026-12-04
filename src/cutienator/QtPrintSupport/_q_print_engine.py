@@ -302,9 +302,8 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#QPrintEngine
     """
     #  QPrintEngine::QPrintEngine()
-    self._noteCreation(QPrintEngine, lambda: Rituals.call(
-        'ritual_ZN12QPrintEngineC1Ev',
-    ))
+    self._noteCreation(QPrintEngine, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrintEngineC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

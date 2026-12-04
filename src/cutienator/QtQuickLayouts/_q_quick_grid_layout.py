@@ -139,10 +139,9 @@ class QQuickGridLayout(QQuickGridLayoutBase):
       The text Qt gave back.
     """
     #  QString QQuickGridLayout::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickGridLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN16QQuickGridLayout2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,10 +437,9 @@ class QQuickGridLayout(QQuickGridLayoutBase):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGridLayout::QQuickGridLayout(QQuickItem *parent)
-    self._noteCreation(QQuickGridLayout, lambda: Rituals.call(
-        'ritual_ZN16QQuickGridLayoutC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickGridLayout, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN16QQuickGridLayoutC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

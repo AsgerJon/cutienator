@@ -191,9 +191,8 @@ class QDomNotation(QDomNode):
     Qt's own words: https://doc.qt.io/qt-6/qdomnotation.html#QDomNotation
     """
     #  QDomNotation::QDomNotation()
-    self._noteCreation(QDomNotation, lambda: Rituals.call(
-        'ritual_ZN12QDomNotationC1Ev',
-    ))
+    self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNotationC1Ev'))
 
   @overload(THIS)
   def __init__(self, notation: QDomNotation) -> None:
@@ -211,9 +210,8 @@ class QDomNotation(QDomNode):
       Python's own.
     """
     #  QDomNotation::QDomNotation(const QDomNotation &notation)
-    self._noteCreation(QDomNotation, lambda: Rituals.call(
-        'ritual_ZN12QDomNotationC1ERKS_', self._valueOf(notation),
-    ))
+    self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNotationC1ERKS_', self._valueOf(notation)))
 
   @overload(QDomNotationPrivate)
   @overload(NoneType)
@@ -233,10 +231,9 @@ class QDomNotation(QDomNode):
       object.
     """
     #  QDomNotation::QDomNotation(QDomNotationPrivate *a0)
-    self._noteCreation(QDomNotation, lambda: Rituals.call(
-        'ritual_ZN12QDomNotationC1EP19QDomNotationPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN12QDomNotationC1EP19QDomNotationPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

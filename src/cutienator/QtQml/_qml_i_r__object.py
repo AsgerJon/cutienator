@@ -143,11 +143,10 @@ class Object(CuteMixin, metaclass=MetaCute):
     """
     #  QString QmlIR::Object::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN5QmlIR6Object2trEPKcS2_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6Object2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -825,9 +824,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmlir-object.html#Object
     """
     #  QmlIR::Object::Object()
-    self._noteCreation(Object, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6ObjectC1Ev',
-    ))
+    self._noteCreation(Object, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6ObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Object) -> None:
@@ -845,9 +843,8 @@ class Object(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QmlIR::Object::Object(const QmlIR::Object &other)
-    self._noteCreation(Object, lambda: Rituals.call(
-        'ritual_ZN5QmlIR6ObjectC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Object, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR6ObjectC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

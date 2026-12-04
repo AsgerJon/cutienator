@@ -135,10 +135,9 @@ class QRestAccessManager(QObject):
       The text Qt gave back.
     """
     #  QString QRestAccessManager::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QRestAccessManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN18QRestAccessManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,10 +255,10 @@ class QRestAccessManager(QObject):
     """
     #  QRestAccessManager::QRestAccessManager(QNetworkAccessManager *manager,
     #      QObject *parent)
-    self._noteCreation(QRestAccessManager, lambda: Rituals.call(
+    self._noteCreation(QRestAccessManager, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN18QRestAccessManagerC1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(manager), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

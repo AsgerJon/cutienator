@@ -229,9 +229,9 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
       own.
     """
     #  QImageVideoBuffer::QImageVideoBuffer(QImage image)
-    self._noteCreation(QImageVideoBuffer, lambda: Rituals.call(
-        'ritual_ZN17QImageVideoBufferC1E6QImage', self._valueOf(image),
-    ))
+    self._noteCreation(QImageVideoBuffer, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QImageVideoBufferC1E6QImage',
+        self._valueOf(image)))
 
   @overload(THIS)
   def __init__(self, other: QImageVideoBuffer) -> None:
@@ -251,9 +251,9 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
       Python's own.
     """
     #  QImageVideoBuffer::QImageVideoBuffer(const QImageVideoBuffer &other)
-    self._noteCreation(QImageVideoBuffer, lambda: Rituals.call(
-        'ritual_ZN17QImageVideoBufferC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QImageVideoBuffer, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN17QImageVideoBufferC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

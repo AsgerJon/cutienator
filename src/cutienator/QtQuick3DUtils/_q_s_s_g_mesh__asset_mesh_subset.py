@@ -284,9 +284,8 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmesh-assetmeshsubset.html#AssetMeshSubset
     """
     #  QSSGMesh::AssetMeshSubset::AssetMeshSubset()
-    self._noteCreation(AssetMeshSubset, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh15AssetMeshSubsetC1Ev',
-    ))
+    self._noteCreation(AssetMeshSubset, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh15AssetMeshSubsetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AssetMeshSubset) -> None:
@@ -307,9 +306,9 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::AssetMeshSubset::AssetMeshSubset(const
     #      QSSGMesh::AssetMeshSubset &other)
-    self._noteCreation(AssetMeshSubset, lambda: Rituals.call(
-        'ritual_ZN8QSSGMesh15AssetMeshSubsetC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(AssetMeshSubset, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh15AssetMeshSubsetC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

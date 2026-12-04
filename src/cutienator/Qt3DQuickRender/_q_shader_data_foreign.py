@@ -146,9 +146,8 @@ class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qshaderdataforeign.html#QShaderDataForeign
     """
     #  QShaderDataForeign::QShaderDataForeign()
-    self._noteCreation(QShaderDataForeign, lambda: Rituals.call(
-        'ritual_ZN18QShaderDataForeignC1Ev',
-    ))
+    self._noteCreation(QShaderDataForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QShaderDataForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShaderDataForeign) -> None:
@@ -169,9 +168,9 @@ class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderDataForeign::QShaderDataForeign(const QShaderDataForeign
     #      &other)
-    self._noteCreation(QShaderDataForeign, lambda: Rituals.call(
-        'ritual_ZN18QShaderDataForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShaderDataForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN18QShaderDataForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

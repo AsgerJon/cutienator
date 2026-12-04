@@ -147,10 +147,10 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     """
     #  QString qdesigner_internal::QDesignerWidgetItem::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QLayout, QWidget)
@@ -195,12 +195,12 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     """
     #  bool qdesigner_internal::QDesignerWidgetItem::check(const QLayout
     #      *layout, QWidget *w, Qt::Orientations *ptrToOrientations)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem5checkEPK7QLayou'
         'tP7QWidgetP6QFlagsIN2Qt11OrientationEE',
         CuteMixin._addressOf(layout), CuteMixin._addressOf(w),
-        ptrToOrientations,
-    )
+        ptrToOrientations)
 
   @staticmethod
   def install() -> None:
@@ -211,9 +211,9 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerwidgetitem.html
     """
     #  void qdesigner_internal::QDesignerWidgetItem::install()
-    Rituals.call(
-        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv',
-    )
+    Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv')
 
   @staticmethod
   def deinstall() -> None:
@@ -224,9 +224,9 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerwidgetitem.html
     """
     #  void qdesigner_internal::QDesignerWidgetItem::deinstall()
-    Rituals.call(
-        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv',
-    )
+    Rituals.callFrom(
+        'QtDesigner',
+        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv')
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -258,11 +258,11 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     """
     #  bool qdesigner_internal::QDesignerWidgetItem::isContainer(const
     #      QDesignerFormEditorInterface *core, QWidget *w)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem11isContainerEPK'
         '28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-    )
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
 
   @staticmethod
   @overload(QLayout, QWidget)
@@ -294,11 +294,11 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     """
     #  bool qdesigner_internal::QDesignerWidgetItem::subjectToStretch(const
     #      QLayout *layout, QWidget *w)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem16subjectToStret'
-        'chEPK7QLayoutP7QWidget',
-        CuteMixin._addressOf(layout), CuteMixin._addressOf(w),
-    )
+        'chEPK7QLayoutP7QWidget', CuteMixin._addressOf(layout),
+        CuteMixin._addressOf(w))
 
   @overload()
   def subjectToStretch(self) -> bool:
@@ -743,11 +743,11 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     """
     #  qdesigner_internal::QDesignerWidgetItem::QDesignerWidgetItem(const
     #      QLayout *containingLayout, QWidget *w, Qt::Orientations o)
-    self._noteCreation(QDesignerWidgetItem, lambda: Rituals.call(
+    self._noteCreation(QDesignerWidgetItem, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItemC1EPK7QLayoutP7Q'
         'Widget6QFlagsIN2Qt11OrientationEE',
-        self._addressOf(containingLayout), self._addressOf(w), o.value,
-    ))
+        self._addressOf(containingLayout), self._addressOf(w), o.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

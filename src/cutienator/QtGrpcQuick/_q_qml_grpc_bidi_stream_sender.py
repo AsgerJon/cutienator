@@ -128,10 +128,9 @@ class QQmlGrpcBidiStreamSender(QObject):
     """
     #  QString QQmlGrpcBidiStreamSender::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QQmlGrpcBidiStreamSender2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN24QQmlGrpcBidiStreamSender2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,10 +227,10 @@ class QQmlGrpcBidiStreamSender(QObject):
     """
     #  QQmlGrpcBidiStreamSender::QQmlGrpcBidiStreamSender(QGrpcBidiStream
     #      *stream, QObject *parent)
-    self._noteCreation(QQmlGrpcBidiStreamSender, lambda: Rituals.call(
+    self._noteCreation(QQmlGrpcBidiStreamSender, lambda: Rituals.callFrom(
+        'QtGrpcQuick',
         'ritual_ZN24QQmlGrpcBidiStreamSenderC1EP15QGrpcBidiStreamP7QObject',
-        self._addressOf(stream), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(stream), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

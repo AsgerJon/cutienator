@@ -331,10 +331,10 @@ class QQuickNativeIconLoader(QQuickPixmap):
     """
     #  QQuickNativeIconLoader::QQuickNativeIconLoader(int slot, QObject
     #      *parent)
-    self._noteCreation(QQuickNativeIconLoader, lambda: Rituals.call(
-        'ritual_ZN22QQuickNativeIconLoaderC1EiP7QObject',
-        slot, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickNativeIconLoader, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
+        'ritual_ZN22QQuickNativeIconLoaderC1EiP7QObject', slot,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

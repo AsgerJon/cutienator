@@ -129,10 +129,9 @@ class QHelpSearchResultWidget(QWidget):
     """
     #  QString QHelpSearchResultWidget::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QHelpSearchResultWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN23QHelpSearchResultWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +241,10 @@ class QHelpSearchResultWidget(QWidget):
     """
     #  QHelpSearchResultWidget::QHelpSearchResultWidget(QHelpSearchEngine
     #      *engine)
-    self._noteCreation(QHelpSearchResultWidget, lambda: Rituals.call(
+    self._noteCreation(QHelpSearchResultWidget, lambda: Rituals.callFrom(
+        'QtHelp',
         'ritual_ZN23QHelpSearchResultWidgetC1EP17QHelpSearchEngine',
-        self._addressOf(engine),
-    ))
+        self._addressOf(engine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

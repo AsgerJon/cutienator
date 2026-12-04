@@ -145,10 +145,9 @@ class QAbstractButton(QWidget):
       The text Qt gave back.
     """
     #  QString QAbstractButton::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QAbstractButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QAbstractButton2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,9 +632,9 @@ class QAbstractButton(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractButton::QAbstractButton(QWidget *parent)
-    self._noteCreation(QAbstractButton, lambda: Rituals.call(
-        'ritual_ZN15QAbstractButtonC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QAbstractButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QAbstractButtonC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(QAbstractButtonPrivate)
   @overload(QAbstractButtonPrivate, QWidget)
@@ -666,10 +665,10 @@ class QAbstractButton(QWidget):
     """
     #  QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
     #      *parent)
-    self._noteCreation(QAbstractButton, lambda: Rituals.call(
+    self._noteCreation(QAbstractButton, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

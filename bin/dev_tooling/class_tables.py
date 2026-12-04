@@ -46,12 +46,16 @@ CTYPES_NUMBERS = {
     'size_t': 'c_size_t', 'float': 'c_float', 'double': 'c_double',
 }
 
-#  The names Python has for the kinds of list of a number that Python
-#  has a class for: Qt's 'QList<int>' is 'QList[int]' and its
-#  'QList<qreal>' 'QList[float]'. Every other kind of a number is named
-#  by the number as Qt writes it, as "QList['quint32']"; see
+#  The names Python has for the specializations of lists of a number that
+#  Python has a class for: Qt's 'QList<int>' is 'QList[int]' and its
+#  'QList<qreal>' 'QList[float]'. Every other number is named by
+#  the number as Qt writes it, as "QList['quint32']"; see
 #  'ListExpert.getNumberKinds'.
 NUMBER_LISTS = {'int': 'QList[int]', 'qreal': 'QList[float]'}
+#  How a side of a map of numbers is named, as the list of the number
+#  is: Qt's 'int' and 'qreal' are Python's 'int' and 'float'; every
+#  other number is named as Qt writes it, as "'quint32'".
+NUMBER_SIDES = {'int': 'int', 'qreal': 'float'}
 
 #  The words Python has for the names of Qt that are words of Python in
 #  an enum.
@@ -87,7 +91,7 @@ LISTED_FIRST = dict(
     ),
 )
 
-#  The rituals each kind of list and of map has, by their role; a kind
-#  lacking one is not made.
+#  The rituals each specialization of a list and of a map has, by their role;
+#  a specialization lacking one is not made.
 LIST_ROLES = ('make', 'add', 'size', 'at', 'drop')
 MAP_ROLES = ('make', 'put', 'size', 'key', 'value', 'has', 'get', 'drop')

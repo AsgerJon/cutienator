@@ -102,10 +102,10 @@ class ArrayObject(QV4.Object):
     """
     #  Heap::InternalClass
     #      *QV4::ArrayObject::defaultInternalClass(QV4::EngineBase *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV411ArrayObject20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -137,11 +137,10 @@ class ArrayObject(QV4.Object):
     """
     #  QV4::Object *QV4::ArrayObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV411ArrayObject16defaultPrototypeEPNS_15ExecutionEngine'
-        'E',
-        CuteMixin._addressOf(e),
-    )
+        'E', CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -162,10 +161,10 @@ class ArrayObject(QV4.Object):
       object.
     """
     #  qint64 QV4::ArrayObject::virtualGetLength(const Managed *m)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV411ArrayObject16virtualGetLengthEPKNS_7ManagedE',
-        CuteMixin._addressOf(m),
-    )
+        CuteMixin._addressOf(m))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

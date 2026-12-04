@@ -393,9 +393,8 @@ class Q3DSceneChangeBitField(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/q3dscenechangebitfield.html#Q3DSceneChangeBitField
     """
     #  Q3DSceneChangeBitField::Q3DSceneChangeBitField()
-    self._noteCreation(Q3DSceneChangeBitField, lambda: Rituals.call(
-        'ritual_ZN22Q3DSceneChangeBitFieldC1Ev',
-    ))
+    self._noteCreation(Q3DSceneChangeBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22Q3DSceneChangeBitFieldC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Q3DSceneChangeBitField) -> None:
@@ -416,9 +415,9 @@ class Q3DSceneChangeBitField(CuteMixin, metaclass=MetaCute):
     """
     #  Q3DSceneChangeBitField::Q3DSceneChangeBitField(const
     #      Q3DSceneChangeBitField &other)
-    self._noteCreation(Q3DSceneChangeBitField, lambda: Rituals.call(
-        'ritual_ZN22Q3DSceneChangeBitFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(Q3DSceneChangeBitField, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22Q3DSceneChangeBitFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

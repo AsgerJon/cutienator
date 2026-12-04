@@ -680,9 +680,8 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetaobjectbuilder.html#QMetaObjectBuilder
     """
     #  QMetaObjectBuilder::QMetaObjectBuilder()
-    self._noteCreation(QMetaObjectBuilder, lambda: Rituals.call(
-        'ritual_ZN18QMetaObjectBuilderC1Ev',
-    ))
+    self._noteCreation(QMetaObjectBuilder, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMetaObjectBuilderC1Ev'))
 
   @overload(QMetaObject)
   @overload(NoneType)
@@ -715,11 +714,10 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaObjectBuilder::QMetaObjectBuilder(const QMetaObject *prototype,
     #      QMetaObjectBuilder::AddMembers members)
-    self._noteCreation(QMetaObjectBuilder, lambda: Rituals.call(
+    self._noteCreation(QMetaObjectBuilder, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QMetaObjectBuilderC1EPK11QMetaObject6QFlagsINS_9AddMemb'
-        'erEE',
-        self._addressOf(prototype, 'QMetaObject'), members.value,
-    ))
+        'erEE', self._addressOf(prototype, 'QMetaObject'), members.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

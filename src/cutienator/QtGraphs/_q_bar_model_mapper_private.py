@@ -433,9 +433,8 @@ class QBarModelMapperPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qbarmodelmapperprivate.html#QBarModelMapperPrivate
     """
     #  QBarModelMapperPrivate::QBarModelMapperPrivate()
-    self._noteCreation(QBarModelMapperPrivate, lambda: Rituals.call(
-        'ritual_ZN22QBarModelMapperPrivateC1Ev',
-    ))
+    self._noteCreation(QBarModelMapperPrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN22QBarModelMapperPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1052,9 +1052,8 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlLocaleValueType::QQmlLocaleValueType(const QString &name)
-    self._noteCreation(QQmlLocaleValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlLocaleValueTypeC1ERK7QString', name,
-    ))
+    self._noteCreation(QQmlLocaleValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlLocaleValueTypeC1ERK7QString', name))
 
   @overload(THIS)
   def __init__(self, other: QQmlLocaleValueType) -> None:
@@ -1075,9 +1074,9 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlLocaleValueType::QQmlLocaleValueType(const QQmlLocaleValueType
     #      &other)
-    self._noteCreation(QQmlLocaleValueType, lambda: Rituals.call(
-        'ritual_ZN19QQmlLocaleValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlLocaleValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlLocaleValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

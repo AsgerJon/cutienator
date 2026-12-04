@@ -114,9 +114,8 @@ class quint128(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/quint128.html#quint128
     """
     #  quint128::quint128()
-    self._noteCreation(quint128, lambda: Rituals.call(
-        'ritual_ZN8quint128C1Ev',
-    ))
+    self._noteCreation(quint128, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN8quint128C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: quint128) -> None:
@@ -134,9 +133,8 @@ class quint128(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  quint128::quint128(const quint128 &other)
-    self._noteCreation(quint128, lambda: Rituals.call(
-        'ritual_ZN8quint128C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(quint128, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN8quint128C1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

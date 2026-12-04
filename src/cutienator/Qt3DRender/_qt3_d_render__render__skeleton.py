@@ -797,9 +797,8 @@ class Skeleton(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-skeleton.html#Skeleton
     """
     #  Qt3DRender::Render::Skeleton::Skeleton()
-    self._noteCreation(Skeleton, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render8SkeletonC1Ev',
-    ))
+    self._noteCreation(Skeleton, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8SkeletonC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

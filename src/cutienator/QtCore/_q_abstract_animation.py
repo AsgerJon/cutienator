@@ -170,10 +170,9 @@ class QAbstractAnimation(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QAbstractAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,10 +496,9 @@ class QAbstractAnimation(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractAnimation::QAbstractAnimation(QObject *parent)
-    self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
-        'ritual_ZN18QAbstractAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QAbstractAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAbstractAnimationPrivate)
   @overload(QAbstractAnimationPrivate, QObject)
@@ -531,11 +529,10 @@ class QAbstractAnimation(QObject):
     """
     #  QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
     #      QObject *parent)
-    self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
+    self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QAbstractAnimationC1ER25QAbstractAnimationPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

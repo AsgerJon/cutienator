@@ -120,10 +120,10 @@ class QAnimationGroup(QObject):
     """
     #  QString Qt3DAnimation::QAnimationGroup::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QAnimationGroup2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +316,10 @@ class QAnimationGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DAnimation::QAnimationGroup::QAnimationGroup(QObject *parent)
-    self._noteCreation(QAnimationGroup, lambda: Rituals.call(
+    self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

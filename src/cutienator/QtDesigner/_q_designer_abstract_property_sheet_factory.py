@@ -133,10 +133,10 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
     """
     #  QString QDesignerAbstractPropertySheetFactory::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN37QDesignerAbstractPropertySheetFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,11 +326,10 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
     #  QDesignerAbstractPropertySheetFactory::
     #      QDesignerAbstractPropertySheetFactory(QExtensionManager *parent)
     self._noteCreation(
-        QDesignerAbstractPropertySheetFactory, lambda: Rituals.call(
+        QDesignerAbstractPropertySheetFactory, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN37QDesignerAbstractPropertySheetFactoryC1EP17QExtensi'
-            'onManager',
-            self._addressOf(parent),
-        ))
+            'onManager', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

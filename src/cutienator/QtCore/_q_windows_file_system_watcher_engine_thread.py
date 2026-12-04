@@ -130,10 +130,10 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
     """
     #  QString QWindowsFileSystemWatcherEngineThread::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN37QWindowsFileSystemWatcherEngineThread2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,9 +245,9 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
     #  QWindowsFileSystemWatcherEngineThread::
     #      QWindowsFileSystemWatcherEngineThread()
     self._noteCreation(
-        QWindowsFileSystemWatcherEngineThread, lambda: Rituals.call(
-            'ritual_ZN37QWindowsFileSystemWatcherEngineThreadC1Ev',
-        ))
+        QWindowsFileSystemWatcherEngineThread, lambda: Rituals.callFrom(
+            'QtCore',
+            'ritual_ZN37QWindowsFileSystemWatcherEngineThreadC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

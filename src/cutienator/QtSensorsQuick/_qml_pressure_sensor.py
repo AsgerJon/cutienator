@@ -125,10 +125,9 @@ class QmlPressureSensor(QmlSensor):
       The text Qt gave back.
     """
     #  QString QmlPressureSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QmlPressureSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlPressureSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,10 +283,9 @@ class QmlPressureSensor(QmlSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QmlPressureSensor::QmlPressureSensor(QObject *parent)
-    self._noteCreation(QmlPressureSensor, lambda: Rituals.call(
-        'ritual_ZN17QmlPressureSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QmlPressureSensor, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlPressureSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

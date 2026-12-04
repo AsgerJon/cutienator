@@ -312,10 +312,9 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
     """
     #  QString QQuick3DSpecularGlossyMaterial::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN30QQuick3DSpecularGlossyMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN30QQuick3DSpecularGlossyMaterial2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float)
@@ -334,9 +333,9 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
       Passed on as it is.
     """
     #  float QQuick3DSpecularGlossyMaterial::ensureNormalized(float val)
-    return Rituals.call(
-        'ritual_ZN30QQuick3DSpecularGlossyMaterial16ensureNormalizedEf', val,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN30QQuick3DSpecularGlossyMaterial16ensureNormalizedEf', val)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5319,10 +5318,11 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
     """
     #  QQuick3DSpecularGlossyMaterial::QQuick3DSpecularGlossyMaterial(
     #      QQuick3DObject *parent)
-    self._noteCreation(QQuick3DSpecularGlossyMaterial, lambda: Rituals.call(
-        'ritual_ZN30QQuick3DSpecularGlossyMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QQuick3DSpecularGlossyMaterial, lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN30QQuick3DSpecularGlossyMaterialC1EP14QQuick3DObject',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

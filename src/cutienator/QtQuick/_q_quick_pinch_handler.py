@@ -143,10 +143,9 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
       The text Qt gave back.
     """
     #  QString QQuickPinchHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickPinchHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickPinchHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -716,10 +715,9 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPinchHandler::QQuickPinchHandler(QQuickItem *parent)
-    self._noteCreation(QQuickPinchHandler, lambda: Rituals.call(
-        'ritual_ZN18QQuickPinchHandlerC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickPinchHandler, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickPinchHandlerC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

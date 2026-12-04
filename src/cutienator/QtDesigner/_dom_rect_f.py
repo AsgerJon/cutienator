@@ -374,9 +374,8 @@ class DomRectF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domrectf.html#DomRectF
     """
     #  DomRectF::DomRectF()
-    self._noteCreation(DomRectF, lambda: Rituals.call(
-        'ritual_ZN8DomRectFC1Ev',
-    ))
+    self._noteCreation(DomRectF, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN8DomRectFC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

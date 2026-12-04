@@ -124,10 +124,9 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
     """
     #  QString Qt3DRender::QScreenRayCaster::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender16QScreenRayCaster2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QScreenRayCaster2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,10 +256,10 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QScreenRayCaster::QScreenRayCaster(QNode *parent)
-    self._noteCreation(QScreenRayCaster, lambda: Rituals.call(
+    self._noteCreation(QScreenRayCaster, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QScreenRayCasterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
@@ -291,11 +290,11 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
     """
     #  Qt3DRender::QScreenRayCaster::QScreenRayCaster(
     #      QAbstractRayCasterPrivate &dd, QNode *parent)
-    self._noteCreation(QScreenRayCaster, lambda: Rituals.call(
+    self._noteCreation(QScreenRayCaster, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender16QScreenRayCasterC1ERNS_25QAbstractRayCaster'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

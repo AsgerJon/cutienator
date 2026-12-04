@@ -129,9 +129,8 @@ class FunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-functionobjectoffsetstruct.html
     """
     #  QV4::Heap::FunctionObjectOffsetStruct::FunctionObjectOffsetStruct()
-    self._noteCreation(FunctionObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1Ev',
-    ))
+    self._noteCreation(FunctionObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: FunctionObjectOffsetStruct) -> None:
@@ -153,10 +152,9 @@ class FunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::FunctionObjectOffsetStruct::FunctionObjectOffsetStruct(
     #      const QV4::Heap::FunctionObjectOffsetStruct &other)
-    self._noteCreation(FunctionObjectOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::FunctionObjectOffsetStruct'),
-    ))
+    self._noteCreation(FunctionObjectOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::FunctionObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

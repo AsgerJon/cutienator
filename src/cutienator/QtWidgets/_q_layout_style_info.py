@@ -427,9 +427,8 @@ class QLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlayoutstyleinfo.html#QLayoutStyleInfo
     """
     #  QLayoutStyleInfo::QLayoutStyleInfo()
-    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN16QLayoutStyleInfoC1Ev',
-    ))
+    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QLayoutStyleInfoC1Ev'))
 
   @overload(QStyle, QWidget)
   @overload(QStyle, NoneType)
@@ -459,10 +458,9 @@ class QLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QLayoutStyleInfo::QLayoutStyleInfo(QStyle *style, QWidget *widget)
-    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN16QLayoutStyleInfoC1EP6QStyleP7QWidget',
-        self._addressOf(style), self._addressOf(widget),
-    ))
+    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QLayoutStyleInfoC1EP6QStyleP7QWidget',
+        self._addressOf(style), self._addressOf(widget)))
 
   @overload(THIS)
   def __init__(self, other: QLayoutStyleInfo) -> None:
@@ -481,9 +479,9 @@ class QLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLayoutStyleInfo::QLayoutStyleInfo(const QLayoutStyleInfo &other)
-    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.call(
-        'ritual_ZN16QLayoutStyleInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLayoutStyleInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN16QLayoutStyleInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

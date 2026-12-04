@@ -185,9 +185,9 @@ class QRhiBackingStore(QRasterBackingStore):
       object.
     """
     #  QRhiBackingStore::QRhiBackingStore(QWindow *window)
-    self._noteCreation(QRhiBackingStore, lambda: Rituals.call(
-        'ritual_ZN16QRhiBackingStoreC1EP7QWindow', self._addressOf(window),
-    ))
+    self._noteCreation(QRhiBackingStore, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QRhiBackingStoreC1EP7QWindow',
+        self._addressOf(window)))
 
   @overload(THIS)
   def __init__(self, other: QRhiBackingStore) -> None:
@@ -206,9 +206,8 @@ class QRhiBackingStore(QRasterBackingStore):
       Python's own.
     """
     #  QRhiBackingStore::QRhiBackingStore(const QRhiBackingStore &other)
-    self._noteCreation(QRhiBackingStore, lambda: Rituals.call(
-        'ritual_ZN16QRhiBackingStoreC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiBackingStore, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QRhiBackingStoreC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

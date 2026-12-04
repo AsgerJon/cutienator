@@ -448,9 +448,9 @@ class QAnimationControllerPrivate(QObjectPrivate):
     """
     #  Qt3DAnimation::QAnimationControllerPrivate::
     #      QAnimationControllerPrivate()
-    self._noteCreation(QAnimationControllerPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation27QAnimationControllerPrivateC1Ev',
-    ))
+    self._noteCreation(QAnimationControllerPrivate, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation27QAnimationControllerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

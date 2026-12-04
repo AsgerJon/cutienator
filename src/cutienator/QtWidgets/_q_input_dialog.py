@@ -157,10 +157,9 @@ class QInputDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QInputDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QInputDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QInputDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -236,13 +235,12 @@ class QInputDialog(QDialog):
     #      &text, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
     #      inputMethodHints)
     ok = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialog7getTextEP7QWidgetRK7QStringS4_N9QLineEdit8'
         'EchoModeES4_Pb6QFlagsIN2Qt10WindowTypeEES8_INS9_15InputMethodHintE'
-        'E',
-        CuteMixin._addressOf(parent), title, label, echo.value, text,
-        ctypes.addressof(ok), flags.value, inputMethodHints.value,
-    )
+        'E', CuteMixin._addressOf(parent), title, label, echo.value, text,
+        ctypes.addressof(ok), flags.value, inputMethodHints.value)
     return given, ok.value
 
   @staticmethod
@@ -304,12 +302,12 @@ class QInputDialog(QDialog):
     #      &title, const QString &label, const QString &text, bool *ok,
     #      Qt::WindowFlags flags, Qt::InputMethodHints inputMethodHints)
     ok = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialog16getMultiLineTextEP7QWidgetRK7QStringS4_S4'
         '_Pb6QFlagsIN2Qt10WindowTypeEES6_INS7_15InputMethodHintEE',
         CuteMixin._addressOf(parent), title, label, text,
-        ctypes.addressof(ok), flags.value, inputMethodHints.value,
-    )
+        ctypes.addressof(ok), flags.value, inputMethodHints.value)
     return given, ok.value
 
   @staticmethod
@@ -390,13 +388,13 @@ class QInputDialog(QDialog):
     #      editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
     #      inputMethodHints)
     ok = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialog7getItemEP7QWidgetRK7QStringS4_RK5QListIS2_'
         'EibPb6QFlagsIN2Qt10WindowTypeEESA_INSB_15InputMethodHintEE',
         CuteMixin._addressOf(parent), title, label,
         CuteMixin._valueOf(items), current, editable, ctypes.addressof(ok),
-        flags.value, inputMethodHints.value,
-    )
+        flags.value, inputMethodHints.value)
     return given, ok.value
 
   @staticmethod
@@ -468,12 +466,11 @@ class QInputDialog(QDialog):
     #      QString &label, int value, int minValue, int maxValue, int step,
     #      bool *ok, Qt::WindowFlags flags)
     ok = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialog6getIntEP7QWidgetRK7QStringS4_iiiiPb6QFlags'
-        'IN2Qt10WindowTypeEE',
-        CuteMixin._addressOf(parent), title, label, value, minValue,
-        maxValue, step, ctypes.addressof(ok), flags.value,
-    )
+        'IN2Qt10WindowTypeEE', CuteMixin._addressOf(parent), title, label,
+        value, minValue, maxValue, step, ctypes.addressof(ok), flags.value)
     return given, ok.value
 
   @staticmethod
@@ -557,12 +554,12 @@ class QInputDialog(QDialog):
     #      maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double
     #      step)
     ok = ctypes.c_bool()
-    given = Rituals.call(
+    given = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialog9getDoubleEP7QWidgetRK7QStringS4_dddiPb6QFl'
-        'agsIN2Qt10WindowTypeEEd',
-        CuteMixin._addressOf(parent), title, label, value, minValue,
-        maxValue, decimals, ctypes.addressof(ok), flags.value, step,
-    )
+        'agsIN2Qt10WindowTypeEEd', CuteMixin._addressOf(parent), title,
+        label, value, minValue, maxValue, decimals, ctypes.addressof(ok),
+        flags.value, step)
     return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1349,10 +1346,10 @@ class QInputDialog(QDialog):
       Qt.WindowFlags().
     """
     #  QInputDialog::QInputDialog(QWidget *parent, Qt::WindowFlags flags)
-    self._noteCreation(QInputDialog, lambda: Rituals.call(
+    self._noteCreation(QInputDialog, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QInputDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value,
-    ))
+        self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

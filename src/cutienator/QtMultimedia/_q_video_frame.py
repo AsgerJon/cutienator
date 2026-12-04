@@ -353,9 +353,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qvideoframe-paintoptions.html#PaintOptions
       """
       #  QVideoFrame::PaintOptions::PaintOptions()
-      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.call(
-          'ritual_ZN11QVideoFrame12PaintOptionsC1Ev',
-      ))
+      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QVideoFrame.PaintOptions) -> None:
@@ -376,10 +375,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       """
       #  QVideoFrame::PaintOptions::PaintOptions(const
       #      QVideoFrame::PaintOptions &other)
-      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.call(
-          'ritual_ZN11QVideoFrame12PaintOptionsC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.callFrom(
+          'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -987,9 +985,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
     """
     #  QVideoFrame::QVideoFrame()
-    self._noteCreation(QVideoFrame, lambda: Rituals.call(
-        'ritual_ZN11QVideoFrameC1Ev',
-    ))
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN11QVideoFrameC1Ev'))
 
   @overload(QVideoFrameFormat)
   def __init__(self, format: QVideoFrameFormat) -> None:
@@ -1007,10 +1004,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVideoFrame::QVideoFrame(const QVideoFrameFormat &format)
-    self._noteCreation(QVideoFrame, lambda: Rituals.call(
-        'ritual_ZN11QVideoFrameC1ERK17QVideoFrameFormat',
-        self._valueOf(format),
-    ))
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK17QVideoFrameFormat',
+        self._valueOf(format)))
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
@@ -1028,9 +1024,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QVideoFrame::QVideoFrame(const QImage &image)
-    self._noteCreation(QVideoFrame, lambda: Rituals.call(
-        'ritual_ZN11QVideoFrameC1ERK6QImage', self._valueOf(image),
-    ))
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK6QImage',
+        self._valueOf(image)))
 
   @overload(THIS)
   def __init__(self, other: QVideoFrame) -> None:
@@ -1048,9 +1044,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVideoFrame::QVideoFrame(const QVideoFrame &other)
-    self._noteCreation(QVideoFrame, lambda: Rituals.call(
-        'ritual_ZN11QVideoFrameC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QAbstractVideoBuffer, QVideoFrameFormat)
   @overload(NoneType, QVideoFrameFormat)
@@ -1079,11 +1075,10 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoFrame::QVideoFrame(QAbstractVideoBuffer *buffer, const
     #      QVideoFrameFormat &format)
-    self._noteCreation(QVideoFrame, lambda: Rituals.call(
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN11QVideoFrameC1EP20QAbstractVideoBufferRK17QVideoFrameFor'
-        'mat',
-        self._addressOf(buffer), self._valueOf(format),
-    ))
+        'mat', self._addressOf(buffer), self._valueOf(format)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

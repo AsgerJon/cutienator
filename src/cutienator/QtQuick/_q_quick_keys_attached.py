@@ -178,10 +178,9 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
       The text Qt gave back.
     """
     #  QString QQuickKeysAttached::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuickKeysAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickKeysAttached2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -212,10 +211,10 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     """
     #  QQuickKeysAttached *QQuickKeysAttached::qmlAttachedProperties(QObject
     #      *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QQuickKeysAttached21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     return QQuickKeysAttached._cuteAt(address)
 
   @staticmethod
@@ -240,9 +239,8 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QQuickKeysAttached::keyToSignal(int key)
-    address = Rituals.call(
-        'ritual_ZN18QQuickKeysAttached11keyToSignalEi', key,
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickKeysAttached11keyToSignalEi', key)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -478,10 +476,9 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickKeysAttached::QQuickKeysAttached(QObject *parent)
-    self._noteCreation(QQuickKeysAttached, lambda: Rituals.call(
-        'ritual_ZN18QQuickKeysAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickKeysAttached, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QQuickKeysAttachedC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

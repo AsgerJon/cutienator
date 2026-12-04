@@ -400,9 +400,8 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlcustomparser.html#QQmlCustomParser
     """
     #  QQmlCustomParser::QQmlCustomParser()
-    self._noteCreation(QQmlCustomParser, lambda: Rituals.call(
-        'ritual_ZN16QQmlCustomParserC1Ev',
-    ))
+    self._noteCreation(QQmlCustomParser, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlCustomParserC1Ev'))
 
   @overload(Flags)
   def __init__(self, f: Flags) -> None:
@@ -420,9 +419,9 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QQmlCustomParser::QQmlCustomParser(Flags f)
-    self._noteCreation(QQmlCustomParser, lambda: Rituals.call(
-        'ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE', f.value,
-    ))
+    self._noteCreation(QQmlCustomParser, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE',
+        f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

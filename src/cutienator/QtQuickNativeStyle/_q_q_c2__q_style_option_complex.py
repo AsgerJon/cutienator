@@ -238,9 +238,9 @@ class QStyleOptionComplex(QQC2.QStyleOption):
       Passed on as it is. May be left out, as in Qt: it is then 983040.
     """
     #  QQC2::QStyleOptionComplex::QStyleOptionComplex(int version, int type)
-    self._noteCreation(QStyleOptionComplex, lambda: Rituals.call(
-        'ritual_ZN4QQC219QStyleOptionComplexC1Eii', version, type,
-    ))
+    self._noteCreation(QStyleOptionComplex, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionComplexC1Eii',
+        version, type))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionComplex) -> None:
@@ -261,9 +261,9 @@ class QStyleOptionComplex(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionComplex::QStyleOptionComplex(const
     #      QStyleOptionComplex &other)
-    self._noteCreation(QStyleOptionComplex, lambda: Rituals.call(
-        'ritual_ZN4QQC219QStyleOptionComplexC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionComplex, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionComplexC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -219,9 +219,8 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qimagescale-qimagescaleinfo.html#QImageScaleInfo
     """
     #  QImageScale::QImageScaleInfo::QImageScaleInfo()
-    self._noteCreation(QImageScaleInfo, lambda: Rituals.call(
-        'ritual_ZN11QImageScale15QImageScaleInfoC1Ev',
-    ))
+    self._noteCreation(QImageScaleInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QImageScale15QImageScaleInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QImageScaleInfo) -> None:
@@ -242,10 +241,9 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QImageScale::QImageScaleInfo::QImageScaleInfo(const
     #      QImageScale::QImageScaleInfo &other)
-    self._noteCreation(QImageScaleInfo, lambda: Rituals.call(
-        'ritual_ZN11QImageScale15QImageScaleInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QImageScaleInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QImageScale15QImageScaleInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

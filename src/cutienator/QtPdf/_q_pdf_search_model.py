@@ -162,10 +162,9 @@ class QPdfSearchModel(QAbstractListModel):
       The text Qt gave back.
     """
     #  QString QPdfSearchModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QPdfSearchModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfSearchModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,9 +508,8 @@ class QPdfSearchModel(QAbstractListModel):
     https://doc.qt.io/qt-6/qpdfsearchmodel.html#QPdfSearchModel
     """
     #  QPdfSearchModel::QPdfSearchModel()
-    self._noteCreation(QPdfSearchModel, lambda: Rituals.call(
-        'ritual_ZN15QPdfSearchModelC1Ev',
-    ))
+    self._noteCreation(QPdfSearchModel, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfSearchModelC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -531,10 +529,9 @@ class QPdfSearchModel(QAbstractListModel):
       object.
     """
     #  QPdfSearchModel::QPdfSearchModel(QObject *parent)
-    self._noteCreation(QPdfSearchModel, lambda: Rituals.call(
-        'ritual_ZN15QPdfSearchModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPdfSearchModel, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN15QPdfSearchModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

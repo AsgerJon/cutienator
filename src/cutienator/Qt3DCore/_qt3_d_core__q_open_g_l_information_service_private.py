@@ -123,11 +123,10 @@ class QOpenGLInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     #  Qt3DCore::QOpenGLInformationServicePrivate::
     #      QOpenGLInformationServicePrivate(const QString &description)
     self._noteCreation(
-        QOpenGLInformationServicePrivate, lambda: Rituals.call(
+        QOpenGLInformationServicePrivate, lambda: Rituals.callFrom(
+            'Qt3DCore',
             'ritual_ZN8Qt3DCore32QOpenGLInformationServicePrivateC1ERK7QStr'
-            'ing',
-            description,
-        ))
+            'ing', description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

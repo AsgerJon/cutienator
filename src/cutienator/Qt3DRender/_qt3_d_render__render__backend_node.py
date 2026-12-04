@@ -240,11 +240,10 @@ class BackendNode(Qt3DCore.QBackendNode):
     """
     #  Qt3DRender::Render::BackendNode::BackendNode(Qt3DCore::
     #      QBackendNode::Mode mode)
-    self._noteCreation(BackendNode, lambda: Rituals.call(
+    self._noteCreation(BackendNode, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render11BackendNodeC1EN8Qt3DCore12QBackendNo'
-        'de4ModeE',
-        mode.value,
-    ))
+        'de4ModeE', mode.value))
 
   @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
   def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
@@ -265,11 +264,10 @@ class BackendNode(Qt3DCore.QBackendNode):
     """
     #  Qt3DRender::Render::BackendNode::BackendNode(Qt3DCore::
     #      QBackendNodePrivate &dd)
-    self._noteCreation(BackendNode, lambda: Rituals.call(
+    self._noteCreation(BackendNode, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render11BackendNodeC1ERN8Qt3DCore19QBackendN'
-        'odePrivateE',
-        self._addressOf(dd),
-    ))
+        'odePrivateE', self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

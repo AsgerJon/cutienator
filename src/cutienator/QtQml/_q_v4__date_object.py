@@ -110,10 +110,10 @@ class DateObject(QV4.ReferenceObject):
     """
     #  QV4::Object *QV4::DateObject::defaultPrototype(QV4::ExecutionEngine
     #      *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410DateObject16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -139,10 +139,9 @@ class DateObject(QV4.ReferenceObject):
       A new cute QDate around the copy Qt gave back. Python owns it.
     """
     #  QDate QV4::DateObject::dateTimeToDate(const QDateTime &dateTime)
-    address = Rituals.call(
-        'ritual_ZN3QV410DateObject14dateTimeToDateERK9QDateTime',
-        CuteMixin._valueOf(dateTime),
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV410DateObject14dateTimeToDateERK9QDateTime',
+        CuteMixin._valueOf(dateTime))
     from ..QtCore import QDate
     return QDate._cuteOwning(address)
 
@@ -174,10 +173,10 @@ class DateObject(QV4.ReferenceObject):
     """
     #  QDateTime QV4::DateObject::timestampToDateTime(double timestamp,
     #      QTimeZone zone)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410DateObject19timestampToDateTimeEd9QTimeZone',
-        timestamp, CuteMixin._valueOf(zone),
-    )
+        timestamp, CuteMixin._valueOf(zone))
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
@@ -236,11 +235,11 @@ class DateObject(QV4.ReferenceObject):
     #  double QV4::DateObject::componentsToTimestamp(double year, double
     #      month, double day, double hours, double mins, double secs, double
     #      ms, ExecutionEngine *v4)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15Exec'
-        'utionEngineE',
-        year, month, day, hours, mins, secs, ms, CuteMixin._addressOf(v4),
-    )
+        'utionEngineE', year, month, day, hours, mins, secs, ms,
+        CuteMixin._addressOf(v4))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

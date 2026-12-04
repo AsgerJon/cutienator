@@ -130,10 +130,10 @@ class QQuickStyleItemScrollViewCorner(QQuickStyleItem):
     """
     #  QString QQuickStyleItemScrollViewCorner::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickNativeStyle',
         'ritual_ZN31QQuickStyleItemScrollViewCorner2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,9 +204,10 @@ class QQuickStyleItemScrollViewCorner(QQuickStyleItem):
     https://doc.qt.io/qt-6/qquickstyleitemscrollviewcorner.html
     """
     #  QQuickStyleItemScrollViewCorner::QQuickStyleItemScrollViewCorner()
-    self._noteCreation(QQuickStyleItemScrollViewCorner, lambda: Rituals.call(
-        'ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev',
-    ))
+    self._noteCreation(
+        QQuickStyleItemScrollViewCorner, lambda: Rituals.callFrom(
+            'QtQuickNativeStyle',
+            'ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

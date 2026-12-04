@@ -258,9 +258,8 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvideoframetexturepool.html#QVideoFrameTexturePool
     """
     #  QVideoFrameTexturePool::QVideoFrameTexturePool()
-    self._noteCreation(QVideoFrameTexturePool, lambda: Rituals.call(
-        'ritual_ZN22QVideoFrameTexturePoolC1Ev',
-    ))
+    self._noteCreation(QVideoFrameTexturePool, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN22QVideoFrameTexturePoolC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

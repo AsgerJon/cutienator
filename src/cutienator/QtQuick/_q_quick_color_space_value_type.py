@@ -127,10 +127,9 @@ class QQuickColorSpaceValueType(QColorSpace):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQuickColorSpaceValueType::create(const QJSValue &params)
-    address = Rituals.call(
-        'ritual_ZN25QQuickColorSpaceValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickColorSpaceValueType6createERK8QJSValue',
+        CuteMixin._valueOf(params))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -376,9 +375,8 @@ class QQuickColorSpaceValueType(QColorSpace):
     https://doc.qt.io/qt-6/qquickcolorspacevaluetype.html
     """
     #  QQuickColorSpaceValueType::QQuickColorSpaceValueType()
-    self._noteCreation(QQuickColorSpaceValueType, lambda: Rituals.call(
-        'ritual_ZN25QQuickColorSpaceValueTypeC1Ev',
-    ))
+    self._noteCreation(QQuickColorSpaceValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickColorSpaceValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickColorSpaceValueType) -> None:
@@ -399,9 +397,9 @@ class QQuickColorSpaceValueType(QColorSpace):
     """
     #  QQuickColorSpaceValueType::QQuickColorSpaceValueType(const
     #      QQuickColorSpaceValueType &other)
-    self._noteCreation(QQuickColorSpaceValueType, lambda: Rituals.call(
-        'ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickColorSpaceValueType, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

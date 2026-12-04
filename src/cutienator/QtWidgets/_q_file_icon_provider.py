@@ -185,9 +185,8 @@ class QFileIconProvider(QAbstractFileIconProvider):
     https://doc.qt.io/qt-6/qfileiconprovider.html#QFileIconProvider
     """
     #  QFileIconProvider::QFileIconProvider()
-    self._noteCreation(QFileIconProvider, lambda: Rituals.call(
-        'ritual_ZN17QFileIconProviderC1Ev',
-    ))
+    self._noteCreation(QFileIconProvider, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QFileIconProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

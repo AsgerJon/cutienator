@@ -173,12 +173,12 @@ class QOhosAudioDevice(QAudioDevicePrivate):
     #  QOhosAudioDevice::QOhosAudioDevice(QByteArray id, QString description,
     #      QAudioDevice::Mode mode, QAudioFormat preferredFormat, int
     #      maximumChannelCount, bool isDefaultDevice)
-    self._noteCreation(QOhosAudioDevice, lambda: Rituals.call(
+    self._noteCreation(QOhosAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN16QOhosAudioDeviceC1E10QByteArray7QStringN12QAudioDevice4'
-        'ModeE12QAudioFormatib',
-        self._valueOf(id), description, mode.value,
-        self._valueOf(preferredFormat), maximumChannelCount, isDefaultDevice,
-    ))
+        'ModeE12QAudioFormatib', self._valueOf(id), description, mode.value,
+        self._valueOf(preferredFormat), maximumChannelCount,
+        isDefaultDevice))
 
   @overload(THIS)
   def __init__(self, other: QOhosAudioDevice) -> None:
@@ -197,9 +197,9 @@ class QOhosAudioDevice(QAudioDevicePrivate):
       Python's own.
     """
     #  QOhosAudioDevice::QOhosAudioDevice(const QOhosAudioDevice &other)
-    self._noteCreation(QOhosAudioDevice, lambda: Rituals.call(
-        'ritual_ZN16QOhosAudioDeviceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOhosAudioDevice, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN16QOhosAudioDeviceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

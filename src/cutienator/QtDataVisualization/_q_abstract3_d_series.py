@@ -175,10 +175,9 @@ class QAbstract3DSeries(QObject):
       The text Qt gave back.
     """
     #  QString QAbstract3DSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QAbstract3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN17QAbstract3DSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -920,11 +919,10 @@ class QAbstract3DSeries(QObject):
     """
     #  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate *d,
     #      QObject *parent)
-    self._noteCreation(QAbstract3DSeries, lambda: Rituals.call(
+    self._noteCreation(QAbstract3DSeries, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN17QAbstract3DSeriesC1EP24QAbstract3DSeriesPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

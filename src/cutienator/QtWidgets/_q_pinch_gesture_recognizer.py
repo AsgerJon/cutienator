@@ -153,9 +153,8 @@ class QPinchGestureRecognizer(QGestureRecognizer):
     https://doc.qt.io/qt-6/qpinchgesturerecognizer.html
     """
     #  QPinchGestureRecognizer::QPinchGestureRecognizer()
-    self._noteCreation(QPinchGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN23QPinchGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QPinchGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QPinchGestureRecognizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPinchGestureRecognizer) -> None:
@@ -176,9 +175,9 @@ class QPinchGestureRecognizer(QGestureRecognizer):
     """
     #  QPinchGestureRecognizer::QPinchGestureRecognizer(const
     #      QPinchGestureRecognizer &other)
-    self._noteCreation(QPinchGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN23QPinchGestureRecognizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPinchGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN23QPinchGestureRecognizerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,10 +125,9 @@ class QmlRotationSensor(QmlSensor):
       The text Qt gave back.
     """
     #  QString QmlRotationSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QmlRotationSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlRotationSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +295,9 @@ class QmlRotationSensor(QmlSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QmlRotationSensor::QmlRotationSensor(QObject *parent)
-    self._noteCreation(QmlRotationSensor, lambda: Rituals.call(
-        'ritual_ZN17QmlRotationSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QmlRotationSensor, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlRotationSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

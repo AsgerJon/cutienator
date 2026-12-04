@@ -121,10 +121,9 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
     """
     #  QString Qt3DExtras::QConeGeometryView::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras17QConeGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras17QConeGeometryView2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,10 +443,10 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
     """
     #  Qt3DExtras::QConeGeometryView::QConeGeometryView(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QConeGeometryView, lambda: Rituals.call(
+    self._noteCreation(QConeGeometryView, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras17QConeGeometryViewC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

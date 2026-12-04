@@ -198,9 +198,9 @@ class EnumPair(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectinternaltypes-enumpair.html#EnumPair
     """
     #  QRemoteObjectInternalTypes::EnumPair::EnumPair()
-    self._noteCreation(EnumPair, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev',
-    ))
+    self._noteCreation(EnumPair, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: EnumPair) -> None:
@@ -222,10 +222,10 @@ class EnumPair(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::EnumPair::EnumPair(const
     #      QRemoteObjectInternalTypes::EnumPair &other)
-    self._noteCreation(EnumPair, lambda: Rituals.call(
+    self._noteCreation(EnumPair, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

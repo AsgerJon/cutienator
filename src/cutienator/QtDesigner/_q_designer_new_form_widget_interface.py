@@ -126,10 +126,10 @@ class QDesignerNewFormWidgetInterface(QWidget):
     """
     #  QString QDesignerNewFormWidgetInterface::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN31QDesignerNewFormWidgetInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QDesignerFormEditorInterface)
@@ -171,11 +171,11 @@ class QDesignerNewFormWidgetInterface(QWidget):
     #  QDesignerNewFormWidgetInterface
     #      *QDesignerNewFormWidgetInterface::createNewFormWidget(
     #      QDesignerFormEditorInterface *core, QWidget *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN31QDesignerNewFormWidgetInterface19createNewFormWidgetEP2'
-        '8QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(parent),
-    )
+        '8QDesignerFormEditorInterfaceP7QWidget', CuteMixin._addressOf(core),
+        CuteMixin._addressOf(parent))
     return QDesignerNewFormWidgetInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +296,11 @@ class QDesignerNewFormWidgetInterface(QWidget):
     """
     #  QDesignerNewFormWidgetInterface::QDesignerNewFormWidgetInterface(
     #      QWidget *parent)
-    self._noteCreation(QDesignerNewFormWidgetInterface, lambda: Rituals.call(
-        'ritual_ZN31QDesignerNewFormWidgetInterfaceC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(
+        QDesignerNewFormWidgetInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN31QDesignerNewFormWidgetInterfaceC1EP7QWidget',
+            self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

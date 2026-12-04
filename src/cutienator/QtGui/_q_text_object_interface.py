@@ -150,9 +150,8 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextobjectinterface.html#QTextObjectInterface
     """
     #  QTextObjectInterface::QTextObjectInterface()
-    self._noteCreation(QTextObjectInterface, lambda: Rituals.call(
-        'ritual_ZN20QTextObjectInterfaceC1Ev',
-    ))
+    self._noteCreation(QTextObjectInterface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextObjectInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

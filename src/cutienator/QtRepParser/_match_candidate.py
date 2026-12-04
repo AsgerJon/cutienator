@@ -199,9 +199,9 @@ class MatchCandidate(CuteMixin, metaclass=MetaCute):
     """
     #  MatchCandidate::MatchCandidate(const QString &n, const QString &t, int
     #      i)
-    self._noteCreation(MatchCandidate, lambda: Rituals.call(
-        'ritual_ZN14MatchCandidateC1ERK7QStringS2_i', n, t, i,
-    ))
+    self._noteCreation(MatchCandidate, lambda: Rituals.callFrom(
+        'QtRepParser', 'ritual_ZN14MatchCandidateC1ERK7QStringS2_i', n, t,
+        i))
 
   @overload(THIS)
   def __init__(self, other: MatchCandidate) -> None:
@@ -219,9 +219,9 @@ class MatchCandidate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  MatchCandidate::MatchCandidate(const MatchCandidate &other)
-    self._noteCreation(MatchCandidate, lambda: Rituals.call(
-        'ritual_ZN14MatchCandidateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(MatchCandidate, lambda: Rituals.callFrom(
+        'QtRepParser', 'ritual_ZN14MatchCandidateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

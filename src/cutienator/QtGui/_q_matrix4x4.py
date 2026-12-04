@@ -894,10 +894,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator+(const QMatrix4x4 &m1, const QMatrix4x4 &m2)
-    address = Rituals.call(
-        'ritual_ZplRK10QMatrix4x4S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(m2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZplRK10QMatrix4x4S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(m2))
     return QMatrix4x4._cuteOwning(address)
 
   @overload.fallback
@@ -931,10 +930,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator-(const QMatrix4x4 &m1, const QMatrix4x4 &m2)
-    address = Rituals.call(
-        'ritual_ZmiRK10QMatrix4x4S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(m2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmiRK10QMatrix4x4S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(m2))
     return QMatrix4x4._cuteOwning(address)
 
   @overload.fallback
@@ -968,10 +966,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator*(const QMatrix4x4 &m1, const QMatrix4x4 &m2)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(m2),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(m2))
     return QMatrix4x4._cuteOwning(address)
 
   @overload(QVector3D)
@@ -996,10 +993,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
     #  QVector3D operator*(const QMatrix4x4 &matrix, const QVector3D &vector)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4RK9QVector3D',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(vector),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4RK9QVector3D',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(vector))
     from . import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -1025,10 +1021,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QVector4D around the copy Qt gave back. Python owns it.
     """
     #  QVector4D operator*(const QMatrix4x4 &matrix, const QVector4D &vector)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4RK9QVector4D',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(vector),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4RK9QVector4D',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(vector))
     from . import QVector4D
     return QVector4D._cuteOwning(address)
 
@@ -1054,10 +1049,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(const QMatrix4x4 &matrix, const QPoint &point)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4RK6QPoint',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(point),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4RK6QPoint',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(point))
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1083,10 +1077,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
     #  QPointF operator*(const QMatrix4x4 &matrix, const QPointF &point)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4RK7QPointF',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(point, 'QPointF'),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4RK7QPointF',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(point, 'QPointF'))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -1111,9 +1104,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator*(const QMatrix4x4 &matrix, float factor)
-    address = Rituals.call(
-        'ritual_ZmlRK10QMatrix4x4f', CuteMixin._valueOf(self), factor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK10QMatrix4x4f', CuteMixin._valueOf(self),
+        factor)
     return QMatrix4x4._cuteOwning(address)
 
   @overload.fallback
@@ -1147,10 +1140,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint operator*(const QPoint &point, const QMatrix4x4 &matrix)
-    address = Rituals.call(
-        'ritual_ZmlRK6QPointRK10QMatrix4x4',
-        CuteMixin._valueOf(point), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK6QPointRK10QMatrix4x4',
+        CuteMixin._valueOf(point), CuteMixin._valueOf(self))
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1176,10 +1168,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
     #  QPointF operator*(const QPointF &point, const QMatrix4x4 &matrix)
-    address = Rituals.call(
-        'ritual_ZmlRK7QPointFRK10QMatrix4x4',
-        CuteMixin._valueOf(point, 'QPointF'), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlRK7QPointFRK10QMatrix4x4',
+        CuteMixin._valueOf(point, 'QPointF'), CuteMixin._valueOf(self))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -1204,9 +1195,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator*(float factor, const QMatrix4x4 &matrix)
-    address = Rituals.call(
-        'ritual_ZmlfRK10QMatrix4x4', factor, CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZmlfRK10QMatrix4x4', factor,
+        CuteMixin._valueOf(self))
     return QMatrix4x4._cuteOwning(address)
 
   @overload.fallback
@@ -1231,9 +1222,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator-(const QMatrix4x4 &matrix)
-    address = Rituals.call(
-        'ritual_ZngRK10QMatrix4x4', CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZngRK10QMatrix4x4', CuteMixin._valueOf(self))
     return QMatrix4x4._cuteOwning(address)
 
   @overload(float)
@@ -1257,9 +1247,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  QMatrix4x4 operator/(const QMatrix4x4 &matrix, float divisor)
-    address = Rituals.call(
-        'ritual_ZdvRK10QMatrix4x4f', CuteMixin._valueOf(self), divisor,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZdvRK10QMatrix4x4f', CuteMixin._valueOf(self),
+        divisor)
     return QMatrix4x4._cuteOwning(address)
 
   @overload.fallback
@@ -1292,10 +1282,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QMatrix4x4 &m)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK10QMatrix4x4',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK10QMatrix4x4', CuteMixin._valueOf(dbg),
+        CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1321,9 +1310,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#QMatrix4x4
     """
     #  QMatrix4x4::QMatrix4x4()
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1Ev',
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1Ev'))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -1340,9 +1328,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QMatrix4x4::QMatrix4x4(Qt::Initialization a0)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1EN2Qt14InitializationE', a0.value))
 
   @overload(
       float, float, float, float, float, float, float, float, float, float,
@@ -1429,11 +1416,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  QMatrix4x4::QMatrix4x4(float m11, float m12, float m13, float m14,
     #      float m21, float m22, float m23, float m24, float m31, float m32,
     #      float m33, float m34, float m41, float m42, float m43, float m44)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1Effffffffffffffff',
-        m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42,
-        m43, m44,
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1Effffffffffffffff', m11, m12, m13,
+        m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44))
 
   @overload(QTransform)
   def __init__(self, transform: QTransform) -> None:
@@ -1451,9 +1436,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMatrix4x4::QMatrix4x4(const QTransform &transform)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1ERK10QTransform', self._valueOf(transform),
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1ERK10QTransform',
+        self._valueOf(transform)))
 
   @overload(THIS)
   def __init__(self, other: QMatrix4x4) -> None:
@@ -1471,9 +1456,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMatrix4x4::QMatrix4x4(const QMatrix4x4 &other)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1ERKS_', self._valueOf(other)))
 
   @overload(object)
   def __init__(self, values: object) -> None:
@@ -1495,9 +1479,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     """
     #  QMatrix4x4::QMatrix4x4(const float *values)
     values = self._memoryOf(values, ctypes.c_float, False)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1EPKf', values[0],
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1EPKf', values[0]))
 
   @overload(object, int, int)
   def __init__(self, values: object, cols: int, rows: int) -> None:
@@ -1525,9 +1508,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     """
     #  QMatrix4x4::QMatrix4x4(const float *values, int cols, int rows)
     values = self._memoryOf(values, ctypes.c_float, False)
-    self._noteCreation(QMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN10QMatrix4x4C1EPKfii', values[0], cols, rows,
-    ))
+    self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QMatrix4x4C1EPKfii', values[0], cols, rows))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

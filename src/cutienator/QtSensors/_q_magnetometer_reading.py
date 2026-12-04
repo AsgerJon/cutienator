@@ -116,10 +116,9 @@ class QMagnetometerReading(QSensorReading):
       The text Qt gave back.
     """
     #  QString QMagnetometerReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QMagnetometerReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QMagnetometerReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,10 +310,9 @@ class QMagnetometerReading(QSensorReading):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMagnetometerReading::QMagnetometerReading(QObject *parent)
-    self._noteCreation(QMagnetometerReading, lambda: Rituals.call(
-        'ritual_ZN20QMagnetometerReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QMagnetometerReading, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QMagnetometerReadingC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

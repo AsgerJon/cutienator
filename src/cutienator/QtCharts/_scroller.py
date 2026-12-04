@@ -433,9 +433,8 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/scroller.html#Scroller
     """
     #  Scroller::Scroller()
-    self._noteCreation(Scroller, lambda: Rituals.call(
-        'ritual_ZN8ScrollerC1Ev',
-    ))
+    self._noteCreation(Scroller, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN8ScrollerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

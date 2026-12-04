@@ -151,9 +151,9 @@ class QQuick3DTextureProviderExtensionPrivate(QQuick3DObjectPrivate):
     #  QQuick3DTextureProviderExtensionPrivate::
     #      QQuick3DTextureProviderExtensionPrivate()
     self._noteCreation(
-        QQuick3DTextureProviderExtensionPrivate, lambda: Rituals.call(
-            'ritual_ZN39QQuick3DTextureProviderExtensionPrivateC1Ev',
-        ))
+        QQuick3DTextureProviderExtensionPrivate, lambda: Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN39QQuick3DTextureProviderExtensionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

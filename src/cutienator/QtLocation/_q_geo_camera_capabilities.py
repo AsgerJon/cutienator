@@ -573,10 +573,9 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoCameraCapabilities &lhs, const
     #      QGeoCameraCapabilities &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK22QGeoCameraCapabilitiesS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK22QGeoCameraCapabilitiesS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -605,10 +604,9 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoCameraCapabilities &lhs, const
     #      QGeoCameraCapabilities &rhs)
-    return Rituals.call(
-        'ritual_ZneRK22QGeoCameraCapabilitiesS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK22QGeoCameraCapabilitiesS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -634,9 +632,8 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeocameracapabilities.html#QGeoCameraCapabilities
     """
     #  QGeoCameraCapabilities::QGeoCameraCapabilities()
-    self._noteCreation(QGeoCameraCapabilities, lambda: Rituals.call(
-        'ritual_ZN22QGeoCameraCapabilitiesC1Ev',
-    ))
+    self._noteCreation(QGeoCameraCapabilities, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QGeoCameraCapabilitiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoCameraCapabilities) -> None:
@@ -657,9 +654,9 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCameraCapabilities::QGeoCameraCapabilities(const
     #      QGeoCameraCapabilities &other)
-    self._noteCreation(QGeoCameraCapabilities, lambda: Rituals.call(
-        'ritual_ZN22QGeoCameraCapabilitiesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCameraCapabilities, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN22QGeoCameraCapabilitiesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

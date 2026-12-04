@@ -101,10 +101,10 @@ class QAttributePrivate(Qt3DCore.QNodePrivate):
       no object.
     """
     #  QAttributePrivate *Qt3DCore::QAttributePrivate::get(QAttribute *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore17QAttributePrivate3getEPNS_10QAttributeE',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QAttributePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,9 +426,8 @@ class QAttributePrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dcore-qattributeprivate.html#QAttributePrivate
     """
     #  Qt3DCore::QAttributePrivate::QAttributePrivate()
-    self._noteCreation(QAttributePrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17QAttributePrivateC1Ev',
-    ))
+    self._noteCreation(QAttributePrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QAttributePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

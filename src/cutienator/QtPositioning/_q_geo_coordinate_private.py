@@ -123,12 +123,11 @@ class QGeoCoordinatePrivate(QSharedData):
     #      &coord, qreal distance, qreal azimuth, double *lon, double *lat)
     lon = ctypes.c_double()
     lat = ctypes.c_double()
-    Rituals.call(
+    Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN21QGeoCoordinatePrivate20atDistanceAndAzimuthERK14QGeoCoo'
-        'rdinateddPdS3_',
-        CuteMixin._valueOf(coord), distance, azimuth, ctypes.addressof(lon),
-        ctypes.addressof(lat),
-    )
+        'rdinateddPdS3_', CuteMixin._valueOf(coord), distance, azimuth,
+        ctypes.addressof(lon), ctypes.addressof(lat))
     return lon.value, lat.value
 
   @staticmethod
@@ -157,10 +156,10 @@ class QGeoCoordinatePrivate(QSharedData):
     """
     #  const QGeoCoordinatePrivate *QGeoCoordinatePrivate::get(const
     #      QGeoCoordinate *c)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN21QGeoCoordinatePrivate3getEPK14QGeoCoordinate',
-        CuteMixin._addressOf(c),
-    )
+        CuteMixin._addressOf(c))
     return QGeoCoordinatePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,9 +291,8 @@ class QGeoCoordinatePrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeocoordinateprivate.html#QGeoCoordinatePrivate
     """
     #  QGeoCoordinatePrivate::QGeoCoordinatePrivate()
-    self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.call(
-        'ritual_ZN21QGeoCoordinatePrivateC1Ev',
-    ))
+    self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN21QGeoCoordinatePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoCoordinatePrivate) -> None:
@@ -315,9 +313,9 @@ class QGeoCoordinatePrivate(QSharedData):
     """
     #  QGeoCoordinatePrivate::QGeoCoordinatePrivate(const
     #      QGeoCoordinatePrivate &other)
-    self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.call(
-        'ritual_ZN21QGeoCoordinatePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN21QGeoCoordinatePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

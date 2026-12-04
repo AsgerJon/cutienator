@@ -533,10 +533,9 @@ class Grid(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator==(const Grid &lhs, const Grid &rhs)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internaleqERKNS_4GridES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internaleqERKNS_4GridES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -563,10 +562,9 @@ class Grid(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  bool operator!=(const Grid &lhs, const Grid &rhs)
-    return Rituals.call(
-        'ritual_ZN18qdesigner_internalneERKNS_4GridES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internalneERKNS_4GridES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -590,9 +588,8 @@ class Grid(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdesigner_internal-grid.html#Grid
     """
     #  qdesigner_internal::Grid::Grid()
-    self._noteCreation(Grid, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal4GridC1Ev',
-    ))
+    self._noteCreation(Grid, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal4GridC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Grid) -> None:
@@ -610,9 +607,9 @@ class Grid(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  qdesigner_internal::Grid::Grid(const qdesigner_internal::Grid &other)
-    self._noteCreation(Grid, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal4GridC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Grid, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal4GridC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

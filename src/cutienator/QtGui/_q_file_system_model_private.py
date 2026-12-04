@@ -273,9 +273,8 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       """
       #  QFileSystemModelPrivate::Fetching::Fetching()
       self._noteCreation(
-          QFileSystemModelPrivate.Fetching, lambda: Rituals.call(
-              'ritual_ZN23QFileSystemModelPrivate8FetchingC1Ev',
-          ))
+          QFileSystemModelPrivate.Fetching, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QFileSystemModelPrivate8FetchingC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QFileSystemModelPrivate.Fetching) -> None:
@@ -298,10 +297,9 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       #  QFileSystemModelPrivate::Fetching::Fetching(const
       #      QFileSystemModelPrivate::Fetching &other)
       self._noteCreation(
-          QFileSystemModelPrivate.Fetching, lambda: Rituals.call(
-              'ritual_ZN23QFileSystemModelPrivate8FetchingC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QFileSystemModelPrivate.Fetching, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN23QFileSystemModelPrivate8FetchingC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1152,11 +1150,10 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       #  QFileSystemModelPrivate::QFileSystemNode::QFileSystemNode(const
       #      QString &filename, QFileSystemNode *p)
       self._noteCreation(
-          QFileSystemModelPrivate.QFileSystemNode, lambda: Rituals.call(
+          QFileSystemModelPrivate.QFileSystemNode, lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN23QFileSystemModelPrivate15QFileSystemNodeC1ERK7QSt'
-              'ringPS0_',
-              filename, self._addressOf(p),
-          ))
+              'ringPS0_', filename, self._addressOf(p)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1311,7 +1308,8 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       The text Qt gave back.
     """
     #  QString QFileSystemModelPrivate::myComputer()
-    return Rituals.call('ritual_ZN23QFileSystemModelPrivate10myComputerEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QFileSystemModelPrivate10myComputerEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1821,7 +1819,8 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       The text Qt gave back.
     """
     #  QString QFileSystemModelPrivate::size(qint64 bytes)
-    return Rituals.call('ritual_ZN23QFileSystemModelPrivate4sizeEx', bytes)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QFileSystemModelPrivate4sizeEx', bytes)
 
   @overload(QModelIndex)
   def type(self, index: QModelIndex) -> str:
@@ -2063,9 +2062,8 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     https://doc.qt.io/qt-6/qfilesystemmodelprivate.html
     """
     #  QFileSystemModelPrivate::QFileSystemModelPrivate()
-    self._noteCreation(QFileSystemModelPrivate, lambda: Rituals.call(
-        'ritual_ZN23QFileSystemModelPrivateC1Ev',
-    ))
+    self._noteCreation(QFileSystemModelPrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QFileSystemModelPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

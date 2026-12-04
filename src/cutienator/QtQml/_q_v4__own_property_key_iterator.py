@@ -133,9 +133,8 @@ class OwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-ownpropertykeyiterator.html
     """
     #  QV4::OwnPropertyKeyIterator::OwnPropertyKeyIterator()
-    self._noteCreation(OwnPropertyKeyIterator, lambda: Rituals.call(
-        'ritual_ZN3QV422OwnPropertyKeyIteratorC1Ev',
-    ))
+    self._noteCreation(OwnPropertyKeyIterator, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV422OwnPropertyKeyIteratorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

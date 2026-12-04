@@ -119,9 +119,8 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlfinalizerhook.html#QQmlFinalizerHook
     """
     #  QQmlFinalizerHook::QQmlFinalizerHook()
-    self._noteCreation(QQmlFinalizerHook, lambda: Rituals.call(
-        'ritual_ZN17QQmlFinalizerHookC1Ev',
-    ))
+    self._noteCreation(QQmlFinalizerHook, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlFinalizerHookC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

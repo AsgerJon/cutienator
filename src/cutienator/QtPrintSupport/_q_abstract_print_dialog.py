@@ -158,10 +158,9 @@ class QAbstractPrintDialog(QDialog):
       The text Qt gave back.
     """
     #  QString QAbstractPrintDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QAbstractPrintDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN20QAbstractPrintDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,10 +420,10 @@ class QAbstractPrintDialog(QDialog):
     """
     #  QAbstractPrintDialog::QAbstractPrintDialog(QPrinter *printer, QWidget
     #      *parent)
-    self._noteCreation(QAbstractPrintDialog, lambda: Rituals.call(
+    self._noteCreation(QAbstractPrintDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport',
         'ritual_ZN20QAbstractPrintDialogC1EP8QPrinterP7QWidget',
-        self._addressOf(printer), self._addressOf(parent),
-    ))
+        self._addressOf(printer), self._addressOf(parent)))
 
   @overload(QAbstractPrintDialogPrivate, QPrinter)
   @overload(QAbstractPrintDialogPrivate, NoneType)
@@ -464,12 +463,11 @@ class QAbstractPrintDialog(QDialog):
     """
     #  QAbstractPrintDialog::QAbstractPrintDialog(QAbstractPrintDialogPrivate
     #      &ptr, QPrinter *printer, QWidget *parent)
-    self._noteCreation(QAbstractPrintDialog, lambda: Rituals.call(
+    self._noteCreation(QAbstractPrintDialog, lambda: Rituals.callFrom(
+        'QtPrintSupport',
         'ritual_ZN20QAbstractPrintDialogC1ER27QAbstractPrintDialogPrivateP8'
-        'QPrinterP7QWidget',
-        self._addressOf(ptr), self._addressOf(printer),
-        self._addressOf(parent),
-    ))
+        'QPrinterP7QWidget', self._addressOf(ptr), self._addressOf(printer),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

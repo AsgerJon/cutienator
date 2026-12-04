@@ -227,9 +227,9 @@ class QLottieShape(QLottieBase):
       https://doc.qt.io/qt-6/qlottieshape-appliedtrimptr.html#AppliedTrimPtr
       """
       #  QLottieShape::AppliedTrimPtr::AppliedTrimPtr()
-      self._noteCreation(QLottieShape.AppliedTrimPtr, lambda: Rituals.call(
-          'ritual_ZN12QLottieShape14AppliedTrimPtrC1Ev',
-      ))
+      self._noteCreation(
+          QLottieShape.AppliedTrimPtr, lambda: Rituals.callFrom(
+              'QtLottie', 'ritual_ZN12QLottieShape14AppliedTrimPtrC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,10 +303,10 @@ class QLottieShape(QLottieBase):
     """
     #  QLottieShape *QLottieShape::construct(QJsonObject definition,
     #      QLottieBase *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtLottie',
         'ritual_ZN12QLottieShape9constructE11QJsonObjectP11QLottieBase',
-        CuteMixin._valueOf(definition), CuteMixin._addressOf(parent),
-    )
+        CuteMixin._valueOf(definition), CuteMixin._addressOf(parent))
     return QLottieShape._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,9 +583,8 @@ class QLottieShape(QLottieBase):
     Qt's own words: https://doc.qt.io/qt-6/qlottieshape.html#QLottieShape
     """
     #  QLottieShape::QLottieShape()
-    self._noteCreation(QLottieShape, lambda: Rituals.call(
-        'ritual_ZN12QLottieShapeC1Ev',
-    ))
+    self._noteCreation(QLottieShape, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieShapeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottieShape) -> None:
@@ -603,9 +602,8 @@ class QLottieShape(QLottieBase):
       Python's own.
     """
     #  QLottieShape::QLottieShape(const QLottieShape &other)
-    self._noteCreation(QLottieShape, lambda: Rituals.call(
-        'ritual_ZN12QLottieShapeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieShape, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieShapeC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

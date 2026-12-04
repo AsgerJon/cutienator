@@ -424,9 +424,8 @@ class QQuickPaintedItemPrivate(QQuickItemPrivate):
     https://doc.qt.io/qt-6/qquickpainteditemprivate.html
     """
     #  QQuickPaintedItemPrivate::QQuickPaintedItemPrivate()
-    self._noteCreation(QQuickPaintedItemPrivate, lambda: Rituals.call(
-        'ritual_ZN24QQuickPaintedItemPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickPaintedItemPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickPaintedItemPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

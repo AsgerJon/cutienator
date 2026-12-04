@@ -203,9 +203,8 @@ class QAxisSettingPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dinput-qaxissettingprivate.html
     """
     #  Qt3DInput::QAxisSettingPrivate::QAxisSettingPrivate()
-    self._noteCreation(QAxisSettingPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput19QAxisSettingPrivateC1Ev',
-    ))
+    self._noteCreation(QAxisSettingPrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput19QAxisSettingPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

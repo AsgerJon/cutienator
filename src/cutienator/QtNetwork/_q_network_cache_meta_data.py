@@ -419,9 +419,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkcachemetadata.html#QNetworkCacheMetaData
     """
     #  QNetworkCacheMetaData::QNetworkCacheMetaData()
-    self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.call(
-        'ritual_ZN21QNetworkCacheMetaDataC1Ev',
-    ))
+    self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkCacheMetaData) -> None:
@@ -442,9 +441,9 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkCacheMetaData::QNetworkCacheMetaData(const
     #      QNetworkCacheMetaData &other)
-    self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.call(
-        'ritual_ZN21QNetworkCacheMetaDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

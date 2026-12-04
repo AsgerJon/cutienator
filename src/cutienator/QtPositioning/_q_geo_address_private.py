@@ -369,9 +369,8 @@ class QGeoAddressPrivate(QSharedData):
     https://doc.qt.io/qt-6/qgeoaddressprivate.html#QGeoAddressPrivate
     """
     #  QGeoAddressPrivate::QGeoAddressPrivate()
-    self._noteCreation(QGeoAddressPrivate, lambda: Rituals.call(
-        'ritual_ZN18QGeoAddressPrivateC1Ev',
-    ))
+    self._noteCreation(QGeoAddressPrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN18QGeoAddressPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoAddressPrivate) -> None:
@@ -392,9 +391,9 @@ class QGeoAddressPrivate(QSharedData):
     """
     #  QGeoAddressPrivate::QGeoAddressPrivate(const QGeoAddressPrivate
     #      &other)
-    self._noteCreation(QGeoAddressPrivate, lambda: Rituals.call(
-        'ritual_ZN18QGeoAddressPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoAddressPrivate, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN18QGeoAddressPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

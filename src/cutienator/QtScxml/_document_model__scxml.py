@@ -438,10 +438,9 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
       which stays Python's own.
     """
     #  DocumentModel::Scxml::Scxml(const XmlLocation &xmlLocation)
-    self._noteCreation(Scxml, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel5ScxmlC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(Scxml, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel5ScxmlC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

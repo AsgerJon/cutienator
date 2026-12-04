@@ -118,10 +118,9 @@ class QFileSystemWatcher(QObject):
       The text Qt gave back.
     """
     #  QString QFileSystemWatcher::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QFileSystemWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QFileSystemWatcher2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +247,9 @@ class QFileSystemWatcher(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileSystemWatcher::QFileSystemWatcher(QObject *parent)
-    self._noteCreation(QFileSystemWatcher, lambda: Rituals.call(
-        'ritual_ZN18QFileSystemWatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QFileSystemWatcherC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QStringList)
   @overload(QStringList, QObject)
@@ -283,10 +281,10 @@ class QFileSystemWatcher(QObject):
     """
     #  QFileSystemWatcher::QFileSystemWatcher(const QStringList &paths,
     #      QObject *parent)
-    self._noteCreation(QFileSystemWatcher, lambda: Rituals.call(
+    self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN18QFileSystemWatcherC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(paths), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(paths), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -281,9 +281,9 @@ class QDtlsClientVerifier(QObject):
       """
       #  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters()
       self._noteCreation(
-          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.call(
-              'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1Ev',
-          ))
+          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.callFrom(
+              'QtNetwork',
+              'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1Ev'))
 
     @overload(QCryptographicHash.Algorithm, QByteArray)
     def __init__(
@@ -313,11 +313,11 @@ class QDtlsClientVerifier(QObject):
       #  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(
       #      QCryptographicHash::Algorithm a, const QByteArray &s)
       self._noteCreation(
-          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.call(
+          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.callFrom(
+              'QtNetwork',
               'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1EN18QCr'
-              'yptographicHash9AlgorithmERK10QByteArray',
-              a.value, self._valueOf(s),
-          ))
+              'yptographicHash9AlgorithmERK10QByteArray', a.value,
+              self._valueOf(s)))
 
     @overload(THIS)
     def __init__(
@@ -343,10 +343,10 @@ class QDtlsClientVerifier(QObject):
       #  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
       #      QDtlsClientVerifier::GeneratorParameters &other)
       self._noteCreation(
-          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.call(
+          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.callFrom(
+              'QtNetwork',
               'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +410,9 @@ class QDtlsClientVerifier(QObject):
       The text Qt gave back.
     """
     #  QString QDtlsClientVerifier::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QDtlsClientVerifier2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QDtlsClientVerifier2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,10 +602,9 @@ class QDtlsClientVerifier(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDtlsClientVerifier::QDtlsClientVerifier(QObject *parent)
-    self._noteCreation(QDtlsClientVerifier, lambda: Rituals.call(
-        'ritual_ZN19QDtlsClientVerifierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDtlsClientVerifier, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QDtlsClientVerifierC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

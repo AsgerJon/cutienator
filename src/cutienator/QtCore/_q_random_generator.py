@@ -218,9 +218,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QRandomGenerator::InitialRandomData::InitialRandomData()
       self._noteCreation(
-          QRandomGenerator.InitialRandomData, lambda: Rituals.call(
-              'ritual_ZN16QRandomGenerator17InitialRandomDataC1Ev',
-          ))
+          QRandomGenerator.InitialRandomData, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN16QRandomGenerator17InitialRandomDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRandomGenerator.InitialRandomData) -> None:
@@ -243,10 +243,10 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       #  QRandomGenerator::InitialRandomData::InitialRandomData(const
       #      QRandomGenerator::InitialRandomData &other)
       self._noteCreation(
-          QRandomGenerator.InitialRandomData, lambda: Rituals.call(
+          QRandomGenerator.InitialRandomData, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN16QRandomGenerator17InitialRandomDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,9 +415,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qrandomgenerator-storage.html#Storage
       """
       #  QRandomGenerator::Storage::Storage()
-      self._noteCreation(QRandomGenerator.Storage, lambda: Rituals.call(
-          'ritual_ZN16QRandomGenerator7StorageC1Ev',
-      ))
+      self._noteCreation(QRandomGenerator.Storage, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN16QRandomGenerator7StorageC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRandomGenerator.Storage) -> None:
@@ -438,10 +437,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       """
       #  QRandomGenerator::Storage::Storage(const QRandomGenerator::Storage
       #      &other)
-      self._noteCreation(QRandomGenerator.Storage, lambda: Rituals.call(
-          'ritual_ZN16QRandomGenerator7StorageC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QRandomGenerator.Storage, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN16QRandomGenerator7StorageC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +496,7 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator.html#min
     """
     #  result_type QRandomGenerator::min()
-    return Rituals.call('ritual_ZN16QRandomGenerator3minEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN16QRandomGenerator3minEv')
 
   @staticmethod
   def max() -> int:
@@ -508,7 +506,7 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator.html#max
     """
     #  result_type QRandomGenerator::max()
-    return Rituals.call('ritual_ZN16QRandomGenerator3maxEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN16QRandomGenerator3maxEv')
 
   @staticmethod
   def system() -> Optional[QRandomGenerator]:
@@ -525,7 +523,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QRandomGenerator *QRandomGenerator::system()
-    address = Rituals.call('ritual_ZN16QRandomGenerator6systemEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGenerator6systemEv')
     return QRandomGenerator._cuteAt(address)
 
   @staticmethod
@@ -543,7 +542,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QRandomGenerator *QRandomGenerator::global()
-    address = Rituals.call('ritual_ZN16QRandomGenerator6globalEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGenerator6globalEv')
     return QRandomGenerator._cuteAt(address)
 
   @staticmethod
@@ -562,7 +562,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QRandomGenerator QRandomGenerator::securelySeeded()
-    address = Rituals.call('ritual_ZN16QRandomGenerator14securelySeededEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGenerator14securelySeededEv')
     return QRandomGenerator._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,10 +690,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRandomGenerator &rng1, const QRandomGenerator
     #      &rng2)
-    return Rituals.call(
-        'ritual_ZeqRK16QRandomGeneratorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rng2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK16QRandomGeneratorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rng2))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -720,10 +720,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRandomGenerator &rng1, const QRandomGenerator
     #      &rng2)
-    return Rituals.call(
-        'ritual_ZneRK16QRandomGeneratorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rng2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK16QRandomGeneratorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rng2))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -765,9 +764,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 1.
     """
     #  QRandomGenerator::QRandomGenerator(quint32 seedValue)
-    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
-        'ritual_ZN16QRandomGeneratorC1Ej', seedValue,
-    ))
+    self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGeneratorC1Ej', seedValue))
 
   @overload(THIS)
   def __init__(self, other: QRandomGenerator) -> None:
@@ -786,9 +784,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QRandomGenerator::QRandomGenerator(const QRandomGenerator &other)
-    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
-        'ritual_ZN16QRandomGeneratorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGeneratorC1ERKS_',
+        self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, seedBuffer: object, len: int) -> None:
@@ -815,9 +813,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     #  QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
     #      qsizetype len)
     seedBuffer = self._memoryOf(seedBuffer, ctypes.c_uint, False)
-    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
-        'ritual_ZN16QRandomGeneratorC1EPKjx', seedBuffer[0], len,
-    ))
+    self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjx', seedBuffer[0], len))
 
   @overload(object, object)
   def __init__(self, begin: object, end: object) -> None:
@@ -849,9 +846,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     #      *end)
     begin = self._memoryOf(begin, ctypes.c_uint, False)
     end = self._memoryOf(end, ctypes.c_uint, False)
-    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
-        'ritual_ZN16QRandomGeneratorC1EPKjS1_', begin[0], end[0],
-    ))
+    self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjS1_', begin[0], end[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

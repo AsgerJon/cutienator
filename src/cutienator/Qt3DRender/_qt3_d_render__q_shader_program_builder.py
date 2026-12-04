@@ -146,10 +146,10 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     """
     #  QString Qt3DRender::QShaderProgramBuilder::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilder2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -771,10 +771,10 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     """
     #  Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderProgramBuilder, lambda: Rituals.call(
+    self._noteCreation(QShaderProgramBuilder, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'])
   @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'], Qt3DCore.QNode)
@@ -806,11 +806,11 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     """
     #  Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
     #      QShaderProgramBuilderPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderProgramBuilder, lambda: Rituals.call(
+    self._noteCreation(QShaderProgramBuilder, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1ERNS_28QShaderProgra'
-        'mBuilderPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'mBuilderPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

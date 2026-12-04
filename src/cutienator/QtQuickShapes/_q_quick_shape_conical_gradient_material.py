@@ -292,11 +292,10 @@ class QQuickShapeConicalGradientMaterial(CuteMixin, metaclass=MetaCute):
     #      QQuickShapeConicalGradientMaterial(
     #      QQuickShapeGenericStrokeFillNode *node)
     self._noteCreation(
-        QQuickShapeConicalGradientMaterial, lambda: Rituals.call(
+        QQuickShapeConicalGradientMaterial, lambda: Rituals.callFrom(
+            'QtQuickShapes',
             'ritual_ZN34QQuickShapeConicalGradientMaterialC1EP32QQuickShape'
-            'GenericStrokeFillNode',
-            self._addressOf(node),
-        ))
+            'GenericStrokeFillNode', self._addressOf(node)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

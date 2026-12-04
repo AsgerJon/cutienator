@@ -235,10 +235,9 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QPlatformSurface::QPlatformSurface(QSurface *surface)
-    self._noteCreation(QPlatformSurface, lambda: Rituals.call(
-        'ritual_ZN16QPlatformSurfaceC1EP8QSurface',
-        self._addressOf(surface, 'QSurface'),
-    ))
+    self._noteCreation(QPlatformSurface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QPlatformSurfaceC1EP8QSurface',
+        self._addressOf(surface, 'QSurface')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -404,10 +404,10 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDesignerCustomObjectData::QQuickDesignerCustomObjectData(const
     #      QQuickDesignerCustomObjectData &other)
-    self._noteCreation(QQuickDesignerCustomObjectData, lambda: Rituals.call(
-        'ritual_ZN30QQuickDesignerCustomObjectDataC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuickDesignerCustomObjectData, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN30QQuickDesignerCustomObjectDataC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

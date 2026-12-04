@@ -303,9 +303,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qshader-nativeshaderinfo.html#NativeShaderInfo
       """
       #  QShader::NativeShaderInfo::NativeShaderInfo()
-      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.call(
-          'ritual_ZN7QShader16NativeShaderInfoC1Ev',
-      ))
+      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN7QShader16NativeShaderInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QShader.NativeShaderInfo) -> None:
@@ -326,10 +325,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
       """
       #  QShader::NativeShaderInfo::NativeShaderInfo(const
       #      QShader::NativeShaderInfo &other)
-      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.call(
-          'ritual_ZN7QShader16NativeShaderInfoC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN7QShader16NativeShaderInfoC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,9 +573,11 @@ class QShader(CuteMixin, metaclass=MetaCute):
       #  QShader::SeparateToCombinedImageSamplerMapping::
       #      SeparateToCombinedImageSamplerMapping()
       self._noteCreation(
-          QShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
-              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1Ev',
-          ))
+          QShader.SeparateToCombinedImageSamplerMapping,
+          lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -606,11 +606,11 @@ class QShader(CuteMixin, metaclass=MetaCute):
       #      SeparateToCombinedImageSamplerMapping(const
       #      QShader::SeparateToCombinedImageSamplerMapping &other)
       self._noteCreation(
-          QShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+          QShader.SeparateToCombinedImageSamplerMapping,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,10 +658,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
       A new cute QShader around the copy Qt gave back. Python owns it.
     """
     #  QShader QShader::fromSerialized(const QByteArray &data)
-    address = Rituals.call(
-        'ritual_ZN7QShader14fromSerializedERK10QByteArray',
-        CuteMixin._valueOf(data),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QShader14fromSerializedERK10QByteArray',
+        CuteMixin._valueOf(data))
     return QShader._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -998,10 +997,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QShader &a0, const QShader &a1)
-    return Rituals.call(
-        'ritual_ZeqRK7QShaderS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK7QShaderS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(a1))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1033,10 +1031,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QShader &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK7QShader',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK7QShader', CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1062,9 +1059,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshader.html#QShader
     """
     #  QShader::QShader()
-    self._noteCreation(QShader, lambda: Rituals.call(
-        'ritual_ZN7QShaderC1Ev',
-    ))
+    self._noteCreation(QShader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QShaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QShader) -> None:
@@ -1082,9 +1078,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QShader::QShader(const QShader &other)
-    self._noteCreation(QShader, lambda: Rituals.call(
-        'ritual_ZN7QShaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QShader, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QShaderC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

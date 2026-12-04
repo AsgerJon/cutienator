@@ -316,9 +316,8 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-bufferinfo.html#BufferInfo
     """
     #  Qt3DCore::BufferInfo::BufferInfo()
-    self._noteCreation(BufferInfo, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10BufferInfoC1Ev',
-    ))
+    self._noteCreation(BufferInfo, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10BufferInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BufferInfo) -> None:
@@ -337,9 +336,9 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  Qt3DCore::BufferInfo::BufferInfo(const Qt3DCore::BufferInfo &other)
-    self._noteCreation(BufferInfo, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10BufferInfoC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(BufferInfo, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10BufferInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -226,10 +226,9 @@ class QGraphsView(QQuickItem):
       The text Qt gave back.
     """
     #  QString QGraphsView::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QGraphsView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QGraphsView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -260,11 +259,10 @@ class QGraphsView(QQuickItem):
     """
     #  void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject> *list,
     #      QObject *series)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN11QGraphsView16appendSeriesFuncEP16QQmlListPropertyI7QObj'
-        'ectEPS1_',
-        list, CuteMixin._addressOf(series, 'QObject'),
-    )
+        'ectEPS1_', list, CuteMixin._addressOf(series, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -286,11 +284,10 @@ class QGraphsView(QQuickItem):
     """
     #  qsizetype QGraphsView::countSeriesFunc(QQmlListProperty<QObject>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN11QGraphsView15countSeriesFuncEP16QQmlListPropertyI7QObje'
-        'ctE',
-        list,
-    )
+        'ctE', list)
 
   @staticmethod
   @overload(int, int)
@@ -322,11 +319,10 @@ class QGraphsView(QQuickItem):
     """
     #  QObject *QGraphsView::atSeriesFunc(QQmlListProperty<QObject> *list,
     #      qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN11QGraphsView12atSeriesFuncEP16QQmlListPropertyI7QObjectE'
-        'x',
-        list, index,
-    )
+        'x', list, index)
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -348,11 +344,10 @@ class QGraphsView(QQuickItem):
       as no address.
     """
     #  void QGraphsView::clearSeriesFunc(QQmlListProperty<QObject> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN11QGraphsView15clearSeriesFuncEP16QQmlListPropertyI7QObje'
-        'ctE',
-        list,
-    )
+        'ctE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2399,9 +2394,9 @@ class QGraphsView(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphsView::QGraphsView(QQuickItem *parent)
-    self._noteCreation(QGraphsView, lambda: Rituals.call(
-        'ritual_ZN11QGraphsViewC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QGraphsView, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN11QGraphsViewC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

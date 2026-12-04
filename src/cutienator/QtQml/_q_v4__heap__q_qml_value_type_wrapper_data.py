@@ -128,9 +128,8 @@ class QQmlValueTypeWrapperData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapperdata.html
     """
     #  QV4::Heap::QQmlValueTypeWrapperData::QQmlValueTypeWrapperData()
-    self._noteCreation(QQmlValueTypeWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap24QQmlValueTypeWrapperDataC1Ev',
-    ))
+    self._noteCreation(QQmlValueTypeWrapperData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap24QQmlValueTypeWrapperDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlValueTypeWrapperData) -> None:
@@ -152,10 +151,9 @@ class QQmlValueTypeWrapperData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QQmlValueTypeWrapperData::QQmlValueTypeWrapperData(const
     #      QV4::Heap::QQmlValueTypeWrapperData &other)
-    self._noteCreation(QQmlValueTypeWrapperData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap24QQmlValueTypeWrapperDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QQmlValueTypeWrapperData'),
-    ))
+    self._noteCreation(QQmlValueTypeWrapperData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap24QQmlValueTypeWrapperDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::QQmlValueTypeWrapperData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

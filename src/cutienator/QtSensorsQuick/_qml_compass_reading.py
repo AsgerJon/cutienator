@@ -152,10 +152,9 @@ class QmlCompassReading(QmlSensorReading):
       The text Qt gave back.
     """
     #  QString QmlCompassReading::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QmlCompassReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlCompassReading2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_azimuth_offset() -> int:
@@ -166,9 +165,9 @@ class QmlCompassReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlcompassreading.html
     """
     #  size_t QmlCompassReading::_qt_property_m_azimuth_offset()
-    return Rituals.call(
-        'ritual_ZN17QmlCompassReading29_qt_property_m_azimuth_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtSensorsQuick',
+        'ritual_ZN17QmlCompassReading29_qt_property_m_azimuth_offsetEv')
 
   @staticmethod
   def _qt_property_m_calibrationLevel_offset() -> int:
@@ -180,10 +179,10 @@ class QmlCompassReading(QmlSensorReading):
     https://doc.qt.io/qt-6/qmlcompassreading.html
     """
     #  size_t QmlCompassReading::_qt_property_m_calibrationLevel_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensorsQuick',
         'ritual_ZN17QmlCompassReading38_qt_property_m_calibrationLevel_offs'
-        'etEv',
-    )
+        'etEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,9 +339,9 @@ class QmlCompassReading(QmlSensorReading):
       object.
     """
     #  QmlCompassReading::QmlCompassReading(QCompass *sensor)
-    self._noteCreation(QmlCompassReading, lambda: Rituals.call(
-        'ritual_ZN17QmlCompassReadingC1EP8QCompass', self._addressOf(sensor),
-    ))
+    self._noteCreation(QmlCompassReading, lambda: Rituals.callFrom(
+        'QtSensorsQuick', 'ritual_ZN17QmlCompassReadingC1EP8QCompass',
+        self._addressOf(sensor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

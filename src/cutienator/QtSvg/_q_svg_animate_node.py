@@ -492,9 +492,8 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
     https://doc.qt.io/qt-6/qsvganimatenode.html#QSvgAnimateNode
     """
     #  QSvgAnimateNode::QSvgAnimateNode()
-    self._noteCreation(QSvgAnimateNode, lambda: Rituals.call(
-        'ritual_ZN15QSvgAnimateNodeC1Ev',
-    ))
+    self._noteCreation(QSvgAnimateNode, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgAnimateNodeC1Ev'))
 
   @overload(QSvgNode)
   @overload(NoneType)
@@ -514,9 +513,9 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
       object.
     """
     #  QSvgAnimateNode::QSvgAnimateNode(QSvgNode *parent)
-    self._noteCreation(QSvgAnimateNode, lambda: Rituals.call(
-        'ritual_ZN15QSvgAnimateNodeC1EP8QSvgNode', self._addressOf(parent),
-    ))
+    self._noteCreation(QSvgAnimateNode, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgAnimateNodeC1EP8QSvgNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

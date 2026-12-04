@@ -146,10 +146,9 @@ class QQmlDebugService(QObject):
       The text Qt gave back.
     """
     #  QString QQmlDebugService::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlDebugService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlDebugService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def objectsForIds() -> QHash[int, QObject]:
@@ -167,7 +166,8 @@ class QQmlDebugService(QObject):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  const QHash<int, QObject *> &QQmlDebugService::objectsForIds()
-    address = Rituals.call('ritual_ZN16QQmlDebugService13objectsForIdsEv')
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlDebugService13objectsForIdsEv')
     return QHash[int, QObject]._cuteOwning(address)
 
   @staticmethod
@@ -187,10 +187,9 @@ class QQmlDebugService(QObject):
       object.
     """
     #  int QQmlDebugService::idForObject(QObject *a0)
-    return Rituals.call(
-        'ritual_ZN16QQmlDebugService11idForObjectEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlDebugService11idForObjectEP7QObject',
+        CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -214,7 +213,8 @@ class QQmlDebugService(QObject):
       no object.
     """
     #  QObject *QQmlDebugService::objectForId(int id)
-    address = Rituals.call('ritual_ZN16QQmlDebugService11objectForIdEi', id)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlDebugService11objectForIdEi', id)
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,10 +432,9 @@ class QQmlDebugService(QObject):
     """
     #  QQmlDebugService::QQmlDebugService(const QString &a0, float version,
     #      QObject *parent)
-    self._noteCreation(QQmlDebugService, lambda: Rituals.call(
-        'ritual_ZN16QQmlDebugServiceC1ERK7QStringfP7QObject',
-        name, version, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlDebugService, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN16QQmlDebugServiceC1ERK7QStringfP7QObject', name,
+        version, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

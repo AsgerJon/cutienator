@@ -341,9 +341,10 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
       """
       #  QQmlJSTypePropagator::ExpectedRegisterState::ExpectedRegisterState()
       self._noteCreation(
-          QQmlJSTypePropagator.ExpectedRegisterState, lambda: Rituals.call(
-              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev',
-          ))
+          QQmlJSTypePropagator.ExpectedRegisterState,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -371,11 +372,11 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
       #      ExpectedRegisterState(const
       #      QQmlJSTypePropagator::ExpectedRegisterState &other)
       self._noteCreation(
-          QQmlJSTypePropagator.ExpectedRegisterState, lambda: Rituals.call(
+          QQmlJSTypePropagator.ExpectedRegisterState,
+          lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,9 +639,9 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
       """
       #  QQmlJSTypePropagator::PassState::PassState()
       self._noteCreation(
-          QQmlJSTypePropagator.PassState, lambda: Rituals.call(
-              'ritual_ZN20QQmlJSTypePropagator9PassStateC1Ev',
-          ))
+          QQmlJSTypePropagator.PassState, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
+              'ritual_ZN20QQmlJSTypePropagator9PassStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSTypePropagator.PassState) -> None:
@@ -663,10 +664,10 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
       #  QQmlJSTypePropagator::PassState::PassState(const
       #      QQmlJSTypePropagator::PassState &other)
       self._noteCreation(
-          QQmlJSTypePropagator.PassState, lambda: Rituals.call(
+          QQmlJSTypePropagator.PassState, lambda: Rituals.callFrom(
+              'QtQmlCompiler',
               'ritual_ZN20QQmlJSTypePropagator9PassStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,10 +711,10 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     """
     #  bool QQmlJSTypePropagator::isLoggingMethod(const QString
     #      &consoleMethod)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlCompiler',
         'ritual_ZN20QQmlJSTypePropagator15isLoggingMethodERK7QString',
-        consoleMethod,
-    )
+        consoleMethod)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -601,9 +601,8 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
     https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometryprivate.html
     """
     #  Qt3DExtras::QCuboidGeometryPrivate::QCuboidGeometryPrivate()
-    self._noteCreation(QCuboidGeometryPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DExtras22QCuboidGeometryPrivateC1Ev',
-    ))
+    self._noteCreation(QCuboidGeometryPrivate, lambda: Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras22QCuboidGeometryPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

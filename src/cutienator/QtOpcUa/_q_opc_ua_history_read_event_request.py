@@ -373,10 +373,9 @@ class QOpcUaHistoryReadEventRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaHistoryReadEventRequest &lhs, const
     #      QOpcUaHistoryReadEventRequest &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK29QOpcUaHistoryReadEventRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK29QOpcUaHistoryReadEventRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -405,10 +404,9 @@ class QOpcUaHistoryReadEventRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaHistoryReadEventRequest &lhs, const
     #      QOpcUaHistoryReadEventRequest &rhs)
-    return Rituals.call(
-        'ritual_ZneRK29QOpcUaHistoryReadEventRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK29QOpcUaHistoryReadEventRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -434,9 +432,9 @@ class QOpcUaHistoryReadEventRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuahistoryreadeventrequest.html
     """
     #  QOpcUaHistoryReadEventRequest::QOpcUaHistoryReadEventRequest()
-    self._noteCreation(QOpcUaHistoryReadEventRequest, lambda: Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadEventRequestC1Ev',
-    ))
+    self._noteCreation(
+        QOpcUaHistoryReadEventRequest, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN29QOpcUaHistoryReadEventRequestC1Ev'))
 
   @overload(
       QList[QOpcUaReadItem], QDateTime, QDateTime,
@@ -484,12 +482,14 @@ class QOpcUaHistoryReadEventRequest(CuteMixin, metaclass=MetaCute):
     #      QList<QOpcUaReadItem> &nodesToRead, const QDateTime
     #      &startTimestamp, const QDateTime &endTimestamp, const
     #      QOpcUaMonitoringParameters::EventFilter &filter)
-    self._noteCreation(QOpcUaHistoryReadEventRequest, lambda: Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadEventRequestC1ERK5QListI14QOpcUaReadIt'
-        'emERK9QDateTimeS7_RKN26QOpcUaMonitoringParameters11EventFilterE',
-        self._valueOf(nodesToRead), self._valueOf(startTimestamp),
-        self._valueOf(endTimestamp), self._valueOf(filter),
-    ))
+    self._noteCreation(
+        QOpcUaHistoryReadEventRequest, lambda: Rituals.callFrom(
+            'QtOpcUa',
+            'ritual_ZN29QOpcUaHistoryReadEventRequestC1ERK5QListI14QOpcUaRea'
+            'dIt'
+            'emERK9QDateTimeS7_RKN26QOpcUaMonitoringParameters11EventFilter'
+            'E', self._valueOf(nodesToRead), self._valueOf(startTimestamp),
+            self._valueOf(endTimestamp), self._valueOf(filter)))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryReadEventRequest) -> None:
@@ -510,10 +510,10 @@ class QOpcUaHistoryReadEventRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryReadEventRequest::QOpcUaHistoryReadEventRequest(const
     #      QOpcUaHistoryReadEventRequest &other)
-    self._noteCreation(QOpcUaHistoryReadEventRequest, lambda: Rituals.call(
-        'ritual_ZN29QOpcUaHistoryReadEventRequestC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QOpcUaHistoryReadEventRequest, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN29QOpcUaHistoryReadEventRequestC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

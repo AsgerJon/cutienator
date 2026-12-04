@@ -242,9 +242,8 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSGBatchRenderer::DrawSet::DrawSet(int v, int z, int i)
-    self._noteCreation(DrawSet, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer7DrawSetC1Eiii', v, z, i,
-    ))
+    self._noteCreation(DrawSet, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer7DrawSetC1Eiii', v, z, i))
 
   @overload()
   def __init__(self) -> None:
@@ -256,9 +255,8 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgbatchrenderer-drawset.html#DrawSet
     """
     #  QSGBatchRenderer::DrawSet::DrawSet()
-    self._noteCreation(DrawSet, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer7DrawSetC1Ev',
-    ))
+    self._noteCreation(DrawSet, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer7DrawSetC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DrawSet) -> None:
@@ -278,9 +276,9 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::DrawSet::DrawSet(const QSGBatchRenderer::DrawSet
     #      &other)
-    self._noteCreation(DrawSet, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer7DrawSetC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(DrawSet, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer7DrawSetC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

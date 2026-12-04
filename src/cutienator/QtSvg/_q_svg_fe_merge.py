@@ -265,10 +265,10 @@ class QSvgFeMerge(QSvgFeFilterPrimitive):
     """
     #  QSvgFeMerge::QSvgFeMerge(QSvgNode *parent, const QString &input, const
     #      QString &result, const QSvgRectF &rect)
-    self._noteCreation(QSvgFeMerge, lambda: Rituals.call(
+    self._noteCreation(QSvgFeMerge, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN11QSvgFeMergeC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF',
-        self._addressOf(parent), input, result, self._valueOf(rect),
-    ))
+        self._addressOf(parent), input, result, self._valueOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

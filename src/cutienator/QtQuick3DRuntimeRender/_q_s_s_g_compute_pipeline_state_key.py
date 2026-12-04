@@ -119,11 +119,11 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGComputePipelineStateKey QSSGComputePipelineStateKey::create(const
     #      QShader &shader, const QRhiShaderResourceBindings *srb)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGComputePipelineStateKey6createERK7QShaderPK26QRhiSh'
-        'aderResourceBindings',
-        CuteMixin._valueOf(shader), CuteMixin._addressOf(srb),
-    )
+        'aderResourceBindings', CuteMixin._valueOf(shader),
+        CuteMixin._addressOf(srb))
     return QSSGComputePipelineStateKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,9 +261,9 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgcomputepipelinestatekey.html
     """
     #  QSSGComputePipelineStateKey::QSSGComputePipelineStateKey()
-    self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.call(
-        'ritual_ZN27QSSGComputePipelineStateKeyC1Ev',
-    ))
+    self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN27QSSGComputePipelineStateKeyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGComputePipelineStateKey) -> None:
@@ -284,10 +284,10 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGComputePipelineStateKey::QSSGComputePipelineStateKey(const
     #      QSSGComputePipelineStateKey &other)
-    self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.call(
+    self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGComputePipelineStateKeyC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

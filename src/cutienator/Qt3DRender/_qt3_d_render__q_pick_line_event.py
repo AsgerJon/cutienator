@@ -124,10 +124,9 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     """
     #  QString Qt3DRender::QPickLineEvent::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender14QPickLineEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QPickLineEvent2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,9 +238,8 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     https://doc.qt.io/qt-6/qt3drender-qpicklineevent.html#QPickLineEvent
     """
     #  Qt3DRender::QPickLineEvent::QPickLineEvent()
-    self._noteCreation(QPickLineEvent, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender14QPickLineEventC1Ev',
-    ))
+    self._noteCreation(QPickLineEvent, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QPickLineEventC1Ev'))
 
   @overload(
       QPointF, QVector3D, QVector3D, float, int, int, int,
@@ -312,13 +310,13 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     #      &localIntersection, float distance, uint edgeIndex, uint
     #      vertex1Index, uint vertex2Index, Buttons button, int buttons, int
     #      modifiers)
-    self._noteCreation(QPickLineEvent, lambda: Rituals.call(
+    self._noteCreation(QPickLineEvent, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender14QPickLineEventC1ERK7QPointFRK9QVector3DS6_f'
-        'jjjNS_10QPickEvent7ButtonsEii',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
-        self._valueOf(localIntersection), distance, edgeIndex, vertex1Index,
-        vertex2Index, button.value, buttons, modifiers,
-    ))
+        'jjjNS_10QPickEvent7ButtonsEii', self._valueOf(position, 'QPointF'),
+        self._valueOf(worldIntersection), self._valueOf(localIntersection),
+        distance, edgeIndex, vertex1Index, vertex2Index, button.value,
+        buttons, modifiers))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

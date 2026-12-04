@@ -155,9 +155,8 @@ class QMacSwipeGestureRecognizer(QGestureRecognizer):
     https://doc.qt.io/qt-6/qmacswipegesturerecognizer.html
     """
     #  QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer()
-    self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN26QMacSwipeGestureRecognizerC1Ev',
-    ))
+    self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QMacSwipeGestureRecognizerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMacSwipeGestureRecognizer) -> None:
@@ -178,9 +177,9 @@ class QMacSwipeGestureRecognizer(QGestureRecognizer):
     """
     #  QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer(const
     #      QMacSwipeGestureRecognizer &other)
-    self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.call(
-        'ritual_ZN26QMacSwipeGestureRecognizerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QMacSwipeGestureRecognizerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

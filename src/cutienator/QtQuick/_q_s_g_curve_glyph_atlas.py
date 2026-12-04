@@ -518,9 +518,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsgcurveglyphatlas-glyph.html#Glyph
       """
       #  QSGCurveGlyphAtlas::Glyph::Glyph()
-      self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.call(
-          'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1Ev',
-      ))
+      self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGCurveGlyphAtlas.Glyph) -> None:
@@ -540,10 +539,9 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
       """
       #  QSGCurveGlyphAtlas::Glyph::Glyph(const QSGCurveGlyphAtlas::Glyph
       #      &other)
-      self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.call(
-          'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.callFrom(
+          'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,9 +686,9 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QRawFont &font)
-    self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.call(
-        'ritual_ZN18QSGCurveGlyphAtlasC1ERK8QRawFont', self._valueOf(font),
-    ))
+    self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlasC1ERK8QRawFont',
+        self._valueOf(font)))
 
   @overload(THIS)
   def __init__(self, other: QSGCurveGlyphAtlas) -> None:
@@ -711,9 +709,9 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
     """
     #  QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QSGCurveGlyphAtlas
     #      &other)
-    self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.call(
-        'ritual_ZN18QSGCurveGlyphAtlasC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlasC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

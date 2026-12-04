@@ -131,10 +131,9 @@ class QQuickFocusFrame(QObject):
       The text Qt gave back.
     """
     #  QString QQuickFocusFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN16QQuickFocusFrame2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

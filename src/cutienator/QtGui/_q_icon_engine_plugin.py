@@ -114,10 +114,9 @@ class QIconEnginePlugin(QObject):
       The text Qt gave back.
     """
     #  QString QIconEnginePlugin::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QIconEnginePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QIconEnginePlugin2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,10 +219,9 @@ class QIconEnginePlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QIconEnginePlugin::QIconEnginePlugin(QObject *parent)
-    self._noteCreation(QIconEnginePlugin, lambda: Rituals.call(
-        'ritual_ZN17QIconEnginePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QIconEnginePlugin, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QIconEnginePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -481,12 +481,12 @@ class QSvgPattern(QSvgStructureNode):
     """
     #  QSvgPattern::QSvgPattern(QSvgNode *parent, QSvgRectF bounds, QRectF
     #      viewBox, QtSvg::UnitTypes contentUnits, QTransform transform)
-    self._noteCreation(QSvgPattern, lambda: Rituals.call(
+    self._noteCreation(QSvgPattern, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN11QSvgPatternC1EP8QSvgNode9QSvgRectF6QRectFN5QtSvg9UnitTy'
-        'pesE10QTransform',
-        self._addressOf(parent), self._valueOf(bounds),
-        self._valueOf(viewBox), contentUnits.value, self._valueOf(transform),
-    ))
+        'pesE10QTransform', self._addressOf(parent), self._valueOf(bounds),
+        self._valueOf(viewBox), contentUnits.value,
+        self._valueOf(transform)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

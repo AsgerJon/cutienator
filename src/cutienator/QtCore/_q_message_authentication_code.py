@@ -150,11 +150,11 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QMessageAuthenticationCode::hash(QByteArrayView message,
     #      QByteArrayView key, QCryptographicHash::Algorithm method)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN26QMessageAuthenticationCode4hashE14QByteArrayViewS0_N18Q'
-        'CryptographicHash9AlgorithmE',
-        CuteMixin._valueOf(message), CuteMixin._valueOf(key), method.value,
-    )
+        'CryptographicHash9AlgorithmE', CuteMixin._valueOf(message),
+        CuteMixin._valueOf(key), method.value)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -304,11 +304,10 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     if key is None:
       from . import QByteArrayView
       key = QByteArrayView()
-    self._noteCreation(QMessageAuthenticationCode, lambda: Rituals.call(
+    self._noteCreation(QMessageAuthenticationCode, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN26QMessageAuthenticationCodeC1EN18QCryptographicHash9Algo'
-        'rithmE14QByteArrayView',
-        method.value, self._valueOf(key),
-    ))
+        'rithmE14QByteArrayView', method.value, self._valueOf(key)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

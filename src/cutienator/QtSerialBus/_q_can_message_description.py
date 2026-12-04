@@ -125,10 +125,10 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QCanMessageDescription::debugStreaming(QDebug dbg, const
     #      QCanMessageDescription &msg)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSerialBus',
         'ritual_ZN22QCanMessageDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(msg),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(msg))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -434,10 +434,9 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QCanMessageDescription &msg)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK22QCanMessageDescription',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtSerialBus', 'ritual_Zls6QDebugRK22QCanMessageDescription',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -465,9 +464,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcanmessagedescription.html#QCanMessageDescription
     """
     #  QCanMessageDescription::QCanMessageDescription()
-    self._noteCreation(QCanMessageDescription, lambda: Rituals.call(
-        'ritual_ZN22QCanMessageDescriptionC1Ev',
-    ))
+    self._noteCreation(QCanMessageDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN22QCanMessageDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanMessageDescription) -> None:
@@ -488,9 +486,9 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QCanMessageDescription::QCanMessageDescription(const
     #      QCanMessageDescription &other)
-    self._noteCreation(QCanMessageDescription, lambda: Rituals.call(
-        'ritual_ZN22QCanMessageDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanMessageDescription, lambda: Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZN22QCanMessageDescriptionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

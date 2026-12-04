@@ -172,9 +172,8 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
     #  QRhiMetalCommandBufferNativeHandles::
     #      QRhiMetalCommandBufferNativeHandles()
     self._noteCreation(
-        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.call(
-            'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1Ev',
-        ))
+        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiMetalCommandBufferNativeHandles) -> None:
@@ -198,10 +197,9 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
     #      QRhiMetalCommandBufferNativeHandles(const
     #      QRhiMetalCommandBufferNativeHandles &other)
     self._noteCreation(
-        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.call(
-            'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1ERKS_',
-            self._valueOf(other),
-        ))
+        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

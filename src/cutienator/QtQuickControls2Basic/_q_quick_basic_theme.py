@@ -92,10 +92,10 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QQuickBasicTheme::initialize(QQuickTheme *theme)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickControls2Basic',
         'ritual_ZN16QQuickBasicTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme),
-    )
+        CuteMixin._addressOf(theme))
 
   @staticmethod
   def updateTheme() -> None:
@@ -105,7 +105,9 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qquickbasictheme.html#updateTheme
     """
     #  void QQuickBasicTheme::updateTheme()
-    Rituals.call('ritual_ZN16QQuickBasicTheme11updateThemeEv')
+    Rituals.callFrom(
+        'QtQuickControls2Basic',
+        'ritual_ZN16QQuickBasicTheme11updateThemeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +172,8 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickbasictheme.html#QQuickBasicTheme
     """
     #  QQuickBasicTheme::QQuickBasicTheme()
-    self._noteCreation(QQuickBasicTheme, lambda: Rituals.call(
-        'ritual_ZN16QQuickBasicThemeC1Ev',
-    ))
+    self._noteCreation(QQuickBasicTheme, lambda: Rituals.callFrom(
+        'QtQuickControls2Basic', 'ritual_ZN16QQuickBasicThemeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickBasicTheme) -> None:
@@ -191,9 +192,9 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickBasicTheme::QQuickBasicTheme(const QQuickBasicTheme &other)
-    self._noteCreation(QQuickBasicTheme, lambda: Rituals.call(
-        'ritual_ZN16QQuickBasicThemeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickBasicTheme, lambda: Rituals.callFrom(
+        'QtQuickControls2Basic', 'ritual_ZN16QQuickBasicThemeC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

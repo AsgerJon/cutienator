@@ -158,10 +158,10 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     """
     #  QString QOAuth2AuthorizationCodeFlow::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN28QOAuth2AuthorizationCodeFlow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,11 +350,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     """
     #  QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(
     #      QNetworkAccessManager *manager, QObject *parent)
-    self._noteCreation(QOAuth2AuthorizationCodeFlow, lambda: Rituals.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP21QNetworkAccessManager'
-        'P7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP21QNetworkAccessMana'
+            'ger' 'P7QObject', self._addressOf(manager),
+            self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -377,10 +378,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     """
     #  QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(QObject
     #      *parent)
-    self._noteCreation(QOAuth2AuthorizationCodeFlow, lambda: Rituals.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   @overload(str, QNetworkAccessManager)
   @overload(str, NoneType)
@@ -420,12 +422,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     #  QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(const
     #      QString &clientIdentifier, QNetworkAccessManager *manager, QObject
     #      *parent)
-    self._noteCreation(QOAuth2AuthorizationCodeFlow, lambda: Rituals.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringP21QNetworkAcc'
-        'essManagerP7QObject',
-        clientIdentifier, self._addressOf(manager), self._addressOf(parent,
-        'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringP21QNetwork'
+            'Acc' 'essManagerP7QObject', clientIdentifier,
+            self._addressOf(manager), self._addressOf(parent, 'QObject')))
 
   @overload(QUrl, QUrl, QNetworkAccessManager)
   @overload(QUrl, QUrl, NoneType)
@@ -469,12 +471,13 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     #  QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(const QUrl
     #      &authorizationUrl, const QUrl &accessTokenUrl,
     #      QNetworkAccessManager *manager, QObject *parent)
-    self._noteCreation(QOAuth2AuthorizationCodeFlow, lambda: Rituals.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK4QUrlS2_P21QNetworkAcc'
-        'essManagerP7QObject',
-        self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK4QUrlS2_P21QNetwork'
+            'Acc' 'essManagerP7QObject', self._valueOf(authorizationUrl),
+            self._valueOf(accessTokenUrl), self._addressOf(manager),
+            self._addressOf(parent, 'QObject')))
 
   @overload(str, QUrl, QUrl, QNetworkAccessManager)
   @overload(str, QUrl, QUrl, NoneType)
@@ -524,13 +527,13 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     #      QString &clientIdentifier, const QUrl &authorizationUrl, const
     #      QUrl &accessTokenUrl, QNetworkAccessManager *manager, QObject
     #      *parent)
-    self._noteCreation(QOAuth2AuthorizationCodeFlow, lambda: Rituals.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringRK4QUrlS5_P21Q'
-        'NetworkAccessManagerP7QObject',
-        clientIdentifier, self._valueOf(authorizationUrl),
-        self._valueOf(accessTokenUrl), self._addressOf(manager),
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
+            'QtNetworkAuth',
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringRK4QUrlS5_P'
+            '21Q' 'NetworkAccessManagerP7QObject', clientIdentifier,
+            self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
+            self._addressOf(manager), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

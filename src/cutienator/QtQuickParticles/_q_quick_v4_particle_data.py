@@ -584,9 +584,8 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickv4particledata.html#QQuickV4ParticleData
     """
     #  QQuickV4ParticleData::QQuickV4ParticleData()
-    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.call(
-        'ritual_ZN20QQuickV4ParticleDataC1Ev',
-    ))
+    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickV4ParticleDataC1Ev'))
 
   @overload(QQuickParticleData, QQuickParticleSystem)
   @overload(QQuickParticleData, NoneType)
@@ -618,11 +617,10 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickV4ParticleData::QQuickV4ParticleData(QQuickParticleData *datum,
     #      QQuickParticleSystem *system)
-    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.call(
+    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN20QQuickV4ParticleDataC1EP18QQuickParticleDataP20QQuickPa'
-        'rticleSystem',
-        self._addressOf(datum), self._addressOf(system),
-    ))
+        'rticleSystem', self._addressOf(datum), self._addressOf(system)))
 
   @overload(THIS)
   def __init__(self, other: QQuickV4ParticleData) -> None:
@@ -643,9 +641,9 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickV4ParticleData::QQuickV4ParticleData(const QQuickV4ParticleData
     #      &other)
-    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.call(
-        'ritual_ZN20QQuickV4ParticleDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickV4ParticleDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

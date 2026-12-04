@@ -122,10 +122,10 @@ class PropertyChangeHandlerBase(QObject):
     """
     #  QString Qt3DCore::PropertyChangeHandlerBase::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore25PropertyChangeHandlerBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,10 +219,10 @@ class PropertyChangeHandlerBase(QObject):
     """
     #  Qt3DCore::PropertyChangeHandlerBase::PropertyChangeHandlerBase(QObject
     #      *parent)
-    self._noteCreation(PropertyChangeHandlerBase, lambda: Rituals.call(
+    self._noteCreation(PropertyChangeHandlerBase, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore25PropertyChangeHandlerBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

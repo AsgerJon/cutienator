@@ -97,12 +97,13 @@ class TestOccultRitualsReal(BaseTest):
   def test_a_ritual_taking_and_giving_text(self) -> None:
     """The name of a real QObject is set by a ritual taking text and read
     by one giving it."""
-    address = Rituals.call(_MAKE, None)
+    address = Rituals.callFrom('QtCore', _MAKE, None)
     try:
-      self.assertEqual(Rituals.call(_NAME, address), '')
-      Rituals.call(_SET_NAME, address, 'cutie ☃ 𝄞')
-      self.assertEqual(Rituals.call(_NAME, address), 'cutie ☃ 𝄞')
+      self.assertEqual(Rituals.callFrom('QtCore', _NAME, address), '')
+      Rituals.callFrom('QtCore', _SET_NAME, address, 'cutie ☃ 𝄞')
+      self.assertEqual(
+          Rituals.callFrom('QtCore', _NAME, address), 'cutie ☃ 𝄞')
       self.assertEqual(
           Rituals.callFrom('QtCore', _NAME, address), 'cutie ☃ 𝄞')
     finally:
-      Rituals.call(_DELETE, address)
+      Rituals.callFrom('QtCore', _DELETE, address)

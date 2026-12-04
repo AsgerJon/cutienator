@@ -119,9 +119,8 @@ class QRasterPlatformPixmap(QPlatformPixmap):
       gives.
     """
     #  QImage::Format QRasterPlatformPixmap::systemNativeFormat()
-    return QImage.Format(Rituals.call(
-        'ritual_ZN21QRasterPlatformPixmap18systemNativeFormatEv',
-    ))
+    return QImage.Format(Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QRasterPlatformPixmap18systemNativeFormatEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,10 +403,10 @@ class QRasterPlatformPixmap(QPlatformPixmap):
       Passed on as its number.
     """
     #  QRasterPlatformPixmap::QRasterPlatformPixmap(PixelType type)
-    self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.call(
+    self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QRasterPlatformPixmapC1EN15QPlatformPixmap9PixelTypeE',
-        type.value,
-    ))
+        type.value))
 
   @overload(THIS)
   def __init__(self, other: QRasterPlatformPixmap) -> None:
@@ -428,9 +427,9 @@ class QRasterPlatformPixmap(QPlatformPixmap):
     """
     #  QRasterPlatformPixmap::QRasterPlatformPixmap(const
     #      QRasterPlatformPixmap &other)
-    self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.call(
-        'ritual_ZN21QRasterPlatformPixmapC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QRasterPlatformPixmapC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

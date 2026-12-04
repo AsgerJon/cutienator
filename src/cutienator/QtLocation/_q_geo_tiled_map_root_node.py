@@ -335,9 +335,8 @@ class QGeoTiledMapRootNode(QSGClipNode):
     https://doc.qt.io/qt-6/qgeotiledmaprootnode.html#QGeoTiledMapRootNode
     """
     #  QGeoTiledMapRootNode::QGeoTiledMapRootNode()
-    self._noteCreation(QGeoTiledMapRootNode, lambda: Rituals.call(
-        'ritual_ZN20QGeoTiledMapRootNodeC1Ev',
-    ))
+    self._noteCreation(QGeoTiledMapRootNode, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QGeoTiledMapRootNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

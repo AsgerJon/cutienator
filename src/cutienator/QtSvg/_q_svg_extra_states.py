@@ -493,9 +493,8 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgextrastates.html#QSvgExtraStates
     """
     #  QSvgExtraStates::QSvgExtraStates()
-    self._noteCreation(QSvgExtraStates, lambda: Rituals.call(
-        'ritual_ZN15QSvgExtraStatesC1Ev',
-    ))
+    self._noteCreation(QSvgExtraStates, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgExtraStatesC1Ev'))
 
   @overload(QSvgDocument)
   @overload(NoneType)
@@ -515,10 +514,9 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSvgExtraStates::QSvgExtraStates(const QSvgDocument *doc)
-    self._noteCreation(QSvgExtraStates, lambda: Rituals.call(
-        'ritual_ZN15QSvgExtraStatesC1EPK12QSvgDocument',
-        self._addressOf(doc),
-    ))
+    self._noteCreation(QSvgExtraStates, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgExtraStatesC1EPK12QSvgDocument',
+        self._addressOf(doc)))
 
   @overload(THIS)
   def __init__(self, other: QSvgExtraStates) -> None:
@@ -537,9 +535,8 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSvgExtraStates::QSvgExtraStates(const QSvgExtraStates &other)
-    self._noteCreation(QSvgExtraStates, lambda: Rituals.call(
-        'ritual_ZN15QSvgExtraStatesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSvgExtraStates, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN15QSvgExtraStatesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

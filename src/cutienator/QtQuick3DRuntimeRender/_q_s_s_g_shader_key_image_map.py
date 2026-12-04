@@ -207,9 +207,9 @@ class QSSGShaderKeyImageMap(CuteMixin, metaclass=MetaCute):
       be left out, as in Qt: it is then ''.
     """
     #  QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const char *inName)
-    self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.call(
-        'ritual_ZN21QSSGShaderKeyImageMapC1EPKc', self._bytesOf(inName),
-    ))
+    self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGShaderKeyImageMapC1EPKc',
+        self._bytesOf(inName)))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyImageMap) -> None:
@@ -230,9 +230,9 @@ class QSSGShaderKeyImageMap(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const
     #      QSSGShaderKeyImageMap &other)
-    self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.call(
-        'ritual_ZN21QSSGShaderKeyImageMapC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGShaderKeyImageMapC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -159,9 +159,8 @@ class RegularTiler(QMdi.Rearranger):
     https://doc.qt.io/qt-6/qmdi-regulartiler.html#RegularTiler
     """
     #  QMdi::RegularTiler::RegularTiler()
-    self._noteCreation(RegularTiler, lambda: Rituals.call(
-        'ritual_ZN4QMdi12RegularTilerC1Ev',
-    ))
+    self._noteCreation(RegularTiler, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi12RegularTilerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegularTiler) -> None:
@@ -180,9 +179,9 @@ class RegularTiler(QMdi.Rearranger):
       Python's own.
     """
     #  QMdi::RegularTiler::RegularTiler(const QMdi::RegularTiler &other)
-    self._noteCreation(RegularTiler, lambda: Rituals.call(
-        'ritual_ZN4QMdi12RegularTilerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(RegularTiler, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN4QMdi12RegularTilerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

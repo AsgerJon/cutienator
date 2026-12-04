@@ -374,9 +374,9 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  ExtrudedTextGeometry::GeometryData::GeometryData()
       self._noteCreation(
-          ExtrudedTextGeometry.GeometryData, lambda: Rituals.call(
-              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1Ev',
-          ))
+          ExtrudedTextGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ExtrudedTextGeometry.GeometryData) -> None:
@@ -399,10 +399,10 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
       #  ExtrudedTextGeometry::GeometryData::GeometryData(const
       #      ExtrudedTextGeometry::GeometryData &other)
       self._noteCreation(
-          ExtrudedTextGeometry.GeometryData, lambda: Rituals.call(
+          ExtrudedTextGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
               'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,10 +466,9 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString ExtrudedTextGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20ExtrudedTextGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN20ExtrudedTextGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str, QFont, float, float)
@@ -512,11 +511,10 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     #  ExtrudedTextGeometry::GeometryData
     #      ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString
     #      &text, const QFont &font, float depth, float scale)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN20ExtrudedTextGeometry28generateExtrudedTextGeometryERK7Q'
-        'StringRK5QFontff',
-        text, CuteMixin._valueOf(font), depth, scale,
-    )
+        'StringRK5QFontff', text, CuteMixin._valueOf(font), depth, scale)
     return ExtrudedTextGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -978,10 +976,10 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  ExtrudedTextGeometry::ExtrudedTextGeometry(QQuick3DObject *parent)
-    self._noteCreation(ExtrudedTextGeometry, lambda: Rituals.call(
+    self._noteCreation(ExtrudedTextGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN20ExtrudedTextGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

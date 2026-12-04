@@ -196,11 +196,10 @@ class AssociativeConstIterator(CuteMixin, metaclass=MetaCute):
     #  QtMetaContainerPrivate::AssociativeConstIterator::
     #      AssociativeConstIterator(const
     #      QtMetaContainerPrivate::AssociativeConstIterator &other)
-    self._noteCreation(AssociativeConstIterator, lambda: Rituals.call(
+    self._noteCreation(AssociativeConstIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN22QtMetaContainerPrivate24AssociativeConstIteratorC1ERKS0'
-        '_',
-        self._valueOf(other),
-    ))
+        '_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

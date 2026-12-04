@@ -134,9 +134,9 @@ class UrlSearchParamsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::UrlSearchParamsObjectOffsetStruct::
     #      UrlSearchParamsObjectOffsetStruct()
     self._noteCreation(
-        UrlSearchParamsObjectOffsetStruct, lambda: Rituals.call(
-            'ritual_ZN3QV44Heap33UrlSearchParamsObjectOffsetStructC1Ev',
-        ))
+        UrlSearchParamsObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap33UrlSearchParamsObjectOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: UrlSearchParamsObjectOffsetStruct) -> None:
@@ -161,11 +161,10 @@ class UrlSearchParamsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      UrlSearchParamsObjectOffsetStruct(const
     #      QV4::Heap::UrlSearchParamsObjectOffsetStruct &other)
     self._noteCreation(
-        UrlSearchParamsObjectOffsetStruct, lambda: Rituals.call(
+        UrlSearchParamsObjectOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap33UrlSearchParamsObjectOffsetStructC1ERKS1_',
-            self._valueOf(other,
-            'QV4::Heap::UrlSearchParamsObjectOffsetStruct'),
-        ))
+            self._valueOf(other, 'QV4::Heap::UrlSearchParamsObjectOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

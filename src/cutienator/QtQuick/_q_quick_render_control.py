@@ -130,10 +130,9 @@ class QQuickRenderControl(QObject):
       The text Qt gave back.
     """
     #  QString QQuickRenderControl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickRenderControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickRenderControl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQuickWindow)
@@ -173,11 +172,10 @@ class QQuickRenderControl(QObject):
     """
     #  QWindow *QQuickRenderControl::renderWindowFor(QQuickWindow *win,
     #      QPoint *offset)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN19QQuickRenderControl15renderWindowForEP12QQuickWindowP6Q'
-        'Point',
-        CuteMixin._addressOf(win), CuteMixin._addressOf(offset),
-    )
+        'Point', CuteMixin._addressOf(win), CuteMixin._addressOf(offset))
     from ..QtGui import QWindow
     return QWindow._cuteAt(address)
 
@@ -366,10 +364,9 @@ class QQuickRenderControl(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickRenderControl::QQuickRenderControl(QObject *parent)
-    self._noteCreation(QQuickRenderControl, lambda: Rituals.call(
-        'ritual_ZN19QQuickRenderControlC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickRenderControl, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickRenderControlC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQuickRenderControlPrivate)
   @overload(QQuickRenderControlPrivate, QObject)
@@ -400,11 +397,10 @@ class QQuickRenderControl(QObject):
     """
     #  QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate
     #      &dd, QObject *parent)
-    self._noteCreation(QQuickRenderControl, lambda: Rituals.call(
+    self._noteCreation(QQuickRenderControl, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN19QQuickRenderControlC1ER26QQuickRenderControlPrivateP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

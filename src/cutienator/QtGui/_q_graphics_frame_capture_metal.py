@@ -272,9 +272,9 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
     """
     #  QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal(const
     #      QGraphicsFrameCaptureMetal &other)
-    self._noteCreation(QGraphicsFrameCaptureMetal, lambda: Rituals.call(
-        'ritual_ZN26QGraphicsFrameCaptureMetalC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsFrameCaptureMetal, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN26QGraphicsFrameCaptureMetalC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

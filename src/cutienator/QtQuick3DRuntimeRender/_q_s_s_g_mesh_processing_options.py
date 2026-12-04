@@ -207,9 +207,9 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgmeshprocessingoptions.html
     """
     #  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions()
-    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.call(
-        'ritual_ZN25QSSGMeshProcessingOptionsC1Ev',
-    ))
+    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGMeshProcessingOptionsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGMeshProcessingOptions) -> None:
@@ -230,9 +230,9 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions(const
     #      QSSGMeshProcessingOptions &other)
-    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.call(
-        'ritual_ZN25QSSGMeshProcessingOptionsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGMeshProcessingOptionsC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

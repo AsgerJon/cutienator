@@ -125,10 +125,10 @@ class IconThemeEditor(QWidget):
     """
     #  QString qdesigner_internal::IconThemeEditor::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal15IconThemeEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,10 +267,10 @@ class IconThemeEditor(QWidget):
     """
     #  qdesigner_internal::IconThemeEditor::IconThemeEditor(QWidget *parent,
     #      bool wantResetButton)
-    self._noteCreation(IconThemeEditor, lambda: Rituals.call(
+    self._noteCreation(IconThemeEditor, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal15IconThemeEditorC1EP7QWidgetb',
-        self._addressOf(parent), wantResetButton,
-    ))
+        self._addressOf(parent), wantResetButton))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

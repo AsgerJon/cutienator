@@ -212,10 +212,10 @@ class QAccessibleQuickControl(QAccessibleQuickItem):
     """
     #  QAccessibleQuickControl::QAccessibleQuickControl(QQuickControl
     #      *control)
-    self._noteCreation(QAccessibleQuickControl, lambda: Rituals.call(
+    self._noteCreation(QAccessibleQuickControl, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QAccessibleQuickControlC1EP13QQuickControl',
-        self._addressOf(control),
-    ))
+        self._addressOf(control)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

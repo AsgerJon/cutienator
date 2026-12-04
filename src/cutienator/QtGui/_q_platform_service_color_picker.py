@@ -121,10 +121,9 @@ class QPlatformServiceColorPicker(QObject):
     """
     #  QString QPlatformServiceColorPicker::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QPlatformServiceColorPicker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformServiceColorPicker2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,9 +214,8 @@ class QPlatformServiceColorPicker(QObject):
     https://doc.qt.io/qt-6/qplatformservicecolorpicker.html
     """
     #  QPlatformServiceColorPicker::QPlatformServiceColorPicker()
-    self._noteCreation(QPlatformServiceColorPicker, lambda: Rituals.call(
-        'ritual_ZN27QPlatformServiceColorPickerC1Ev',
-    ))
+    self._noteCreation(QPlatformServiceColorPicker, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN27QPlatformServiceColorPickerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

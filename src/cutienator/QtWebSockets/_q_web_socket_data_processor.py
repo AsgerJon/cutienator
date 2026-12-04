@@ -113,9 +113,9 @@ class QWebSocketDataProcessor(QObject):
     https://doc.qt.io/qt-6/qwebsocketdataprocessor.html#maxMessageSize
     """
     #  quint64 QWebSocketDataProcessor::maxMessageSize()
-    return Rituals.call(
-        'ritual_ZN23QWebSocketDataProcessor14maxMessageSizeEv',
-    )
+    return Rituals.callFrom(
+        'QtWebSockets',
+        'ritual_ZN23QWebSocketDataProcessor14maxMessageSizeEv')
 
   @staticmethod
   def maxFrameSize() -> int:
@@ -126,7 +126,8 @@ class QWebSocketDataProcessor(QObject):
     https://doc.qt.io/qt-6/qwebsocketdataprocessor.html#maxFrameSize
     """
     #  quint64 QWebSocketDataProcessor::maxFrameSize()
-    return Rituals.call('ritual_ZN23QWebSocketDataProcessor12maxFrameSizeEv')
+    return Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN23QWebSocketDataProcessor12maxFrameSizeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

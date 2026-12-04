@@ -155,10 +155,9 @@ class QGeometryView(Qt3DCore.QNode):
     """
     #  QString Qt3DCore::QGeometryView::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore13QGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QGeometryView2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,10 +633,9 @@ class QGeometryView(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QGeometryView::QGeometryView(Qt3DCore::QNode *parent)
-    self._noteCreation(QGeometryView, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore13QGeometryViewC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QGeometryView, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QGeometryViewC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QGeometryViewPrivate'])
   @overload(WAIT['Qt3DCore.QGeometryViewPrivate'], Qt3DCore.QNode)
@@ -668,11 +666,10 @@ class QGeometryView(Qt3DCore.QNode):
     """
     #  Qt3DCore::QGeometryView::QGeometryView(QGeometryViewPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QGeometryView, lambda: Rituals.call(
+    self._noteCreation(QGeometryView, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore13QGeometryViewC1ERNS_20QGeometryViewPrivateEPNS'
-        '_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

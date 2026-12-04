@@ -116,10 +116,10 @@ class QHttp2ConfigurationPrivate(QSharedData):
     """
     #  QHttp2ConfigurationPrivate
     #      *QHttp2ConfigurationPrivate::get(QHttp2Configuration &config)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN26QHttp2ConfigurationPrivate3getER19QHttp2Configuration',
-        CuteMixin._addressOf(config),
-    )
+        CuteMixin._addressOf(config))
     return QHttp2ConfigurationPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,9 +385,8 @@ class QHttp2ConfigurationPrivate(QSharedData):
     https://doc.qt.io/qt-6/qhttp2configurationprivate.html
     """
     #  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate()
-    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.call(
-        'ritual_ZN26QHttp2ConfigurationPrivateC1Ev',
-    ))
+    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN26QHttp2ConfigurationPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttp2ConfigurationPrivate) -> None:
@@ -408,9 +407,9 @@ class QHttp2ConfigurationPrivate(QSharedData):
     """
     #  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate(const
     #      QHttp2ConfigurationPrivate &other)
-    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.call(
-        'ritual_ZN26QHttp2ConfigurationPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN26QHttp2ConfigurationPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

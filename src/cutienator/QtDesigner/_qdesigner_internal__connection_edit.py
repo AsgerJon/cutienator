@@ -202,10 +202,10 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     """
     #  QString qdesigner_internal::ConnectionEdit::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14ConnectionEdit2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1131,11 +1131,11 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     """
     #  qdesigner_internal::ConnectionEdit::ConnectionEdit(QWidget *parent,
     #      QDesignerFormWindowInterface *form)
-    self._noteCreation(ConnectionEdit, lambda: Rituals.call(
+    self._noteCreation(ConnectionEdit, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14ConnectionEditC1EP7QWidgetP28QDesig'
-        'nerFormWindowInterface',
-        self._addressOf(parent), self._addressOf(form),
-    ))
+        'nerFormWindowInterface', self._addressOf(parent),
+        self._addressOf(form)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

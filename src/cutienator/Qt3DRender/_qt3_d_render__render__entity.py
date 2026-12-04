@@ -1137,9 +1137,8 @@ class Entity(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-entity.html#Entity
     """
     #  Qt3DRender::Render::Entity::Entity()
-    self._noteCreation(Entity, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render6EntityC1Ev',
-    ))
+    self._noteCreation(Entity, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6EntityC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

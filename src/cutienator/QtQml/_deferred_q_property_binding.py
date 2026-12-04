@@ -228,9 +228,8 @@ class DeferredQPropertyBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/deferredqpropertybinding.html
     """
     #  DeferredQPropertyBinding::DeferredQPropertyBinding()
-    self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN24DeferredQPropertyBindingC1Ev',
-    ))
+    self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24DeferredQPropertyBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DeferredQPropertyBinding) -> None:
@@ -251,9 +250,9 @@ class DeferredQPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  DeferredQPropertyBinding::DeferredQPropertyBinding(const
     #      DeferredQPropertyBinding &other)
-    self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.call(
-        'ritual_ZN24DeferredQPropertyBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24DeferredQPropertyBindingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

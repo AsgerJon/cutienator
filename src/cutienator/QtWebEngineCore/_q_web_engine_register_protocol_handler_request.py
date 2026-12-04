@@ -250,9 +250,9 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
     #  QWebEngineRegisterProtocolHandlerRequest::
     #      QWebEngineRegisterProtocolHandlerRequest()
     self._noteCreation(
-        QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
-            'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1Ev',
-        ))
+        QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1Ev'))
 
   @overload(THIS)
   def __init__(
@@ -280,10 +280,10 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
     #      QWebEngineRegisterProtocolHandlerRequest(const
     #      QWebEngineRegisterProtocolHandlerRequest &other)
     self._noteCreation(
-        QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
+        QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
             'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

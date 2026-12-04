@@ -123,10 +123,9 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
     """
     #  QString QHorizontalStackedBarSeries::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN27QHorizontalStackedBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN27QHorizontalStackedBarSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,10 +233,9 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
     """
     #  QHorizontalStackedBarSeries::QHorizontalStackedBarSeries(QObject
     #      *parent)
-    self._noteCreation(QHorizontalStackedBarSeries, lambda: Rituals.call(
-        'ritual_ZN27QHorizontalStackedBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHorizontalStackedBarSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN27QHorizontalStackedBarSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

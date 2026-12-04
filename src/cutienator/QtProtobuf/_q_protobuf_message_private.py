@@ -130,12 +130,11 @@ class QProtobufMessagePrivate(QSharedData):
     """
     #  void QProtobufMessagePrivate::storeUnknownEntry(QProtobufMessage
     #      *message, QByteArrayView entry, int fieldNumber)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN23QProtobufMessagePrivate17storeUnknownEntryEP16QProtobuf'
-        'Message14QByteArrayViewi',
-        CuteMixin._addressOf(message), CuteMixin._valueOf(entry),
-        fieldNumber,
-    )
+        'Message14QByteArrayViewi', CuteMixin._addressOf(message),
+        CuteMixin._valueOf(entry), fieldNumber)
 
   @staticmethod
   @overload(QProtobufMessage)
@@ -165,10 +164,10 @@ class QProtobufMessagePrivate(QSharedData):
     """
     #  QProtobufMessagePrivate *QProtobufMessagePrivate::get(QProtobufMessage
     #      *message)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN23QProtobufMessagePrivate3getEP16QProtobufMessage',
-        CuteMixin._addressOf(message),
-    )
+        CuteMixin._addressOf(message))
     return QProtobufMessagePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,9 +407,8 @@ class QProtobufMessagePrivate(QSharedData):
     https://doc.qt.io/qt-6/qprotobufmessageprivate.html
     """
     #  QProtobufMessagePrivate::QProtobufMessagePrivate()
-    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN23QProtobufMessagePrivateC1Ev',
-    ))
+    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN23QProtobufMessagePrivateC1Ev'))
 
   @overload(QMetaObject, WAIT['QtProtobufPrivate.QProtobufPropertyOrdering'])
   @overload(QMetaObject, NoneType)
@@ -444,12 +442,12 @@ class QProtobufMessagePrivate(QSharedData):
     #  QProtobufMessagePrivate::QProtobufMessagePrivate(const QMetaObject
     #      *metaObject, const QtProtobufPrivate::QProtobufPropertyOrdering
     #      *ordering)
-    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.call(
+    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN23QProtobufMessagePrivateC1EPK11QMetaObjectPKN17QtProtobu'
         'fPrivate25QProtobufPropertyOrderingE',
         self._addressOf(metaObject, 'QMetaObject'),
-        self._addressOf(ordering),
-    ))
+        self._addressOf(ordering)))
 
   @overload(THIS)
   def __init__(self, other: QProtobufMessagePrivate) -> None:
@@ -470,9 +468,9 @@ class QProtobufMessagePrivate(QSharedData):
     """
     #  QProtobufMessagePrivate::QProtobufMessagePrivate(const
     #      QProtobufMessagePrivate &other)
-    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN23QProtobufMessagePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN23QProtobufMessagePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,10 +176,10 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     """
     #  QQmlDelegateModelPrivate
     #      *QQmlDelegateModelPrivate::get(QQmlDelegateModel *m)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate3getEP17QQmlDelegateModel',
-        CuteMixin._addressOf(m),
-    )
+        CuteMixin._addressOf(m))
     return QQmlDelegateModelPrivate._cuteAt(address)
 
   @staticmethod
@@ -214,11 +214,11 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     #  void QQmlDelegateModelPrivate::group_append(
     #      QQmlListProperty<QQmlDelegateModelGroup> *property,
     #      QQmlDelegateModelGroup *group)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate12group_appendEP16QQmlListPrope'
-        'rtyI22QQmlDelegateModelGroupEPS1_',
-        property, CuteMixin._addressOf(group),
-    )
+        'rtyI22QQmlDelegateModelGroupEPS1_', property,
+        CuteMixin._addressOf(group))
 
   @staticmethod
   @overload(int)
@@ -241,11 +241,10 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     """
     #  qsizetype QQmlDelegateModelPrivate::group_count(
     #      QQmlListProperty<QQmlDelegateModelGroup> *property)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate11group_countEP16QQmlListProper'
-        'tyI22QQmlDelegateModelGroupE',
-        property,
-    )
+        'tyI22QQmlDelegateModelGroupE', property)
 
   @staticmethod
   @overload(int, int)
@@ -282,11 +281,10 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     #  QQmlDelegateModelGroup *QQmlDelegateModelPrivate::group_at(
     #      QQmlListProperty<QQmlDelegateModelGroup> *property, qsizetype
     #      index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate8group_atEP16QQmlListPropertyI2'
-        '2QQmlDelegateModelGroupEx',
-        property, index,
-    )
+        '2QQmlDelegateModelGroupEx', property, index)
     from . import QQmlDelegateModelGroup
     return QQmlDelegateModelGroup._cuteAt(address)
 

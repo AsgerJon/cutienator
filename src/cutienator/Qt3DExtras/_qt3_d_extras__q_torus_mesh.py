@@ -118,10 +118,9 @@ class QTorusMesh(Qt3DRender.QGeometryRenderer):
     """
     #  QString Qt3DExtras::QTorusMesh::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DExtras10QTorusMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras10QTorusMesh2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,10 +324,10 @@ class QTorusMesh(Qt3DRender.QGeometryRenderer):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DExtras::QTorusMesh::QTorusMesh(Qt3DCore::QNode *parent)
-    self._noteCreation(QTorusMesh, lambda: Rituals.call(
+    self._noteCreation(QTorusMesh, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras10QTorusMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,10 +133,10 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QNetworkCookie> QNetworkCookie::parseCookies(QByteArrayView
     #      cookieString)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN14QNetworkCookie12parseCookiesE14QByteArrayView',
-        CuteMixin._valueOf(cookieString),
-    )
+        CuteMixin._valueOf(cookieString))
     return QList[QNetworkCookie]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -614,10 +614,9 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     if value is None:
       from ..QtCore import QByteArray
       value = QByteArray()
-    self._noteCreation(QNetworkCookie, lambda: Rituals.call(
-        'ritual_ZN14QNetworkCookieC1ERK10QByteArrayS2_',
-        self._valueOf(name), self._valueOf(value),
-    ))
+    self._noteCreation(QNetworkCookie, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QNetworkCookieC1ERK10QByteArrayS2_',
+        self._valueOf(name), self._valueOf(value)))
 
   @overload(THIS)
   def __init__(self, other: QNetworkCookie) -> None:
@@ -635,9 +634,9 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNetworkCookie::QNetworkCookie(const QNetworkCookie &other)
-    self._noteCreation(QNetworkCookie, lambda: Rituals.call(
-        'ritual_ZN14QNetworkCookieC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkCookie, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN14QNetworkCookieC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -328,9 +328,9 @@ class QOpenGLFramebufferObjectFormatPrivate(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFramebufferObjectFormatPrivate::
     #      QOpenGLFramebufferObjectFormatPrivate()
     self._noteCreation(
-        QOpenGLFramebufferObjectFormatPrivate, lambda: Rituals.call(
-            'ritual_ZN37QOpenGLFramebufferObjectFormatPrivateC1Ev',
-        ))
+        QOpenGLFramebufferObjectFormatPrivate, lambda: Rituals.callFrom(
+            'QtOpenGL',
+            'ritual_ZN37QOpenGLFramebufferObjectFormatPrivateC1Ev'))
 
   @overload(THIS)
   @overload(NoneType)
@@ -358,10 +358,10 @@ class QOpenGLFramebufferObjectFormatPrivate(CuteMixin, metaclass=MetaCute):
     #      QOpenGLFramebufferObjectFormatPrivate(const
     #      QOpenGLFramebufferObjectFormatPrivate *other)
     self._noteCreation(
-        QOpenGLFramebufferObjectFormatPrivate, lambda: Rituals.call(
+        QOpenGLFramebufferObjectFormatPrivate, lambda: Rituals.callFrom(
+            'QtOpenGL',
             'ritual_ZN37QOpenGLFramebufferObjectFormatPrivateC1EPKS_',
-            self._addressOf(other),
-        ))
+            self._addressOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

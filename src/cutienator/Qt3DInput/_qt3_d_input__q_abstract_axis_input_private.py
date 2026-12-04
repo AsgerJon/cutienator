@@ -158,9 +158,8 @@ class QAbstractAxisInputPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinputprivate.html
     """
     #  Qt3DInput::QAbstractAxisInputPrivate::QAbstractAxisInputPrivate()
-    self._noteCreation(QAbstractAxisInputPrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput25QAbstractAxisInputPrivateC1Ev',
-    ))
+    self._noteCreation(QAbstractAxisInputPrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput25QAbstractAxisInputPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

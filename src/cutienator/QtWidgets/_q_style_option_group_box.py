@@ -314,9 +314,8 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
     https://doc.qt.io/qt-6/qstyleoptiongroupbox.html#QStyleOptionGroupBox
     """
     #  QStyleOptionGroupBox::QStyleOptionGroupBox()
-    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionGroupBoxC1Ev',
-    ))
+    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionGroupBoxC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionGroupBox) -> None:
@@ -337,9 +336,9 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
     """
     #  QStyleOptionGroupBox::QStyleOptionGroupBox(const QStyleOptionGroupBox
     #      &other)
-    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionGroupBoxC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionGroupBoxC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -358,9 +357,8 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
       Passed on as it is.
     """
     #  QStyleOptionGroupBox::QStyleOptionGroupBox(int version)
-    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.call(
-        'ritual_ZN20QStyleOptionGroupBoxC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionGroupBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QStyleOptionGroupBoxC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

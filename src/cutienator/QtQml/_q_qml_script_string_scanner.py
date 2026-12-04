@@ -197,10 +197,9 @@ class QQmlScriptStringScanner(QQmlCompilePass):
     """
     #  QQmlScriptStringScanner::QQmlScriptStringScanner(QQmlTypeCompiler
     #      *typeCompiler)
-    self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.call(
-        'ritual_ZN23QQmlScriptStringScannerC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler),
-    ))
+    self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlScriptStringScannerC1EP16QQmlTypeCompiler',
+        self._addressOf(typeCompiler)))
 
   @overload(THIS)
   def __init__(self, other: QQmlScriptStringScanner) -> None:
@@ -221,9 +220,9 @@ class QQmlScriptStringScanner(QQmlCompilePass):
     """
     #  QQmlScriptStringScanner::QQmlScriptStringScanner(const
     #      QQmlScriptStringScanner &other)
-    self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.call(
-        'ritual_ZN23QQmlScriptStringScannerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlScriptStringScannerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

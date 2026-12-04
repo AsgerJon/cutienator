@@ -487,9 +487,10 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderMotionVectorMap::MotionResultData::MotionResultData()
       self._noteCreation(
-          QSSGRenderMotionVectorMap.MotionResultData, lambda: Rituals.call(
-              'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1Ev',
-          ))
+          QSSGRenderMotionVectorMap.MotionResultData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -516,11 +517,11 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderMotionVectorMap::MotionResultData::MotionResultData(const
       #      QSSGRenderMotionVectorMap::MotionResultData &other)
       self._noteCreation(
-          QSSGRenderMotionVectorMap.MotionResultData, lambda: Rituals.call(
+          QSSGRenderMotionVectorMap.MotionResultData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1ERKS'
-              '0_',
-              self._valueOf(other),
-          ))
+              '0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1003,9 +1004,10 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData()
       self._noteCreation(
-          QSSGRenderMotionVectorMap.MotionStoreData, lambda: Rituals.call(
-              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev',
-          ))
+          QSSGRenderMotionVectorMap.MotionStoreData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1031,11 +1033,11 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData(const
       #      QSSGRenderMotionVectorMap::MotionStoreData &other)
       self._noteCreation(
-          QSSGRenderMotionVectorMap.MotionStoreData, lambda: Rituals.call(
+          QSSGRenderMotionVectorMap.MotionStoreData,
+          lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
               'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1137,11 +1139,10 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
     #      QSSGRenderContextInterface &inContext)
-    self._noteCreation(QSSGRenderMotionVectorMap, lambda: Rituals.call(
+    self._noteCreation(QSSGRenderMotionVectorMap, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGRenderMotionVectorMapC1ERK26QSSGRenderContextInterf'
-        'ace',
-        self._addressOf(inContext),
-    ))
+        'ace', self._addressOf(inContext)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,9 +136,8 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qabstractfunctor.html#QAbstractFunctor
     """
     #  Qt3DCore::QAbstractFunctor::QAbstractFunctor()
-    self._noteCreation(QAbstractFunctor, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore16QAbstractFunctorC1Ev',
-    ))
+    self._noteCreation(QAbstractFunctor, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16QAbstractFunctorC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

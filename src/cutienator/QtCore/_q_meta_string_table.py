@@ -76,7 +76,8 @@ class QMetaStringTable(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetastringtable.html#preferredAlignment
     """
     #  int QMetaStringTable::preferredAlignment()
-    return Rituals.call('ritual_ZN16QMetaStringTable18preferredAlignmentEv')
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaStringTable18preferredAlignmentEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,10 +196,9 @@ class QMetaStringTable(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMetaStringTable::QMetaStringTable(const QByteArray &className)
-    self._noteCreation(QMetaStringTable, lambda: Rituals.call(
-        'ritual_ZN16QMetaStringTableC1ERK10QByteArray',
-        self._valueOf(className),
-    ))
+    self._noteCreation(QMetaStringTable, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QMetaStringTableC1ERK10QByteArray',
+        self._valueOf(className)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

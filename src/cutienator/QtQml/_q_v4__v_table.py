@@ -650,9 +650,8 @@ class VTable(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::VTable::VTable(const QV4::VTable &other)
-    self._noteCreation(VTable, lambda: Rituals.call(
-        'ritual_ZN3QV46VTableC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(VTable, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV46VTableC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

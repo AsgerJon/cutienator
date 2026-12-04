@@ -123,10 +123,9 @@ class QPlaceIdReplyUnsupported(QPlaceIdReply):
     """
     #  QString QPlaceIdReplyUnsupported::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24QPlaceIdReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN24QPlaceIdReplyUnsupported2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,11 +223,11 @@ class QPlaceIdReplyUnsupported(QPlaceIdReply):
     #  QPlaceIdReplyUnsupported::QPlaceIdReplyUnsupported(const QString
     #      &message, QPlaceIdReply::OperationType type, QPlaceManagerEngine
     #      *parent)
-    self._noteCreation(QPlaceIdReplyUnsupported, lambda: Rituals.call(
+    self._noteCreation(QPlaceIdReplyUnsupported, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN24QPlaceIdReplyUnsupportedC1ERK7QStringN13QPlaceIdReply13'
-        'OperationTypeEP19QPlaceManagerEngine',
-        message, type.value, self._addressOf(parent),
-    ))
+        'OperationTypeEP19QPlaceManagerEngine', message, type.value,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

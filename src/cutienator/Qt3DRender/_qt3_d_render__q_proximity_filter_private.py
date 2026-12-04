@@ -192,9 +192,8 @@ class QProximityFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qproximityfilterprivate.html
     """
     #  Qt3DRender::QProximityFilterPrivate::QProximityFilterPrivate()
-    self._noteCreation(QProximityFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender23QProximityFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QProximityFilterPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QProximityFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

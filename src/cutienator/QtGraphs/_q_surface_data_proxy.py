@@ -158,10 +158,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       The text Qt gave back.
     """
     #  QString QSurfaceDataProxy::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QSurfaceDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN17QSurfaceDataProxy2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,10 +436,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
-    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.call(
-        'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QSurfaceDataProxyPrivate)
   @overload(QSurfaceDataProxyPrivate, QObject)
@@ -471,11 +469,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """
     #  QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
     #      QObject *parent)
-    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.call(
+    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN17QSurfaceDataProxyC1ER24QSurfaceDataProxyPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

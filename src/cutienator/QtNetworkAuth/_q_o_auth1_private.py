@@ -206,9 +206,9 @@ class QOAuth1Private(QAbstractOAuthPrivate):
       """
       #  QOAuth1Private::OAuth1KeyString::OAuth1KeyString()
       self._noteCreation(
-          QOAuth1Private.OAuth1KeyString, lambda: Rituals.call(
-              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev',
-          ))
+          QOAuth1Private.OAuth1KeyString, lambda: Rituals.callFrom(
+              'QtNetworkAuth',
+              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QOAuth1Private.OAuth1KeyString) -> None:
@@ -231,10 +231,10 @@ class QOAuth1Private(QAbstractOAuthPrivate):
       #  QOAuth1Private::OAuth1KeyString::OAuth1KeyString(const
       #      QOAuth1Private::OAuth1KeyString &other)
       self._noteCreation(
-          QOAuth1Private.OAuth1KeyString, lambda: Rituals.call(
+          QOAuth1Private.OAuth1KeyString, lambda: Rituals.callFrom(
+              'QtNetworkAuth',
               'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

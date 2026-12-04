@@ -192,9 +192,8 @@ class QComponentPrivate(Qt3DCore.QNodePrivate):
     https://doc.qt.io/qt-6/qt3dcore-qcomponentprivate.html#QComponentPrivate
     """
     #  Qt3DCore::QComponentPrivate::QComponentPrivate()
-    self._noteCreation(QComponentPrivate, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17QComponentPrivateC1Ev',
-    ))
+    self._noteCreation(QComponentPrivate, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QComponentPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

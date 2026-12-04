@@ -131,10 +131,9 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     """
     #  QString Qt3DRender::QSpotLight::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender10QSpotLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QSpotLight2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,10 +397,10 @@ class QSpotLight(Qt3DRender.QAbstractLight):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QSpotLight::QSpotLight(Qt3DCore::QNode *parent)
-    self._noteCreation(QSpotLight, lambda: Rituals.call(
+    self._noteCreation(QSpotLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QSpotLightC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QSpotLightPrivate'])
   @overload(WAIT['Qt3DRender.QSpotLightPrivate'], Qt3DCore.QNode)
@@ -432,11 +431,10 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     """
     #  Qt3DRender::QSpotLight::QSpotLight(QSpotLightPrivate &dd,
     #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSpotLight, lambda: Rituals.call(
+    self._noteCreation(QSpotLight, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10QSpotLightC1ERNS_17QSpotLightPrivateEPN8Qt3'
-        'DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

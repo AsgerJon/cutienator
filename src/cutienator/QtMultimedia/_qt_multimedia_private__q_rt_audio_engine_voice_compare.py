@@ -99,11 +99,10 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
     """
     #  uint64_t QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
     #      QRtAudioEngineVoice &arg)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5getIdER'
-        'KNS_19QRtAudioEngineVoiceE',
-        CuteMixin._addressOf(arg),
-    )
+        'KNS_19QRtAudioEngineVoiceE', CuteMixin._addressOf(arg))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,9 +171,9 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QRtAudioEngineVoiceCompare::
     #      QRtAudioEngineVoiceCompare()
-    self._noteCreation(QRtAudioEngineVoiceCompare, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1Ev',
-    ))
+    self._noteCreation(QRtAudioEngineVoiceCompare, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRtAudioEngineVoiceCompare) -> None:
@@ -199,10 +198,10 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QRtAudioEngineVoiceCompare::
     #      QRtAudioEngineVoiceCompare(const
     #      QtMultimediaPrivate::QRtAudioEngineVoiceCompare &other)
-    self._noteCreation(QRtAudioEngineVoiceCompare, lambda: Rituals.call(
+    self._noteCreation(QRtAudioEngineVoiceCompare, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,10 +136,9 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     """
     #  QString QPlatformFileDialogHelper::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QPlatformFileDialogHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QPlatformFileDialogHelper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(str)
@@ -165,10 +164,10 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     """
     #  QStringList QPlatformFileDialogHelper::cleanFilterList(const QString
     #      &filter)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QPlatformFileDialogHelper15cleanFilterListERK7QString',
-        filter,
-    )
+        filter)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,10 +132,10 @@ class QDeclarativePluginParameter(QObject):
     """
     #  QString QDeclarativePluginParameter::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativePluginParameter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,10 +376,10 @@ class QDeclarativePluginParameter(QObject):
     """
     #  QDeclarativePluginParameter::QDeclarativePluginParameter(QObject
     #      *parent)
-    self._noteCreation(QDeclarativePluginParameter, lambda: Rituals.call(
+    self._noteCreation(QDeclarativePluginParameter, lambda: Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN27QDeclarativePluginParameterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1747,10 +1747,9 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlJSTypeResolver::QQmlJSTypeResolver(QQmlJSImporter *importer)
-    self._noteCreation(QQmlJSTypeResolver, lambda: Rituals.call(
-        'ritual_ZN18QQmlJSTypeResolverC1EP14QQmlJSImporter',
-        self._addressOf(importer),
-    ))
+    self._noteCreation(QQmlJSTypeResolver, lambda: Rituals.callFrom(
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSTypeResolverC1EP14QQmlJSImporter',
+        self._addressOf(importer)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

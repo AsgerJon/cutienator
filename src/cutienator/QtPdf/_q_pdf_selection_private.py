@@ -273,9 +273,8 @@ class QPdfSelectionPrivate(QSharedData):
     https://doc.qt.io/qt-6/qpdfselectionprivate.html#QPdfSelectionPrivate
     """
     #  QPdfSelectionPrivate::QPdfSelectionPrivate()
-    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.call(
-        'ritual_ZN20QPdfSelectionPrivateC1Ev',
-    ))
+    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN20QPdfSelectionPrivateC1Ev'))
 
   @overload(str, QList[QPolygonF], QRectF, int, int)
   def __init__(
@@ -319,12 +318,11 @@ class QPdfSelectionPrivate(QSharedData):
     #  QPdfSelectionPrivate::QPdfSelectionPrivate(const QString &text,
     #      QList<QPolygonF> bounds, QRectF boundingRect, int startIndex, int
     #      endIndex)
-    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.call(
+    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.callFrom(
+        'QtPdf',
         'ritual_ZN20QPdfSelectionPrivateC1ERK7QString5QListI9QPolygonFE6QRe'
-        'ctFii',
-        text, self._valueOf(bounds), self._valueOf(boundingRect), startIndex,
-        endIndex,
-    ))
+        'ctFii', text, self._valueOf(bounds), self._valueOf(boundingRect),
+        startIndex, endIndex))
 
   @overload(THIS)
   def __init__(self, other: QPdfSelectionPrivate) -> None:
@@ -345,9 +343,9 @@ class QPdfSelectionPrivate(QSharedData):
     """
     #  QPdfSelectionPrivate::QPdfSelectionPrivate(const QPdfSelectionPrivate
     #      &other)
-    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.call(
-        'ritual_ZN20QPdfSelectionPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPdfSelectionPrivate, lambda: Rituals.callFrom(
+        'QtPdf', 'ritual_ZN20QPdfSelectionPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

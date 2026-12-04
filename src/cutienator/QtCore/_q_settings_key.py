@@ -166,10 +166,10 @@ class QSettingsKey(QString):
     """
     #  QSettingsKey::QSettingsKey(const QString &key, Qt::CaseSensitivity cs,
     #      qsizetype a2)
-    self._noteCreation(QSettingsKey, lambda: Rituals.call(
-        'ritual_ZN12QSettingsKeyC1ERK7QStringN2Qt15CaseSensitivityEx',
-        key, cs.value, a2,
-    ))
+    self._noteCreation(QSettingsKey, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN12QSettingsKeyC1ERK7QStringN2Qt15CaseSensitivityEx', key,
+        cs.value, a2))
 
   @overload(THIS)
   def __init__(self, other: QSettingsKey) -> None:
@@ -187,9 +187,8 @@ class QSettingsKey(QString):
       Python's own.
     """
     #  QSettingsKey::QSettingsKey(const QSettingsKey &other)
-    self._noteCreation(QSettingsKey, lambda: Rituals.call(
-        'ritual_ZN12QSettingsKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSettingsKey, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QSettingsKeyC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

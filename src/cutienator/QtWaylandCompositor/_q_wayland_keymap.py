@@ -128,10 +128,9 @@ class QWaylandKeymap(QObject):
       The text Qt gave back.
     """
     #  QString QWaylandKeymap::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QWaylandKeymap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandKeymap2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -159,11 +158,10 @@ class QWaylandKeymap(QObject):
     """
     #  void QWaylandKeymap::appendFunction(QQmlListProperty<QObject> *list,
     #      QObject *object)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QOb'
-        'jectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
-    )
+        'jectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
 
   @staticmethod
   @overload(int)
@@ -185,11 +183,10 @@ class QWaylandKeymap(QObject):
     """
     #  qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject>
     #      *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13countFunctionEP16QQmlListPropertyI7QObj'
-        'ectE',
-        list,
-    )
+        'ectE', list)
 
   @staticmethod
   @overload(int, int)
@@ -221,11 +218,10 @@ class QWaylandKeymap(QObject):
     """
     #  QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject> *list,
     #      qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap10atFunctionEP16QQmlListPropertyI7QObject'
-        'Ex',
-        list, index,
-    )
+        'Ex', list, index)
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -247,11 +243,10 @@ class QWaylandKeymap(QObject):
       as no address.
     """
     #  void QWaylandKeymap::clearFunction(QQmlListProperty<QObject> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13clearFunctionEP16QQmlListPropertyI7QObj'
-        'ectE',
-        list,
-    )
+        'ectE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,11 +572,11 @@ class QWaylandKeymap(QObject):
     #  QWaylandKeymap::QWaylandKeymap(const QString &layout, const QString
     #      &variant, const QString &options, const QString &model, const
     #      QString &rules, QObject *parent)
-    self._noteCreation(QWaylandKeymap, lambda: Rituals.call(
+    self._noteCreation(QWaylandKeymap, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymapC1ERK7QStringS2_S2_S2_S2_P7QObject',
-        layout, variant, options, model, rules, self._addressOf(parent,
-        'QObject'),
-    ))
+        layout, variant, options, model, rules,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

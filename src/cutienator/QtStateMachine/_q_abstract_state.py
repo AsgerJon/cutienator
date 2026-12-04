@@ -132,10 +132,9 @@ class QAbstractState(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractState::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QAbstractState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN14QAbstractState2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,9 +288,9 @@ class QAbstractState(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractState::QAbstractState(QState *parent)
-    self._noteCreation(QAbstractState, lambda: Rituals.call(
-        'ritual_ZN14QAbstractStateC1EP6QState', self._addressOf(parent),
-    ))
+    self._noteCreation(QAbstractState, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN14QAbstractStateC1EP6QState',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

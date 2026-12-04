@@ -134,9 +134,10 @@ class ForeignWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginequotarequest.html
     """
     #  ForeignWebEngineQuotaRequest::ForeignWebEngineQuotaRequest()
-    self._noteCreation(ForeignWebEngineQuotaRequest, lambda: Rituals.call(
-        'ritual_ZN28ForeignWebEngineQuotaRequestC1Ev',
-    ))
+    self._noteCreation(
+        ForeignWebEngineQuotaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN28ForeignWebEngineQuotaRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineQuotaRequest) -> None:
@@ -157,10 +158,11 @@ class ForeignWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEngineQuotaRequest::ForeignWebEngineQuotaRequest(const
     #      ForeignWebEngineQuotaRequest &other)
-    self._noteCreation(ForeignWebEngineQuotaRequest, lambda: Rituals.call(
-        'ritual_ZN28ForeignWebEngineQuotaRequestC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        ForeignWebEngineQuotaRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN28ForeignWebEngineQuotaRequestC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

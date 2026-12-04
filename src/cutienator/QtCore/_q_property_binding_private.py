@@ -132,9 +132,9 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     https://doc.qt.io/qt-6/qpropertybindingprivate.html
     """
     #  size_t QPropertyBindingPrivate::getSizeEnsuringAlignment()
-    return Rituals.call(
-        'ritual_ZN23QPropertyBindingPrivate24getSizeEnsuringAlignmentEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN23QPropertyBindingPrivate24getSizeEnsuringAlignmentEv')
 
   @staticmethod
   @overload(QUntypedPropertyBinding)
@@ -163,10 +163,10 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     """
     #  QPropertyBindingPrivate *QPropertyBindingPrivate::get(const
     #      QUntypedPropertyBinding &binding)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QPropertyBindingPrivate3getERK23QUntypedPropertyBinding',
-        CuteMixin._valueOf(binding),
-    )
+        CuteMixin._valueOf(binding))
     return QPropertyBindingPrivate._cuteAt(address)
 
   @staticmethod
@@ -198,10 +198,9 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     """
     #  QUntypedPropertyBinding
     #      QPropertyBindingPrivate::makeUntyped(QPropertyBindingPrivate *d)
-    address = Rituals.call(
-        'ritual_ZN23QPropertyBindingPrivate11makeUntypedEPS_',
-        CuteMixin._addressOf(d),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QPropertyBindingPrivate11makeUntypedEPS_',
+        CuteMixin._addressOf(d))
     from . import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -223,9 +222,9 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     """
     #  QPropertyBindingPrivate
     #      *QPropertyBindingPrivate::currentlyEvaluatingBinding()
-    address = Rituals.call(
-        'ritual_ZN23QPropertyBindingPrivate26currentlyEvaluatingBindingEv',
-    )
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN23QPropertyBindingPrivate26currentlyEvaluatingBindingEv')
     return QPropertyBindingPrivate._cuteAt(address)
 
   @staticmethod
@@ -249,10 +248,10 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     """
     #  void QPropertyBindingPrivate::destroyAndFreeMemory(
     #      QPropertyBindingPrivate *priv)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QPropertyBindingPrivate20destroyAndFreeMemoryEPS_',
-        CuteMixin._addressOf(priv),
-    )
+        CuteMixin._addressOf(priv))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,12 +883,12 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     #      const QtPrivate::BindingFunctionVTable *vtable, const
     #      QPropertyBindingSourceLocation &location, bool
     #      isQQmlPropertyBinding)
-    self._noteCreation(QPropertyBindingPrivate, lambda: Rituals.call(
+    self._noteCreation(QPropertyBindingPrivate, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN23QPropertyBindingPrivateC1E9QMetaTypePKN9QtPrivate21Bind'
         'ingFunctionVTableERK30QPropertyBindingSourceLocationb',
         self._valueOf(metaType), self._addressOf(vtable),
-        self._valueOf(location), isQQmlPropertyBinding,
-    ))
+        self._valueOf(location), isQQmlPropertyBinding))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -275,10 +275,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlaceMatchRequest &lhs, const
     #      QPlaceMatchRequest &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK18QPlaceMatchRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK18QPlaceMatchRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -306,10 +305,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPlaceMatchRequest &lhs, const
     #      QPlaceMatchRequest &rhs)
-    return Rituals.call(
-        'ritual_ZneRK18QPlaceMatchRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK18QPlaceMatchRequestS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -335,9 +333,8 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplacematchrequest.html#QPlaceMatchRequest
     """
     #  QPlaceMatchRequest::QPlaceMatchRequest()
-    self._noteCreation(QPlaceMatchRequest, lambda: Rituals.call(
-        'ritual_ZN18QPlaceMatchRequestC1Ev',
-    ))
+    self._noteCreation(QPlaceMatchRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceMatchRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceMatchRequest) -> None:
@@ -358,9 +355,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceMatchRequest::QPlaceMatchRequest(const QPlaceMatchRequest
     #      &other)
-    self._noteCreation(QPlaceMatchRequest, lambda: Rituals.call(
-        'ritual_ZN18QPlaceMatchRequestC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceMatchRequest, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN18QPlaceMatchRequestC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

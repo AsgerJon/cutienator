@@ -217,10 +217,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
       The text Qt gave back.
     """
     #  QString QQuick3DRenderPass::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQuick3DRenderPass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN18QQuick3DRenderPass2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsRenderCommand)
@@ -254,11 +253,11 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  void QQuick3DRenderPass::qmlAppendCommand(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
     #      QQuick3DShaderUtilsRenderCommand *command)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass16qmlAppendCommandEP16QQmlListPropert'
-        'yI32QQuick3DShaderUtilsRenderCommandEPS1_',
-        list, CuteMixin._addressOf(command),
-    )
+        'yI32QQuick3DShaderUtilsRenderCommandEPS1_', list,
+        CuteMixin._addressOf(command))
 
   @staticmethod
   @overload(int, int)
@@ -297,11 +296,10 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  QQuick3DShaderUtilsRenderCommand *QQuick3DRenderPass::qmlCommandAt(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
     #      qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass12qmlCommandAtEP16QQmlListPropertyI32'
-        'QQuick3DShaderUtilsRenderCommandEx',
-        list, index,
-    )
+        'QQuick3DShaderUtilsRenderCommandEx', list, index)
     from . import QQuick3DShaderUtilsRenderCommand
     return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
 
@@ -326,11 +324,10 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     """
     #  qsizetype QQuick3DRenderPass::qmlCommandCount(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass15qmlCommandCountEP16QQmlListProperty'
-        'I32QQuick3DShaderUtilsRenderCommandE',
-        list,
-    )
+        'I32QQuick3DShaderUtilsRenderCommandE', list)
 
   @staticmethod
   @overload(int)
@@ -353,11 +350,10 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     """
     #  void QQuick3DRenderPass::qmlCommandClear(
     #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass15qmlCommandClearEP16QQmlListProperty'
-        'I32QQuick3DShaderUtilsRenderCommandE',
-        list,
-    )
+        'I32QQuick3DShaderUtilsRenderCommandE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1061,10 +1057,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DRenderPass::QQuick3DRenderPass(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DRenderPass, lambda: Rituals.call(
-        'ritual_ZN18QQuick3DRenderPassC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DRenderPass, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN18QQuick3DRenderPassC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

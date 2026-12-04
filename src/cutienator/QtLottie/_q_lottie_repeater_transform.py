@@ -321,9 +321,9 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
     """
     #  QLottieRepeaterTransform::QLottieRepeaterTransform(const
     #      QLottieRepeaterTransform &other)
-    self._noteCreation(QLottieRepeaterTransform, lambda: Rituals.call(
-        'ritual_ZN24QLottieRepeaterTransformC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieRepeaterTransform, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN24QLottieRepeaterTransformC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -346,10 +346,9 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
     """
     #  QLottieRepeaterTransform::QLottieRepeaterTransform(QLottieBase
     #      *parent)
-    self._noteCreation(QLottieRepeaterTransform, lambda: Rituals.call(
-        'ritual_ZN24QLottieRepeaterTransformC1EP11QLottieBase',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieRepeaterTransform, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN24QLottieRepeaterTransformC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

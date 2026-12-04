@@ -116,10 +116,9 @@ class QPieSlicePrivate(QObjectPrivate):
       no object.
     """
     #  QPieSlicePrivate *QPieSlicePrivate::get(QPieSlice *item)
-    address = Rituals.call(
-        'ritual_ZN16QPieSlicePrivate3getEP9QPieSlice',
-        CuteMixin._addressOf(item),
-    )
+    address = Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QPieSlicePrivate3getEP9QPieSlice',
+        CuteMixin._addressOf(item))
     return QPieSlicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1076,9 +1075,8 @@ class QPieSlicePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qpiesliceprivate.html#QPieSlicePrivate
     """
     #  QPieSlicePrivate::QPieSlicePrivate()
-    self._noteCreation(QPieSlicePrivate, lambda: Rituals.call(
-        'ritual_ZN16QPieSlicePrivateC1Ev',
-    ))
+    self._noteCreation(QPieSlicePrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN16QPieSlicePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

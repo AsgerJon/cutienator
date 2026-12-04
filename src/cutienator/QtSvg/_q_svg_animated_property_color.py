@@ -222,9 +222,8 @@ class QSvgAnimatedPropertyColor(QSvgAbstractAnimatedProperty):
     """
     #  QSvgAnimatedPropertyColor::QSvgAnimatedPropertyColor(const QString
     #      &name)
-    self._noteCreation(QSvgAnimatedPropertyColor, lambda: Rituals.call(
-        'ritual_ZN25QSvgAnimatedPropertyColorC1ERK7QString', name,
-    ))
+    self._noteCreation(QSvgAnimatedPropertyColor, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN25QSvgAnimatedPropertyColorC1ERK7QString', name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

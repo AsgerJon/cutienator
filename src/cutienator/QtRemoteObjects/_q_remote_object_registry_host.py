@@ -129,10 +129,9 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
     """
     #  QString QRemoteObjectRegistryHost::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QRemoteObjectRegistryHost2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN25QRemoteObjectRegistryHost2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,10 +258,10 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
     if registryAddress is None:
       from ..QtCore import QUrl
       registryAddress = QUrl()
-    self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN25QRemoteObjectRegistryHostC1ERK4QUrlP7QObject',
-        self._valueOf(registryAddress), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(registryAddress), self._addressOf(parent, 'QObject')))
 
   @overload(QRemoteObjectRegistryHostPrivate, QObject)
   @overload(QRemoteObjectRegistryHostPrivate, NoneType)
@@ -293,11 +292,11 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
     """
     #  QRemoteObjectRegistryHost::QRemoteObjectRegistryHost(
     #      QRemoteObjectRegistryHostPrivate &a0, QObject *a1)
-    self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN25QRemoteObjectRegistryHostC1ER32QRemoteObjectRegistryHos'
-        'tPrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
-    ))
+        'tPrivateP7QObject', self._addressOf(a0),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

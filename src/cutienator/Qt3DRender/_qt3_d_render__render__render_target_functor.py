@@ -319,11 +319,11 @@ class RenderTargetFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::RenderTargetFunctor::RenderTargetFunctor(
     #      AbstractRenderer *renderer, RenderTargetManager *manager)
-    self._noteCreation(RenderTargetFunctor, lambda: Rituals.call(
+    self._noteCreation(RenderTargetFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19RenderTargetFunctorC1EPNS0_16Abstrac'
-        'tRendererEPNS0_19RenderTargetManagerE',
-        self._addressOf(renderer), self._addressOf(manager),
-    ))
+        'tRendererEPNS0_19RenderTargetManagerE', self._addressOf(renderer),
+        self._addressOf(manager)))
 
   @overload(THIS)
   def __init__(self, other: RenderTargetFunctor) -> None:
@@ -345,10 +345,10 @@ class RenderTargetFunctor(Qt3DCore.QBackendNodeMapper):
     """
     #  Qt3DRender::Render::RenderTargetFunctor::RenderTargetFunctor(const
     #      Qt3DRender::Render::RenderTargetFunctor &other)
-    self._noteCreation(RenderTargetFunctor, lambda: Rituals.call(
+    self._noteCreation(RenderTargetFunctor, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19RenderTargetFunctorC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

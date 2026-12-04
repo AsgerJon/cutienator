@@ -183,9 +183,8 @@ class Clock(Qt3DAnimation.Animation.BackendNode):
     https://doc.qt.io/qt-6/qt3danimation-animation-clock.html#Clock
     """
     #  Qt3DAnimation::Animation::Clock::Clock()
-    self._noteCreation(Clock, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation5ClockC1Ev',
-    ))
+    self._noteCreation(Clock, lambda: Rituals.callFrom(
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation5ClockC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

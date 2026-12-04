@@ -198,10 +198,9 @@ class QWaylandCompositor(QWaylandObject):
       The text Qt gave back.
     """
     #  QString QWaylandCompositor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QWaylandCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandCompositor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,10 +684,9 @@ class QWaylandCompositor(QWaylandObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWaylandCompositor::QWaylandCompositor(QObject *parent)
-    self._noteCreation(QWaylandCompositor, lambda: Rituals.call(
-        'ritual_ZN18QWaylandCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWaylandCompositor, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandCompositorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

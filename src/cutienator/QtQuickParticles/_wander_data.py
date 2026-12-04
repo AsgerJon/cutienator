@@ -249,9 +249,8 @@ class WanderData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/wanderdata.html#WanderData
     """
     #  WanderData::WanderData()
-    self._noteCreation(WanderData, lambda: Rituals.call(
-        'ritual_ZN10WanderDataC1Ev',
-    ))
+    self._noteCreation(WanderData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN10WanderDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: WanderData) -> None:
@@ -269,9 +268,9 @@ class WanderData(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  WanderData::WanderData(const WanderData &other)
-    self._noteCreation(WanderData, lambda: Rituals.call(
-        'ritual_ZN10WanderDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(WanderData, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN10WanderDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

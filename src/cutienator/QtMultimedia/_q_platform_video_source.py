@@ -126,10 +126,9 @@ class QPlatformVideoSource(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformVideoSource::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QPlatformVideoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QPlatformVideoSource2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,9 +386,8 @@ class QPlatformVideoSource(QObject):
     https://doc.qt.io/qt-6/qplatformvideosource.html#QPlatformVideoSource
     """
     #  QPlatformVideoSource::QPlatformVideoSource()
-    self._noteCreation(QPlatformVideoSource, lambda: Rituals.call(
-        'ritual_ZN20QPlatformVideoSourceC1Ev',
-    ))
+    self._noteCreation(QPlatformVideoSource, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN20QPlatformVideoSourceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -275,11 +275,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool QCborArray::ConstIterator::comparesEqual_helper(const
       #      ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray13ConstIterator20comparesEqual_helperERKS0_'
-          'S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
+          'S2_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
     @staticmethod
     @overload(THIS, THIS)
@@ -316,11 +315,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       #  Qt::strong_ordering
       #      QCborArray::ConstIterator::compareThreeWay_helper(const
       #      ConstIterator &lhs, const ConstIterator &rhs)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray13ConstIterator22compareThreeWay_helperERKS'
-          '0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
+          '0_S2_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,10 +594,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator==(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -627,10 +624,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator!=(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -658,10 +654,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator<(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZltRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZltRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -689,10 +684,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator>(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZgtRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgtRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -720,10 +714,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator<=(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZleRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZleRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -751,10 +744,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  bool operator>=(const ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.call(
-          'ritual_ZgeRKN10QCborArray13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgeRKN10QCborArray13ConstIteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -792,10 +784,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       """
       #  QCborArray::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
       #      qsizetype ii)
-      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.call(
+      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray13ConstIteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
+          self._addressOf(dd), ii))
 
     @overload()
     def __init__(self) -> None:
@@ -808,9 +800,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcborarray-constiterator.html#ConstIterator
       """
       #  QCborArray::ConstIterator::ConstIterator()
-      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.call(
-          'ritual_ZN10QCborArray13ConstIteratorC1Ev',
-      ))
+      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QCborArray13ConstIteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, a0: QCborArray.ConstIterator) -> None:
@@ -830,9 +821,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         which stays Python's own.
       """
       #  QCborArray::ConstIterator::ConstIterator(const ConstIterator &a0)
-      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.call(
-          'ritual_ZN10QCborArray13ConstIteratorC1ERKS0_', self._valueOf(a0),
-      ))
+      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QCborArray13ConstIteratorC1ERKS0_',
+          self._valueOf(a0)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -991,10 +982,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       """
       #  bool QCborArray::Iterator::comparesEqual_helper(const Iterator &lhs,
       #      const Iterator &rhs)
-      return Rituals.call(
+      return Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray8Iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
     @staticmethod
     @overload(THIS, THIS)
@@ -1031,10 +1022,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       #  Qt::strong_ordering
       #      QCborArray::Iterator::compareThreeWay_helper(const Iterator
       #      &lhs, const Iterator &rhs)
-      address = Rituals.call(
+      address = Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray8Iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1307,10 +1298,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator==(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZeqRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZeqRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -1337,10 +1327,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator!=(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZneRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZneRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -1367,10 +1356,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator<(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZltRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZltRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -1397,10 +1385,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator>(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZgtRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgtRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -1427,10 +1414,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator<=(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZleRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZleRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -1457,10 +1443,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool operator>=(const Iterator &lhs, const Iterator &rhs)
-      return Rituals.call(
-          'ritual_ZgeRKN10QCborArray8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
+      return Rituals.callFrom(
+          'QtCore', 'ritual_ZgeRKN10QCborArray8IteratorES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -1498,10 +1483,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       """
       #  QCborArray::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype
       #      ii)
-      self._noteCreation(QCborArray.Iterator, lambda: Rituals.call(
+      self._noteCreation(QCborArray.Iterator, lambda: Rituals.callFrom(
+          'QtCore',
           'ritual_ZN10QCborArray8IteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
+          self._addressOf(dd), ii))
 
     @overload()
     def __init__(self) -> None:
@@ -1513,9 +1498,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcborarray-iterator.html#Iterator
       """
       #  QCborArray::Iterator::Iterator()
-      self._noteCreation(QCborArray.Iterator, lambda: Rituals.call(
-          'ritual_ZN10QCborArray8IteratorC1Ev',
-      ))
+      self._noteCreation(QCborArray.Iterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QCborArray8IteratorC1Ev'))
 
     @overload(THIS)
     def __init__(self, a0: QCborArray.Iterator) -> None:
@@ -1534,9 +1518,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QCborArray::Iterator::Iterator(const Iterator &a0)
-      self._noteCreation(QCborArray.Iterator, lambda: Rituals.call(
-          'ritual_ZN10QCborArray8IteratorC1ERKS0_', self._valueOf(a0),
-      ))
+      self._noteCreation(QCborArray.Iterator, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN10QCborArray8IteratorC1ERKS0_',
+          self._valueOf(a0)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1586,10 +1570,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       A new cute QCborArray around the copy Qt gave back. Python owns it.
     """
     #  QCborArray QCborArray::fromStringList(const QStringList &list)
-    address = Rituals.call(
-        'ritual_ZN10QCborArray14fromStringListERK5QListI7QStringE',
-        CuteMixin._valueOf(list),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArray14fromStringListERK5QListI7QStringE',
+        CuteMixin._valueOf(list))
     return QCborArray._cuteOwning(address)
 
   @staticmethod
@@ -1616,10 +1599,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       A new cute QCborArray around the copy Qt gave back. Python owns it.
     """
     #  QCborArray QCborArray::fromVariantList(const QVariantList &list)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QCborArray15fromVariantListERK5QListI8QVariantE',
-        CuteMixin._valueOf(list),
-    )
+        CuteMixin._valueOf(list))
     return QCborArray._cuteOwning(address)
 
   @staticmethod
@@ -1645,10 +1628,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       A new cute QCborArray around the copy Qt gave back. Python owns it.
     """
     #  QCborArray QCborArray::fromJsonArray(const QJsonArray &array)
-    address = Rituals.call(
-        'ritual_ZN10QCborArray13fromJsonArrayERK10QJsonArray',
-        CuteMixin._valueOf(array),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArray13fromJsonArrayERK10QJsonArray',
+        CuteMixin._valueOf(array))
     return QCborArray._cuteOwning(address)
 
   @staticmethod
@@ -1674,10 +1656,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCborArray::comparesEqual_helper(const QCborArray &lhs, const
     #      QCborValue &rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QCborArray20comparesEqual_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   @staticmethod
   @overload(THIS, QCborValueConstRef)
@@ -1702,11 +1684,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCborArray::comparesEqual_helper(const QCborArray &lhs,
     #      QCborValueConstRef rhs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QCborArray20comparesEqual_helperERKS_18QCborValueConstR'
-        'ef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+        'ef', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   @staticmethod
   @overload(THIS, QCborValue)
@@ -1741,10 +1722,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::strong_ordering QCborArray::compareThreeWay_helper(const
     #      QCborArray &lhs, const QCborValue &rhs)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QCborArray22compareThreeWay_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
     return Qt.strong_ordering._cuteOwning(address)
 
   @staticmethod
@@ -1780,11 +1761,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::strong_ordering QCborArray::compareThreeWay_helper(const
     #      QCborArray &lhs, QCborValueConstRef rhs)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN10QCborArray22compareThreeWay_helperERKS_18QCborValueCons'
-        'tRef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+        'tRef', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
     return Qt.strong_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2158,10 +2138,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __eq__(self, rhs: QCborValue) -> bool:
@@ -2179,10 +2158,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __eq__(self, rhs: QCborValueConstRef) -> bool:
@@ -2200,10 +2178,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2230,10 +2207,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __ne__(self, rhs: QCborValue) -> bool:
@@ -2251,10 +2227,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __ne__(self, rhs: QCborValueConstRef) -> bool:
@@ -2272,10 +2247,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZneRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2302,10 +2276,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __lt__(self, rhs: QCborValue) -> bool:
@@ -2323,10 +2296,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __lt__(self, rhs: QCborValueConstRef) -> bool:
@@ -2344,10 +2316,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZltRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2374,10 +2345,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __gt__(self, rhs: QCborValue) -> bool:
@@ -2395,10 +2365,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __gt__(self, rhs: QCborValueConstRef) -> bool:
@@ -2416,10 +2385,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2446,10 +2414,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<=(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __le__(self, rhs: QCborValue) -> bool:
@@ -2467,10 +2434,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<=(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __le__(self, rhs: QCborValueConstRef) -> bool:
@@ -2488,10 +2454,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator<=(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZleRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2518,10 +2483,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>=(const QCborArray &lhs, const QCborArray &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QCborArrayS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QCborArrayS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QCborValue)
   def __ge__(self, rhs: QCborValue) -> bool:
@@ -2539,10 +2503,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>=(const QCborArray &lhs, const QCborValue &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QCborArrayRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QCborArrayRK10QCborValue',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QCborValueConstRef)
   def __ge__(self, rhs: QCborValueConstRef) -> bool:
@@ -2560,10 +2523,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator>=(const QCborArray &lhs, const QCborValueConstRef &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK10QCborArrayRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK10QCborArrayRK18QCborValueConstRef',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2587,9 +2549,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#QCborArray
     """
     #  QCborArray::QCborArray()
-    self._noteCreation(QCborArray, lambda: Rituals.call(
-        'ritual_ZN10QCborArrayC1Ev',
-    ))
+    self._noteCreation(QCborArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArrayC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCborArray) -> None:
@@ -2607,9 +2568,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QCborArray::QCborArray(const QCborArray &other)
-    self._noteCreation(QCborArray, lambda: Rituals.call(
-        'ritual_ZN10QCborArrayC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCborArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArrayC1ERKS_', self._valueOf(other)))
 
   @overload(QCborContainerPrivate)
   def __init__(self, dd: QCborContainerPrivate) -> None:
@@ -2628,10 +2588,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QCborArray::QCborArray(QCborContainerPrivate &dd)
-    self._noteCreation(QCborArray, lambda: Rituals.call(
-        'ritual_ZN10QCborArrayC1ER21QCborContainerPrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QCborArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArrayC1ER21QCborContainerPrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -162,10 +162,9 @@ class QPhysicsJoint(QObject):
       The text Qt gave back.
     """
     #  QString QPhysicsJoint::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QPhysicsJoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsJoint2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,9 +749,8 @@ class QPhysicsJoint(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qphysicsjoint.html#QPhysicsJoint
     """
     #  QPhysicsJoint::QPhysicsJoint()
-    self._noteCreation(QPhysicsJoint, lambda: Rituals.call(
-        'ritual_ZN13QPhysicsJointC1Ev',
-    ))
+    self._noteCreation(QPhysicsJoint, lambda: Rituals.callFrom(
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsJointC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,10 +126,9 @@ class QQuickCheckDelegate(QQuickItemDelegate):
       The text Qt gave back.
     """
     #  QString QQuickCheckDelegate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickCheckDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN19QQuickCheckDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,10 +327,10 @@ class QQuickCheckDelegate(QQuickItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickCheckDelegate::QQuickCheckDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickCheckDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickCheckDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN19QQuickCheckDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

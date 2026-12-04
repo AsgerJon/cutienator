@@ -141,10 +141,9 @@ class QBoxPlotModelMapperPrivate(QObject):
     """
     #  QString QBoxPlotModelMapperPrivate::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QBoxPlotModelMapperPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN26QBoxPlotModelMapperPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,10 +553,10 @@ class QBoxPlotModelMapperPrivate(QObject):
     """
     #  QBoxPlotModelMapperPrivate::QBoxPlotModelMapperPrivate(
     #      QBoxPlotModelMapper *q)
-    self._noteCreation(QBoxPlotModelMapperPrivate, lambda: Rituals.call(
+    self._noteCreation(QBoxPlotModelMapperPrivate, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN26QBoxPlotModelMapperPrivateC1EP19QBoxPlotModelMapper',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

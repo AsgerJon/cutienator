@@ -283,9 +283,8 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickcontext2dtile.html#QQuickContext2DTile
     """
     #  QQuickContext2DTile::QQuickContext2DTile()
-    self._noteCreation(QQuickContext2DTile, lambda: Rituals.call(
-        'ritual_ZN19QQuickContext2DTileC1Ev',
-    ))
+    self._noteCreation(QQuickContext2DTile, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickContext2DTileC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

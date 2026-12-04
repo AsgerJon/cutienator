@@ -324,11 +324,11 @@ class QFontEngineGlyphCache(QSharedData):
     if color is None:
       from . import QColor
       color = QColor()
-    self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.call(
+    self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QFontEngineGlyphCacheC1EN11QFontEngine11GlyphFormatERK1'
-        '0QTransformRK6QColor',
-        format.value, self._valueOf(matrix), self._valueOf(color),
-    ))
+        '0QTransformRK6QColor', format.value, self._valueOf(matrix),
+        self._valueOf(color)))
 
   @overload(THIS)
   def __init__(self, other: QFontEngineGlyphCache) -> None:
@@ -349,9 +349,9 @@ class QFontEngineGlyphCache(QSharedData):
     """
     #  QFontEngineGlyphCache::QFontEngineGlyphCache(const
     #      QFontEngineGlyphCache &other)
-    self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.call(
-        'ritual_ZN21QFontEngineGlyphCacheC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QFontEngineGlyphCacheC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

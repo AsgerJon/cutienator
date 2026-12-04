@@ -194,10 +194,9 @@ class QImageCapture(QObject):
       The text Qt gave back.
     """
     #  QString QImageCapture::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QImageCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QImageCapture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportedFormats() -> QList[FileFormat]:
@@ -214,7 +213,8 @@ class QImageCapture(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<FileFormat> QImageCapture::supportedFormats()
-    address = Rituals.call('ritual_ZN13QImageCapture16supportedFormatsEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QImageCapture16supportedFormatsEv')
     return QList[QImageCapture.FileFormat]._cuteOwning(address)
 
   @staticmethod
@@ -238,9 +238,9 @@ class QImageCapture(QObject):
       The text Qt gave back.
     """
     #  QString QImageCapture::fileFormatName(FileFormat c)
-    return Rituals.call(
-        'ritual_ZN13QImageCapture14fileFormatNameENS_10FileFormatE', c.value,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN13QImageCapture14fileFormatNameENS_10FileFormatE', c.value)
 
   @staticmethod
   @overload(FileFormat)
@@ -264,10 +264,10 @@ class QImageCapture(QObject):
       The text Qt gave back.
     """
     #  QString QImageCapture::fileFormatDescription(FileFormat c)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN13QImageCapture21fileFormatDescriptionENS_10FileFormatE',
-        c.value,
-    )
+        c.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,10 +638,9 @@ class QImageCapture(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QImageCapture::QImageCapture(QObject *parent)
-    self._noteCreation(QImageCapture, lambda: Rituals.call(
-        'ritual_ZN13QImageCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QImageCapture, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN13QImageCaptureC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

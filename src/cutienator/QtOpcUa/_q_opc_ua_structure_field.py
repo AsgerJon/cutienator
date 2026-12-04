@@ -398,10 +398,9 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaStructureField &lhs, const
     #      QOpcUaStructureField &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK20QOpcUaStructureFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK20QOpcUaStructureFieldS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -430,10 +429,9 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaStructureField &lhs, const
     #      QOpcUaStructureField &rhs)
-    return Rituals.call(
-        'ritual_ZneRK20QOpcUaStructureFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK20QOpcUaStructureFieldS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -466,9 +464,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QOpcUaStructureField::QOpcUaStructureField(qint32 valueRank)
-    self._noteCreation(QOpcUaStructureField, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaStructureFieldC1Ei', valueRank,
-    ))
+    self._noteCreation(QOpcUaStructureField, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1Ei', valueRank))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaStructureField) -> None:
@@ -489,9 +486,9 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaStructureField::QOpcUaStructureField(const QOpcUaStructureField
     #      &other)
-    self._noteCreation(QOpcUaStructureField, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaStructureFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaStructureField, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

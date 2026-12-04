@@ -493,9 +493,8 @@ class Property(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-property.html#Property
     """
     #  QV4::CompiledData::Property::Property()
-    self._noteCreation(Property, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8PropertyC1Ev',
-    ))
+    self._noteCreation(Property, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8PropertyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Property) -> None:
@@ -516,9 +515,9 @@ class Property(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Property::Property(const
     #      QV4::CompiledData::Property &other)
-    self._noteCreation(Property, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8PropertyC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Property, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8PropertyC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

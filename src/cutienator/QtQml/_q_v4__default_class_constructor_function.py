@@ -115,12 +115,12 @@ class DefaultClassConstructorFunction(QV4.FunctionObject):
     #      QV4::DefaultClassConstructorFunction::virtualCallAsConstructor(
     #      const FunctionObject *a0, const Value *argv, int argc, const Value
     #      *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV431DefaultClassConstructorFunction24virtualCallAsConst'
         'ructorEPKNS_14FunctionObjectEPKNS_5ValueEiS6_',
         CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(newTarget),
-    )
+        CuteMixin._addressOf(newTarget))
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -166,12 +166,11 @@ class DefaultClassConstructorFunction(QV4.FunctionObject):
     #  ReturnedValue QV4::DefaultClassConstructorFunction::virtualCall(const
     #      FunctionObject *f, const Value *thisObject, const Value *argv, int
     #      argc)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV431DefaultClassConstructorFunction11virtualCallEPKNS_1'
-        '4FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
-    )
+        '4FunctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

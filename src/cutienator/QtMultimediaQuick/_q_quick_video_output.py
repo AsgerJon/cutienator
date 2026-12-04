@@ -256,9 +256,9 @@ class QQuickVideoOutput(QQuickItem):
       """
       #  QQuickVideoOutput::DestructorGuard::DestructorGuard()
       self._noteCreation(
-          QQuickVideoOutput.DestructorGuard, lambda: Rituals.call(
-              'ritual_ZN17QQuickVideoOutput15DestructorGuardC1Ev',
-          ))
+          QQuickVideoOutput.DestructorGuard, lambda: Rituals.callFrom(
+              'QtMultimediaQuick',
+              'ritual_ZN17QQuickVideoOutput15DestructorGuardC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,10 +334,9 @@ class QQuickVideoOutput(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickVideoOutput::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickVideoOutput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimediaQuick', 'ritual_ZN17QQuickVideoOutput2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -363,11 +362,10 @@ class QQuickVideoOutput(QQuickItem):
     #      nanoseconds> a0)
     ns = CuteMixin._memoryOf(
         None if ns is None else [ns.value], ctypes.c_longlong)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN17QQuickVideoOutput16setSignalBackoffESt8optionalINSt6chr'
-        'ono8durationIlSt5ratioILl1ELl1000000000EEEEE',
-        ns[0],
-    )
+        'ono8durationIlSt5ratioILl1ELl1000000000EEEEE', ns[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1137,10 +1135,9 @@ class QQuickVideoOutput(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickVideoOutput::QQuickVideoOutput(QQuickItem *parent)
-    self._noteCreation(QQuickVideoOutput, lambda: Rituals.call(
-        'ritual_ZN17QQuickVideoOutputC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickVideoOutput, lambda: Rituals.callFrom(
+        'QtMultimediaQuick', 'ritual_ZN17QQuickVideoOutputC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

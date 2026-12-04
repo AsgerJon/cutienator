@@ -453,12 +453,11 @@ class QQuickGridLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGridLayoutItem::QQuickGridLayoutItem(QQuickItem *item, int row,
     #      int column, int rowSpan, int columnSpan, Qt::Alignment alignment)
-    self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.call(
+    self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.callFrom(
+        'QtQuickLayouts',
         'ritual_ZN20QQuickGridLayoutItemC1EP10QQuickItemiiii6QFlagsIN2Qt13A'
-        'lignmentFlagEE',
-        self._addressOf(item), row, column, rowSpan, columnSpan,
-        alignment.value,
-    ))
+        'lignmentFlagEE', self._addressOf(item), row, column, rowSpan,
+        columnSpan, alignment.value))
 
   @overload(THIS)
   def __init__(self, other: QQuickGridLayoutItem) -> None:
@@ -479,9 +478,9 @@ class QQuickGridLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGridLayoutItem::QQuickGridLayoutItem(const QQuickGridLayoutItem
     #      &other)
-    self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.call(
-        'ritual_ZN20QQuickGridLayoutItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.callFrom(
+        'QtQuickLayouts', 'ritual_ZN20QQuickGridLayoutItemC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

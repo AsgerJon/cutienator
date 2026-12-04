@@ -94,10 +94,10 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeopositioninfosourceprivate.html
     """
     #  size_t QGeoPositionInfoSourcePrivate::_qt_property_interval_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN29QGeoPositionInfoSourcePrivate28_qt_property_interval_of'
-        'fsetEv',
-    )
+        'fsetEv')
 
   @staticmethod
   def _qt_property_methods_offset() -> int:
@@ -109,10 +109,10 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeopositioninfosourceprivate.html
     """
     #  size_t QGeoPositionInfoSourcePrivate::_qt_property_methods_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN29QGeoPositionInfoSourcePrivate27_qt_property_methods_off'
-        'setEv',
-    )
+        'setEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,9 +225,9 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgeopositioninfosourceprivate.html
     """
     #  QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()
-    self._noteCreation(QGeoPositionInfoSourcePrivate, lambda: Rituals.call(
-        'ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGeoPositionInfoSourcePrivate, lambda: Rituals.callFrom(
+            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

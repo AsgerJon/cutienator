@@ -376,9 +376,9 @@ class QWebEngineCookieStore(QObject):
       """
       #  QWebEngineCookieStore::FilterRequest::FilterRequest()
       self._noteCreation(
-          QWebEngineCookieStore.FilterRequest, lambda: Rituals.call(
-              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev',
-          ))
+          QWebEngineCookieStore.FilterRequest, lambda: Rituals.callFrom(
+              'QtWebEngineCore',
+              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QWebEngineCookieStore.FilterRequest) -> None:
@@ -401,10 +401,10 @@ class QWebEngineCookieStore(QObject):
       #  QWebEngineCookieStore::FilterRequest::FilterRequest(const
       #      QWebEngineCookieStore::FilterRequest &other)
       self._noteCreation(
-          QWebEngineCookieStore.FilterRequest, lambda: Rituals.call(
+          QWebEngineCookieStore.FilterRequest, lambda: Rituals.callFrom(
+              'QtWebEngineCore',
               'ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,10 +468,9 @@ class QWebEngineCookieStore(QObject):
       The text Qt gave back.
     """
     #  QString QWebEngineCookieStore::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QWebEngineCookieStore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineCookieStore2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,10 +594,9 @@ class QWebEngineCookieStore(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebEngineCookieStore::QWebEngineCookieStore(QObject *parent)
-    self._noteCreation(QWebEngineCookieStore, lambda: Rituals.call(
-        'ritual_ZN21QWebEngineCookieStoreC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QWebEngineCookieStore, lambda: Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZN21QWebEngineCookieStoreC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -231,9 +231,8 @@ class Scene(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-scene.html#Scene
     """
     #  QSSGSceneDesc::Scene::Scene()
-    self._noteCreation(Scene, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5SceneC1Ev',
-    ))
+    self._noteCreation(Scene, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5SceneC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Scene) -> None:
@@ -251,9 +250,9 @@ class Scene(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QSSGSceneDesc::Scene::Scene(const QSSGSceneDesc::Scene &other)
-    self._noteCreation(Scene, lambda: Rituals.call(
-        'ritual_ZN13QSSGSceneDesc5SceneC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Scene, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5SceneC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

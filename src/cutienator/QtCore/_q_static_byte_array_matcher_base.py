@@ -175,9 +175,9 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
       """
       #  QStaticByteArrayMatcherBase::Skiptable::Skiptable()
       self._noteCreation(
-          QStaticByteArrayMatcherBase.Skiptable, lambda: Rituals.call(
-              'ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1Ev',
-          ))
+          QStaticByteArrayMatcherBase.Skiptable, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QStaticByteArrayMatcherBase.Skiptable) -> None:
@@ -200,10 +200,10 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
       #  QStaticByteArrayMatcherBase::Skiptable::Skiptable(const
       #      QStaticByteArrayMatcherBase::Skiptable &other)
       self._noteCreation(
-          QStaticByteArrayMatcherBase.Skiptable, lambda: Rituals.call(
+          QStaticByteArrayMatcherBase.Skiptable, lambda: Rituals.callFrom(
+              'QtCore',
               'ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,10 +258,9 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
     """
     #  Skiptable QStaticByteArrayMatcherBase::generate(const char *pattern,
     #      size_t n)
-    address = Rituals.call(
-        'ritual_ZN27QStaticByteArrayMatcherBase8generateEPKcm',
-        CuteMixin._bytesOf(pattern), n,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QStaticByteArrayMatcherBase8generateEPKcm',
+        CuteMixin._bytesOf(pattern), n)
     return QStaticByteArrayMatcherBase.Skiptable._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,10 +384,9 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticByteArrayMatcherBase::QStaticByteArrayMatcherBase(const char
     #      *pattern, size_t n)
-    self._noteCreation(QStaticByteArrayMatcherBase, lambda: Rituals.call(
-        'ritual_ZN27QStaticByteArrayMatcherBaseC1EPKcm',
-        self._bytesOf(pattern), n,
-    ))
+    self._noteCreation(QStaticByteArrayMatcherBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QStaticByteArrayMatcherBaseC1EPKcm',
+        self._bytesOf(pattern), n))
 
   @overload(THIS)
   def __init__(self, other: QStaticByteArrayMatcherBase) -> None:
@@ -409,10 +407,9 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticByteArrayMatcherBase::QStaticByteArrayMatcherBase(const
     #      QStaticByteArrayMatcherBase &other)
-    self._noteCreation(QStaticByteArrayMatcherBase, lambda: Rituals.call(
-        'ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QStaticByteArrayMatcherBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

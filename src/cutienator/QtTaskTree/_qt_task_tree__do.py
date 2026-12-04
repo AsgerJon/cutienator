@@ -124,9 +124,9 @@ class Do(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtTaskTree::Do::Do(const Do &other)
-    self._noteCreation(Do, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree2DoC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Do, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree2DoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

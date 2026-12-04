@@ -95,9 +95,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPrinterInfo::availablePrinterNames()
-    address = Rituals.call(
-        'ritual_ZN12QPrinterInfo21availablePrinterNamesEv',
-    )
+    address = Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo21availablePrinterNamesEv')
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -115,7 +114,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QPrinterInfo> QPrinterInfo::availablePrinters()
-    address = Rituals.call('ritual_ZN12QPrinterInfo17availablePrintersEv')
+    address = Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo17availablePrintersEv')
     return QList[QPrinterInfo]._cuteOwning(address)
 
   @staticmethod
@@ -133,7 +133,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPrinterInfo::defaultPrinterName()
-    return Rituals.call('ritual_ZN12QPrinterInfo18defaultPrinterNameEv')
+    return Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo18defaultPrinterNameEv')
 
   @staticmethod
   def defaultPrinter() -> QPrinterInfo:
@@ -149,7 +150,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       A new cute QPrinterInfo around the copy Qt gave back. Python owns it.
     """
     #  QPrinterInfo QPrinterInfo::defaultPrinter()
-    address = Rituals.call('ritual_ZN12QPrinterInfo14defaultPrinterEv')
+    address = Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo14defaultPrinterEv')
     return QPrinterInfo._cuteOwning(address)
 
   @staticmethod
@@ -174,9 +176,9 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       A new cute QPrinterInfo around the copy Qt gave back. Python owns it.
     """
     #  QPrinterInfo QPrinterInfo::printerInfo(const QString &printerName)
-    address = Rituals.call(
-        'ritual_ZN12QPrinterInfo11printerInfoERK7QString', printerName,
-    )
+    address = Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo11printerInfoERK7QString',
+        printerName)
     return QPrinterInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,10 +545,9 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QPrinterInfo &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QPrinterInfo',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPrintSupport', 'ritual_Zls6QDebugRK12QPrinterInfo',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -572,9 +573,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#QPrinterInfo
     """
     #  QPrinterInfo::QPrinterInfo()
-    self._noteCreation(QPrinterInfo, lambda: Rituals.call(
-        'ritual_ZN12QPrinterInfoC1Ev',
-    ))
+    self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPrinterInfo) -> None:
@@ -592,9 +592,9 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPrinterInfo::QPrinterInfo(const QPrinterInfo &other)
-    self._noteCreation(QPrinterInfo, lambda: Rituals.call(
-        'ritual_ZN12QPrinterInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QPrinter)
   def __init__(self, printer: QPrinter) -> None:
@@ -612,9 +612,9 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QPrinterInfo::QPrinterInfo(const QPrinter &printer)
-    self._noteCreation(QPrinterInfo, lambda: Rituals.call(
-        'ritual_ZN12QPrinterInfoC1ERK8QPrinter', self._addressOf(printer),
-    ))
+    self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK8QPrinter',
+        self._addressOf(printer)))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -631,9 +631,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QPrinterInfo::QPrinterInfo(const QString &name)
-    self._noteCreation(QPrinterInfo, lambda: Rituals.call(
-        'ritual_ZN12QPrinterInfoC1ERK7QString', name,
-    ))
+    self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK7QString', name))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

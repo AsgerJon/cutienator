@@ -132,10 +132,9 @@ class QGrpcOperationPrivate(QObjectPrivate):
     """
     #  const QGrpcOperationPrivate *QGrpcOperationPrivate::get(const
     #      QGrpcOperation *op)
-    address = Rituals.call(
-        'ritual_ZN21QGrpcOperationPrivate3getEPK14QGrpcOperation',
-        CuteMixin._addressOf(op),
-    )
+    address = Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN21QGrpcOperationPrivate3getEPK14QGrpcOperation',
+        CuteMixin._addressOf(op))
     return QGrpcOperationPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,9 +281,8 @@ class QGrpcOperationPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgrpcoperationprivate.html#QGrpcOperationPrivate
     """
     #  QGrpcOperationPrivate::QGrpcOperationPrivate()
-    self._noteCreation(QGrpcOperationPrivate, lambda: Rituals.call(
-        'ritual_ZN21QGrpcOperationPrivateC1Ev',
-    ))
+    self._noteCreation(QGrpcOperationPrivate, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_ZN21QGrpcOperationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

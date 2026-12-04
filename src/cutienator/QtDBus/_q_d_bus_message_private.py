@@ -111,11 +111,10 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusMessagePrivate::setParametersValidated(QDBusMessage &msg,
     #      bool enable)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN19QDBusMessagePrivate22setParametersValidatedER12QDBusMes'
-        'sageb',
-        CuteMixin._addressOf(msg), enable,
-    )
+        'sageb', CuteMixin._addressOf(msg), enable)
 
   @staticmethod
   @overload(QDBusMessage)
@@ -133,10 +132,9 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QDBusMessagePrivate::isLocal(const QDBusMessage &msg)
-    return Rituals.call(
-        'ritual_ZN19QDBusMessagePrivate7isLocalERK12QDBusMessage',
-        CuteMixin._valueOf(msg),
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN19QDBusMessagePrivate7isLocalERK12QDBusMessage',
+        CuteMixin._valueOf(msg))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -608,9 +606,8 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusmessageprivate.html#QDBusMessagePrivate
     """
     #  QDBusMessagePrivate::QDBusMessagePrivate()
-    self._noteCreation(QDBusMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QDBusMessagePrivateC1Ev',
-    ))
+    self._noteCreation(QDBusMessagePrivate, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN19QDBusMessagePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDBusMessagePrivate) -> None:
@@ -631,9 +628,9 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessagePrivate::QDBusMessagePrivate(const QDBusMessagePrivate
     #      &other)
-    self._noteCreation(QDBusMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QDBusMessagePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusMessagePrivate, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN19QDBusMessagePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

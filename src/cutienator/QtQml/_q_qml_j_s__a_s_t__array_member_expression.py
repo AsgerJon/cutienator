@@ -397,11 +397,11 @@ class ArrayMemberExpression(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::ArrayMemberExpression::ArrayMemberExpression(
     #      ExpressionNode *b, ExpressionNode *e)
-    self._noteCreation(ArrayMemberExpression, lambda: Rituals.call(
+    self._noteCreation(ArrayMemberExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST21ArrayMemberExpressionC1EPNS0_14ExpressionNod'
-        'eES3_',
-        self._addressOf(pool), self._addressOf(b), self._addressOf(e),
-    ))
+        'eES3_', self._addressOf(pool), self._addressOf(b),
+        self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -234,9 +234,9 @@ class QResponseApdu(CuteMixin, metaclass=MetaCute):
     if response is None:
       from ..QtCore import QByteArray
       response = QByteArray()
-    self._noteCreation(QResponseApdu, lambda: Rituals.call(
-        'ritual_ZN13QResponseApduC1ERK10QByteArray', self._valueOf(response),
-    ))
+    self._noteCreation(QResponseApdu, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN13QResponseApduC1ERK10QByteArray',
+        self._valueOf(response)))
 
   @overload(THIS)
   def __init__(self, other: QResponseApdu) -> None:
@@ -254,9 +254,8 @@ class QResponseApdu(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QResponseApdu::QResponseApdu(const QResponseApdu &other)
-    self._noteCreation(QResponseApdu, lambda: Rituals.call(
-        'ritual_ZN13QResponseApduC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QResponseApdu, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN13QResponseApduC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

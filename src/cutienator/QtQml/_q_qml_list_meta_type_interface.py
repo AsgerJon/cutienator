@@ -202,11 +202,11 @@ class QQmlListMetaTypeInterface(QtPrivate.QMetaTypeInterface):
     """
     #  QQmlListMetaTypeInterface::QQmlListMetaTypeInterface(QByteArray name,
     #      const QtPrivate::QMetaTypeInterface *valueType)
-    self._noteCreation(QQmlListMetaTypeInterface, lambda: Rituals.call(
+    self._noteCreation(QQmlListMetaTypeInterface, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN25QQmlListMetaTypeInterfaceC1E10QByteArrayPKN9QtPrivate18'
-        'QMetaTypeInterfaceE',
-        self._valueOf(name), self._addressOf(valueType),
-    ))
+        'QMetaTypeInterfaceE', self._valueOf(name),
+        self._addressOf(valueType)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

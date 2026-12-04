@@ -158,10 +158,9 @@ class QCompleter(QObject):
       The text Qt gave back.
     """
     #  QString QCompleter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QCompleter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QCompleter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -825,10 +824,10 @@ class QCompleter(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCompleter::QCompleter(QAbstractItemModel *model, QObject *parent)
-    self._noteCreation(QCompleter, lambda: Rituals.call(
+    self._noteCreation(QCompleter, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN10QCompleterC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(model), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -848,10 +847,9 @@ class QCompleter(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCompleter::QCompleter(QObject *parent)
-    self._noteCreation(QCompleter, lambda: Rituals.call(
-        'ritual_ZN10QCompleterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCompleter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QCompleterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QStringList)
   @overload(QStringList, QObject)
@@ -881,10 +879,9 @@ class QCompleter(QObject):
     """
     #  QCompleter::QCompleter(const QStringList &completions, QObject
     #      *parent)
-    self._noteCreation(QCompleter, lambda: Rituals.call(
-        'ritual_ZN10QCompleterC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(completions), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCompleter, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN10QCompleterC1ERK5QListI7QStringEP7QObject',
+        self._valueOf(completions), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

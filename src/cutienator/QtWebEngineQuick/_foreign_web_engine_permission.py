@@ -134,9 +134,8 @@ class ForeignWebEnginePermission(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/foreignwebenginepermission.html
     """
     #  ForeignWebEnginePermission::ForeignWebEnginePermission()
-    self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.call(
-        'ritual_ZN26ForeignWebEnginePermissionC1Ev',
-    ))
+    self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN26ForeignWebEnginePermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEnginePermission) -> None:
@@ -157,9 +156,9 @@ class ForeignWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEnginePermission::ForeignWebEnginePermission(const
     #      ForeignWebEnginePermission &other)
-    self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.call(
-        'ritual_ZN26ForeignWebEnginePermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN26ForeignWebEnginePermissionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

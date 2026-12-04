@@ -156,9 +156,9 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
     """
     #  QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()
-    self._noteCreation(QGeoPositionInfoSourceFactory, lambda: Rituals.call(
-        'ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev',
-    ))
+    self._noteCreation(
+        QGeoPositionInfoSourceFactory, lambda: Rituals.callFrom(
+            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

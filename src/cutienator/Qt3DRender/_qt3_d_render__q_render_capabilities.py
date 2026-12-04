@@ -155,10 +155,10 @@ class QRenderCapabilities(QObject):
     """
     #  QString Qt3DRender::QRenderCapabilities::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCapabilities2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,10 +679,10 @@ class QRenderCapabilities(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QRenderCapabilities::QRenderCapabilities(QObject *parent)
-    self._noteCreation(QRenderCapabilities, lambda: Rituals.call(
+    self._noteCreation(QRenderCapabilities, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCapabilitiesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

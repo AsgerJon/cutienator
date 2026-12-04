@@ -115,11 +115,10 @@ class QQuickSinglePointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     """
     #  QQuickSinglePointHandlerPrivate
     #      *QQuickSinglePointHandlerPrivate::get(QQuickSinglePointHandler *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN31QQuickSinglePointHandlerPrivate3getEP24QQuickSinglePoin'
-        'tHandler',
-        CuteMixin._addressOf(q),
-    )
+        'tHandler', CuteMixin._addressOf(q))
     return QQuickSinglePointHandlerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,9 +244,9 @@ class QQuickSinglePointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     https://doc.qt.io/qt-6/qquicksinglepointhandlerprivate.html
     """
     #  QQuickSinglePointHandlerPrivate::QQuickSinglePointHandlerPrivate()
-    self._noteCreation(QQuickSinglePointHandlerPrivate, lambda: Rituals.call(
-        'ritual_ZN31QQuickSinglePointHandlerPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickSinglePointHandlerPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN31QQuickSinglePointHandlerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

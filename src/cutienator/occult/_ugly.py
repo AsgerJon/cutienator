@@ -62,7 +62,8 @@ class Ugly:
   - 'setDeleteRitual': the ritual that removes the C++ object.
 
   Before them, the cute side calls 'setPartName' with its part. Without
-  it a ritual several parts have cannot be run; see 'call'.
+  it no ritual is run: a ritual is run only as a part sees it; see
+  'call'.
 
   For a C++ object that is a QObject you also call 'watch', once. For
   one Python made of a Cute++ class you also call 'setOurs'.
@@ -195,7 +196,7 @@ class Ugly:
     Gives the part of Qt the rituals are run as seen from, as 'QtCore'.
 
     Provided by you, through 'setPartName'. None when it was not
-    called: then 'call' runs only a ritual one part has.
+    called: then no ritual is run.
     """
     return self.__part_name__
 
@@ -263,7 +264,8 @@ class Ugly:
   def hasParent(self) -> bool:
     """Asks Qt whether the C++ QObject has a parent, which removes it
     when it goes itself. Only for a watched QObject."""
-    parent = Rituals.call(self.__parent_ritual__, self.getAddress())
+    parent = Rituals.callFrom(
+        'QtCore', self.__parent_ritual__, self.getAddress())
     return True if parent else False
 
   def isGone(self) -> bool:
@@ -275,7 +277,8 @@ class Ugly:
     """
     if self.__watcher_address__ is None:
       return False
-    return Rituals.call(self.__watch_ask_ritual__, self.__watcher_address__)
+    return Rituals.callFrom(
+        'QtCore', self.__watch_ask_ritual__, self.__watcher_address__)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,7 +355,8 @@ class Ugly:
     """
     Tells this Ugly the part of Qt of its cute side, as 'QtGraphs'.
     Its rituals are then run as that part sees them; see
-    'Rituals.callFrom'. Call it first, before 'setDeleteRitual', once.
+    'Rituals.callFrom'. Call it first, before 'setDeleteRitual' and any
+    ritual, once: without it no ritual is run.
 
     Raises
     ------
@@ -361,17 +365,15 @@ class Ugly:
       'partName' is not text.
 
     RuntimeError
-      A part was set on this Ugly already, or a delete ritual was.
+      A part was set on this Ugly already.
     """
     if not isinstance(partName, str):
       raise TypeException('partName', partName, str)
-    if self.__part_name__ is not None or self.__delete_watch__ is not None:
-      infoSpec = """The part of an Ugly is set once, before its delete
-      ritual: '%s' was given after %s."""
-      done = 'the part %r' % self.__part_name__
-      if self.__part_name__ is None:
-        done = 'the delete ritual'
-      raise RuntimeError(' '.join((infoSpec % (partName, done)).split()))
+    if self.__part_name__ is not None:
+      infoSpec = """The part of an Ugly is set once: '%s' was given
+      after '%s'."""
+      info = infoSpec % (partName, self.__part_name__)
+      raise RuntimeError(' '.join(info.split()))
     self.__part_name__ = partName
 
   def setCuteSide(self, cuteSide: Any) -> None:
@@ -414,7 +416,7 @@ class Ugly:
       'ritualName' is not text.
 
     MissingVariable
-      'setAddress' has not been called on this Ugly.
+      'setAddress' or 'setPartName' has not been called on this Ugly.
 
     RuntimeError
       A delete ritual has been set on this Ugly already, also when
@@ -423,6 +425,9 @@ class Ugly:
     if not isinstance(ritualName, str):
       raise TypeException('ritualName', ritualName, str)
     address = self.getAddress()
+    partName = self.__part_name__
+    if partName is None:
+      raise MissingVariable(self, '__part_name__', str)
     if self.__delete_watch__ is not None:
       infoSpec = """A delete ritual has been set on the Ugly of the C++
       object at %s already. It is set once, and after 'disown' the
@@ -431,12 +436,8 @@ class Ugly:
     self.__delete_ritual__ = ritualName
     #  The watch holds the name and the address, and not this Ugly, which
     #  it would otherwise keep from ever going.
-    partName = self.__part_name__
-    if partName is None:
-      watch = weakref.finalize(self, Rituals.call, ritualName, address)
-    else:
-      watch = weakref.finalize(
-          self, Rituals.callFrom, partName, ritualName, address)
+    watch = weakref.finalize(
+        self, Rituals.callFrom, partName, ritualName, address)
     watch.atexit = False
     self.__delete_watch__ = watch
 
@@ -559,10 +560,11 @@ class Ugly:
       infoSpec = """Qt already watches the C++ object at %s for this
       Ugly."""
       raise RuntimeError(' '.join((infoSpec % hex(address)).split()))
-    watcher = Rituals.call(self.__watch_make_ritual__, address)
+    watcher = Rituals.callFrom('QtCore', self.__watch_make_ritual__, address)
     self.__watcher_address__ = watcher
     dropRitual = self.__watch_drop_ritual__
-    removal = weakref.finalize(self, Rituals.call, dropRitual, watcher)
+    removal = weakref.finalize(
+        self, Rituals.callFrom, 'QtCore', dropRitual, watcher)
     removal.atexit = False
 
   def addPartAddress(self, address: int) -> None:
@@ -667,7 +669,7 @@ class Ugly:
     """
     if sys.is_finalizing() or self.isGone() or self.hasParent():
       return
-    Rituals.call(self.__remove_ritual__, self.getAddress())
+    Rituals.callFrom('QtCore', self.__remove_ritual__, self.getAddress())
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """
@@ -703,11 +705,15 @@ class Ugly:
     RuntimeError
       Qt has removed the C++ object, which is known after 'watch'.
 
+    MissingVariable
+      'setPartName' has not been called on this Ugly: a ritual is run
+      only as a part sees it; see 'Rituals.callFrom'.
+
     LookupError
       'Rituals' lists no ritual of that name, or several parts list it
-      and 'setPartName' was not called.
+      and the part of this Ugly sees none of them.
     """
     if self.__part_name__ is None:
-      return Rituals.call(ritualName, self.getAddress(), *args)
+      raise MissingVariable(self, '__part_name__', str)
     return Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)

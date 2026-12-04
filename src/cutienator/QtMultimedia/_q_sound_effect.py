@@ -154,10 +154,9 @@ class QSoundEffect(QObject):
       The text Qt gave back.
     """
     #  QString QSoundEffect::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QSoundEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QSoundEffect2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def supportedMimeTypes() -> QStringList:
@@ -174,7 +173,8 @@ class QSoundEffect(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSoundEffect::supportedMimeTypes()
-    address = Rituals.call('ritual_ZN12QSoundEffect18supportedMimeTypesEv')
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QSoundEffect18supportedMimeTypesEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,10 +451,9 @@ class QSoundEffect(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSoundEffect::QSoundEffect(QObject *parent)
-    self._noteCreation(QSoundEffect, lambda: Rituals.call(
-        'ritual_ZN12QSoundEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QSoundEffectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QAudioDevice)
   @overload(QAudioDevice, QObject)
@@ -484,10 +483,10 @@ class QSoundEffect(QObject):
     """
     #  QSoundEffect::QSoundEffect(const QAudioDevice &audioDevice, QObject
     #      *parent)
-    self._noteCreation(QSoundEffect, lambda: Rituals.call(
+    self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QSoundEffectC1ERK12QAudioDeviceP7QObject',
-        self._valueOf(audioDevice), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(audioDevice), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

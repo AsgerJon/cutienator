@@ -259,9 +259,8 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qv4-compiler-controlflow-unwindtarget.html
       """
       #  QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget()
-      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.call(
-          'ritual_ZN3QV48Compiler11ControlFlow12UnwindTargetC1Ev',
-      ))
+      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_ZN3QV48Compiler11ControlFlow12UnwindTargetC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ControlFlow.UnwindTarget) -> None:
@@ -283,10 +282,10 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget(const
       #      QV4::Compiler::ControlFlow::UnwindTarget &other)
-      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.call(
+      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.callFrom(
+          'QtQml',
           'ritual_ZN3QV48Compiler11ControlFlow12UnwindTargetC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -581,10 +580,10 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)
-    self._noteCreation(ControlFlow, lambda: Rituals.call(
+    self._noteCreation(ControlFlow, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV48Compiler11ControlFlowC1EPNS0_7CodegenENS1_4TypeE',
-        self._addressOf(cg), type.value,
-    ))
+        self._addressOf(cg), type.value))
 
   @overload(THIS)
   def __init__(self, other: ControlFlow) -> None:
@@ -605,9 +604,9 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::ControlFlow::ControlFlow(const
     #      QV4::Compiler::ControlFlow &other)
-    self._noteCreation(ControlFlow, lambda: Rituals.call(
-        'ritual_ZN3QV48Compiler11ControlFlowC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(ControlFlow, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV48Compiler11ControlFlowC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -700,9 +700,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  qfloat16::Wrap::Wrap(int value)
-      self._noteCreation(qfloat16.Wrap, lambda: Rituals.call(
-          'ritual_ZN8qfloat164WrapC1Ei', value,
-      ))
+      self._noteCreation(qfloat16.Wrap, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN8qfloat164WrapC1Ei', value))
 
     @overload(THIS)
     def __init__(self, other: qfloat16.Wrap) -> None:
@@ -720,9 +719,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  qfloat16::Wrap::Wrap(const qfloat16::Wrap &other)
-      self._noteCreation(qfloat16.Wrap, lambda: Rituals.call(
-          'ritual_ZN8qfloat164WrapC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(qfloat16.Wrap, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN8qfloat164WrapC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -762,7 +760,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_epsilon()
-    address = Rituals.call('ritual_ZN8qfloat1614_limit_epsilonEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1614_limit_epsilonEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -779,7 +778,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_min()
-    address = Rituals.call('ritual_ZN8qfloat1610_limit_minEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN8qfloat1610_limit_minEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -796,7 +795,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_denorm_min()
-    address = Rituals.call('ritual_ZN8qfloat1617_limit_denorm_minEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1617_limit_denorm_minEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -813,7 +813,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_max()
-    address = Rituals.call('ritual_ZN8qfloat1610_limit_maxEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN8qfloat1610_limit_maxEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -830,7 +830,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_lowest()
-    address = Rituals.call('ritual_ZN8qfloat1613_limit_lowestEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1613_limit_lowestEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -847,7 +848,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_infinity()
-    address = Rituals.call('ritual_ZN8qfloat1615_limit_infinityEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1615_limit_infinityEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -864,7 +866,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_quiet_NaN()
-    address = Rituals.call('ritual_ZN8qfloat1616_limit_quiet_NaNEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1616_limit_quiet_NaNEv')
     return qfloat16._cuteOwning(address)
 
   @staticmethod
@@ -881,7 +884,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 qfloat16::_limit_signaling_NaN()
-    address = Rituals.call('ritual_ZN8qfloat1620_limit_signaling_NaNEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat1620_limit_signaling_NaNEv')
     return qfloat16._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1021,7 +1025,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator+(qfloat16 a)
-    address = Rituals.call('ritual_Zps8qfloat16', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zps8qfloat16', CuteMixin._valueOf(self))
     return qfloat16._cuteOwning(address)
 
   def __neg__(self) -> qfloat16:
@@ -1037,7 +1042,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator-(qfloat16 a)
-    address = Rituals.call('ritual_Zng8qfloat16', CuteMixin._valueOf(self))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zng8qfloat16', CuteMixin._valueOf(self))
     return qfloat16._cuteOwning(address)
 
   @overload(THIS)
@@ -1061,10 +1067,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator+(qfloat16 a, qfloat16 b)
-    address = Rituals.call(
-        'ritual_Zpl8qfloat16S_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zpl8qfloat16S_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
     return qfloat16._cuteOwning(address)
 
   @overload(float)
@@ -1081,9 +1086,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator+(qfloat16 lhs, double rhs)
-    return Rituals.call(
-        'ritual_Zpl8qfloat16d', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zpl8qfloat16d', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __add__(self, rhs: int) -> float:
@@ -1099,9 +1103,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator+(qfloat16 lhs, int rhs)
-    return Rituals.call(
-        'ritual_Zpl8qfloat16i', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zpl8qfloat16i', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __add__(self, *args: object) -> object:
@@ -1133,10 +1136,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator-(qfloat16 a, qfloat16 b)
-    address = Rituals.call(
-        'ritual_Zmi8qfloat16S_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zmi8qfloat16S_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
     return qfloat16._cuteOwning(address)
 
   @overload(float)
@@ -1153,9 +1155,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator-(qfloat16 lhs, double rhs)
-    return Rituals.call(
-        'ritual_Zmi8qfloat16d', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmi8qfloat16d', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __sub__(self, rhs: int) -> float:
@@ -1171,9 +1172,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator-(qfloat16 lhs, int rhs)
-    return Rituals.call(
-        'ritual_Zmi8qfloat16i', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmi8qfloat16i', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __sub__(self, *args: object) -> object:
@@ -1205,10 +1205,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator*(qfloat16 a, qfloat16 b)
-    address = Rituals.call(
-        'ritual_Zml8qfloat16S_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zml8qfloat16S_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
     return qfloat16._cuteOwning(address)
 
   @overload(float)
@@ -1225,9 +1224,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator*(qfloat16 lhs, double rhs)
-    return Rituals.call(
-        'ritual_Zml8qfloat16d', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zml8qfloat16d', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __mul__(self, rhs: int) -> float:
@@ -1243,9 +1241,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator*(qfloat16 lhs, int rhs)
-    return Rituals.call(
-        'ritual_Zml8qfloat16i', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zml8qfloat16i', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __mul__(self, *args: object) -> object:
@@ -1277,10 +1274,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       A new cute qfloat16 around the copy Qt gave back. Python owns it.
     """
     #  qfloat16 operator/(qfloat16 a, qfloat16 b)
-    address = Rituals.call(
-        'ritual_Zdv8qfloat16S_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zdv8qfloat16S_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(b))
     return qfloat16._cuteOwning(address)
 
   @overload(float)
@@ -1297,9 +1293,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator/(qfloat16 lhs, double rhs)
-    return Rituals.call(
-        'ritual_Zdv8qfloat16d', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zdv8qfloat16d', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __truediv__(self, rhs: int) -> float:
@@ -1315,9 +1310,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator/(qfloat16 lhs, int rhs)
-    return Rituals.call(
-        'ritual_Zdv8qfloat16i', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zdv8qfloat16i', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __truediv__(self, *args: object) -> object:
@@ -1342,9 +1336,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator+(double lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zpld8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zpld8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload(int)
   def __radd__(self, lhs: int) -> float:
@@ -1360,9 +1353,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator+(int lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zpli8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zpli8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __radd__(self, *args: object) -> object:
@@ -1387,9 +1379,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator-(double lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zmid8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmid8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload(int)
   def __rsub__(self, lhs: int) -> float:
@@ -1405,9 +1396,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator-(int lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zmii8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmii8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __rsub__(self, *args: object) -> object:
@@ -1432,9 +1422,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator*(double lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zmld8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmld8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload(int)
   def __rmul__(self, lhs: int) -> float:
@@ -1450,9 +1439,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator*(int lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zmli8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zmli8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __rmul__(self, *args: object) -> object:
@@ -1477,9 +1465,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator/(double lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zdvd8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zdvd8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload(int)
   def __rtruediv__(self, lhs: int) -> float:
@@ -1495,9 +1482,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  double operator/(int lhs, qfloat16 rhs)
-    return Rituals.call(
-        'ritual_Zdvi8qfloat16', lhs, CuteMixin._valueOf(self),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_Zdvi8qfloat16', lhs, CuteMixin._valueOf(self))
 
   @overload.fallback
   def __rtruediv__(self, *args: object) -> object:
@@ -1523,10 +1509,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __eq__(self, rhs: float) -> bool:
@@ -1542,9 +1527,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator==(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __eq__(self, rhs: int) -> bool:
@@ -1560,9 +1544,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator==(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1588,10 +1571,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZneRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __ne__(self, rhs: float) -> bool:
@@ -1607,9 +1589,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator!=(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZneRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __ne__(self, rhs: int) -> bool:
@@ -1625,9 +1606,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator!=(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZneRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1653,10 +1633,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZltRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __lt__(self, rhs: float) -> bool:
@@ -1672,9 +1651,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZltRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __lt__(self, rhs: int) -> bool:
@@ -1690,9 +1668,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZltRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1718,10 +1695,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __gt__(self, rhs: float) -> bool:
@@ -1737,9 +1713,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __gt__(self, rhs: int) -> bool:
@@ -1755,9 +1730,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1783,10 +1757,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<=(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZleRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __le__(self, rhs: float) -> bool:
@@ -1802,9 +1775,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<=(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZleRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __le__(self, rhs: int) -> bool:
@@ -1820,9 +1792,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator<=(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZleRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1848,10 +1819,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>=(const qfloat16 &lhs, const qfloat16 &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK8qfloat16S1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK8qfloat16S1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(float)
   def __ge__(self, rhs: float) -> bool:
@@ -1867,9 +1837,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>=(const qfloat16 &lhs, const double &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK8qfloat16RKd', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK8qfloat16RKd', CuteMixin._valueOf(self), rhs)
 
   @overload(int)
   def __ge__(self, rhs: int) -> bool:
@@ -1885,9 +1854,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool operator>=(const qfloat16 &lhs, const qint8 &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK8qfloat16RKa', CuteMixin._valueOf(self), rhs)
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1920,10 +1888,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QDataStream &operator<<(QDataStream &ds, qfloat16 f)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStream8qfloat16',
-        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QDataStream8qfloat16',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self))
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1949,10 +1916,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QTextStream &operator<<(QTextStream &ts, qfloat16 f)
-    address = Rituals.call(
-        'ritual_ZlsR11QTextStream8qfloat16',
-        CuteMixin._addressOf(ts), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZlsR11QTextStream8qfloat16',
+        CuteMixin._addressOf(ts), CuteMixin._valueOf(self))
     from . import QTextStream
     return QTextStream._cuteAt(address)
 
@@ -1984,9 +1950,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  qfloat16::qfloat16(Qt::Initialization a0)
-    self._noteCreation(qfloat16, lambda: Rituals.call(
-        'ritual_ZN8qfloat16C1EN2Qt14InitializationE', a0.value,
-    ))
+    self._noteCreation(qfloat16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat16C1EN2Qt14InitializationE', a0.value))
 
   @overload()
   def __init__(self) -> None:
@@ -1997,9 +1962,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#qfloat16
     """
     #  qfloat16::qfloat16()
-    self._noteCreation(qfloat16, lambda: Rituals.call(
-        'ritual_ZN8qfloat16C1Ev',
-    ))
+    self._noteCreation(qfloat16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat16C1Ev'))
 
   @overload(float)
   def __init__(self, f: float) -> None:
@@ -2016,9 +1980,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  qfloat16::qfloat16(float f)
-    self._noteCreation(qfloat16, lambda: Rituals.call(
-        'ritual_ZN8qfloat16C1Ef', f,
-    ))
+    self._noteCreation(qfloat16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat16C1Ef', f))
 
   @overload(Wrap)
   def __init__(self, nibble: Wrap) -> None:
@@ -2036,9 +1999,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  qfloat16::qfloat16(Wrap nibble)
-    self._noteCreation(qfloat16, lambda: Rituals.call(
-        'ritual_ZN8qfloat16C1ENS_4WrapE', self._valueOf(nibble),
-    ))
+    self._noteCreation(qfloat16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat16C1ENS_4WrapE', self._valueOf(nibble)))
 
   @overload(THIS)
   def __init__(self, other: qfloat16) -> None:
@@ -2056,9 +2018,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  qfloat16::qfloat16(const qfloat16 &other)
-    self._noteCreation(qfloat16, lambda: Rituals.call(
-        'ritual_ZN8qfloat16C1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(qfloat16, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8qfloat16C1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

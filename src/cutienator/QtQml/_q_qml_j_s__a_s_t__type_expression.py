@@ -217,10 +217,9 @@ class TypeExpression(QQmlJS.AST.ExpressionNode):
       object.
     """
     #  QQmlJS::AST::TypeExpression::TypeExpression(Type *t)
-    self._noteCreation(TypeExpression, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST14TypeExpressionC1EPNS0_4TypeE',
-        self._addressOf(pool), self._addressOf(t),
-    ))
+    self._noteCreation(TypeExpression, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST14TypeExpressionC1EPNS0_4TypeE',
+        self._addressOf(pool), self._addressOf(t)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -231,9 +231,8 @@ class QSGDefaultRectangleNode(QSGRectangleNode):
     https://doc.qt.io/qt-6/qsgdefaultrectanglenode.html
     """
     #  QSGDefaultRectangleNode::QSGDefaultRectangleNode()
-    self._noteCreation(QSGDefaultRectangleNode, lambda: Rituals.call(
-        'ritual_ZN23QSGDefaultRectangleNodeC1Ev',
-    ))
+    self._noteCreation(QSGDefaultRectangleNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QSGDefaultRectangleNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

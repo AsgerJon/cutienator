@@ -175,9 +175,9 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcamerapermission-shortdata.html#ShortData
       """
       #  QCameraPermission::ShortData::ShortData()
-      self._noteCreation(QCameraPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN17QCameraPermission9ShortDataC1Ev',
-      ))
+      self._noteCreation(
+          QCameraPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN17QCameraPermission9ShortDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCameraPermission.ShortData) -> None:
@@ -199,10 +199,10 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QCameraPermission::ShortData::ShortData(const
       #      QCameraPermission::ShortData &other)
-      self._noteCreation(QCameraPermission.ShortData, lambda: Rituals.call(
-          'ritual_ZN17QCameraPermission9ShortDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QCameraPermission.ShortData, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN17QCameraPermission9ShortDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,9 +352,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qcamerapermission-u.html#U
       """
       #  QCameraPermission::U::U()
-      self._noteCreation(QCameraPermission.U, lambda: Rituals.call(
-          'ritual_ZN17QCameraPermission1UC1Ev',
-      ))
+      self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN17QCameraPermission1UC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QCameraPermission.U) -> None:
@@ -372,9 +371,9 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QCameraPermission::U::U(const QCameraPermission::U &other)
-      self._noteCreation(QCameraPermission.U, lambda: Rituals.call(
-          'ritual_ZN17QCameraPermission1UC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN17QCameraPermission1UC1ERKS0_',
+          self._valueOf(other)))
 
     @overload(int)
     @overload(NoneType)
@@ -395,9 +394,10 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
         on as no address.
       """
       #  QCameraPermission::U::U(QCameraPermissionPrivate *_d)
-      self._noteCreation(QCameraPermission.U, lambda: Rituals.call(
-          'ritual_ZN17QCameraPermission1UC1EP24QCameraPermissionPrivate', _d,
-      ))
+      self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
+          'QtCore',
+          'ritual_ZN17QCameraPermission1UC1EP24QCameraPermissionPrivate',
+          _d))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,9 +486,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcamerapermission.html#QCameraPermission
     """
     #  QCameraPermission::QCameraPermission()
-    self._noteCreation(QCameraPermission, lambda: Rituals.call(
-        'ritual_ZN17QCameraPermissionC1Ev',
-    ))
+    self._noteCreation(QCameraPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCameraPermissionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraPermission) -> None:
@@ -508,9 +507,9 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCameraPermission::QCameraPermission(const QCameraPermission &other)
-    self._noteCreation(QCameraPermission, lambda: Rituals.call(
-        'ritual_ZN17QCameraPermissionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCameraPermission, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QCameraPermissionC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

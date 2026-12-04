@@ -131,10 +131,9 @@ class QGraphicsSvgItem(QGraphicsObject):
       The text Qt gave back.
     """
     #  QString QGraphicsSvgItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QGraphicsSvgItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSvgWidgets', 'ritual_ZN16QGraphicsSvgItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,10 +400,9 @@ class QGraphicsSvgItem(QGraphicsObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGraphicsSvgItem::QGraphicsSvgItem(QGraphicsItem *parentItem)
-    self._noteCreation(QGraphicsSvgItem, lambda: Rituals.call(
-        'ritual_ZN16QGraphicsSvgItemC1EP13QGraphicsItem',
-        self._addressOf(parentItem, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsSvgItem, lambda: Rituals.callFrom(
+        'QtSvgWidgets', 'ritual_ZN16QGraphicsSvgItemC1EP13QGraphicsItem',
+        self._addressOf(parentItem, 'QGraphicsItem')))
 
   @overload(str)
   @overload(str, QGraphicsItem)
@@ -434,10 +432,10 @@ class QGraphicsSvgItem(QGraphicsObject):
     """
     #  QGraphicsSvgItem::QGraphicsSvgItem(const QString &fileName,
     #      QGraphicsItem *parentItem)
-    self._noteCreation(QGraphicsSvgItem, lambda: Rituals.call(
-        'ritual_ZN16QGraphicsSvgItemC1ERK7QStringP13QGraphicsItem',
-        fileName, self._addressOf(parentItem, 'QGraphicsItem'),
-    ))
+    self._noteCreation(QGraphicsSvgItem, lambda: Rituals.callFrom(
+        'QtSvgWidgets',
+        'ritual_ZN16QGraphicsSvgItemC1ERK7QStringP13QGraphicsItem', fileName,
+        self._addressOf(parentItem, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -272,9 +272,8 @@ class QWebSocketConfiguration(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebsocketconfiguration.html
     """
     #  QWebSocketConfiguration::QWebSocketConfiguration()
-    self._noteCreation(QWebSocketConfiguration, lambda: Rituals.call(
-        'ritual_ZN23QWebSocketConfigurationC1Ev',
-    ))
+    self._noteCreation(QWebSocketConfiguration, lambda: Rituals.callFrom(
+        'QtWebSockets', 'ritual_ZN23QWebSocketConfigurationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

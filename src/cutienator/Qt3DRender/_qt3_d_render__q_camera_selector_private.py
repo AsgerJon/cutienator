@@ -160,9 +160,8 @@ class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
     https://doc.qt.io/qt-6/qt3drender-qcameraselectorprivate.html
     """
     #  Qt3DRender::QCameraSelectorPrivate::QCameraSelectorPrivate()
-    self._noteCreation(QCameraSelectorPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender22QCameraSelectorPrivateC1Ev',
-    ))
+    self._noteCreation(QCameraSelectorPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QCameraSelectorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

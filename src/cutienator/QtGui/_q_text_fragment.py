@@ -435,10 +435,9 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFragment::QTextFragment(const QTextDocumentPrivate *priv, int f,
     #      int fe)
-    self._noteCreation(QTextFragment, lambda: Rituals.call(
-        'ritual_ZN13QTextFragmentC1EPK20QTextDocumentPrivateii',
-        self._addressOf(priv), f, fe,
-    ))
+    self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextFragmentC1EPK20QTextDocumentPrivateii',
+        self._addressOf(priv), f, fe))
 
   @overload()
   def __init__(self) -> None:
@@ -449,9 +448,8 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtextfragment.html#QTextFragment
     """
     #  QTextFragment::QTextFragment()
-    self._noteCreation(QTextFragment, lambda: Rituals.call(
-        'ritual_ZN13QTextFragmentC1Ev',
-    ))
+    self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextFragmentC1Ev'))
 
   @overload(THIS)
   def __init__(self, o: QTextFragment) -> None:
@@ -469,9 +467,8 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextFragment::QTextFragment(const QTextFragment &o)
-    self._noteCreation(QTextFragment, lambda: Rituals.call(
-        'ritual_ZN13QTextFragmentC1ERKS_', self._valueOf(o),
-    ))
+    self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextFragmentC1ERKS_', self._valueOf(o)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

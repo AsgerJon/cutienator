@@ -232,9 +232,8 @@ class QQmlPointValueType(QPoint):
     https://doc.qt.io/qt-6/qqmlpointvaluetype.html#QQmlPointValueType
     """
     #  QQmlPointValueType::QQmlPointValueType()
-    self._noteCreation(QQmlPointValueType, lambda: Rituals.call(
-        'ritual_ZN18QQmlPointValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlPointValueType) -> None:
@@ -255,9 +254,9 @@ class QQmlPointValueType(QPoint):
     """
     #  QQmlPointValueType::QQmlPointValueType(const QQmlPointValueType
     #      &other)
-    self._noteCreation(QQmlPointValueType, lambda: Rituals.call(
-        'ritual_ZN18QQmlPointValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -277,9 +276,9 @@ class QQmlPointValueType(QPoint):
       own.
     """
     #  QQmlPointValueType::QQmlPointValueType(const QPoint &point)
-    self._noteCreation(QQmlPointValueType, lambda: Rituals.call(
-        'ritual_ZN18QQmlPointValueTypeC1ERK6QPoint', self._valueOf(point),
-    ))
+    self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERK6QPoint',
+        self._valueOf(point)))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -299,10 +298,9 @@ class QQmlPointValueType(QPoint):
       own.
     """
     #  QQmlPointValueType::QQmlPointValueType(const QPointF &point)
-    self._noteCreation(QQmlPointValueType, lambda: Rituals.call(
-        'ritual_ZN18QQmlPointValueTypeC1ERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    ))
+    self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERK7QPointF',
+        self._valueOf(point, 'QPointF')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

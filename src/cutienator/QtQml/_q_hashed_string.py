@@ -110,10 +110,9 @@ class QHashedString(QString):
     """
     #  bool QHashedString::compare(const QChar *lhs, const char *rhs, int
     #      length)
-    return Rituals.call(
-        'ritual_ZN13QHashedString7compareEPK5QCharPKci',
-        CuteMixin._addressOf(lhs), rhs, len(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedString7compareEPK5QCharPKci',
+        CuteMixin._addressOf(lhs), rhs, len(rhs))
 
   @staticmethod
   @overload(str, bytes)
@@ -136,10 +135,9 @@ class QHashedString(QString):
     """
     #  bool QHashedString::compare(const char *lhs, const char *rhs, int
     #      length)
-    return Rituals.call(
-        'ritual_ZN13QHashedString7compareEPKcS1_i',
-        CuteMixin._bytesOf(lhs), rhs, len(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedString7compareEPKcS1_i',
+        CuteMixin._bytesOf(lhs), rhs, len(rhs))
 
   @staticmethod
   @overload(QChar, int)
@@ -162,10 +160,9 @@ class QHashedString(QString):
       Passed on as it is.
     """
     #  quint32 QHashedString::stringHash(const QChar *data, int length)
-    return Rituals.call(
-        'ritual_ZN13QHashedString10stringHashEPK5QChari',
-        CuteMixin._addressOf(data), length,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedString10stringHashEPK5QChari',
+        CuteMixin._addressOf(data), length)
 
   @staticmethod
   @overload(bytes)
@@ -184,9 +181,9 @@ class QHashedString(QString):
       are.
     """
     #  quint32 QHashedString::stringHash(const char *data, int length)
-    return Rituals.call(
-        'ritual_ZN13QHashedString10stringHashEPKci', data, len(data),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedString10stringHashEPKci', data,
+        len(data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,9 +345,8 @@ class QHashedString(QString):
     Qt's own words: https://doc.qt.io/qt-6/qhashedstring.html#QHashedString
     """
     #  QHashedString::QHashedString()
-    self._noteCreation(QHashedString, lambda: Rituals.call(
-        'ritual_ZN13QHashedStringC1Ev',
-    ))
+    self._noteCreation(QHashedString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedStringC1Ev'))
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -367,9 +363,8 @@ class QHashedString(QString):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QHashedString::QHashedString(const QString &string)
-    self._noteCreation(QHashedString, lambda: Rituals.call(
-        'ritual_ZN13QHashedStringC1ERK7QString', string,
-    ))
+    self._noteCreation(QHashedString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedStringC1ERK7QString', string))
 
   @overload(str, int)
   def __init__(self, string: str, a1: int) -> None:
@@ -389,9 +384,8 @@ class QHashedString(QString):
       Passed on as it is.
     """
     #  QHashedString::QHashedString(const QString &string, quint32 a1)
-    self._noteCreation(QHashedString, lambda: Rituals.call(
-        'ritual_ZN13QHashedStringC1ERK7QStringj', string, a1,
-    ))
+    self._noteCreation(QHashedString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedStringC1ERK7QStringj', string, a1))
 
   @overload(THIS)
   def __init__(self, string: QHashedString) -> None:
@@ -409,9 +403,8 @@ class QHashedString(QString):
       Python's own.
     """
     #  QHashedString::QHashedString(const QHashedString &string)
-    self._noteCreation(QHashedString, lambda: Rituals.call(
-        'ritual_ZN13QHashedStringC1ERKS_', self._valueOf(string),
-    ))
+    self._noteCreation(QHashedString, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13QHashedStringC1ERKS_', self._valueOf(string)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

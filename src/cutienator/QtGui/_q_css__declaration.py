@@ -390,9 +390,9 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qcss-declaration-declarationdata.html
       """
       #  QCss::Declaration::DeclarationData::DeclarationData()
-      self._noteCreation(Declaration.DeclarationData, lambda: Rituals.call(
-          'ritual_ZN4QCss11Declaration15DeclarationDataC1Ev',
-      ))
+      self._noteCreation(
+          Declaration.DeclarationData, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN4QCss11Declaration15DeclarationDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Declaration.DeclarationData) -> None:
@@ -414,10 +414,11 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       """
       #  QCss::Declaration::DeclarationData::DeclarationData(const
       #      QCss::Declaration::DeclarationData &other)
-      self._noteCreation(Declaration.DeclarationData, lambda: Rituals.call(
-          'ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Declaration.DeclarationData, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,9 +864,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#Declaration
     """
     #  QCss::Declaration::Declaration()
-    self._noteCreation(Declaration, lambda: Rituals.call(
-        'ritual_ZN4QCss11DeclarationC1Ev',
-    ))
+    self._noteCreation(Declaration, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss11DeclarationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Declaration) -> None:
@@ -883,9 +883,9 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Declaration::Declaration(const QCss::Declaration &other)
-    self._noteCreation(Declaration, lambda: Rituals.call(
-        'ritual_ZN4QCss11DeclarationC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Declaration, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss11DeclarationC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

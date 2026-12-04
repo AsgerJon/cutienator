@@ -133,10 +133,10 @@ class Quick3DEffect(QObject):
     """
     #  QString Qt3DRender::Render::Quick::Quick3DEffect::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick13Quick3DEffect2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,10 +245,10 @@ class Quick3DEffect(QObject):
     """
     #  Qt3DRender::Render::Quick::Quick3DEffect::Quick3DEffect(QObject
     #      *parent)
-    self._noteCreation(Quick3DEffect, lambda: Rituals.call(
+    self._noteCreation(Quick3DEffect, lambda: Rituals.callFrom(
+        'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick13Quick3DEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

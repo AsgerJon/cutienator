@@ -173,9 +173,11 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication-typeinfo.html
       """
       #  QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo()
-      self._noteCreation(QWaylandApplication.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1Ev',
-      ))
+      self._noteCreation(
+          QWaylandApplication.TypeInfo, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(self, other: QWaylandApplication.TypeInfo) -> None:
@@ -198,11 +200,11 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo(const
       #      QNativeInterface::QWaylandApplication::TypeInfo &other)
-      self._noteCreation(QWaylandApplication.TypeInfo, lambda: Rituals.call(
-          'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1ERKS1'
-          '_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QWaylandApplication.TypeInfo, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1ER'
+              'KS1' '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,9 +496,8 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
     """
     #  QNativeInterface::QWaylandApplication::QWaylandApplication()
-    self._noteCreation(QWaylandApplication, lambda: Rituals.call(
-        'ritual_ZN16QNativeInterface19QWaylandApplicationC1Ev',
-    ))
+    self._noteCreation(QWaylandApplication, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QNativeInterface19QWaylandApplicationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

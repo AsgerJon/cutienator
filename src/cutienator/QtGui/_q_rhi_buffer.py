@@ -230,9 +230,8 @@ class QRhiBuffer(QRhiResource):
       https://doc.qt.io/qt-6/qrhibuffer-nativebuffer.html#NativeBuffer
       """
       #  QRhiBuffer::NativeBuffer::NativeBuffer()
-      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.call(
-          'ritual_ZN10QRhiBuffer12NativeBufferC1Ev',
-      ))
+      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QRhiBuffer12NativeBufferC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiBuffer.NativeBuffer) -> None:
@@ -253,10 +252,9 @@ class QRhiBuffer(QRhiResource):
       """
       #  QRhiBuffer::NativeBuffer::NativeBuffer(const
       #      QRhiBuffer::NativeBuffer &other)
-      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.call(
-          'ritual_ZN10QRhiBuffer12NativeBufferC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN10QRhiBuffer12NativeBufferC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,11 +574,11 @@ class QRhiBuffer(QRhiResource):
     """
     #  QRhiBuffer::QRhiBuffer(QRhiImplementation *rhi, Type type_, UsageFlags
     #      usage_, quint32 size_)
-    self._noteCreation(QRhiBuffer, lambda: Rituals.call(
+    self._noteCreation(QRhiBuffer, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN10QRhiBufferC1EP18QRhiImplementationNS_4TypeE6QFlagsINS_9'
-        'UsageFlagEEj',
-        self._addressOf(rhi), type_.value, usage_.value, size_,
-    ))
+        'UsageFlagEEj', self._addressOf(rhi), type_.value, usage_.value,
+        size_))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

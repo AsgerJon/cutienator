@@ -134,10 +134,10 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
     """
     #  QString QQuickPlatformFontDialog::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFontDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,10 +335,10 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
       object.
     """
     #  QQuickPlatformFontDialog::QQuickPlatformFontDialog(QObject *parent)
-    self._noteCreation(QQuickPlatformFontDialog, lambda: Rituals.call(
+    self._noteCreation(QQuickPlatformFontDialog, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFontDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

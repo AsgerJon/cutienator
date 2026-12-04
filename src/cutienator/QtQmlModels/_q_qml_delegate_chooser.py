@@ -138,10 +138,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
       The text Qt gave back.
     """
     #  QString QQmlDelegateChooser::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQmlDelegateChooser2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN19QQmlDelegateChooser2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQmlDelegateChoice)
@@ -174,11 +173,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  void QQmlDelegateChooser::choices_append(
     #      QQmlListProperty<QQmlDelegateChoice> *a0, QQmlDelegateChoice *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser14choices_appendEP16QQmlListProperty'
-        'I18QQmlDelegateChoiceEPS1_',
-        prop, CuteMixin._addressOf(choice),
-    )
+        'I18QQmlDelegateChoiceEPS1_', prop, CuteMixin._addressOf(choice))
 
   @staticmethod
   @overload(int)
@@ -202,11 +200,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  qsizetype QQmlDelegateChooser::choices_count(
     #      QQmlListProperty<QQmlDelegateChoice> *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser13choices_countEP16QQmlListPropertyI'
-        '18QQmlDelegateChoiceE',
-        prop,
-    )
+        '18QQmlDelegateChoiceE', prop)
 
   @staticmethod
   @overload(int, int)
@@ -243,11 +240,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  QQmlDelegateChoice *QQmlDelegateChooser::choices_at(
     #      QQmlListProperty<QQmlDelegateChoice> *a0, qsizetype a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser10choices_atEP16QQmlListPropertyI18Q'
-        'QmlDelegateChoiceEx',
-        prop, index,
-    )
+        'QmlDelegateChoiceEx', prop, index)
     from . import QQmlDelegateChoice
     return QQmlDelegateChoice._cuteAt(address)
 
@@ -273,11 +269,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  void QQmlDelegateChooser::choices_clear(
     #      QQmlListProperty<QQmlDelegateChoice> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser13choices_clearEP16QQmlListPropertyI'
-        '18QQmlDelegateChoiceE',
-        prop,
-    )
+        '18QQmlDelegateChoiceE', prop)
 
   @staticmethod
   @overload(int, int, QQmlDelegateChoice)
@@ -315,11 +310,11 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     #  void QQmlDelegateChooser::choices_replace(
     #      QQmlListProperty<QQmlDelegateChoice> *a0, qsizetype a1,
     #      QQmlDelegateChoice *a2)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser15choices_replaceEP16QQmlListPropert'
-        'yI18QQmlDelegateChoiceExPS1_',
-        prop, index, CuteMixin._addressOf(choice),
-    )
+        'yI18QQmlDelegateChoiceExPS1_', prop, index,
+        CuteMixin._addressOf(choice))
 
   @staticmethod
   @overload(int)
@@ -342,11 +337,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  void QQmlDelegateChooser::choices_removeLast(
     #      QQmlListProperty<QQmlDelegateChoice> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser18choices_removeLastEP16QQmlListProp'
-        'ertyI18QQmlDelegateChoiceE',
-        prop,
-    )
+        'ertyI18QQmlDelegateChoiceE', prop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,9 +565,8 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     https://doc.qt.io/qt-6/qqmldelegatechooser.html#QQmlDelegateChooser
     """
     #  QQmlDelegateChooser::QQmlDelegateChooser()
-    self._noteCreation(QQmlDelegateChooser, lambda: Rituals.call(
-        'ritual_ZN19QQmlDelegateChooserC1Ev',
-    ))
+    self._noteCreation(QQmlDelegateChooser, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN19QQmlDelegateChooserC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

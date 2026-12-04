@@ -124,9 +124,8 @@ class QRhiNullNativeHandles(QRhiNativeHandles):
     https://doc.qt.io/qt-6/qrhinullnativehandles.html#QRhiNullNativeHandles
     """
     #  QRhiNullNativeHandles::QRhiNullNativeHandles()
-    self._noteCreation(QRhiNullNativeHandles, lambda: Rituals.call(
-        'ritual_ZN21QRhiNullNativeHandlesC1Ev',
-    ))
+    self._noteCreation(QRhiNullNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QRhiNullNativeHandlesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiNullNativeHandles) -> None:
@@ -147,9 +146,9 @@ class QRhiNullNativeHandles(QRhiNativeHandles):
     """
     #  QRhiNullNativeHandles::QRhiNullNativeHandles(const
     #      QRhiNullNativeHandles &other)
-    self._noteCreation(QRhiNullNativeHandles, lambda: Rituals.call(
-        'ritual_ZN21QRhiNullNativeHandlesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiNullNativeHandles, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QRhiNullNativeHandlesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -206,9 +206,8 @@ class DomChar(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domchar.html#DomChar
     """
     #  DomChar::DomChar()
-    self._noteCreation(DomChar, lambda: Rituals.call(
-        'ritual_ZN7DomCharC1Ev',
-    ))
+    self._noteCreation(DomChar, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomCharC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

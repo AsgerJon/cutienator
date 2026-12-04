@@ -318,9 +318,8 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhitextureuploadentry.html#QRhiTextureUploadEntry
     """
     #  QRhiTextureUploadEntry::QRhiTextureUploadEntry()
-    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.call(
-        'ritual_ZN22QRhiTextureUploadEntryC1Ev',
-    ))
+    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiTextureUploadEntryC1Ev'))
 
   @overload(int, int, QRhiTextureSubresourceUploadDescription)
   def __init__(
@@ -353,11 +352,10 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTextureUploadEntry::QRhiTextureUploadEntry(int layer, int level,
     #      const QRhiTextureSubresourceUploadDescription &desc)
-    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.call(
+    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN22QRhiTextureUploadEntryC1EiiRK39QRhiTextureSubresourceUp'
-        'loadDescription',
-        layer, level, self._valueOf(desc),
-    ))
+        'loadDescription', layer, level, self._valueOf(desc)))
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureUploadEntry) -> None:
@@ -378,9 +376,9 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTextureUploadEntry::QRhiTextureUploadEntry(const
     #      QRhiTextureUploadEntry &other)
-    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.call(
-        'ritual_ZN22QRhiTextureUploadEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QRhiTextureUploadEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

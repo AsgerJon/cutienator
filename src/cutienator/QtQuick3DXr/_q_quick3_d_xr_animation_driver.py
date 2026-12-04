@@ -192,9 +192,8 @@ class QQuick3DXrAnimationDriver(QAnimationDriver):
     https://doc.qt.io/qt-6/qquick3dxranimationdriver.html
     """
     #  QQuick3DXrAnimationDriver::QQuick3DXrAnimationDriver()
-    self._noteCreation(QQuick3DXrAnimationDriver, lambda: Rituals.call(
-        'ritual_ZN25QQuick3DXrAnimationDriverC1Ev',
-    ))
+    self._noteCreation(QQuick3DXrAnimationDriver, lambda: Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN25QQuick3DXrAnimationDriverC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

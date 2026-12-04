@@ -871,9 +871,8 @@ class DomCustomWidget(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/domcustomwidget.html#DomCustomWidget
     """
     #  DomCustomWidget::DomCustomWidget()
-    self._noteCreation(DomCustomWidget, lambda: Rituals.call(
-        'ritual_ZN15DomCustomWidgetC1Ev',
-    ))
+    self._noteCreation(DomCustomWidget, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN15DomCustomWidgetC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

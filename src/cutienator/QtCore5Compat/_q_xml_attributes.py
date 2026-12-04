@@ -286,9 +286,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qxmlattributes-attribute.html#Attribute
       """
       #  QXmlAttributes::Attribute::Attribute()
-      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.call(
-          'ritual_ZN14QXmlAttributes9AttributeC1Ev',
-      ))
+      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
+          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QXmlAttributes.Attribute) -> None:
@@ -309,10 +308,9 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlAttributes::Attribute::Attribute(const QXmlAttributes::Attribute
       #      &other)
-      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.call(
-          'ritual_ZN14QXmlAttributes9AttributeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
+          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,9 +735,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qxmlattributes.html#QXmlAttributes
     """
     #  QXmlAttributes::QXmlAttributes()
-    self._noteCreation(QXmlAttributes, lambda: Rituals.call(
-        'ritual_ZN14QXmlAttributesC1Ev',
-    ))
+    self._noteCreation(QXmlAttributes, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN14QXmlAttributesC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QXmlAttributes) -> None:
@@ -757,9 +754,9 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QXmlAttributes::QXmlAttributes(const QXmlAttributes &a0)
-    self._noteCreation(QXmlAttributes, lambda: Rituals.call(
-        'ritual_ZN14QXmlAttributesC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QXmlAttributes, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN14QXmlAttributesC1ERKS_',
+        self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

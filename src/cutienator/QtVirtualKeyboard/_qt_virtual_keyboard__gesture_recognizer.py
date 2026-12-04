@@ -128,10 +128,10 @@ class GestureRecognizer(QObject):
     """
     #  QString QtVirtualKeyboard::GestureRecognizer::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard17GestureRecognizer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,10 +234,10 @@ class GestureRecognizer(QObject):
     """
     #  QtVirtualKeyboard::GestureRecognizer::GestureRecognizer(QObject
     #      *parent)
-    self._noteCreation(GestureRecognizer, lambda: Rituals.call(
+    self._noteCreation(GestureRecognizer, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard17GestureRecognizerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

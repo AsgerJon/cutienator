@@ -158,9 +158,8 @@ class QLightReadingPrivate(QSensorReadingPrivate):
     https://doc.qt.io/qt-6/qlightreadingprivate.html#QLightReadingPrivate
     """
     #  QLightReadingPrivate::QLightReadingPrivate()
-    self._noteCreation(QLightReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN20QLightReadingPrivateC1Ev',
-    ))
+    self._noteCreation(QLightReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QLightReadingPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLightReadingPrivate) -> None:
@@ -181,9 +180,9 @@ class QLightReadingPrivate(QSensorReadingPrivate):
     """
     #  QLightReadingPrivate::QLightReadingPrivate(const QLightReadingPrivate
     #      &other)
-    self._noteCreation(QLightReadingPrivate, lambda: Rituals.call(
-        'ritual_ZN20QLightReadingPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLightReadingPrivate, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN20QLightReadingPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

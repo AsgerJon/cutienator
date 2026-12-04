@@ -209,9 +209,8 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsimplexconstraint.html#QSimplexConstraint
     """
     #  QSimplexConstraint::QSimplexConstraint()
-    self._noteCreation(QSimplexConstraint, lambda: Rituals.call(
-        'ritual_ZN18QSimplexConstraintC1Ev',
-    ))
+    self._noteCreation(QSimplexConstraint, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QSimplexConstraintC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

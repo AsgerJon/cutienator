@@ -288,9 +288,9 @@ class QSharedMemoryPrivate(QObjectPrivate):
       https://doc.qt.io/qt-6/qsharedmemoryprivate-backend.html#Backend
       """
       #  QSharedMemoryPrivate::Backend::Backend()
-      self._noteCreation(QSharedMemoryPrivate.Backend, lambda: Rituals.call(
-          'ritual_ZN20QSharedMemoryPrivate7BackendC1Ev',
-      ))
+      self._noteCreation(
+          QSharedMemoryPrivate.Backend, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN20QSharedMemoryPrivate7BackendC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,10 +572,9 @@ class QSharedMemoryPrivate(QObjectPrivate):
       Passed on as its number.
     """
     #  QSharedMemoryPrivate::QSharedMemoryPrivate(QNativeIpcKey::Type type)
-    self._noteCreation(QSharedMemoryPrivate, lambda: Rituals.call(
-        'ritual_ZN20QSharedMemoryPrivateC1EN13QNativeIpcKey4TypeE',
-        type.value,
-    ))
+    self._noteCreation(QSharedMemoryPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QSharedMemoryPrivateC1EN13QNativeIpcKey4TypeE',
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -389,9 +389,10 @@ class UserRenderPass(QSSGRenderPass):
       https://doc.qt.io/qt-6/userrenderpass-userpassdata.html#UserPassData
       """
       #  UserRenderPass::UserPassData::UserPassData()
-      self._noteCreation(UserRenderPass.UserPassData, lambda: Rituals.call(
-          'ritual_ZN14UserRenderPass12UserPassDataC1Ev',
-      ))
+      self._noteCreation(
+          UserRenderPass.UserPassData, lambda: Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_ZN14UserRenderPass12UserPassDataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,9 +175,8 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qvulkanextension.html#QVulkanExtension
     """
     #  QVulkanExtension::QVulkanExtension()
-    self._noteCreation(QVulkanExtension, lambda: Rituals.call(
-        'ritual_ZN16QVulkanExtensionC1Ev',
-    ))
+    self._noteCreation(QVulkanExtension, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QVulkanExtensionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QVulkanExtension) -> None:
@@ -196,9 +195,8 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QVulkanExtension::QVulkanExtension(const QVulkanExtension &other)
-    self._noteCreation(QVulkanExtension, lambda: Rituals.call(
-        'ritual_ZN16QVulkanExtensionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QVulkanExtension, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QVulkanExtensionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -86,9 +86,9 @@ class Enum(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QV4::CompiledData::Enum::calculateSize(int nEnumValues)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledData4Enum13calculateSizeEi', nEnumValues,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData4Enum13calculateSizeEi',
+        nEnumValues)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,9 +268,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-enum.html#Enum
     """
     #  QV4::CompiledData::Enum::Enum()
-    self._noteCreation(Enum, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData4EnumC1Ev',
-    ))
+    self._noteCreation(Enum, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData4EnumC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Enum) -> None:
@@ -288,9 +287,9 @@ class Enum(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::CompiledData::Enum::Enum(const QV4::CompiledData::Enum &other)
-    self._noteCreation(Enum, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData4EnumC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Enum, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData4EnumC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

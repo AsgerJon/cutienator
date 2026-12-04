@@ -100,7 +100,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#isPlatformX11
     """
     #  bool QX11Info::isPlatformX11()
-    return Rituals.call('ritual_ZN8QX11Info13isPlatformX11Ev')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info13isPlatformX11Ev')
 
   @staticmethod
   @overload()
@@ -118,7 +118,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  int QX11Info::appDpiX(int screen)
-    return Rituals.call('ritual_ZN8QX11Info7appDpiXEi', screen)
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info7appDpiXEi', screen)
 
   @staticmethod
   @overload()
@@ -136,7 +136,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  int QX11Info::appDpiY(int screen)
-    return Rituals.call('ritual_ZN8QX11Info7appDpiYEi', screen)
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info7appDpiYEi', screen)
 
   @staticmethod
   @overload()
@@ -154,7 +154,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  quint32 QX11Info::appRootWindow(int screen)
-    return Rituals.call('ritual_ZN8QX11Info13appRootWindowEi', screen)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info13appRootWindowEi', screen)
 
   @staticmethod
   def appScreen() -> int:
@@ -164,7 +165,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#appScreen
     """
     #  int QX11Info::appScreen()
-    return Rituals.call('ritual_ZN8QX11Info9appScreenEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info9appScreenEv')
 
   @staticmethod
   def appTime() -> int:
@@ -174,7 +175,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#appTime
     """
     #  quint32 QX11Info::appTime()
-    return Rituals.call('ritual_ZN8QX11Info7appTimeEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info7appTimeEv')
 
   @staticmethod
   def appUserTime() -> int:
@@ -184,7 +185,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#appUserTime
     """
     #  quint32 QX11Info::appUserTime()
-    return Rituals.call('ritual_ZN8QX11Info11appUserTimeEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info11appUserTimeEv')
 
   @staticmethod
   @overload(int)
@@ -201,7 +202,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QX11Info::setAppTime(quint32 time)
-    Rituals.call('ritual_ZN8QX11Info10setAppTimeEj', time)
+    Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info10setAppTimeEj', time)
 
   @staticmethod
   @overload(int)
@@ -218,7 +219,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QX11Info::setAppUserTime(quint32 time)
-    Rituals.call('ritual_ZN8QX11Info14setAppUserTimeEj', time)
+    Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info14setAppUserTimeEj', time)
 
   @staticmethod
   def getTimestamp() -> int:
@@ -228,7 +229,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#getTimestamp
     """
     #  quint32 QX11Info::getTimestamp()
-    return Rituals.call('ritual_ZN8QX11Info12getTimestampEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info12getTimestampEv')
 
   @staticmethod
   def nextStartupId() -> QByteArray:
@@ -244,7 +245,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QX11Info::nextStartupId()
-    address = Rituals.call('ritual_ZN8QX11Info13nextStartupIdEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info13nextStartupIdEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -264,10 +266,9 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QX11Info::setNextStartupId(const QByteArray &id)
-    Rituals.call(
-        'ritual_ZN8QX11Info16setNextStartupIdERK10QByteArray',
-        CuteMixin._valueOf(id),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info16setNextStartupIdERK10QByteArray',
+        CuteMixin._valueOf(id))
 
   @staticmethod
   def display() -> Optional[int]:
@@ -284,7 +285,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       back no address.
     """
     #  Display *QX11Info::display()
-    return Rituals.call('ritual_ZN8QX11Info7displayEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info7displayEv')
 
   @staticmethod
   def connection() -> Optional[int]:
@@ -301,7 +302,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       when Qt gave back no address.
     """
     #  xcb_connection_t *QX11Info::connection()
-    return Rituals.call('ritual_ZN8QX11Info10connectionEv')
+    return Rituals.callFrom('QtGui', 'ritual_ZN8QX11Info10connectionEv')
 
   @staticmethod
   @overload()
@@ -320,9 +321,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  bool QX11Info::isCompositingManagerRunning(int screen)
-    return Rituals.call(
-        'ritual_ZN8QX11Info27isCompositingManagerRunningEi', screen,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info27isCompositingManagerRunningEi', screen)
 
   @staticmethod
   def generatePeekerId() -> int:
@@ -332,7 +332,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#generatePeekerId
     """
     #  qint32 QX11Info::generatePeekerId()
-    return Rituals.call('ritual_ZN8QX11Info16generatePeekerIdEv')
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info16generatePeekerIdEv')
 
   @staticmethod
   @overload(int)
@@ -349,7 +350,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QX11Info::removePeekerId(qint32 peekerId)
-    return Rituals.call('ritual_ZN8QX11Info14removePeekerIdEi', peekerId)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11Info14removePeekerIdEi', peekerId)
 
   @staticmethod
   @overload(int)
@@ -397,11 +399,11 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     #  bool QX11Info::peekEventQueue(PeekerCallback peeker, void *peekerData,
     #      PeekOptions option, qint32 peekerId)
     peekerData = CuteMixin._memoryOf(peekerData, None, True)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN8QX11Info14peekEventQueueEPFbP19xcb_generic_event_tPvES2_'
-        '6QFlagsINS_10PeekOptionEEi',
-        peeker, peekerData[0], option.value, peekerId,
-    )
+        '6QFlagsINS_10PeekOptionEEi', peeker, peekerData[0], option.value,
+        peekerId)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,9 +465,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qx11info.html#QX11Info
     """
     #  QX11Info::QX11Info()
-    self._noteCreation(QX11Info, lambda: Rituals.call(
-        'ritual_ZN8QX11InfoC1Ev',
-    ))
+    self._noteCreation(QX11Info, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11InfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QX11Info) -> None:
@@ -483,9 +484,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QX11Info::QX11Info(const QX11Info &other)
-    self._noteCreation(QX11Info, lambda: Rituals.call(
-        'ritual_ZN8QX11InfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QX11Info, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN8QX11InfoC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

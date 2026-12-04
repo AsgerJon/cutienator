@@ -126,9 +126,8 @@ class DeclarativeXySeries(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/declarativexyseries.html#DeclarativeXySeries
     """
     #  DeclarativeXySeries::DeclarativeXySeries()
-    self._noteCreation(DeclarativeXySeries, lambda: Rituals.call(
-        'ritual_ZN19DeclarativeXySeriesC1Ev',
-    ))
+    self._noteCreation(DeclarativeXySeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN19DeclarativeXySeriesC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

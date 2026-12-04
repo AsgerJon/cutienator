@@ -130,10 +130,9 @@ class QBarModelMapper(QObject):
       The text Qt gave back.
     """
     #  QString QBarModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QBarModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN15QBarModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,10 +463,9 @@ class QBarModelMapper(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QBarModelMapper::QBarModelMapper(QObject *parent)
-    self._noteCreation(QBarModelMapper, lambda: Rituals.call(
-        'ritual_ZN15QBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN15QBarModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QBarModelMapperPrivate)
   @overload(QBarModelMapperPrivate, QObject)
@@ -498,10 +496,10 @@ class QBarModelMapper(QObject):
     """
     #  QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd, QObject
     #      *parent)
-    self._noteCreation(QBarModelMapper, lambda: Rituals.call(
+    self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
+        'QtGraphs',
         'ritual_ZN15QBarModelMapperC1ER22QBarModelMapperPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

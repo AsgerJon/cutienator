@@ -138,10 +138,9 @@ class QQuickColor(QObject):
       The text Qt gave back.
     """
     #  QString QQuickColor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QQuickColor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickColor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,10 +548,9 @@ class QQuickColor(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickColor::QQuickColor(QObject *parent)
-    self._noteCreation(QQuickColor, lambda: Rituals.call(
-        'ritual_ZN11QQuickColorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickColor, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QQuickColorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

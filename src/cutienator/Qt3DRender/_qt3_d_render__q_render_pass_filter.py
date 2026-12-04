@@ -124,10 +124,9 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     """
     #  QString Qt3DRender::QRenderPassFilter::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN10Qt3DRender17QRenderPassFilter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QRenderPassFilter2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,10 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QRenderPassFilter::QRenderPassFilter(Qt3DCore::QNode
     #      *parent)
-    self._noteCreation(QRenderPassFilter, lambda: Rituals.call(
+    self._noteCreation(QRenderPassFilter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QRenderPassFilterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DRender.QRenderPassFilterPrivate'])
   @overload(WAIT['Qt3DRender.QRenderPassFilterPrivate'], Qt3DCore.QNode)
@@ -288,11 +287,11 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     """
     #  Qt3DRender::QRenderPassFilter::QRenderPassFilter(
     #      QRenderPassFilterPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderPassFilter, lambda: Rituals.call(
+    self._noteCreation(QRenderPassFilter, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender17QRenderPassFilterC1ERNS_24QRenderPassFilter'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

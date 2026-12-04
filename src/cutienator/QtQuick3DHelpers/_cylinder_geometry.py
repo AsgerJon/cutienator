@@ -370,9 +370,10 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/cylindergeometry-geometrydata.html#GeometryData
       """
       #  CylinderGeometry::GeometryData::GeometryData()
-      self._noteCreation(CylinderGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN16CylinderGeometry12GeometryDataC1Ev',
-      ))
+      self._noteCreation(
+          CylinderGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN16CylinderGeometry12GeometryDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: CylinderGeometry.GeometryData) -> None:
@@ -394,10 +395,11 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  CylinderGeometry::GeometryData::GeometryData(const
       #      CylinderGeometry::GeometryData &other)
-      self._noteCreation(CylinderGeometry.GeometryData, lambda: Rituals.call(
-          'ritual_ZN16CylinderGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          CylinderGeometry.GeometryData, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN16CylinderGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,10 +463,9 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString CylinderGeometry::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16CylinderGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN16CylinderGeometry2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(float, float, int, int)
@@ -507,10 +508,10 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     #  CylinderGeometry::GeometryData
     #      CylinderGeometry::generateCylinderGeometry(float radius, float
     #      length, int rings, int slices)
-    address = Rituals.call(
-        'ritual_ZN16CylinderGeometry24generateCylinderGeometryEffii',
-        radius, length, rings, slices,
-    )
+    address = Rituals.callFrom(
+        'QtQuick3DHelpers',
+        'ritual_ZN16CylinderGeometry24generateCylinderGeometryEffii', radius,
+        length, rings, slices)
     return CylinderGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -933,10 +934,10 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  CylinderGeometry::CylinderGeometry(QQuick3DObject *parent)
-    self._noteCreation(CylinderGeometry, lambda: Rituals.call(
+    self._noteCreation(CylinderGeometry, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers',
         'ritual_ZN16CylinderGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

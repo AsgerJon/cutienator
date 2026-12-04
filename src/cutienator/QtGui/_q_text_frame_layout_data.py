@@ -120,9 +120,8 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtextframelayoutdata.html#QTextFrameLayoutData
     """
     #  QTextFrameLayoutData::QTextFrameLayoutData()
-    self._noteCreation(QTextFrameLayoutData, lambda: Rituals.call(
-        'ritual_ZN20QTextFrameLayoutDataC1Ev',
-    ))
+    self._noteCreation(QTextFrameLayoutData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextFrameLayoutData) -> None:
@@ -143,9 +142,9 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFrameLayoutData::QTextFrameLayoutData(const QTextFrameLayoutData
     #      &other)
-    self._noteCreation(QTextFrameLayoutData, lambda: Rituals.call(
-        'ritual_ZN20QTextFrameLayoutDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextFrameLayoutData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

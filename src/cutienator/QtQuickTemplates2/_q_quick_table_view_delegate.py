@@ -136,10 +136,9 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     """
     #  QString QQuickTableViewDelegate::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickTableViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN23QQuickTableViewDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,10 +383,10 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTableViewDelegate::QQuickTableViewDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickTableViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   @overload(QQuickTableViewDelegatePrivate, QQuickItem)
   @overload(QQuickTableViewDelegatePrivate, NoneType)
@@ -418,11 +417,10 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     """
     #  QQuickTableViewDelegate::QQuickTableViewDelegate(
     #      QQuickTableViewDelegatePrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN23QQuickTableViewDelegateC1ER30QQuickTableViewDelegatePri'
-        'vateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        'vateP10QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

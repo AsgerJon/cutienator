@@ -145,10 +145,10 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QtMetaContainerPrivate::SequentialIterator::SequentialIterator(const
     #      QtMetaContainerPrivate::SequentialIterator &other)
-    self._noteCreation(SequentialIterator, lambda: Rituals.call(
+    self._noteCreation(SequentialIterator, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN22QtMetaContainerPrivate18SequentialIteratorC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

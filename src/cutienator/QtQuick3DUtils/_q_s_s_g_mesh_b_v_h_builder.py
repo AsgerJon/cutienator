@@ -241,9 +241,8 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qssgmeshbvhbuilder-split.html#Split
       """
       #  QSSGMeshBVHBuilder::Split::Split()
-      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.call(
-          'ritual_ZN18QSSGMeshBVHBuilder5SplitC1Ev',
-      ))
+      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN18QSSGMeshBVHBuilder5SplitC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSSGMeshBVHBuilder.Split) -> None:
@@ -263,10 +262,9 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMeshBVHBuilder::Split::Split(const QSSGMeshBVHBuilder::Split
       #      &other)
-      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.call(
-          'ritual_ZN18QSSGMeshBVHBuilder5SplitC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.callFrom(
+          'QtQuick3DUtils', 'ritual_ZN18QSSGMeshBVHBuilder5SplitC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,12 +337,11 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     #  QSSGMeshBVHNode::Handle QSSGMeshBVHBuilder::splitNode(QSSGMeshBVH
     #      &bvh, QSSGMeshBVHNode::Handle node, quint32 offset, quint32 count,
     #      quint32 depth)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder9splitNodeER11QSSGMeshBVHN15QSSGMeshB'
-        'VHNode6HandleEjjj',
-        CuteMixin._addressOf(bvh), CuteMixin._valueOf(node), offset, count,
-        depth,
-    )
+        'VHNode6HandleEjjj', CuteMixin._addressOf(bvh),
+        CuteMixin._valueOf(node), offset, count, depth)
     return QSSGMeshBVHNode.Handle._cuteOwning(address)
 
   @staticmethod
@@ -377,10 +374,10 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBounds3 QSSGMeshBVHBuilder::getBounds(const QSSGMeshBVH &bvh,
     #      quint32 offset, quint32 count)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder9getBoundsERK11QSSGMeshBVHjj',
-        CuteMixin._valueOf(bvh), offset, count,
-    )
+        CuteMixin._valueOf(bvh), offset, count)
     from . import QSSGBounds3
     return QSSGBounds3._cuteOwning(address)
 
@@ -425,12 +422,11 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH &bvh,
     #      const QSSGBounds3 &nodeBounds, quint32 offset, quint32 count)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder15getOptimalSplitERK11QSSGMeshBVHRK11'
-        'QSSGBounds3jj',
-        CuteMixin._valueOf(bvh), CuteMixin._valueOf(nodeBounds), offset,
-        count,
-    )
+        'QSSGBounds3jj', CuteMixin._valueOf(bvh),
+        CuteMixin._valueOf(nodeBounds), offset, count)
     return QSSGMeshBVHBuilder.Split._cuteOwning(address)
 
   @staticmethod
@@ -459,10 +455,10 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  Axis QSSGMeshBVHBuilder::getLongestDimension(const QSSGBounds3
     #      &nodeBounds)
-    return QSSGMeshBVHBuilder.Axis(Rituals.call(
+    return QSSGMeshBVHBuilder.Axis(Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder19getLongestDimensionERK11QSSGBounds3',
-        CuteMixin._valueOf(nodeBounds),
-    ))
+        CuteMixin._valueOf(nodeBounds)))
 
   @staticmethod
   @overload(QSSGMeshBVH, int, int, Axis)
@@ -497,11 +493,10 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH &bvh,
     #      quint32 offset, quint32 count, Axis axis)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder15getAverageValueERK11QSSGMeshBVHjjNS'
-        '_4AxisE',
-        CuteMixin._valueOf(bvh), offset, count, axis.value,
-    )
+        '_4AxisE', CuteMixin._valueOf(bvh), offset, count, axis.value)
 
   @staticmethod
   @overload(QSSGMeshBVH, int, int, Split)
@@ -536,11 +531,11 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh, quint32
     #      offset, quint32 count, const Split &split)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilder9partitionER11QSSGMeshBVHjjRKNS_5Spli'
-        'tE',
-        CuteMixin._addressOf(bvh), offset, count, CuteMixin._valueOf(split),
-    )
+        'tE', CuteMixin._addressOf(bvh), offset, count,
+        CuteMixin._valueOf(split))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -890,10 +885,10 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QSSGMesh::Mesh &mesh)
-    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.call(
+    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilderC1ERKN8QSSGMesh4MeshE',
-        self._valueOf(mesh),
-    ))
+        self._valueOf(mesh)))
 
   @overload(QByteArray, int, int)
   @overload(QByteArray, int, int, bool)
@@ -963,12 +958,12 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     if indexBuffer is None:
       from ..QtCore import QByteArray
       indexBuffer = QByteArray()
-    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.call(
+    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.callFrom(
+        'QtQuick3DUtils',
         'ritual_ZN18QSSGMeshBVHBuilderC1ERK10QByteArrayiibibS2_23QSSGRender'
-        'ComponentType',
-        self._valueOf(vertexBuffer), stride, posOffset, hasUV, uvOffset,
-        hasIndexBuffer, self._valueOf(indexBuffer), indexBufferType.value,
-    ))
+        'ComponentType', self._valueOf(vertexBuffer), stride, posOffset,
+        hasUV, uvOffset, hasIndexBuffer, self._valueOf(indexBuffer),
+        indexBufferType.value))
 
   @overload(THIS)
   def __init__(self, other: QSSGMeshBVHBuilder) -> None:
@@ -989,9 +984,9 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QSSGMeshBVHBuilder
     #      &other)
-    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.call(
-        'ritual_ZN18QSSGMeshBVHBuilderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN18QSSGMeshBVHBuilderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

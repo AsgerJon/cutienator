@@ -234,11 +234,10 @@ class QTlsfMemoryResource(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QTlsfMemoryResource::QTlsfMemoryResource(
     #      std::size_t preallocatedBytes, pmr::memory_resource *upstream)
-    self._noteCreation(QTlsfMemoryResource, lambda: Rituals.call(
+    self._noteCreation(QTlsfMemoryResource, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate19QTlsfMemoryResourceC1EmPNSt3pmr15m'
-        'emory_resourceE',
-        preallocatedBytes, upstream,
-    ))
+        'emory_resourceE', preallocatedBytes, upstream))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -188,9 +188,8 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbindingobserverptr.html#QBindingObserverPtr
     """
     #  QBindingObserverPtr::QBindingObserverPtr()
-    self._noteCreation(QBindingObserverPtr, lambda: Rituals.call(
-        'ritual_ZN19QBindingObserverPtrC1Ev',
-    ))
+    self._noteCreation(QBindingObserverPtr, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QBindingObserverPtrC1Ev'))
 
   @overload(QPropertyObserver)
   @overload(NoneType)
@@ -211,10 +210,9 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QBindingObserverPtr::QBindingObserverPtr(QPropertyObserver *observer)
-    self._noteCreation(QBindingObserverPtr, lambda: Rituals.call(
-        'ritual_ZN19QBindingObserverPtrC1EP17QPropertyObserver',
-        self._addressOf(observer),
-    ))
+    self._noteCreation(QBindingObserverPtr, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QBindingObserverPtrC1EP17QPropertyObserver',
+        self._addressOf(observer)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

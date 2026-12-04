@@ -140,9 +140,9 @@ class QSyncTask(QtTaskTree.ExecutableItem):
       stays Python's own.
     """
     #  QtTaskTree::QSyncTask::QSyncTask(const QtTaskTree::QSyncTask &other)
-    self._noteCreation(QSyncTask, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QSyncTask, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

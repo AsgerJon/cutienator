@@ -171,9 +171,8 @@ class QStyleOptionTabV4(QQC2.QStyleOptionTab):
     https://doc.qt.io/qt-6/qqc2-qstyleoptiontabv4.html#QStyleOptionTabV4
     """
     #  QQC2::QStyleOptionTabV4::QStyleOptionTabV4()
-    self._noteCreation(QStyleOptionTabV4, lambda: Rituals.call(
-        'ritual_ZN4QQC217QStyleOptionTabV4C1Ev',
-    ))
+    self._noteCreation(QStyleOptionTabV4, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionTabV4C1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabV4) -> None:
@@ -194,9 +193,9 @@ class QStyleOptionTabV4(QQC2.QStyleOptionTab):
     """
     #  QQC2::QStyleOptionTabV4::QStyleOptionTabV4(const
     #      QQC2::QStyleOptionTabV4 &other)
-    self._noteCreation(QStyleOptionTabV4, lambda: Rituals.call(
-        'ritual_ZN4QQC217QStyleOptionTabV4C1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionTabV4, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionTabV4C1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

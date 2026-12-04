@@ -620,9 +620,8 @@ class QQuickShapeStrokeFillParams(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickshapestrokefillparams.html
     """
     #  QQuickShapeStrokeFillParams::QQuickShapeStrokeFillParams()
-    self._noteCreation(QQuickShapeStrokeFillParams, lambda: Rituals.call(
-        'ritual_ZN27QQuickShapeStrokeFillParamsC1Ev',
-    ))
+    self._noteCreation(QQuickShapeStrokeFillParams, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN27QQuickShapeStrokeFillParamsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapeStrokeFillParams) -> None:
@@ -643,10 +642,9 @@ class QQuickShapeStrokeFillParams(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapeStrokeFillParams::QQuickShapeStrokeFillParams(const
     #      QQuickShapeStrokeFillParams &other)
-    self._noteCreation(QQuickShapeStrokeFillParams, lambda: Rituals.call(
-        'ritual_ZN27QQuickShapeStrokeFillParamsC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQuickShapeStrokeFillParams, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN27QQuickShapeStrokeFillParamsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

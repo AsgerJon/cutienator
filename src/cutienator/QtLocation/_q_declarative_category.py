@@ -166,10 +166,9 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QDeclarativeCategory::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QDeclarativeCategory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QDeclarativeCategory2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -717,10 +716,9 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeCategory::QDeclarativeCategory(QObject *parent)
-    self._noteCreation(QDeclarativeCategory, lambda: Rituals.call(
-        'ritual_ZN20QDeclarativeCategoryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDeclarativeCategory, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN20QDeclarativeCategoryC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QPlaceCategory, QDeclarativeGeoServiceProvider)
   @overload(QPlaceCategory, NoneType)
@@ -761,12 +759,11 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
     #  QDeclarativeCategory::QDeclarativeCategory(const QPlaceCategory
     #      &category, QDeclarativeGeoServiceProvider *plugin, QObject
     #      *parent)
-    self._noteCreation(QDeclarativeCategory, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeCategory, lambda: Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN20QDeclarativeCategoryC1ERK14QPlaceCategoryP30QDeclarativ'
-        'eGeoServiceProviderP7QObject',
-        self._valueOf(category), self._addressOf(plugin),
-        self._addressOf(parent, 'QObject'),
-    ))
+        'eGeoServiceProviderP7QObject', self._valueOf(category),
+        self._addressOf(plugin), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -468,9 +468,9 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QQC2::QStyleOption::QStyleOption(int version, int type)
-    self._noteCreation(QStyleOption, lambda: Rituals.call(
-        'ritual_ZN4QQC212QStyleOptionC1Eii', version, type,
-    ))
+    self._noteCreation(QStyleOption, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC212QStyleOptionC1Eii', version,
+        type))
 
   @overload(THIS)
   def __init__(self, other: QStyleOption) -> None:
@@ -489,9 +489,9 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQC2::QStyleOption::QStyleOption(const QStyleOption &other)
-    self._noteCreation(QStyleOption, lambda: Rituals.call(
-        'ritual_ZN4QQC212QStyleOptionC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOption, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN4QQC212QStyleOptionC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

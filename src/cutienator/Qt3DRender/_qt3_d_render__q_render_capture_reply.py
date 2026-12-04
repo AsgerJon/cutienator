@@ -120,10 +120,10 @@ class QRenderCaptureReply(QObject):
     """
     #  QString Qt3DRender::QRenderCaptureReply::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCaptureReply2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,10 +279,10 @@ class QRenderCaptureReply(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DRender::QRenderCaptureReply::QRenderCaptureReply(QObject *parent)
-    self._noteCreation(QRenderCaptureReply, lambda: Rituals.call(
+    self._noteCreation(QRenderCaptureReply, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

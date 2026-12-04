@@ -134,9 +134,8 @@ class QMetalRoughMaterialForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetalroughmaterialforeign.html
     """
     #  QMetalRoughMaterialForeign::QMetalRoughMaterialForeign()
-    self._noteCreation(QMetalRoughMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN26QMetalRoughMaterialForeignC1Ev',
-    ))
+    self._noteCreation(QMetalRoughMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN26QMetalRoughMaterialForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetalRoughMaterialForeign) -> None:
@@ -157,9 +156,9 @@ class QMetalRoughMaterialForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QMetalRoughMaterialForeign::QMetalRoughMaterialForeign(const
     #      QMetalRoughMaterialForeign &other)
-    self._noteCreation(QMetalRoughMaterialForeign, lambda: Rituals.call(
-        'ritual_ZN26QMetalRoughMaterialForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetalRoughMaterialForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickExtras', 'ritual_ZN26QMetalRoughMaterialForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -152,10 +152,9 @@ class QQuickMenu(QQuickPopup):
       The text Qt gave back.
     """
     #  QString QQuickMenu::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickMenu2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickMenu2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,10 +622,9 @@ class QQuickMenu(QQuickPopup):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMenu::QQuickMenu(QObject *parent)
-    self._noteCreation(QQuickMenu, lambda: Rituals.call(
-        'ritual_ZN10QQuickMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickMenu, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickMenuC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,11 +101,11 @@ class AssertReportPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  void QtPrivate::QCheckedIntegers::AssertReportPolicy::check(bool ok,
     #      const char *where, const char *description)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicy5checkEbP'
-        'KcS3_',
-        ok, CuteMixin._bytesOf(where), CuteMixin._bytesOf(description),
-    )
+        'KcS3_', ok, CuteMixin._bytesOf(where),
+        CuteMixin._bytesOf(description))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,9 +173,9 @@ class AssertReportPolicy(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-qcheckedintegers-assertreportpolicy.html
     """
     #  QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy()
-    self._noteCreation(AssertReportPolicy, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1Ev',
-    ))
+    self._noteCreation(AssertReportPolicy, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AssertReportPolicy) -> None:
@@ -199,10 +199,10 @@ class AssertReportPolicy(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::QCheckedIntegers::AssertReportPolicy::
     #      AssertReportPolicy(const
     #      QtPrivate::QCheckedIntegers::AssertReportPolicy &other)
-    self._noteCreation(AssertReportPolicy, lambda: Rituals.call(
+    self._noteCreation(AssertReportPolicy, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1ERKS1_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

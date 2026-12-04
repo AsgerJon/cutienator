@@ -129,10 +129,10 @@ class QCanvasImagePrivate(QSharedData):
       no object.
     """
     #  QCanvasImagePrivate *QCanvasImagePrivate::get(QCanvasImage *image)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePrivate3getEP12QCanvasImage',
-        CuteMixin._addressOf(image),
-    )
+        CuteMixin._addressOf(image))
     return QCanvasImagePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,9 +366,8 @@ class QCanvasImagePrivate(QSharedData):
     https://doc.qt.io/qt-6/qcanvasimageprivate.html#QCanvasImagePrivate
     """
     #  QCanvasImagePrivate::QCanvasImagePrivate()
-    self._noteCreation(QCanvasImagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImagePrivateC1Ev',
-    ))
+    self._noteCreation(QCanvasImagePrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCanvasImagePrivate) -> None:
@@ -389,9 +388,9 @@ class QCanvasImagePrivate(QSharedData):
     """
     #  QCanvasImagePrivate::QCanvasImagePrivate(const QCanvasImagePrivate
     #      &other)
-    self._noteCreation(QCanvasImagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QCanvasImagePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCanvasImagePrivate, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

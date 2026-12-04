@@ -172,12 +172,11 @@ class JSCodeGen(QV4.Compiler.Codegen):
     #  QmlIR::JSCodeGen::JSCodeGen(Document *document,
     #      QV4::Compiler::CodegenWarningInterface *iface, bool
     #      storeSourceLocations)
-    self._noteCreation(JSCodeGen, lambda: Rituals.call(
+    self._noteCreation(JSCodeGen, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN5QmlIR9JSCodeGenC1EPNS_8DocumentEPN3QV48Compiler23Codegen'
-        'WarningInterfaceEb',
-        self._addressOf(document), self._addressOf(iface),
-        storeSourceLocations,
-    ))
+        'WarningInterfaceEb', self._addressOf(document),
+        self._addressOf(iface), storeSourceLocations))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

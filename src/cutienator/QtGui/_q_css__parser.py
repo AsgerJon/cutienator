@@ -354,9 +354,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#Parser
     """
     #  QCss::Parser::Parser()
-    self._noteCreation(Parser, lambda: Rituals.call(
-        'ritual_ZN4QCss6ParserC1Ev',
-    ))
+    self._noteCreation(Parser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss6ParserC1Ev'))
 
   @overload(str)
   @overload(str, bool)
@@ -377,9 +376,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QCss::Parser::Parser(const QString &css, bool file)
-    self._noteCreation(Parser, lambda: Rituals.call(
-        'ritual_ZN4QCss6ParserC1ERK7QStringb', css, file,
-    ))
+    self._noteCreation(Parser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss6ParserC1ERK7QStringb', css, file))
 
   @overload(THIS)
   def __init__(self, other: Parser) -> None:
@@ -397,9 +395,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Parser::Parser(const QCss::Parser &other)
-    self._noteCreation(Parser, lambda: Rituals.call(
-        'ritual_ZN4QCss6ParserC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Parser, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss6ParserC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

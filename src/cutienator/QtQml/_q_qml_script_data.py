@@ -175,9 +175,8 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlscriptdata.html#QQmlScriptData
     """
     #  QQmlScriptData::QQmlScriptData()
-    self._noteCreation(QQmlScriptData, lambda: Rituals.call(
-        'ritual_ZN14QQmlScriptDataC1Ev',
-    ))
+    self._noteCreation(QQmlScriptData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN14QQmlScriptDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

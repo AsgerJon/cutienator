@@ -133,10 +133,9 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
     """
     #  QString QQuickVector3dAnimation::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QQuickVector3dAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector3dAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,10 +303,9 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickVector3dAnimation::QQuickVector3dAnimation(QObject *parent)
-    self._noteCreation(QQuickVector3dAnimation, lambda: Rituals.call(
-        'ritual_ZN23QQuickVector3dAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickVector3dAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickVector3dAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

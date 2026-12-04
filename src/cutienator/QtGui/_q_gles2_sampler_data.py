@@ -257,9 +257,8 @@ class QGles2SamplerData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgles2samplerdata.html#QGles2SamplerData
     """
     #  QGles2SamplerData::QGles2SamplerData()
-    self._noteCreation(QGles2SamplerData, lambda: Rituals.call(
-        'ritual_ZN17QGles2SamplerDataC1Ev',
-    ))
+    self._noteCreation(QGles2SamplerData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGles2SamplerDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGles2SamplerData) -> None:
@@ -279,9 +278,9 @@ class QGles2SamplerData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGles2SamplerData::QGles2SamplerData(const QGles2SamplerData &other)
-    self._noteCreation(QGles2SamplerData, lambda: Rituals.call(
-        'ritual_ZN17QGles2SamplerDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGles2SamplerData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QGles2SamplerDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

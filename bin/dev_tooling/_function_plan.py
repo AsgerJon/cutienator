@@ -564,7 +564,7 @@ class FunctionPlan:
       infoSpec = """Passed on as a list of Qt: Qt reads the C++ list,
       which stays Python's own. A list or tuple of Python is made into
       one first, and refused when an element does not fit."""
-      key = 'list %s' % found['className']
+      key = self._keyOfList(passing['listed'], found)
       if passing['listed'].get('container') == 'QSet':
         infoSpec = """Passed on as a set of Qt: Qt reads the C++ set,
         which stays Python's own. A set, frozenset, list or tuple of
@@ -923,8 +923,19 @@ class FunctionPlan:
         words=' '.join(infoSpec.split()), late=found['late'],
         lateName=found['lateName'], className=found['className'],
         bring=found['bring'], hint=found['hint'], holder=found['holder'],
-        key='list %s' % found['className'],
+        key=self._keyOfList(listed, found),
     )
+
+  @staticmethod
+  def _keyOfList(listed: Record, found: Record) -> str:
+    """Gives what a signature takes in the place of a list goes by, as
+    'list QUrl', so two overloads taking lists of two specializations
+    are told apart: 'list list QBarDataItem' for a list of lists."""
+    key = 'list %s' % found['className']
+    while listed['crossing'] == 'list':
+      key = 'list %s' % key
+      listed = listed['inner']
+    return key
 
   def _planGiving(self, static: bool, giving: Optional[Record] = None
                   ) -> Any:

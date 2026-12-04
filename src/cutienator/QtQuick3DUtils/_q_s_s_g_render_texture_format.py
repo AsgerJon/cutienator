@@ -428,9 +428,9 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSSGRenderTextureFormat::QSSGRenderTextureFormat(Format f)
-    self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.call(
-        'ritual_ZN23QSSGRenderTextureFormatC1ENS_6FormatE', f.value,
-    ))
+    self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN23QSSGRenderTextureFormatC1ENS_6FormatE',
+        f.value))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderTextureFormat) -> None:
@@ -451,9 +451,9 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderTextureFormat::QSSGRenderTextureFormat(const
     #      QSSGRenderTextureFormat &other)
-    self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.call(
-        'ritual_ZN23QSSGRenderTextureFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN23QSSGRenderTextureFormatC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -490,9 +490,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlayoutpolicy.html#QLayoutPolicy
     """
     #  QLayoutPolicy::QLayoutPolicy()
-    self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
-        'ritual_ZN13QLayoutPolicyC1Ev',
-    ))
+    self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ev'))
 
   @overload(Policy, Policy)
   @overload(Policy, Policy, ControlType)
@@ -524,11 +523,10 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutPolicy::QLayoutPolicy(Policy horizontal, Policy vertical,
     #      ControlType type)
-    self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
+    self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN13QLayoutPolicyC1E6QFlagsINS_10PolicyFlagEES2_NS_11Contro'
-        'lTypeE',
-        horizontal.value, vertical.value, type.value,
-    ))
+        'lTypeE', horizontal.value, vertical.value, type.value))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -545,9 +543,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QLayoutPolicy::QLayoutPolicy(int i)
-    self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
-        'ritual_ZN13QLayoutPolicyC1Ei', i,
-    ))
+    self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ei', i))
 
   @overload(THIS)
   def __init__(self, other: QLayoutPolicy) -> None:
@@ -565,9 +562,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLayoutPolicy::QLayoutPolicy(const QLayoutPolicy &other)
-    self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
-        'ritual_ZN13QLayoutPolicyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

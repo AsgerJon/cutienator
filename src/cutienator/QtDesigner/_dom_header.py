@@ -259,9 +259,8 @@ class DomHeader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domheader.html#DomHeader
     """
     #  DomHeader::DomHeader()
-    self._noteCreation(DomHeader, lambda: Rituals.call(
-        'ritual_ZN9DomHeaderC1Ev',
-    ))
+    self._noteCreation(DomHeader, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN9DomHeaderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

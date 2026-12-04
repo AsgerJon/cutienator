@@ -248,12 +248,11 @@ class MeshDownloadRequest(Qt3DCore.QDownloadRequest):
     """
     #  Qt3DRender::MeshDownloadRequest::MeshDownloadRequest(Qt3DCore::QNodeId
     #      mesh, QUrl source, Render::NodeManagers *managers)
-    self._noteCreation(MeshDownloadRequest, lambda: Rituals.call(
+    self._noteCreation(MeshDownloadRequest, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender19MeshDownloadRequestC1EN8Qt3DCore7QNodeIdE4Q'
-        'UrlPNS_6Render12NodeManagersE',
-        self._valueOf(mesh), self._valueOf(source),
-        self._addressOf(managers),
-    ))
+        'UrlPNS_6Render12NodeManagersE', self._valueOf(mesh),
+        self._valueOf(source), self._addressOf(managers)))
 
   @overload(THIS)
   def __init__(self, other: MeshDownloadRequest) -> None:
@@ -275,10 +274,9 @@ class MeshDownloadRequest(Qt3DCore.QDownloadRequest):
     """
     #  Qt3DRender::MeshDownloadRequest::MeshDownloadRequest(const
     #      Qt3DRender::MeshDownloadRequest &other)
-    self._noteCreation(MeshDownloadRequest, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19MeshDownloadRequestC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(MeshDownloadRequest, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19MeshDownloadRequestC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

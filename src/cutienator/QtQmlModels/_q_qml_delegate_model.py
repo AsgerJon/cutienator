@@ -176,10 +176,9 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQmlDelegateModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQmlDelegateModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN17QQmlDelegateModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -210,10 +209,10 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     """
     #  QQmlDelegateModelAttached
     #      *QQmlDelegateModel::qmlAttachedProperties(QObject *obj)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN17QQmlDelegateModel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
+        CuteMixin._addressOf(obj, 'QObject'))
     from . import QQmlDelegateModelAttached
     return QQmlDelegateModelAttached._cuteAt(address)
 
@@ -696,9 +695,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     https://doc.qt.io/qt-6/qqmldelegatemodel.html#QQmlDelegateModel
     """
     #  QQmlDelegateModel::QQmlDelegateModel()
-    self._noteCreation(QQmlDelegateModel, lambda: Rituals.call(
-        'ritual_ZN17QQmlDelegateModelC1Ev',
-    ))
+    self._noteCreation(QQmlDelegateModel, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN17QQmlDelegateModelC1Ev'))
 
   @overload(QQmlContext)
   @overload(NoneType)
@@ -731,10 +729,10 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlDelegateModel::QQmlDelegateModel(QQmlContext *a0, QObject *parent)
-    self._noteCreation(QQmlDelegateModel, lambda: Rituals.call(
+    self._noteCreation(QQmlDelegateModel, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN17QQmlDelegateModelC1EP11QQmlContextP7QObject',
-        self._addressOf(ctxt), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(ctxt), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

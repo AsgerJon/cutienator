@@ -211,9 +211,9 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qqmlnotifyingblob-callback.html#Callback
       """
       #  QQmlNotifyingBlob::Callback::Callback()
-      self._noteCreation(QQmlNotifyingBlob.Callback, lambda: Rituals.call(
-          'ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev',
-      ))
+      self._noteCreation(
+          QQmlNotifyingBlob.Callback, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlNotifyingBlob.Callback) -> None:
@@ -234,10 +234,10 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlNotifyingBlob::Callback::Callback(const
       #      QQmlNotifyingBlob::Callback &other)
-      self._noteCreation(QQmlNotifyingBlob.Callback, lambda: Rituals.call(
-          'ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_',
-          self._valueOf(other, 'QQmlNotifyingBlob::Callback'),
-      ))
+      self._noteCreation(
+          QQmlNotifyingBlob.Callback, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_',
+              self._valueOf(other, 'QQmlNotifyingBlob::Callback')))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

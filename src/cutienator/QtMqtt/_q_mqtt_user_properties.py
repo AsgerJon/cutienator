@@ -120,9 +120,8 @@ class QMqttUserProperties(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttuserproperties.html#QMqttUserProperties
     """
     #  QMqttUserProperties::QMqttUserProperties()
-    self._noteCreation(QMqttUserProperties, lambda: Rituals.call(
-        'ritual_ZN19QMqttUserPropertiesC1Ev',
-    ))
+    self._noteCreation(QMqttUserProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN19QMqttUserPropertiesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMqttUserProperties) -> None:
@@ -143,9 +142,9 @@ class QMqttUserProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttUserProperties::QMqttUserProperties(const QMqttUserProperties
     #      &other)
-    self._noteCreation(QMqttUserProperties, lambda: Rituals.call(
-        'ritual_ZN19QMqttUserPropertiesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMqttUserProperties, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN19QMqttUserPropertiesC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

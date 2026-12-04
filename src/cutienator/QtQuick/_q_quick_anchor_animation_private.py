@@ -241,9 +241,9 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qquickanchoranimationprivate.html
     """
     #  QQuickAnchorAnimationPrivate::QQuickAnchorAnimationPrivate()
-    self._noteCreation(QQuickAnchorAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN28QQuickAnchorAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickAnchorAnimationPrivate, lambda: Rituals.callFrom(
+            'QtQuick', 'ritual_ZN28QQuickAnchorAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,9 +241,8 @@ class QMqttStringPair(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmqttstringpair.html#QMqttStringPair
     """
     #  QMqttStringPair::QMqttStringPair()
-    self._noteCreation(QMqttStringPair, lambda: Rituals.call(
-        'ritual_ZN15QMqttStringPairC1Ev',
-    ))
+    self._noteCreation(QMqttStringPair, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN15QMqttStringPairC1Ev'))
 
   @overload(str, str)
   def __init__(self, name: str, value: str) -> None:
@@ -265,9 +264,8 @@ class QMqttStringPair(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttStringPair::QMqttStringPair(const QString &name, const QString
     #      &value)
-    self._noteCreation(QMqttStringPair, lambda: Rituals.call(
-        'ritual_ZN15QMqttStringPairC1ERK7QStringS2_', name, value,
-    ))
+    self._noteCreation(QMqttStringPair, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN15QMqttStringPairC1ERK7QStringS2_', name, value))
 
   @overload(THIS)
   def __init__(self, a0: QMqttStringPair) -> None:
@@ -286,9 +284,8 @@ class QMqttStringPair(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMqttStringPair::QMqttStringPair(const QMqttStringPair &a0)
-    self._noteCreation(QMqttStringPair, lambda: Rituals.call(
-        'ritual_ZN15QMqttStringPairC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QMqttStringPair, lambda: Rituals.callFrom(
+        'QtMqtt', 'ritual_ZN15QMqttStringPairC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

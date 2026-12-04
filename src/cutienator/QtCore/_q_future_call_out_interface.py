@@ -137,9 +137,8 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfuturecalloutinterface.html
     """
     #  QFutureCallOutInterface::QFutureCallOutInterface()
-    self._noteCreation(QFutureCallOutInterface, lambda: Rituals.call(
-        'ritual_ZN23QFutureCallOutInterfaceC1Ev',
-    ))
+    self._noteCreation(QFutureCallOutInterface, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN23QFutureCallOutInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

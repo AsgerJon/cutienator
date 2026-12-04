@@ -134,9 +134,9 @@ class ResolveElementWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     #  QV4::Heap::ResolveElementWrapperOffsetStruct::
     #      ResolveElementWrapperOffsetStruct()
     self._noteCreation(
-        ResolveElementWrapperOffsetStruct, lambda: Rituals.call(
-            'ritual_ZN3QV44Heap33ResolveElementWrapperOffsetStructC1Ev',
-        ))
+        ResolveElementWrapperOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
+            'ritual_ZN3QV44Heap33ResolveElementWrapperOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ResolveElementWrapperOffsetStruct) -> None:
@@ -161,11 +161,10 @@ class ResolveElementWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      ResolveElementWrapperOffsetStruct(const
     #      QV4::Heap::ResolveElementWrapperOffsetStruct &other)
     self._noteCreation(
-        ResolveElementWrapperOffsetStruct, lambda: Rituals.call(
+        ResolveElementWrapperOffsetStruct, lambda: Rituals.callFrom(
+            'QtQml',
             'ritual_ZN3QV44Heap33ResolveElementWrapperOffsetStructC1ERKS1_',
-            self._valueOf(other,
-            'QV4::Heap::ResolveElementWrapperOffsetStruct'),
-        ))
+            self._valueOf(other, 'QV4::Heap::ResolveElementWrapperOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

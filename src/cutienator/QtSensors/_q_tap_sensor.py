@@ -117,10 +117,9 @@ class QTapSensor(QSensor):
       The text Qt gave back.
     """
     #  QString QTapSensor::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QTapSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QTapSensor2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QTapSensor(QSensor):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTapSensor::QTapSensor(QObject *parent)
-    self._noteCreation(QTapSensor, lambda: Rituals.call(
-        'ritual_ZN10QTapSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTapSensor, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN10QTapSensorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

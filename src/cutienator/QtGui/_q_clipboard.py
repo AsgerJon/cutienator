@@ -136,10 +136,9 @@ class QClipboard(QObject):
       The text Qt gave back.
     """
     #  QString QClipboard::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QClipboard2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QClipboard2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,10 +550,9 @@ class QClipboard(QObject):
       object.
     """
     #  QClipboard::QClipboard(QObject *parent)
-    self._noteCreation(QClipboard, lambda: Rituals.call(
-        'ritual_ZN10QClipboardC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QClipboard, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN10QClipboardC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

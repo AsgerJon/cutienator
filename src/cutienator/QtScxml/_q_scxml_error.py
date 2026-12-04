@@ -197,9 +197,8 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qscxmlerror.html#QScxmlError
     """
     #  QScxmlError::QScxmlError()
-    self._noteCreation(QScxmlError, lambda: Rituals.call(
-        'ritual_ZN11QScxmlErrorC1Ev',
-    ))
+    self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1Ev'))
 
   @overload(str, int, int, str)
   def __init__(
@@ -233,10 +232,9 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlError::QScxmlError(const QString &fileName, int line, int
     #      column, const QString &description)
-    self._noteCreation(QScxmlError, lambda: Rituals.call(
-        'ritual_ZN11QScxmlErrorC1ERK7QStringiiS2_',
-        fileName, line, column, description,
-    ))
+    self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERK7QStringiiS2_', fileName,
+        line, column, description))
 
   @overload(THIS)
   def __init__(self, other: QScxmlError) -> None:
@@ -254,9 +252,8 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QScxmlError::QScxmlError(const QScxmlError &a0)
-    self._noteCreation(QScxmlError, lambda: Rituals.call(
-        'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

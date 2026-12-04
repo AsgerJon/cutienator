@@ -377,10 +377,10 @@ class QDialogButtonBoxPrivate(QWidgetPrivate):
     """
     #  QDialogButtonBoxPrivate::QDialogButtonBoxPrivate(Qt::Orientation
     #      orient)
-    self._noteCreation(QDialogButtonBoxPrivate, lambda: Rituals.call(
+    self._noteCreation(QDialogButtonBoxPrivate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN23QDialogButtonBoxPrivateC1EN2Qt11OrientationE',
-        orient.value,
-    ))
+        orient.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

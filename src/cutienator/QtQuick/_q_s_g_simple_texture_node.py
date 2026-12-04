@@ -497,9 +497,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     https://doc.qt.io/qt-6/qsgsimpletexturenode.html#QSGSimpleTextureNode
     """
     #  QSGSimpleTextureNode::QSGSimpleTextureNode()
-    self._noteCreation(QSGSimpleTextureNode, lambda: Rituals.call(
-        'ritual_ZN20QSGSimpleTextureNodeC1Ev',
-    ))
+    self._noteCreation(QSGSimpleTextureNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QSGSimpleTextureNodeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

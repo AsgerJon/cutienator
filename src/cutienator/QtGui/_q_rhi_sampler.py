@@ -657,12 +657,11 @@ class QRhiSampler(QRhiResource):
     #  QRhiSampler::QRhiSampler(QRhiImplementation *rhi, Filter magFilter_,
     #      Filter minFilter_, Filter mipmapMode_, AddressMode u_, AddressMode
     #      v_, AddressMode w_)
-    self._noteCreation(QRhiSampler, lambda: Rituals.call(
+    self._noteCreation(QRhiSampler, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QRhiSamplerC1EP18QRhiImplementationNS_6FilterES2_S2_NS_'
-        '11AddressModeES3_S3_',
-        self._addressOf(rhi), magFilter_.value, minFilter_.value,
-        mipmapMode_.value, u_.value, v_.value, w_.value,
-    ))
+        '11AddressModeES3_S3_', self._addressOf(rhi), magFilter_.value,
+        minFilter_.value, mipmapMode_.value, u_.value, v_.value, w_.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

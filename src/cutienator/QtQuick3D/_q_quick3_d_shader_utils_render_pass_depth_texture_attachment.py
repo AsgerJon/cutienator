@@ -134,11 +134,10 @@ class QQuick3DShaderUtilsRenderPassDepthTextureAttachment(QQuick3DShaderUtilsRen
     """
     #  QString QQuick3DShaderUtilsRenderPassDepthTextureAttachment::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthTextureAttachment2trE'
-        'PKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'PKcS1_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,11 @@ class QQuick3DShaderUtilsRenderPassDepthTextureAttachment(QQuick3DShaderUtilsRen
     #  QQuick3DShaderUtilsRenderPassDepthTextureAttachment::
     #      QQuick3DShaderUtilsRenderPassDepthTextureAttachment()
     self._noteCreation(
-        QQuick3DShaderUtilsRenderPassDepthTextureAttachment, lambda: Rituals.call(
+        QQuick3DShaderUtilsRenderPassDepthTextureAttachment,
+        lambda: Rituals.callFrom(
+            'QtQuick3D',
             'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthTextureAttachment'
-            'C1Ev',
-        ))
+            'C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -217,7 +217,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#maxSize
     """
     #  qsizetype QLatin1String::maxSize()
-    return Rituals.call('ritual_ZN13QLatin1String7maxSizeEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN13QLatin1String7maxSizeEv')
 
   @staticmethod
   @overload(THIS, str)
@@ -241,10 +241,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  int QLatin1String::compare_helper(const QLatin1StringView &s1, const
     #      char *s2)
-    return Rituals.call(
-        'ritual_ZN13QLatin1String14compare_helperERKS_PKc',
-        CuteMixin._valueOf(s1), CuteMixin._bytesOf(s2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1String14compare_helperERKS_PKc',
+        CuteMixin._valueOf(s1), CuteMixin._bytesOf(s2))
 
   @staticmethod
   @overload(THIS, bytes)
@@ -268,10 +267,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  int QLatin1String::compare_helper(const QLatin1StringView &s1, const
     #      char *s2, qsizetype len)
-    return Rituals.call(
-        'ritual_ZN13QLatin1String14compare_helperERKS_PKcx',
-        CuteMixin._valueOf(s1), s2, len(s2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1String14compare_helperERKS_PKcx',
+        CuteMixin._valueOf(s1), s2, len(s2))
 
   @staticmethod
   @overload(QChar, int, THIS)
@@ -310,12 +308,11 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  int QLatin1String::compare_helper(const QChar *data1, qsizetype
     #      length1, QLatin1StringView s2, Qt::CaseSensitivity cs)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN13QLatin1String14compare_helperEPK5QCharxS_N2Qt15CaseSens'
-        'itivityE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._valueOf(s2),
-        cs.value,
-    )
+        'itivityE', CuteMixin._addressOf(data1), length1,
+        CuteMixin._valueOf(s2), cs.value)
 
   @staticmethod
   @overload(THIS, bytes)
@@ -339,10 +336,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLatin1String::equal_helper(QLatin1StringView s1, const char *s2,
     #      qsizetype len)
-    return Rituals.call(
-        'ritual_ZN13QLatin1String12equal_helperES_PKcx',
-        CuteMixin._valueOf(s1), s2, len(s2),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1String12equal_helperES_PKcx',
+        CuteMixin._valueOf(s1), s2, len(s2))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2124,10 +2120,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __eq__(self, rhs: QChar) -> bool:
@@ -2144,10 +2139,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator==(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __eq__(self, rhs: str) -> bool:
@@ -2164,10 +2158,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator==(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __eq__(self, rhs: QByteArrayView) -> bool:
@@ -2186,10 +2179,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __eq__(self, rhs: QByteArray) -> bool:
@@ -2207,10 +2199,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2238,10 +2229,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __ne__(self, rhs: QChar) -> bool:
@@ -2258,10 +2248,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator!=(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ne__(self, rhs: str) -> bool:
@@ -2278,10 +2267,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator!=(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __ne__(self, rhs: QByteArrayView) -> bool:
@@ -2300,10 +2288,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __ne__(self, rhs: QByteArray) -> bool:
@@ -2321,10 +2308,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZneRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2352,10 +2338,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __lt__(self, rhs: QChar) -> bool:
@@ -2372,10 +2357,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator<(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __lt__(self, rhs: str) -> bool:
@@ -2392,10 +2376,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __lt__(self, rhs: QByteArrayView) -> bool:
@@ -2414,10 +2397,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __lt__(self, rhs: QByteArray) -> bool:
@@ -2435,10 +2417,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZltRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2466,10 +2447,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __gt__(self, rhs: QChar) -> bool:
@@ -2486,10 +2466,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator>(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __gt__(self, rhs: str) -> bool:
@@ -2506,10 +2485,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator>(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __gt__(self, rhs: QByteArrayView) -> bool:
@@ -2528,10 +2506,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __gt__(self, rhs: QByteArray) -> bool:
@@ -2549,10 +2526,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2580,10 +2556,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __le__(self, rhs: QChar) -> bool:
@@ -2600,10 +2575,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator<=(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __le__(self, rhs: str) -> bool:
@@ -2620,10 +2594,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator<=(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __le__(self, rhs: QByteArrayView) -> bool:
@@ -2642,10 +2615,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __le__(self, rhs: QByteArray) -> bool:
@@ -2663,10 +2635,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator<=(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZleRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2694,10 +2665,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QLatin1StringView &lhs, const QLatin1StringView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QLatin1StringS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QLatin1StringS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload(QChar)
   def __ge__(self, rhs: QChar) -> bool:
@@ -2714,10 +2684,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool operator>=(const QLatin1StringView &lhs, const QChar &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QLatin1StringRK5QChar',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QLatin1StringRK5QChar',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(str)
   def __ge__(self, rhs: str) -> bool:
@@ -2734,10 +2703,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool operator>=(const QLatin1StringView &lhs, const QStringView &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QLatin1StringRK11QStringView',
-        CuteMixin._valueOf(self), rhs,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QLatin1StringRK11QStringView',
+        CuteMixin._valueOf(self), rhs)
 
   @overload(QByteArrayView)
   def __ge__(self, rhs: QByteArrayView) -> bool:
@@ -2756,10 +2724,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QLatin1StringView &lhs, const QByteArrayView
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QLatin1StringRK14QByteArrayView',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QLatin1StringRK14QByteArrayView',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload(QByteArray)
   def __ge__(self, rhs: QByteArray) -> bool:
@@ -2777,10 +2744,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator>=(const QLatin1StringView &lhs, const QByteArray &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK13QLatin1StringRK10QByteArray',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK13QLatin1StringRK10QByteArray',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2804,9 +2770,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
     """
     #  QLatin1String::QLatin1String()
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1Ev',
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1Ev'))
 
   @overload(str)
   @overload(NoneType)
@@ -2824,9 +2789,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QLatin1String::QLatin1String(const char *s)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1EPKc', self._bytesOf(s),
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1EPKc', self._bytesOf(s)))
 
   @overload(str, str)
   @overload(str, NoneType)
@@ -2849,10 +2813,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  QLatin1String::QLatin1String(const char *f, const char *l)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1EPKcS1_',
-        self._bytesOf(f), self._bytesOf(l),
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1EPKcS1_', self._bytesOf(f),
+        self._bytesOf(l)))
 
   @overload(str, int)
   @overload(NoneType, int)
@@ -2873,9 +2836,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QLatin1String::QLatin1String(const char *s, qsizetype sz)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1EPKcx', self._bytesOf(s), sz,
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1EPKcx', self._bytesOf(s), sz))
 
   @overload(QByteArray)
   def __init__(self, s: QByteArray) -> None:
@@ -2893,9 +2855,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QLatin1String::QLatin1String(const QByteArray &s)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1ERK10QByteArray', self._valueOf(s),
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1ERK10QByteArray',
+        self._valueOf(s)))
 
   @overload(QByteArrayView)
   def __init__(self, s: QByteArrayView) -> None:
@@ -2914,9 +2876,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLatin1String::QLatin1String(QByteArrayView s)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1E14QByteArrayView', self._valueOf(s),
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1E14QByteArrayView',
+        self._valueOf(s)))
 
   @overload(THIS)
   def __init__(self, other: QLatin1String) -> None:
@@ -2934,9 +2896,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLatin1String::QLatin1String(const QLatin1String &other)
-    self._noteCreation(QLatin1String, lambda: Rituals.call(
-        'ritual_ZN13QLatin1StringC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QLatin1StringC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

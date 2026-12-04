@@ -203,10 +203,9 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  qreal QSvgNode::strokeWidth(QPainter *p)
-    return Rituals.call(
-        'ritual_ZN8QSvgNode11strokeWidthEP8QPainter',
-        CuteMixin._addressOf(p),
-    )
+    return Rituals.callFrom(
+        'QtSvg', 'ritual_ZN8QSvgNode11strokeWidthEP8QPainter',
+        CuteMixin._addressOf(p))
 
   @staticmethod
   @overload(QPainter)
@@ -225,10 +224,9 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSvgNode::initPainter(QPainter *p)
-    Rituals.call(
-        'ritual_ZN8QSvgNode11initPainterEP8QPainter',
-        CuteMixin._addressOf(p),
-    )
+    Rituals.callFrom(
+        'QtSvg', 'ritual_ZN8QSvgNode11initPainterEP8QPainter',
+        CuteMixin._addressOf(p))
 
   @staticmethod
   @overload(QPainter, QPainterPath, float, BoundsMode)
@@ -270,11 +268,11 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath &path,
     #      qreal width, BoundsMode mode)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN8QSvgNode14boundsOnStrokeEP8QPainterRK12QPainterPathdNS_1'
-        '0BoundsModeE',
-        CuteMixin._addressOf(p), CuteMixin._valueOf(path), width, mode.value,
-    )
+        '0BoundsModeE', CuteMixin._addressOf(p), CuteMixin._valueOf(path),
+        width, mode.value)
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -1844,9 +1842,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSvgNode::QSvgNode(QSvgNode *parent)
-    self._noteCreation(QSvgNode, lambda: Rituals.call(
-        'ritual_ZN8QSvgNodeC1EPS_', self._addressOf(parent),
-    ))
+    self._noteCreation(QSvgNode, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN8QSvgNodeC1EPS_', self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

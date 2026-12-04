@@ -132,9 +132,8 @@ class QPolygonOffsetForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpolygonoffsetforeign.html#QPolygonOffsetForeign
     """
     #  QPolygonOffsetForeign::QPolygonOffsetForeign()
-    self._noteCreation(QPolygonOffsetForeign, lambda: Rituals.call(
-        'ritual_ZN21QPolygonOffsetForeignC1Ev',
-    ))
+    self._noteCreation(QPolygonOffsetForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QPolygonOffsetForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPolygonOffsetForeign) -> None:
@@ -155,9 +154,9 @@ class QPolygonOffsetForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonOffsetForeign::QPolygonOffsetForeign(const
     #      QPolygonOffsetForeign &other)
-    self._noteCreation(QPolygonOffsetForeign, lambda: Rituals.call(
-        'ritual_ZN21QPolygonOffsetForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPolygonOffsetForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN21QPolygonOffsetForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

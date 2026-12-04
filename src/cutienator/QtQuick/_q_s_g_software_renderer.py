@@ -355,10 +355,9 @@ class QSGSoftwareRenderer(QSGAbstractSoftwareRenderer):
       object.
     """
     #  QSGSoftwareRenderer::QSGSoftwareRenderer(QSGRenderContext *context)
-    self._noteCreation(QSGSoftwareRenderer, lambda: Rituals.call(
-        'ritual_ZN19QSGSoftwareRendererC1EP16QSGRenderContext',
-        self._addressOf(context),
-    ))
+    self._noteCreation(QSGSoftwareRenderer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QSGSoftwareRendererC1EP16QSGRenderContext',
+        self._addressOf(context)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

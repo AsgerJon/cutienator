@@ -129,10 +129,9 @@ class QCandlestickSet(QObject):
       The text Qt gave back.
     """
     #  QString QCandlestickSet::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QCandlestickSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QCandlestickSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,10 +425,9 @@ class QCandlestickSet(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCandlestickSet::QCandlestickSet(qreal timestamp, QObject *parent)
-    self._noteCreation(QCandlestickSet, lambda: Rituals.call(
-        'ritual_ZN15QCandlestickSetC1EdP7QObject',
-        timestamp, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCandlestickSet, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QCandlestickSetC1EdP7QObject', timestamp,
+        self._addressOf(parent, 'QObject')))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, float)
@@ -476,11 +474,9 @@ class QCandlestickSet(QObject):
     """
     #  QCandlestickSet::QCandlestickSet(qreal open, qreal high, qreal low,
     #      qreal close, qreal timestamp, QObject *parent)
-    self._noteCreation(QCandlestickSet, lambda: Rituals.call(
-        'ritual_ZN15QCandlestickSetC1EdddddP7QObject',
-        open, high, low, close, timestamp, self._addressOf(parent,
-        'QObject'),
-    ))
+    self._noteCreation(QCandlestickSet, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN15QCandlestickSetC1EdddddP7QObject', open,
+        high, low, close, timestamp, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

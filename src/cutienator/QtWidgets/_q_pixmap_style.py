@@ -232,10 +232,9 @@ class QPixmapStyle(QCommonStyle):
       The text Qt gave back.
     """
     #  QString QPixmapStyle::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QPixmapStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QPixmapStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1044,9 +1043,8 @@ class QPixmapStyle(QCommonStyle):
     Qt's own words: https://doc.qt.io/qt-6/qpixmapstyle.html#QPixmapStyle
     """
     #  QPixmapStyle::QPixmapStyle()
-    self._noteCreation(QPixmapStyle, lambda: Rituals.call(
-        'ritual_ZN12QPixmapStyleC1Ev',
-    ))
+    self._noteCreation(QPixmapStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QPixmapStyleC1Ev'))
 
   @overload(QPixmapStylePrivate)
   def __init__(self, dd: QPixmapStylePrivate) -> None:
@@ -1065,10 +1063,9 @@ class QPixmapStyle(QCommonStyle):
       change: the change is seen in the object.
     """
     #  QPixmapStyle::QPixmapStyle(QPixmapStylePrivate &dd)
-    self._noteCreation(QPixmapStyle, lambda: Rituals.call(
-        'ritual_ZN12QPixmapStyleC1ER19QPixmapStylePrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QPixmapStyle, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QPixmapStyleC1ER19QPixmapStylePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

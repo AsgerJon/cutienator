@@ -91,7 +91,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStorageInfo> QStorageInfo::mountedVolumes()
-    address = Rituals.call('ritual_ZN12QStorageInfo14mountedVolumesEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfo14mountedVolumesEv')
     return QList[QStorageInfo]._cuteOwning(address)
 
   @staticmethod
@@ -108,7 +109,7 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       A new cute QStorageInfo around the copy Qt gave back. Python owns it.
     """
     #  QStorageInfo QStorageInfo::root()
-    address = Rituals.call('ritual_ZN12QStorageInfo4rootEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN12QStorageInfo4rootEv')
     return QStorageInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,10 +361,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QStorageInfo &lhs, const QStorageInfo &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK12QStorageInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK12QStorageInfoS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -390,10 +390,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QStorageInfo &lhs, const QStorageInfo &rhs)
-    return Rituals.call(
-        'ritual_ZneRK12QStorageInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK12QStorageInfoS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -425,10 +424,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QStorageInfo &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK12QStorageInfo',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_Zls6QDebugRK12QStorageInfo',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -454,9 +452,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#QStorageInfo
     """
     #  QStorageInfo::QStorageInfo()
-    self._noteCreation(QStorageInfo, lambda: Rituals.call(
-        'ritual_ZN12QStorageInfoC1Ev',
-    ))
+    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfoC1Ev'))
 
   @overload(str)
   def __init__(self, path: str) -> None:
@@ -473,9 +470,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QStorageInfo::QStorageInfo(const QString &path)
-    self._noteCreation(QStorageInfo, lambda: Rituals.call(
-        'ritual_ZN12QStorageInfoC1ERK7QString', path,
-    ))
+    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERK7QString', path))
 
   @overload(QDir)
   def __init__(self, dir: QDir) -> None:
@@ -492,9 +488,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
     """
     #  QStorageInfo::QStorageInfo(const QDir &dir)
-    self._noteCreation(QStorageInfo, lambda: Rituals.call(
-        'ritual_ZN12QStorageInfoC1ERK4QDir', self._valueOf(dir),
-    ))
+    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERK4QDir', self._valueOf(dir)))
 
   @overload(THIS)
   def __init__(self, other: QStorageInfo) -> None:
@@ -512,9 +507,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStorageInfo::QStorageInfo(const QStorageInfo &other)
-    self._noteCreation(QStorageInfo, lambda: Rituals.call(
-        'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other)))
 
   @overload(QStorageInfoPrivate)
   def __init__(self, dd: QStorageInfoPrivate) -> None:
@@ -533,10 +527,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)
-    self._noteCreation(QStorageInfo, lambda: Rituals.call(
-        'ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate',
-        self._addressOf(dd),
-    ))
+    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

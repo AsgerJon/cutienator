@@ -130,12 +130,11 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     if maxSize is None:
       from ..QtCore import QSize
       maxSize = QSize()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN22QOpenGLTextureUploader12textureImageEjRK6QImage6QFlagsI'
-        'NS_10BindOptionEE5QSize',
-        target, CuteMixin._valueOf(image), options.value,
-        CuteMixin._valueOf(maxSize),
-    )
+        'NS_10BindOptionEE5QSize', target, CuteMixin._valueOf(image),
+        options.value, CuteMixin._valueOf(maxSize))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,9 +200,8 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopengltextureuploader.html#QOpenGLTextureUploader
     """
     #  QOpenGLTextureUploader::QOpenGLTextureUploader()
-    self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.call(
-        'ritual_ZN22QOpenGLTextureUploaderC1Ev',
-    ))
+    self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN22QOpenGLTextureUploaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLTextureUploader) -> None:
@@ -224,9 +222,9 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTextureUploader::QOpenGLTextureUploader(const
     #      QOpenGLTextureUploader &other)
-    self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.call(
-        'ritual_ZN22QOpenGLTextureUploaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN22QOpenGLTextureUploaderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -205,10 +205,10 @@ class QScxmlExecutionEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutionEngine::QScxmlExecutionEngine(QScxmlStateMachine
     #      *stateMachine)
-    self._noteCreation(QScxmlExecutionEngine, lambda: Rituals.call(
+    self._noteCreation(QScxmlExecutionEngine, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN21QScxmlExecutionEngineC1EP18QScxmlStateMachine',
-        self._addressOf(stateMachine),
-    ))
+        self._addressOf(stateMachine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

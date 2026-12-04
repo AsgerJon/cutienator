@@ -145,10 +145,10 @@ class QHorizontalBarSeriesPrivate(QAbstractBarSeriesPrivate):
     """
     #  QHorizontalBarSeriesPrivate::QHorizontalBarSeriesPrivate(
     #      QHorizontalBarSeries *q)
-    self._noteCreation(QHorizontalBarSeriesPrivate, lambda: Rituals.call(
+    self._noteCreation(QHorizontalBarSeriesPrivate, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN27QHorizontalBarSeriesPrivateC1EP20QHorizontalBarSeries',
-        self._addressOf(q),
-    ))
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -152,10 +152,9 @@ class QAbstractTransition(QObject):
       The text Qt gave back.
     """
     #  QString QAbstractTransition::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QAbstractTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN19QAbstractTransition2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,10 +460,9 @@ class QAbstractTransition(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAbstractTransition::QAbstractTransition(QState *sourceState)
-    self._noteCreation(QAbstractTransition, lambda: Rituals.call(
-        'ritual_ZN19QAbstractTransitionC1EP6QState',
-        self._addressOf(sourceState),
-    ))
+    self._noteCreation(QAbstractTransition, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN19QAbstractTransitionC1EP6QState',
+        self._addressOf(sourceState)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

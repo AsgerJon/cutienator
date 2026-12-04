@@ -211,9 +211,8 @@ class QLottiePrecompLayer(QLottieLayer):
     https://doc.qt.io/qt-6/qlottieprecomplayer.html#QLottiePrecompLayer
     """
     #  QLottiePrecompLayer::QLottiePrecompLayer()
-    self._noteCreation(QLottiePrecompLayer, lambda: Rituals.call(
-        'ritual_ZN19QLottiePrecompLayerC1Ev',
-    ))
+    self._noteCreation(QLottiePrecompLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN19QLottiePrecompLayerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLottiePrecompLayer) -> None:
@@ -234,9 +233,9 @@ class QLottiePrecompLayer(QLottieLayer):
     """
     #  QLottiePrecompLayer::QLottiePrecompLayer(const QLottiePrecompLayer
     #      &other)
-    self._noteCreation(QLottiePrecompLayer, lambda: Rituals.call(
-        'ritual_ZN19QLottiePrecompLayerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottiePrecompLayer, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN19QLottiePrecompLayerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

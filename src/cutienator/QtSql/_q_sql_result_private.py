@@ -110,10 +110,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QSqlResultPrivate::isVariantNull(const QVariant &variant)
-    return Rituals.call(
-        'ritual_ZN17QSqlResultPrivate13isVariantNullERK8QVariant',
-        CuteMixin._valueOf(variant),
-    )
+    return Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlResultPrivate13isVariantNullERK8QVariant',
+        CuteMixin._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,10 +608,10 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlResultPrivate::QSqlResultPrivate(QSqlResult *q, const QSqlDriver
     #      *drv)
-    self._noteCreation(QSqlResultPrivate, lambda: Rituals.call(
+    self._noteCreation(QSqlResultPrivate, lambda: Rituals.callFrom(
+        'QtSql',
         'ritual_ZN17QSqlResultPrivateC1EP10QSqlResultPK10QSqlDriver',
-        self._addressOf(q), self._addressOf(drv),
-    ))
+        self._addressOf(q), self._addressOf(drv)))
 
   @overload(THIS)
   def __init__(self, other: QSqlResultPrivate) -> None:
@@ -632,9 +631,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSqlResultPrivate::QSqlResultPrivate(const QSqlResultPrivate &other)
-    self._noteCreation(QSqlResultPrivate, lambda: Rituals.call(
-        'ritual_ZN17QSqlResultPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSqlResultPrivate, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN17QSqlResultPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

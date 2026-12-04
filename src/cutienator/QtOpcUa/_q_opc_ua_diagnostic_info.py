@@ -642,10 +642,9 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaDiagnosticInfo &lhs, const
     #      QOpcUaDiagnosticInfo &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK20QOpcUaDiagnosticInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK20QOpcUaDiagnosticInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -674,10 +673,9 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaDiagnosticInfo &lhs, const
     #      QOpcUaDiagnosticInfo &rhs)
-    return Rituals.call(
-        'ritual_ZneRK20QOpcUaDiagnosticInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK20QOpcUaDiagnosticInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -703,9 +701,8 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuadiagnosticinfo.html#QOpcUaDiagnosticInfo
     """
     #  QOpcUaDiagnosticInfo::QOpcUaDiagnosticInfo()
-    self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaDiagnosticInfoC1Ev',
-    ))
+    self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaDiagnosticInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaDiagnosticInfo) -> None:
@@ -726,9 +723,9 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaDiagnosticInfo::QOpcUaDiagnosticInfo(const QOpcUaDiagnosticInfo
     #      &other)
-    self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaDiagnosticInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN20QOpcUaDiagnosticInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

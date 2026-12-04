@@ -371,9 +371,11 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
       """
       #  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData()
       self._noteCreation(
-          QWebEngineExtensionInfoPrivate.ExtensionData, lambda: Rituals.call(
-              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1Ev',
-          ))
+          QWebEngineExtensionInfoPrivate.ExtensionData,
+          lambda: Rituals.callFrom(
+              'QtWebEngineCore',
+              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -400,11 +402,11 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
       #  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData(const
       #      QWebEngineExtensionInfoPrivate::ExtensionData &other)
       self._noteCreation(
-          QWebEngineExtensionInfoPrivate.ExtensionData, lambda: Rituals.call(
+          QWebEngineExtensionInfoPrivate.ExtensionData,
+          lambda: Rituals.callFrom(
+              'QtWebEngineCore',
               'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,10 +649,11 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     """
     #  QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
     #      QWebEngineExtensionInfoPrivate &other)
-    self._noteCreation(QWebEngineExtensionInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QWebEngineExtensionInfoPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_',
+            self._valueOf(other)))
 
   @overload(ExtensionData, int)
   @overload(ExtensionData, NoneType)
@@ -679,11 +682,12 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     """
     #  QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
     #      ExtensionData &data, QtWebEngineCore::ExtensionManager *manager)
-    self._noteCreation(QWebEngineExtensionInfoPrivate, lambda: Rituals.call(
-        'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKNS_13ExtensionDataEP'
-        'N15QtWebEngineCore16ExtensionManagerE',
-        self._valueOf(data), manager,
-    ))
+    self._noteCreation(
+        QWebEngineExtensionInfoPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKNS_13ExtensionDat'
+            'aEP' 'N15QtWebEngineCore16ExtensionManagerE',
+            self._valueOf(data), manager))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

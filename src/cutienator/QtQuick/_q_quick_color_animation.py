@@ -131,10 +131,9 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
       The text Qt gave back.
     """
     #  QString QQuickColorAnimation::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickColorAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickColorAnimation2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +296,9 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickColorAnimation::QQuickColorAnimation(QObject *parent)
-    self._noteCreation(QQuickColorAnimation, lambda: Rituals.call(
-        'ritual_ZN20QQuickColorAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickColorAnimation, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN20QQuickColorAnimationC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

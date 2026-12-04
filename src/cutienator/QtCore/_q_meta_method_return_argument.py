@@ -201,9 +201,8 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmetamethodreturnargument.html
     """
     #  QMetaMethodReturnArgument::QMetaMethodReturnArgument()
-    self._noteCreation(QMetaMethodReturnArgument, lambda: Rituals.call(
-        'ritual_ZN25QMetaMethodReturnArgumentC1Ev',
-    ))
+    self._noteCreation(QMetaMethodReturnArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QMetaMethodReturnArgumentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaMethodReturnArgument) -> None:
@@ -224,9 +223,9 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethodReturnArgument::QMetaMethodReturnArgument(const
     #      QMetaMethodReturnArgument &other)
-    self._noteCreation(QMetaMethodReturnArgument, lambda: Rituals.call(
-        'ritual_ZN25QMetaMethodReturnArgumentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMetaMethodReturnArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QMetaMethodReturnArgumentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

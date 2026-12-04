@@ -285,9 +285,8 @@ class QQmlMarginsValueType(QMargins):
     https://doc.qt.io/qt-6/qqmlmarginsvaluetype.html#QQmlMarginsValueType
     """
     #  QQmlMarginsValueType::QQmlMarginsValueType()
-    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
-        'ritual_ZN20QQmlMarginsValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlMarginsValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlMarginsValueType) -> None:
@@ -308,9 +307,9 @@ class QQmlMarginsValueType(QMargins):
     """
     #  QQmlMarginsValueType::QQmlMarginsValueType(const QQmlMarginsValueType
     #      &other)
-    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
-        'ritual_ZN20QQmlMarginsValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlMarginsValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
@@ -330,10 +329,9 @@ class QQmlMarginsValueType(QMargins):
       own.
     """
     #  QQmlMarginsValueType::QQmlMarginsValueType(const QMargins &margins)
-    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
-        'ritual_ZN20QQmlMarginsValueTypeC1ERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
-    ))
+    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlMarginsValueTypeC1ERK8QMargins',
+        self._valueOf(margins, 'QMargins')))
 
   @overload(QMarginsF)
   def __init__(self, margins: QMarginsF) -> None:
@@ -353,10 +351,9 @@ class QQmlMarginsValueType(QMargins):
       own.
     """
     #  QQmlMarginsValueType::QQmlMarginsValueType(const QMarginsF &margins)
-    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
-        'ritual_ZN20QQmlMarginsValueTypeC1ERK9QMarginsF',
-        self._valueOf(margins),
-    ))
+    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN20QQmlMarginsValueTypeC1ERK9QMarginsF',
+        self._valueOf(margins)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

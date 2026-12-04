@@ -318,9 +318,8 @@ class QQmlRectValueType(QRect):
     https://doc.qt.io/qt-6/qqmlrectvaluetype.html#QQmlRectValueType
     """
     #  QQmlRectValueType::QQmlRectValueType()
-    self._noteCreation(QQmlRectValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlRectValueTypeC1Ev',
-    ))
+    self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlRectValueType) -> None:
@@ -340,9 +339,9 @@ class QQmlRectValueType(QRect):
       Python's own.
     """
     #  QQmlRectValueType::QQmlRectValueType(const QQmlRectValueType &other)
-    self._noteCreation(QQmlRectValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlRectValueTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
@@ -361,9 +360,9 @@ class QQmlRectValueType(QRect):
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  QQmlRectValueType::QQmlRectValueType(const QRect &rect)
-    self._noteCreation(QQmlRectValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlRectValueTypeC1ERK5QRect', self._valueOf(rect),
-    ))
+    self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERK5QRect',
+        self._valueOf(rect)))
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
@@ -383,9 +382,9 @@ class QQmlRectValueType(QRect):
       own.
     """
     #  QQmlRectValueType::QQmlRectValueType(const QRectF &rect)
-    self._noteCreation(QQmlRectValueType, lambda: Rituals.call(
-        'ritual_ZN17QQmlRectValueTypeC1ERK6QRectF', self._valueOf(rect),
-    ))
+    self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERK6QRectF',
+        self._valueOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

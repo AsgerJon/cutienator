@@ -162,10 +162,9 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  QString QQuick3DResourceLoader::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuick3DResourceLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DResourceLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QQuick3DGeometry)
@@ -198,11 +197,11 @@ class QQuick3DResourceLoader(QQuick3DObject):
     #  void QQuick3DResourceLoader::qmlAppendGeometry(
     #      QQmlListProperty<QQuick3DGeometry> *list, QQuick3DGeometry
     #      *geometry)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader17qmlAppendGeometryEP16QQmlListPr'
-        'opertyI16QQuick3DGeometryEPS1_',
-        list, CuteMixin._addressOf(geometry),
-    )
+        'opertyI16QQuick3DGeometryEPS1_', list,
+        CuteMixin._addressOf(geometry))
 
   @staticmethod
   @overload(int, int)
@@ -239,11 +238,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  QQuick3DGeometry *QQuick3DResourceLoader::qmlGeometryAt(
     #      QQmlListProperty<QQuick3DGeometry> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader13qmlGeometryAtEP16QQmlListProper'
-        'tyI16QQuick3DGeometryEx',
-        list, index,
-    )
+        'tyI16QQuick3DGeometryEx', list, index)
     from . import QQuick3DGeometry
     return QQuick3DGeometry._cuteAt(address)
 
@@ -268,11 +266,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  qsizetype QQuick3DResourceLoader::qmlGeometriesCount(
     #      QQmlListProperty<QQuick3DGeometry> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader18qmlGeometriesCountEP16QQmlListP'
-        'ropertyI16QQuick3DGeometryE',
-        list,
-    )
+        'ropertyI16QQuick3DGeometryE', list)
 
   @staticmethod
   @overload(int)
@@ -295,11 +292,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  void QQuick3DResourceLoader::qmlClearGeometries(
     #      QQmlListProperty<QQuick3DGeometry> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader18qmlClearGeometriesEP16QQmlListP'
-        'ropertyI16QQuick3DGeometryE',
-        list,
-    )
+        'ropertyI16QQuick3DGeometryE', list)
 
   @staticmethod
   @overload(int, QQuick3DTexture)
@@ -331,11 +327,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  void QQuick3DResourceLoader::qmlAppendTexture(
     #      QQmlListProperty<QQuick3DTexture> *list, QQuick3DTexture *texture)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader16qmlAppendTextureEP16QQmlListPro'
-        'pertyI15QQuick3DTextureEPS1_',
-        list, CuteMixin._addressOf(texture),
-    )
+        'pertyI15QQuick3DTextureEPS1_', list, CuteMixin._addressOf(texture))
 
   @staticmethod
   @overload(int, int)
@@ -372,11 +367,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  QQuick3DTexture *QQuick3DResourceLoader::qmlTextureAt(
     #      QQmlListProperty<QQuick3DTexture> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader12qmlTextureAtEP16QQmlListPropert'
-        'yI15QQuick3DTextureEx',
-        list, index,
-    )
+        'yI15QQuick3DTextureEx', list, index)
     from . import QQuick3DTexture
     return QQuick3DTexture._cuteAt(address)
 
@@ -401,11 +395,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  qsizetype QQuick3DResourceLoader::qmlTexturesCount(
     #      QQmlListProperty<QQuick3DTexture> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader16qmlTexturesCountEP16QQmlListPro'
-        'pertyI15QQuick3DTextureE',
-        list,
-    )
+        'pertyI15QQuick3DTextureE', list)
 
   @staticmethod
   @overload(int)
@@ -428,11 +421,10 @@ class QQuick3DResourceLoader(QQuick3DObject):
     """
     #  void QQuick3DResourceLoader::qmlClearTextures(
     #      QQmlListProperty<QQuick3DTexture> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN22QQuick3DResourceLoader16qmlClearTexturesEP16QQmlListPro'
-        'pertyI15QQuick3DTextureE',
-        list,
-    )
+        'pertyI15QQuick3DTextureE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -707,10 +699,9 @@ class QQuick3DResourceLoader(QQuick3DObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DResourceLoader::QQuick3DResourceLoader(QQuick3DObject *parent)
-    self._noteCreation(QQuick3DResourceLoader, lambda: Rituals.call(
-        'ritual_ZN22QQuick3DResourceLoaderC1EP14QQuick3DObject',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DResourceLoader, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN22QQuick3DResourceLoaderC1EP14QQuick3DObject',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

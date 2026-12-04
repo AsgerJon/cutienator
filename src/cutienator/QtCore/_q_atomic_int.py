@@ -127,9 +127,8 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  QAtomicInt::QAtomicInt(int value)
-    self._noteCreation(QAtomicInt, lambda: Rituals.call(
-        'ritual_ZN10QAtomicIntC1Ei', value,
-    ))
+    self._noteCreation(QAtomicInt, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QAtomicIntC1Ei', value))
 
   @overload(THIS)
   def __init__(self, other: QAtomicInt) -> None:
@@ -147,9 +146,8 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QAtomicInt::QAtomicInt(const QAtomicInt &other)
-    self._noteCreation(QAtomicInt, lambda: Rituals.call(
-        'ritual_ZN10QAtomicIntC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAtomicInt, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QAtomicIntC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

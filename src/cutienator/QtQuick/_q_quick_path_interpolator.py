@@ -130,10 +130,9 @@ class QQuickPathInterpolator(QObject):
     """
     #  QString QQuickPathInterpolator::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickPathInterpolator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickPathInterpolator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,10 +430,9 @@ class QQuickPathInterpolator(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPathInterpolator::QQuickPathInterpolator(QObject *parent)
-    self._noteCreation(QQuickPathInterpolator, lambda: Rituals.call(
-        'ritual_ZN22QQuickPathInterpolatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPathInterpolator, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickPathInterpolatorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -276,9 +276,8 @@ class RunnableInterface(QRunnable):
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#RunnableInterface
     """
     #  Qt3DCore::RunnableInterface::RunnableInterface()
-    self._noteCreation(RunnableInterface, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev',
-    ))
+    self._noteCreation(RunnableInterface, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

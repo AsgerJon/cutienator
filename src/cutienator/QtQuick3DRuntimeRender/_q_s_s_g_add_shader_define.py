@@ -202,9 +202,8 @@ class QSSGAddShaderDefine(QSSGCommand):
     https://doc.qt.io/qt-6/qssgaddshaderdefine.html#QSSGAddShaderDefine
     """
     #  QSSGAddShaderDefine::QSSGAddShaderDefine()
-    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.call(
-        'ritual_ZN19QSSGAddShaderDefineC1Ev',
-    ))
+    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGAddShaderDefineC1Ev'))
 
   @overload(QByteArray)
   @overload(QByteArray, int)
@@ -229,10 +228,10 @@ class QSSGAddShaderDefine(QSSGCommand):
     """
     #  QSSGAddShaderDefine::QSSGAddShaderDefine(const QByteArray &name, int
     #      value)
-    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.call(
+    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGAddShaderDefineC1ERK10QByteArrayi',
-        self._valueOf(name), value,
-    ))
+        self._valueOf(name), value))
 
   @overload(THIS)
   def __init__(self, other: QSSGAddShaderDefine) -> None:
@@ -253,9 +252,9 @@ class QSSGAddShaderDefine(QSSGCommand):
     """
     #  QSSGAddShaderDefine::QSSGAddShaderDefine(const QSSGAddShaderDefine
     #      &other)
-    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.call(
-        'ritual_ZN19QSSGAddShaderDefineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGAddShaderDefineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

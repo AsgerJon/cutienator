@@ -22,8 +22,10 @@ its work to, one kind of work each.
   'SpellingExpert' writes names in full, 'ProbeExpert' asks the
   compiler, 'CuteClassExpert' writes the Cute++ class through which
   Python takes functions over, 'FieldExpert' writes the rituals that
-  read and write the data members, and 'RitualFileExpert' writes the text
-  of the ritual file and of the sigil file.
+  read and write the data members, 'RitualFileExpert' writes the text
+  of the ritual file and of the sigil file, and 'RetakeExpert' brings a
+  ritual file the repository ships up to what RitualGenerator writes
+  now, without writing it anew.
 
 Every expert is built on 'RitualExpert', which knows the generator it
 works for. 'CppText' takes apart and puts together types as C++ writes
@@ -66,6 +68,7 @@ from ._held_value_expert import HeldValueExpert
 from ._cute_class_expert import CuteClassExpert
 from ._ritual_file_expert import RitualFileExpert
 from ._field_expert import FieldExpert
+from ._retake_expert import RetakeExpert
 
 __all__ = (
     'RitualExpert', 'CppText',
@@ -78,5 +81,5 @@ __all__ = (
     'MapExpert', 'ValueExpert', 'MovedExpert', 'ReferenceExpert',
     'HeldValueExpert',
     'ConditionExpert', 'SpellingExpert', 'ProbeExpert',
-    'CuteClassExpert', 'RitualFileExpert', 'FieldExpert',
+    'CuteClassExpert', 'RitualFileExpert', 'FieldExpert', 'RetakeExpert',
 )

@@ -106,12 +106,11 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QSensorManager::registerBackend(const QByteArray &type, const
     #      QByteArray &identifier, QSensorBackendFactory *factory)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN14QSensorManager15registerBackendERK10QByteArrayS2_P21QSe'
-        'nsorBackendFactory',
-        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier),
-        CuteMixin._addressOf(factory),
-    )
+        'nsorBackendFactory', CuteMixin._valueOf(type),
+        CuteMixin._valueOf(identifier), CuteMixin._addressOf(factory))
 
   @staticmethod
   @overload(QByteArray, QByteArray)
@@ -136,10 +135,10 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QSensorManager::unregisterBackend(const QByteArray &type, const
     #      QByteArray &identifier)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN14QSensorManager17unregisterBackendERK10QByteArrayS2_',
-        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier),
-    )
+        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier))
 
   @staticmethod
   @overload(QByteArray, QByteArray)
@@ -164,10 +163,10 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSensorManager::isBackendRegistered(const QByteArray &type, const
     #      QByteArray &identifier)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN14QSensorManager19isBackendRegisteredERK10QByteArrayS2_',
-        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier),
-    )
+        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier))
 
   @staticmethod
   @overload(QSensor)
@@ -194,10 +193,9 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSensorBackend *QSensorManager::createBackend(QSensor *sensor)
-    address = Rituals.call(
-        'ritual_ZN14QSensorManager13createBackendEP7QSensor',
-        CuteMixin._addressOf(sensor),
-    )
+    address = Rituals.callFrom(
+        'QtSensors', 'ritual_ZN14QSensorManager13createBackendEP7QSensor',
+        CuteMixin._addressOf(sensor))
     from . import QSensorBackend
     return QSensorBackend._cuteAt(address)
 
@@ -224,10 +222,10 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QSensorManager::setDefaultBackend(const QByteArray &type, const
     #      QByteArray &identifier)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtSensors',
         'ritual_ZN14QSensorManager17setDefaultBackendERK10QByteArrayS2_',
-        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier),
-    )
+        CuteMixin._valueOf(type), CuteMixin._valueOf(identifier))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,9 +289,8 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsensormanager.html#QSensorManager
     """
     #  QSensorManager::QSensorManager()
-    self._noteCreation(QSensorManager, lambda: Rituals.call(
-        'ritual_ZN14QSensorManagerC1Ev',
-    ))
+    self._noteCreation(QSensorManager, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN14QSensorManagerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSensorManager) -> None:
@@ -311,9 +308,9 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSensorManager::QSensorManager(const QSensorManager &other)
-    self._noteCreation(QSensorManager, lambda: Rituals.call(
-        'ritual_ZN14QSensorManagerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSensorManager, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN14QSensorManagerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

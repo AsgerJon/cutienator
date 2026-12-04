@@ -444,9 +444,8 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextInputPrivate::Command::Command()
       self._noteCreation(
-          QQuickTextInputPrivate.Command, lambda: Rituals.call(
-              'ritual_ZN22QQuickTextInputPrivate7CommandC1Ev',
-          ))
+          QQuickTextInputPrivate.Command, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN22QQuickTextInputPrivate7CommandC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextInputPrivate.Command) -> None:
@@ -469,10 +468,9 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       #  QQuickTextInputPrivate::Command::Command(const
       #      QQuickTextInputPrivate::Command &other)
       self._noteCreation(
-          QQuickTextInputPrivate.Command, lambda: Rituals.call(
-              'ritual_ZN22QQuickTextInputPrivate7CommandC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QQuickTextInputPrivate.Command, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN22QQuickTextInputPrivate7CommandC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -921,9 +919,8 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextInputPrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickTextInputPrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN22QQuickTextInputPrivate9ExtraDataC1Ev',
-          ))
+          QQuickTextInputPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN22QQuickTextInputPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextInputPrivate.ExtraData) -> None:
@@ -946,10 +943,10 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       #  QQuickTextInputPrivate::ExtraData::ExtraData(const
       #      QQuickTextInputPrivate::ExtraData &other)
       self._noteCreation(
-          QQuickTextInputPrivate.ExtraData, lambda: Rituals.call(
+          QQuickTextInputPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickTextInputPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1201,9 +1198,9 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickTextInputPrivate::MaskInputData::MaskInputData()
       self._noteCreation(
-          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.call(
-              'ritual_ZN22QQuickTextInputPrivate13MaskInputDataC1Ev',
-          ))
+          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN22QQuickTextInputPrivate13MaskInputDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextInputPrivate.MaskInputData) -> None:
@@ -1226,10 +1223,10 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       #  QQuickTextInputPrivate::MaskInputData::MaskInputData(const
       #      QQuickTextInputPrivate::MaskInputData &other)
       self._noteCreation(
-          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.call(
+          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickTextInputPrivate13MaskInputDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1281,10 +1278,10 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     """
     #  QQuickTextInputPrivate *QQuickTextInputPrivate::get(QQuickTextInput
     #      *t)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickTextInputPrivate3getEP15QQuickTextInput',
-        CuteMixin._addressOf(t),
-    )
+        CuteMixin._addressOf(t))
     return QQuickTextInputPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4214,9 +4211,8 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     https://doc.qt.io/qt-6/qquicktextinputprivate.html#QQuickTextInputPrivate
     """
     #  QQuickTextInputPrivate::QQuickTextInputPrivate()
-    self._noteCreation(QQuickTextInputPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQuickTextInputPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickTextInputPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTextInputPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

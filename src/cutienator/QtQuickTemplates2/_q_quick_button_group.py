@@ -142,10 +142,9 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQuickButtonGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickButtonGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickButtonGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -176,10 +175,10 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
     """
     #  QQuickButtonGroupAttached
     #      *QQuickButtonGroup::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN17QQuickButtonGroup21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickButtonGroupAttached
     return QQuickButtonGroupAttached._cuteAt(address)
 
@@ -395,10 +394,9 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickButtonGroup::QQuickButtonGroup(QObject *parent)
-    self._noteCreation(QQuickButtonGroup, lambda: Rituals.call(
-        'ritual_ZN17QQuickButtonGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickButtonGroup, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickButtonGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

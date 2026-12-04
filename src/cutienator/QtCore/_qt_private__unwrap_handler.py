@@ -131,9 +131,8 @@ class UnwrapHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtprivate-unwraphandler.html#UnwrapHandler
     """
     #  QtPrivate::UnwrapHandler::UnwrapHandler()
-    self._noteCreation(UnwrapHandler, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate13UnwrapHandlerC1Ev',
-    ))
+    self._noteCreation(UnwrapHandler, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate13UnwrapHandlerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: UnwrapHandler) -> None:
@@ -154,9 +153,9 @@ class UnwrapHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::UnwrapHandler::UnwrapHandler(const QtPrivate::UnwrapHandler
     #      &other)
-    self._noteCreation(UnwrapHandler, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(UnwrapHandler, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

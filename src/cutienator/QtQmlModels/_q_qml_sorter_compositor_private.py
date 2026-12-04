@@ -275,9 +275,8 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
     https://doc.qt.io/qt-6/qqmlsortercompositorprivate.html
     """
     #  QQmlSorterCompositorPrivate::QQmlSorterCompositorPrivate()
-    self._noteCreation(QQmlSorterCompositorPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQmlSorterCompositorPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlSorterCompositorPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN27QQmlSorterCompositorPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

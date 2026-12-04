@@ -157,10 +157,9 @@ class QQuick3DXrController(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DXrController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuick3DXrController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN20QQuick3DXrController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,9 +557,8 @@ class QQuick3DXrController(QQuick3DNode):
     https://doc.qt.io/qt-6/qquick3dxrcontroller.html#QQuick3DXrController
     """
     #  QQuick3DXrController::QQuick3DXrController()
-    self._noteCreation(QQuick3DXrController, lambda: Rituals.call(
-        'ritual_ZN20QQuick3DXrControllerC1Ev',
-    ))
+    self._noteCreation(QQuick3DXrController, lambda: Rituals.callFrom(
+        'QtQuick3DXr', 'ritual_ZN20QQuick3DXrControllerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

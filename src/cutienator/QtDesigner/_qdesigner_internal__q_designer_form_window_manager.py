@@ -137,11 +137,10 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
     """
     #  QString qdesigner_internal::QDesignerFormWindowManager::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormWindowManager2trEPKcS2'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,11 +285,10 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
     """
     #  qdesigner_internal::QDesignerFormWindowManager::
     #      QDesignerFormWindowManager(QObject *parent)
-    self._noteCreation(QDesignerFormWindowManager, lambda: Rituals.call(
+    self._noteCreation(QDesignerFormWindowManager, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormWindowManagerC1EP7QObj'
-        'ect',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,9 +147,8 @@ class QGeoPolygonEager(QGeoPolygon):
     https://doc.qt.io/qt-6/qgeopolygoneager.html#QGeoPolygonEager
     """
     #  QGeoPolygonEager::QGeoPolygonEager()
-    self._noteCreation(QGeoPolygonEager, lambda: Rituals.call(
-        'ritual_ZN16QGeoPolygonEagerC1Ev',
-    ))
+    self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1Ev'))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -169,10 +168,10 @@ class QGeoPolygonEager(QGeoPolygon):
       an element does not fit.
     """
     #  QGeoPolygonEager::QGeoPolygonEager(const QList<QGeoCoordinate> &path)
-    self._noteCreation(QGeoPolygonEager, lambda: Rituals.call(
+    self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPolygonEagerC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path),
-    ))
+        self._valueOf(path)))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygonEager) -> None:
@@ -191,9 +190,9 @@ class QGeoPolygonEager(QGeoPolygon):
       Python's own.
     """
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoPolygonEager &other)
-    self._noteCreation(QGeoPolygonEager, lambda: Rituals.call(
-        'ritual_ZN16QGeoPolygonEagerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoPolygon)
   def __init__(self, other: QGeoPolygon) -> None:
@@ -212,10 +211,9 @@ class QGeoPolygonEager(QGeoPolygon):
       Python's own.
     """
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoPolygon &other)
-    self._noteCreation(QGeoPolygonEager, lambda: Rituals.call(
-        'ritual_ZN16QGeoPolygonEagerC1ERK11QGeoPolygon',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERK11QGeoPolygon',
+        self._valueOf(other)))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -234,9 +232,9 @@ class QGeoPolygonEager(QGeoPolygon):
       own.
     """
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoShape &other)
-    self._noteCreation(QGeoPolygonEager, lambda: Rituals.call(
-        'ritual_ZN16QGeoPolygonEagerC1ERK9QGeoShape', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERK9QGeoShape',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

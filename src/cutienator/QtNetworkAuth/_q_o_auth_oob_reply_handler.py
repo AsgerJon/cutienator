@@ -126,10 +126,9 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
       The text Qt gave back.
     """
     #  QString QOAuthOobReplyHandler::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QOAuthOobReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN21QOAuthOobReplyHandler2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,10 +232,9 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOAuthOobReplyHandler::QOAuthOobReplyHandler(QObject *parent)
-    self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.call(
-        'ritual_ZN21QOAuthOobReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_ZN21QOAuthOobReplyHandlerC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QOAuthOobReplyHandlerPrivate)
   @overload(QOAuthOobReplyHandlerPrivate, QObject)
@@ -268,11 +266,10 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
     """
     #  QOAuthOobReplyHandler::QOAuthOobReplyHandler(
     #      QOAuthOobReplyHandlerPrivate &a0, QObject *parent)
-    self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.call(
+    self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
         'ritual_ZN21QOAuthOobReplyHandlerC1ER28QOAuthOobReplyHandlerPrivate'
-        'P7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
+        'P7QObject', self._addressOf(d), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -202,11 +202,10 @@ class QAccessibleStateChangeEvent(QAccessibleEvent):
     """
     #  QAccessibleStateChangeEvent::QAccessibleStateChangeEvent(QObject *obj,
     #      QAccessible::State state)
-    self._noteCreation(QAccessibleStateChangeEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleStateChangeEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QAccessibleStateChangeEventC1EP7QObjectN11QAccessible5S'
-        'tateE',
-        self._addressOf(obj, 'QObject'), self._valueOf(state),
-    ))
+        'tateE', self._addressOf(obj, 'QObject'), self._valueOf(state)))
 
   @overload(QAccessibleInterface, QAccessible.State)
   def __init__(
@@ -236,11 +235,12 @@ class QAccessibleStateChangeEvent(QAccessibleEvent):
     """
     #  QAccessibleStateChangeEvent::QAccessibleStateChangeEvent(
     #      QAccessibleInterface *iface, QAccessible::State state)
-    self._noteCreation(QAccessibleStateChangeEvent, lambda: Rituals.call(
+    self._noteCreation(QAccessibleStateChangeEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN27QAccessibleStateChangeEventC1EP20QAccessibleInterfaceN1'
         '1QAccessible5StateE',
-        self._addressOf(iface, 'QAccessibleInterface'), self._valueOf(state),
-    ))
+        self._addressOf(iface, 'QAccessibleInterface'),
+        self._valueOf(state)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

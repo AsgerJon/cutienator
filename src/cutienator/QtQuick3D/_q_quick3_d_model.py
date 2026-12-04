@@ -346,9 +346,8 @@ class QQuick3DModel(QQuick3DNode):
       https://doc.qt.io/qt-6/qquick3dmodel-material.html#Material
       """
       #  QQuick3DModel::Material::Material()
-      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.call(
-          'ritual_ZN13QQuick3DModel8MaterialC1Ev',
-      ))
+      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.callFrom(
+          'QtQuick3D', 'ritual_ZN13QQuick3DModel8MaterialC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DModel.Material) -> None:
@@ -368,9 +367,9 @@ class QQuick3DModel(QQuick3DNode):
       """
       #  QQuick3DModel::Material::Material(const QQuick3DModel::Material
       #      &other)
-      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.call(
-          'ritual_ZN13QQuick3DModel8MaterialC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.callFrom(
+          'QtQuick3D', 'ritual_ZN13QQuick3DModel8MaterialC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,10 +433,9 @@ class QQuick3DModel(QQuick3DNode):
       The text Qt gave back.
     """
     #  QString QQuick3DModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuick3DModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN13QQuick3DModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QUrl, QObject)
@@ -471,11 +469,11 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  QString QQuick3DModel::translateMeshSource(const QUrl &source, QObject
     #      *contextObject)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel19translateMeshSourceERK4QUrlP7QObject',
-        CuteMixin._valueOf(source), CuteMixin._addressOf(contextObject,
-        'QObject'),
-    )
+        CuteMixin._valueOf(source),
+        CuteMixin._addressOf(contextObject, 'QObject'))
 
   @staticmethod
   @overload(int, QQuick3DMaterial)
@@ -509,11 +507,10 @@ class QQuick3DModel(QQuick3DNode):
     #  void QQuick3DModel::qmlAppendMaterial(
     #      QQmlListProperty<QQuick3DMaterial> *list, QQuick3DMaterial
     #      *material)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlAppendMaterialEP16QQmlListPropertyI16'
-        'QQuick3DMaterialEPS1_',
-        list, CuteMixin._addressOf(material),
-    )
+        'QQuick3DMaterialEPS1_', list, CuteMixin._addressOf(material))
 
   @staticmethod
   @overload(int, int)
@@ -550,11 +547,10 @@ class QQuick3DModel(QQuick3DNode):
     #  QQuick3DMaterial
     #      *QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial>
     #      *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel13qmlMaterialAtEP16QQmlListPropertyI16QQui'
-        'ck3DMaterialEx',
-        list, index,
-    )
+        'ck3DMaterialEx', list, index)
     from . import QQuick3DMaterial
     return QQuick3DMaterial._cuteAt(address)
 
@@ -580,11 +576,10 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  qsizetype QQuick3DModel::qmlMaterialsCount(
     #      QQmlListProperty<QQuick3DMaterial> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlMaterialsCountEP16QQmlListPropertyI16'
-        'QQuick3DMaterialE',
-        list,
-    )
+        'QQuick3DMaterialE', list)
 
   @staticmethod
   @overload(int)
@@ -608,11 +603,10 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  void QQuick3DModel::qmlClearMaterials(
     #      QQmlListProperty<QQuick3DMaterial> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlClearMaterialsEP16QQmlListPropertyI16'
-        'QQuick3DMaterialE',
-        list,
-    )
+        'QQuick3DMaterialE', list)
 
   @staticmethod
   @overload(int, QQuick3DMorphTarget)
@@ -646,11 +640,11 @@ class QQuick3DModel(QQuick3DNode):
     #  void QQuick3DModel::qmlAppendMorphTarget(
     #      QQmlListProperty<QQuick3DMorphTarget> *list, QQuick3DMorphTarget
     #      *morphTarget)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlAppendMorphTargetEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetEPS1_',
-        list, CuteMixin._addressOf(morphTarget),
-    )
+        'I19QQuick3DMorphTargetEPS1_', list,
+        CuteMixin._addressOf(morphTarget))
 
   @staticmethod
   @overload(int, int)
@@ -687,11 +681,10 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  QQuick3DMorphTarget *QQuick3DModel::qmlMorphTargetAt(
     #      QQmlListProperty<QQuick3DMorphTarget> *list, qsizetype index)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel16qmlMorphTargetAtEP16QQmlListPropertyI19Q'
-        'Quick3DMorphTargetEx',
-        list, index,
-    )
+        'Quick3DMorphTargetEx', list, index)
     from . import QQuick3DMorphTarget
     return QQuick3DMorphTarget._cuteAt(address)
 
@@ -717,11 +710,10 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  qsizetype QQuick3DModel::qmlMorphTargetsCount(
     #      QQmlListProperty<QQuick3DMorphTarget> *list)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlMorphTargetsCountEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetE',
-        list,
-    )
+        'I19QQuick3DMorphTargetE', list)
 
   @staticmethod
   @overload(int)
@@ -745,11 +737,10 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  void QQuick3DModel::qmlClearMorphTargets(
     #      QQmlListProperty<QQuick3DMorphTarget> *list)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlClearMorphTargetsEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetE',
-        list,
-    )
+        'I19QQuick3DMorphTargetE', list)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2399,10 +2390,9 @@ class QQuick3DModel(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DModel::QQuick3DModel(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DModel, lambda: Rituals.call(
-        'ritual_ZN13QQuick3DModelC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuick3DModel, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN13QQuick3DModelC1EP12QQuick3DNode',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

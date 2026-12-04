@@ -123,10 +123,9 @@ class QVBarModelMapper(QBarModelMapper):
       The text Qt gave back.
     """
     #  QString QVBarModelMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QVBarModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QVBarModelMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,10 +413,9 @@ class QVBarModelMapper(QBarModelMapper):
       object. May be left out, as in Qt: it is then None.
     """
     #  QVBarModelMapper::QVBarModelMapper(QObject *parent)
-    self._noteCreation(QVBarModelMapper, lambda: Rituals.call(
-        'ritual_ZN16QVBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QVBarModelMapper, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN16QVBarModelMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

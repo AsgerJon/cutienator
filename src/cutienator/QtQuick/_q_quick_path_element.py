@@ -131,10 +131,9 @@ class QQuickPathElement(QObject):
       The text Qt gave back.
     """
     #  QString QQuickPathElement::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickPathElement2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathElement2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,10 +225,9 @@ class QQuickPathElement(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPathElement::QQuickPathElement(QObject *parent)
-    self._noteCreation(QQuickPathElement, lambda: Rituals.call(
-        'ritual_ZN17QQuickPathElementC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPathElement, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickPathElementC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

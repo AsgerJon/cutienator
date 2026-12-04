@@ -163,12 +163,12 @@ class QPlatformWindow(QPlatformSurface):
     #      QScreen **resultingScreenReturn)
     resultingScreenReturn = CuteMixin._memoryOf(
         resultingScreenReturn, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformWindow15initialGeometryEPK7QWindowRK5QRectiiPP'
-        'K7QScreen',
-        CuteMixin._addressOf(w), CuteMixin._valueOf(initialGeometry),
-        defaultWidth, defaultHeight, resultingScreenReturn[0],
-    )
+        'K7QScreen', CuteMixin._addressOf(w),
+        CuteMixin._valueOf(initialGeometry), defaultWidth, defaultHeight,
+        resultingScreenReturn[0])
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -205,11 +205,10 @@ class QPlatformWindow(QPlatformSurface):
     """
     #  QRectF QPlatformWindow::closestAcceptableGeometry(const QWindow *w,
     #      const QRectF &nativeRect)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPlatformWindow25closestAcceptableGeometryEPK7QWindowRK'
-        '6QRectF',
-        CuteMixin._addressOf(w), CuteMixin._valueOf(nativeRect),
-    )
+        '6QRectF', CuteMixin._addressOf(w), CuteMixin._valueOf(nativeRect))
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -240,10 +239,10 @@ class QPlatformWindow(QPlatformSurface):
     """
     #  QString QPlatformWindow::formatWindowTitle(const QString &title, const
     #      QString &separator)
-    return Rituals.call(
-        'ritual_ZN15QPlatformWindow17formatWindowTitleERK7QStringS2_',
-        title, separator,
-    )
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN15QPlatformWindow17formatWindowTitleERK7QStringS2_', title,
+        separator)
 
   @staticmethod
   @overload(QSize)
@@ -268,10 +267,9 @@ class QPlatformWindow(QPlatformSurface):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QPlatformWindow::constrainWindowSize(const QSize &size)
-    address = Rituals.call(
-        'ritual_ZN15QPlatformWindow19constrainWindowSizeERK5QSize',
-        CuteMixin._valueOf(size),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformWindow19constrainWindowSizeERK5QSize',
+        CuteMixin._valueOf(size))
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -292,10 +290,9 @@ class QPlatformWindow(QPlatformSurface):
       object.
     """
     #  bool QPlatformWindow::isSubWindow(const QWindow *window)
-    return Rituals.call(
-        'ritual_ZN15QPlatformWindow11isSubWindowEPK7QWindow',
-        CuteMixin._addressOf(window),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformWindow11isSubWindowEPK7QWindow',
+        CuteMixin._addressOf(window))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1569,9 +1566,9 @@ class QPlatformWindow(QPlatformSurface):
       object.
     """
     #  QPlatformWindow::QPlatformWindow(QWindow *window)
-    self._noteCreation(QPlatformWindow, lambda: Rituals.call(
-        'ritual_ZN15QPlatformWindowC1EP7QWindow', self._addressOf(window),
-    ))
+    self._noteCreation(QPlatformWindow, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPlatformWindowC1EP7QWindow',
+        self._addressOf(window)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

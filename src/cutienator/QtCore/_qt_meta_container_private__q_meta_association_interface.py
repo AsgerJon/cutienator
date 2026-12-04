@@ -474,9 +474,9 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     """
     #  QtMetaContainerPrivate::QMetaAssociationInterface::
     #      QMetaAssociationInterface()
-    self._noteCreation(QMetaAssociationInterface, lambda: Rituals.call(
-        'ritual_ZN22QtMetaContainerPrivate25QMetaAssociationInterfaceC1Ev',
-    ))
+    self._noteCreation(QMetaAssociationInterface, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN22QtMetaContainerPrivate25QMetaAssociationInterfaceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMetaAssociationInterface) -> None:
@@ -501,11 +501,10 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     #  QtMetaContainerPrivate::QMetaAssociationInterface::
     #      QMetaAssociationInterface(const
     #      QtMetaContainerPrivate::QMetaAssociationInterface &other)
-    self._noteCreation(QMetaAssociationInterface, lambda: Rituals.call(
+    self._noteCreation(QMetaAssociationInterface, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN22QtMetaContainerPrivate25QMetaAssociationInterfaceC1ERKS'
-        '0_',
-        self._valueOf(other),
-    ))
+        '0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -152,10 +152,9 @@ class QTableWidget(QTableView):
       The text Qt gave back.
     """
     #  QString QTableWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QTableWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QTableWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1358,9 +1357,9 @@ class QTableWidget(QTableView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTableWidget::QTableWidget(QWidget *parent)
-    self._noteCreation(QTableWidget, lambda: Rituals.call(
-        'ritual_ZN12QTableWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QTableWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QTableWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   @overload(int, int)
   @overload(int, int, QWidget)
@@ -1391,10 +1390,9 @@ class QTableWidget(QTableView):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTableWidget::QTableWidget(int rows, int columns, QWidget *parent)
-    self._noteCreation(QTableWidget, lambda: Rituals.call(
-        'ritual_ZN12QTableWidgetC1EiiP7QWidget',
-        rows, columns, self._addressOf(parent),
-    ))
+    self._noteCreation(QTableWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QTableWidgetC1EiiP7QWidget', rows, columns,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

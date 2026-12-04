@@ -146,11 +146,11 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextTableCellFormat QTextOdfWriter::mergeFormats(const
     #      QTextTableCellFormat &cell, const QTextTableFormat &table)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN14QTextOdfWriter12mergeFormatsERK20QTextTableCellFormatRK'
-        '16QTextTableFormat',
-        CuteMixin._valueOf(cell), CuteMixin._valueOf(table),
-    )
+        '16QTextTableFormat', CuteMixin._valueOf(cell),
+        CuteMixin._valueOf(table))
     from . import QTextTableCellFormat
     return QTextTableCellFormat._cuteOwning(address)
 
@@ -502,10 +502,9 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextOdfWriter::QTextOdfWriter(const QTextDocument &document,
     #      QIODevice *device)
-    self._noteCreation(QTextOdfWriter, lambda: Rituals.call(
-        'ritual_ZN14QTextOdfWriterC1ERK13QTextDocumentP9QIODevice',
-        self._addressOf(document), self._addressOf(device),
-    ))
+    self._noteCreation(QTextOdfWriter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextOdfWriterC1ERK13QTextDocumentP9QIODevice',
+        self._addressOf(document), self._addressOf(device)))
 
   @overload(THIS)
   def __init__(self, other: QTextOdfWriter) -> None:
@@ -523,9 +522,8 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QTextOdfWriter::QTextOdfWriter(const QTextOdfWriter &other)
-    self._noteCreation(QTextOdfWriter, lambda: Rituals.call(
-        'ritual_ZN14QTextOdfWriterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTextOdfWriter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QTextOdfWriterC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

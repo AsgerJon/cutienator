@@ -159,9 +159,8 @@ class DispatchCompute(Qt3DRender.Render.FrameGraphNode):
     https://doc.qt.io/qt-6/qt3drender-render-dispatchcompute.html
     """
     #  Qt3DRender::Render::DispatchCompute::DispatchCompute()
-    self._noteCreation(DispatchCompute, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render15DispatchComputeC1Ev',
-    ))
+    self._noteCreation(DispatchCompute, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15DispatchComputeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

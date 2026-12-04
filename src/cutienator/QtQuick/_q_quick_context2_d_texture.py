@@ -490,12 +490,12 @@ class QQuickContext2DTexture(QObject):
       #      QSize &cSize, const QSize &tSize, const QRect &cWindow, const
       #      QRect &dRect, bool sm, bool aa)
       self._noteCreation(
-          QQuickContext2DTexture.CanvasChangeEvent, lambda: Rituals.call(
+          QQuickContext2DTexture.CanvasChangeEvent, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickContext2DTexture17CanvasChangeEventC1ERK5QS'
-              'izeS3_RK5QRectS6_bb',
-              self._valueOf(cSize), self._valueOf(tSize),
-              self._valueOf(cWindow), self._valueOf(dRect), sm, aa,
-          ))
+              'izeS3_RK5QRectS6_bb', self._valueOf(cSize),
+              self._valueOf(tSize), self._valueOf(cWindow),
+              self._valueOf(dRect), sm, aa))
 
     @overload(THIS)
     def __init__(
@@ -521,10 +521,10 @@ class QQuickContext2DTexture(QObject):
       #  QQuickContext2DTexture::CanvasChangeEvent::CanvasChangeEvent(const
       #      QQuickContext2DTexture::CanvasChangeEvent &other)
       self._noteCreation(
-          QQuickContext2DTexture.CanvasChangeEvent, lambda: Rituals.call(
+          QQuickContext2DTexture.CanvasChangeEvent, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickContext2DTexture17CanvasChangeEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -725,11 +725,10 @@ class QQuickContext2DTexture(QObject):
       #  QQuickContext2DTexture::PaintEvent::PaintEvent(
       #      QQuickContext2DCommandBuffer *b)
       self._noteCreation(
-          QQuickContext2DTexture.PaintEvent, lambda: Rituals.call(
+          QQuickContext2DTexture.PaintEvent, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickContext2DTexture10PaintEventC1EP28QQuickCon'
-              'text2DCommandBuffer',
-              self._addressOf(b),
-          ))
+              'text2DCommandBuffer', self._addressOf(b)))
 
     @overload(THIS)
     def __init__(self, other: QQuickContext2DTexture.PaintEvent) -> None:
@@ -752,10 +751,10 @@ class QQuickContext2DTexture(QObject):
       #  QQuickContext2DTexture::PaintEvent::PaintEvent(const
       #      QQuickContext2DTexture::PaintEvent &other)
       self._noteCreation(
-          QQuickContext2DTexture.PaintEvent, lambda: Rituals.call(
+          QQuickContext2DTexture.PaintEvent, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN22QQuickContext2DTexture10PaintEventC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,10 +808,10 @@ class QQuickContext2DTexture(QObject):
     """
     #  QRect QQuickContext2DTexture::tiledRect(const QRectF &window, const
     #      QSize &tileSize)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN22QQuickContext2DTexture9tiledRectERK6QRectFRK5QSize',
-        CuteMixin._valueOf(window), CuteMixin._valueOf(tileSize),
-    )
+        CuteMixin._valueOf(window), CuteMixin._valueOf(tileSize))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 

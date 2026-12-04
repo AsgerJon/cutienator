@@ -149,11 +149,11 @@ class DeleteContainerWidgetPageCommand(qdesigner_internal.ContainerWidgetCommand
     #      DeleteContainerWidgetPageCommand(QDesignerFormWindowInterface
     #      *formWindow)
     self._noteCreation(
-        DeleteContainerWidgetPageCommand, lambda: Rituals.call(
+        DeleteContainerWidgetPageCommand, lambda: Rituals.callFrom(
+            'QtDesigner',
             'ritual_ZN18qdesigner_internal32DeleteContainerWidgetPageComman'
             'dC1EP28QDesignerFormWindowInterface',
-            self._addressOf(formWindow),
-        ))
+            self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

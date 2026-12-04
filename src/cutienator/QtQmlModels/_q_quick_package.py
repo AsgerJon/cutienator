@@ -127,10 +127,9 @@ class QQuickPackage(QObject):
       The text Qt gave back.
     """
     #  QString QQuickPackage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QQuickPackage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN13QQuickPackage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -161,10 +160,10 @@ class QQuickPackage(QObject):
     """
     #  QQuickPackageAttached *QQuickPackage::qmlAttachedProperties(QObject
     #      *a0)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN13QQuickPackage21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'),
-    )
+        CuteMixin._addressOf(o, 'QObject'))
     from . import QQuickPackageAttached
     return QQuickPackageAttached._cuteAt(address)
 
@@ -251,10 +250,9 @@ class QQuickPackage(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPackage::QQuickPackage(QObject *parent)
-    self._noteCreation(QQuickPackage, lambda: Rituals.call(
-        'ritual_ZN13QQuickPackageC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPackage, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN13QQuickPackageC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

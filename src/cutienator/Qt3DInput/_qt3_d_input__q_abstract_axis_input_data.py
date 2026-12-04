@@ -170,9 +170,8 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinputdata.html
     """
     #  Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData()
-    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1Ev',
-    ))
+    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractAxisInputData) -> None:
@@ -194,10 +193,9 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData(const
     #      Qt3DInput::QAbstractAxisInputData &other)
-    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

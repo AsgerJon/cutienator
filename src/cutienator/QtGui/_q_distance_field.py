@@ -440,9 +440,8 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#QDistanceField
     """
     #  QDistanceField::QDistanceField()
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1Ev',
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1Ev'))
 
   @overload(int, int)
   def __init__(self, width: int, height: int) -> None:
@@ -462,9 +461,8 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QDistanceField::QDistanceField(int width, int height)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1Eii', width, height,
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1Eii', width, height))
 
   @overload(QRawFont, int)
   @overload(QRawFont, int, bool)
@@ -496,10 +494,9 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     """
     #  QDistanceField::QDistanceField(const QRawFont &font, glyph_t glyph,
     #      bool doubleResolution)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1ERK8QRawFontjb',
-        self._valueOf(font), glyph, doubleResolution,
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1ERK8QRawFontjb',
+        self._valueOf(font), glyph, doubleResolution))
 
   @overload(QFontEngine, int)
   @overload(NoneType, int)
@@ -533,10 +530,9 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     """
     #  QDistanceField::QDistanceField(QFontEngine *fontEngine, glyph_t glyph,
     #      bool doubleResolution)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1EP11QFontEnginejb',
-        self._addressOf(fontEngine), glyph, doubleResolution,
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1EP11QFontEnginejb',
+        self._addressOf(fontEngine), glyph, doubleResolution))
 
   @overload(QPainterPath, int)
   @overload(QPainterPath, int, bool)
@@ -568,10 +564,9 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     """
     #  QDistanceField::QDistanceField(const QPainterPath &path, glyph_t
     #      glyph, bool doubleResolution)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1ERK12QPainterPathjb',
-        self._valueOf(path), glyph, doubleResolution,
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1ERK12QPainterPathjb',
+        self._valueOf(path), glyph, doubleResolution))
 
   @overload(QSize, QPainterPath, int)
   @overload(QSize, QPainterPath, int, bool)
@@ -607,10 +602,9 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     """
     #  QDistanceField::QDistanceField(QSize size, const QPainterPath &path,
     #      glyph_t glyph, bool doubleResolution)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1E5QSizeRK12QPainterPathjb',
-        self._valueOf(size), self._valueOf(path), glyph, doubleResolution,
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1E5QSizeRK12QPainterPathjb',
+        self._valueOf(size), self._valueOf(path), glyph, doubleResolution))
 
   @overload(QDistanceFieldData)
   @overload(NoneType)
@@ -630,10 +624,9 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDistanceField::QDistanceField(QDistanceFieldData *data)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1EP18QDistanceFieldData',
-        self._addressOf(data),
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1EP18QDistanceFieldData',
+        self._addressOf(data)))
 
   @overload(THIS)
   def __init__(self, other: QDistanceField) -> None:
@@ -651,9 +644,8 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QDistanceField::QDistanceField(const QDistanceField &other)
-    self._noteCreation(QDistanceField, lambda: Rituals.call(
-        'ritual_ZN14QDistanceFieldC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDistanceField, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QDistanceFieldC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

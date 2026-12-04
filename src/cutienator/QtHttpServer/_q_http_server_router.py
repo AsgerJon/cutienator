@@ -171,10 +171,10 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QHttpServerRouter::QHttpServerRouter(QAbstractHttpServer *server)
-    self._noteCreation(QHttpServerRouter, lambda: Rituals.call(
+    self._noteCreation(QHttpServerRouter, lambda: Rituals.callFrom(
+        'QtHttpServer',
         'ritual_ZN17QHttpServerRouterC1EP19QAbstractHttpServer',
-        self._addressOf(server),
-    ))
+        self._addressOf(server)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

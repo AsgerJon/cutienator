@@ -4867,10 +4867,10 @@ class KeyboardDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
         """
         #  Qt3DInput::Input::KeyboardDevice::KeyStates::Buttons::Buttons()
         self._noteCreation(
-            KeyboardDevice.KeyStates.Buttons, lambda: Rituals.call(
+            KeyboardDevice.KeyStates.Buttons, lambda: Rituals.callFrom(
+                'Qt3DInput',
                 'ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7Button'
-                'sC1Ev',
-            ))
+                'sC1Ev'))
 
       @overload(THIS)
       def __init__(self, other: KeyboardDevice.KeyStates.Buttons) -> None:
@@ -4895,11 +4895,10 @@ class KeyboardDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
         #      const Qt3DInput::Input::KeyboardDevice::KeyStates::Buttons
         #      &other)
         self._noteCreation(
-            KeyboardDevice.KeyStates.Buttons, lambda: Rituals.call(
+            KeyboardDevice.KeyStates.Buttons, lambda: Rituals.callFrom(
+                'Qt3DInput',
                 'ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7Button'
-                'sC1ERKS3_',
-                self._valueOf(other),
-            ))
+                'sC1ERKS3_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4991,9 +4990,9 @@ class KeyboardDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
       https://doc.qt.io/qt-6/qt3dinput-input-keyboarddevice-keystates.html
       """
       #  Qt3DInput::Input::KeyboardDevice::KeyStates::KeyStates()
-      self._noteCreation(KeyboardDevice.KeyStates, lambda: Rituals.call(
-          'ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesC1Ev',
-      ))
+      self._noteCreation(KeyboardDevice.KeyStates, lambda: Rituals.callFrom(
+          'Qt3DInput',
+          'ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: KeyboardDevice.KeyStates) -> None:
@@ -5016,10 +5015,10 @@ class KeyboardDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
       """
       #  Qt3DInput::Input::KeyboardDevice::KeyStates::KeyStates(const
       #      Qt3DInput::Input::KeyboardDevice::KeyStates &other)
-      self._noteCreation(KeyboardDevice.KeyStates, lambda: Rituals.call(
+      self._noteCreation(KeyboardDevice.KeyStates, lambda: Rituals.callFrom(
+          'Qt3DInput',
           'ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesC1ERKS2_',
-          self._valueOf(other),
-      ))
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5434,9 +5433,8 @@ class KeyboardDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     https://doc.qt.io/qt-6/qt3dinput-input-keyboarddevice.html#KeyboardDevice
     """
     #  Qt3DInput::Input::KeyboardDevice::KeyboardDevice()
-    self._noteCreation(KeyboardDevice, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput5Input14KeyboardDeviceC1Ev',
-    ))
+    self._noteCreation(KeyboardDevice, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input14KeyboardDeviceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

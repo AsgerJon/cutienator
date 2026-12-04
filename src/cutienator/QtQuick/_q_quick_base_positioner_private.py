@@ -486,9 +486,9 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
       """
       #  QQuickBasePositionerPrivate::ExtraData::ExtraData()
       self._noteCreation(
-          QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.call(
-              'ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1Ev',
-          ))
+          QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick',
+              'ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuickBasePositionerPrivate.ExtraData) -> None:
@@ -511,10 +511,10 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
       #  QQuickBasePositionerPrivate::ExtraData::ExtraData(const
       #      QQuickBasePositionerPrivate::ExtraData &other)
       self._noteCreation(
-          QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.call(
+          QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.callFrom(
+              'QtQuick',
               'ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,11 +572,10 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     #  Qt::LayoutDirection
     #      QQuickBasePositionerPrivate::getLayoutDirection(const
     #      QQuickBasePositioner *positioner)
-    return Qt.LayoutDirection(Rituals.call(
+    return Qt.LayoutDirection(Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QQuickBasePositionerPrivate18getLayoutDirectionEPK20QQu'
-        'ickBasePositioner',
-        CuteMixin._addressOf(positioner),
-    ))
+        'ickBasePositioner', CuteMixin._addressOf(positioner)))
 
   @staticmethod
   @overload(QQuickBasePositioner)
@@ -610,11 +609,10 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     #  Qt::LayoutDirection
     #      QQuickBasePositionerPrivate::getEffectiveLayoutDirection(const
     #      QQuickBasePositioner *positioner)
-    return Qt.LayoutDirection(Rituals.call(
+    return Qt.LayoutDirection(Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN27QQuickBasePositionerPrivate27getEffectiveLayoutDirectio'
-        'nEPK20QQuickBasePositioner',
-        CuteMixin._addressOf(positioner),
-    ))
+        'nEPK20QQuickBasePositioner', CuteMixin._addressOf(positioner)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1056,9 +1054,8 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     https://doc.qt.io/qt-6/qquickbasepositionerprivate.html
     """
     #  QQuickBasePositionerPrivate::QQuickBasePositionerPrivate()
-    self._noteCreation(QQuickBasePositionerPrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickBasePositionerPrivateC1Ev',
-    ))
+    self._noteCreation(QQuickBasePositionerPrivate, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN27QQuickBasePositionerPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

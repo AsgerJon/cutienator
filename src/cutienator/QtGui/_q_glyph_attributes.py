@@ -212,9 +212,8 @@ class QGlyphAttributes(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qglyphattributes.html#QGlyphAttributes
     """
     #  QGlyphAttributes::QGlyphAttributes()
-    self._noteCreation(QGlyphAttributes, lambda: Rituals.call(
-        'ritual_ZN16QGlyphAttributesC1Ev',
-    ))
+    self._noteCreation(QGlyphAttributes, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QGlyphAttributesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGlyphAttributes) -> None:
@@ -233,9 +232,8 @@ class QGlyphAttributes(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGlyphAttributes::QGlyphAttributes(const QGlyphAttributes &other)
-    self._noteCreation(QGlyphAttributes, lambda: Rituals.call(
-        'ritual_ZN16QGlyphAttributesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGlyphAttributes, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QGlyphAttributesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

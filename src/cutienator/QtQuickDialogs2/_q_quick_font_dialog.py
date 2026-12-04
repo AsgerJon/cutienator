@@ -135,10 +135,9 @@ class QQuickFontDialog(QQuickAbstractDialog):
       The text Qt gave back.
     """
     #  QString QQuickFontDialog::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickFontDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2', 'ritual_ZN16QQuickFontDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -156,9 +155,9 @@ class QQuickFontDialog(QQuickAbstractDialog):
       no object.
     """
     #  const QMetaObject *QQuickFontDialog::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN16QQuickFontDialog20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQuickDialogs2',
+        'ritual_ZN16QQuickFontDialog20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -416,10 +415,9 @@ class QQuickFontDialog(QQuickAbstractDialog):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickFontDialog::QQuickFontDialog(QObject *parent)
-    self._noteCreation(QQuickFontDialog, lambda: Rituals.call(
-        'ritual_ZN16QQuickFontDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickFontDialog, lambda: Rituals.callFrom(
+        'QtQuickDialogs2', 'ritual_ZN16QQuickFontDialogC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

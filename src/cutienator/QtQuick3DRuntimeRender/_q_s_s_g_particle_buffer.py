@@ -512,9 +512,8 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgparticlebuffer.html#QSSGParticleBuffer
     """
     #  QSSGParticleBuffer::QSSGParticleBuffer()
-    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.call(
-        'ritual_ZN18QSSGParticleBufferC1Ev',
-    ))
+    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGParticleBufferC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGParticleBuffer) -> None:
@@ -535,9 +534,9 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGParticleBuffer::QSSGParticleBuffer(const QSSGParticleBuffer
     #      &other)
-    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.call(
-        'ritual_ZN18QSSGParticleBufferC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGParticleBufferC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

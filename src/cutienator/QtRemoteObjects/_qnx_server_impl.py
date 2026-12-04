@@ -128,10 +128,9 @@ class QnxServerImpl(QConnectionAbstractServer):
       The text Qt gave back.
     """
     #  QString QnxServerImpl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QnxServerImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN13QnxServerImpl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,10 +252,9 @@ class QnxServerImpl(QConnectionAbstractServer):
       object.
     """
     #  QnxServerImpl::QnxServerImpl(QObject *parent)
-    self._noteCreation(QnxServerImpl, lambda: Rituals.call(
-        'ritual_ZN13QnxServerImplC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QnxServerImpl, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN13QnxServerImplC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

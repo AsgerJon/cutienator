@@ -205,10 +205,9 @@ class ChartPresenter(QObject):
       The text Qt gave back.
     """
     #  QString ChartPresenter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14ChartPresenter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ChartPresenter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QFont, str)
@@ -241,10 +240,10 @@ class ChartPresenter(QObject):
     """
     #  QRectF ChartPresenter::textBoundingRect(const QFont &font, const
     #      QString &text, qreal angle)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14ChartPresenter16textBoundingRectERK5QFontRK7QStringd',
-        CuteMixin._valueOf(font), text, angle,
-    )
+        CuteMixin._valueOf(font), text, angle)
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -296,12 +295,11 @@ class ChartPresenter(QObject):
     #  QString ChartPresenter::truncatedText(const QFont &font, const QString
     #      &text, qreal angle, qreal maxWidth, qreal maxHeight, QRectF
     #      &boundingRect)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN14ChartPresenter13truncatedTextERK5QFontRK7QStringdddR6QR'
-        'ectF',
-        CuteMixin._valueOf(font), text, angle, maxWidth, maxHeight,
-        CuteMixin._addressOf(boundingRect),
-    )
+        'ectF', CuteMixin._valueOf(font), text, angle, maxWidth, maxHeight,
+        CuteMixin._addressOf(boundingRect))
 
   @staticmethod
   def textMargin() -> float:
@@ -311,7 +309,8 @@ class ChartPresenter(QObject):
     Qt's own words: https://doc.qt.io/qt-6/chartpresenter.html#textMargin
     """
     #  qreal ChartPresenter::textMargin()
-    return Rituals.call('ritual_ZN14ChartPresenter10textMarginEv')
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ChartPresenter10textMarginEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1700,10 +1699,9 @@ class ChartPresenter(QObject):
       Passed on as its number.
     """
     #  ChartPresenter::ChartPresenter(QChart *chart, QChart::ChartType type)
-    self._noteCreation(ChartPresenter, lambda: Rituals.call(
-        'ritual_ZN14ChartPresenterC1EP6QChartNS0_9ChartTypeE',
-        self._addressOf(chart), type.value,
-    ))
+    self._noteCreation(ChartPresenter, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN14ChartPresenterC1EP6QChartNS0_9ChartTypeE',
+        self._addressOf(chart), type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

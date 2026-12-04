@@ -119,10 +119,9 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
     """
     #  QString QDBusPendingCallWatcher::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QDBusPendingCallWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN23QDBusPendingCallWatcher2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,11 +227,11 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
     """
     #  QDBusPendingCallWatcher::QDBusPendingCallWatcher(const
     #      QDBusPendingCall &call, QObject *parent)
-    self._noteCreation(QDBusPendingCallWatcher, lambda: Rituals.call(
+    self._noteCreation(QDBusPendingCallWatcher, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN23QDBusPendingCallWatcherC1ERK16QDBusPendingCallP7QObject',
-        self._valueOf(call, 'QDBusPendingCall'), self._addressOf(parent,
-        'QObject'),
-    ))
+        self._valueOf(call, 'QDBusPendingCall'),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

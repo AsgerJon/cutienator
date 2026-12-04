@@ -150,10 +150,9 @@ class QSGRenderLoop(QObject):
       The text Qt gave back.
     """
     #  QString QSGRenderLoop::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QSGRenderLoop2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGRenderLoop2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QSGRenderLoop]:
@@ -170,7 +169,8 @@ class QSGRenderLoop(QObject):
       no object.
     """
     #  QSGRenderLoop *QSGRenderLoop::instance()
-    address = Rituals.call('ritual_ZN13QSGRenderLoop8instanceEv')
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGRenderLoop8instanceEv')
     return QSGRenderLoop._cuteAt(address)
 
   @staticmethod
@@ -190,10 +190,9 @@ class QSGRenderLoop(QObject):
       object.
     """
     #  void QSGRenderLoop::setInstance(QSGRenderLoop *instance)
-    Rituals.call(
-        'ritual_ZN13QSGRenderLoop11setInstanceEPS_',
-        CuteMixin._addressOf(instance),
-    )
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGRenderLoop11setInstanceEPS_',
+        CuteMixin._addressOf(instance))
 
   @staticmethod
   def cleanup() -> None:
@@ -203,7 +202,7 @@ class QSGRenderLoop(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#cleanup
     """
     #  void QSGRenderLoop::cleanup()
-    Rituals.call('ritual_ZN13QSGRenderLoop7cleanupEv')
+    Rituals.callFrom('QtQuick', 'ritual_ZN13QSGRenderLoop7cleanupEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,9 +559,8 @@ class QSGRenderLoop(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#QSGRenderLoop
     """
     #  QSGRenderLoop::QSGRenderLoop()
-    self._noteCreation(QSGRenderLoop, lambda: Rituals.call(
-        'ritual_ZN13QSGRenderLoopC1Ev',
-    ))
+    self._noteCreation(QSGRenderLoop, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN13QSGRenderLoopC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

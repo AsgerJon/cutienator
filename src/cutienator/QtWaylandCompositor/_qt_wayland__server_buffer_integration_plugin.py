@@ -127,10 +127,10 @@ class ServerBufferIntegrationPlugin(QObject):
     """
     #  QString QtWayland::ServerBufferIntegrationPlugin::tr(const char *s,
     #      const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN9QtWayland29ServerBufferIntegrationPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,10 +235,11 @@ class ServerBufferIntegrationPlugin(QObject):
     """
     #  QtWayland::ServerBufferIntegrationPlugin::
     #      ServerBufferIntegrationPlugin(QObject *parent)
-    self._noteCreation(ServerBufferIntegrationPlugin, lambda: Rituals.call(
-        'ritual_ZN9QtWayland29ServerBufferIntegrationPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        ServerBufferIntegrationPlugin, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN9QtWayland29ServerBufferIntegrationPluginC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

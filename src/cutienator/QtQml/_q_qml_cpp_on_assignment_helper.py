@@ -106,12 +106,12 @@ class QQmlCppOnAssignmentHelper(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlCppOnAssignmentHelper::set(QQmlPropertyValueInterceptor
     #      *interceptor, const QQmlProperty &property)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN25QQmlCppOnAssignmentHelper3setEP28QQmlPropertyValueInter'
         'ceptorRK12QQmlProperty',
         CuteMixin._addressOf(interceptor, 'QQmlPropertyValueInterceptor'),
-        CuteMixin._valueOf(property),
-    )
+        CuteMixin._valueOf(property))
 
   @staticmethod
   @overload(QQmlPropertyValueSource, QQmlProperty)
@@ -138,12 +138,12 @@ class QQmlCppOnAssignmentHelper(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlCppOnAssignmentHelper::set(QQmlPropertyValueSource
     #      *valueSource, const QQmlProperty &property)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQml',
         'ritual_ZN25QQmlCppOnAssignmentHelper3setEP23QQmlPropertyValueSourc'
         'eRK12QQmlProperty',
         CuteMixin._addressOf(valueSource, 'QQmlPropertyValueSource'),
-        CuteMixin._valueOf(property),
-    )
+        CuteMixin._valueOf(property))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,9 +209,8 @@ class QQmlCppOnAssignmentHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlcpponassignmenthelper.html
     """
     #  QQmlCppOnAssignmentHelper::QQmlCppOnAssignmentHelper()
-    self._noteCreation(QQmlCppOnAssignmentHelper, lambda: Rituals.call(
-        'ritual_ZN25QQmlCppOnAssignmentHelperC1Ev',
-    ))
+    self._noteCreation(QQmlCppOnAssignmentHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlCppOnAssignmentHelperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlCppOnAssignmentHelper) -> None:
@@ -232,9 +231,9 @@ class QQmlCppOnAssignmentHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlCppOnAssignmentHelper::QQmlCppOnAssignmentHelper(const
     #      QQmlCppOnAssignmentHelper &other)
-    self._noteCreation(QQmlCppOnAssignmentHelper, lambda: Rituals.call(
-        'ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlCppOnAssignmentHelper, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

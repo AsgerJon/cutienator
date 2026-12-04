@@ -122,10 +122,9 @@ class QHelpEngine(QHelpEngineCore):
       The text Qt gave back.
     """
     #  QString QHelpEngine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QHelpEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN11QHelpEngine2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,10 +261,9 @@ class QHelpEngine(QHelpEngineCore):
     """
     #  QHelpEngine::QHelpEngine(const QString &collectionFile, QObject
     #      *parent)
-    self._noteCreation(QHelpEngine, lambda: Rituals.call(
-        'ritual_ZN11QHelpEngineC1ERK7QStringP7QObject',
-        collectionFile, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHelpEngine, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN11QHelpEngineC1ERK7QStringP7QObject',
+        collectionFile, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

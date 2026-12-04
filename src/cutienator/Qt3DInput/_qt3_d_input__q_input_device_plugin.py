@@ -122,10 +122,9 @@ class QInputDevicePlugin(QObject):
     """
     #  QString Qt3DInput::QInputDevicePlugin::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput18QInputDevicePlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputDevicePlugin2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,10 +226,9 @@ class QInputDevicePlugin(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DInput::QInputDevicePlugin::QInputDevicePlugin(QObject *parent)
-    self._noteCreation(QInputDevicePlugin, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput18QInputDevicePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QInputDevicePlugin, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputDevicePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

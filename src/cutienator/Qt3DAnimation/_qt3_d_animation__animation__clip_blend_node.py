@@ -455,11 +455,10 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     """
     #  Qt3DAnimation::Animation::ClipBlendNode::ClipBlendNode(BlendType
     #      blendType)
-    self._noteCreation(ClipBlendNode, lambda: Rituals.call(
+    self._noteCreation(ClipBlendNode, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation13ClipBlendNodeC1ENS1_9BlendType'
-        'E',
-        blendType.value,
-    ))
+        'E', blendType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

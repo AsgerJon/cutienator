@@ -129,10 +129,9 @@ class QQuickHeaderViewBase(QQuickTableView):
       The text Qt gave back.
     """
     #  QString QQuickHeaderViewBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickHeaderViewBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN20QQuickHeaderViewBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,10 +260,10 @@ class QQuickHeaderViewBase(QQuickTableView):
     """
     #  QQuickHeaderViewBase::QQuickHeaderViewBase(Qt::Orientation orient,
     #      QQuickItem *parent)
-    self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.call(
+    self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickHeaderViewBaseC1EN2Qt11OrientationEP10QQuickItem',
-        orient.value, self._addressOf(parent),
-    ))
+        orient.value, self._addressOf(parent)))
 
   @overload(QQuickHeaderViewBasePrivate, QQuickItem)
   @overload(QQuickHeaderViewBasePrivate, NoneType)
@@ -294,11 +293,10 @@ class QQuickHeaderViewBase(QQuickTableView):
     """
     #  QQuickHeaderViewBase::QQuickHeaderViewBase(QQuickHeaderViewBasePrivate
     #      &dd, QQuickItem *parent)
-    self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.call(
+    self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN20QQuickHeaderViewBaseC1ER27QQuickHeaderViewBasePrivateP1'
-        '0QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        '0QQuickItem', self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

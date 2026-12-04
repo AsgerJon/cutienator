@@ -364,9 +364,8 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-sparsearray.html#SparseArray
     """
     #  QV4::SparseArray::SparseArray()
-    self._noteCreation(SparseArray, lambda: Rituals.call(
-        'ritual_ZN3QV411SparseArrayC1Ev',
-    ))
+    self._noteCreation(SparseArray, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411SparseArrayC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SparseArray) -> None:
@@ -384,9 +383,8 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QV4::SparseArray::SparseArray(const SparseArray &other)
-    self._noteCreation(SparseArray, lambda: Rituals.call(
-        'ritual_ZN3QV411SparseArrayC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(SparseArray, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV411SparseArrayC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

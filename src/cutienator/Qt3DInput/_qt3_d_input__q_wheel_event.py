@@ -149,10 +149,9 @@ class QWheelEvent(QObject):
     """
     #  QString Qt3DInput::QWheelEvent::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN9Qt3DInput11QWheelEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput11QWheelEvent2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

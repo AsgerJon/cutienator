@@ -151,10 +151,9 @@ class QDBusServiceWatcher(QObject):
       The text Qt gave back.
     """
     #  QString QDBusServiceWatcher::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QDBusServiceWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN19QDBusServiceWatcher2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,10 +384,9 @@ class QDBusServiceWatcher(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDBusServiceWatcher::QDBusServiceWatcher(QObject *parent)
-    self._noteCreation(QDBusServiceWatcher, lambda: Rituals.call(
-        'ritual_ZN19QDBusServiceWatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDBusServiceWatcher, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN19QDBusServiceWatcherC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str, QDBusConnection)
   @overload(str, QDBusConnection, WatchMode)
@@ -430,12 +428,12 @@ class QDBusServiceWatcher(QObject):
     """
     #  QDBusServiceWatcher::QDBusServiceWatcher(const QString &service, const
     #      QDBusConnection &connection, WatchMode watchMode, QObject *parent)
-    self._noteCreation(QDBusServiceWatcher, lambda: Rituals.call(
+    self._noteCreation(QDBusServiceWatcher, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN19QDBusServiceWatcherC1ERK7QStringRK15QDBusConnection6QFl'
-        'agsINS_13WatchModeFlagEEP7QObject',
-        service, self._valueOf(connection), watchMode.value,
-        self._addressOf(parent, 'QObject'),
-    ))
+        'agsINS_13WatchModeFlagEEP7QObject', service,
+        self._valueOf(connection), watchMode.value,
+        self._addressOf(parent, 'QObject')))
     #  Written by hand: see '_watchWhereNoBus'.
     self._watchWhereNoBus(connection)
 

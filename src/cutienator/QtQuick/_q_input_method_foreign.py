@@ -147,9 +147,8 @@ class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qinputmethodforeign.html#QInputMethodForeign
     """
     #  QInputMethodForeign::QInputMethodForeign()
-    self._noteCreation(QInputMethodForeign, lambda: Rituals.call(
-        'ritual_ZN19QInputMethodForeignC1Ev',
-    ))
+    self._noteCreation(QInputMethodForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QInputMethodForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QInputMethodForeign) -> None:
@@ -170,9 +169,9 @@ class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QInputMethodForeign::QInputMethodForeign(const QInputMethodForeign
     #      &other)
-    self._noteCreation(QInputMethodForeign, lambda: Rituals.call(
-        'ritual_ZN19QInputMethodForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QInputMethodForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QInputMethodForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

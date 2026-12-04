@@ -134,9 +134,8 @@ class QAnimationClipLoaderForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qanimationcliploaderforeign.html
     """
     #  QAnimationClipLoaderForeign::QAnimationClipLoaderForeign()
-    self._noteCreation(QAnimationClipLoaderForeign, lambda: Rituals.call(
-        'ritual_ZN27QAnimationClipLoaderForeignC1Ev',
-    ))
+    self._noteCreation(QAnimationClipLoaderForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation', 'ritual_ZN27QAnimationClipLoaderForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAnimationClipLoaderForeign) -> None:
@@ -157,10 +156,10 @@ class QAnimationClipLoaderForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAnimationClipLoaderForeign::QAnimationClipLoaderForeign(const
     #      QAnimationClipLoaderForeign &other)
-    self._noteCreation(QAnimationClipLoaderForeign, lambda: Rituals.call(
+    self._noteCreation(QAnimationClipLoaderForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN27QAnimationClipLoaderForeignC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

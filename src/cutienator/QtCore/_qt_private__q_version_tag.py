@@ -171,9 +171,9 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QVersionTag::QVersionTag(const QtPrivate::QVersionTag
     #      &other)
-    self._noteCreation(QVersionTag, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate11QVersionTagC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(QVersionTag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate11QVersionTagC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(object, int)
   def __init__(self, sym: object, currentVersion: int) -> None:
@@ -199,9 +199,9 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::QVersionTag::QVersionTag(const void *sym, int
     #      currentVersion)
     sym = self._memoryOf(sym, None, False)
-    self._noteCreation(QVersionTag, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate11QVersionTagC1EPKvi', sym[0], currentVersion,
-    ))
+    self._noteCreation(QVersionTag, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate11QVersionTagC1EPKvi', sym[0],
+        currentVersion))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

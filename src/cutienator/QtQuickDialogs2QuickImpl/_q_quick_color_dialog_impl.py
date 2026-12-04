@@ -140,10 +140,10 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QQuickColorDialogImpl::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickColorDialogImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN21QQuickColorDialogImpl2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -174,10 +174,10 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickColorDialogImplAttached
     #      *QQuickColorDialogImpl::qmlAttachedProperties(QObject *object)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN21QQuickColorDialogImpl21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
-    )
+        CuteMixin._addressOf(object, 'QObject'))
     from . import QQuickColorDialogImplAttached
     return QQuickColorDialogImplAttached._cuteAt(address)
 
@@ -540,10 +540,10 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickColorDialogImpl::QQuickColorDialogImpl(QObject *parent)
-    self._noteCreation(QQuickColorDialogImpl, lambda: Rituals.call(
+    self._noteCreation(QQuickColorDialogImpl, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN21QQuickColorDialogImplC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

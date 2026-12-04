@@ -125,10 +125,9 @@ class QButtonGroup(QObject):
       The text Qt gave back.
     """
     #  QString QButtonGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12QButtonGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QButtonGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,10 +351,9 @@ class QButtonGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QButtonGroup::QButtonGroup(QObject *parent)
-    self._noteCreation(QButtonGroup, lambda: Rituals.call(
-        'ritual_ZN12QButtonGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QButtonGroup, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN12QButtonGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

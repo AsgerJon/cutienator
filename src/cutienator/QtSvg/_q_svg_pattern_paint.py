@@ -227,10 +227,9 @@ class QSvgPatternPaint(QSvgPaintServer):
       object.
     """
     #  QSvgPatternPaint::QSvgPatternPaint(QSvgPattern *pattern)
-    self._noteCreation(QSvgPatternPaint, lambda: Rituals.call(
-        'ritual_ZN16QSvgPatternPaintC1EP11QSvgPattern',
-        self._addressOf(pattern),
-    ))
+    self._noteCreation(QSvgPatternPaint, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgPatternPaintC1EP11QSvgPattern',
+        self._addressOf(pattern)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

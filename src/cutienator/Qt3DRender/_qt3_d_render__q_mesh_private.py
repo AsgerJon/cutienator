@@ -97,10 +97,9 @@ class QMeshPrivate(Qt3DRender.QGeometryRendererPrivate):
       no object.
     """
     #  QMeshPrivate *Qt3DRender::QMeshPrivate::get(QMesh *q)
-    address = Rituals.call(
-        'ritual_ZN10Qt3DRender12QMeshPrivate3getEPNS_5QMeshE',
-        CuteMixin._addressOf(q),
-    )
+    address = Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QMeshPrivate3getEPNS_5QMeshE',
+        CuteMixin._addressOf(q))
     return QMeshPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,9 +288,8 @@ class QMeshPrivate(Qt3DRender.QGeometryRendererPrivate):
     https://doc.qt.io/qt-6/qt3drender-qmeshprivate.html#QMeshPrivate
     """
     #  Qt3DRender::QMeshPrivate::QMeshPrivate()
-    self._noteCreation(QMeshPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender12QMeshPrivateC1Ev',
-    ))
+    self._noteCreation(QMeshPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QMeshPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

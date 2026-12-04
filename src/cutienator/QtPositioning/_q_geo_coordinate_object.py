@@ -132,10 +132,9 @@ class QGeoCoordinateObject(QObject):
       The text Qt gave back.
     """
     #  QString QGeoCoordinateObject::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QGeoCoordinateObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoCoordinateObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def _qt_property_m_coordinate_offset() -> int:
@@ -147,10 +146,10 @@ class QGeoCoordinateObject(QObject):
     https://doc.qt.io/qt-6/qgeocoordinateobject.html
     """
     #  size_t QGeoCoordinateObject::_qt_property_m_coordinate_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN20QGeoCoordinateObject32_qt_property_m_coordinate_offsetE'
-        'v',
-    )
+        'v')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,10 +392,9 @@ class QGeoCoordinateObject(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QGeoCoordinateObject::QGeoCoordinateObject(QObject *parent)
-    self._noteCreation(QGeoCoordinateObject, lambda: Rituals.call(
-        'ritual_ZN20QGeoCoordinateObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QGeoCoordinateObject, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN20QGeoCoordinateObjectC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoCoordinate)
   @overload(QGeoCoordinate, QObject)
@@ -427,10 +425,10 @@ class QGeoCoordinateObject(QObject):
     """
     #  QGeoCoordinateObject::QGeoCoordinateObject(const QGeoCoordinate &c,
     #      QObject *parent)
-    self._noteCreation(QGeoCoordinateObject, lambda: Rituals.call(
+    self._noteCreation(QGeoCoordinateObject, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN20QGeoCoordinateObjectC1ERK14QGeoCoordinateP7QObject',
-        self._valueOf(c), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(c), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

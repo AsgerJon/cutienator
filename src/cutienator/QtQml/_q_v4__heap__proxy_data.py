@@ -122,9 +122,8 @@ class ProxyData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-heap-proxydata.html#ProxyData
     """
     #  QV4::Heap::ProxyData::ProxyData()
-    self._noteCreation(ProxyData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap9ProxyDataC1Ev',
-    ))
+    self._noteCreation(ProxyData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap9ProxyDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ProxyData) -> None:
@@ -142,10 +141,9 @@ class ProxyData(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QV4::Heap::ProxyData::ProxyData(const QV4::Heap::ProxyData &other)
-    self._noteCreation(ProxyData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap9ProxyDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ProxyData'),
-    ))
+    self._noteCreation(ProxyData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap9ProxyDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ProxyData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

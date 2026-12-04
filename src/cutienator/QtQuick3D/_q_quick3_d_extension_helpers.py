@@ -107,10 +107,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
     #      &node)
-    return QSSGNodeId(Rituals.call(
+    return QSSGNodeId(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DExtensionHelpers9getNodeIdERK14QQuick3DObject',
-        CuteMixin._addressOf(node),
-    ))
+        CuteMixin._addressOf(node)))
 
   @staticmethod
   @overload(QQuick3DObject)
@@ -139,11 +139,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
     #      QQuick3DObject &resource)
-    return QSSGResourceId(Rituals.call(
+    return QSSGResourceId(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DExtensionHelpers13getResourceIdERK14QQuick3DObj'
-        'ect',
-        CuteMixin._addressOf(resource),
-    ))
+        'ect', CuteMixin._addressOf(resource)))
 
   @staticmethod
   @overload(QQuick3DObject)
@@ -172,11 +171,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
     #      QQuick3DObject &camera)
-    return QSSGCameraId(Rituals.call(
+    return QSSGCameraId(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DExtensionHelpers11getCameraIdERK14QQuick3DObjec'
-        't',
-        CuteMixin._addressOf(camera),
-    ))
+        't', CuteMixin._addressOf(camera)))
 
   @staticmethod
   @overload(QQuick3DObject)
@@ -206,11 +204,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
     #      QQuick3DObject &extension)
-    return QSSGExtensionId(Rituals.call(
+    return QSSGExtensionId(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DExtensionHelpers14getExtensionIdERK14QQuick3DOb'
-        'ject',
-        CuteMixin._addressOf(extension),
-    ))
+        'ject', CuteMixin._addressOf(extension)))
 
   @staticmethod
   @overload(QSSGNodeId)
@@ -238,10 +235,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderGraphObject::Type
     #      QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)
-    return QSSGRenderGraphObject.Type(Rituals.call(
+    return QSSGRenderGraphObject.Type(Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN24QQuick3DExtensionHelpers13getNodeIdTypeE10QSSGNodeId',
-        nodeId.value,
-    ))
+        nodeId.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,9 +304,8 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dextensionhelpers.html
     """
     #  QQuick3DExtensionHelpers::QQuick3DExtensionHelpers()
-    self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.call(
-        'ritual_ZN24QQuick3DExtensionHelpersC1Ev',
-    ))
+    self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DExtensionHelpersC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DExtensionHelpers) -> None:
@@ -330,9 +326,9 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DExtensionHelpers::QQuick3DExtensionHelpers(const
     #      QQuick3DExtensionHelpers &other)
-    self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.call(
-        'ritual_ZN24QQuick3DExtensionHelpersC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN24QQuick3DExtensionHelpersC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,10 +127,10 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
     """
     #  QString Qt3DRender::QGeometryLoaderFactory::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QGeometryLoaderFactory2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,10 +241,10 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
     """
     #  Qt3DRender::QGeometryLoaderFactory::QGeometryLoaderFactory(QObject
     #      *parent)
-    self._noteCreation(QGeometryLoaderFactory, lambda: Rituals.call(
+    self._noteCreation(QGeometryLoaderFactory, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender22QGeometryLoaderFactoryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

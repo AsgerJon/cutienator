@@ -153,10 +153,9 @@ class QQuickParticleSystem(QQuickItem):
       The text Qt gave back.
     """
     #  QString QQuickParticleSystem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickParticleSystem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickParticleSystem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -189,11 +188,11 @@ class QQuickParticleSystem(QQuickItem):
     """
     #  void QQuickParticleSystem::statePropertyRedirect(
     #      QQmlListProperty<QObject> *prop, QObject *value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN20QQuickParticleSystem21statePropertyRedirectEP16QQmlList'
-        'PropertyI7QObjectEPS1_',
-        prop, CuteMixin._addressOf(value, 'QObject'),
-    )
+        'PropertyI7QObjectEPS1_', prop,
+        CuteMixin._addressOf(value, 'QObject'))
 
   @staticmethod
   @overload(QQuickParticleGroup, THIS, QObject)
@@ -233,12 +232,11 @@ class QQuickParticleSystem(QQuickItem):
     """
     #  void QQuickParticleSystem::stateRedirect(QQuickParticleGroup *group,
     #      QQuickParticleSystem *sys, QObject *value)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN20QQuickParticleSystem13stateRedirectEP19QQuickParticleGr'
-        'oupPS_P7QObject',
-        CuteMixin._addressOf(group), CuteMixin._addressOf(sys),
-        CuteMixin._addressOf(value, 'QObject'),
-    )
+        'oupPS_P7QObject', CuteMixin._addressOf(group),
+        CuteMixin._addressOf(sys), CuteMixin._addressOf(value, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -877,10 +875,10 @@ class QQuickParticleSystem(QQuickItem):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickParticleSystem::QQuickParticleSystem(QQuickItem *parent)
-    self._noteCreation(QQuickParticleSystem, lambda: Rituals.call(
+    self._noteCreation(QQuickParticleSystem, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN20QQuickParticleSystemC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

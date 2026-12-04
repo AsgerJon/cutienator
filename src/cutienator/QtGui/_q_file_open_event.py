@@ -286,9 +286,8 @@ class QFileOpenEvent(QEvent):
       Python's own.
     """
     #  QFileOpenEvent::QFileOpenEvent(const QFileOpenEvent &a0)
-    self._noteCreation(QFileOpenEvent, lambda: Rituals.call(
-        'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0)))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -305,9 +304,8 @@ class QFileOpenEvent(QEvent):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QFileOpenEvent::QFileOpenEvent(const QString &file)
-    self._noteCreation(QFileOpenEvent, lambda: Rituals.call(
-        'ritual_ZN14QFileOpenEventC1ERK7QString', file,
-    ))
+    self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK7QString', file))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -324,9 +322,8 @@ class QFileOpenEvent(QEvent):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QFileOpenEvent::QFileOpenEvent(const QUrl &url)
-    self._noteCreation(QFileOpenEvent, lambda: Rituals.call(
-        'ritual_ZN14QFileOpenEventC1ERK4QUrl', self._valueOf(url),
-    ))
+    self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK4QUrl', self._valueOf(url)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

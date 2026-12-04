@@ -120,10 +120,10 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     """
     #  QString QWaylandIdleInhibitManagerV1::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN28QWaylandIdleInhibitManagerV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -142,9 +142,9 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no address.
     """
     #  const struct wl_interface *QWaylandIdleInhibitManagerV1::interface()
-    return Rituals.call(
-        'ritual_ZN28QWaylandIdleInhibitManagerV19interfaceEv',
-    )
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN28QWaylandIdleInhibitManagerV19interfaceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,9 +232,10 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwaylandidleinhibitmanagerv1.html
     """
     #  QWaylandIdleInhibitManagerV1::QWaylandIdleInhibitManagerV1()
-    self._noteCreation(QWaylandIdleInhibitManagerV1, lambda: Rituals.call(
-        'ritual_ZN28QWaylandIdleInhibitManagerV1C1Ev',
-    ))
+    self._noteCreation(
+        QWaylandIdleInhibitManagerV1, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN28QWaylandIdleInhibitManagerV1C1Ev'))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -256,10 +257,11 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandIdleInhibitManagerV1::QWaylandIdleInhibitManagerV1(
     #      QWaylandCompositor *compositor)
-    self._noteCreation(QWaylandIdleInhibitManagerV1, lambda: Rituals.call(
-        'ritual_ZN28QWaylandIdleInhibitManagerV1C1EP18QWaylandCompositor',
-        self._addressOf(compositor),
-    ))
+    self._noteCreation(
+        QWaylandIdleInhibitManagerV1, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN28QWaylandIdleInhibitManagerV1C1EP18QWaylandComposito'
+            'r', self._addressOf(compositor)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

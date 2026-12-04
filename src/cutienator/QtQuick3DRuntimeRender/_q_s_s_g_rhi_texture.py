@@ -221,9 +221,8 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrhitexture.html#QSSGRhiTexture
     """
     #  QSSGRhiTexture::QSSGRhiTexture()
-    self._noteCreation(QSSGRhiTexture, lambda: Rituals.call(
-        'ritual_ZN14QSSGRhiTextureC1Ev',
-    ))
+    self._noteCreation(QSSGRhiTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiTextureC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiTexture) -> None:
@@ -241,9 +240,9 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRhiTexture::QSSGRhiTexture(const QSSGRhiTexture &other)
-    self._noteCreation(QSSGRhiTexture, lambda: Rituals.call(
-        'ritual_ZN14QSSGRhiTextureC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiTexture, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiTextureC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

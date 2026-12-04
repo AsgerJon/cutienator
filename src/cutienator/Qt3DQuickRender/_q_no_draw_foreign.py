@@ -129,9 +129,8 @@ class QNoDrawForeign(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qnodrawforeign.html#QNoDrawForeign
     """
     #  QNoDrawForeign::QNoDrawForeign()
-    self._noteCreation(QNoDrawForeign, lambda: Rituals.call(
-        'ritual_ZN14QNoDrawForeignC1Ev',
-    ))
+    self._noteCreation(QNoDrawForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN14QNoDrawForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNoDrawForeign) -> None:
@@ -149,9 +148,9 @@ class QNoDrawForeign(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNoDrawForeign::QNoDrawForeign(const QNoDrawForeign &other)
-    self._noteCreation(QNoDrawForeign, lambda: Rituals.call(
-        'ritual_ZN14QNoDrawForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNoDrawForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN14QNoDrawForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

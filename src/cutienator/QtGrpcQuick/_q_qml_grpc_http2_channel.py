@@ -135,10 +135,9 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
       The text Qt gave back.
     """
     #  QString QQmlGrpcHttp2Channel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQmlGrpcHttp2Channel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN20QQmlGrpcHttp2Channel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,10 +308,9 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlGrpcHttp2Channel::QQmlGrpcHttp2Channel(QObject *parent)
-    self._noteCreation(QQmlGrpcHttp2Channel, lambda: Rituals.call(
-        'ritual_ZN20QQmlGrpcHttp2ChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlGrpcHttp2Channel, lambda: Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN20QQmlGrpcHttp2ChannelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

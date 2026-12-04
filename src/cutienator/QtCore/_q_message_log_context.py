@@ -223,9 +223,8 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qmessagelogcontext.html#QMessageLogContext
     """
     #  QMessageLogContext::QMessageLogContext()
-    self._noteCreation(QMessageLogContext, lambda: Rituals.call(
-        'ritual_ZN18QMessageLogContextC1Ev',
-    ))
+    self._noteCreation(QMessageLogContext, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMessageLogContextC1Ev'))
 
   @overload(str, int, str, str)
   @overload(str, int, str, NoneType)
@@ -268,11 +267,10 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     """
     #  QMessageLogContext::QMessageLogContext(const char *fileName, int
     #      lineNumber, const char *functionName, const char *categoryName)
-    self._noteCreation(QMessageLogContext, lambda: Rituals.call(
-        'ritual_ZN18QMessageLogContextC1EPKciS1_S1_',
+    self._noteCreation(QMessageLogContext, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QMessageLogContextC1EPKciS1_S1_',
         self._bytesOf(fileName), lineNumber, self._bytesOf(functionName),
-        self._bytesOf(categoryName),
-    ))
+        self._bytesOf(categoryName)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,10 +123,9 @@ class QQuickClippedText(QQuickText):
       The text Qt gave back.
     """
     #  QString QQuickClippedText::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickClippedText2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN17QQuickClippedText2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,10 +460,10 @@ class QQuickClippedText(QQuickText):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickClippedText::QQuickClippedText(QQuickItem *parent)
-    self._noteCreation(QQuickClippedText, lambda: Rituals.call(
+    self._noteCreation(QQuickClippedText, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN17QQuickClippedTextC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

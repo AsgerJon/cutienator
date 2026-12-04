@@ -176,9 +176,9 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dtextureinternalchange.html
     """
     #  QQuick3DTextureInternalChange::QQuick3DTextureInternalChange()
-    self._noteCreation(QQuick3DTextureInternalChange, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DTextureInternalChangeC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DTextureInternalChange, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN29QQuick3DTextureInternalChangeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DTextureInternalChange) -> None:
@@ -199,10 +199,10 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DTextureInternalChange::QQuick3DTextureInternalChange(const
     #      QQuick3DTextureInternalChange &other)
-    self._noteCreation(QQuick3DTextureInternalChange, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DTextureInternalChangeC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuick3DTextureInternalChange, lambda: Rituals.callFrom(
+            'QtQuick3D', 'ritual_ZN29QQuick3DTextureInternalChangeC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

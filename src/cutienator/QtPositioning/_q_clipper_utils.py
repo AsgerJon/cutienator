@@ -120,7 +120,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qclipperutils.html#clipperScaleFactor
     """
     #  double QClipperUtils::clipperScaleFactor()
-    return Rituals.call('ritual_ZN13QClipperUtils18clipperScaleFactorEv')
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QClipperUtils18clipperScaleFactorEv')
 
   @staticmethod
   @overload(QDoubleVector2D, QList[QDoubleVector2D])
@@ -148,11 +149,10 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     """
     #  int QClipperUtils::pointInPolygon(const QDoubleVector2D &point, const
     #      QList<QDoubleVector2D> &polygon)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN13QClipperUtils14pointInPolygonERK15QDoubleVector2DRK5QLi'
-        'stIS0_E',
-        CuteMixin._valueOf(point), CuteMixin._valueOf(polygon),
-    )
+        'stIS0_E', CuteMixin._valueOf(point), CuteMixin._valueOf(polygon))
 
   @overload(QDoubleVector2D)
   def pointInPolygon(self, point: QDoubleVector2D) -> int:
@@ -272,9 +272,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qclipperutils.html#QClipperUtils
     """
     #  QClipperUtils::QClipperUtils()
-    self._noteCreation(QClipperUtils, lambda: Rituals.call(
-        'ritual_ZN13QClipperUtilsC1Ev',
-    ))
+    self._noteCreation(QClipperUtils, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QClipperUtilsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QClipperUtils) -> None:
@@ -292,9 +291,9 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QClipperUtils::QClipperUtils(const QClipperUtils &other)
-    self._noteCreation(QClipperUtils, lambda: Rituals.call(
-        'ritual_ZN13QClipperUtilsC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QClipperUtils, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN13QClipperUtilsC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

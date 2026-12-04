@@ -172,10 +172,9 @@ class QQuickCanvasItem(QQuickItem):
     """
     #  QRect QQuickCanvasItem::tiledRect(const QRectF &window, const QSize
     #      &tileSize)
-    address = Rituals.call(
-        'ritual_ZN16QQuickCanvasItem9tiledRectERK6QRectFRK5QSize',
-        CuteMixin._valueOf(window), CuteMixin._valueOf(tileSize),
-    )
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickCanvasItem9tiledRectERK6QRectFRK5QSize',
+        CuteMixin._valueOf(window), CuteMixin._valueOf(tileSize))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 

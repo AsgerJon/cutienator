@@ -113,10 +113,9 @@ class QKtxHandler(QTextureFileHandler):
     """
     #  bool QKtxHandler::canRead(const QByteArray &suffix, const QByteArray
     #      &block)
-    return Rituals.call(
-        'ritual_ZN11QKtxHandler7canReadERK10QByteArrayS2_',
-        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QKtxHandler7canReadERK10QByteArrayS2_',
+        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

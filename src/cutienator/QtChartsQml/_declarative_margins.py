@@ -135,10 +135,9 @@ class DeclarativeMargins(QObject, QMargins):
       The text Qt gave back.
     """
     #  QString DeclarativeMargins::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18DeclarativeMargins2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18DeclarativeMargins2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,10 +297,9 @@ class DeclarativeMargins(QObject, QMargins):
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeMargins::DeclarativeMargins(QObject *parent)
-    self._noteCreation(DeclarativeMargins, lambda: Rituals.call(
-        'ritual_ZN18DeclarativeMarginsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeMargins, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN18DeclarativeMarginsC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

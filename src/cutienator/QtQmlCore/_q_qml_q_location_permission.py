@@ -102,9 +102,9 @@ class QQmlQLocationPermission(QObject):
       no object.
     """
     #  const QMetaObject *QQmlQLocationPermission::qmlExtendedNamespace()
-    address = Rituals.call(
-        'ritual_ZN23QQmlQLocationPermission20qmlExtendedNamespaceEv',
-    )
+    address = Rituals.callFrom(
+        'QtQmlCore',
+        'ritual_ZN23QQmlQLocationPermission20qmlExtendedNamespaceEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

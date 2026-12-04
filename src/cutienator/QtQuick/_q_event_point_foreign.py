@@ -131,9 +131,8 @@ class QEventPointForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qeventpointforeign.html#QEventPointForeign
     """
     #  QEventPointForeign::QEventPointForeign()
-    self._noteCreation(QEventPointForeign, lambda: Rituals.call(
-        'ritual_ZN18QEventPointForeignC1Ev',
-    ))
+    self._noteCreation(QEventPointForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QEventPointForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QEventPointForeign) -> None:
@@ -154,9 +153,9 @@ class QEventPointForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QEventPointForeign::QEventPointForeign(const QEventPointForeign
     #      &other)
-    self._noteCreation(QEventPointForeign, lambda: Rituals.call(
-        'ritual_ZN18QEventPointForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QEventPointForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QEventPointForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

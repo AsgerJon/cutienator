@@ -146,10 +146,9 @@ class QDataWidgetMapper(QObject):
       The text Qt gave back.
     """
     #  QString QDataWidgetMapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QDataWidgetMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QDataWidgetMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,10 +594,9 @@ class QDataWidgetMapper(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDataWidgetMapper::QDataWidgetMapper(QObject *parent)
-    self._noteCreation(QDataWidgetMapper, lambda: Rituals.call(
-        'ritual_ZN17QDataWidgetMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QDataWidgetMapper, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN17QDataWidgetMapperC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

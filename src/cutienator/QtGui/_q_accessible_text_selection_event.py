@@ -253,10 +253,11 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
     """
     #  QAccessibleTextSelectionEvent::QAccessibleTextSelectionEvent(QObject
     #      *obj, int start, int end)
-    self._noteCreation(QAccessibleTextSelectionEvent, lambda: Rituals.call(
-        'ritual_ZN29QAccessibleTextSelectionEventC1EP7QObjectii',
-        self._addressOf(obj, 'QObject'), start, end,
-    ))
+    self._noteCreation(
+        QAccessibleTextSelectionEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN29QAccessibleTextSelectionEventC1EP7QObjectii',
+            self._addressOf(obj, 'QObject'), start, end))
 
   @overload(QAccessibleInterface, int, int)
   def __init__(
@@ -289,11 +290,12 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
     """
     #  QAccessibleTextSelectionEvent::QAccessibleTextSelectionEvent(
     #      QAccessibleInterface *iface, int start, int end)
-    self._noteCreation(QAccessibleTextSelectionEvent, lambda: Rituals.call(
-        'ritual_ZN29QAccessibleTextSelectionEventC1EP20QAccessibleInterface'
-        'ii',
-        self._addressOf(iface, 'QAccessibleInterface'), start, end,
-    ))
+    self._noteCreation(
+        QAccessibleTextSelectionEvent, lambda: Rituals.callFrom(
+            'QtGui',
+            'ritual_ZN29QAccessibleTextSelectionEventC1EP20QAccessibleInterf'
+            'ace' 'ii', self._addressOf(iface, 'QAccessibleInterface'),
+            start, end))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

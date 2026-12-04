@@ -344,10 +344,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator==(const QMimeType &lhs, const QMimeType &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK9QMimeTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK9QMimeTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -373,10 +372,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool operator!=(const QMimeType &lhs, const QMimeType &rhs)
-    return Rituals.call(
-        'ritual_ZneRK9QMimeTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK9QMimeTypeS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -400,9 +398,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qmimetype.html#QMimeType
     """
     #  QMimeType::QMimeType()
-    self._noteCreation(QMimeType, lambda: Rituals.call(
-        'ritual_ZN9QMimeTypeC1Ev',
-    ))
+    self._noteCreation(QMimeType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMimeTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMimeType) -> None:
@@ -420,9 +417,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QMimeType::QMimeType(const QMimeType &other)
-    self._noteCreation(QMimeType, lambda: Rituals.call(
-        'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other)))
 
   @overload(QMimeTypePrivate)
   def __init__(self, dd: QMimeTypePrivate) -> None:
@@ -440,9 +436,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QMimeType::QMimeType(const QMimeTypePrivate &dd)
-    self._noteCreation(QMimeType, lambda: Rituals.call(
-        'ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate', self._valueOf(dd),
-    ))
+    self._noteCreation(QMimeType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate',
+        self._valueOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

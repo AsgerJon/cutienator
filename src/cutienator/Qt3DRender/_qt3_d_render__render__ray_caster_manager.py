@@ -96,9 +96,8 @@ class RayCasterManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-raycastermanager.html
     """
     #  Qt3DRender::Render::RayCasterManager::RayCasterManager()
-    self._noteCreation(RayCasterManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render16RayCasterManagerC1Ev',
-    ))
+    self._noteCreation(RayCasterManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16RayCasterManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

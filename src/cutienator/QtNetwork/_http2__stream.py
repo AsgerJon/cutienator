@@ -346,9 +346,8 @@ class Stream(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/http2-stream.html#Stream
     """
     #  Http2::Stream::Stream()
-    self._noteCreation(Stream, lambda: Rituals.call(
-        'ritual_ZN5Http26StreamC1Ev',
-    ))
+    self._noteCreation(Stream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5Http26StreamC1Ev'))
 
   @overload(str, int, int)
   def __init__(self, key: str, streamID: int, recvSize: int) -> None:
@@ -372,9 +371,9 @@ class Stream(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::Stream::Stream(const QString &key, quint32 streamID, qint32
     #      recvSize)
-    self._noteCreation(Stream, lambda: Rituals.call(
-        'ritual_ZN5Http26StreamC1ERK7QStringji', key, streamID, recvSize,
-    ))
+    self._noteCreation(Stream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5Http26StreamC1ERK7QStringji', key, streamID,
+        recvSize))
 
   @overload(THIS)
   def __init__(self, other: Stream) -> None:
@@ -392,9 +391,8 @@ class Stream(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  Http2::Stream::Stream(const Http2::Stream &other)
-    self._noteCreation(Stream, lambda: Rituals.call(
-        'ritual_ZN5Http26StreamC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Stream, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN5Http26StreamC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

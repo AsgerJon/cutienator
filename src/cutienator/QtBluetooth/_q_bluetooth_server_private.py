@@ -349,9 +349,9 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothServerPrivate::QBluetoothServerPrivate(const
     #      QBluetoothServerPrivate &other)
-    self._noteCreation(QBluetoothServerPrivate, lambda: Rituals.call(
-        'ritual_ZN23QBluetoothServerPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBluetoothServerPrivate, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN23QBluetoothServerPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

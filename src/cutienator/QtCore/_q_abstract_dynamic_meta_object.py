@@ -180,9 +180,8 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     https://doc.qt.io/qt-6/qabstractdynamicmetaobject.html
     """
     #  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject()
-    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.call(
-        'ritual_ZN26QAbstractDynamicMetaObjectC1Ev',
-    ))
+    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractDynamicMetaObjectC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractDynamicMetaObject) -> None:
@@ -203,10 +202,9 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     """
     #  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject(const
     #      QAbstractDynamicMetaObject &other)
-    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.call(
-        'ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_',
-        self._valueOf(other, 'QAbstractDynamicMetaObject'),
-    ))
+    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_',
+        self._valueOf(other, 'QAbstractDynamicMetaObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

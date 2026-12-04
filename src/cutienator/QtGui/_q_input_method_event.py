@@ -309,10 +309,10 @@ class QInputMethodEvent(QEvent):
       """
       #  QInputMethodEvent::Attribute::Attribute(const
       #      QInputMethodEvent::Attribute &other)
-      self._noteCreation(QInputMethodEvent.Attribute, lambda: Rituals.call(
-          'ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QInputMethodEvent.Attribute, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -687,9 +687,8 @@ class QInputMethodEvent(QEvent):
       Python's own.
     """
     #  QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)
-    self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
-        'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0)))
 
   @overload()
   def __init__(self) -> None:
@@ -701,9 +700,8 @@ class QInputMethodEvent(QEvent):
     https://doc.qt.io/qt-6/qinputmethodevent.html#QInputMethodEvent
     """
     #  QInputMethodEvent::QInputMethodEvent()
-    self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
-        'ritual_ZN17QInputMethodEventC1Ev',
-    ))
+    self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QInputMethodEventC1Ev'))
 
   @overload(str, QList[Attribute])
   def __init__(self, preeditText: str, attributes: QList[Attribute]) -> None:
@@ -728,10 +726,10 @@ class QInputMethodEvent(QEvent):
     """
     #  QInputMethodEvent::QInputMethodEvent(const QString &preeditText, const
     #      QList<Attribute> &attributes)
-    self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
+    self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN17QInputMethodEventC1ERK7QStringRK5QListINS_9AttributeEE',
-        preeditText, self._valueOf(attributes),
-    ))
+        preeditText, self._valueOf(attributes)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

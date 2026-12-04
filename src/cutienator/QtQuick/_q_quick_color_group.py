@@ -157,10 +157,9 @@ class QQuickColorGroup(QObject):
       The text Qt gave back.
     """
     #  QString QQuickColorGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQuickColorGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickColorGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QQuickPalette)
@@ -188,10 +187,10 @@ class QQuickColorGroup(QObject):
     """
     #  QQuickColorGroup *QQuickColorGroup::createWithParent(QQuickPalette
     #      &parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QQuickColorGroup16createWithParentER13QQuickPalette',
-        CuteMixin._addressOf(parent),
-    )
+        CuteMixin._addressOf(parent))
     return QQuickColorGroup._cuteAt(address)
 
   @staticmethod
@@ -211,9 +210,8 @@ class QQuickColorGroup(QObject):
       'QPalette.ColorGroup(number)' gives.
     """
     #  QPalette::ColorGroup QQuickColorGroup::defaultGroupTag()
-    return QPalette.ColorGroup(Rituals.call(
-        'ritual_ZN16QQuickColorGroup15defaultGroupTagEv',
-    ))
+    return QPalette.ColorGroup(Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickColorGroup15defaultGroupTagEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1266,10 +1264,9 @@ class QQuickColorGroup(QObject):
       change: the change is seen in the object.
     """
     #  QQuickColorGroup::QQuickColorGroup(QQuickPalette &parent)
-    self._noteCreation(QQuickColorGroup, lambda: Rituals.call(
-        'ritual_ZN16QQuickColorGroupC1ER13QQuickPalette',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickColorGroup, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickColorGroupC1ER13QQuickPalette',
+        self._addressOf(parent)))
 
   @overload()
   @overload(QObject)
@@ -1291,10 +1288,9 @@ class QQuickColorGroup(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickColorGroup::QQuickColorGroup(QObject *parent)
-    self._noteCreation(QQuickColorGroup, lambda: Rituals.call(
-        'ritual_ZN16QQuickColorGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickColorGroup, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QQuickColorGroupC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

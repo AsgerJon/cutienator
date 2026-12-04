@@ -272,10 +272,9 @@ class QOpenGLShaderProgram(QObject):
       The text Qt gave back.
     """
     #  QString QOpenGLShaderProgram::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QOpenGLShaderProgram2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN20QOpenGLShaderProgram2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload()
@@ -300,11 +299,10 @@ class QOpenGLShaderProgram(QObject):
     """
     #  bool QOpenGLShaderProgram::hasOpenGLShaderPrograms(QOpenGLContext
     #      *context)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN20QOpenGLShaderProgram23hasOpenGLShaderProgramsEP14QOpenG'
-        'LContext',
-        CuteMixin._addressOf(context),
-    )
+        'LContext', CuteMixin._addressOf(context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3087,10 +3085,9 @@ class QOpenGLShaderProgram(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QOpenGLShaderProgram::QOpenGLShaderProgram(QObject *parent)
-    self._noteCreation(QOpenGLShaderProgram, lambda: Rituals.call(
-        'ritual_ZN20QOpenGLShaderProgramC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QOpenGLShaderProgram, lambda: Rituals.callFrom(
+        'QtOpenGL', 'ritual_ZN20QOpenGLShaderProgramC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

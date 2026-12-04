@@ -158,9 +158,8 @@ class QUtf32LECodec(QUtf32Codec):
     Qt's own words: https://doc.qt.io/qt-6/qutf32lecodec.html#QUtf32LECodec
     """
     #  QUtf32LECodec::QUtf32LECodec()
-    self._noteCreation(QUtf32LECodec, lambda: Rituals.call(
-        'ritual_ZN13QUtf32LECodecC1Ev',
-    ))
+    self._noteCreation(QUtf32LECodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN13QUtf32LECodecC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

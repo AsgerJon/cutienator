@@ -271,9 +271,8 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshortcutmap.html#QShortcutMap
     """
     #  QShortcutMap::QShortcutMap()
-    self._noteCreation(QShortcutMap, lambda: Rituals.call(
-        'ritual_ZN12QShortcutMapC1Ev',
-    ))
+    self._noteCreation(QShortcutMap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QShortcutMapC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

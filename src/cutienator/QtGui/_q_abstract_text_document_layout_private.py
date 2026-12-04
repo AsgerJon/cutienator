@@ -122,11 +122,10 @@ class QAbstractTextDocumentLayoutPrivate(QObjectPrivate):
     #  QAbstractTextDocumentLayoutPrivate
     #      *QAbstractTextDocumentLayoutPrivate::get(
     #      QAbstractTextDocumentLayout *layout)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN34QAbstractTextDocumentLayoutPrivate3getEP27QAbstractText'
-        'DocumentLayout',
-        CuteMixin._addressOf(layout),
-    )
+        'DocumentLayout', CuteMixin._addressOf(layout))
     return QAbstractTextDocumentLayoutPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,9 +398,8 @@ class QAbstractTextDocumentLayoutPrivate(QObjectPrivate):
     #  QAbstractTextDocumentLayoutPrivate::
     #      QAbstractTextDocumentLayoutPrivate()
     self._noteCreation(
-        QAbstractTextDocumentLayoutPrivate, lambda: Rituals.call(
-            'ritual_ZN34QAbstractTextDocumentLayoutPrivateC1Ev',
-        ))
+        QAbstractTextDocumentLayoutPrivate, lambda: Rituals.callFrom(
+            'QtGui', 'ritual_ZN34QAbstractTextDocumentLayoutPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

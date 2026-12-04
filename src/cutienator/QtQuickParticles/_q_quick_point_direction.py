@@ -129,10 +129,9 @@ class QQuickPointDirection(QQuickDirection):
       The text Qt gave back.
     """
     #  QString QQuickPointDirection::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QQuickPointDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickPointDirection2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,10 +420,9 @@ class QQuickPointDirection(QQuickDirection):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPointDirection::QQuickPointDirection(QObject *parent)
-    self._noteCreation(QQuickPointDirection, lambda: Rituals.call(
-        'ritual_ZN20QQuickPointDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickPointDirection, lambda: Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN20QQuickPointDirectionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -485,9 +485,9 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       https://doc.qt.io/qt-6/qsgthreadedrenderloop-window.html#Window
       """
       #  QSGThreadedRenderLoop::Window::Window()
-      self._noteCreation(QSGThreadedRenderLoop.Window, lambda: Rituals.call(
-          'ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev',
-      ))
+      self._noteCreation(
+          QSGThreadedRenderLoop.Window, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSGThreadedRenderLoop.Window) -> None:
@@ -509,10 +509,10 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       """
       #  QSGThreadedRenderLoop::Window::Window(const
       #      QSGThreadedRenderLoop::Window &other)
-      self._noteCreation(QSGThreadedRenderLoop.Window, lambda: Rituals.call(
-          'ritual_ZN21QSGThreadedRenderLoop6WindowC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          QSGThreadedRenderLoop.Window, lambda: Rituals.callFrom(
+              'QtQuick', 'ritual_ZN21QSGThreadedRenderLoop6WindowC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

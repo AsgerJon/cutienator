@@ -291,9 +291,8 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtoolbararealayoutline.html#QToolBarAreaLayoutLine
     """
     #  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine()
-    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.call(
-        'ritual_ZN22QToolBarAreaLayoutLineC1Ev',
-    ))
+    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutLineC1Ev'))
 
   @overload(Qt.Orientation)
   def __init__(self, orientation: Qt.Orientation) -> None:
@@ -313,10 +312,10 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine(Qt::Orientation
     #      orientation)
-    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.call(
+    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QToolBarAreaLayoutLineC1EN2Qt11OrientationE',
-        orientation.value,
-    ))
+        orientation.value))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayoutLine) -> None:
@@ -337,9 +336,9 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine(const
     #      QToolBarAreaLayoutLine &other)
-    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.call(
-        'ritual_ZN22QToolBarAreaLayoutLineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutLineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -96,9 +96,8 @@ class FilterKeyManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-render-filterkeymanager.html
     """
     #  Qt3DRender::Render::FilterKeyManager::FilterKeyManager()
-    self._noteCreation(FilterKeyManager, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render16FilterKeyManagerC1Ev',
-    ))
+    self._noteCreation(FilterKeyManager, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16FilterKeyManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

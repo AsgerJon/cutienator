@@ -376,9 +376,9 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity()
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
-              'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1Ev',
-          ))
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.callFrom(
+              'QtCore5Compat',
+              'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1Ev'))
 
     @overload(str, str, str)
     def __init__(self, p: str, s: str, n: str) -> None:
@@ -405,11 +405,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const QString
       #      &p, const QString &s, const QString &n)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1ERK7QStrin'
-              'gS3_S3_',
-              p, s, n,
-          ))
+              'gS3_S3_', p, s, n))
 
     @overload(THIS)
     def __init__(self, other: QXmlSimpleReaderPrivate.ExternEntity) -> None:
@@ -432,10 +431,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const
       #      QXmlSimpleReaderPrivate::ExternEntity &other)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,10 +640,11 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::ExternParameterEntity::
       #      ExternParameterEntity()
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ExternParameterEntity,
+          lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
-              'v',
-          ))
+              'v'))
 
     @overload(str, str)
     def __init__(self, p: str, s: str) -> None:
@@ -668,11 +668,11 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::ExternParameterEntity::
       #      ExternParameterEntity(const QString &p, const QString &s)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ExternParameterEntity,
+          lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
-              'RK7QStringS3_',
-              p, s,
-          ))
+              'RK7QStringS3_', p, s))
 
     @overload(THIS)
     def __init__(
@@ -700,11 +700,11 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #      ExternParameterEntity(const
       #      QXmlSimpleReaderPrivate::ExternParameterEntity &other)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ExternParameterEntity,
+          lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
-              'RKS0_',
-              self._valueOf(other),
-          ))
+              'RKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -871,9 +871,9 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlSimpleReaderPrivate::FrameState::FrameState()
       self._noteCreation(
-          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.call(
-              'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateC1Ev',
-          ))
+          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.callFrom(
+              'QtCore5Compat',
+              'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QXmlSimpleReaderPrivate.FrameState) -> None:
@@ -896,10 +896,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::FrameState::FrameState(const
       #      QXmlSimpleReaderPrivate::FrameState &other)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1063,9 +1063,9 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlSimpleReaderPrivate::ParseState::ParseState()
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.call(
-              'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1Ev',
-          ))
+          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.callFrom(
+              'QtCore5Compat',
+              'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QXmlSimpleReaderPrivate.ParseState) -> None:
@@ -1088,10 +1088,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::ParseState::ParseState(const
       #      QXmlSimpleReaderPrivate::ParseState &other)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1317,9 +1317,9 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlSimpleReaderPrivate::XmlRef::XmlRef()
       self._noteCreation(
-          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
-              'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1Ev',
-          ))
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.callFrom(
+              'QtCore5Compat',
+              'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1Ev'))
 
     @overload(str, str)
     def __init__(self, _name: str, _value: str) -> None:
@@ -1343,10 +1343,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::XmlRef::XmlRef(const QString &_name, const
       #      QString &_value)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1ERK7QStringS3_',
-              _name, _value,
-          ))
+              _name, _value))
 
     @overload(THIS)
     def __init__(self, other: QXmlSimpleReaderPrivate.XmlRef) -> None:
@@ -1369,10 +1369,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
       #  QXmlSimpleReaderPrivate::XmlRef::XmlRef(const
       #      QXmlSimpleReaderPrivate::XmlRef &other)
       self._noteCreation(
-          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.callFrom(
+              'QtCore5Compat',
               'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2834,10 +2834,10 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlSimpleReaderPrivate::QXmlSimpleReaderPrivate(QXmlSimpleReader
     #      *reader)
-    self._noteCreation(QXmlSimpleReaderPrivate, lambda: Rituals.call(
+    self._noteCreation(QXmlSimpleReaderPrivate, lambda: Rituals.callFrom(
+        'QtCore5Compat',
         'ritual_ZN23QXmlSimpleReaderPrivateC1EP16QXmlSimpleReader',
-        self._addressOf(reader),
-    ))
+        self._addressOf(reader)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

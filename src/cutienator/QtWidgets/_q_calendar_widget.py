@@ -183,10 +183,9 @@ class QCalendarWidget(QWidget):
       The text Qt gave back.
     """
     #  QString QCalendarWidget::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QCalendarWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QCalendarWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -999,9 +998,9 @@ class QCalendarWidget(QWidget):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCalendarWidget::QCalendarWidget(QWidget *parent)
-    self._noteCreation(QCalendarWidget, lambda: Rituals.call(
-        'ritual_ZN15QCalendarWidgetC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QCalendarWidget, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN15QCalendarWidgetC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

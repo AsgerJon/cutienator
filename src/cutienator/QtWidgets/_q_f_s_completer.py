@@ -257,10 +257,10 @@ class QFSCompleter(QCompleter):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFSCompleter::QFSCompleter(QFileSystemModel *model, QObject *parent)
-    self._noteCreation(QFSCompleter, lambda: Rituals.call(
+    self._noteCreation(QFSCompleter, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN12QFSCompleterC1EP16QFileSystemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(model), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

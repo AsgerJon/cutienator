@@ -318,9 +318,8 @@ class DomTime(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domtime.html#DomTime
     """
     #  DomTime::DomTime()
-    self._noteCreation(DomTime, lambda: Rituals.call(
-        'ritual_ZN7DomTimeC1Ev',
-    ))
+    self._noteCreation(DomTime, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN7DomTimeC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

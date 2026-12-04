@@ -119,10 +119,9 @@ class QV4DebugService(QQmlDebugService):
       The text Qt gave back.
     """
     #  QString QV4DebugService::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QV4DebugService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QV4DebugService2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,10 +222,9 @@ class QV4DebugService(QQmlDebugService):
       object. May be left out, as in Qt: it is then None.
     """
     #  QV4DebugService::QV4DebugService(float version, QObject *parent)
-    self._noteCreation(QV4DebugService, lambda: Rituals.call(
-        'ritual_ZN15QV4DebugServiceC1EfP7QObject',
-        version, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QV4DebugService, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QV4DebugServiceC1EfP7QObject', version,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -199,9 +199,8 @@ class RegExpCtorOffsetStruct(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-regexpctoroffsetstruct.html
     """
     #  QV4::Heap::RegExpCtorOffsetStruct::RegExpCtorOffsetStruct()
-    self._noteCreation(RegExpCtorOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1Ev',
-    ))
+    self._noteCreation(RegExpCtorOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: RegExpCtorOffsetStruct) -> None:
@@ -223,10 +222,9 @@ class RegExpCtorOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::RegExpCtorOffsetStruct::RegExpCtorOffsetStruct(const
     #      QV4::Heap::RegExpCtorOffsetStruct &other)
-    self._noteCreation(RegExpCtorOffsetStruct, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::RegExpCtorOffsetStruct'),
-    ))
+    self._noteCreation(RegExpCtorOffsetStruct, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::RegExpCtorOffsetStruct')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

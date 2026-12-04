@@ -146,10 +146,9 @@ class QQmlFilterBase(QObject):
       The text Qt gave back.
     """
     #  QString QQmlFilterBase::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQmlFilterBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN14QQmlFilterBase2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,10 +490,10 @@ class QQmlFilterBase(QObject):
     """
     #  QQmlFilterBase::QQmlFilterBase(QQmlFilterBasePrivate *privObj, QObject
     #      *parent)
-    self._noteCreation(QQmlFilterBase, lambda: Rituals.call(
+    self._noteCreation(QQmlFilterBase, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN14QQmlFilterBaseC1EP21QQmlFilterBasePrivateP7QObject',
-        self._addressOf(privObj), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(privObj), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

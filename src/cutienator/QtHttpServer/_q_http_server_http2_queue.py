@@ -158,9 +158,8 @@ class QHttpServerHttp2Queue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpserverhttp2queue.html#QHttpServerHttp2Queue
     """
     #  QHttpServerHttp2Queue::QHttpServerHttp2Queue()
-    self._noteCreation(QHttpServerHttp2Queue, lambda: Rituals.call(
-        'ritual_ZN21QHttpServerHttp2QueueC1Ev',
-    ))
+    self._noteCreation(QHttpServerHttp2Queue, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN21QHttpServerHttp2QueueC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerHttp2Queue) -> None:
@@ -181,9 +180,9 @@ class QHttpServerHttp2Queue(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerHttp2Queue::QHttpServerHttp2Queue(const
     #      QHttpServerHttp2Queue &other)
-    self._noteCreation(QHttpServerHttp2Queue, lambda: Rituals.call(
-        'ritual_ZN21QHttpServerHttp2QueueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerHttp2Queue, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN21QHttpServerHttp2QueueC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

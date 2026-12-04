@@ -172,9 +172,8 @@ class QStencilMaskPrivate(Qt3DRender.QRenderStatePrivate):
     https://doc.qt.io/qt-6/qt3drender-qstencilmaskprivate.html
     """
     #  Qt3DRender::QStencilMaskPrivate::QStencilMaskPrivate()
-    self._noteCreation(QStencilMaskPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QStencilMaskPrivateC1Ev',
-    ))
+    self._noteCreation(QStencilMaskPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QStencilMaskPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

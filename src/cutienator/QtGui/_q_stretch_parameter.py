@@ -124,9 +124,8 @@ class QStretchParameter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qstretchparameter.html#QStretchParameter
     """
     #  QStretchParameter::QStretchParameter()
-    self._noteCreation(QStretchParameter, lambda: Rituals.call(
-        'ritual_ZN17QStretchParameterC1Ev',
-    ))
+    self._noteCreation(QStretchParameter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QStretchParameterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStretchParameter) -> None:
@@ -146,9 +145,9 @@ class QStretchParameter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStretchParameter::QStretchParameter(const QStretchParameter &other)
-    self._noteCreation(QStretchParameter, lambda: Rituals.call(
-        'ritual_ZN17QStretchParameterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStretchParameter, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN17QStretchParameterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

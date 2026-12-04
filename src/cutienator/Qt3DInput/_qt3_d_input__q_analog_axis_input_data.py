@@ -164,9 +164,8 @@ class QAnalogAxisInputData(Qt3DInput.QAbstractAxisInputData):
     https://doc.qt.io/qt-6/qt3dinput-qanalogaxisinputdata.html
     """
     #  Qt3DInput::QAnalogAxisInputData::QAnalogAxisInputData()
-    self._noteCreation(QAnalogAxisInputData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1Ev',
-    ))
+    self._noteCreation(QAnalogAxisInputData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAnalogAxisInputData) -> None:
@@ -188,10 +187,9 @@ class QAnalogAxisInputData(Qt3DInput.QAbstractAxisInputData):
     """
     #  Qt3DInput::QAnalogAxisInputData::QAnalogAxisInputData(const
     #      Qt3DInput::QAnalogAxisInputData &other)
-    self._noteCreation(QAnalogAxisInputData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAnalogAxisInputData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

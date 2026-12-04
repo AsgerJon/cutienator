@@ -255,10 +255,10 @@ class TildeExpression(QQmlJS.AST.ExpressionNode):
       object.
     """
     #  QQmlJS::AST::TildeExpression::TildeExpression(ExpressionNode *e)
-    self._noteCreation(TildeExpression, lambda: Rituals.call(
+    self._noteCreation(TildeExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST15TildeExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e),
-    ))
+        self._addressOf(pool), self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

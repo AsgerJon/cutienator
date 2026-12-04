@@ -153,10 +153,9 @@ class QQStyleKitShadowProperties(QQStyleKitPropertyGroup):
     """
     #  QString QQStyleKitShadowProperties::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN26QQStyleKitShadowProperties2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtLabsStyleKit', 'ritual_ZN26QQStyleKitShadowProperties2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,11 +541,10 @@ class QQStyleKitShadowProperties(QQStyleKitPropertyGroup):
     """
     #  QQStyleKitShadowProperties::QQStyleKitShadowProperties(QQSK::
     #      PropertyGroup group, QQStyleKitControlProperties *parent)
-    self._noteCreation(QQStyleKitShadowProperties, lambda: Rituals.call(
+    self._noteCreation(QQStyleKitShadowProperties, lambda: Rituals.callFrom(
+        'QtLabsStyleKit',
         'ritual_ZN26QQStyleKitShadowPropertiesC1EN4QQSK13PropertyGroupEP27Q'
-        'QStyleKitControlProperties',
-        group.value, self._addressOf(parent),
-    ))
+        'QStyleKitControlProperties', group.value, self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

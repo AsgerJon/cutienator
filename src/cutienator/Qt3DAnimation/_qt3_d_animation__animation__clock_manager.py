@@ -97,9 +97,9 @@ class ClockManager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3danimation-animation-clockmanager.html
     """
     #  Qt3DAnimation::Animation::ClockManager::ClockManager()
-    self._noteCreation(ClockManager, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation9Animation12ClockManagerC1Ev',
-    ))
+    self._noteCreation(ClockManager, lambda: Rituals.callFrom(
+        'Qt3DAnimation',
+        'ritual_ZN13Qt3DAnimation9Animation12ClockManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

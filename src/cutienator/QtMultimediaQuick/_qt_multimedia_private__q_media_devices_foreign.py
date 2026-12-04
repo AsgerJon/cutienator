@@ -141,9 +141,9 @@ class QMediaDevicesForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qmediadevicesforeign.html
     """
     #  QtMultimediaPrivate::QMediaDevicesForeign::QMediaDevicesForeign()
-    self._noteCreation(QMediaDevicesForeign, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate20QMediaDevicesForeignC1Ev',
-    ))
+    self._noteCreation(QMediaDevicesForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate20QMediaDevicesForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QMediaDevicesForeign) -> None:
@@ -165,10 +165,10 @@ class QMediaDevicesForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QtMultimediaPrivate::QMediaDevicesForeign::QMediaDevicesForeign(const
     #      QtMultimediaPrivate::QMediaDevicesForeign &other)
-    self._noteCreation(QMediaDevicesForeign, lambda: Rituals.call(
+    self._noteCreation(QMediaDevicesForeign, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate20QMediaDevicesForeignC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

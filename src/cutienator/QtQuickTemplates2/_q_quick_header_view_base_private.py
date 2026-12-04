@@ -276,9 +276,9 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
       """
       #  QQuickHeaderViewBasePrivate::SectionSize::SectionSize()
       self._noteCreation(
-          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.call(
-              'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1Ev',
-          ))
+          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
+              'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -304,10 +304,10 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
       #  QQuickHeaderViewBasePrivate::SectionSize::SectionSize(const
       #      QQuickHeaderViewBasePrivate::SectionSize &other)
       self._noteCreation(
-          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.call(
+          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.callFrom(
+              'QtQuickTemplates2',
               'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,10 +362,10 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     """
     #  QQuickHeaderViewBasePrivate
     #      *QQuickHeaderViewBasePrivate::get(QQuickHeaderViewBase *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN27QQuickHeaderViewBasePrivate3getEP20QQuickHeaderViewBase',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QQuickHeaderViewBasePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,9 +659,8 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     https://doc.qt.io/qt-6/qquickheaderviewbaseprivate.html
     """
     #  QQuickHeaderViewBasePrivate::QQuickHeaderViewBasePrivate()
-    self._noteCreation(QQuickHeaderViewBasePrivate, lambda: Rituals.call(
-        'ritual_ZN27QQuickHeaderViewBasePrivateC1Ev',
-    ))
+    self._noteCreation(QQuickHeaderViewBasePrivate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN27QQuickHeaderViewBasePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

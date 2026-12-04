@@ -133,10 +133,10 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     """
     #  QString Qt3DExtras::QAbstractSpriteSheet::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras20QAbstractSpriteSheet2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,11 +322,11 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     """
     #  Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
     #      QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractSpriteSheet, lambda: Rituals.call(
+    self._noteCreation(QAbstractSpriteSheet, lambda: Rituals.callFrom(
+        'Qt3DExtras',
         'ritual_ZN10Qt3DExtras20QAbstractSpriteSheetC1ERNS_27QAbstractSprit'
-        'eSheetPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(d), self._addressOf(parent),
-    ))
+        'eSheetPrivateEPN8Qt3DCore5QNodeE', self._addressOf(d),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

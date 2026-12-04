@@ -149,10 +149,9 @@ class QQuickWebViewSettings(QObject):
       The text Qt gave back.
     """
     #  QString QQuickWebViewSettings::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickWebViewSettings2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebViewQuick', 'ritual_ZN21QQuickWebViewSettings2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,10 +429,10 @@ class QQuickWebViewSettings(QObject):
     """
     #  QQuickWebViewSettings::QQuickWebViewSettings(QWebViewSettings
     #      *webviewsettings)
-    self._noteCreation(QQuickWebViewSettings, lambda: Rituals.call(
+    self._noteCreation(QQuickWebViewSettings, lambda: Rituals.callFrom(
+        'QtWebViewQuick',
         'ritual_ZN21QQuickWebViewSettingsC1EP16QWebViewSettings',
-        self._addressOf(webviewsettings),
-    ))
+        self._addressOf(webviewsettings)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

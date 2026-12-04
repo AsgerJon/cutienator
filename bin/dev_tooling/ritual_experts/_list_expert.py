@@ -1,5 +1,5 @@
 """ListExpert says how a list of Qt crosses, and writes the rituals of
-each kind of list."""
+each specialization of a list."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from . import CppText, TypeExpert, ValueExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
   Taken = Tuple[str, str, Tuple[str, ...]]
@@ -35,8 +35,8 @@ class ListExpert(TypeExpert):
   for the maps and the data members as well, and keeps what it found
   on the tree.
 
-  A set of Qt, as 'QSet<QUrl>', is a kind of list here as well: it
-  crosses the same way and has rituals of the same five roles, under
+  A set of Qt, as 'QSet<QUrl>', is a specialization of a list here as well:
+  it crosses the same way and has rituals of the same five roles, under
   'ritual_qset_' where a list's are under 'ritual_list_'; its 'at'
   steps through the set to the place asked for.
 
@@ -46,8 +46,12 @@ class ListExpert(TypeExpert):
   declares the enum, an element crossing as its number; an enum of a
   namespace has no such class, and no list. A list of numbers, as
   'QList<int>', holds no class: its rituals are written by hand in
-  QtCore, one kind for each number that is one type on every system;
-  see 'getNumberKinds'.
+  QtCore, one specialization for each number that is one type on every
+  system; see 'getNumberKinds'.
+
+  A list of lists, as 'QList<QList<QBarDataItem>>', holds lists that
+  cross as values do, and is written by the class the inner lists hold,
+  as the inner list is; see '_findNestedKind'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,24 +118,32 @@ class ListExpert(TypeExpert):
   @staticmethod
   def getNumberKinds() -> Dict[str, str]:
     """
-    Gives the kinds of list of numbers, under each name a header writes
-    the number by: the name of the kind, as Qt writes the number. Two
-    names stand for one kind where they are one type on every system,
-    as 'uint', 'quint32' and 'QRgb'. A name that is another type on
-    another system, as 'long' or 'int64_t', has no kind: 'long' is as
-    wide as an address on Linux and macOS and is not on Windows. The
-    rituals of these kinds are written by hand, in QtCore's
-    'q_list_of_numbers.cpp': no class holds them.
+    Gives the specializations of lists of numbers, under each name a header
+    writes the number by: the name of the specialization, as Qt writes the
+    number. Two names stand for one specialization where they are one type
+    on every system, as 'uint', 'quint32' and 'QRgb'. A name that is another
+    type on another system, as 'long' or 'int64_t', has no specialization:
+    'long' is as wide as an address on Linux and macOS and is not on
+    Windows. The rituals of these specializations are written by hand, in
+    QtCore's 'q_list_of_numbers.cpp': no class holds them.
     """
     return ListExpert.__number_kinds__
+
+  @staticmethod
+  def getPlainNested() -> Tuple[str, ...]:
+    """Gives the tags of the specializations of lists of lists that hold
+    no class, which Qt hands around: 'QList_QString' for
+    'QList<QStringList>'. Their rituals are written by hand, in QtCore's
+    'q_list_of_lists.cpp'; any other such list is none."""
+    return ListExpert.__plain_nested__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  #  The kinds of list the functions of the tree hand around are kept
-  #  in a dict the tree gives for them, 'DependencyTree.getKept'. The
+  #  The specializations of lists the functions of the tree hand around are
+  #  kept in a dict the tree gives for them, 'DependencyTree.getKept'. The
   #  lock keeps two threads from both going through the tree for them.
   __list_kinds_lock__ = threading.Lock()
   #  What 'findCounted' takes for an address of objects to read, for a
@@ -139,7 +151,7 @@ class ListExpert(TypeExpert):
   __counted_address__ = re.compile(r'^const ([A-Za-z_][\w:]*) \*$')
   __count_types__ = ('int', 'qsizetype', 'uint', 'quint32', 'qint64')
   __count_name__ = re.compile(r'^(?:count|n|\w+Count|n[A-Z]\w*)$')
-  #  The kinds of list of numbers; see 'getNumberKinds'.
+  #  The specializations of lists of numbers; see 'getNumberKinds'.
   __number_kinds__ = {
       'int': 'int', 'qint32': 'int', 'int32_t': 'int', 'GLint': 'int',
       'GLsizei': 'int',
@@ -161,6 +173,9 @@ class ListExpert(TypeExpert):
       'qint8': 'qint8', 'signed char': 'qint8', 'int8_t': 'qint8',
       'bool': 'bool',
   }
+  #  The specializations of lists of lists written by hand; see
+  #  'getPlainNested'.
+  __plain_nested__ = ('QList_QString',)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,14 +187,14 @@ class ListExpert(TypeExpert):
 
   def getListKinds(self) -> Dict[Tuple[str, str], Record]:
     """
-    Gives every kind of list the functions of Qt take or give, as
+    Gives every specialization of a list the functions of Qt take or give, as
     'findListKind' describes it, under the part of the class it holds
-    and its tag, as ('QtCore', 'QUrl'); and every kind of map, as
+    and its tag, as ('QtCore', 'QUrl'); and every specialization of a map, as
     'MapExpert.findMapKind' describes it, the same way.
 
     Found for you by going through every class the tree knows, once
-    for each tree. The class a kind holds writes the rituals of that
-    kind, and its cute class collects the kind, so each has to know
+    for each tree. The class a specialization holds writes the rituals of
+    that specialization, and its cute class collects it, so each has to know
     whether some function somewhere hands such a list around.
     """
     kept = self.getGenerator().getDependencyTree().getKept('list kinds')
@@ -189,8 +204,9 @@ class ListExpert(TypeExpert):
       return kept['found']
 
   def getOwnListKinds(self) -> List[Record]:
-    """Gives the kinds of list that hold the class, as 'QList<QUrl>'
-    for QUrl and 'QList<QAction *>' for QAction: most classes none."""
+    """Gives the specializations of lists that hold the class, as
+    'QList<QUrl>' for QUrl and 'QList<QAction *>' for QAction: most classes
+    none."""
     generator = self.getGenerator()
     className, partName = generator.getClassName(), generator.getPartName()
     out = []  # type: List[Record]
@@ -198,7 +214,7 @@ class ListExpert(TypeExpert):
       if 'listType' not in listed or holder != partName:
         continue
       crossing = listed['crossing']
-      if crossing in ('text', 'number'):
+      if crossing in ('text', 'number') or listed.get('plain'):
         #  Written by hand, in QtCore.
         continue
       holds = listed['holds']
@@ -207,16 +223,29 @@ class ListExpert(TypeExpert):
         holds = holds.rpartition('::')[0]
       if holds == className:
         out.append(listed)
-    return out
+    #  A list of lists is made of the list it holds, so that one comes
+    #  first.
+    return sorted(out, key=lambda listed: listed['listType'].count('<'))
 
   def getListNames(self, listed: Record) -> List[str]:
-    """Gives the names Qt itself has for one kind of list, as
-    'QModelIndexList' for 'QList<QModelIndex>': for most kinds none."""
+    """Gives the names Qt itself has for one specialization of a list, as
+    'QModelIndexList' for 'QList<QModelIndex>': for most specializations
+    none."""
     aliases = self.getGenerator()._getTypeTables()['aliases']
-    return sorted(
-        name for name, meant in aliases.items()
-        if meant == listed['listType'] and name.isidentifier()
-    )
+    out = []  # type: List[str]
+    for name, meant in aliases.items():
+      if not name.isidentifier():
+        continue
+      if meant != listed['listType']:
+        #  A second name may name the list by second names of what it
+        #  holds, as 'QBarDataArray' for 'QList<QBarDataRow>'.
+        if listed['crossing'] != 'list' or not meant.startswith('QList<'):
+          continue
+        found = self.findListKind(meant)
+        if found is None or found['listType'] != listed['listType']:
+          continue
+      out.append(name)
+    return sorted(out)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +287,8 @@ class ListExpert(TypeExpert):
           bare = cppType.replace('const ', '').replace(' &', '').strip()
           templated = any(
               mark in cppType
-              for mark in ('QList<', 'QSet<', 'QMap<', 'QHash<'))
+              for mark in ('QList<', 'QVector<', 'QSet<', 'QMap<',
+                           'QHash<', 'QMultiMap<', 'QMultiHash<'))
           if not templated and bare not in aliases:
             #  A list is written 'QList<...>', or by a second name Qt
             #  has for one, as 'QStringList'. Anything else is spared
@@ -269,9 +299,9 @@ class ListExpert(TypeExpert):
               other._findListKind(spelled), other._findMapKind(spelled)):
             if found is None:
               continue
-            #  The kind is under the part of the class it holds, as
+            #  The specialization is under the part of the class it holds, as
             #  that class sees it: a list of QtGraphs' 'QBarSet *' is
-            #  another kind than one of QtCharts' 'QBarSet *'.
+            #  another specialization than one of QtCharts' 'QBarSet *'.
             holds = found['holds']
             if found.get('crossing') == 'enum':
               #  An enum is held by the class that declares it, if any.
@@ -285,8 +315,8 @@ class ListExpert(TypeExpert):
 
   def findListKind(self, cppType: str) -> Optional[Record]:
     """
-    Says which kind of list a type hands around as a value. Qt has one
-    class of list for each thing a list can hold: 'QList<QUrl>',
+    Says which specialization of a list a type hands around as a value. Qt
+    has one class of list for each thing a list can hold: 'QList<QUrl>',
     'QList<QAction *>', and 'QStringList', its second name for
     'QList<QString>'.
 
@@ -305,11 +335,12 @@ class ListExpert(TypeExpert):
       a list of something that cannot be an element yet, as a pair.
       Else 'listType': the list as C++ writes it;
       'element': what it holds, as C++ writes it; 'crossing': how one
-      element crosses, 'value', 'address', 'text', 'enum' or 'number';
+      element crosses, 'value', 'address', 'text', 'enum', 'number', or
+      'list' for a list of lists (see '_findNestedKind');
       'holds': the class of the element, the enum, or for a number the
-      name of its kind of list, as 'quint32' for 'QList<uint>' (see
-      'getNumberKinds'); 'tag': the kind as the names of its rituals
-      have it, as 'QUrl', 'QAction_ptr' and
+      name of its specialization of a list, as 'quint32' for 'QList<uint>'
+      (see 'getNumberKinds'); 'tag': the specialization as the names of its
+      rituals have it, as 'QUrl', 'QAction_ptr' and
       'QTextEdit__ExtraSelection'.
     """
     if cppType.endswith(' &'):
@@ -334,6 +365,20 @@ class ListExpert(TypeExpert):
     container, element = self._splitContainer(cppType)
     if not container:
       return None
+    #  An element written by a second name, as 'QScxmlExecutableContent::
+    #  StringId' for 'qint32', is the type that name stands for. A number
+    #  is known by the first name it reaches that means one type on every
+    #  system; one that reaches none, as 'qptrdiff' through 'long', has
+    #  no specialization.
+    numberKind = self._findNumberKind(element)
+    if numberKind is not None:
+      return self._withContainer(container, dict(
+          listType='%s<%s>' % (container, element), element=element,
+          crossing='number', holds=numberKind, tag=numberKind,
+      ))
+    element = generator._followAliases(element)
+    if container == 'QList' and self._splitContainer(element)[0]:
+      return self._findNestedKind(element)
     tables = generator._getTypeTables()
     if element == ValueExpert.getTextName():
       crossing, holds, tag = 'text', element, element
@@ -354,11 +399,69 @@ class ListExpert(TypeExpert):
         crossing=crossing, holds=holds, tag=tag.replace('::', '__'),
     ))
 
+  def _findNestedKind(self, element: str) -> Optional[Record]:
+    """
+    Says which specialization a list of lists is, as 'QList<QList<
+    QBarDataItem>>', which QtGraphs names 'QBarDataArray': 'element' is
+    the list it holds, as C++ writes it. An element crosses as a value
+    does, by the address of its C++ list, and the class the inner list
+    holds writes the rituals of the outer one too, as it writes those of
+    the inner one. 'crossing' is 'list', 'holds' the class the inner list
+    holds, 'inner' the inner specialization as 'findListKind' describes
+    it, and 'tag' the inner tag with 'QList_' first, as
+    'QList_QBarDataItem'.
+
+    A list of lists of text or numbers holds no class: the ones Qt has
+    are written by hand in QtCore, see 'getPlainNested', and the others
+    are none. A list of sets, or of lists of enums, is none yet.
+    """
+    inner = self.findListKind(element)
+    if inner is None or inner['container'] != 'QList':
+      return None
+    if inner['crossing'] == 'enum':
+      return None
+    tag = 'QList_%s' % inner['tag']
+    plain = inner['crossing'] in ('text', 'number')
+    if inner['crossing'] == 'list':
+      plain = inner['plain']
+    if plain and tag not in self.getPlainNested():
+      return None
+    return self._withContainer('QList', dict(
+        listType='QList<%s>' % inner['listType'],
+        element=inner['listType'], crossing='list', holds=inner['holds'],
+        tag=tag, inner=inner, plain=plain,
+    ))
+
+  def _findNumberKind(self, element: str) -> Optional[str]:
+    """
+    Gives the specialization of a list of numbers an element written by a
+    second name holds: the specialization of the first name on the way
+    through its second names that has one, as 'qint32' for
+    'QScxmlExecutableContent::StringId'. None where no name on the way
+    has a specialization.
+    """
+    aliases = self.getGenerator()._getTypeTables()['aliases']
+    kinds = self.getNumberKinds()
+    seen = set()  # type: Set[str]
+    while element not in seen:
+      seen.add(element)
+      if element in kinds:
+        return kinds[element]
+      if element not in aliases:
+        break
+      element = aliases[element]
+    return None
+
   @staticmethod
   def _splitContainer(cppType: str) -> Tuple[str, str]:
-    """Gives the container of a type that is a list or a set of Qt,
+    """
+    Gives the container of a type that is a list or a set of Qt,
     'QList' or 'QSet', and what it holds, as C++ writes it; two empty
-    strings for any other type."""
+    strings for any other type. 'QVector<T>' is Qt's second name for
+    'QList<T>', from Qt 5, and is 'QList' here.
+    """
+    if cppType.startswith('QVector<'):
+      cppType = 'QList<%s' % cppType[len('QVector<'):]
     for container in ('QList', 'QSet'):
       opening = '%s<' % container
       if cppType.startswith(opening) and cppType.endswith('>'):
@@ -368,10 +471,10 @@ class ListExpert(TypeExpert):
   @staticmethod
   def _withContainer(container: str, listed: Record) -> Record:
     """
-    Gives a kind its container, 'QList' or 'QSet', and the stem its
+    Gives a specialization its container, 'QList' or 'QSet', and the stem its
     rituals are named by: 'ritual_list_' or 'ritual_qset_' and the tag
     of what it holds. The tag of a set is the tag of what it holds with
-    'QSet_' first, so a set and a list of one class are two kinds.
+    'QSet_' first, so a set and a list of one class are two specializations.
     """
     listed['container'] = container
     listed['stem'] = '%s_%%s_%s' % (
@@ -387,7 +490,7 @@ class ListExpert(TypeExpert):
 
   def findPassing(self, written: str, plain: str) -> Optional[Record]:
     """Says that the list crosses as a value does: by the address of
-    the C++ list. The kind is under 'listed'."""
+    the C++ list. The specialization is under 'listed'."""
     listed = self.findListKind(plain)
     return dict(
         kind='list', word='address', className=listed['listType'],
@@ -417,9 +520,9 @@ class ListExpert(TypeExpert):
     A list Qt hands a function Python took over goes by the address of
     the C++ list, as a value does: the Python function gets a cute list
     standing for Qt's, for as long as the call lasts. For Python, its
-    word is 'list', with the kind of list as C++ writes it, as
+    word is 'list', with the specialization of a list as C++ writes it, as
     'QList<QUrl>'; the class generator says where Python finds the
-    class of that kind.
+    class of that specialization.
     """
     listType = passing['className']
     taken = 'const %s *' % listType
@@ -443,14 +546,16 @@ class ListExpert(TypeExpert):
     """Gives the class whose header has to be known for a list: the
     class it holds. A number needs none, and an enum is known wherever
     the function naming its list is."""
+    if listed['crossing'] == 'list':
+      return ListExpert._findNeeds(listed['inner'])
     if listed['crossing'] in ('number', 'enum'):
       return ()
     return (listed['holds'],)
 
   def planLists(self) -> List[Record]:
     """
-    Works out the five rituals of each kind of list that holds the
-    class: the one making an empty list, the one adding an element, the
+    Works out the five rituals of each specialization of a list that holds
+    the class: the one making an empty list, the one adding an element, the
     one giving how many it holds, the one giving the element at a
     place, and the one removing the list.
     """
@@ -460,7 +565,8 @@ class ListExpert(TypeExpert):
     for listed in self.getOwnListKinds():
       listType, element = listed['listType'], listed['element']
       container = listed['container']
-      byValue = listed['crossing'] == 'value'
+      #  A list a list of lists holds crosses as a value does.
+      byValue = listed['crossing'] in ('value', 'list')
       handed = 'const %s *' % element if byValue else element
       back = '%s *' % element if byValue else element
       #  An element goes by the address of its C++ object, or, for an

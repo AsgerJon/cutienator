@@ -132,10 +132,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QGeoPositionInfo::equals(const QGeoPositionInfo &lhs, const
     #      QGeoPositionInfo &rhs)
-    return Rituals.call(
-        'ritual_ZN16QGeoPositionInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPositionInfo6equalsERKS_S1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
 
   @staticmethod
   @overload(QDebug, THIS)
@@ -166,10 +165,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QGeoPositionInfo::debugStreaming(QDebug dbg, const
     #      QGeoPositionInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfo14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
-    )
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -206,10 +205,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream,
     #      const QGeoPositionInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(info),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(info))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -245,11 +244,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream,
     #      QGeoPositionInfo::Attribute attr)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamNS_9Attri'
-        'buteE',
-        CuteMixin._addressOf(stream), attr.value,
-    )
+        'buteE', CuteMixin._addressOf(stream), attr.value)
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -285,10 +283,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream &stream,
     #      QGeoPositionInfo &info)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(info),
-    )
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(info))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -515,10 +513,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoPositionInfo &lhs, const QGeoPositionInfo
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QGeoPositionInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZeqRK16QGeoPositionInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -546,10 +543,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoPositionInfo &lhs, const QGeoPositionInfo
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QGeoPositionInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtPositioning', 'ritual_ZneRK16QGeoPositionInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -581,10 +577,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug dbg, const QGeoPositionInfo &info)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK16QGeoPositionInfo',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_Zls6QDebugRK16QGeoPositionInfo',
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -612,10 +607,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &stream, const QGeoPositionInfo
     #      &info)
-    address = Rituals.call(
-        'ritual_ZlsR11QDataStreamRK16QGeoPositionInfo',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtPositioning', 'ritual_ZlsR11QDataStreamRK16QGeoPositionInfo',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -642,9 +636,8 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeopositioninfo.html#QGeoPositionInfo
     """
     #  QGeoPositionInfo::QGeoPositionInfo()
-    self._noteCreation(QGeoPositionInfo, lambda: Rituals.call(
-        'ritual_ZN16QGeoPositionInfoC1Ev',
-    ))
+    self._noteCreation(QGeoPositionInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPositionInfoC1Ev'))
 
   @overload(QGeoCoordinate, QDateTime)
   def __init__(
@@ -673,10 +666,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoPositionInfo::QGeoPositionInfo(const QGeoCoordinate &coordinate,
     #      const QDateTime &updateTime)
-    self._noteCreation(QGeoPositionInfo, lambda: Rituals.call(
+    self._noteCreation(QGeoPositionInfo, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfoC1ERK14QGeoCoordinateRK9QDateTime',
-        self._valueOf(coordinate), self._valueOf(updateTime),
-    ))
+        self._valueOf(coordinate), self._valueOf(updateTime)))
 
   @overload(THIS)
   def __init__(self, other: QGeoPositionInfo) -> None:
@@ -695,9 +688,9 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoPositionInfo::QGeoPositionInfo(const QGeoPositionInfo &other)
-    self._noteCreation(QGeoPositionInfo, lambda: Rituals.call(
-        'ritual_ZN16QGeoPositionInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoPositionInfo, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN16QGeoPositionInfoC1ERKS_',
+        self._valueOf(other)))
 
   @overload(QGeoPositionInfoPrivate)
   def __init__(self, dd: QGeoPositionInfoPrivate) -> None:
@@ -717,10 +710,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QGeoPositionInfo::QGeoPositionInfo(QGeoPositionInfoPrivate &dd)
-    self._noteCreation(QGeoPositionInfo, lambda: Rituals.call(
+    self._noteCreation(QGeoPositionInfo, lambda: Rituals.callFrom(
+        'QtPositioning',
         'ritual_ZN16QGeoPositionInfoC1ER23QGeoPositionInfoPrivate',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

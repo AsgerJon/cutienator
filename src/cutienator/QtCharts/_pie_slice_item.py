@@ -145,10 +145,9 @@ class PieSliceItem(QGraphicsObject):
       The text Qt gave back.
     """
     #  QString PieSliceItem::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN12PieSliceItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieSliceItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QPointF, float, QPieSlice)
@@ -186,11 +185,11 @@ class PieSliceItem(QGraphicsObject):
     """
     #  QPointF PieSliceItem::sliceCenter(QPointF point, qreal radius,
     #      QPieSlice *slice)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN12PieSliceItem11sliceCenterE7QPointFdP9QPieSlice',
         CuteMixin._valueOf(point, 'QPointF'), radius,
-        CuteMixin._addressOf(slice),
-    )
+        CuteMixin._addressOf(slice))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -550,10 +549,9 @@ class PieSliceItem(QGraphicsObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  PieSliceItem::PieSliceItem(QGraphicsItem *parent)
-    self._noteCreation(PieSliceItem, lambda: Rituals.call(
-        'ritual_ZN12PieSliceItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem'),
-    ))
+    self._noteCreation(PieSliceItem, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN12PieSliceItemC1EP13QGraphicsItem',
+        self._addressOf(parent, 'QGraphicsItem')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

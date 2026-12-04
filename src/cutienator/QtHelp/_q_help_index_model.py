@@ -127,10 +127,9 @@ class QHelpIndexModel(QStringListModel):
       The text Qt gave back.
     """
     #  QString QHelpIndexModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QHelpIndexModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpIndexModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,10 +257,9 @@ class QHelpIndexModel(QStringListModel):
       object.
     """
     #  QHelpIndexModel::QHelpIndexModel(QHelpEngineCore *helpEngine)
-    self._noteCreation(QHelpIndexModel, lambda: Rituals.call(
-        'ritual_ZN15QHelpIndexModelC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine),
-    ))
+    self._noteCreation(QHelpIndexModel, lambda: Rituals.callFrom(
+        'QtHelp', 'ritual_ZN15QHelpIndexModelC1EP15QHelpEngineCore',
+        self._addressOf(helpEngine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -115,10 +115,9 @@ class QSaveFile(QFileDevice):
       The text Qt gave back.
     """
     #  QString QSaveFile::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QSaveFile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QSaveFile2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,10 +275,9 @@ class QSaveFile(QFileDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSaveFile::QSaveFile(QObject *parent)
-    self._noteCreation(QSaveFile, lambda: Rituals.call(
-        'ritual_ZN9QSaveFileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QSaveFileC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -302,10 +300,9 @@ class QSaveFile(QFileDevice):
       object. May be left out, as in Qt: it is then None.
     """
     #  QSaveFile::QSaveFile(const QString &name, QObject *parent)
-    self._noteCreation(QSaveFile, lambda: Rituals.call(
-        'ritual_ZN9QSaveFileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QSaveFileC1ERK7QStringP7QObject', name,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

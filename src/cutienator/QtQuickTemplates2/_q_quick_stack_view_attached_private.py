@@ -116,11 +116,10 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     #  QQuickStackViewAttachedPrivate
     #      *QQuickStackViewAttachedPrivate::get(QQuickStackViewAttached
     #      *attached)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN30QQuickStackViewAttachedPrivate3getEP23QQuickStackViewAt'
-        'tached',
-        CuteMixin._addressOf(attached),
-    )
+        'tached', CuteMixin._addressOf(attached))
     return QQuickStackViewAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,9 +256,10 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qquickstackviewattachedprivate.html
     """
     #  QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()
-    self._noteCreation(QQuickStackViewAttachedPrivate, lambda: Rituals.call(
-        'ritual_ZN30QQuickStackViewAttachedPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QQuickStackViewAttachedPrivate, lambda: Rituals.callFrom(
+            'QtQuickTemplates2',
+            'ritual_ZN30QQuickStackViewAttachedPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

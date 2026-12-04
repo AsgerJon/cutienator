@@ -132,10 +132,9 @@ class QQuickIconImage(QQuickImage):
       The text Qt gave back.
     """
     #  QString QQuickIconImage::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickIconImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickIconImage2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,10 +300,9 @@ class QQuickIconImage(QQuickImage):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickIconImage::QQuickIconImage(QQuickItem *parent)
-    self._noteCreation(QQuickIconImage, lambda: Rituals.call(
-        'ritual_ZN15QQuickIconImageC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickIconImage, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickIconImageC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

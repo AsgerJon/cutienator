@@ -294,9 +294,8 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformaccessibility.html#QPlatformAccessibility
     """
     #  QPlatformAccessibility::QPlatformAccessibility()
-    self._noteCreation(QPlatformAccessibility, lambda: Rituals.call(
-        'ritual_ZN22QPlatformAccessibilityC1Ev',
-    ))
+    self._noteCreation(QPlatformAccessibility, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPlatformAccessibilityC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlatformAccessibility) -> None:
@@ -317,10 +316,9 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformAccessibility::QPlatformAccessibility(const
     #      QPlatformAccessibility &other)
-    self._noteCreation(QPlatformAccessibility, lambda: Rituals.call(
-        'ritual_ZN22QPlatformAccessibilityC1ERKS_',
-        self._valueOf(other, 'QPlatformAccessibility'),
-    ))
+    self._noteCreation(QPlatformAccessibility, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPlatformAccessibilityC1ERKS_',
+        self._valueOf(other, 'QPlatformAccessibility')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -191,9 +191,8 @@ class QCborParserError(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qcborparsererror.html#QCborParserError
     """
     #  QCborParserError::QCborParserError()
-    self._noteCreation(QCborParserError, lambda: Rituals.call(
-        'ritual_ZN16QCborParserErrorC1Ev',
-    ))
+    self._noteCreation(QCborParserError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCborParserErrorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCborParserError) -> None:
@@ -212,9 +211,9 @@ class QCborParserError(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCborParserError::QCborParserError(const QCborParserError &other)
-    self._noteCreation(QCborParserError, lambda: Rituals.call(
-        'ritual_ZN16QCborParserErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCborParserError, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCborParserErrorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

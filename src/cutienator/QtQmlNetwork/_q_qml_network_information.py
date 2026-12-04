@@ -135,10 +135,10 @@ class QQmlNetworkInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkInformation *QQmlNetworkInformation::create(QQmlEngine *a0,
     #      QJSEngine *a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlNetwork',
         'ritual_ZN22QQmlNetworkInformation6createEP10QQmlEngineP9QJSEngine',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
-    )
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1))
     from ..QtNetwork import QNetworkInformation
     return QNetworkInformation._cuteAt(address)
 
@@ -206,9 +206,8 @@ class QQmlNetworkInformation(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlnetworkinformation.html#QQmlNetworkInformation
     """
     #  QQmlNetworkInformation::QQmlNetworkInformation()
-    self._noteCreation(QQmlNetworkInformation, lambda: Rituals.call(
-        'ritual_ZN22QQmlNetworkInformationC1Ev',
-    ))
+    self._noteCreation(QQmlNetworkInformation, lambda: Rituals.callFrom(
+        'QtQmlNetwork', 'ritual_ZN22QQmlNetworkInformationC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlNetworkInformation) -> None:
@@ -229,9 +228,9 @@ class QQmlNetworkInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNetworkInformation::QQmlNetworkInformation(const
     #      QQmlNetworkInformation &other)
-    self._noteCreation(QQmlNetworkInformation, lambda: Rituals.call(
-        'ritual_ZN22QQmlNetworkInformationC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlNetworkInformation, lambda: Rituals.callFrom(
+        'QtQmlNetwork', 'ritual_ZN22QQmlNetworkInformationC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

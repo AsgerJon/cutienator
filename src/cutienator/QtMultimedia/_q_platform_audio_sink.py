@@ -148,10 +148,9 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
       The text Qt gave back.
     """
     #  QString QPlatformAudioSink::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QPlatformAudioSink2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QPlatformAudioSink2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QAudioSink)
@@ -177,10 +176,9 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
       no object.
     """
     #  QPlatformAudioSink *QPlatformAudioSink::get(const QAudioSink &a0)
-    address = Rituals.call(
-        'ritual_ZN18QPlatformAudioSink3getERK10QAudioSink',
-        CuteMixin._addressOf(sink),
-    )
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN18QPlatformAudioSink3getERK10QAudioSink',
+        CuteMixin._addressOf(sink))
     return QPlatformAudioSink._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,12 +475,11 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     """
     #  QPlatformAudioSink::QPlatformAudioSink(QAudioDevice a0, const
     #      QAudioFormat &a1, QObject *parent)
-    self._noteCreation(QPlatformAudioSink, lambda: Rituals.call(
+    self._noteCreation(QPlatformAudioSink, lambda: Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN18QPlatformAudioSinkC1E12QAudioDeviceRK12QAudioFormatP7QO'
-        'bject',
-        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
-        'QObject'),
-    ))
+        'bject', self._valueOf(device), self._valueOf(format),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,10 +136,10 @@ class SheetDelegate(QStyledItemDelegate):
     """
     #  QString qdesigner_internal::SheetDelegate::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13SheetDelegate2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,11 +308,10 @@ class SheetDelegate(QStyledItemDelegate):
     """
     #  qdesigner_internal::SheetDelegate::SheetDelegate(QTreeView *view,
     #      QWidget *parent)
-    self._noteCreation(SheetDelegate, lambda: Rituals.call(
+    self._noteCreation(SheetDelegate, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal13SheetDelegateC1EP9QTreeViewP7QWidge'
-        't',
-        self._addressOf(view), self._addressOf(parent),
-    ))
+        't', self._addressOf(view), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,10 +143,9 @@ class QPlatformTextureList(QObject):
       The text Qt gave back.
     """
     #  QString QPlatformTextureList::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QPlatformTextureList2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QPlatformTextureList2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,10 +391,9 @@ class QPlatformTextureList(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QPlatformTextureList::QPlatformTextureList(QObject *parent)
-    self._noteCreation(QPlatformTextureList, lambda: Rituals.call(
-        'ritual_ZN20QPlatformTextureListC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QPlatformTextureList, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QPlatformTextureListC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

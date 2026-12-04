@@ -140,11 +140,11 @@ class QDBusAbstractInterfaceBase(QObject):
     """
     #  QDBusAbstractInterfaceBase::QDBusAbstractInterfaceBase(
     #      QDBusAbstractInterfacePrivate &dd, QObject *parent)
-    self._noteCreation(QDBusAbstractInterfaceBase, lambda: Rituals.call(
+    self._noteCreation(QDBusAbstractInterfaceBase, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN26QDBusAbstractInterfaceBaseC1ER29QDBusAbstractInterfaceP'
-        'rivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+        'rivateP7QObject', self._addressOf(dd),
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

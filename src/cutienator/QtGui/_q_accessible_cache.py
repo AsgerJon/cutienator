@@ -126,10 +126,9 @@ class QAccessibleCache(QObject):
       The text Qt gave back.
     """
     #  QString QAccessibleCache::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QAccessibleCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QAccessibleCache2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[QAccessibleCache]:
@@ -146,7 +145,8 @@ class QAccessibleCache(QObject):
       no object.
     """
     #  QAccessibleCache *QAccessibleCache::instance()
-    address = Rituals.call('ritual_ZN16QAccessibleCache8instanceEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QAccessibleCache8instanceEv')
     return QAccessibleCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,9 +363,8 @@ class QAccessibleCache(QObject):
     https://doc.qt.io/qt-6/qaccessiblecache.html#QAccessibleCache
     """
     #  QAccessibleCache::QAccessibleCache()
-    self._noteCreation(QAccessibleCache, lambda: Rituals.call(
-        'ritual_ZN16QAccessibleCacheC1Ev',
-    ))
+    self._noteCreation(QAccessibleCache, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QAccessibleCacheC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

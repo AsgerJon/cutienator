@@ -284,9 +284,8 @@ class QOpcUaErrorState(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuaerrorstate.html#QOpcUaErrorState
     """
     #  QOpcUaErrorState::QOpcUaErrorState()
-    self._noteCreation(QOpcUaErrorState, lambda: Rituals.call(
-        'ritual_ZN16QOpcUaErrorStateC1Ev',
-    ))
+    self._noteCreation(QOpcUaErrorState, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN16QOpcUaErrorStateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaErrorState) -> None:
@@ -305,9 +304,9 @@ class QOpcUaErrorState(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QOpcUaErrorState::QOpcUaErrorState(const QOpcUaErrorState &other)
-    self._noteCreation(QOpcUaErrorState, lambda: Rituals.call(
-        'ritual_ZN16QOpcUaErrorStateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaErrorState, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN16QOpcUaErrorStateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

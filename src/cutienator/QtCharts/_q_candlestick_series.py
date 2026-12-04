@@ -139,10 +139,9 @@ class QCandlestickSeries(QAbstractSeries):
       The text Qt gave back.
     """
     #  QString QCandlestickSeries::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QCandlestickSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN18QCandlestickSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,10 +628,9 @@ class QCandlestickSeries(QAbstractSeries):
       object. May be left out, as in Qt: it is then None.
     """
     #  QCandlestickSeries::QCandlestickSeries(QObject *parent)
-    self._noteCreation(QCandlestickSeries, lambda: Rituals.call(
-        'ritual_ZN18QCandlestickSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QCandlestickSeries, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN18QCandlestickSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

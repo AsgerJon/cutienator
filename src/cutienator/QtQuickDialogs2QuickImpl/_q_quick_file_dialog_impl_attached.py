@@ -152,10 +152,10 @@ class QQuickFileDialogImplAttached(QObject):
     """
     #  QString QQuickFileDialogImplAttached::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN28QQuickFileDialogImplAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,10 +714,11 @@ class QQuickFileDialogImplAttached(QObject):
     """
     #  QQuickFileDialogImplAttached::QQuickFileDialogImplAttached(QObject
     #      *parent)
-    self._noteCreation(QQuickFileDialogImplAttached, lambda: Rituals.call(
-        'ritual_ZN28QQuickFileDialogImplAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QQuickFileDialogImplAttached, lambda: Rituals.callFrom(
+            'QtQuickDialogs2QuickImpl',
+            'ritual_ZN28QQuickFileDialogImplAttachedC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

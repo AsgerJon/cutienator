@@ -119,11 +119,10 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     #  WidgetDataBaseItem
     #      *qdesigner_internal::WidgetDataBaseItem::clone(const
     #      QDesignerWidgetDataBaseItemInterface *item)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem5cloneEPK36QDesig'
-        'nerWidgetDataBaseItemInterface',
-        CuteMixin._addressOf(item),
-    )
+        'nerWidgetDataBaseItemInterface', CuteMixin._addressOf(item))
     return WidgetDataBaseItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1498,10 +1497,10 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     """
     #  qdesigner_internal::WidgetDataBaseItem::WidgetDataBaseItem(const
     #      QString &name, const QString &group)
-    self._noteCreation(WidgetDataBaseItem, lambda: Rituals.call(
+    self._noteCreation(WidgetDataBaseItem, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItemC1ERK7QStringS3_',
-        name, group,
-    ))
+        name, group))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

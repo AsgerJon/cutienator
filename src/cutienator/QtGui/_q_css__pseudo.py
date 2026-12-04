@@ -210,9 +210,8 @@ class Pseudo(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-pseudo.html#Pseudo
     """
     #  QCss::Pseudo::Pseudo()
-    self._noteCreation(Pseudo, lambda: Rituals.call(
-        'ritual_ZN4QCss6PseudoC1Ev',
-    ))
+    self._noteCreation(Pseudo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss6PseudoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Pseudo) -> None:
@@ -230,9 +229,8 @@ class Pseudo(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Pseudo::Pseudo(const QCss::Pseudo &other)
-    self._noteCreation(Pseudo, lambda: Rituals.call(
-        'ritual_ZN4QCss6PseudoC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Pseudo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss6PseudoC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -124,10 +124,9 @@ class QConnectionAbstractServer(QObject):
     """
     #  QString QConnectionAbstractServer::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN25QConnectionAbstractServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN25QConnectionAbstractServer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,10 +304,10 @@ class QConnectionAbstractServer(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QConnectionAbstractServer::QConnectionAbstractServer(QObject *parent)
-    self._noteCreation(QConnectionAbstractServer, lambda: Rituals.call(
+    self._noteCreation(QConnectionAbstractServer, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN25QConnectionAbstractServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

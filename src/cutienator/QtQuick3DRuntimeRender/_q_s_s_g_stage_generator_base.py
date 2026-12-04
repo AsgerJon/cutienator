@@ -696,10 +696,10 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGStageGeneratorBase::QSSGStageGeneratorBase(
     #      QSSGShaderGeneratorStage inStage)
-    self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.call(
+    self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGStageGeneratorBaseC1E24QSSGShaderGeneratorStage',
-        inStage.value,
-    ))
+        inStage.value))
 
   @overload(THIS)
   def __init__(self, other: QSSGStageGeneratorBase) -> None:
@@ -720,9 +720,9 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGStageGeneratorBase::QSSGStageGeneratorBase(const
     #      QSSGStageGeneratorBase &other)
-    self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.call(
-        'ritual_ZN22QSSGStageGeneratorBaseC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGStageGeneratorBaseC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

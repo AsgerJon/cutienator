@@ -376,11 +376,10 @@ class TemplateLiteral(QQmlJS.AST.LeftHandSideExpression):
     """
     #  QQmlJS::AST::TemplateLiteral::TemplateLiteral(QStringView str,
     #      QStringView raw, ExpressionNode *e)
-    self._noteCreation(TemplateLiteral, lambda: Rituals.call(
+    self._noteCreation(TemplateLiteral, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST15TemplateLiteralC1E11QStringViewS2_PNS0_14Exp'
-        'ressionNodeE',
-        self._addressOf(pool), str, raw, self._addressOf(e),
-    ))
+        'ressionNodeE', self._addressOf(pool), str, raw, self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

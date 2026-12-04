@@ -244,9 +244,10 @@ class QQuick3DParticleEmitBurstData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquick3dparticleemitburstdata.html
     """
     #  QQuick3DParticleEmitBurstData::QQuick3DParticleEmitBurstData()
-    self._noteCreation(QQuick3DParticleEmitBurstData, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DParticleEmitBurstDataC1Ev',
-    ))
+    self._noteCreation(
+        QQuick3DParticleEmitBurstData, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN29QQuick3DParticleEmitBurstDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DParticleEmitBurstData) -> None:
@@ -267,10 +268,11 @@ class QQuick3DParticleEmitBurstData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DParticleEmitBurstData::QQuick3DParticleEmitBurstData(const
     #      QQuick3DParticleEmitBurstData &other)
-    self._noteCreation(QQuick3DParticleEmitBurstData, lambda: Rituals.call(
-        'ritual_ZN29QQuick3DParticleEmitBurstDataC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QQuick3DParticleEmitBurstData, lambda: Rituals.callFrom(
+            'QtQuick3DParticles',
+            'ritual_ZN29QQuick3DParticleEmitBurstDataC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

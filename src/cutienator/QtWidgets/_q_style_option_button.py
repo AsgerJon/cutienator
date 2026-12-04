@@ -279,9 +279,8 @@ class QStyleOptionButton(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptionbutton.html#QStyleOptionButton
     """
     #  QStyleOptionButton::QStyleOptionButton()
-    self._noteCreation(QStyleOptionButton, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionButtonC1Ev',
-    ))
+    self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionButtonC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionButton) -> None:
@@ -302,9 +301,9 @@ class QStyleOptionButton(QStyleOption):
     """
     #  QStyleOptionButton::QStyleOptionButton(const QStyleOptionButton
     #      &other)
-    self._noteCreation(QStyleOptionButton, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionButtonC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionButtonC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -323,9 +322,8 @@ class QStyleOptionButton(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionButton::QStyleOptionButton(int version)
-    self._noteCreation(QStyleOptionButton, lambda: Rituals.call(
-        'ritual_ZN18QStyleOptionButtonC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QStyleOptionButtonC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

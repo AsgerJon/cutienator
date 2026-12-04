@@ -765,10 +765,9 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QNetworkRequestFactory &reply)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK22QNetworkRequestFactory',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_Zls6QDebugRK22QNetworkRequestFactory',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -796,9 +795,8 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkrequestfactory.html#QNetworkRequestFactory
     """
     #  QNetworkRequestFactory::QNetworkRequestFactory()
-    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.call(
-        'ritual_ZN22QNetworkRequestFactoryC1Ev',
-    ))
+    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QNetworkRequestFactoryC1Ev'))
 
   @overload(QUrl)
   def __init__(self, baseUrl: QUrl) -> None:
@@ -817,10 +815,9 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  QNetworkRequestFactory::QNetworkRequestFactory(const QUrl &baseUrl)
-    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.call(
-        'ritual_ZN22QNetworkRequestFactoryC1ERK4QUrl',
-        self._valueOf(baseUrl),
-    ))
+    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QNetworkRequestFactoryC1ERK4QUrl',
+        self._valueOf(baseUrl)))
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequestFactory) -> None:
@@ -841,9 +838,9 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkRequestFactory::QNetworkRequestFactory(const
     #      QNetworkRequestFactory &other)
-    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.call(
-        'ritual_ZN22QNetworkRequestFactoryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkRequestFactory, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN22QNetworkRequestFactoryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -246,9 +246,8 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
     https://doc.qt.io/qt-6/qfuturewatcherbaseprivate.html
     """
     #  QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()
-    self._noteCreation(QFutureWatcherBasePrivate, lambda: Rituals.call(
-        'ritual_ZN25QFutureWatcherBasePrivateC1Ev',
-    ))
+    self._noteCreation(QFutureWatcherBasePrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN25QFutureWatcherBasePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

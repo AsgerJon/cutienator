@@ -291,9 +291,9 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
       """
       #  QHttpServerRequestFilter::IpInfo::IpInfo()
       self._noteCreation(
-          QHttpServerRequestFilter.IpInfo, lambda: Rituals.call(
-              'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ev',
-          ))
+          QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
+              'QtHttpServer',
+              'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ev'))
 
     @overload(int)
     def __init__(self, thisPeriodEnd: int) -> None:
@@ -313,10 +313,10 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
       """
       #  QHttpServerRequestFilter::IpInfo::IpInfo(qint64 thisPeriodEnd)
       self._noteCreation(
-          QHttpServerRequestFilter.IpInfo, lambda: Rituals.call(
+          QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
+              'QtHttpServer',
               'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ex',
-              thisPeriodEnd,
-          ))
+              thisPeriodEnd))
 
     @overload(THIS)
     def __init__(self, other: QHttpServerRequestFilter.IpInfo) -> None:
@@ -339,10 +339,10 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
       #  QHttpServerRequestFilter::IpInfo::IpInfo(const
       #      QHttpServerRequestFilter::IpInfo &other)
       self._noteCreation(
-          QHttpServerRequestFilter.IpInfo, lambda: Rituals.call(
+          QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
+              'QtHttpServer',
               'ritual_ZN24QHttpServerRequestFilter6IpInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -645,9 +645,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhttpserverrequestfilter.html
     """
     #  QHttpServerRequestFilter::QHttpServerRequestFilter()
-    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.call(
-        'ritual_ZN24QHttpServerRequestFilterC1Ev',
-    ))
+    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN24QHttpServerRequestFilterC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerRequestFilter) -> None:
@@ -668,9 +667,9 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerRequestFilter::QHttpServerRequestFilter(const
     #      QHttpServerRequestFilter &other)
-    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.call(
-        'ritual_ZN24QHttpServerRequestFilterC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN24QHttpServerRequestFilterC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

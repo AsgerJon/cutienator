@@ -424,9 +424,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
       """
       #  QQuick3DParticleEmitter::BurstEmitData::BurstEmitData()
       self._noteCreation(
-          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.call(
-              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev',
-          ))
+          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
+              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleEmitter.BurstEmitData) -> None:
@@ -449,10 +449,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
       #  QQuick3DParticleEmitter::BurstEmitData::BurstEmitData(const
       #      QQuick3DParticleEmitter::BurstEmitData &other)
       self._noteCreation(
-          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.call(
+          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.callFrom(
+              'QtQuick3DParticles',
               'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,10 +530,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     """
     #  QString QQuick3DParticleEmitter::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1345,11 +1345,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     """
     #  qsizetype QQuick3DParticleEmitter::emitBurstCount(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter14emitBurstCountEP16QQmlListProp'
-        'ertyI25QQuick3DParticleEmitBurstE',
-        list,
-    )
+        'ertyI25QQuick3DParticleEmitBurstE', list)
 
   @overload(int)
   def emitBurst(self, index: int) -> Optional[QQuick3DParticleEmitBurst]:
@@ -1416,11 +1415,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     """
     #  QQuick3DParticleEmitBurst *QQuick3DParticleEmitter::emitBurst(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter9emitBurstEP16QQmlListPropertyI2'
-        '5QQuick3DParticleEmitBurstEx',
-        list, i,
-    )
+        '5QQuick3DParticleEmitBurstEx', list, i)
     from . import QQuick3DParticleEmitBurst
     return QQuick3DParticleEmitBurst._cuteAt(address)
 
@@ -2309,10 +2307,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuick3DParticleEmitter::QQuick3DParticleEmitter(QQuick3DNode *parent)
-    self._noteCreation(QQuick3DParticleEmitter, lambda: Rituals.call(
+    self._noteCreation(QQuick3DParticleEmitter, lambda: Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitterC1EP12QQuick3DNode',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2979,11 +2977,11 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  void QQuick3DParticleEmitter::appendEmitBurst(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0,
     #      QQuick3DParticleEmitBurst *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter15appendEmitBurstEP16QQmlListPro'
-        'pertyI25QQuick3DParticleEmitBurstEPS1_',
-        list, CuteMixin._addressOf(p),
-    )
+        'pertyI25QQuick3DParticleEmitBurstEPS1_', list,
+        CuteMixin._addressOf(p))
 
   @overload()
   def clearEmitBursts(self) -> None:
@@ -3019,11 +3017,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     """
     #  void QQuick3DParticleEmitter::clearEmitBursts(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter15clearEmitBurstsEP16QQmlListPro'
-        'pertyI25QQuick3DParticleEmitBurstE',
-        list,
-    )
+        'pertyI25QQuick3DParticleEmitBurstE', list)
 
   @overload(int, QQuick3DParticleEmitBurst)
   @overload(int, NoneType)
@@ -3093,11 +3090,11 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  void QQuick3DParticleEmitter::replaceEmitBurst(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1,
     #      QQuick3DParticleEmitBurst *a2)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter16replaceEmitBurstEP16QQmlListPr'
-        'opertyI25QQuick3DParticleEmitBurstExPS1_',
-        list, i, CuteMixin._addressOf(p),
-    )
+        'opertyI25QQuick3DParticleEmitBurstExPS1_', list, i,
+        CuteMixin._addressOf(p))
 
   @overload()
   def removeLastEmitBurst(self) -> None:
@@ -3133,11 +3130,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     """
     #  void QQuick3DParticleEmitter::removeLastEmitBurst(
     #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter19removeLastEmitBurstEP16QQmlLis'
-        'tPropertyI25QQuick3DParticleEmitBurstE',
-        list,
-    )
+        'tPropertyI25QQuick3DParticleEmitBurstE', list)
 
   @staticmethod
   def emitBursts(*__, **_) -> Never:

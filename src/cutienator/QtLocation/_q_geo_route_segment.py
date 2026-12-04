@@ -365,10 +365,9 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoRouteSegment &lhs, const QGeoRouteSegment
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK16QGeoRouteSegmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZeqRK16QGeoRouteSegmentS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -396,10 +395,9 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoRouteSegment &lhs, const QGeoRouteSegment
     #      &rhs)
-    return Rituals.call(
-        'ritual_ZneRK16QGeoRouteSegmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtLocation', 'ritual_ZneRK16QGeoRouteSegmentS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -424,9 +422,8 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeoroutesegment.html#QGeoRouteSegment
     """
     #  QGeoRouteSegment::QGeoRouteSegment()
-    self._noteCreation(QGeoRouteSegment, lambda: Rituals.call(
-        'ritual_ZN16QGeoRouteSegmentC1Ev',
-    ))
+    self._noteCreation(QGeoRouteSegment, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QGeoRouteSegmentC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteSegment) -> None:
@@ -445,9 +442,9 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGeoRouteSegment::QGeoRouteSegment(const QGeoRouteSegment &other)
-    self._noteCreation(QGeoRouteSegment, lambda: Rituals.call(
-        'ritual_ZN16QGeoRouteSegmentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGeoRouteSegment, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN16QGeoRouteSegmentC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

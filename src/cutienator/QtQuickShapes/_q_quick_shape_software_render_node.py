@@ -377,10 +377,11 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
       #  QQuickShapeSoftwareRenderNode::ShapePathRenderData::
       #      ShapePathRenderData()
       self._noteCreation(
-          QQuickShapeSoftwareRenderNode.ShapePathRenderData, lambda: Rituals.call(
+          QQuickShapeSoftwareRenderNode.ShapePathRenderData,
+          lambda: Rituals.callFrom(
+              'QtQuickShapes',
               'ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDat'
-              'aC1Ev',
-          ))
+              'aC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -409,11 +410,11 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
       #      ShapePathRenderData(const
       #      QQuickShapeSoftwareRenderNode::ShapePathRenderData &other)
       self._noteCreation(
-          QQuickShapeSoftwareRenderNode.ShapePathRenderData, lambda: Rituals.call(
+          QQuickShapeSoftwareRenderNode.ShapePathRenderData,
+          lambda: Rituals.callFrom(
+              'QtQuickShapes',
               'ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDat'
-              'aC1ERKS0_',
-              self._valueOf(other),
-          ))
+              'aC1ERKS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,10 +693,11 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapeSoftwareRenderNode::QQuickShapeSoftwareRenderNode(
     #      QQuickShape *item)
-    self._noteCreation(QQuickShapeSoftwareRenderNode, lambda: Rituals.call(
-        'ritual_ZN29QQuickShapeSoftwareRenderNodeC1EP11QQuickShape',
-        self._addressOf(item),
-    ))
+    self._noteCreation(
+        QQuickShapeSoftwareRenderNode, lambda: Rituals.callFrom(
+            'QtQuickShapes',
+            'ritual_ZN29QQuickShapeSoftwareRenderNodeC1EP11QQuickShape',
+            self._addressOf(item)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

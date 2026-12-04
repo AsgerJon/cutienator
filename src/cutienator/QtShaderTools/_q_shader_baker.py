@@ -524,9 +524,8 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qshaderbaker.html#QShaderBaker
     """
     #  QShaderBaker::QShaderBaker()
-    self._noteCreation(QShaderBaker, lambda: Rituals.call(
-        'ritual_ZN12QShaderBakerC1Ev',
-    ))
+    self._noteCreation(QShaderBaker, lambda: Rituals.callFrom(
+        'QtShaderTools', 'ritual_ZN12QShaderBakerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

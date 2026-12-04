@@ -183,10 +183,9 @@ class QScxmlStateMachineInfo(QObject):
     """
     #  QString QScxmlStateMachineInfo::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QScxmlStateMachineInfo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtScxml', 'ritual_ZN22QScxmlStateMachineInfo2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -472,10 +471,10 @@ class QScxmlStateMachineInfo(QObject):
     """
     #  QScxmlStateMachineInfo::QScxmlStateMachineInfo(QScxmlStateMachine
     #      *stateMachine)
-    self._noteCreation(QScxmlStateMachineInfo, lambda: Rituals.call(
+    self._noteCreation(QScxmlStateMachineInfo, lambda: Rituals.callFrom(
+        'QtScxml',
         'ritual_ZN22QScxmlStateMachineInfoC1EP18QScxmlStateMachine',
-        self._addressOf(stateMachine),
-    ))
+        self._addressOf(stateMachine)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

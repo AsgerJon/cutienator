@@ -413,9 +413,10 @@ class QVertexBlendAnimationPrivate(Qt3DAnimation.QAbstractAnimationPrivate):
     """
     #  Qt3DAnimation::QVertexBlendAnimationPrivate::
     #      QVertexBlendAnimationPrivate()
-    self._noteCreation(QVertexBlendAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN13Qt3DAnimation28QVertexBlendAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QVertexBlendAnimationPrivate, lambda: Rituals.callFrom(
+            'Qt3DAnimation',
+            'ritual_ZN13Qt3DAnimation28QVertexBlendAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

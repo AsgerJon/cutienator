@@ -159,10 +159,9 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
       The text Qt gave back.
     """
     #  QString QHttpNetworkReply::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QHttpNetworkReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QHttpNetworkReply2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int)
@@ -180,9 +179,9 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
       Passed on as it is.
     """
     #  bool QHttpNetworkReply::isHttpRedirect(int statusCode)
-    return Rituals.call(
-        'ritual_ZN17QHttpNetworkReply14isHttpRedirectEi', statusCode,
-    )
+    return Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QHttpNetworkReply14isHttpRedirectEi',
+        statusCode)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,10 +964,9 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
     if url is None:
       from ..QtCore import QUrl
       url = QUrl()
-    self._noteCreation(QHttpNetworkReply, lambda: Rituals.call(
-        'ritual_ZN17QHttpNetworkReplyC1ERK4QUrlP7QObject',
-        self._valueOf(url), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QHttpNetworkReply, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN17QHttpNetworkReplyC1ERK4QUrlP7QObject',
+        self._valueOf(url), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

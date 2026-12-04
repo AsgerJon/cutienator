@@ -104,10 +104,10 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QWindowsMimeConverter::registerMimeType(const QString &mimeType)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN21QWindowsMimeConverter16registerMimeTypeERK7QString',
-        mimeType,
-    )
+        mimeType)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

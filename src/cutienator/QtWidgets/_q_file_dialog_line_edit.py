@@ -166,10 +166,9 @@ class QFileDialogLineEdit(QLineEdit):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileDialogLineEdit::QFileDialogLineEdit(QWidget *parent)
-    self._noteCreation(QFileDialogLineEdit, lambda: Rituals.call(
-        'ritual_ZN19QFileDialogLineEditC1EP7QWidget',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QFileDialogLineEdit, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN19QFileDialogLineEditC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

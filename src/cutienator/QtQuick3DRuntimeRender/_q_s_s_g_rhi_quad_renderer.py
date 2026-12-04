@@ -166,9 +166,8 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhiquadrenderer.html#QSSGRhiQuadRenderer
     """
     #  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer()
-    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiQuadRendererC1Ev',
-    ))
+    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiQuadRendererC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiQuadRenderer) -> None:
@@ -189,9 +188,9 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer(const QSSGRhiQuadRenderer
     #      &other)
-    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.call(
-        'ritual_ZN19QSSGRhiQuadRendererC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiQuadRendererC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

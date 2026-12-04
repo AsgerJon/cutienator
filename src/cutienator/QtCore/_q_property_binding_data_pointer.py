@@ -114,11 +114,10 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
     """
     #  void QPropertyBindingDataPointer::fixupAfterMove(QtPrivate::
     #      QPropertyBindingData *ptr)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtCore',
         'ritual_ZN27QPropertyBindingDataPointer14fixupAfterMoveEPN9QtPrivat'
-        'e20QPropertyBindingDataE',
-        CuteMixin._addressOf(ptr),
-    )
+        'e20QPropertyBindingDataE', CuteMixin._addressOf(ptr))
 
   @staticmethod
   @overload(WAIT['QtPrivate.QPropertyBindingData'])
@@ -151,11 +150,10 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
     #  QPropertyProxyBindingData
     #      *QPropertyBindingDataPointer::proxyData(QtPrivate::
     #      QPropertyBindingData *ptr)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN27QPropertyBindingDataPointer9proxyDataEPN9QtPrivate20QPr'
-        'opertyBindingDataE',
-        CuteMixin._addressOf(ptr),
-    )
+        'opertyBindingDataE', CuteMixin._addressOf(ptr))
     from . import QPropertyProxyBindingData
     return QPropertyProxyBindingData._cuteAt(address)
 
@@ -367,9 +365,8 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpropertybindingdatapointer.html
     """
     #  QPropertyBindingDataPointer::QPropertyBindingDataPointer()
-    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.call(
-        'ritual_ZN27QPropertyBindingDataPointerC1Ev',
-    ))
+    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QPropertyBindingDataPointerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPropertyBindingDataPointer) -> None:
@@ -390,10 +387,9 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyBindingDataPointer::QPropertyBindingDataPointer(const
     #      QPropertyBindingDataPointer &other)
-    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.call(
-        'ritual_ZN27QPropertyBindingDataPointerC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN27QPropertyBindingDataPointerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

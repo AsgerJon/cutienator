@@ -159,10 +159,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QAttribute2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultPositionAttributeName() -> str:
@@ -180,9 +179,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultPositionAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute28defaultPositionAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute28defaultPositionAttributeNameEv')
 
   @staticmethod
   def defaultNormalAttributeName() -> str:
@@ -199,9 +198,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultNormalAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute26defaultNormalAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute26defaultNormalAttributeNameEv')
 
   @staticmethod
   def defaultColorAttributeName() -> str:
@@ -218,9 +217,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultColorAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute25defaultColorAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute25defaultColorAttributeNameEv')
 
   @staticmethod
   def defaultTextureCoordinateAttributeName() -> str:
@@ -238,10 +237,10 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultTextureCoordinateAttributeName()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAttribute37defaultTextureCoordinateAttributeN'
-        'ameEv',
-    )
+        'ameEv')
 
   @staticmethod
   def defaultTangentAttributeName() -> str:
@@ -258,9 +257,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultTangentAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute27defaultTangentAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute27defaultTangentAttributeNameEv')
 
   @staticmethod
   def defaultJointIndicesAttributeName() -> str:
@@ -278,9 +277,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultJointIndicesAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute32defaultJointIndicesAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute32defaultJointIndicesAttributeNameEv')
 
   @staticmethod
   def defaultJointWeightsAttributeName() -> str:
@@ -298,9 +297,9 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultJointWeightsAttributeName()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttribute32defaultJointWeightsAttributeNameEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore10QAttribute32defaultJointWeightsAttributeNameEv')
 
   @staticmethod
   def defaultTextureCoordinate1AttributeName() -> str:
@@ -318,10 +317,10 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultTextureCoordinate1AttributeName()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAttribute38defaultTextureCoordinate1Attribute'
-        'NameEv',
-    )
+        'NameEv')
 
   @staticmethod
   def defaultTextureCoordinate2AttributeName() -> str:
@@ -339,10 +338,10 @@ class QAttribute(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QAttribute::defaultTextureCoordinate2AttributeName()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAttribute38defaultTextureCoordinate2Attribute'
-        'NameEv',
-    )
+        'NameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -735,10 +734,9 @@ class QAttribute(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QAttribute::QAttribute(QNode *parent)
-    self._noteCreation(QAttribute, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10QAttributeC1EPNS_5QNodeE',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QAttribute, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QAttributeC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QBuffer'], VertexBaseType, int, int)
   @overload(NoneType, VertexBaseType, int, int)
@@ -802,12 +800,11 @@ class QAttribute(Qt3DCore.QNode):
     #  Qt3DCore::QAttribute::QAttribute(QBuffer *buf, VertexBaseType
     #      vertexBaseType, uint vertexSize, uint count, uint offset, uint
     #      stride, QNode *parent)
-    self._noteCreation(QAttribute, lambda: Rituals.call(
+    self._noteCreation(QAttribute, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAttributeC1EPNS_7QBufferENS0_14VertexBaseType'
-        'EjjjjPNS_5QNodeE',
-        self._addressOf(buf), vertexBaseType.value, vertexSize, count,
-        offset, stride, self._addressOf(parent),
-    ))
+        'EjjjjPNS_5QNodeE', self._addressOf(buf), vertexBaseType.value,
+        vertexSize, count, offset, stride, self._addressOf(parent)))
 
   @overload(WAIT['Qt3DCore.QBuffer'], str, VertexBaseType, int, int)
   @overload(NoneType, str, VertexBaseType, int, int)
@@ -881,12 +878,12 @@ class QAttribute(Qt3DCore.QNode):
     #  Qt3DCore::QAttribute::QAttribute(QBuffer *buf, const QString &name,
     #      VertexBaseType vertexBaseType, uint vertexSize, uint count, uint
     #      offset, uint stride, QNode *parent)
-    self._noteCreation(QAttribute, lambda: Rituals.call(
+    self._noteCreation(QAttribute, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAttributeC1EPNS_7QBufferERK7QStringNS0_14Vert'
-        'exBaseTypeEjjjjPNS_5QNodeE',
-        self._addressOf(buf), name, vertexBaseType.value, vertexSize, count,
-        offset, stride, self._addressOf(parent),
-    ))
+        'exBaseTypeEjjjjPNS_5QNodeE', self._addressOf(buf), name,
+        vertexBaseType.value, vertexSize, count, offset, stride,
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

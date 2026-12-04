@@ -137,10 +137,9 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  void QNetworkProxy::setApplicationProxy(const QNetworkProxy &proxy)
-    Rituals.call(
-        'ritual_ZN13QNetworkProxy19setApplicationProxyERKS_',
-        CuteMixin._valueOf(proxy),
-    )
+    Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN13QNetworkProxy19setApplicationProxyERKS_',
+        CuteMixin._valueOf(proxy))
 
   @staticmethod
   def applicationProxy() -> QNetworkProxy:
@@ -157,7 +156,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       A new cute QNetworkProxy around the copy Qt gave back. Python owns it.
     """
     #  QNetworkProxy QNetworkProxy::applicationProxy()
-    address = Rituals.call('ritual_ZN13QNetworkProxy16applicationProxyEv')
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN13QNetworkProxy16applicationProxyEv')
     return QNetworkProxy._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -696,9 +696,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qnetworkproxy.html#QNetworkProxy
     """
     #  QNetworkProxy::QNetworkProxy()
-    self._noteCreation(QNetworkProxy, lambda: Rituals.call(
-        'ritual_ZN13QNetworkProxyC1Ev',
-    ))
+    self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN13QNetworkProxyC1Ev'))
 
   @overload(ProxyType)
   @overload(ProxyType, str)
@@ -743,10 +742,10 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxy::QNetworkProxy(ProxyType type, const QString &hostName,
     #      quint16 port, const QString &user, const QString &password)
-    self._noteCreation(QNetworkProxy, lambda: Rituals.call(
+    self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN13QNetworkProxyC1ENS_9ProxyTypeERK7QStringtS3_S3_',
-        type.value, hostName, port, user, password,
-    ))
+        type.value, hostName, port, user, password))
 
   @overload(THIS)
   def __init__(self, other: QNetworkProxy) -> None:
@@ -764,9 +763,9 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNetworkProxy::QNetworkProxy(const QNetworkProxy &other)
-    self._noteCreation(QNetworkProxy, lambda: Rituals.call(
-        'ritual_ZN13QNetworkProxyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN13QNetworkProxyC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

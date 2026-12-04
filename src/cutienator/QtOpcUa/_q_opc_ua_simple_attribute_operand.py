@@ -325,10 +325,9 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaSimpleAttributeOperand &lhs, const
     #      QOpcUaSimpleAttributeOperand &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK28QOpcUaSimpleAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK28QOpcUaSimpleAttributeOperandS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -357,10 +356,9 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaSimpleAttributeOperand &lhs, const
     #      QOpcUaSimpleAttributeOperand &rhs)
-    return Rituals.call(
-        'ritual_ZneRK28QOpcUaSimpleAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK28QOpcUaSimpleAttributeOperandS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -386,9 +384,9 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuasimpleattributeoperand.html
     """
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand()
-    self._noteCreation(QOpcUaSimpleAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaSimpleAttributeOperandC1Ev',
-    ))
+    self._noteCreation(
+        QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1Ev'))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaSimpleAttributeOperand) -> None:
@@ -409,9 +407,10 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(const
     #      QOpcUaSimpleAttributeOperand &a0)
-    self._noteCreation(QOpcUaSimpleAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_', self._valueOf(rhs),
-    ))
+    self._noteCreation(
+        QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_',
+            self._valueOf(rhs)))
 
   @overload(str, int, str)
   @overload(str, int, str, QOpcUa.NodeAttribute)
@@ -450,11 +449,12 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(const
     #      QString &name, quint16 namespaceIndex, const QString &typeId,
     #      QOpcUa::NodeAttribute attributeId)
-    self._noteCreation(QOpcUaSimpleAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERK7QStringtS2_N6QOpcUa13'
-        'NodeAttributeE',
-        name, namespaceIndex, typeId, attributeId.value,
-    ))
+    self._noteCreation(
+        QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
+            'QtOpcUa',
+            'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERK7QStringtS2_N6QOpcU'
+            'a13' 'NodeAttributeE', name, namespaceIndex, typeId,
+            attributeId.value))
 
   @overload(QOpcUa.NodeAttribute, str)
   def __init__(self, attributeId: QOpcUa.NodeAttribute, typeId: str) -> None:
@@ -478,11 +478,11 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(
     #      QOpcUa::NodeAttribute attributeId, const QString &typeId)
-    self._noteCreation(QOpcUaSimpleAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaSimpleAttributeOperandC1EN6QOpcUa13NodeAttributeE'
-        'RK7QString',
-        attributeId.value, typeId,
-    ))
+    self._noteCreation(
+        QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
+            'QtOpcUa',
+            'ritual_ZN28QOpcUaSimpleAttributeOperandC1EN6QOpcUa13NodeAttribu'
+            'teE' 'RK7QString', attributeId.value, typeId))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

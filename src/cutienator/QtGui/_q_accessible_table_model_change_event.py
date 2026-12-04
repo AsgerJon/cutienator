@@ -490,11 +490,11 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
     #      QAccessibleTableModelChangeEvent(QObject *obj, ModelChangeType
     #      changeType)
     self._noteCreation(
-        QAccessibleTableModelChangeEvent, lambda: Rituals.call(
+        QAccessibleTableModelChangeEvent, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN32QAccessibleTableModelChangeEventC1EP7QObjectNS_15Mo'
-            'delChangeTypeE',
-            self._addressOf(obj, 'QObject'), changeType.value,
-        ))
+            'delChangeTypeE', self._addressOf(obj, 'QObject'),
+            changeType.value))
 
   @overload(QAccessibleInterface, ModelChangeType)
   def __init__(
@@ -525,11 +525,12 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
     #      QAccessibleTableModelChangeEvent(QAccessibleInterface *iface,
     #      ModelChangeType changeType)
     self._noteCreation(
-        QAccessibleTableModelChangeEvent, lambda: Rituals.call(
+        QAccessibleTableModelChangeEvent, lambda: Rituals.callFrom(
+            'QtGui',
             'ritual_ZN32QAccessibleTableModelChangeEventC1EP20QAccessibleIn'
             'terfaceNS_15ModelChangeTypeE',
-            self._addressOf(iface, 'QAccessibleInterface'), changeType.value,
-        ))
+            self._addressOf(iface, 'QAccessibleInterface'),
+            changeType.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

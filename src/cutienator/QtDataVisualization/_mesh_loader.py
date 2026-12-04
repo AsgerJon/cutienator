@@ -131,9 +131,8 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/meshloader.html#MeshLoader
     """
     #  MeshLoader::MeshLoader()
-    self._noteCreation(MeshLoader, lambda: Rituals.call(
-        'ritual_ZN10MeshLoaderC1Ev',
-    ))
+    self._noteCreation(MeshLoader, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN10MeshLoaderC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: MeshLoader) -> None:
@@ -151,9 +150,9 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  MeshLoader::MeshLoader(const MeshLoader &other)
-    self._noteCreation(MeshLoader, lambda: Rituals.call(
-        'ritual_ZN10MeshLoaderC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(MeshLoader, lambda: Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN10MeshLoaderC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

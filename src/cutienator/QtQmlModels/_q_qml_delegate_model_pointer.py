@@ -255,9 +255,8 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmldelegatemodelpointer.html
     """
     #  QQmlDelegateModelPointer::QQmlDelegateModelPointer()
-    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.call(
-        'ritual_ZN24QQmlDelegateModelPointerC1Ev',
-    ))
+    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN24QQmlDelegateModelPointerC1Ev'))
 
   @overload(THIS)
   def __init__(self, a0: QQmlDelegateModelPointer) -> None:
@@ -278,9 +277,9 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateModelPointer::QQmlDelegateModelPointer(const
     #      QQmlDelegateModelPointer &a0)
-    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.call(
-        'ritual_ZN24QQmlDelegateModelPointerC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN24QQmlDelegateModelPointerC1ERKS_',
+        self._valueOf(a0)))
 
   @overload(QQmlDelegateModel)
   def __init__(self, model: Optional[QQmlDelegateModel]) -> None:
@@ -301,10 +300,10 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateModelPointer::QQmlDelegateModelPointer(QQmlDelegateModel
     #      *model)
-    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.call(
+    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPointerC1EP17QQmlDelegateModel',
-        self._addressOf(model),
-    ))
+        self._addressOf(model)))
 
   @overload(QQmlInstanceModel)
   @overload(NoneType)
@@ -326,10 +325,10 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateModelPointer::QQmlDelegateModelPointer(QQmlInstanceModel
     #      *model)
-    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.call(
+    self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPointerC1EP17QQmlInstanceModel',
-        self._addressOf(model),
-    ))
+        self._addressOf(model)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -311,12 +311,11 @@ class QSvgFeFlood(QSvgFeFilterPrimitive):
     """
     #  QSvgFeFlood::QSvgFeFlood(QSvgNode *parent, const QString &input, const
     #      QString &result, const QSvgRectF &rect, const QColor &color)
-    self._noteCreation(QSvgFeFlood, lambda: Rituals.call(
+    self._noteCreation(QSvgFeFlood, lambda: Rituals.callFrom(
+        'QtSvg',
         'ritual_ZN11QSvgFeFloodC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectFRK6QCo'
-        'lor',
-        self._addressOf(parent), input, result, self._valueOf(rect),
-        self._valueOf(color),
-    ))
+        'lor', self._addressOf(parent), input, result, self._valueOf(rect),
+        self._valueOf(color)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

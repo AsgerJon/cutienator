@@ -93,10 +93,9 @@ class Scanner(CuteMixin, metaclass=MetaCute):
     #  QString QCss::Scanner::preprocess(const QString &input, bool
     #      *hasEscapeSequences)
     hasEscapeSequences = ctypes.c_bool()
-    given = Rituals.call(
-        'ritual_ZN4QCss7Scanner10preprocessERK7QStringPb',
-        input, ctypes.addressof(hasEscapeSequences),
-    )
+    given = Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss7Scanner10preprocessERK7QStringPb', input,
+        ctypes.addressof(hasEscapeSequences))
     return given, hasEscapeSequences.value
 
   @staticmethod
@@ -122,10 +121,10 @@ class Scanner(CuteMixin, metaclass=MetaCute):
     """
     #  void QCss::Scanner::scan(const QString &preprocessedInput,
     #      QList<Symbol> *symbols)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtGui',
         'ritual_ZN4QCss7Scanner4scanERK7QStringP5QListINS_6SymbolEE',
-        preprocessedInput, symbols,
-    )
+        preprocessedInput, symbols)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,9 +187,8 @@ class Scanner(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcss-scanner.html#Scanner
     """
     #  QCss::Scanner::Scanner()
-    self._noteCreation(Scanner, lambda: Rituals.call(
-        'ritual_ZN4QCss7ScannerC1Ev',
-    ))
+    self._noteCreation(Scanner, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss7ScannerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Scanner) -> None:
@@ -208,9 +206,8 @@ class Scanner(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCss::Scanner::Scanner(const QCss::Scanner &other)
-    self._noteCreation(Scanner, lambda: Rituals.call(
-        'ritual_ZN4QCss7ScannerC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Scanner, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN4QCss7ScannerC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

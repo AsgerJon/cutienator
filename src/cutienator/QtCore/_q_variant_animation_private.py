@@ -119,10 +119,10 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     """
     #  QVariantAnimationPrivate
     #      *QVariantAnimationPrivate::get(QVariantAnimation *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN24QVariantAnimationPrivate3getEP17QVariantAnimation',
-        CuteMixin._addressOf(q),
-    )
+        CuteMixin._addressOf(q))
     return QVariantAnimationPrivate._cuteAt(address)
 
   @staticmethod
@@ -135,9 +135,9 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qvariantanimationprivate.html
     """
     #  size_t QVariantAnimationPrivate::_qt_property_easing_offset()
-    return Rituals.call(
-        'ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv',
-    )
+    return Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv')
 
   @staticmethod
   def _qt_property_duration_offset() -> int:
@@ -149,10 +149,10 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qvariantanimationprivate.html
     """
     #  size_t QVariantAnimationPrivate::_qt_property_duration_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtCore',
         'ritual_ZN24QVariantAnimationPrivate28_qt_property_duration_offsetE'
-        'v',
-    )
+        'v')
 
   @staticmethod
   @overload(int)
@@ -179,10 +179,9 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     """
     #  QVariantAnimation::Interpolator
     #      QVariantAnimationPrivate::getInterpolator(int interpolationType)
-    return Rituals.call(
-        'ritual_ZN24QVariantAnimationPrivate15getInterpolatorEi',
-        interpolationType,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN24QVariantAnimationPrivate15getInterpolatorEi',
+        interpolationType)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,9 +463,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     https://doc.qt.io/qt-6/qvariantanimationprivate.html
     """
     #  QVariantAnimationPrivate::QVariantAnimationPrivate()
-    self._noteCreation(QVariantAnimationPrivate, lambda: Rituals.call(
-        'ritual_ZN24QVariantAnimationPrivateC1Ev',
-    ))
+    self._noteCreation(QVariantAnimationPrivate, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN24QVariantAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -184,10 +184,9 @@ class Location(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  bool operator==(const Location &lhs, const Location &rhs)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledDataeqERKNS0_8LocationES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledDataeqERKNS0_8LocationES3_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -214,10 +213,9 @@ class Location(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  bool operator!=(const Location &lhs, const Location &rhs)
-    return Rituals.call(
-        'ritual_ZN3QV412CompiledDataneERKNS0_8LocationES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledDataneERKNS0_8LocationES3_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -242,9 +240,8 @@ class Location(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-location.html#Location
     """
     #  QV4::CompiledData::Location::Location()
-    self._noteCreation(Location, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8LocationC1Ev',
-    ))
+    self._noteCreation(Location, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8LocationC1Ev'))
 
   @overload(int, int)
   def __init__(self, l: int, c: int) -> None:
@@ -266,9 +263,8 @@ class Location(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QV4::CompiledData::Location::Location(quint32 l, quint32 c)
-    self._noteCreation(Location, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8LocationC1Ejj', l, c,
-    ))
+    self._noteCreation(Location, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8LocationC1Ejj', l, c))
 
   @overload(THIS)
   def __init__(self, other: Location) -> None:
@@ -289,9 +285,9 @@ class Location(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Location::Location(const
     #      QV4::CompiledData::Location &other)
-    self._noteCreation(Location, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData8LocationC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Location, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData8LocationC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

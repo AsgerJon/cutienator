@@ -123,10 +123,9 @@ class QQuickMacFocusFrame(QQuickFocusFrame):
       The text Qt gave back.
     """
     #  QString QQuickMacFocusFrame::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickMacFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN19QQuickMacFocusFrame2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,9 +195,8 @@ class QQuickMacFocusFrame(QQuickFocusFrame):
     https://doc.qt.io/qt-6/qquickmacfocusframe.html#QQuickMacFocusFrame
     """
     #  QQuickMacFocusFrame::QQuickMacFocusFrame()
-    self._noteCreation(QQuickMacFocusFrame, lambda: Rituals.call(
-        'ritual_ZN19QQuickMacFocusFrameC1Ev',
-    ))
+    self._noteCreation(QQuickMacFocusFrame, lambda: Rituals.callFrom(
+        'QtQuickNativeStyle', 'ritual_ZN19QQuickMacFocusFrameC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

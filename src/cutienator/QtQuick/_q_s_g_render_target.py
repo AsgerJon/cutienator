@@ -276,9 +276,8 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsgrendertarget.html#QSGRenderTarget
     """
     #  QSGRenderTarget::QSGRenderTarget()
-    self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
-        'ritual_ZN15QSGRenderTargetC1Ev',
-    ))
+    self._noteCreation(QSGRenderTarget, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGRenderTargetC1Ev'))
 
   @overload(QRhiRenderTarget, QRhiRenderPassDescriptor, QRhiCommandBuffer)
   @overload(QRhiRenderTarget, QRhiRenderPassDescriptor, NoneType)
@@ -320,11 +319,11 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRenderTarget::QSGRenderTarget(QRhiRenderTarget *rt,
     #      QRhiRenderPassDescriptor *rpDesc, QRhiCommandBuffer *cb)
-    self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
+    self._noteCreation(QSGRenderTarget, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN15QSGRenderTargetC1EP16QRhiRenderTargetP24QRhiRenderPassD'
-        'escriptorP17QRhiCommandBuffer',
-        self._addressOf(rt), self._addressOf(rpDesc), self._addressOf(cb),
-    ))
+        'escriptorP17QRhiCommandBuffer', self._addressOf(rt),
+        self._addressOf(rpDesc), self._addressOf(cb)))
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -345,10 +344,9 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSGRenderTarget::QSGRenderTarget(QPaintDevice *paintDevice)
-    self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
-        'ritual_ZN15QSGRenderTargetC1EP12QPaintDevice',
-        self._addressOf(paintDevice, 'QPaintDevice'),
-    ))
+    self._noteCreation(QSGRenderTarget, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGRenderTargetC1EP12QPaintDevice',
+        self._addressOf(paintDevice, 'QPaintDevice')))
 
   @overload(THIS)
   def __init__(self, other: QSGRenderTarget) -> None:
@@ -367,9 +365,9 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSGRenderTarget::QSGRenderTarget(const QSGRenderTarget &other)
-    self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
-        'ritual_ZN15QSGRenderTargetC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSGRenderTarget, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN15QSGRenderTargetC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

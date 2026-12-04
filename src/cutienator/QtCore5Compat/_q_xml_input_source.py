@@ -263,9 +263,8 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qxmlinputsource.html#QXmlInputSource
     """
     #  QXmlInputSource::QXmlInputSource()
-    self._noteCreation(QXmlInputSource, lambda: Rituals.call(
-        'ritual_ZN15QXmlInputSourceC1Ev',
-    ))
+    self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1Ev'))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -286,9 +285,9 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QXmlInputSource::QXmlInputSource(QIODevice *dev)
-    self._noteCreation(QXmlInputSource, lambda: Rituals.call(
-        'ritual_ZN15QXmlInputSourceC1EP9QIODevice', self._addressOf(dev),
-    ))
+    self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1EP9QIODevice',
+        self._addressOf(dev)))
 
   @overload(THIS)
   def __init__(self, other: QXmlInputSource) -> None:
@@ -307,9 +306,9 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)
-    self._noteCreation(QXmlInputSource, lambda: Rituals.call(
-        'ritual_ZN15QXmlInputSourceC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

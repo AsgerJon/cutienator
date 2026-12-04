@@ -211,10 +211,10 @@ class QVirtualKeyboardInputContextPrivate(QObject):
     """
     #  QString QVirtualKeyboardInputContextPrivate::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN35QVirtualKeyboardInputContextPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1613,11 +1613,10 @@ class QVirtualKeyboardInputContextPrivate(QObject):
     #      QVirtualKeyboardInputContextPrivate(QVirtualKeyboardInputContext
     #      *q_ptr)
     self._noteCreation(
-        QVirtualKeyboardInputContextPrivate, lambda: Rituals.call(
+        QVirtualKeyboardInputContextPrivate, lambda: Rituals.callFrom(
+            'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardInputContextPrivateC1EP28QVirtualKe'
-            'yboardInputContext',
-            self._addressOf(q_ptr),
-        ))
+            'yboardInputContext', self._addressOf(q_ptr)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

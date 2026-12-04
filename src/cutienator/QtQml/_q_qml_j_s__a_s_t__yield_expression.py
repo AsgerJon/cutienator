@@ -288,10 +288,10 @@ class YieldExpression(QQmlJS.AST.ExpressionNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlJS::AST::YieldExpression::YieldExpression(ExpressionNode *e)
-    self._noteCreation(YieldExpression, lambda: Rituals.call(
+    self._noteCreation(YieldExpression, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN6QQmlJS3AST15YieldExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e),
-    ))
+        self._addressOf(pool), self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

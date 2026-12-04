@@ -344,9 +344,8 @@ class Manager(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dlogic-logic-manager.html#Manager
     """
     #  Qt3DLogic::Logic::Manager::Manager()
-    self._noteCreation(Manager, lambda: Rituals.call(
-        'ritual_ZN9Qt3DLogic5Logic7ManagerC1Ev',
-    ))
+    self._noteCreation(Manager, lambda: Rituals.callFrom(
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic7ManagerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

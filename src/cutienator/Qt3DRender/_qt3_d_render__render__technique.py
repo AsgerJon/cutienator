@@ -516,9 +516,8 @@ class Technique(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-technique.html#Technique
     """
     #  Qt3DRender::Render::Technique::Technique()
-    self._noteCreation(Technique, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9TechniqueC1Ev',
-    ))
+    self._noteCreation(Technique, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9TechniqueC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

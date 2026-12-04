@@ -121,10 +121,10 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectPendingCall
     #      QRemoteObjectPendingCall::fromCompletedCall(const QVariant
     #      &returnValue)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN24QRemoteObjectPendingCall17fromCompletedCallERK8QVariant',
-        CuteMixin._valueOf(returnValue),
-    )
+        CuteMixin._valueOf(returnValue))
     return QRemoteObjectPendingCall._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +253,8 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qremoteobjectpendingcall.html
     """
     #  QRemoteObjectPendingCall::QRemoteObjectPendingCall()
-    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.call(
-        'ritual_ZN24QRemoteObjectPendingCallC1Ev',
-    ))
+    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN24QRemoteObjectPendingCallC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectPendingCall) -> None:
@@ -276,10 +275,9 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPendingCall::QRemoteObjectPendingCall(const
     #      QRemoteObjectPendingCall &other)
-    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.call(
-        'ritual_ZN24QRemoteObjectPendingCallC1ERKS_',
-        self._valueOf(other, 'QRemoteObjectPendingCall'),
-    ))
+    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN24QRemoteObjectPendingCallC1ERKS_',
+        self._valueOf(other, 'QRemoteObjectPendingCall')))
 
   @overload(QRemoteObjectPendingCallData)
   @overload(NoneType)
@@ -301,11 +299,10 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPendingCall::QRemoteObjectPendingCall(
     #      QRemoteObjectPendingCallData *dd)
-    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.call(
+    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObjectPendingCallD'
-        'ata',
-        self._addressOf(dd),
-    ))
+        'ata', self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

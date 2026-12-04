@@ -132,10 +132,10 @@ class QWaylandQtWindowManagerQuickExtension(QWaylandQtWindowManager):
     """
     #  QString QWaylandQtWindowManagerQuickExtension::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN37QWaylandQtWindowManagerQuickExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,9 +252,9 @@ class QWaylandQtWindowManagerQuickExtension(QWaylandQtWindowManager):
     #  QWaylandQtWindowManagerQuickExtension::
     #      QWaylandQtWindowManagerQuickExtension()
     self._noteCreation(
-        QWaylandQtWindowManagerQuickExtension, lambda: Rituals.call(
-            'ritual_ZN37QWaylandQtWindowManagerQuickExtensionC1Ev',
-        ))
+        QWaylandQtWindowManagerQuickExtension, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN37QWaylandQtWindowManagerQuickExtensionC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

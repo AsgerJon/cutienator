@@ -188,9 +188,8 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#QAspectJob
     """
     #  Qt3DCore::QAspectJob::QAspectJob()
-    self._noteCreation(QAspectJob, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore10QAspectJobC1Ev',
-    ))
+    self._noteCreation(QAspectJob, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QAspectJobC1Ev'))
 
   @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
   def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
@@ -210,10 +209,10 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)
-    self._noteCreation(QAspectJob, lambda: Rituals.call(
+    self._noteCreation(QAspectJob, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore10QAspectJobC1ERNS_17QAspectJobPrivateE',
-        self._addressOf(dd),
-    ))
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

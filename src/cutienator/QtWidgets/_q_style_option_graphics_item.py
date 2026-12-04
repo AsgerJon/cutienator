@@ -118,11 +118,10 @@ class QStyleOptionGraphicsItem(QStyleOption):
     """
     #  qreal QStyleOptionGraphicsItem::levelOfDetailFromTransform(const
     #      QTransform &worldTransform)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN24QStyleOptionGraphicsItem26levelOfDetailFromTransformERK'
-        '10QTransform',
-        CuteMixin._valueOf(worldTransform),
-    )
+        '10QTransform', CuteMixin._valueOf(worldTransform))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,9 +229,8 @@ class QStyleOptionGraphicsItem(QStyleOption):
     https://doc.qt.io/qt-6/qstyleoptiongraphicsitem.html
     """
     #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem()
-    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.call(
-        'ritual_ZN24QStyleOptionGraphicsItemC1Ev',
-    ))
+    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionGraphicsItem) -> None:
@@ -253,9 +251,9 @@ class QStyleOptionGraphicsItem(QStyleOption):
     """
     #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(const
     #      QStyleOptionGraphicsItem &other)
-    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.call(
-        'ritual_ZN24QStyleOptionGraphicsItemC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1ERKS_',
+        self._valueOf(other)))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -274,9 +272,8 @@ class QStyleOptionGraphicsItem(QStyleOption):
       Passed on as it is.
     """
     #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(int version)
-    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.call(
-        'ritual_ZN24QStyleOptionGraphicsItemC1Ei', version,
-    ))
+    self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ei', version))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

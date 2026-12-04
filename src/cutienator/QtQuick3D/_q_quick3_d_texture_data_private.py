@@ -286,9 +286,8 @@ class QQuick3DTextureDataPrivate(QQuick3DObjectPrivate):
     https://doc.qt.io/qt-6/qquick3dtexturedataprivate.html
     """
     #  QQuick3DTextureDataPrivate::QQuick3DTextureDataPrivate()
-    self._noteCreation(QQuick3DTextureDataPrivate, lambda: Rituals.call(
-        'ritual_ZN26QQuick3DTextureDataPrivateC1Ev',
-    ))
+    self._noteCreation(QQuick3DTextureDataPrivate, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN26QQuick3DTextureDataPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

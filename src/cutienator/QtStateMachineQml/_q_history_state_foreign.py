@@ -132,9 +132,8 @@ class QHistoryStateForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qhistorystateforeign.html#QHistoryStateForeign
     """
     #  QHistoryStateForeign::QHistoryStateForeign()
-    self._noteCreation(QHistoryStateForeign, lambda: Rituals.call(
-        'ritual_ZN20QHistoryStateForeignC1Ev',
-    ))
+    self._noteCreation(QHistoryStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN20QHistoryStateForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QHistoryStateForeign) -> None:
@@ -155,9 +154,9 @@ class QHistoryStateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QHistoryStateForeign::QHistoryStateForeign(const QHistoryStateForeign
     #      &other)
-    self._noteCreation(QHistoryStateForeign, lambda: Rituals.call(
-        'ritual_ZN20QHistoryStateForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QHistoryStateForeign, lambda: Rituals.callFrom(
+        'QtStateMachineQml', 'ritual_ZN20QHistoryStateForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

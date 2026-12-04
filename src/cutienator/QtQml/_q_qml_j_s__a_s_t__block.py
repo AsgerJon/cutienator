@@ -263,10 +263,9 @@ class Block(QQmlJS.AST.Statement):
       object.
     """
     #  QQmlJS::AST::Block::Block(StatementList *slist)
-    self._noteCreation(Block, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST5BlockC1EPNS0_13StatementListE',
-        self._addressOf(pool), self._addressOf(slist),
-    ))
+    self._noteCreation(Block, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST5BlockC1EPNS0_13StatementListE',
+        self._addressOf(pool), self._addressOf(slist)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

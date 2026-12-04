@@ -166,10 +166,9 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQmlXmlListModel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QQmlXmlListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN16QQmlXmlListModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,10 +844,9 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlXmlListModel::QQmlXmlListModel(QObject *parent)
-    self._noteCreation(QQmlXmlListModel, lambda: Rituals.call(
-        'ritual_ZN16QQmlXmlListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlXmlListModel, lambda: Rituals.callFrom(
+        'QtQmlXmlListModel', 'ritual_ZN16QQmlXmlListModelC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,11 +920,10 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     #  void QQmlXmlListModel::appendRole(
     #      QQmlListProperty<QQmlXmlListModelRole> *a0, QQmlXmlListModelRole
     #      *a1)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlXmlListModel',
         'ritual_ZN16QQmlXmlListModel10appendRoleEP16QQmlListPropertyI20QQml'
-        'XmlListModelRoleEPS1_',
-        list, CuteMixin._addressOf(role),
-    )
+        'XmlListModelRoleEPS1_', list, CuteMixin._addressOf(role))
 
   @overload()
   def clearRole(self) -> None:
@@ -959,11 +956,10 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     #  void
     #      QQmlXmlListModel::clearRole(QQmlListProperty<QQmlXmlListModelRole>
     #      *a0)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlXmlListModel',
         'ritual_ZN16QQmlXmlListModel9clearRoleEP16QQmlListPropertyI20QQmlXm'
-        'lListModelRoleE',
-        list,
-    )
+        'lListModelRoleE', list)
 
   def classBegin(self) -> None:
     """

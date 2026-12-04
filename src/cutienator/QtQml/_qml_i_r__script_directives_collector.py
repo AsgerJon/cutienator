@@ -263,10 +263,10 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
     """
     #  QmlIR::ScriptDirectivesCollector::ScriptDirectivesCollector(
     #      QmlIR::Document *doc)
-    self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.call(
+    self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN5QmlIR25ScriptDirectivesCollectorC1EPNS_8DocumentE',
-        self._addressOf(doc),
-    ))
+        self._addressOf(doc)))
 
   @overload(THIS)
   def __init__(self, other: ScriptDirectivesCollector) -> None:
@@ -288,10 +288,9 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
     """
     #  QmlIR::ScriptDirectivesCollector::ScriptDirectivesCollector(const
     #      QmlIR::ScriptDirectivesCollector &other)
-    self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.call(
-        'ritual_ZN5QmlIR25ScriptDirectivesCollectorC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN5QmlIR25ScriptDirectivesCollectorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

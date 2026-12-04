@@ -127,10 +127,9 @@ class QToolBox(QFrame):
       The text Qt gave back.
     """
     #  QString QToolBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QToolBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN8QToolBox2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -529,10 +528,10 @@ class QToolBox(QFrame):
       Qt.WindowFlags().
     """
     #  QToolBox::QToolBox(QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QToolBox, lambda: Rituals.call(
+    self._noteCreation(QToolBox, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN8QToolBoxC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value,
-    ))
+        self._addressOf(parent), f.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

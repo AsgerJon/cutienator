@@ -151,11 +151,10 @@ class QOpcUaHistoryReadResponsePrivate(QObjectPrivate):
     #      QOpcUaHistoryReadResponsePrivate(QOpcUaHistoryReadResponseImpl
     #      *impl)
     self._noteCreation(
-        QOpcUaHistoryReadResponsePrivate, lambda: Rituals.call(
+        QOpcUaHistoryReadResponsePrivate, lambda: Rituals.callFrom(
+            'QtOpcUa',
             'ritual_ZN32QOpcUaHistoryReadResponsePrivateC1EP29QOpcUaHistory'
-            'ReadResponseImpl',
-            self._addressOf(impl),
-        ))
+            'ReadResponseImpl', self._addressOf(impl)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

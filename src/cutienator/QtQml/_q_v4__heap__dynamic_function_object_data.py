@@ -157,9 +157,8 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobjectdata.html
     """
     #  QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData()
-    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1Ev',
-    ))
+    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DynamicFunctionObjectData) -> None:
@@ -181,10 +180,9 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData(const
     #      QV4::Heap::DynamicFunctionObjectData &other)
-    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.call(
-        'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::DynamicFunctionObjectData'),
-    ))
+    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::DynamicFunctionObjectData')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

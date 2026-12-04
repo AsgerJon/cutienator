@@ -132,10 +132,9 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
       The text Qt gave back.
     """
     #  QString QCategoryAxisPrivate::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN20QCategoryAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QCategoryAxisPrivate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,10 +327,9 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
       object.
     """
     #  QCategoryAxisPrivate::QCategoryAxisPrivate(QCategoryAxis *q)
-    self._noteCreation(QCategoryAxisPrivate, lambda: Rituals.call(
-        'ritual_ZN20QCategoryAxisPrivateC1EP13QCategoryAxis',
-        self._addressOf(q),
-    ))
+    self._noteCreation(QCategoryAxisPrivate, lambda: Rituals.callFrom(
+        'QtCharts', 'ritual_ZN20QCategoryAxisPrivateC1EP13QCategoryAxis',
+        self._addressOf(q)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,9 +175,9 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
     #  Qt3DInput::QAbstractPhysicalDeviceProxyData::
     #      QAbstractPhysicalDeviceProxyData()
     self._noteCreation(
-        QAbstractPhysicalDeviceProxyData, lambda: Rituals.call(
-            'ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1Ev',
-        ))
+        QAbstractPhysicalDeviceProxyData, lambda: Rituals.callFrom(
+            'Qt3DInput',
+            'ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractPhysicalDeviceProxyData) -> None:
@@ -202,10 +202,10 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
     #      QAbstractPhysicalDeviceProxyData(const
     #      Qt3DInput::QAbstractPhysicalDeviceProxyData &other)
     self._noteCreation(
-        QAbstractPhysicalDeviceProxyData, lambda: Rituals.call(
+        QAbstractPhysicalDeviceProxyData, lambda: Rituals.callFrom(
+            'Qt3DInput',
             'ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1ERKS0_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

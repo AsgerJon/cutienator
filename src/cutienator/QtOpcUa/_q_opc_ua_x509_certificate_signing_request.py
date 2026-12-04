@@ -337,9 +337,8 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     #  QOpcUaX509CertificateSigningRequest::
     #      QOpcUaX509CertificateSigningRequest()
     self._noteCreation(
-        QOpcUaX509CertificateSigningRequest, lambda: Rituals.call(
-            'ritual_ZN35QOpcUaX509CertificateSigningRequestC1Ev',
-        ))
+        QOpcUaX509CertificateSigningRequest, lambda: Rituals.callFrom(
+            'QtOpcUa', 'ritual_ZN35QOpcUaX509CertificateSigningRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaX509CertificateSigningRequest) -> None:
@@ -363,10 +362,10 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     #      QOpcUaX509CertificateSigningRequest(const
     #      QOpcUaX509CertificateSigningRequest &other)
     self._noteCreation(
-        QOpcUaX509CertificateSigningRequest, lambda: Rituals.call(
+        QOpcUaX509CertificateSigningRequest, lambda: Rituals.callFrom(
+            'QtOpcUa',
             'ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

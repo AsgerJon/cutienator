@@ -270,9 +270,8 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QLottieGFill::QLottieGFill(const QLottieGFill &other)
-    self._noteCreation(QLottieGFill, lambda: Rituals.call(
-        'ritual_ZN12QLottieGFillC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLottieGFill, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieGFillC1ERKS_', self._valueOf(other)))
 
   @overload()
   @overload(QLottieBase)
@@ -292,9 +291,9 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLottieGFill::QLottieGFill(QLottieBase *parent)
-    self._noteCreation(QLottieGFill, lambda: Rituals.call(
-        'ritual_ZN12QLottieGFillC1EP11QLottieBase', self._addressOf(parent),
-    ))
+    self._noteCreation(QLottieGFill, lambda: Rituals.callFrom(
+        'QtLottie', 'ritual_ZN12QLottieGFillC1EP11QLottieBase',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

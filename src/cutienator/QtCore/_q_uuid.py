@@ -212,9 +212,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/quuid-id128bytes.html#Id128Bytes
       """
       #  QUuid::Id128Bytes::Id128Bytes()
-      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.call(
-          'ritual_ZN5QUuid10Id128BytesC1Ev',
-      ))
+      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN5QUuid10Id128BytesC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QUuid.Id128Bytes) -> None:
@@ -232,9 +231,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
         Python's own.
       """
       #  QUuid::Id128Bytes::Id128Bytes(const QUuid::Id128Bytes &other)
-      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.call(
-          'ritual_ZN5QUuid10Id128BytesC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN5QUuid10Id128BytesC1ERKS0_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,9 +280,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::fromString(QAnyStringView string)
-    address = Rituals.call(
-        'ritual_ZN5QUuid10fromStringE14QAnyStringView', string,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid10fromStringE14QAnyStringView', string)
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -320,10 +318,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     """
     #  QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)
     bytes = CuteMixin._memoryOf(bytes, None, False)
-    address = Rituals.call(
-        'ritual_ZN5QUuid9fromBytesEPKvN8QSysInfo6EndianE',
-        bytes[0], order.value,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid9fromBytesEPKvN8QSysInfo6EndianE',
+        bytes[0], order.value)
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -348,10 +345,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::fromRfc4122(QByteArrayView a0)
-    address = Rituals.call(
-        'ritual_ZN5QUuid11fromRfc4122E14QByteArrayView',
-        CuteMixin._valueOf(bytes),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid11fromRfc4122E14QByteArrayView',
+        CuteMixin._valueOf(bytes))
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -381,10 +377,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::strong_ordering QUuid::compareThreeWay_helper(const QUuid &lhs,
     #      const QUuid &rhs)
-    address = Rituals.call(
-        'ritual_ZN5QUuid22compareThreeWay_helperERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid22compareThreeWay_helperERKS_S1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
     return Qt.strong_ordering._cuteOwning(address)
 
   @staticmethod
@@ -401,7 +396,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::createUuid()
-    address = Rituals.call('ritual_ZN5QUuid10createUuidEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN5QUuid10createUuidEv')
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -430,10 +425,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::createUuidV5(QUuid ns, QByteArrayView baseData)
-    address = Rituals.call(
-        'ritual_ZN5QUuid12createUuidV5ES_14QByteArrayView',
-        CuteMixin._valueOf(ns), CuteMixin._valueOf(baseData),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid12createUuidV5ES_14QByteArrayView',
+        CuteMixin._valueOf(ns), CuteMixin._valueOf(baseData))
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -462,10 +456,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::createUuidV3(QUuid ns, QByteArrayView baseData)
-    address = Rituals.call(
-        'ritual_ZN5QUuid12createUuidV3ES_14QByteArrayView',
-        CuteMixin._valueOf(ns), CuteMixin._valueOf(baseData),
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid12createUuidV3ES_14QByteArrayView',
+        CuteMixin._valueOf(ns), CuteMixin._valueOf(baseData))
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -482,7 +475,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       A new cute QUuid around the copy Qt gave back. Python owns it.
     """
     #  QUuid QUuid::createUuidV7()
-    address = Rituals.call('ritual_ZN5QUuid12createUuidV7Ev')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN5QUuid12createUuidV7Ev')
     return QUuid._cuteOwning(address)
 
   @staticmethod
@@ -500,9 +493,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QUuid::isKnownVersion(Version v)
-    return Rituals.call(
-        'ritual_ZN5QUuid14isKnownVersionENS_7VersionE', v.value,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid14isKnownVersionENS_7VersionE', v.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -812,10 +804,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator==(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -840,10 +831,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator!=(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZneRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -868,10 +858,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator<(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZltRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZltRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -896,10 +885,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator>(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZgtRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgtRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -924,10 +912,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator<=(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZleRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZleRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -952,10 +939,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  bool operator>=(const QUuid &lhs, const QUuid &rhs)
-    return Rituals.call(
-        'ritual_ZgeRK5QUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZgeRK5QUuidS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -985,9 +971,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QUuid::QUuid(Qt::Initialization a0)
-    self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1EN2Qt14InitializationE', text.value,
-    ))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1EN2Qt14InitializationE', text.value))
 
   @overload()
   def __init__(self) -> None:
@@ -998,7 +983,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/quuid.html#QUuid
     """
     #  QUuid::QUuid()
-    self._noteCreation(QUuid, lambda: Rituals.call('ritual_ZN5QUuidC1Ev'))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1Ev'))
 
   @overload(int, int, int, int, int, int, int, int, int, int, int)
   def __init__(
@@ -1060,10 +1046,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     """
     #  QUuid::QUuid(uint l, ushort w1, ushort w2, uchar b1, uchar b2, uchar
     #      b3, uchar b4, uchar b5, uchar b6, uchar b7, uchar b8)
-    self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1Ejtthhhhhhhh',
-        l, w1, w2, b1, b2, b3, b4, b5, b6, b7, b8,
-    ))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1Ejtthhhhhhhh', l, w1, w2, b1, b2, b3, b4,
+        b5, b6, b7, b8))
 
   @overload(Id128Bytes)
   @overload(Id128Bytes, QSysInfo.Endian)
@@ -1090,10 +1075,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       QSysInfo.Endian.BigEndian.
     """
     #  QUuid::QUuid(Id128Bytes id128, QSysInfo::Endian order)
-    self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1ENS_10Id128BytesEN8QSysInfo6EndianE',
-        self._valueOf(id128), order.value,
-    ))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1ENS_10Id128BytesEN8QSysInfo6EndianE',
+        self._valueOf(id128), order.value))
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -1110,9 +1094,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QUuid::QUuid(QAnyStringView string)
-    self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1E14QAnyStringView', string,
-    ))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1E14QAnyStringView', string))
 
   @overload(THIS)
   def __init__(self, other: QUuid) -> None:
@@ -1129,9 +1112,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
     """
     #  QUuid::QUuid(const QUuid &other)
-    self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QUuid, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuidC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

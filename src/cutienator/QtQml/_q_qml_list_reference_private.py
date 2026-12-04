@@ -116,10 +116,10 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlListReferencePrivate
     #      *QQmlListReferencePrivate::get(QQmlListReference *ref)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN24QQmlListReferencePrivate3getEP17QQmlListReference',
-        CuteMixin._addressOf(ref),
-    )
+        CuteMixin._addressOf(ref))
     return QQmlListReferencePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,9 +280,8 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmllistreferenceprivate.html
     """
     #  QQmlListReferencePrivate::QQmlListReferencePrivate()
-    self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.call(
-        'ritual_ZN24QQmlListReferencePrivateC1Ev',
-    ))
+    self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlListReferencePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlListReferencePrivate) -> None:
@@ -303,9 +302,9 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlListReferencePrivate::QQmlListReferencePrivate(const
     #      QQmlListReferencePrivate &other)
-    self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.call(
-        'ritual_ZN24QQmlListReferencePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlListReferencePrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

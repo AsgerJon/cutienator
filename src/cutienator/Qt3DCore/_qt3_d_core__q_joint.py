@@ -131,10 +131,9 @@ class QJoint(Qt3DCore.QNode):
       The text Qt gave back.
     """
     #  QString Qt3DCore::QJoint::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore6QJoint2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore6QJoint2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,9 +513,9 @@ class QJoint(Qt3DCore.QNode):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QJoint::QJoint(Qt3DCore::QNode *parent)
-    self._noteCreation(QJoint, lambda: Rituals.call(
-        'ritual_ZN8Qt3DCore6QJointC1EPNS_5QNodeE', self._addressOf(parent),
-    ))
+    self._noteCreation(QJoint, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore6QJointC1EPNS_5QNodeE',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

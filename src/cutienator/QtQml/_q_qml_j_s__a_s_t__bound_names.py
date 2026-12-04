@@ -169,9 +169,8 @@ class BoundNames(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmljs-ast-boundnames.html#BoundNames
     """
     #  QQmlJS::AST::BoundNames::BoundNames()
-    self._noteCreation(BoundNames, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST10BoundNamesC1Ev',
-    ))
+    self._noteCreation(BoundNames, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST10BoundNamesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BoundNames) -> None:
@@ -191,9 +190,9 @@ class BoundNames(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::AST::BoundNames::BoundNames(const QQmlJS::AST::BoundNames
     #      &other)
-    self._noteCreation(BoundNames, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST10BoundNamesC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(BoundNames, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST10BoundNamesC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

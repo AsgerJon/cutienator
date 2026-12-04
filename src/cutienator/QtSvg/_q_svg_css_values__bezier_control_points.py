@@ -199,9 +199,8 @@ class BezierControlPoints(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsvgcssvalues-beziercontrolpoints.html
     """
     #  QSvgCssValues::BezierControlPoints::BezierControlPoints()
-    self._noteCreation(BezierControlPoints, lambda: Rituals.call(
-        'ritual_ZN13QSvgCssValues19BezierControlPointsC1Ev',
-    ))
+    self._noteCreation(BezierControlPoints, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgCssValues19BezierControlPointsC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: BezierControlPoints) -> None:
@@ -223,10 +222,9 @@ class BezierControlPoints(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgCssValues::BezierControlPoints::BezierControlPoints(const
     #      QSvgCssValues::BezierControlPoints &other)
-    self._noteCreation(BezierControlPoints, lambda: Rituals.call(
-        'ritual_ZN13QSvgCssValues19BezierControlPointsC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(BezierControlPoints, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN13QSvgCssValues19BezierControlPointsC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

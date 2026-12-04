@@ -132,9 +132,8 @@ class QDispatchComputeForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdispatchcomputeforeign.html
     """
     #  QDispatchComputeForeign::QDispatchComputeForeign()
-    self._noteCreation(QDispatchComputeForeign, lambda: Rituals.call(
-        'ritual_ZN23QDispatchComputeForeignC1Ev',
-    ))
+    self._noteCreation(QDispatchComputeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QDispatchComputeForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDispatchComputeForeign) -> None:
@@ -155,9 +154,9 @@ class QDispatchComputeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDispatchComputeForeign::QDispatchComputeForeign(const
     #      QDispatchComputeForeign &other)
-    self._noteCreation(QDispatchComputeForeign, lambda: Rituals.call(
-        'ritual_ZN23QDispatchComputeForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDispatchComputeForeign, lambda: Rituals.callFrom(
+        'Qt3DQuickRender', 'ritual_ZN23QDispatchComputeForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

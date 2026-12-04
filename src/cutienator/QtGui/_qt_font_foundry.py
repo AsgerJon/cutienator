@@ -213,9 +213,8 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QtFontFoundry::QtFontFoundry(const QString &n)
-    self._noteCreation(QtFontFoundry, lambda: Rituals.call(
-        'ritual_ZN13QtFontFoundryC1ERK7QString', n,
-    ))
+    self._noteCreation(QtFontFoundry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QtFontFoundryC1ERK7QString', n))
 
   @overload(THIS)
   def __init__(self, other: QtFontFoundry) -> None:
@@ -233,9 +232,8 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtFontFoundry::QtFontFoundry(const QtFontFoundry &other)
-    self._noteCreation(QtFontFoundry, lambda: Rituals.call(
-        'ritual_ZN13QtFontFoundryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QtFontFoundry, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QtFontFoundryC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

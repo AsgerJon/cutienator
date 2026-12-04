@@ -289,11 +289,10 @@ class QDeclarativeRectangleMapItemPrivateCPU(QDeclarativeRectangleMapItemPrivate
     #      QDeclarativeRectangleMapItemPrivateCPU(
     #      QDeclarativeRectangleMapItem &rect)
     self._noteCreation(
-        QDeclarativeRectangleMapItemPrivateCPU, lambda: Rituals.call(
+        QDeclarativeRectangleMapItemPrivateCPU, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN38QDeclarativeRectangleMapItemPrivateCPUC1ER28QDeclar'
-            'ativeRectangleMapItem',
-            self._addressOf(rect),
-        ))
+            'ativeRectangleMapItem', self._addressOf(rect)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

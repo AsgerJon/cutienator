@@ -134,11 +134,10 @@ class QQuick3DKeyframeAnimation(QObject):
     """
     #  QString Qt3DAnimation::Quick::QQuick3DKeyframeAnimation::tr(const char
     #      *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DKeyframeAnimation2trEPKcS3'
-        '_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,11 +261,10 @@ class QQuick3DKeyframeAnimation(QObject):
     """
     #  Qt3DAnimation::Quick::QQuick3DKeyframeAnimation::
     #      QQuick3DKeyframeAnimation(QObject *parent)
-    self._noteCreation(QQuick3DKeyframeAnimation, lambda: Rituals.call(
+    self._noteCreation(QQuick3DKeyframeAnimation, lambda: Rituals.callFrom(
+        'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DKeyframeAnimationC1EP7QObj'
-        'ect',
-        self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

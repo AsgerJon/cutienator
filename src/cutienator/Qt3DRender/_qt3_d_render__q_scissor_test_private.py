@@ -223,9 +223,8 @@ class QScissorTestPrivate(Qt3DRender.QRenderStatePrivate):
     https://doc.qt.io/qt-6/qt3drender-qscissortestprivate.html
     """
     #  Qt3DRender::QScissorTestPrivate::QScissorTestPrivate()
-    self._noteCreation(QScissorTestPrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender19QScissorTestPrivateC1Ev',
-    ))
+    self._noteCreation(QScissorTestPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QScissorTestPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

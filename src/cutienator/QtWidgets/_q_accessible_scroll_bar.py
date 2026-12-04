@@ -177,9 +177,9 @@ class QAccessibleScrollBar(QAccessibleAbstractSlider):
       object.
     """
     #  QAccessibleScrollBar::QAccessibleScrollBar(QWidget *w)
-    self._noteCreation(QAccessibleScrollBar, lambda: Rituals.call(
-        'ritual_ZN20QAccessibleScrollBarC1EP7QWidget', self._addressOf(w),
-    ))
+    self._noteCreation(QAccessibleScrollBar, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN20QAccessibleScrollBarC1EP7QWidget',
+        self._addressOf(w)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

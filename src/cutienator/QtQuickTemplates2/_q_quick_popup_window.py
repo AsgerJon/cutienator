@@ -151,10 +151,9 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
       The text Qt gave back.
     """
     #  QString QQuickPopupWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN17QQuickPopupWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN17QQuickPopupWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +315,10 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
     """
     #  QQuickPopupWindow::QQuickPopupWindow(QQuickPopup *popup, QWindow
     #      *parent)
-    self._noteCreation(QQuickPopupWindow, lambda: Rituals.call(
+    self._noteCreation(QQuickPopupWindow, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN17QQuickPopupWindowC1EP11QQuickPopupP7QWindow',
-        self._addressOf(popup), self._addressOf(parent),
-    ))
+        self._addressOf(popup), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

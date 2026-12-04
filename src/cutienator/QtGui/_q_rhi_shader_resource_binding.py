@@ -408,10 +408,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #  QRhiShaderResourceBinding::Data::StorageBufferData::
         #      StorageBufferData()
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.StorageBufferData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.StorageBufferData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDa'
-                'taC1Ev',
-            ))
+                'taC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -440,11 +441,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #      StorageBufferData(const
         #      QRhiShaderResourceBinding::Data::StorageBufferData &other)
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.StorageBufferData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.StorageBufferData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDa'
-                'taC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'taC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,10 +657,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #  QRhiShaderResourceBinding::Data::StorageImageData::
         #      StorageImageData()
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.StorageImageData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.StorageImageData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDat'
-                'aC1Ev',
-            ))
+                'aC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -687,11 +689,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #      StorageImageData(const
         #      QRhiShaderResourceBinding::Data::StorageImageData &other)
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.StorageImageData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.StorageImageData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDat'
-                'aC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'aC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,10 +876,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
         #      TextureAndOrSamplerData()
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSam'
-                'plerDataC1Ev',
-            ))
+                'plerDataC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -907,11 +910,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData
         #      &other)
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSam'
-                'plerDataC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'plerDataC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1189,10 +1192,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #  QRhiShaderResourceBinding::Data::UniformBufferData::
         #      UniformBufferData()
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.UniformBufferData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.UniformBufferData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data17UniformBufferDa'
-                'taC1Ev',
-            ))
+                'taC1Ev'))
 
       @overload(THIS)
       def __init__(
@@ -1221,11 +1225,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         #      UniformBufferData(const
         #      QRhiShaderResourceBinding::Data::UniformBufferData &other)
         self._noteCreation(
-            QRhiShaderResourceBinding.Data.UniformBufferData, lambda: Rituals.call(
+            QRhiShaderResourceBinding.Data.UniformBufferData,
+            lambda: Rituals.callFrom(
+                'QtGui',
                 'ritual_ZN25QRhiShaderResourceBinding4Data17UniformBufferDa'
-                'taC1ERKS1_',
-                self._valueOf(other),
-            ))
+                'taC1ERKS1_', self._valueOf(other)))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1358,9 +1362,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       """
       #  QRhiShaderResourceBinding::Data::Data()
       self._noteCreation(
-          QRhiShaderResourceBinding.Data, lambda: Rituals.call(
-              'ritual_ZN25QRhiShaderResourceBinding4DataC1Ev',
-          ))
+          QRhiShaderResourceBinding.Data, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN25QRhiShaderResourceBinding4DataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QRhiShaderResourceBinding.Data) -> None:
@@ -1383,10 +1386,9 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  QRhiShaderResourceBinding::Data::Data(const
       #      QRhiShaderResourceBinding::Data &other)
       self._noteCreation(
-          QRhiShaderResourceBinding.Data, lambda: Rituals.call(
-              'ritual_ZN25QRhiShaderResourceBinding4DataC1ERKS0_',
-              self._valueOf(other),
-          ))
+          QRhiShaderResourceBinding.Data, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_ZN25QRhiShaderResourceBinding4DataC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1605,9 +1607,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       """
       #  QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler()
       self._noteCreation(
-          QRhiShaderResourceBinding.TextureAndSampler, lambda: Rituals.call(
-              'ritual_ZN25QRhiShaderResourceBinding17TextureAndSamplerC1Ev',
-          ))
+          QRhiShaderResourceBinding.TextureAndSampler,
+          lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN25QRhiShaderResourceBinding17TextureAndSamplerC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -1634,11 +1637,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler(
       #      const QRhiShaderResourceBinding::TextureAndSampler &other)
       self._noteCreation(
-          QRhiShaderResourceBinding.TextureAndSampler, lambda: Rituals.call(
+          QRhiShaderResourceBinding.TextureAndSampler,
+          lambda: Rituals.callFrom(
+              'QtGui',
               'ritual_ZN25QRhiShaderResourceBinding17TextureAndSamplerC1ERK'
-              'S0_',
-              self._valueOf(other),
-          ))
+              'S0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1702,11 +1705,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::uniformBuffer(int
     #      binding, StageFlags stage, QRhiBuffer *buf)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding13uniformBufferEi6QFlagsINS_9S'
-        'tageFlagEEP10QRhiBuffer',
-        binding, stage.value, CuteMixin._addressOf(buf),
-    )
+        'tageFlagEEP10QRhiBuffer', binding, stage.value,
+        CuteMixin._addressOf(buf))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -1756,11 +1759,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::uniformBuffer(int
     #      binding, StageFlags stage, QRhiBuffer *buf, quint32 offset,
     #      quint32 size)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding13uniformBufferEi6QFlagsINS_9S'
-        'tageFlagEEP10QRhiBufferjj',
-        binding, stage.value, CuteMixin._addressOf(buf), offset, size,
-    )
+        'tageFlagEEP10QRhiBufferjj', binding, stage.value,
+        CuteMixin._addressOf(buf), offset, size)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -1806,11 +1809,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::uniformBufferWithDynamicOffset(int
     #      binding, StageFlags stage, QRhiBuffer *buf, quint32 size)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding30uniformBufferWithDynamicOffs'
-        'etEi6QFlagsINS_9StageFlagEEP10QRhiBufferj',
-        binding, stage.value, CuteMixin._addressOf(buf), size,
-    )
+        'etEi6QFlagsINS_9StageFlagEEP10QRhiBufferj', binding, stage.value,
+        CuteMixin._addressOf(buf), size)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -1859,12 +1862,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::sampledTexture(int binding, StageFlags
     #      stage, QRhiTexture *tex, QRhiSampler *sampler)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding14sampledTextureEi6QFlagsINS_9'
-        'StageFlagEEP11QRhiTextureP11QRhiSampler',
-        binding, stage.value, CuteMixin._addressOf(tex),
-        CuteMixin._addressOf(sampler),
-    )
+        'StageFlagEEP11QRhiTextureP11QRhiSampler', binding, stage.value,
+        CuteMixin._addressOf(tex), CuteMixin._addressOf(sampler))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -1910,11 +1912,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::sampledTextures(int binding, StageFlags
     #      stage, int count, const TextureAndSampler *texSamplers)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding15sampledTexturesEi6QFlagsINS_'
-        '9StageFlagEEiPKNS_17TextureAndSamplerE',
-        binding, stage.value, count, CuteMixin._addressOf(texSamplers),
-    )
+        '9StageFlagEEiPKNS_17TextureAndSamplerE', binding, stage.value,
+        count, CuteMixin._addressOf(texSamplers))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -1955,11 +1957,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::texture(int
     #      binding, StageFlags stage, QRhiTexture *tex)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding7textureEi6QFlagsINS_9StageFla'
-        'gEEP11QRhiTexture',
-        binding, stage.value, CuteMixin._addressOf(tex),
-    )
+        'gEEP11QRhiTexture', binding, stage.value, CuteMixin._addressOf(tex))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2007,11 +2008,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::textures(int
     #      binding, StageFlags stage, int count, QRhiTexture **tex)
     tex = CuteMixin._memoryOf(tex, ctypes.c_void_p, True)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding8texturesEi6QFlagsINS_9StageFl'
-        'agEEiPP11QRhiTexture',
-        binding, stage.value, count, tex[0],
-    )
+        'agEEiPP11QRhiTexture', binding, stage.value, count, tex[0])
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2052,11 +2052,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::sampler(int
     #      binding, StageFlags stage, QRhiSampler *sampler)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding7samplerEi6QFlagsINS_9StageFla'
-        'gEEP11QRhiSampler',
-        binding, stage.value, CuteMixin._addressOf(sampler),
-    )
+        'gEEP11QRhiSampler', binding, stage.value,
+        CuteMixin._addressOf(sampler))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2101,11 +2101,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::imageLoad(int
     #      binding, StageFlags stage, QRhiTexture *tex, int level)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding9imageLoadEi6QFlagsINS_9StageF'
-        'lagEEP11QRhiTexturei',
-        binding, stage.value, CuteMixin._addressOf(tex), level,
-    )
+        'lagEEP11QRhiTexturei', binding, stage.value,
+        CuteMixin._addressOf(tex), level)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2150,11 +2150,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::imageStore(int
     #      binding, StageFlags stage, QRhiTexture *tex, int level)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding10imageStoreEi6QFlagsINS_9Stag'
-        'eFlagEEP11QRhiTexturei',
-        binding, stage.value, CuteMixin._addressOf(tex), level,
-    )
+        'eFlagEEP11QRhiTexturei', binding, stage.value,
+        CuteMixin._addressOf(tex), level)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2200,11 +2200,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::imageLoadStore(int binding, StageFlags
     #      stage, QRhiTexture *tex, int level)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding14imageLoadStoreEi6QFlagsINS_9'
-        'StageFlagEEP11QRhiTexturei',
-        binding, stage.value, CuteMixin._addressOf(tex), level,
-    )
+        'StageFlagEEP11QRhiTexturei', binding, stage.value,
+        CuteMixin._addressOf(tex), level)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2245,11 +2245,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::bufferLoad(int
     #      binding, StageFlags stage, QRhiBuffer *buf)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding10bufferLoadEi6QFlagsINS_9Stag'
-        'eFlagEEP10QRhiBuffer',
-        binding, stage.value, CuteMixin._addressOf(buf),
-    )
+        'eFlagEEP10QRhiBuffer', binding, stage.value,
+        CuteMixin._addressOf(buf))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2299,11 +2299,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::bufferLoad(int
     #      binding, StageFlags stage, QRhiBuffer *buf, quint32 offset,
     #      quint32 size)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding10bufferLoadEi6QFlagsINS_9Stag'
-        'eFlagEEP10QRhiBufferjj',
-        binding, stage.value, CuteMixin._addressOf(buf), offset, size,
-    )
+        'eFlagEEP10QRhiBufferjj', binding, stage.value,
+        CuteMixin._addressOf(buf), offset, size)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2344,11 +2344,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::bufferStore(int
     #      binding, StageFlags stage, QRhiBuffer *buf)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding11bufferStoreEi6QFlagsINS_9Sta'
-        'geFlagEEP10QRhiBuffer',
-        binding, stage.value, CuteMixin._addressOf(buf),
-    )
+        'geFlagEEP10QRhiBuffer', binding, stage.value,
+        CuteMixin._addressOf(buf))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2398,11 +2398,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding QRhiShaderResourceBinding::bufferStore(int
     #      binding, StageFlags stage, QRhiBuffer *buf, quint32 offset,
     #      quint32 size)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding11bufferStoreEi6QFlagsINS_9Sta'
-        'geFlagEEP10QRhiBufferjj',
-        binding, stage.value, CuteMixin._addressOf(buf), offset, size,
-    )
+        'geFlagEEP10QRhiBufferjj', binding, stage.value,
+        CuteMixin._addressOf(buf), offset, size)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2444,11 +2444,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::bufferLoadStore(int binding, StageFlags
     #      stage, QRhiBuffer *buf)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding15bufferLoadStoreEi6QFlagsINS_'
-        '9StageFlagEEP10QRhiBuffer',
-        binding, stage.value, CuteMixin._addressOf(buf),
-    )
+        '9StageFlagEEP10QRhiBuffer', binding, stage.value,
+        CuteMixin._addressOf(buf))
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
@@ -2498,11 +2498,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding
     #      QRhiShaderResourceBinding::bufferLoadStore(int binding, StageFlags
     #      stage, QRhiBuffer *buf, quint32 offset, quint32 size)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN25QRhiShaderResourceBinding15bufferLoadStoreEi6QFlagsINS_'
-        '9StageFlagEEP10QRhiBufferjj',
-        binding, stage.value, CuteMixin._addressOf(buf), offset, size,
-    )
+        '9StageFlagEEP10QRhiBufferjj', binding, stage.value,
+        CuteMixin._addressOf(buf), offset, size)
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2624,9 +2624,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhishaderresourcebinding.html
     """
     #  QRhiShaderResourceBinding::QRhiShaderResourceBinding()
-    self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.call(
-        'ritual_ZN25QRhiShaderResourceBindingC1Ev',
-    ))
+    self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QRhiShaderResourceBindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiShaderResourceBinding) -> None:
@@ -2647,9 +2646,9 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderResourceBinding::QRhiShaderResourceBinding(const
     #      QRhiShaderResourceBinding &other)
-    self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.call(
-        'ritual_ZN25QRhiShaderResourceBindingC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN25QRhiShaderResourceBindingC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -195,9 +195,9 @@ class QPropertyBindingErrorPrivate(QSharedData):
     https://doc.qt.io/qt-6/qpropertybindingerrorprivate.html
     """
     #  QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate()
-    self._noteCreation(QPropertyBindingErrorPrivate, lambda: Rituals.call(
-        'ritual_ZN28QPropertyBindingErrorPrivateC1Ev',
-    ))
+    self._noteCreation(
+        QPropertyBindingErrorPrivate, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN28QPropertyBindingErrorPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPropertyBindingErrorPrivate) -> None:
@@ -218,10 +218,10 @@ class QPropertyBindingErrorPrivate(QSharedData):
     """
     #  QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate(const
     #      QPropertyBindingErrorPrivate &other)
-    self._noteCreation(QPropertyBindingErrorPrivate, lambda: Rituals.call(
-        'ritual_ZN28QPropertyBindingErrorPrivateC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QPropertyBindingErrorPrivate, lambda: Rituals.callFrom(
+            'QtCore', 'ritual_ZN28QPropertyBindingErrorPrivateC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

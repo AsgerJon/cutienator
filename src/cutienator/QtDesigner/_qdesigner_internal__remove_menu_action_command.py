@@ -135,11 +135,10 @@ class RemoveMenuActionCommand(qdesigner_internal.MenuActionCommand):
     """
     #  qdesigner_internal::RemoveMenuActionCommand::
     #      RemoveMenuActionCommand(QDesignerFormWindowInterface *formWindow)
-    self._noteCreation(RemoveMenuActionCommand, lambda: Rituals.call(
+    self._noteCreation(RemoveMenuActionCommand, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal23RemoveMenuActionCommandC1EP28QDesig'
-        'nerFormWindowInterface',
-        self._addressOf(formWindow),
-    ))
+        'nerFormWindowInterface', self._addressOf(formWindow)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

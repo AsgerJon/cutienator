@@ -119,11 +119,11 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
     #  QList<QCoapResource>
     #      QCoapResourceDiscoveryReplyPrivate::resourcesFromCoreLinkList(
     #      const QHostAddress &sender, const QByteArray &data)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCoap',
         'ritual_ZN34QCoapResourceDiscoveryReplyPrivate25resourcesFromCoreLi'
-        'nkListERK12QHostAddressRK10QByteArray',
-        CuteMixin._valueOf(sender), CuteMixin._valueOf(data),
-    )
+        'nkListERK12QHostAddressRK10QByteArray', CuteMixin._valueOf(sender),
+        CuteMixin._valueOf(data))
     from . import QCoapResource
     return QList[QCoapResource]._cuteOwning(address)
 
@@ -237,11 +237,10 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
     #  QCoapResourceDiscoveryReplyPrivate::
     #      QCoapResourceDiscoveryReplyPrivate(const QCoapRequest &request)
     self._noteCreation(
-        QCoapResourceDiscoveryReplyPrivate, lambda: Rituals.call(
+        QCoapResourceDiscoveryReplyPrivate, lambda: Rituals.callFrom(
+            'QtCoap',
             'ritual_ZN34QCoapResourceDiscoveryReplyPrivateC1ERK12QCoapReque'
-            'st',
-            self._valueOf(request),
-        ))
+            'st', self._valueOf(request)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

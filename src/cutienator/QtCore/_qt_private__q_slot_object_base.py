@@ -159,10 +159,10 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       """
       #  void QtPrivate::QSlotObjectBase::Deleter::cleanup(QSlotObjectBase
       #      *p)
-      Rituals.call(
+      Rituals.callFrom(
+          'QtCore',
           'ritual_ZN9QtPrivate15QSlotObjectBase7Deleter7cleanupEPS0_',
-          CuteMixin._addressOf(p, 'QtPrivate::QSlotObjectBase'),
-      )
+          CuteMixin._addressOf(p, 'QtPrivate::QSlotObjectBase'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +253,8 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qtprivate-qslotobjectbase-deleter.html#Deleter
       """
       #  QtPrivate::QSlotObjectBase::Deleter::Deleter()
-      self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.call(
-          'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev',
-      ))
+      self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSlotObjectBase.Deleter) -> None:
@@ -277,10 +276,9 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       """
       #  QtPrivate::QSlotObjectBase::Deleter::Deleter(const
       #      QtPrivate::QSlotObjectBase::Deleter &other)
-      self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.call(
-          'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_',
+          self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,9 +423,10 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       int, passed on as it is. None is passed on as no address.
     """
     #  QtPrivate::QSlotObjectBase::QSlotObjectBase(ImplFn fn)
-    self._noteCreation(QSlotObjectBase, lambda: Rituals.call(
-        'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE', fn,
-    ))
+    self._noteCreation(QSlotObjectBase, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE',
+        fn))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

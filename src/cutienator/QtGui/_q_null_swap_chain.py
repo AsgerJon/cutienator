@@ -196,10 +196,9 @@ class QNullSwapChain(QRhiSwapChain):
       object.
     """
     #  QNullSwapChain::QNullSwapChain(QRhiImplementation *rhi)
-    self._noteCreation(QNullSwapChain, lambda: Rituals.call(
-        'ritual_ZN14QNullSwapChainC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QNullSwapChain, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QNullSwapChainC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

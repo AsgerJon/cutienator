@@ -98,10 +98,10 @@ class QLocalSocketPrivate(QIODevicePrivate):
     https://doc.qt.io/qt-6/qlocalsocketprivate.html
     """
     #  size_t QLocalSocketPrivate::_qt_property_socketOptions_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetE'
-        'v',
-    )
+        'v')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

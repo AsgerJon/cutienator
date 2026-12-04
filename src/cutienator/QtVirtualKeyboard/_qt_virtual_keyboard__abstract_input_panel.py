@@ -132,10 +132,10 @@ class AbstractInputPanel(QObject):
     """
     #  QString QtVirtualKeyboard::AbstractInputPanel::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard18AbstractInputPanel2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,12 +316,11 @@ class AbstractInputPanel(QObject):
     """
     #  QtVirtualKeyboard::AbstractInputPanel::AbstractInputPanel(
     #      QObjectPrivate &dd, QObject *parent)
-    self._noteCreation(AbstractInputPanel, lambda: Rituals.call(
+    self._noteCreation(AbstractInputPanel, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard18AbstractInputPanelC1ER14QObjectPriva'
-        'teP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
-    ))
+        'teP7QObject', self._addressOf(dd, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -344,10 +343,10 @@ class AbstractInputPanel(QObject):
     """
     #  QtVirtualKeyboard::AbstractInputPanel::AbstractInputPanel(QObject
     #      *parent)
-    self._noteCreation(AbstractInputPanel, lambda: Rituals.call(
+    self._noteCreation(AbstractInputPanel, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard18AbstractInputPanelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

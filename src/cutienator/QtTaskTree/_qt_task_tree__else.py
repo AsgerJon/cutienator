@@ -123,9 +123,9 @@ class Else(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QtTaskTree::Else::Else(const Else &other)
-    self._noteCreation(Else, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree4ElseC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Else, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree4ElseC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

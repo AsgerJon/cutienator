@@ -178,9 +178,8 @@ class QSGPainterTexture(QSGPlainTexture):
     https://doc.qt.io/qt-6/qsgpaintertexture.html#QSGPainterTexture
     """
     #  QSGPainterTexture::QSGPainterTexture()
-    self._noteCreation(QSGPainterTexture, lambda: Rituals.call(
-        'ritual_ZN17QSGPainterTextureC1Ev',
-    ))
+    self._noteCreation(QSGPainterTexture, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QSGPainterTextureC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

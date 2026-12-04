@@ -337,10 +337,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QBluetoothDeviceInfo::equals(const QBluetoothDeviceInfo &a, const
     #      QBluetoothDeviceInfo &b)
-    return Rituals.call(
-        'ritual_ZN20QBluetoothDeviceInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfo6equalsERKS_S1_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -905,10 +904,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QBluetoothDeviceInfo &a, const
     #      QBluetoothDeviceInfo &b)
-    return Rituals.call(
-        'ritual_ZeqRK20QBluetoothDeviceInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZeqRK20QBluetoothDeviceInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -937,10 +935,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QBluetoothDeviceInfo &a, const
     #      QBluetoothDeviceInfo &b)
-    return Rituals.call(
-        'ritual_ZneRK20QBluetoothDeviceInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZneRK20QBluetoothDeviceInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -966,9 +963,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#QBluetoothDeviceInfo
     """
     #  QBluetoothDeviceInfo::QBluetoothDeviceInfo()
-    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.call(
-        'ritual_ZN20QBluetoothDeviceInfoC1Ev',
-    ))
+    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1Ev'))
 
   @overload(QBluetoothAddress, str, int)
   def __init__(
@@ -1001,10 +997,10 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothAddress
     #      &address, const QString &name, quint32 classOfDevice)
-    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.call(
+    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QBluetoothDeviceInfoC1ERK17QBluetoothAddressRK7QStringj',
-        self._valueOf(address), name, classOfDevice,
-    ))
+        self._valueOf(address), name, classOfDevice))
 
   @overload(QBluetoothUuid, str, int)
   def __init__(
@@ -1037,10 +1033,10 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothUuid &uuid,
     #      const QString &name, quint32 classOfDevice)
-    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.call(
+    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN20QBluetoothDeviceInfoC1ERK14QBluetoothUuidRK7QStringj',
-        self._valueOf(uuid), name, classOfDevice,
-    ))
+        self._valueOf(uuid), name, classOfDevice))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothDeviceInfo) -> None:
@@ -1061,9 +1057,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothDeviceInfo
     #      &other)
-    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.call(
-        'ritual_ZN20QBluetoothDeviceInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

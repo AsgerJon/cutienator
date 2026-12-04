@@ -157,10 +157,9 @@ class QTimeLine(QObject):
       The text Qt gave back.
     """
     #  QString QTimeLine::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN9QTimeLine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeLine2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,10 +596,9 @@ class QTimeLine(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QTimeLine::QTimeLine(int duration, QObject *parent)
-    self._noteCreation(QTimeLine, lambda: Rituals.call(
-        'ritual_ZN9QTimeLineC1EiP7QObject',
-        duration, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QTimeLine, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QTimeLineC1EiP7QObject', duration,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

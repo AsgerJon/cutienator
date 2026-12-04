@@ -140,10 +140,9 @@ class QNullGraphicsPipeline(QRhiGraphicsPipeline):
       object.
     """
     #  QNullGraphicsPipeline::QNullGraphicsPipeline(QRhiImplementation *rhi)
-    self._noteCreation(QNullGraphicsPipeline, lambda: Rituals.call(
-        'ritual_ZN21QNullGraphicsPipelineC1EP18QRhiImplementation',
-        self._addressOf(rhi),
-    ))
+    self._noteCreation(QNullGraphicsPipeline, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QNullGraphicsPipelineC1EP18QRhiImplementation',
+        self._addressOf(rhi)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

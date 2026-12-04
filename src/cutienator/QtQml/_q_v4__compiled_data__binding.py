@@ -141,10 +141,10 @@ class Binding(CuteMixin, metaclass=MetaCute):
     """
     #  QString QV4::CompiledData::Binding::escapedString(const QString
     #      &string)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412CompiledData7Binding13escapedStringERK7QString',
-        string,
-    )
+        string)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,9 +520,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qv4-compileddata-binding.html#Binding
     """
     #  QV4::CompiledData::Binding::Binding()
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData7BindingC1Ev',
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData7BindingC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Binding) -> None:
@@ -542,9 +541,9 @@ class Binding(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Binding::Binding(const QV4::CompiledData::Binding
     #      &other)
-    self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData7BindingC1ERKS1_', self._valueOf(other),
-    ))
+    self._noteCreation(Binding, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData7BindingC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

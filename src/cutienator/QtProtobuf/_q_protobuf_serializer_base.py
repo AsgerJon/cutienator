@@ -99,11 +99,10 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QProtobufSerializerBase::isOneofOrOptionalField(
     #      QtProtobufPrivate::FieldFlags flags)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtProtobuf',
         'ritual_ZN23QProtobufSerializerBase22isOneofOrOptionalFieldE6QFlags'
-        'IN17QtProtobufPrivate9FieldFlagEE',
-        flags.value,
-    )
+        'IN17QtProtobufPrivate9FieldFlagEE', flags.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,9 +208,8 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qprotobufserializerbase.html
     """
     #  QProtobufSerializerBase::QProtobufSerializerBase()
-    self._noteCreation(QProtobufSerializerBase, lambda: Rituals.call(
-        'ritual_ZN23QProtobufSerializerBaseC1Ev',
-    ))
+    self._noteCreation(QProtobufSerializerBase, lambda: Rituals.callFrom(
+        'QtProtobuf', 'ritual_ZN23QProtobufSerializerBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

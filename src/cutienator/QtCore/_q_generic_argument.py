@@ -209,9 +209,9 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QGenericArgument::QGenericArgument(const QGenericArgument &other)
-    self._noteCreation(QGenericArgument, lambda: Rituals.call(
-        'ritual_ZN16QGenericArgumentC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGenericArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QGenericArgumentC1ERKS_',
+        self._valueOf(other)))
 
   @overload()
   @overload(str)
@@ -247,10 +247,9 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     #  QGenericArgument::QGenericArgument(const char *aName, const void
     #      *aData)
     aData = self._memoryOf(aData, None, False)
-    self._noteCreation(QGenericArgument, lambda: Rituals.call(
-        'ritual_ZN16QGenericArgumentC1EPKcPKv',
-        self._bytesOf(aName), aData[0],
-    ))
+    self._noteCreation(QGenericArgument, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QGenericArgumentC1EPKcPKv',
+        self._bytesOf(aName), aData[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -243,10 +243,10 @@ class TypeReference(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  QV4::CompiledData::TypeReference::TypeReference(const Location &loc)
-    self._noteCreation(TypeReference, lambda: Rituals.call(
+    self._noteCreation(TypeReference, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV412CompiledData13TypeReferenceC1ERKNS0_8LocationE',
-        self._valueOf(loc),
-    ))
+        self._valueOf(loc)))
 
   @overload(THIS)
   def __init__(self, other: TypeReference) -> None:
@@ -268,10 +268,9 @@ class TypeReference(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::TypeReference::TypeReference(const
     #      QV4::CompiledData::TypeReference &other)
-    self._noteCreation(TypeReference, lambda: Rituals.call(
-        'ritual_ZN3QV412CompiledData13TypeReferenceC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(TypeReference, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV412CompiledData13TypeReferenceC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

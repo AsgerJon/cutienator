@@ -222,9 +222,8 @@ class ParsedZone(QtParseCommon.ParsedText):
     https://doc.qt.io/qt-6/qtparsetimezone-parsedzone.html#ParsedZone
     """
     #  QtParseTimeZone::ParsedZone::ParsedZone()
-    self._noteCreation(ParsedZone, lambda: Rituals.call(
-        'ritual_ZN15QtParseTimeZone10ParsedZoneC1Ev',
-    ))
+    self._noteCreation(ParsedZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QtParseTimeZone10ParsedZoneC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ParsedZone) -> None:
@@ -245,10 +244,9 @@ class ParsedZone(QtParseCommon.ParsedText):
     """
     #  QtParseTimeZone::ParsedZone::ParsedZone(const
     #      QtParseTimeZone::ParsedZone &other)
-    self._noteCreation(ParsedZone, lambda: Rituals.call(
-        'ritual_ZN15QtParseTimeZone10ParsedZoneC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(ParsedZone, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QtParseTimeZone10ParsedZoneC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

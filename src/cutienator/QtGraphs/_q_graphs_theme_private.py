@@ -670,9 +670,10 @@ class QGraphsThemePrivate(QObjectPrivate):
       """
       #  QGraphsThemePrivate::QGraphsCustomBitField::QGraphsCustomBitField()
       self._noteCreation(
-          QGraphsThemePrivate.QGraphsCustomBitField, lambda: Rituals.call(
-              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev',
-          ))
+          QGraphsThemePrivate.QGraphsCustomBitField,
+          lambda: Rituals.callFrom(
+              'QtGraphs',
+              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev'))
 
     @overload(THIS)
     def __init__(
@@ -699,11 +700,11 @@ class QGraphsThemePrivate(QObjectPrivate):
       #      QGraphsCustomBitField(const
       #      QGraphsThemePrivate::QGraphsCustomBitField &other)
       self._noteCreation(
-          QGraphsThemePrivate.QGraphsCustomBitField, lambda: Rituals.call(
+          QGraphsThemePrivate.QGraphsCustomBitField,
+          lambda: Rituals.callFrom(
+              'QtGraphs',
               'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1ERKS0'
-              '_',
-              self._valueOf(other),
-          ))
+              '_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2400,9 +2401,8 @@ class QGraphsThemePrivate(QObjectPrivate):
     https://doc.qt.io/qt-6/qgraphsthemeprivate.html#QGraphsThemePrivate
     """
     #  QGraphsThemePrivate::QGraphsThemePrivate()
-    self._noteCreation(QGraphsThemePrivate, lambda: Rituals.call(
-        'ritual_ZN19QGraphsThemePrivateC1Ev',
-    ))
+    self._noteCreation(QGraphsThemePrivate, lambda: Rituals.callFrom(
+        'QtGraphs', 'ritual_ZN19QGraphsThemePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

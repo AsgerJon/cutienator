@@ -317,10 +317,9 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlError::QSqlError(const QString &driverText, const QString
     #      &databaseText, ErrorType type, const QString &nativeErrorCode)
-    self._noteCreation(QSqlError, lambda: Rituals.call(
-        'ritual_ZN9QSqlErrorC1ERK7QStringS2_NS_9ErrorTypeES2_',
-        driverText, databaseText, type.value, nativeErrorCode,
-    ))
+    self._noteCreation(QSqlError, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlErrorC1ERK7QStringS2_NS_9ErrorTypeES2_',
+        driverText, databaseText, type.value, nativeErrorCode))
 
   @overload(THIS)
   def __init__(self, other: QSqlError) -> None:
@@ -338,9 +337,8 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSqlError::QSqlError(const QSqlError &other)
-    self._noteCreation(QSqlError, lambda: Rituals.call(
-        'ritual_ZN9QSqlErrorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSqlError, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlErrorC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

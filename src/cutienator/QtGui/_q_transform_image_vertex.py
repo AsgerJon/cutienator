@@ -214,9 +214,8 @@ class QTransformImageVertex(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtransformimagevertex.html#QTransformImageVertex
     """
     #  QTransformImageVertex::QTransformImageVertex()
-    self._noteCreation(QTransformImageVertex, lambda: Rituals.call(
-        'ritual_ZN21QTransformImageVertexC1Ev',
-    ))
+    self._noteCreation(QTransformImageVertex, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QTransformImageVertexC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTransformImageVertex) -> None:
@@ -237,9 +236,9 @@ class QTransformImageVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QTransformImageVertex::QTransformImageVertex(const
     #      QTransformImageVertex &other)
-    self._noteCreation(QTransformImageVertex, lambda: Rituals.call(
-        'ritual_ZN21QTransformImageVertexC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QTransformImageVertex, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QTransformImageVertexC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

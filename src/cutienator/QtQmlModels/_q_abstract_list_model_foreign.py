@@ -148,9 +148,8 @@ class QAbstractListModelForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qabstractlistmodelforeign.html
     """
     #  QAbstractListModelForeign::QAbstractListModelForeign()
-    self._noteCreation(QAbstractListModelForeign, lambda: Rituals.call(
-        'ritual_ZN25QAbstractListModelForeignC1Ev',
-    ))
+    self._noteCreation(QAbstractListModelForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN25QAbstractListModelForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAbstractListModelForeign) -> None:
@@ -171,9 +170,9 @@ class QAbstractListModelForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractListModelForeign::QAbstractListModelForeign(const
     #      QAbstractListModelForeign &other)
-    self._noteCreation(QAbstractListModelForeign, lambda: Rituals.call(
-        'ritual_ZN25QAbstractListModelForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAbstractListModelForeign, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN25QAbstractListModelForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

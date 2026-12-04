@@ -239,9 +239,8 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
     https://doc.qt.io/qt-6/qqmlrangefilterprivate.html#QQmlRangeFilterPrivate
     """
     #  QQmlRangeFilterPrivate::QQmlRangeFilterPrivate()
-    self._noteCreation(QQmlRangeFilterPrivate, lambda: Rituals.call(
-        'ritual_ZN22QQmlRangeFilterPrivateC1Ev',
-    ))
+    self._noteCreation(QQmlRangeFilterPrivate, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN22QQmlRangeFilterPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,9 +137,9 @@ class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
     """
     #  ForeginWebEngineWebAuthPinRequest::ForeginWebEngineWebAuthPinRequest()
     self._noteCreation(
-        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.call(
-            'ritual_ZN33ForeginWebEngineWebAuthPinRequestC1Ev',
-        ))
+        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN33ForeginWebEngineWebAuthPinRequestC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: ForeginWebEngineWebAuthPinRequest) -> None:
@@ -163,10 +163,10 @@ class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
     #      ForeginWebEngineWebAuthPinRequest(const
     #      ForeginWebEngineWebAuthPinRequest &other)
     self._noteCreation(
-        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.call(
+        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
             'ritual_ZN33ForeginWebEngineWebAuthPinRequestC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

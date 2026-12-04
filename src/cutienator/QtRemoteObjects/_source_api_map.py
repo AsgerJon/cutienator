@@ -891,9 +891,8 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#SourceApiMap
     """
     #  SourceApiMap::SourceApiMap()
-    self._noteCreation(SourceApiMap, lambda: Rituals.call(
-        'ritual_ZN12SourceApiMapC1Ev',
-    ))
+    self._noteCreation(SourceApiMap, lambda: Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_ZN12SourceApiMapC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

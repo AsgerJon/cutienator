@@ -658,9 +658,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QSqlQuery::QSqlQuery(QSqlResult *r)
-    self._noteCreation(QSqlQuery, lambda: Rituals.call(
-        'ritual_ZN9QSqlQueryC1EP10QSqlResult', self._addressOf(r),
-    ))
+    self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlQueryC1EP10QSqlResult', self._addressOf(r)))
 
   @overload()
   @overload(str)
@@ -692,10 +691,9 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     if db is None:
       from . import QSqlDatabase
       db = QSqlDatabase()
-    self._noteCreation(QSqlQuery, lambda: Rituals.call(
-        'ritual_ZN9QSqlQueryC1ERK7QStringRK12QSqlDatabase',
-        query, self._valueOf(db),
-    ))
+    self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERK7QStringRK12QSqlDatabase', query,
+        self._valueOf(db)))
 
   @overload(QSqlDatabase)
   def __init__(self, db: QSqlDatabase) -> None:
@@ -713,9 +711,9 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSqlQuery::QSqlQuery(const QSqlDatabase &db)
-    self._noteCreation(QSqlQuery, lambda: Rituals.call(
-        'ritual_ZN9QSqlQueryC1ERK12QSqlDatabase', self._valueOf(db),
-    ))
+    self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERK12QSqlDatabase',
+        self._valueOf(db)))
 
   @overload(THIS)
   def __init__(self, other: QSqlQuery) -> None:
@@ -733,9 +731,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSqlQuery::QSqlQuery(const QSqlQuery &other)
-    self._noteCreation(QSqlQuery, lambda: Rituals.call(
-        'ritual_ZN9QSqlQueryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -115,10 +115,10 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
       The text Qt gave back.
     """
     #  QString QNetworkDiskCachePrivate::uniqueFileName(const QUrl &url)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN24QNetworkDiskCachePrivate14uniqueFileNameERK4QUrl',
-        CuteMixin._valueOf(url),
-    )
+        CuteMixin._valueOf(url))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +312,8 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
     https://doc.qt.io/qt-6/qnetworkdiskcacheprivate.html
     """
     #  QNetworkDiskCachePrivate::QNetworkDiskCachePrivate()
-    self._noteCreation(QNetworkDiskCachePrivate, lambda: Rituals.call(
-        'ritual_ZN24QNetworkDiskCachePrivateC1Ev',
-    ))
+    self._noteCreation(QNetworkDiskCachePrivate, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN24QNetworkDiskCachePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

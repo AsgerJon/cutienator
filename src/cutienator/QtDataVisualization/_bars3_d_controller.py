@@ -289,9 +289,10 @@ class Bars3DController(Abstract3DController):
       https://doc.qt.io/qt-6/bars3dcontroller-changeitem.html#ChangeItem
       """
       #  Bars3DController::ChangeItem::ChangeItem()
-      self._noteCreation(Bars3DController.ChangeItem, lambda: Rituals.call(
-          'ritual_ZN16Bars3DController10ChangeItemC1Ev',
-      ))
+      self._noteCreation(
+          Bars3DController.ChangeItem, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN16Bars3DController10ChangeItemC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Bars3DController.ChangeItem) -> None:
@@ -313,10 +314,11 @@ class Bars3DController(Abstract3DController):
       """
       #  Bars3DController::ChangeItem::ChangeItem(const
       #      Bars3DController::ChangeItem &other)
-      self._noteCreation(Bars3DController.ChangeItem, lambda: Rituals.call(
-          'ritual_ZN16Bars3DController10ChangeItemC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Bars3DController.ChangeItem, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN16Bars3DController10ChangeItemC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,9 +522,10 @@ class Bars3DController(Abstract3DController):
       https://doc.qt.io/qt-6/bars3dcontroller-changerow.html#ChangeRow
       """
       #  Bars3DController::ChangeRow::ChangeRow()
-      self._noteCreation(Bars3DController.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN16Bars3DController9ChangeRowC1Ev',
-      ))
+      self._noteCreation(
+          Bars3DController.ChangeRow, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN16Bars3DController9ChangeRowC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: Bars3DController.ChangeRow) -> None:
@@ -543,10 +546,11 @@ class Bars3DController(Abstract3DController):
       """
       #  Bars3DController::ChangeRow::ChangeRow(const
       #      Bars3DController::ChangeRow &other)
-      self._noteCreation(Bars3DController.ChangeRow, lambda: Rituals.call(
-          'ritual_ZN16Bars3DController9ChangeRowC1ERKS0_',
-          self._valueOf(other),
-      ))
+      self._noteCreation(
+          Bars3DController.ChangeRow, lambda: Rituals.callFrom(
+              'QtDataVisualization',
+              'ritual_ZN16Bars3DController9ChangeRowC1ERKS0_',
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,10 +627,9 @@ class Bars3DController(Abstract3DController):
       The text Qt gave back.
     """
     #  QString Bars3DController::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16Bars3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_ZN16Bars3DController2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -643,9 +646,9 @@ class Bars3DController(Abstract3DController):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint Bars3DController::invalidSelectionPosition()
-    address = Rituals.call(
-        'ritual_ZN16Bars3DController24invalidSelectionPositionEv',
-    )
+    address = Rituals.callFrom(
+        'QtDataVisualization',
+        'ritual_ZN16Bars3DController24invalidSelectionPositionEv')
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1431,10 +1434,10 @@ class Bars3DController(Abstract3DController):
       object. May be left out, as in Qt: it is then None.
     """
     #  Bars3DController::Bars3DController(QRect rect, Q3DScene *scene)
-    self._noteCreation(Bars3DController, lambda: Rituals.call(
+    self._noteCreation(Bars3DController, lambda: Rituals.callFrom(
+        'QtDataVisualization',
         'ritual_ZN16Bars3DControllerC1E5QRectP8Q3DScene',
-        self._valueOf(rect), self._addressOf(scene),
-    ))
+        self._valueOf(rect), self._addressOf(scene)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

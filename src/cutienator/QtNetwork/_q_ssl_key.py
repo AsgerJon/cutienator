@@ -328,9 +328,8 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
     """
     #  QSslKey::QSslKey()
-    self._noteCreation(QSslKey, lambda: Rituals.call(
-        'ritual_ZN7QSslKeyC1Ev',
-    ))
+    self._noteCreation(QSslKey, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN7QSslKeyC1Ev'))
 
   @overload(QByteArray, QSsl.KeyAlgorithm)
   @overload(QByteArray, QSsl.KeyAlgorithm, QSsl.EncodingFormat)
@@ -383,12 +382,12 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     if passPhrase is None:
       from ..QtCore import QByteArray
       passPhrase = QByteArray()
-    self._noteCreation(QSslKey, lambda: Rituals.call(
+    self._noteCreation(QSslKey, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN7QSslKeyC1ERK10QByteArrayN4QSsl12KeyAlgorithmENS3_14Encod'
-        'ingFormatENS3_7KeyTypeES2_',
-        self._valueOf(encoded), algorithm.value, format.value, type.value,
-        self._valueOf(passPhrase),
-    ))
+        'ingFormatENS3_7KeyTypeES2_', self._valueOf(encoded),
+        algorithm.value, format.value, type.value,
+        self._valueOf(passPhrase)))
 
   @overload(QIODevice, QSsl.KeyAlgorithm)
   @overload(NoneType, QSsl.KeyAlgorithm)
@@ -447,12 +446,12 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     if passPhrase is None:
       from ..QtCore import QByteArray
       passPhrase = QByteArray()
-    self._noteCreation(QSslKey, lambda: Rituals.call(
+    self._noteCreation(QSslKey, lambda: Rituals.callFrom(
+        'QtNetwork',
         'ritual_ZN7QSslKeyC1EP9QIODeviceN4QSsl12KeyAlgorithmENS2_14Encoding'
-        'FormatENS2_7KeyTypeERK10QByteArray',
-        self._addressOf(device), algorithm.value, format.value, type.value,
-        self._valueOf(passPhrase),
-    ))
+        'FormatENS2_7KeyTypeERK10QByteArray', self._addressOf(device),
+        algorithm.value, format.value, type.value,
+        self._valueOf(passPhrase)))
 
   @overload(THIS)
   def __init__(self, other: QSslKey) -> None:
@@ -470,9 +469,8 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QSslKey::QSslKey(const QSslKey &other)
-    self._noteCreation(QSslKey, lambda: Rituals.call(
-        'ritual_ZN7QSslKeyC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSslKey, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN7QSslKeyC1ERKS_', self._valueOf(other)))
 
   @overload(object)
   @overload(object, QSsl.KeyType)
@@ -503,9 +501,9 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSslKey::QSslKey(Qt::HANDLE handle, QSsl::KeyType type)
     handle = self._memoryOf(handle, None, True)
-    self._noteCreation(QSslKey, lambda: Rituals.call(
-        'ritual_ZN7QSslKeyC1EPvN4QSsl7KeyTypeE', handle[0], type.value,
-    ))
+    self._noteCreation(QSslKey, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN7QSslKeyC1EPvN4QSsl7KeyTypeE', handle[0],
+        type.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -231,9 +231,8 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhiswapchainhdrinfo.html#QRhiSwapChainHdrInfo
     """
     #  QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo()
-    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.call(
-        'ritual_ZN20QRhiSwapChainHdrInfoC1Ev',
-    ))
+    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QRhiSwapChainHdrInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiSwapChainHdrInfo) -> None:
@@ -254,9 +253,9 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo(const QRhiSwapChainHdrInfo
     #      &other)
-    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.call(
-        'ritual_ZN20QRhiSwapChainHdrInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN20QRhiSwapChainHdrInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

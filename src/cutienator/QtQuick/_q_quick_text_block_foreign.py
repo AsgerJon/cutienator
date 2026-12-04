@@ -149,9 +149,8 @@ class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquicktextblockforeign.html#QQuickTextBlockForeign
     """
     #  QQuickTextBlockForeign::QQuickTextBlockForeign()
-    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.call(
-        'ritual_ZN22QQuickTextBlockForeignC1Ev',
-    ))
+    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTextBlockForeignC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickTextBlockForeign) -> None:
@@ -172,9 +171,9 @@ class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTextBlockForeign::QQuickTextBlockForeign(const
     #      QQuickTextBlockForeign &other)
-    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.call(
-        'ritual_ZN22QQuickTextBlockForeignC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickTextBlockForeignC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

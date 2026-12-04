@@ -121,10 +121,9 @@ class QQuickMnemonicLabel(QQuickText):
       The text Qt gave back.
     """
     #  QString QQuickMnemonicLabel::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickMnemonicLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN19QQuickMnemonicLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +315,10 @@ class QQuickMnemonicLabel(QQuickText):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickMnemonicLabel::QQuickMnemonicLabel(QQuickItem *parent)
-    self._noteCreation(QQuickMnemonicLabel, lambda: Rituals.call(
+    self._noteCreation(QQuickMnemonicLabel, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl',
         'ritual_ZN19QQuickMnemonicLabelC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

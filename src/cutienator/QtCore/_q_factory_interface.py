@@ -131,9 +131,8 @@ class QFactoryInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qfactoryinterface.html#QFactoryInterface
     """
     #  QFactoryInterface::QFactoryInterface()
-    self._noteCreation(QFactoryInterface, lambda: Rituals.call(
-        'ritual_ZN17QFactoryInterfaceC1Ev',
-    ))
+    self._noteCreation(QFactoryInterface, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN17QFactoryInterfaceC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -141,10 +141,9 @@ class QQuickTreeViewDelegate(QQuickItemDelegate):
     """
     #  QString QQuickTreeViewDelegate::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickTreeViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN22QQuickTreeViewDelegate2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,10 +601,10 @@ class QQuickTreeViewDelegate(QQuickItemDelegate):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickTreeViewDelegate::QQuickTreeViewDelegate(QQuickItem *parent)
-    self._noteCreation(QQuickTreeViewDelegate, lambda: Rituals.call(
+    self._noteCreation(QQuickTreeViewDelegate, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN22QQuickTreeViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

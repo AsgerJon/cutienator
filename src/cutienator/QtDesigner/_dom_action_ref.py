@@ -207,9 +207,8 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/domactionref.html#DomActionRef
     """
     #  DomActionRef::DomActionRef()
-    self._noteCreation(DomActionRef, lambda: Rituals.call(
-        'ritual_ZN12DomActionRefC1Ev',
-    ))
+    self._noteCreation(DomActionRef, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN12DomActionRefC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

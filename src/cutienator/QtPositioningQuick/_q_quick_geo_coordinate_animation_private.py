@@ -78,10 +78,10 @@ class QQuickGeoCoordinateAnimationPrivate(QQuickPropertyAnimationPrivate):
     """
     #  size_t QQuickGeoCoordinateAnimationPrivate::
     #      _qt_property_m_direction_offset()
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN35QQuickGeoCoordinateAnimationPrivate31_qt_property_m_dir'
-        'ection_offsetEv',
-    )
+        'ection_offsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,9 +162,9 @@ class QQuickGeoCoordinateAnimationPrivate(QQuickPropertyAnimationPrivate):
     #  QQuickGeoCoordinateAnimationPrivate::
     #      QQuickGeoCoordinateAnimationPrivate()
     self._noteCreation(
-        QQuickGeoCoordinateAnimationPrivate, lambda: Rituals.call(
-            'ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev',
-        ))
+        QQuickGeoCoordinateAnimationPrivate, lambda: Rituals.callFrom(
+            'QtPositioningQuick',
+            'ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,10 +120,9 @@ class QUnixEventDispatcherQPA(QEventDispatcherUNIX):
     """
     #  QString QUnixEventDispatcherQPA::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23QUnixEventDispatcherQPA2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QUnixEventDispatcherQPA2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,10 +207,9 @@ class QUnixEventDispatcherQPA(QEventDispatcherUNIX):
       object. May be left out, as in Qt: it is then None.
     """
     #  QUnixEventDispatcherQPA::QUnixEventDispatcherQPA(QObject *parent)
-    self._noteCreation(QUnixEventDispatcherQPA, lambda: Rituals.call(
-        'ritual_ZN23QUnixEventDispatcherQPAC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QUnixEventDispatcherQPA, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QUnixEventDispatcherQPAC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

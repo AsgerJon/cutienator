@@ -115,9 +115,9 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back. None when Qt gave back no text.
     """
     #  const char *QXdgNotificationInterface::staticInterfaceName()
-    chars = Rituals.call(
-        'ritual_ZN25QXdgNotificationInterface19staticInterfaceNameEv',
-    )
+    chars = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN25QXdgNotificationInterface19staticInterfaceNameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

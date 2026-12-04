@@ -310,9 +310,9 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo()
       self._noteCreation(
-          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.call(
-              'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev',
-          ))
+          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeLoaderThreadData.QmldirInfo) -> None:
@@ -335,10 +335,10 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
       #  QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo(const
       #      QQmlTypeLoaderThreadData::QmldirInfo &other)
       self._noteCreation(
-          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.call(
+          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,9 +491,8 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmltypeloaderthreaddata.html
     """
     #  QQmlTypeLoaderThreadData::QQmlTypeLoaderThreadData()
-    self._noteCreation(QQmlTypeLoaderThreadData, lambda: Rituals.call(
-        'ritual_ZN24QQmlTypeLoaderThreadDataC1Ev',
-    ))
+    self._noteCreation(QQmlTypeLoaderThreadData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN24QQmlTypeLoaderThreadDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

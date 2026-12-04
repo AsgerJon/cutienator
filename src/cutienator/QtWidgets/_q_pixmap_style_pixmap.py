@@ -190,9 +190,8 @@ class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpixmapstylepixmap.html#QPixmapStylePixmap
     """
     #  QPixmapStylePixmap::QPixmapStylePixmap()
-    self._noteCreation(QPixmapStylePixmap, lambda: Rituals.call(
-        'ritual_ZN18QPixmapStylePixmapC1Ev',
-    ))
+    self._noteCreation(QPixmapStylePixmap, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QPixmapStylePixmapC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPixmapStylePixmap) -> None:
@@ -213,9 +212,9 @@ class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapStylePixmap::QPixmapStylePixmap(const QPixmapStylePixmap
     #      &other)
-    self._noteCreation(QPixmapStylePixmap, lambda: Rituals.call(
-        'ritual_ZN18QPixmapStylePixmapC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPixmapStylePixmap, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN18QPixmapStylePixmapC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

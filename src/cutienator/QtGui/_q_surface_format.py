@@ -173,10 +173,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  void QSurfaceFormat::setDefaultFormat(const QSurfaceFormat &format)
-    Rituals.call(
-        'ritual_ZN14QSurfaceFormat16setDefaultFormatERKS_',
-        CuteMixin._valueOf(format),
-    )
+    Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QSurfaceFormat16setDefaultFormatERKS_',
+        CuteMixin._valueOf(format))
 
   @staticmethod
   def defaultFormat() -> QSurfaceFormat:
@@ -192,7 +191,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
     #  QSurfaceFormat QSurfaceFormat::defaultFormat()
-    address = Rituals.call('ritual_ZN14QSurfaceFormat13defaultFormatEv')
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QSurfaceFormat13defaultFormatEv')
     return QSurfaceFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,10 +897,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK14QSurfaceFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK14QSurfaceFormatS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -927,10 +926,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
-    return Rituals.call(
-        'ritual_ZneRK14QSurfaceFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK14QSurfaceFormatS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -962,10 +960,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug a0, const QSurfaceFormat &a1)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK14QSurfaceFormat',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_Zls6QDebugRK14QSurfaceFormat',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -991,9 +988,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsurfaceformat.html#QSurfaceFormat
     """
     #  QSurfaceFormat::QSurfaceFormat()
-    self._noteCreation(QSurfaceFormat, lambda: Rituals.call(
-        'ritual_ZN14QSurfaceFormatC1Ev',
-    ))
+    self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QSurfaceFormatC1Ev'))
 
   @overload(FormatOptions)
   def __init__(self, options: FormatOptions) -> None:
@@ -1011,10 +1007,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QSurfaceFormat::QSurfaceFormat(FormatOptions options)
-    self._noteCreation(QSurfaceFormat, lambda: Rituals.call(
-        'ritual_ZN14QSurfaceFormatC1E6QFlagsINS_12FormatOptionEE',
-        options.value,
-    ))
+    self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QSurfaceFormatC1E6QFlagsINS_12FormatOptionEE',
+        options.value))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceFormat) -> None:
@@ -1032,9 +1027,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSurfaceFormat::QSurfaceFormat(const QSurfaceFormat &other)
-    self._noteCreation(QSurfaceFormat, lambda: Rituals.call(
-        'ritual_ZN14QSurfaceFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN14QSurfaceFormatC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

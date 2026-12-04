@@ -164,10 +164,9 @@ class QMainWindow(QWidget):
       The text Qt gave back.
     """
     #  QString QMainWindow::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11QMainWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN11QMainWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -968,10 +967,10 @@ class QMainWindow(QWidget):
       Qt.WindowFlags().
     """
     #  QMainWindow::QMainWindow(QWidget *parent, Qt::WindowFlags flags)
-    self._noteCreation(QMainWindow, lambda: Rituals.call(
+    self._noteCreation(QMainWindow, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN11QMainWindowC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value,
-    ))
+        self._addressOf(parent), flags.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

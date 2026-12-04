@@ -524,9 +524,8 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qnetworkaddressentry.html#QNetworkAddressEntry
     """
     #  QNetworkAddressEntry::QNetworkAddressEntry()
-    self._noteCreation(QNetworkAddressEntry, lambda: Rituals.call(
-        'ritual_ZN20QNetworkAddressEntryC1Ev',
-    ))
+    self._noteCreation(QNetworkAddressEntry, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QNetworkAddressEntryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNetworkAddressEntry) -> None:
@@ -547,9 +546,9 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkAddressEntry::QNetworkAddressEntry(const QNetworkAddressEntry
     #      &other)
-    self._noteCreation(QNetworkAddressEntry, lambda: Rituals.call(
-        'ritual_ZN20QNetworkAddressEntryC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNetworkAddressEntry, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QNetworkAddressEntryC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -105,11 +105,10 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
     #  const InputAssemblerState
     #      &QSSGRhiInputAssemblerStatePrivate::get(const
     #      QSSGRhiGraphicsPipelineState &ps)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN33QSSGRhiInputAssemblerStatePrivate3getERK28QSSGRhiGraphi'
-        'csPipelineState',
-        CuteMixin._valueOf(ps),
-    )
+        'csPipelineState', CuteMixin._valueOf(ps))
     return QSSGRhiGraphicsPipelineState.InputAssemblerState._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +176,9 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiInputAssemblerStatePrivate::QSSGRhiInputAssemblerStatePrivate()
     self._noteCreation(
-        QSSGRhiInputAssemblerStatePrivate, lambda: Rituals.call(
-            'ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1Ev',
-        ))
+        QSSGRhiInputAssemblerStatePrivate, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiInputAssemblerStatePrivate) -> None:
@@ -203,10 +202,10 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiInputAssemblerStatePrivate(const
     #      QSSGRhiInputAssemblerStatePrivate &other)
     self._noteCreation(
-        QSSGRhiInputAssemblerStatePrivate, lambda: Rituals.call(
+        QSSGRhiInputAssemblerStatePrivate, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
             'ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1ERKS_',
-            self._valueOf(other),
-        ))
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

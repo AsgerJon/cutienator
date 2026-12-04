@@ -133,10 +133,9 @@ class QQmlFunctionFilter(QQmlFilterBase, QQmlParserStatus):
       The text Qt gave back.
     """
     #  QString QQmlFunctionFilter::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN18QQmlFunctionFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlFunctionFilter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,10 +270,9 @@ class QQmlFunctionFilter(QQmlFilterBase, QQmlParserStatus):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQmlFunctionFilter::QQmlFunctionFilter(QObject *parent)
-    self._noteCreation(QQmlFunctionFilter, lambda: Rituals.call(
-        'ritual_ZN18QQmlFunctionFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQmlFunctionFilter, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN18QQmlFunctionFilterC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

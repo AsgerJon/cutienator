@@ -121,11 +121,11 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     if versionProfile is None:
       from . import QOpenGLVersionProfile
       versionProfile = QOpenGLVersionProfile()
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtOpenGL',
         'ritual_ZN30QOpenGLVersionFunctionsFactory3getERK21QOpenGLVersionPr'
-        'ofileP14QOpenGLContext',
-        CuteMixin._valueOf(versionProfile), CuteMixin._addressOf(context),
-    )
+        'ofileP14QOpenGLContext', CuteMixin._valueOf(versionProfile),
+        CuteMixin._addressOf(context))
     from . import QAbstractOpenGLFunctions
     return QAbstractOpenGLFunctions._cuteAt(address)
 
@@ -193,9 +193,9 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopenglversionfunctionsfactory.html
     """
     #  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory()
-    self._noteCreation(QOpenGLVersionFunctionsFactory, lambda: Rituals.call(
-        'ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev',
-    ))
+    self._noteCreation(
+        QOpenGLVersionFunctionsFactory, lambda: Rituals.callFrom(
+            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsFactory) -> None:
@@ -217,10 +217,10 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory(const
     #      QOpenGLVersionFunctionsFactory &other)
-    self._noteCreation(QOpenGLVersionFunctionsFactory, lambda: Rituals.call(
-        'ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QOpenGLVersionFunctionsFactory, lambda: Rituals.callFrom(
+            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

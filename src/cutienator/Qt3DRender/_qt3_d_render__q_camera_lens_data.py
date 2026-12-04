@@ -194,9 +194,8 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-qcameralensdata.html#QCameraLensData
     """
     #  Qt3DRender::QCameraLensData::QCameraLensData()
-    self._noteCreation(QCameraLensData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender15QCameraLensDataC1Ev',
-    ))
+    self._noteCreation(QCameraLensData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QCameraLensDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCameraLensData) -> None:
@@ -217,10 +216,9 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QCameraLensData::QCameraLensData(const
     #      Qt3DRender::QCameraLensData &other)
-    self._noteCreation(QCameraLensData, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender15QCameraLensDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QCameraLensData, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QCameraLensDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

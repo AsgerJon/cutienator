@@ -180,9 +180,8 @@ class QQmlEnumData(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlenumdata.html#QQmlEnumData
     """
     #  QQmlEnumData::QQmlEnumData()
-    self._noteCreation(QQmlEnumData, lambda: Rituals.call(
-        'ritual_ZN12QQmlEnumDataC1Ev',
-    ))
+    self._noteCreation(QQmlEnumData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlEnumDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlEnumData) -> None:
@@ -200,9 +199,8 @@ class QQmlEnumData(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlEnumData::QQmlEnumData(const QQmlEnumData &other)
-    self._noteCreation(QQmlEnumData, lambda: Rituals.call(
-        'ritual_ZN12QQmlEnumDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlEnumData, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlEnumDataC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

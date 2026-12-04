@@ -104,10 +104,9 @@ class QDistanceFieldData(QSharedData):
       no object.
     """
     #  QDistanceFieldData *QDistanceFieldData::create(const QSize &size)
-    address = Rituals.call(
-        'ritual_ZN18QDistanceFieldData6createERK5QSize',
-        CuteMixin._valueOf(size),
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QDistanceFieldData6createERK5QSize',
+        CuteMixin._valueOf(size))
     return QDistanceFieldData._cuteAt(address)
 
   @staticmethod
@@ -141,10 +140,9 @@ class QDistanceFieldData(QSharedData):
     """
     #  QDistanceFieldData *QDistanceFieldData::create(const QPainterPath
     #      &path, bool doubleResolution)
-    address = Rituals.call(
-        'ritual_ZN18QDistanceFieldData6createERK12QPainterPathb',
-        CuteMixin._valueOf(path), doubleResolution,
-    )
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QDistanceFieldData6createERK12QPainterPathb',
+        CuteMixin._valueOf(path), doubleResolution)
     return QDistanceFieldData._cuteAt(address)
 
   @staticmethod
@@ -182,10 +180,10 @@ class QDistanceFieldData(QSharedData):
     """
     #  QDistanceFieldData *QDistanceFieldData::create(QSize size, const
     #      QPainterPath &path, bool doubleResolution)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtGui',
         'ritual_ZN18QDistanceFieldData6createE5QSizeRK12QPainterPathb',
-        CuteMixin._valueOf(size), CuteMixin._valueOf(path), doubleResolution,
-    )
+        CuteMixin._valueOf(size), CuteMixin._valueOf(path), doubleResolution)
     return QDistanceFieldData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,9 +335,8 @@ class QDistanceFieldData(QSharedData):
     https://doc.qt.io/qt-6/qdistancefielddata.html#QDistanceFieldData
     """
     #  QDistanceFieldData::QDistanceFieldData()
-    self._noteCreation(QDistanceFieldData, lambda: Rituals.call(
-        'ritual_ZN18QDistanceFieldDataC1Ev',
-    ))
+    self._noteCreation(QDistanceFieldData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QDistanceFieldDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QDistanceFieldData) -> None:
@@ -360,9 +357,9 @@ class QDistanceFieldData(QSharedData):
     """
     #  QDistanceFieldData::QDistanceFieldData(const QDistanceFieldData
     #      &other)
-    self._noteCreation(QDistanceFieldData, lambda: Rituals.call(
-        'ritual_ZN18QDistanceFieldDataC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDistanceFieldData, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QDistanceFieldDataC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

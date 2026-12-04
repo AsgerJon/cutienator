@@ -149,10 +149,9 @@ class QQuickDragAxis(QObject):
       The text Qt gave back.
     """
     #  QString QQuickDragAxis::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QQuickDragAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN14QQuickDragAxis2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,10 +491,10 @@ class QQuickDragAxis(QObject):
     """
     #  QQuickDragAxis::QQuickDragAxis(QQuickPointerHandler *handler, const
     #      QString &propertyName, qreal initValue)
-    self._noteCreation(QQuickDragAxis, lambda: Rituals.call(
+    self._noteCreation(QQuickDragAxis, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN14QQuickDragAxisC1EP20QQuickPointerHandlerRK7QStringd',
-        self._addressOf(handler), propertyName, initValue,
-    ))
+        self._addressOf(handler), propertyName, initValue))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

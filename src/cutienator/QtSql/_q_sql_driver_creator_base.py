@@ -138,9 +138,8 @@ class QSqlDriverCreatorBase(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsqldrivercreatorbase.html#QSqlDriverCreatorBase
     """
     #  QSqlDriverCreatorBase::QSqlDriverCreatorBase()
-    self._noteCreation(QSqlDriverCreatorBase, lambda: Rituals.call(
-        'ritual_ZN21QSqlDriverCreatorBaseC1Ev',
-    ))
+    self._noteCreation(QSqlDriverCreatorBase, lambda: Rituals.callFrom(
+        'QtSql', 'ritual_ZN21QSqlDriverCreatorBaseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

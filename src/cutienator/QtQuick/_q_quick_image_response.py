@@ -118,10 +118,9 @@ class QQuickImageResponse(QObject):
       The text Qt gave back.
     """
     #  QString QQuickImageResponse::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuickImageResponse2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickImageResponse2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,9 +258,8 @@ class QQuickImageResponse(QObject):
     https://doc.qt.io/qt-6/qquickimageresponse.html#QQuickImageResponse
     """
     #  QQuickImageResponse::QQuickImageResponse()
-    self._noteCreation(QQuickImageResponse, lambda: Rituals.call(
-        'ritual_ZN19QQuickImageResponseC1Ev',
-    ))
+    self._noteCreation(QQuickImageResponse, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN19QQuickImageResponseC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

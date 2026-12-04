@@ -377,9 +377,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qstringmatcher.html#QStringMatcher
     """
     #  QStringMatcher::QStringMatcher()
-    self._noteCreation(QStringMatcher, lambda: Rituals.call(
-        'ritual_ZN14QStringMatcherC1Ev',
-    ))
+    self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QStringMatcherC1Ev'))
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
@@ -407,10 +406,10 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QStringMatcher::QStringMatcher(const QString &pattern,
     #      Qt::CaseSensitivity cs)
-    self._noteCreation(QStringMatcher, lambda: Rituals.call(
+    self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStringMatcherC1ERK7QStringN2Qt15CaseSensitivityE',
-        pattern, cs.value,
-    ))
+        pattern, cs.value))
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -445,10 +444,10 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QStringMatcher::QStringMatcher(const QChar *uc, qsizetype len,
     #      Qt::CaseSensitivity cs)
-    self._noteCreation(QStringMatcher, lambda: Rituals.call(
+    self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN14QStringMatcherC1EPK5QCharxN2Qt15CaseSensitivityE',
-        self._addressOf(uc), len, cs.value,
-    ))
+        self._addressOf(uc), len, cs.value))
 
   @overload(THIS)
   def __init__(self, other: QStringMatcher) -> None:
@@ -466,9 +465,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QStringMatcher::QStringMatcher(const QStringMatcher &other)
-    self._noteCreation(QStringMatcher, lambda: Rituals.call(
-        'ritual_ZN14QStringMatcherC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QStringMatcherC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

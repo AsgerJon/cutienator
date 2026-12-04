@@ -309,9 +309,9 @@ class QGeoMappingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qgeomappingmanagerengineprivate.html
     """
     #  QGeoMappingManagerEnginePrivate::QGeoMappingManagerEnginePrivate()
-    self._noteCreation(QGeoMappingManagerEnginePrivate, lambda: Rituals.call(
-        'ritual_ZN31QGeoMappingManagerEnginePrivateC1Ev',
-    ))
+    self._noteCreation(
+        QGeoMappingManagerEnginePrivate, lambda: Rituals.callFrom(
+            'QtLocation', 'ritual_ZN31QGeoMappingManagerEnginePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

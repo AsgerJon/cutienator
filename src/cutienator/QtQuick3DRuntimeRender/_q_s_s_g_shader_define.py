@@ -189,9 +189,8 @@ class QSSGShaderDefine(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgshaderdefine.html#QSSGShaderDefine
     """
     #  QSSGShaderDefine::QSSGShaderDefine()
-    self._noteCreation(QSSGShaderDefine, lambda: Rituals.call(
-        'ritual_ZN16QSSGShaderDefineC1Ev',
-    ))
+    self._noteCreation(QSSGShaderDefine, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGShaderDefineC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderDefine) -> None:
@@ -210,9 +209,9 @@ class QSSGShaderDefine(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGShaderDefine::QSSGShaderDefine(const QSSGShaderDefine &other)
-    self._noteCreation(QSSGShaderDefine, lambda: Rituals.call(
-        'ritual_ZN16QSSGShaderDefineC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGShaderDefine, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGShaderDefineC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,10 +137,10 @@ class FormLayoutMenu(QObject):
     """
     #  QString qdesigner_internal::FormLayoutMenu::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormLayoutMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,10 +323,10 @@ class FormLayoutMenu(QObject):
       object.
     """
     #  qdesigner_internal::FormLayoutMenu::FormLayoutMenu(QObject *parent)
-    self._noteCreation(FormLayoutMenu, lambda: Rituals.call(
+    self._noteCreation(FormLayoutMenu, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormLayoutMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

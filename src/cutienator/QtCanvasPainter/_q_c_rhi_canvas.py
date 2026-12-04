@@ -293,9 +293,8 @@ class QCRhiCanvas(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcrhicanvas.html#QCRhiCanvas
     """
     #  QCRhiCanvas::QCRhiCanvas()
-    self._noteCreation(QCRhiCanvas, lambda: Rituals.call(
-        'ritual_ZN11QCRhiCanvasC1Ev',
-    ))
+    self._noteCreation(QCRhiCanvas, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN11QCRhiCanvasC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QCRhiCanvas) -> None:
@@ -313,9 +312,9 @@ class QCRhiCanvas(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QCRhiCanvas::QCRhiCanvas(const QCRhiCanvas &other)
-    self._noteCreation(QCRhiCanvas, lambda: Rituals.call(
-        'ritual_ZN11QCRhiCanvasC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QCRhiCanvas, lambda: Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_ZN11QCRhiCanvasC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

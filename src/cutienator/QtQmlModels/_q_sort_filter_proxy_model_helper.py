@@ -463,9 +463,9 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
       """
       #  QSortFilterProxyModelHelper::Mapping::Mapping()
       self._noteCreation(
-          QSortFilterProxyModelHelper.Mapping, lambda: Rituals.call(
-              'ritual_ZN27QSortFilterProxyModelHelper7MappingC1Ev',
-          ))
+          QSortFilterProxyModelHelper.Mapping, lambda: Rituals.callFrom(
+              'QtQmlModels',
+              'ritual_ZN27QSortFilterProxyModelHelper7MappingC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QSortFilterProxyModelHelper.Mapping) -> None:
@@ -488,10 +488,10 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
       #  QSortFilterProxyModelHelper::Mapping::Mapping(const
       #      QSortFilterProxyModelHelper::Mapping &other)
       self._noteCreation(
-          QSortFilterProxyModelHelper.Mapping, lambda: Rituals.call(
+          QSortFilterProxyModelHelper.Mapping, lambda: Rituals.callFrom(
+              'QtQmlModels',
               'ritual_ZN27QSortFilterProxyModelHelper7MappingC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,12 +553,12 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     #  void QSortFilterProxyModelHelper::setProperties(QVariant *target,
     #      const QQmlSortFilterProxyModel *proxyModel, const QModelIndex
     #      &sourceIndex)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN27QSortFilterProxyModelHelper13setPropertiesEP8QVariantPK'
         '24QQmlSortFilterProxyModelRK11QModelIndex',
         CuteMixin._addressOf(target), CuteMixin._addressOf(proxyModel),
-        CuteMixin._valueOf(sourceIndex),
-    )
+        CuteMixin._valueOf(sourceIndex))
 
   @staticmethod
   @overload(QList[int])
@@ -586,10 +586,10 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QSet<int> QSortFilterProxyModelHelper::qListToSet(const QList<int>
     #      &vector)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQmlModels',
         'ritual_ZN27QSortFilterProxyModelHelper10qListToSetERK5QListIiE',
-        CuteMixin._valueOf(vector),
-    )
+        CuteMixin._valueOf(vector))
     return QSet[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1166,9 +1166,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qsortfilterproxymodelhelper.html
     """
     #  QSortFilterProxyModelHelper::QSortFilterProxyModelHelper()
-    self._noteCreation(QSortFilterProxyModelHelper, lambda: Rituals.call(
-        'ritual_ZN27QSortFilterProxyModelHelperC1Ev',
-    ))
+    self._noteCreation(QSortFilterProxyModelHelper, lambda: Rituals.callFrom(
+        'QtQmlModels', 'ritual_ZN27QSortFilterProxyModelHelperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

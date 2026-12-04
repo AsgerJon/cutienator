@@ -130,10 +130,9 @@ class QQuickGravityAffector(QQuickParticleAffector):
       The text Qt gave back.
     """
     #  QString QQuickGravityAffector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QQuickGravityAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickParticles', 'ritual_ZN21QQuickGravityAffector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,10 +404,10 @@ class QQuickGravityAffector(QQuickParticleAffector):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickGravityAffector::QQuickGravityAffector(QQuickItem *parent)
-    self._noteCreation(QQuickGravityAffector, lambda: Rituals.call(
+    self._noteCreation(QQuickGravityAffector, lambda: Rituals.callFrom(
+        'QtQuickParticles',
         'ritual_ZN21QQuickGravityAffectorC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

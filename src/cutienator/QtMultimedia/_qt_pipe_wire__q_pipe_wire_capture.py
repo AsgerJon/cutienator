@@ -131,10 +131,9 @@ class QPipeWireCapture(QPlatformSurfaceCapture):
     """
     #  QString QtPipeWire::QPipeWireCapture::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN10QtPipeWire16QPipeWireCapture2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN10QtPipeWire16QPipeWireCapture2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

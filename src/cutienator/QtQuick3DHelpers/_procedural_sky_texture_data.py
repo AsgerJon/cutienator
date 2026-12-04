@@ -486,10 +486,10 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
       #  ProceduralSkyTextureData::LinearColor::LinearColor(const QColor
       #      &color)
       self._noteCreation(
-          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
               'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERK6QColor',
-              self._valueOf(color),
-          ))
+              self._valueOf(color)))
 
     @overload()
     def __init__(self) -> None:
@@ -503,9 +503,9 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
       """
       #  ProceduralSkyTextureData::LinearColor::LinearColor()
       self._noteCreation(
-          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
-              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev',
-          ))
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
+              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: ProceduralSkyTextureData.LinearColor) -> None:
@@ -528,10 +528,10 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
       #  ProceduralSkyTextureData::LinearColor::LinearColor(const
       #      ProceduralSkyTextureData::LinearColor &other)
       self._noteCreation(
-          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
+              'QtQuick3DHelpers',
               'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,10 +596,9 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     """
     #  QString ProceduralSkyTextureData::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN24ProceduralSkyTextureData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN24ProceduralSkyTextureData2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1748,9 +1747,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/proceduralskytexturedata.html
     """
     #  ProceduralSkyTextureData::ProceduralSkyTextureData()
-    self._noteCreation(ProceduralSkyTextureData, lambda: Rituals.call(
-        'ritual_ZN24ProceduralSkyTextureDataC1Ev',
-    ))
+    self._noteCreation(ProceduralSkyTextureData, lambda: Rituals.callFrom(
+        'QtQuick3DHelpers', 'ritual_ZN24ProceduralSkyTextureDataC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

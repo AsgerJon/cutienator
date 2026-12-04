@@ -228,9 +228,8 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3dinput-qaxisaccumulatordata.html
     """
     #  Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData()
-    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1Ev',
-    ))
+    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAxisAccumulatorData) -> None:
@@ -252,10 +251,9 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData(const
     #      Qt3DInput::QAxisAccumulatorData &other)
-    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

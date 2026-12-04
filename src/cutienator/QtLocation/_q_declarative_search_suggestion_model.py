@@ -154,10 +154,10 @@ class QDeclarativeSearchSuggestionModel(QDeclarativeSearchModelBase):
     """
     #  QString QDeclarativeSearchSuggestionModel::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtLocation',
         'ritual_ZN33QDeclarativeSearchSuggestionModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,10 +439,10 @@ class QDeclarativeSearchSuggestionModel(QDeclarativeSearchModelBase):
     #  QDeclarativeSearchSuggestionModel::
     #      QDeclarativeSearchSuggestionModel(QObject *parent)
     self._noteCreation(
-        QDeclarativeSearchSuggestionModel, lambda: Rituals.call(
+        QDeclarativeSearchSuggestionModel, lambda: Rituals.callFrom(
+            'QtLocation',
             'ritual_ZN33QDeclarativeSearchSuggestionModelC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

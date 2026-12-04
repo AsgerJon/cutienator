@@ -177,9 +177,8 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
     https://doc.qt.io/qt-6/qqmlvmeprofiler.html#QQmlVmeProfiler
     """
     #  QQmlVmeProfiler::QQmlVmeProfiler()
-    self._noteCreation(QQmlVmeProfiler, lambda: Rituals.call(
-        'ritual_ZN15QQmlVmeProfilerC1Ev',
-    ))
+    self._noteCreation(QQmlVmeProfiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlVmeProfilerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlVmeProfiler) -> None:
@@ -198,9 +197,8 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
       Python's own.
     """
     #  QQmlVmeProfiler::QQmlVmeProfiler(const QQmlVmeProfiler &other)
-    self._noteCreation(QQmlVmeProfiler, lambda: Rituals.call(
-        'ritual_ZN15QQmlVmeProfilerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlVmeProfiler, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlVmeProfilerC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

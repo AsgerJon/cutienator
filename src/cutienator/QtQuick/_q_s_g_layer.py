@@ -141,10 +141,9 @@ class QSGLayer(QSGDynamicTexture):
       The text Qt gave back.
     """
     #  QString QSGLayer::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN8QSGLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick', 'ritual_ZN8QSGLayer2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,9 +544,9 @@ class QSGLayer(QSGDynamicTexture):
       change: the change is seen in the object.
     """
     #  QSGLayer::QSGLayer(QSGTexturePrivate &dd)
-    self._noteCreation(QSGLayer, lambda: Rituals.call(
-        'ritual_ZN8QSGLayerC1ER17QSGTexturePrivate', self._addressOf(dd),
-    ))
+    self._noteCreation(QSGLayer, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN8QSGLayerC1ER17QSGTexturePrivate',
+        self._addressOf(dd)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

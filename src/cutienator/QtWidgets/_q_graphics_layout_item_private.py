@@ -148,10 +148,10 @@ class QGraphicsLayoutItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsLayoutItemPrivate
     #      *QGraphicsLayoutItemPrivate::get(QGraphicsLayoutItem *q)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN26QGraphicsLayoutItemPrivate3getEP19QGraphicsLayoutItem',
-        CuteMixin._addressOf(q, 'QGraphicsLayoutItem'),
-    )
+        CuteMixin._addressOf(q, 'QGraphicsLayoutItem'))
     return QGraphicsLayoutItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,10 +685,10 @@ class QGraphicsLayoutItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsLayoutItemPrivate::QGraphicsLayoutItemPrivate(
     #      QGraphicsLayoutItem *parent, bool isLayout)
-    self._noteCreation(QGraphicsLayoutItemPrivate, lambda: Rituals.call(
+    self._noteCreation(QGraphicsLayoutItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN26QGraphicsLayoutItemPrivateC1EP19QGraphicsLayoutItemb',
-        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
-    ))
+        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsLayoutItemPrivate) -> None:
@@ -709,9 +709,9 @@ class QGraphicsLayoutItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsLayoutItemPrivate::QGraphicsLayoutItemPrivate(const
     #      QGraphicsLayoutItemPrivate &other)
-    self._noteCreation(QGraphicsLayoutItemPrivate, lambda: Rituals.call(
-        'ritual_ZN26QGraphicsLayoutItemPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QGraphicsLayoutItemPrivate, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QGraphicsLayoutItemPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,10 +133,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLowEnergyCharacteristic::equals(const QLowEnergyCharacteristic
     #      &a, const QLowEnergyCharacteristic &b)
-    return Rituals.call(
-        'ritual_ZN24QLowEnergyCharacteristic6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN24QLowEnergyCharacteristic6equalsERKS_S1_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,10 +411,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLowEnergyCharacteristic &a, const
     #      QLowEnergyCharacteristic &b)
-    return Rituals.call(
-        'ritual_ZeqRK24QLowEnergyCharacteristicS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZeqRK24QLowEnergyCharacteristicS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -444,10 +442,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLowEnergyCharacteristic &a, const
     #      QLowEnergyCharacteristic &b)
-    return Rituals.call(
-        'ritual_ZneRK24QLowEnergyCharacteristicS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZneRK24QLowEnergyCharacteristicS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -473,9 +470,8 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qlowenergycharacteristic.html
     """
     #  QLowEnergyCharacteristic::QLowEnergyCharacteristic()
-    self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.call(
-        'ritual_ZN24QLowEnergyCharacteristicC1Ev',
-    ))
+    self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN24QLowEnergyCharacteristicC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyCharacteristic) -> None:
@@ -496,9 +492,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     """
     #  QLowEnergyCharacteristic::QLowEnergyCharacteristic(const
     #      QLowEnergyCharacteristic &other)
-    self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.call(
-        'ritual_ZN24QLowEnergyCharacteristicC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.callFrom(
+        'QtBluetooth', 'ritual_ZN24QLowEnergyCharacteristicC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

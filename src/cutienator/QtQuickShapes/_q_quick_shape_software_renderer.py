@@ -506,9 +506,11 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
       """
       #  QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData()
       self._noteCreation(
-          QQuickShapeSoftwareRenderer.ShapePathGuiData, lambda: Rituals.call(
-              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1Ev',
-          ))
+          QQuickShapeSoftwareRenderer.ShapePathGuiData,
+          lambda: Rituals.callFrom(
+              'QtQuickShapes',
+              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1E'
+              'v'))
 
     @overload(THIS)
     def __init__(
@@ -535,11 +537,11 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
       #  QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData(
       #      const QQuickShapeSoftwareRenderer::ShapePathGuiData &other)
       self._noteCreation(
-          QQuickShapeSoftwareRenderer.ShapePathGuiData, lambda: Rituals.call(
+          QQuickShapeSoftwareRenderer.ShapePathGuiData,
+          lambda: Rituals.callFrom(
+              'QtQuickShapes',
               'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1ER'
-              'KS0_',
-              self._valueOf(other),
-          ))
+              'KS0_', self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1230,9 +1232,8 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     https://doc.qt.io/qt-6/qquickshapesoftwarerenderer.html
     """
     #  QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()
-    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.call(
-        'ritual_ZN27QQuickShapeSoftwareRendererC1Ev',
-    ))
+    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN27QQuickShapeSoftwareRendererC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapeSoftwareRenderer) -> None:
@@ -1253,10 +1254,9 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     """
     #  QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const
     #      QQuickShapeSoftwareRenderer &other)
-    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.call(
-        'ritual_ZN27QQuickShapeSoftwareRendererC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN27QQuickShapeSoftwareRendererC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

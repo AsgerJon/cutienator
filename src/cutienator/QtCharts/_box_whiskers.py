@@ -151,10 +151,9 @@ class BoxWhiskers(QGraphicsObject):
       The text Qt gave back.
     """
     #  QString BoxWhiskers::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN11BoxWhiskers2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCharts', 'ritual_ZN11BoxWhiskers2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -877,12 +876,11 @@ class BoxWhiskers(QGraphicsObject):
     """
     #  BoxWhiskers::BoxWhiskers(QBoxSet *set, AbstractDomain *domain,
     #      QGraphicsObject *parent)
-    self._noteCreation(BoxWhiskers, lambda: Rituals.call(
+    self._noteCreation(BoxWhiskers, lambda: Rituals.callFrom(
+        'QtCharts',
         'ritual_ZN11BoxWhiskersC1EP7QBoxSetP14AbstractDomainP15QGraphicsObj'
-        'ect',
-        self._addressOf(set), self._addressOf(domain),
-        self._addressOf(parent),
-    ))
+        'ect', self._addressOf(set), self._addressOf(domain),
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,10 +139,9 @@ class QQuick3DLightmapper(QObject):
       The text Qt gave back.
     """
     #  QString QQuick3DLightmapper::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN19QQuick3DLightmapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DLightmapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,9 +820,8 @@ class QQuick3DLightmapper(QObject):
     https://doc.qt.io/qt-6/qquick3dlightmapper.html#QQuick3DLightmapper
     """
     #  QQuick3DLightmapper::QQuick3DLightmapper()
-    self._noteCreation(QQuick3DLightmapper, lambda: Rituals.call(
-        'ritual_ZN19QQuick3DLightmapperC1Ev',
-    ))
+    self._noteCreation(QQuick3DLightmapper, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN19QQuick3DLightmapperC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -254,9 +254,8 @@ class QPlaceCategoryPrivate(QSharedData):
     https://doc.qt.io/qt-6/qplacecategoryprivate.html#QPlaceCategoryPrivate
     """
     #  QPlaceCategoryPrivate::QPlaceCategoryPrivate()
-    self._noteCreation(QPlaceCategoryPrivate, lambda: Rituals.call(
-        'ritual_ZN21QPlaceCategoryPrivateC1Ev',
-    ))
+    self._noteCreation(QPlaceCategoryPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QPlaceCategoryPrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPlaceCategoryPrivate) -> None:
@@ -277,9 +276,9 @@ class QPlaceCategoryPrivate(QSharedData):
     """
     #  QPlaceCategoryPrivate::QPlaceCategoryPrivate(const
     #      QPlaceCategoryPrivate &other)
-    self._noteCreation(QPlaceCategoryPrivate, lambda: Rituals.call(
-        'ritual_ZN21QPlaceCategoryPrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPlaceCategoryPrivate, lambda: Rituals.callFrom(
+        'QtLocation', 'ritual_ZN21QPlaceCategoryPrivateC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

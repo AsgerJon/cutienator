@@ -169,10 +169,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  void QDir::setSearchPaths(const QString &prefix, const QStringList
     #      &searchPaths)
-    Rituals.call(
-        'ritual_ZN4QDir14setSearchPathsERK7QStringRK5QListIS0_E',
-        prefix, CuteMixin._valueOf(searchPaths),
-    )
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir14setSearchPathsERK7QStringRK5QListIS0_E',
+        prefix, CuteMixin._valueOf(searchPaths))
 
   @staticmethod
   @overload(str, str)
@@ -193,7 +192,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDir::addSearchPath(const QString &prefix, const QString &path)
-    Rituals.call('ritual_ZN4QDir13addSearchPathERK7QStringS2_', prefix, path)
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir13addSearchPathERK7QStringS2_', prefix,
+        path)
 
   @staticmethod
   @overload(str)
@@ -216,7 +217,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QDir::searchPaths(const QString &prefix)
-    address = Rituals.call('ritual_ZN4QDir11searchPathsERK7QString', prefix)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir11searchPathsERK7QString', prefix)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -240,9 +242,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::toNativeSeparators(const QString &pathName)
-    return Rituals.call(
-        'ritual_ZN4QDir18toNativeSeparatorsERK7QString', pathName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir18toNativeSeparatorsERK7QString', pathName)
 
   @staticmethod
   @overload(str)
@@ -265,9 +266,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::fromNativeSeparators(const QString &pathName)
-    return Rituals.call(
-        'ritual_ZN4QDir20fromNativeSeparatorsERK7QString', pathName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir20fromNativeSeparatorsERK7QString',
+        pathName)
 
   @staticmethod
   @overload(str)
@@ -291,9 +292,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QDir::nameFiltersFromString(const QString &nameFilter)
-    address = Rituals.call(
-        'ritual_ZN4QDir21nameFiltersFromStringERK7QString', nameFilter,
-    )
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir21nameFiltersFromStringERK7QString',
+        nameFilter)
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -311,7 +312,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDir::isRelativePath(const QString &path)
-    return Rituals.call('ritual_ZN4QDir14isRelativePathERK7QString', path)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir14isRelativePathERK7QString', path)
 
   @staticmethod
   @overload(str)
@@ -328,7 +330,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDir::isAbsolutePath(const QString &path)
-    return Rituals.call('ritual_ZN4QDir14isAbsolutePathERK7QString', path)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir14isAbsolutePathERK7QString', path)
 
   @staticmethod
   def drives() -> QList[QFileInfo]:
@@ -344,7 +347,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QFileInfoList QDir::drives()
-    address = Rituals.call('ritual_ZN4QDir6drivesEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir6drivesEv')
     from . import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
@@ -362,7 +365,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QChar around the copy Qt gave back. Python owns it.
     """
     #  QChar QDir::listSeparator()
-    address = Rituals.call('ritual_ZN4QDir13listSeparatorEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir13listSeparatorEv')
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -380,7 +383,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QChar around the copy Qt gave back. Python owns it.
     """
     #  QChar QDir::separator()
-    address = Rituals.call('ritual_ZN4QDir9separatorEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir9separatorEv')
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -399,7 +402,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDir::setCurrent(const QString &path)
-    return Rituals.call('ritual_ZN4QDir10setCurrentERK7QString', path)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir10setCurrentERK7QString', path)
 
   @staticmethod
   def current() -> QDir:
@@ -415,7 +419,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QDir around the copy Qt gave back. Python owns it.
     """
     #  QDir QDir::current()
-    address = Rituals.call('ritual_ZN4QDir7currentEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir7currentEv')
     return QDir._cuteOwning(address)
 
   @staticmethod
@@ -432,7 +436,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::currentPath()
-    return Rituals.call('ritual_ZN4QDir11currentPathEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN4QDir11currentPathEv')
 
   @staticmethod
   def home() -> QDir:
@@ -448,7 +452,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QDir around the copy Qt gave back. Python owns it.
     """
     #  QDir QDir::home()
-    address = Rituals.call('ritual_ZN4QDir4homeEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir4homeEv')
     return QDir._cuteOwning(address)
 
   @staticmethod
@@ -465,7 +469,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::homePath()
-    return Rituals.call('ritual_ZN4QDir8homePathEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN4QDir8homePathEv')
 
   @staticmethod
   def root() -> QDir:
@@ -481,7 +485,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QDir around the copy Qt gave back. Python owns it.
     """
     #  QDir QDir::root()
-    address = Rituals.call('ritual_ZN4QDir4rootEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir4rootEv')
     return QDir._cuteOwning(address)
 
   @staticmethod
@@ -498,7 +502,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::rootPath()
-    return Rituals.call('ritual_ZN4QDir8rootPathEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN4QDir8rootPathEv')
 
   @staticmethod
   def temp() -> QDir:
@@ -514,7 +518,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       A new cute QDir around the copy Qt gave back. Python owns it.
     """
     #  QDir QDir::temp()
-    address = Rituals.call('ritual_ZN4QDir4tempEv')
+    address = Rituals.callFrom('QtCore', 'ritual_ZN4QDir4tempEv')
     return QDir._cuteOwning(address)
 
   @staticmethod
@@ -531,7 +535,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::tempPath()
-    return Rituals.call('ritual_ZN4QDir8tempPathEv')
+    return Rituals.callFrom('QtCore', 'ritual_ZN4QDir8tempPathEv')
 
   @staticmethod
   @overload(QStringList, str)
@@ -554,10 +558,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDir::match(const QStringList &filters, const QString &fileName)
-    return Rituals.call(
-        'ritual_ZN4QDir5matchERK5QListI7QStringERKS1_',
-        CuteMixin._valueOf(filters), fileName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir5matchERK5QListI7QStringERKS1_',
+        CuteMixin._valueOf(filters), fileName)
 
   @staticmethod
   @overload(str, str)
@@ -578,9 +581,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDir::match(const QString &filter, const QString &fileName)
-    return Rituals.call(
-        'ritual_ZN4QDir5matchERK7QStringS2_', filter, fileName,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir5matchERK7QStringS2_', filter, fileName)
 
   @staticmethod
   @overload(str)
@@ -603,7 +605,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QDir::cleanPath(const QString &path)
-    return Rituals.call('ritual_ZN4QDir9cleanPathERK7QString', path)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDir9cleanPathERK7QString', path)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1366,10 +1369,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
     """
     #  bool operator==(const QDir &lhs, const QDir &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK4QDirS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK4QDirS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1394,10 +1396,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
     """
     #  bool operator!=(const QDir &lhs, const QDir &rhs)
-    return Rituals.call(
-        'ritual_ZneRK4QDirS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK4QDirS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1427,9 +1428,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
     """
     #  QDir::QDir(const QDir &a0)
-    self._noteCreation(QDir, lambda: Rituals.call(
-        'ritual_ZN4QDirC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QDir, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDirC1ERKS_', self._valueOf(a0)))
 
   @overload()
   @overload(str)
@@ -1448,9 +1448,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       out, as in Qt: it is then ''.
     """
     #  QDir::QDir(const QString &path)
-    self._noteCreation(QDir, lambda: Rituals.call(
-        'ritual_ZN4QDirC1ERK7QString', path,
-    ))
+    self._noteCreation(QDir, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDirC1ERK7QString', path))
 
   @overload(str, str)
   @overload(str, str, SortFlags)
@@ -1488,11 +1487,10 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QDir::QDir(const QString &path, const QString &nameFilter, SortFlags
     #      sort, Filters filter)
-    self._noteCreation(QDir, lambda: Rituals.call(
+    self._noteCreation(QDir, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN4QDirC1ERK7QStringS2_6QFlagsINS_8SortFlagEES3_INS_6Filter'
-        'EE',
-        path, nameFilter, sort.value, filter.value,
-    ))
+        'EE', path, nameFilter, sort.value, filter.value))
 
   @overload(QDirPrivate)
   def __init__(self, d: QDirPrivate) -> None:
@@ -1510,9 +1508,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  QDir::QDir(QDirPrivate &d)
-    self._noteCreation(QDir, lambda: Rituals.call(
-        'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d),
-    ))
+    self._noteCreation(QDir, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,11 +120,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlSignalNames::propertyNameToChangedSignalName(QStringView
     #      property)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames31propertyNameToChangedSignalNameE11QStr'
-        'ingView',
-        property,
-    )
+        'ingView', property)
 
   @staticmethod
   @overload(str)
@@ -150,11 +149,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlSignalNames::propertyNameToChangedHandlerName(QStringView
     #      property)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames32propertyNameToChangedHandlerNameE11QSt'
-        'ringView',
-        property,
-    )
+        'ringView', property)
 
   @staticmethod
   @overload(str)
@@ -180,11 +178,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlSignalNames::signalNameToHandlerName(QAnyStringView
     #      signal)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames23signalNameToHandlerNameE14QAnyStringVi'
-        'ew',
-        signal,
-    )
+        'ew', signal)
 
   @staticmethod
   @overload(str)
@@ -203,10 +200,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlSignalNames::isChangedHandlerName(QStringView signalName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames20isChangedHandlerNameE11QStringView',
-        signalName,
-    )
+        signalName)
 
   @staticmethod
   @overload(str)
@@ -225,10 +222,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlSignalNames::isChangedSignalName(QStringView signalName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames19isChangedSignalNameE11QStringView',
-        signalName,
-    )
+        signalName)
 
   @staticmethod
   @overload(str)
@@ -245,10 +242,9 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQmlSignalNames::isHandlerName(QStringView signalName)
-    return Rituals.call(
-        'ritual_ZN15QQmlSignalNames13isHandlerNameE11QStringView',
-        signalName,
-    )
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlSignalNames13isHandlerNameE11QStringView',
+        signalName)
 
   @staticmethod
   @overload(str, str)
@@ -277,11 +273,10 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlSignalNames::addPrefixToPropertyName(QStringView prefix,
     #      QStringView propertyName)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN15QQmlSignalNames23addPrefixToPropertyNameE11QStringViewS'
-        '0_',
-        prefix, propertyName,
-    )
+        '0_', prefix, propertyName)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +341,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlsignalnames.html#QQmlSignalNames
     """
     #  QQmlSignalNames::QQmlSignalNames()
-    self._noteCreation(QQmlSignalNames, lambda: Rituals.call(
-        'ritual_ZN15QQmlSignalNamesC1Ev',
-    ))
+    self._noteCreation(QQmlSignalNames, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlSignalNamesC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQmlSignalNames) -> None:
@@ -367,9 +361,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlSignalNames::QQmlSignalNames(const QQmlSignalNames &other)
-    self._noteCreation(QQmlSignalNames, lambda: Rituals.call(
-        'ritual_ZN15QQmlSignalNamesC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQmlSignalNames, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN15QQmlSignalNamesC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

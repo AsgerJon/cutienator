@@ -135,10 +135,10 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     """
     #  QString QMultiObjectRegistryRef::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRef2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,10 +237,10 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     """
     #  QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine *engine,
     #      QObject *parent)
-    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.call(
+    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(engine), self._addressOf(parent, 'QObject')))
 
   @overload()
   @overload(QObject)
@@ -262,10 +262,10 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMultiObjectRegistryRef::QMultiObjectRegistryRef(QObject *parent)
-    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.call(
+    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
@@ -303,11 +303,11 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     """
     #  QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine *engine,
     #      const QString &key, QObject *parent)
-    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.call(
+    self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
+        'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineRK7QStringP7QObj'
-        'ect',
-        self._addressOf(engine), key, self._addressOf(parent, 'QObject'),
-    ))
+        'ect', self._addressOf(engine), key,
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

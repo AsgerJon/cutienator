@@ -310,9 +310,8 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
       """
       #  QQmlPropertyBindingBase::TargetData::TargetData()
       self._noteCreation(
-          QQmlPropertyBindingBase.TargetData, lambda: Rituals.call(
-              'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1Ev',
-          ))
+          QQmlPropertyBindingBase.TargetData, lambda: Rituals.callFrom(
+              'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1Ev'))
 
     @overload(THIS)
     def __init__(self, other: QQmlPropertyBindingBase.TargetData) -> None:
@@ -335,10 +334,10 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
       #  QQmlPropertyBindingBase::TargetData::TargetData(const
       #      QQmlPropertyBindingBase::TargetData &other)
       self._noteCreation(
-          QQmlPropertyBindingBase.TargetData, lambda: Rituals.call(
+          QQmlPropertyBindingBase.TargetData, lambda: Rituals.callFrom(
+              'QtQml',
               'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1ERKS0_',
-              self._valueOf(other),
-          ))
+              self._valueOf(other)))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +372,8 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
     https://doc.qt.io/qt-6/qqmlpropertybindingbase.html#kindOffset
     """
     #  size_t QQmlPropertyBindingBase::kindOffset()
-    return Rituals.call('ritual_ZN23QQmlPropertyBindingBase10kindOffsetEv')
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10kindOffsetEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,14 +593,13 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
     #      QQmlPropertyIndex targetIndex, QMetaType targetMetaType, const
     #      QtPrivate::BindingFunctionVTable *vtable, BindingKind bindingKind,
     #      HasBoundFunction hasBoundFunction)
-    self._noteCreation(QQmlPropertyBindingBase, lambda: Rituals.call(
+    self._noteCreation(QQmlPropertyBindingBase, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN23QQmlPropertyBindingBaseC1EP7QObject17QQmlPropertyIndex9'
         'QMetaTypePKN9QtPrivate21BindingFunctionVTableENS_11BindingKindENS_'
-        '16HasBoundFunctionE',
-        self._addressOf(target, 'QObject'), self._valueOf(targetIndex),
-        self._valueOf(targetMetaType), self._addressOf(vtable),
-        bindingKind.value, hasBoundFunction.value,
-    ))
+        '16HasBoundFunctionE', self._addressOf(target, 'QObject'),
+        self._valueOf(targetIndex), self._valueOf(targetMetaType),
+        self._addressOf(vtable), bindingKind.value, hasBoundFunction.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

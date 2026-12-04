@@ -376,14 +376,17 @@ class CuteMixin(BaseObject):
   @staticmethod
   def _findListKind(where: str) -> type:
     """
-    Gives the class of the kind of list or set found at a place written
+    Gives the specialization of a list or set found at a place written
     as 'QList|QtCore:QUrl': the container, 'QList' or 'QSet' of QtCore,
     and what the kind holds: 'text', 'number:' with the name Qt writes
-    the number by, as 'number:quint32', or where its cute class or enum
-    is found, as '_findNamed' reads it.
+    the number by, as 'number:quint32', where its cute class or enum
+    is found, as '_findNamed' reads it, or for a list of lists where the
+    list it holds is, as 'QList|QList|QtGraphs:QBarDataItem'.
     """
     container, _, held = where.partition('|')
     root = CuteMixin._findNamed('QtCore:%s' % container)
+    if held.startswith(('QList|', 'QSet|')):
+      return root[CuteMixin._findListKind(held)]
     if held == 'text':
       return root[str]
     if held.startswith('number:'):
@@ -392,14 +395,26 @@ class CuteMixin(BaseObject):
 
   @staticmethod
   def _findMapKind(where: str) -> type:
-    """Gives the class of the kind of map found at a place written as
-    'QMap|str|QtCore:QVariant': the pattern, 'QMap' or 'QHash' of
-    QtCore, the class of the keys, 'str' or 'int', and where the cute
-    class of the values is found, as '_findNamed' reads it."""
+    """Gives the specialization of a map found at a place written as
+    'QMap|text|QtCore:QVariant': the pattern of QtCore, 'QMap', 'QHash',
+    'QMultiMap' or 'QMultiHash', then the keys and the values, each
+    written as a list writes what it holds ('text', 'number:' with the
+    name Qt writes the number by, or where its cute class or enum is
+    found, as '_findNamed' reads it). The keys written 'str' or 'int',
+    as class files written before 2026-12-04 have them, are read too."""
     pattern, key, held = where.split('|')
     root = CuteMixin._findNamed('QtCore:%s' % pattern)
-    keyClass = str if key == 'str' else int
-    return root[keyClass, CuteMixin._findNamed(held)]
+    sides = []
+    for side in (key, held):
+      if side in ('text', 'str'):
+        sides.append(str)
+      elif side == 'int':
+        sides.append(int)
+      elif side.startswith('number:'):
+        sides.append(side[len('number:'):])
+      else:
+        sides.append(CuteMixin._findNamed(side))
+    return root[sides[0], sides[1]]
 
   @staticmethod
   def _handBack(name: str, gives: Tuple[str, str, str], given: Any) -> Any:
@@ -663,7 +678,9 @@ class CuteMixin(BaseObject):
     ritualName = self._findCast(qtClass)
     if ritualName is None:
       return address
-    return Rituals.call(ritualName, address)
+    #  A cast is run as the part of the object sees it, as every ritual
+    #  of the object is; see 'Ugly.call'.
+    return Rituals.callFrom(self._getPartName(), ritualName, address)
 
   def _callAs(self, qtClass: str, ritualName: str, *args: Any) -> Any:
     """
@@ -685,7 +702,8 @@ class CuteMixin(BaseObject):
     *args : Any
       What the ritual takes after the address.
     """
-    return Rituals.call(ritualName, self._addressAs(qtClass), *args)
+    return Rituals.callFrom(
+        self._getPartName(), ritualName, self._addressAs(qtClass), *args)
 
   def _notePartAddresses(self, ugly: Any) -> None:
     """
@@ -697,7 +715,8 @@ class CuteMixin(BaseObject):
     for cuteClass in type(self).__mro__:
       casts = cuteClass.__dict__.get('__cast_rituals__', None)
       for ritualName in (casts or dict()).values():
-        ugly.addPartAddress(Rituals.call(ritualName, address))
+        ugly.addPartAddress(Rituals.callFrom(
+            cuteClass._getPartName(), ritualName, address))
 
   def _findWritten(self) -> Tuple[Tuple[type, ...], Optional[type]]:
     """
@@ -799,7 +818,9 @@ class CuteMixin(BaseObject):
         for key, gives, takes in variants:
           call = self._getTakenCall(key, name, gives, takes)
           handed = ctypes.cast(call, ctypes.c_void_p).value
-          if Rituals.call(takeRitual, address, key.encode(), handed):
+          if Rituals.callFrom(
+              generated._getPartName(), takeRitual, address, key.encode(),
+              handed):
             continue
           infoSpec = """'%s' writes '%s' anew, a function Qt calls
           itself, and the C++ class behind '%s' takes no Python
@@ -817,10 +838,11 @@ class CuteMixin(BaseObject):
     in a crash. Set to run at the end by the first QObject made; it does
     nothing when there is no application.
     """
-    if not Rituals.call(CuteMixin.__application_ritual__):
+    if not Rituals.callFrom('QtCore', CuteMixin.__application_ritual__):
       return
-    Rituals.call(CuteMixin.__posted_ritual__, None,
-                 CuteMixin.__deferred_delete__)
+    Rituals.callFrom(
+        'QtCore', CuteMixin.__posted_ritual__, None,
+        CuteMixin.__deferred_delete__)
 
   def _createUglySide(self, ) -> None:
     """
@@ -939,6 +961,24 @@ class CuteMixin(BaseObject):
       names = getattr(holder, '__module__', '').split('.')
       if len(names) > 2 and names[0] == root and names[1][:2] == 'Qt':
         return names[1]
+    return None
+
+  @staticmethod
+  def _findPartOf(held: Any) -> Optional[str]:
+    """
+    Gives the part of Qt a class or an enum belongs to: for a cute class
+    what its '_getPartName' gives, as 'QtGraphs' for QBarSet of QtGraphs;
+    for an enum, as 'QLocale.Country', the part of the package whose
+    class file declares it. A list, set or map runs its rituals from the
+    part of the class it holds, which writes them. None for what lies in
+    no package of a part, as 'str'.
+    """
+    if isinstance(held, type) and issubclass(held, CuteMixin):
+      return held._getPartName()
+    root = __package__.rpartition('.')[0]
+    names = getattr(held, '__module__', '').split('.')
+    if len(names) > 2 and names[0] == root and names[1][:2] == 'Qt':
+      return names[1]
     return None
 
   @classmethod
@@ -1080,11 +1120,13 @@ class CuteMixin(BaseObject):
     class Qt writes inside its own code on top of QTableView, is a
     QTableView here.
     """
-    meta = Rituals.call('ritual_ZNK7QObject10metaObjectEv', address)
+    meta = Rituals.callFrom(
+        'QtCore', 'ritual_ZNK7QObject10metaObjectEv', address)
     while meta:
       #  'const char *QMetaObject::className() const', which Qt never
       #  gives as null, comes as the address of its first character.
-      chars = Rituals.call('ritual_ZNK11QMetaObject9classNameEv', meta)
+      chars = Rituals.callFrom(
+          'QtCore', 'ritual_ZNK11QMetaObject9classNameEv', meta)
       name = ctypes.string_at(chars).decode('ascii', 'replace')
       if name == cls.__name__:
         return cls
@@ -1096,7 +1138,8 @@ class CuteMixin(BaseObject):
           continue
         if isinstance(found, type) and issubclass(found, cls):
           return found
-      meta = Rituals.call('ritual_ZNK11QMetaObject10superClassEv', meta)
+      meta = Rituals.callFrom(
+          'QtCore', 'ritual_ZNK11QMetaObject10superClassEv', meta)
     return cls
 
   @classmethod

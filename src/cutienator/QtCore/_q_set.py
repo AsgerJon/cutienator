@@ -36,17 +36,17 @@ class QSet(CuteMixin, metaclass=MetaCute):
   Terms
   -----
 
-  - A kind is one class of set: the sets of QUrl are one kind, the sets
-    of QString another. C++ has compiled code for the kinds its own
-    functions hand around, and for no others.
-  - The class of a kind is a cute class built on this one, standing in
-    front of one C++ set of that kind.
+  - A specialization is one class of set: the sets of QUrl are one template
+    class, the sets of QString another. C++ has compiled code for the
+    specializations its own functions hand around, and for no others.
+  - The class of a specialization is a cute class built on this one,
+    standing in front of one C++ set of that specialization.
 
-  Where the kinds come from
-  -------------------------
+  Where the specializations come from
+  ------------------------------------
 
-  As those of 'QList' do. The class of a kind that holds a class of Qt
-  is completed at the end of the file of that class, by 'createKind',
+  As those of 'QList' do. The class of a specialization that holds a class
+  of Qt is completed at the end of the file of that class, by 'createKind',
   and made there unless a class body named it before by the name alone.
   The set of text is 'QSet[str]', and the sets of numbers 'QSet[int]',
   'QSet[float]' and, by the name Qt writes the number by, as
@@ -57,14 +57,16 @@ class QSet(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - A set holds its own kind and nothing else. An element of another
-    class is refused with 'TypeError', on the line that hands it over.
+  - A set holds its own specialization and nothing else. An element of
+    another class is refused with 'TypeError', on the line that hands it
+    over.
   - 'QSet[...]' with something Qt has no set of raises 'TypeError'.
   - A function of Qt that takes a set takes a set, frozenset, list or
     tuple of Python as well: the set of Qt is made from it, every
     element checked, and the call is refused when one does not fit.
   - A function of Qt that gives a set gives an object of the class of
-    its kind, a copy Python owns: changing it changes nothing in Qt.
+    its specialization, a copy Python owns: changing it changes nothing in
+    Qt.
   - 'len', 'for' and 'in' read it. 'in' compares each element with
     '==' in Python; Qt's own 'contains' asks the hash of the element,
     which only the class of the element knows in C++.
@@ -78,20 +80,20 @@ class QSet(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  #  In the class of a kind: the name of what a set of the kind holds,
-  #  as 'QUrl'; that class, once its file is brought in; how one element
-  #  crosses to C++ ('value', 'address', 'text', 'enum' or 'number'); and
-  #  the rituals of the set, under 'make', 'add', 'size', 'at' and
-  #  'drop'. None in 'QSet' itself.
+  #  In the specialization: the name of what a set of the specialization
+  #  holds, as 'QUrl'; that class, once its file is brought in; how one
+  #  element crosses to C++ ('value', 'address', 'text', 'enum' or
+  #  'number'); and the rituals of the set, under 'make', 'add', 'size',
+  #  'at' and 'drop'. None in 'QSet' itself.
   __element_name__: Optional[str] = None
   __element_class__: Optional[type] = None
   __element_crossing__: Optional[str] = None
   __set_rituals__: Optional[Dict[str, str]] = None
-  #  On 'QSet' itself: the class of each kind collected so far, under
-  #  the name of what the kind holds.
+  #  On 'QSet' itself: the class of each specialization collected so far,
+  #  under the name of what the specialization holds.
   __set_kinds__: Optional[Dict[str, type]] = None
-  #  The kinds of set of numbers, under each name Qt writes the number
-  #  by, as for 'QList'; see 'QList.__number_names__'.
+  #  The specializations of sets of numbers, under each name Qt writes the
+  #  number by, as for 'QList'; see 'QList.__number_names__'.
   __number_names__ = {
       'int': 'int', 'qint32': 'int', 'int32_t': 'int', 'GLint': 'int',
       'GLsizei': 'int',
@@ -113,7 +115,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
       'qint8': 'qint8', 'signed char': 'qint8', 'int8_t': 'qint8',
       'bool': 'bool',
   }
-  #  For each kind of number: the C++ name it has in 'QSet<...>', the
+  #  For each type of number: the C++ name it has in 'QSet<...>', the
   #  name of its class in Python, and the classes of Python it takes for
   #  an element.
   __number_kinds__ = {
@@ -130,7 +132,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
       'qint8': ('qint8', "QSet['qint8']", (int,)),
       'bool': ('bool', "QSet['bool']", (bool,)),
   }
-  #  The class of Python that stands for one kind of number: 'int' for
+  #  The class of Python that stands for one type of number: 'int' for
   #  Qt's 'int', 'float' for its 'qreal'.
   __python_numbers__ = {int: 'int', float: 'qreal'}
   #  The roles of the rituals of a set.
@@ -152,14 +154,17 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   def _findKey(element: Any) -> Optional[str]:
-    """Gives the name a kind of set is kept under, by what it holds, as
-    'QList._findKey' gives it for a list."""
+    """Gives the name a specialization of a set is kept under, by what it
+    holds, as 'QList._findKey' gives it for a list."""
     if isinstance(element, WAIT):
       return element.getWaitingName()
     if not isinstance(element, type):
       return None
     qtClass = element.__dict__.get('__qt_class__', None)
     if isinstance(qtClass, str):
+      qtPart = element.__dict__.get('__qt_part__', None)
+      if isinstance(qtPart, str):
+        return '%s:%s' % (qtPart, qtClass.replace('::', '.'))
       return qtClass.replace('::', '.')
     if element.__module__ != 'builtins':
       return element.__qualname__
@@ -167,8 +172,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
   @classmethod
   def _getKinds(cls) -> Dict[str, type]:
-    """Gives the classes of the kinds collected so far, each under the
-    name of what it holds. Kept on 'QSet' itself."""
+    """Gives the classes of the specializations collected so far, each
+    under the name of what it holds. Kept on 'QSet' itself."""
     if QSet.__set_kinds__ is None:
       type.__setattr__(QSet, '__set_kinds__', dict())
     return QSet.__set_kinds__
@@ -176,13 +181,13 @@ class QSet(CuteMixin, metaclass=MetaCute):
   @classmethod
   def _getKind(cls) -> type:
     """
-    Gives the class of the kind a class of sets is of.
+    Gives the specialization a class of sets is of.
 
     Raises
     ------
 
     TypeError
-      The class is 'QSet' itself, which is of no kind.
+      The class is 'QSet' itself, which is of no specialization.
     """
     for one in cls.__mro__:
       if one.__dict__.get('__element_name__', None) is not None:
@@ -194,9 +199,9 @@ class QSet(CuteMixin, metaclass=MetaCute):
   @classmethod
   def _getMadeKind(cls) -> type:
     """
-    Gives the class of the kind a class of sets is of, completed, as
+    Gives the specialization a class of sets is of, completed, as
     'QList._getMadeKind' does: the file of the class it holds is brought
-    in, which completes the kind at its end.
+    in, which completes the specialization at its end.
 
     Raises
     ------
@@ -206,8 +211,9 @@ class QSet(CuteMixin, metaclass=MetaCute):
     """
     kind = cls._getKind()
     if kind.__element_class__ is None:
-      words = kind.__element_name__.rpartition(':')[2].split('.')
-      for partName in Rituals.getComponents():
+      partName, _, name = kind.__element_name__.rpartition(':')
+      words = name.split('.')
+      for partName in (partName,) if partName else Rituals.getComponents():
         found = importlib.import_module('..%s' % partName, __package__)
         try:
           for word in words:
@@ -227,7 +233,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
   @classmethod
   def __class_getitem__(cls, element: Any) -> Any:
     """
-    Gives the class of the sets of one kind: 'QSet[QUrl]'.
+    Gives the class of the sets of one specialization: 'QSet[QUrl]'.
 
     Parameters
     ----------
@@ -243,10 +249,10 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
     TypeError
       Qt has no set of 'element' that cutienator knows, or the class
-      subscripted is the class of a kind already.
+      subscripted is the specialization already.
     """
     if cls is not QSet:
-      infoSpec = """'%s' is the class of one kind of set already."""
+      infoSpec = """'%s' is one specialization of a set already."""
       raise TypeError(infoSpec % cls.__name__)
     infoSpec = """Qt has no set of '%s' that cutienator knows."""
     if element is str:
@@ -276,17 +282,17 @@ class QSet(CuteMixin, metaclass=MetaCute):
   @classmethod
   def __cast_as__(cls, value: Any) -> Any:
     """
-    Says what a signature naming one kind of set takes in the place of
-    a set of that kind: a set, frozenset, list or tuple of Python whose
-    every element fits.
+    Says what a signature naming one specialization of a set takes in the
+    place of a set of that specialization: a set, frozenset, list or tuple
+    of Python whose every element fits.
 
     Returns
     -------
 
     Any
-      A new set of the kind made of the elements, or 'NotImplemented'
-      for anything else, and for one with an element the kind does not
-      hold.
+      A new set of the specialization made of the elements, or
+      'NotImplemented' for anything else, and for one with an element the
+      specialization does not hold.
     """
     if cls.__element_name__ is None:
       return NotImplemented
@@ -313,7 +319,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     return any(held == element for held in self)
 
   def __str__(self) -> str:
-    """Shows the set as it is made: its kind and its elements."""
+    """Shows the set as it is made: its specialization and its elements."""
     shown = ', '.join(str(element) for element in self)
     return '%s({%s})' % (self._getKind().__name__, shown)
 
@@ -333,7 +339,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
       taken: tuple,
       crossing: str,
   ) -> type:
-    """Gives the class of the sets of text or of one kind of number,
+    """Gives the class of the sets of text or of one type of number,
     making it at the first call. Its rituals are QtCore's."""
     kinds = cls._getKinds()
     try:
@@ -361,7 +367,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
   @classmethod
   def _getNumberKind(cls, kindName: str) -> type:
-    """Gives the class of the sets of one kind of number, as 'int' or
+    """Gives the class of the sets of one type of number, as 'int' or
     'quint32'."""
     cppName, pythonName, taken = cls.__number_kinds__[kindName]
     return cls._createPlainKind(
@@ -370,8 +376,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
   @classmethod
   def _createNamedKind(cls, name: str) -> type:
-    """Makes the class of the sets of one kind by the name of the class
-    it holds alone. 'createKind' completes it."""
+    """Makes the class of the sets of one specialization by the name of the
+    class it holds alone. 'createKind' completes it."""
     space = dict(__qt_class__='QSet<%s>' % name, __element_name__=name)
     return type(cls)('QSet[%s]' % name, (cls,), space)
 
@@ -384,9 +390,9 @@ class QSet(CuteMixin, metaclass=MetaCute):
       **rituals: str,
   ) -> type:
     """
-    Completes the class of the sets of one kind, making it first when no
-    class body named it yet. The class files the dev tooling writes call
-    this at their end, for a class some set of Qt holds.
+    Completes the class of the sets of one specialization, making it first
+    when no class body named it yet. The class files the dev tooling writes
+    call this at their end, for a class some set of Qt holds.
 
     Parameters
     ----------
@@ -399,8 +405,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
       the address of an object, 'enum' for the number of a member.
 
     name : Optional[str]
-      The name Qt has for the kind. Without one the class is named as
-      it is asked for: 'QSet[QUrl]'.
+      The name Qt has for the specialization. Without one the class is named
+      as it is asked for: 'QSet[QUrl]'.
 
     **rituals : str
       The rituals of the set: 'make', 'add', 'size', 'at' and 'drop'.
@@ -409,7 +415,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     -------
 
     type
-      The class of the kind, which 'QSet[element]' gives.
+      The class of the specialization, which 'QSet[element]' gives.
     """
     kinds = cls._getKinds()
     key = cls._findKey(element)
@@ -428,9 +434,24 @@ class QSet(CuteMixin, metaclass=MetaCute):
     return kind
 
   @classmethod
+  def _getPartName(cls) -> Optional[str]:
+    """
+    Gives the part of Qt the rituals of the specialization are run from:
+    the part of the class or enum it holds, whose ritual file has them,
+    as 'QtGraphs' for 'QList[QBarSet]' of QtGraphs; QtCore for text and
+    numbers, written by hand there. Of 'QSet' itself, QtCore.
+    """
+    if cls.__element_name__ is None:
+      return super()._getPartName()
+    kind = cls._getMadeKind()
+    if kind.__element_crossing__ in ('text', 'number'):
+      return 'QtCore'
+    return CuteMixin._findPartOf(kind.__element_class__)
+
+  @classmethod
   def _cuteOwning(cls, address: int) -> Any:
     """Gives a new set around a C++ set a ritual made for Python,
-    completing the kind first if need be."""
+    completing the specialization first if need be."""
     cls._getMadeKind()
     return super()._cuteOwning(address)
 
@@ -439,7 +460,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
     """Makes an empty set. The C++ set is made at the first use."""
     kind = self._getMadeKind()
     make = kind.__set_rituals__['make']
-    self._noteCreation(kind, lambda: Rituals.call(make))
+    self._noteCreation(
+        kind, lambda: Rituals.callFrom(kind._getPartName(), make))
 
   @overload(set)
   @overload(frozenset)
@@ -456,7 +478,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     ------
 
     TypeError
-      An element is not of what the kind holds.
+      An element is not of what the specialization holds.
     """
     kind = self._getMadeKind()
     rituals = kind.__set_rituals__
@@ -464,9 +486,10 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
     def create() -> int:
       """Makes the C++ set and adds each element."""
-      address = Rituals.call(rituals['make'])
+      partName = kind._getPartName()
+      address = Rituals.callFrom(partName, rituals['make'])
       for one in handed:
-        Rituals.call(rituals['add'], address, one)
+        Rituals.callFrom(partName, rituals['add'], address, one)
       self.__kept_elements__ = None
       return address
 
@@ -482,13 +505,13 @@ class QSet(CuteMixin, metaclass=MetaCute):
   def _handOver(self, element: Any) -> Any:
     """
     Turns an element into what the rituals of the set take in its place,
-    and refuses one the kind does not hold.
+    and refuses one the specialization does not hold.
 
     Raises
     ------
 
     TypeError
-      The element is not of what the kind holds.
+      The element is not of what the specialization holds.
     """
     kind = self._getMadeKind()
     wanted, crossing = kind.__element_class__, kind.__element_crossing__
@@ -537,7 +560,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     ------
 
     TypeError
-      The element is not of what the kind holds.
+      The element is not of what the specialization holds.
     """
     ritual = self._getMadeKind().__set_rituals__['add']
     self.uglySide.call(ritual, self._handOver(element))

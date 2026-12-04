@@ -183,10 +183,9 @@ class QDesignerMenuBar(QMenuBar):
       The text Qt gave back.
     """
     #  QString QDesignerMenuBar::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN16QDesignerMenuBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN16QDesignerMenuBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,9 +610,9 @@ class QDesignerMenuBar(QMenuBar):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDesignerMenuBar::QDesignerMenuBar(QWidget *parent)
-    self._noteCreation(QDesignerMenuBar, lambda: Rituals.call(
-        'ritual_ZN16QDesignerMenuBarC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDesignerMenuBar, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN16QDesignerMenuBarC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

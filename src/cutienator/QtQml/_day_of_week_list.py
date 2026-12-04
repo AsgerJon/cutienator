@@ -154,9 +154,8 @@ class DayOfWeekList(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/dayofweeklist.html#DayOfWeekList
     """
     #  DayOfWeekList::DayOfWeekList()
-    self._noteCreation(DayOfWeekList, lambda: Rituals.call(
-        'ritual_ZN13DayOfWeekListC1Ev',
-    ))
+    self._noteCreation(DayOfWeekList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13DayOfWeekListC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: DayOfWeekList) -> None:
@@ -174,9 +173,8 @@ class DayOfWeekList(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  DayOfWeekList::DayOfWeekList(const DayOfWeekList &other)
-    self._noteCreation(DayOfWeekList, lambda: Rituals.call(
-        'ritual_ZN13DayOfWeekListC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(DayOfWeekList, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN13DayOfWeekListC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

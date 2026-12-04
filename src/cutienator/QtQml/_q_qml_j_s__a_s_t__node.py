@@ -415,9 +415,8 @@ class Node(QQmlJS.Managed):
       object.
     """
     #  QQmlJS::AST::Node::Node()
-    self._noteCreation(Node, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS3AST4NodeC1Ev', self._addressOf(pool),
-    ))
+    self._noteCreation(Node, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST4NodeC1Ev', self._addressOf(pool)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,10 +657,9 @@ class Node(QQmlJS.Managed):
       object.
     """
     #  void QQmlJS::AST::Node::accept(Node *node, BaseVisitor *visitor)
-    Rituals.call(
-        'ritual_ZN6QQmlJS3AST4Node6acceptEPS1_PNS0_11BaseVisitorE',
-        CuteMixin._addressOf(node), CuteMixin._addressOf(visitor),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN6QQmlJS3AST4Node6acceptEPS1_PNS0_11BaseVisitorE',
+        CuteMixin._addressOf(node), CuteMixin._addressOf(visitor))
 
   @overload(WAIT['QQmlJS.AST.BaseVisitor'])
   @overload(NoneType)

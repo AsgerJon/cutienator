@@ -227,9 +227,8 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-singletoninstancefunctor.html
     """
     #  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor()
-    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1Ev',
-    ))
+    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: SingletonInstanceFunctor) -> None:
@@ -251,10 +250,9 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor(const
     #      QQmlPrivate::SingletonInstanceFunctor &other)
-    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -204,10 +204,10 @@ class RenderNodeElement(QSGBatchRenderer.Element):
     """
     #  QSGBatchRenderer::RenderNodeElement::RenderNodeElement(QSGRenderNode
     #      *rn)
-    self._noteCreation(RenderNodeElement, lambda: Rituals.call(
+    self._noteCreation(RenderNodeElement, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN16QSGBatchRenderer17RenderNodeElementC1EP13QSGRenderNode',
-        self._addressOf(rn),
-    ))
+        self._addressOf(rn)))
 
   @overload(THIS)
   def __init__(self, other: RenderNodeElement) -> None:
@@ -229,10 +229,9 @@ class RenderNodeElement(QSGBatchRenderer.Element):
     """
     #  QSGBatchRenderer::RenderNodeElement::RenderNodeElement(const
     #      QSGBatchRenderer::RenderNodeElement &other)
-    self._noteCreation(RenderNodeElement, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer17RenderNodeElementC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(RenderNodeElement, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer17RenderNodeElementC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

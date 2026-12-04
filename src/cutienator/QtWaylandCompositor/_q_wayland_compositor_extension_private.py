@@ -112,11 +112,10 @@ class QWaylandCompositorExtensionPrivate(QObjectPrivate):
     #  QWaylandCompositorExtensionPrivate
     #      *QWaylandCompositorExtensionPrivate::get(
     #      QWaylandCompositorExtension *extension)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWaylandCompositor',
         'ritual_ZN34QWaylandCompositorExtensionPrivate3getEP27QWaylandCompo'
-        'sitorExtension',
-        CuteMixin._addressOf(extension),
-    )
+        'sitorExtension', CuteMixin._addressOf(extension))
     return QWaylandCompositorExtensionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,9 +241,9 @@ class QWaylandCompositorExtensionPrivate(QObjectPrivate):
     #  QWaylandCompositorExtensionPrivate::
     #      QWaylandCompositorExtensionPrivate()
     self._noteCreation(
-        QWaylandCompositorExtensionPrivate, lambda: Rituals.call(
-            'ritual_ZN34QWaylandCompositorExtensionPrivateC1Ev',
-        ))
+        QWaylandCompositorExtensionPrivate, lambda: Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN34QWaylandCompositorExtensionPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

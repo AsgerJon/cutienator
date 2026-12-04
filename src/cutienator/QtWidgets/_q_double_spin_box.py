@@ -122,10 +122,9 @@ class QDoubleSpinBox(QAbstractSpinBox):
       The text Qt gave back.
     """
     #  QString QDoubleSpinBox::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN14QDoubleSpinBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QDoubleSpinBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -580,9 +579,9 @@ class QDoubleSpinBox(QAbstractSpinBox):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDoubleSpinBox::QDoubleSpinBox(QWidget *parent)
-    self._noteCreation(QDoubleSpinBox, lambda: Rituals.call(
-        'ritual_ZN14QDoubleSpinBoxC1EP7QWidget', self._addressOf(parent),
-    ))
+    self._noteCreation(QDoubleSpinBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN14QDoubleSpinBoxC1EP7QWidget',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,9 +176,8 @@ class DialogGui(QDesignerDialogGuiInterface):
     https://doc.qt.io/qt-6/qdesigner_internal-dialoggui.html#DialogGui
     """
     #  qdesigner_internal::DialogGui::DialogGui()
-    self._noteCreation(DialogGui, lambda: Rituals.call(
-        'ritual_ZN18qdesigner_internal9DialogGuiC1Ev',
-    ))
+    self._noteCreation(DialogGui, lambda: Rituals.callFrom(
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9DialogGuiC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

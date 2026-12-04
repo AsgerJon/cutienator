@@ -117,9 +117,8 @@ class NoType(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qtmochelpers-notype.html#NoType
     """
     #  QtMocHelpers::NoType::NoType()
-    self._noteCreation(NoType, lambda: Rituals.call(
-        'ritual_ZN12QtMocHelpers6NoTypeC1Ev',
-    ))
+    self._noteCreation(NoType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QtMocHelpers6NoTypeC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: NoType) -> None:
@@ -137,9 +136,9 @@ class NoType(CuteMixin, metaclass=MetaCute):
       stays Python's own.
     """
     #  QtMocHelpers::NoType::NoType(const QtMocHelpers::NoType &other)
-    self._noteCreation(NoType, lambda: Rituals.call(
-        'ritual_ZN12QtMocHelpers6NoTypeC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(NoType, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN12QtMocHelpers6NoTypeC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,10 +218,9 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QSSGRenderFlag &a, const QSSGRenderFlag &b)
-    return Rituals.call(
-        'ritual_ZeqRK14QSSGRenderFlagS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZeqRK14QSSGRenderFlagS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -248,10 +247,9 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QSSGRenderFlag &a, const QSSGRenderFlag &b)
-    return Rituals.call(
-        'ritual_ZneRK14QSSGRenderFlagS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZneRK14QSSGRenderFlagS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -275,9 +273,8 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderflag.html#QSSGRenderFlag
     """
     #  QSSGRenderFlag::QSSGRenderFlag()
-    self._noteCreation(QSSGRenderFlag, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderFlagC1Ev',
-    ))
+    self._noteCreation(QSSGRenderFlag, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN14QSSGRenderFlagC1Ev'))
 
   @overload(int)
   def __init__(self, v: int) -> None:
@@ -294,9 +291,8 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QSSGRenderFlag::QSSGRenderFlag(quint32 v)
-    self._noteCreation(QSSGRenderFlag, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderFlagC1Ej', v,
-    ))
+    self._noteCreation(QSSGRenderFlag, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN14QSSGRenderFlagC1Ej', v))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderFlag) -> None:
@@ -314,9 +310,9 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QSSGRenderFlag::QSSGRenderFlag(const QSSGRenderFlag &other)
-    self._noteCreation(QSSGRenderFlag, lambda: Rituals.call(
-        'ritual_ZN14QSSGRenderFlagC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRenderFlag, lambda: Rituals.callFrom(
+        'QtQuick3DUtils', 'ritual_ZN14QSSGRenderFlagC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

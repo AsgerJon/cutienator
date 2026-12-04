@@ -363,9 +363,8 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickitemchangelistener.html
     """
     #  QQuickItemChangeListener::QQuickItemChangeListener()
-    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.call(
-        'ritual_ZN24QQuickItemChangeListenerC1Ev',
-    ))
+    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickItemChangeListenerC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemChangeListener) -> None:
@@ -386,10 +385,9 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickItemChangeListener::QQuickItemChangeListener(const
     #      QQuickItemChangeListener &other)
-    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.call(
-        'ritual_ZN24QQuickItemChangeListenerC1ERKS_',
-        self._valueOf(other, 'QQuickItemChangeListener'),
-    ))
+    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickItemChangeListenerC1ERKS_',
+        self._valueOf(other, 'QQuickItemChangeListener')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

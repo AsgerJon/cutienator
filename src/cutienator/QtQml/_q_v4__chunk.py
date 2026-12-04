@@ -96,7 +96,8 @@ class Chunk(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  size_t QV4::Chunk::bitmapIndex(size_t index)
-    return Rituals.call('ritual_ZN3QV45Chunk11bitmapIndexEm', index)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk11bitmapIndexEm', index)
 
   @staticmethod
   @overload(int)
@@ -113,7 +114,8 @@ class Chunk(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  quintptr QV4::Chunk::bitForIndex(size_t index)
-    return Rituals.call('ritual_ZN3QV45Chunk11bitForIndexEm', index)
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk11bitForIndexEm', index)
 
   @staticmethod
   @overload(int)
@@ -137,9 +139,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Chunk::setBit(quintptr *bitmap, size_t index)
     bitmap = ctypes.c_ulonglong()
-    Rituals.call(
-        'ritual_ZN3QV45Chunk6setBitEPym', ctypes.addressof(bitmap), index,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk6setBitEPym', ctypes.addressof(bitmap),
+        index)
     return bitmap.value
 
   @staticmethod
@@ -164,9 +166,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Chunk::clearBit(quintptr *bitmap, size_t index)
     bitmap = ctypes.c_ulonglong()
-    Rituals.call(
-        'ritual_ZN3QV45Chunk8clearBitEPym', ctypes.addressof(bitmap), index,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk8clearBitEPym',
+        ctypes.addressof(bitmap), index)
     return bitmap.value
 
   @staticmethod
@@ -191,9 +193,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  bool QV4::Chunk::testBit(quintptr *bitmap, size_t index)
     bitmap = ctypes.c_ulonglong()
-    given = Rituals.call(
-        'ritual_ZN3QV45Chunk7testBitEPym', ctypes.addressof(bitmap), index,
-    )
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk7testBitEPym', ctypes.addressof(bitmap),
+        index)
     return given, bitmap.value
 
   @staticmethod
@@ -222,10 +224,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Chunk::setBits(quintptr *bitmap, size_t index, size_t nBits)
     bitmap = ctypes.c_ulonglong()
-    Rituals.call(
-        'ritual_ZN3QV45Chunk7setBitsEPymm',
-        ctypes.addressof(bitmap), index, nBits,
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk7setBitsEPymm',
+        ctypes.addressof(bitmap), index, nBits)
     return bitmap.value
 
   @staticmethod
@@ -243,9 +244,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  bool QV4::Chunk::hasNonZeroBit(quintptr *bitmap)
     bitmap = ctypes.c_ulonglong()
-    given = Rituals.call(
-        'ritual_ZN3QV45Chunk13hasNonZeroBitEPy', ctypes.addressof(bitmap),
-    )
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk13hasNonZeroBitEPy',
+        ctypes.addressof(bitmap))
     return given, bitmap.value
 
   @staticmethod
@@ -263,9 +264,9 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     """
     #  uint QV4::Chunk::lowestNonZeroBit(quintptr *bitmap)
     bitmap = ctypes.c_ulonglong()
-    given = Rituals.call(
-        'ritual_ZN3QV45Chunk16lowestNonZeroBitEPy', ctypes.addressof(bitmap),
-    )
+    given = Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45Chunk16lowestNonZeroBitEPy',
+        ctypes.addressof(bitmap))
     return given, bitmap.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +347,8 @@ class Chunk(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qv4-chunk.html#Chunk
     """
     #  QV4::Chunk::Chunk()
-    self._noteCreation(Chunk, lambda: Rituals.call(
-        'ritual_ZN3QV45ChunkC1Ev',
-    ))
+    self._noteCreation(Chunk, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45ChunkC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Chunk) -> None:
@@ -366,9 +366,8 @@ class Chunk(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QV4::Chunk::Chunk(const QV4::Chunk &other)
-    self._noteCreation(Chunk, lambda: Rituals.call(
-        'ritual_ZN3QV45ChunkC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(Chunk, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV45ChunkC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

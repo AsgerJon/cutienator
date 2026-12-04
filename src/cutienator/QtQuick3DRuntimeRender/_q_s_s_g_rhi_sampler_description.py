@@ -300,9 +300,9 @@ class QSSGRhiSamplerDescription(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qssgrhisamplerdescription.html
     """
     #  QSSGRhiSamplerDescription::QSSGRhiSamplerDescription()
-    self._noteCreation(QSSGRhiSamplerDescription, lambda: Rituals.call(
-        'ritual_ZN25QSSGRhiSamplerDescriptionC1Ev',
-    ))
+    self._noteCreation(QSSGRhiSamplerDescription, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRhiSamplerDescriptionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiSamplerDescription) -> None:
@@ -323,9 +323,9 @@ class QSSGRhiSamplerDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiSamplerDescription::QSSGRhiSamplerDescription(const
     #      QSSGRhiSamplerDescription &other)
-    self._noteCreation(QSSGRhiSamplerDescription, lambda: Rituals.call(
-        'ritual_ZN25QSSGRhiSamplerDescriptionC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QSSGRhiSamplerDescription, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGRhiSamplerDescriptionC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

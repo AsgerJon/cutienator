@@ -134,10 +134,9 @@ class QDeclarativeGeoAddress(QObject):
     """
     #  QString QDeclarativeGeoAddress::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QDeclarativeGeoAddress2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtPositioningQuick', 'ritual_ZN22QDeclarativeGeoAddress2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -687,10 +686,10 @@ class QDeclarativeGeoAddress(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QDeclarativeGeoAddress::QDeclarativeGeoAddress(QObject *parent)
-    self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN22QDeclarativeGeoAddressC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   @overload(QGeoAddress)
   @overload(QGeoAddress, QObject)
@@ -721,10 +720,10 @@ class QDeclarativeGeoAddress(QObject):
     """
     #  QDeclarativeGeoAddress::QDeclarativeGeoAddress(const QGeoAddress
     #      &address, QObject *parent)
-    self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.call(
+    self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.callFrom(
+        'QtPositioningQuick',
         'ritual_ZN22QDeclarativeGeoAddressC1ERK11QGeoAddressP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject'),
-    ))
+        self._valueOf(address), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

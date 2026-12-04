@@ -243,11 +243,10 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlObjectCreator::tr(const char *sourceText, const char
     #      *disambiguation, int n)
-    return Rituals.call(
-        'ritual_ZN17QQmlObjectCreator2trEPKcS1_i',
+    return Rituals.callFrom(
+        'QtQml', 'ritual_ZN17QQmlObjectCreator2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n,
-    )
+        n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

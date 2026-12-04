@@ -74,7 +74,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusunixfiledescriptor.html#isSupported
     """
     #  bool QDBusUnixFileDescriptor::isSupported()
-    return Rituals.call('ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv')
+    return Rituals.callFrom(
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,9 +186,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdbusunixfiledescriptor.html
     """
     #  QDBusUnixFileDescriptor::QDBusUnixFileDescriptor()
-    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.call(
-        'ritual_ZN23QDBusUnixFileDescriptorC1Ev',
-    ))
+    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ev'))
 
   @overload(int)
   def __init__(self, fileDescriptor: int) -> None:
@@ -206,9 +206,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QDBusUnixFileDescriptor::QDBusUnixFileDescriptor(int fileDescriptor)
-    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.call(
-        'ritual_ZN23QDBusUnixFileDescriptorC1Ei', fileDescriptor,
-    ))
+    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ei', fileDescriptor))
 
   @overload(THIS)
   def __init__(self, other: QDBusUnixFileDescriptor) -> None:
@@ -229,9 +228,9 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusUnixFileDescriptor::QDBusUnixFileDescriptor(const
     #      QDBusUnixFileDescriptor &other)
-    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.call(
-        'ritual_ZN23QDBusUnixFileDescriptorC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

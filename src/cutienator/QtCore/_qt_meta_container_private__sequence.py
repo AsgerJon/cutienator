@@ -271,9 +271,8 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#Sequence
     """
     #  QtMetaContainerPrivate::Sequence::Sequence()
-    self._noteCreation(Sequence, lambda: Rituals.call(
-        'ritual_ZN22QtMetaContainerPrivate8SequenceC1Ev',
-    ))
+    self._noteCreation(Sequence, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: Sequence) -> None:
@@ -295,10 +294,9 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     """
     #  QtMetaContainerPrivate::Sequence::Sequence(const
     #      QtMetaContainerPrivate::Sequence &other)
-    self._noteCreation(Sequence, lambda: Rituals.call(
-        'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(Sequence, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_',
+        self._valueOf(other)))
 
   @overload(QMetaSequence, QMetaType, object)
   def __init__(
@@ -337,11 +335,11 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     #  QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
     #      &metaSequence, QMetaType metaType, void *iterable)
     iterable = self._memoryOf(iterable, None, True)
-    self._noteCreation(Sequence, lambda: Rituals.call(
+    self._noteCreation(Sequence, lambda: Rituals.callFrom(
+        'QtCore',
         'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERK13QMetaSequence9QMe'
-        'taTypePv',
-        self._valueOf(metaSequence), self._valueOf(metaType), iterable[0],
-    ))
+        'taTypePv', self._valueOf(metaSequence), self._valueOf(metaType),
+        iterable[0]))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -434,9 +434,8 @@ class Transform(Qt3DRender.Render.BackendNode):
     https://doc.qt.io/qt-6/qt3drender-render-transform.html#Transform
     """
     #  Qt3DRender::Render::Transform::Transform()
-    self._noteCreation(Transform, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender6Render9TransformC1Ev',
-    ))
+    self._noteCreation(Transform, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9TransformC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

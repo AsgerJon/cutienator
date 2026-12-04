@@ -179,10 +179,10 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
     """
     #  ChannelConfig QAudioFormat::defaultChannelConfigForChannelCount(int
     #      channelCount)
-    return QAudioFormat.ChannelConfig(Rituals.call(
+    return QAudioFormat.ChannelConfig(Rituals.callFrom(
+        'QtMultimedia',
         'ritual_ZN12QAudioFormat35defaultChannelConfigForChannelCountEi',
-        channelCount,
-    ))
+        channelCount))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -681,10 +681,9 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QAudioFormat &a, const QAudioFormat &b)
-    return Rituals.call(
-        'ritual_ZeqRK12QAudioFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZeqRK12QAudioFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -711,10 +710,9 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QAudioFormat &a, const QAudioFormat &b)
-    return Rituals.call(
-        'ritual_ZneRK12QAudioFormatS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
-    )
+    return Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZneRK12QAudioFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -738,9 +736,8 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qaudioformat.html#QAudioFormat
     """
     #  QAudioFormat::QAudioFormat()
-    self._noteCreation(QAudioFormat, lambda: Rituals.call(
-        'ritual_ZN12QAudioFormatC1Ev',
-    ))
+    self._noteCreation(QAudioFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioFormatC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAudioFormat) -> None:
@@ -758,9 +755,9 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QAudioFormat::QAudioFormat(const QAudioFormat &other)
-    self._noteCreation(QAudioFormat, lambda: Rituals.call(
-        'ritual_ZN12QAudioFormatC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QAudioFormat, lambda: Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN12QAudioFormatC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

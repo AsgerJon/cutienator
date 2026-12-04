@@ -122,9 +122,8 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/q23-unexpect_t.html#unexpect_t
     """
     #  q23::unexpect_t::unexpect_t()
-    self._noteCreation(unexpect_t, lambda: Rituals.call(
-        'ritual_ZN3q2310unexpect_tC1Ev',
-    ))
+    self._noteCreation(unexpect_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q2310unexpect_tC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: unexpect_t) -> None:
@@ -142,9 +141,8 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  q23::unexpect_t::unexpect_t(const q23::unexpect_t &other)
-    self._noteCreation(unexpect_t, lambda: Rituals.call(
-        'ritual_ZN3q2310unexpect_tC1ERKS0_', self._valueOf(other),
-    ))
+    self._noteCreation(unexpect_t, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN3q2310unexpect_tC1ERKS0_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -864,10 +864,9 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator==(const QPageLayout &lhs, const QPageLayout &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK11QPageLayoutS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK11QPageLayoutS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -894,10 +893,9 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool operator!=(const QPageLayout &lhs, const QPageLayout &rhs)
-    return Rituals.call(
-        'ritual_ZneRK11QPageLayoutS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK11QPageLayoutS1_', CuteMixin._valueOf(self),
+        CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -921,9 +919,8 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpagelayout.html#QPageLayout
     """
     #  QPageLayout::QPageLayout()
-    self._noteCreation(QPageLayout, lambda: Rituals.call(
-        'ritual_ZN11QPageLayoutC1Ev',
-    ))
+    self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPageLayoutC1Ev'))
 
   @overload(QPageSize, Orientation, QMarginsF)
   @overload(QPageSize, Orientation, QMarginsF, Unit)
@@ -972,12 +969,11 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     if minMargins is None:
       from ..QtCore import QMarginsF
       minMargins = QMarginsF(0, 0, 0, 0)
-    self._noteCreation(QPageLayout, lambda: Rituals.call(
+    self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
+        'QtGui',
         'ritual_ZN11QPageLayoutC1ERK9QPageSizeNS_11OrientationERK9QMarginsF'
-        'NS_4UnitES6_',
-        self._valueOf(pageSize), orientation.value, self._valueOf(margins),
-        units.value, self._valueOf(minMargins),
-    ))
+        'NS_4UnitES6_', self._valueOf(pageSize), orientation.value,
+        self._valueOf(margins), units.value, self._valueOf(minMargins)))
 
   @overload(THIS)
   def __init__(self, other: QPageLayout) -> None:
@@ -995,9 +991,8 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPageLayout::QPageLayout(const QPageLayout &other)
-    self._noteCreation(QPageLayout, lambda: Rituals.call(
-        'ritual_ZN11QPageLayoutC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QPageLayoutC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

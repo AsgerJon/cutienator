@@ -440,10 +440,10 @@ class QToolBarAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutInfo::QToolBarAreaLayoutInfo(QInternal::DockPosition
     #      pos)
-    self._noteCreation(QToolBarAreaLayoutInfo, lambda: Rituals.call(
+    self._noteCreation(QToolBarAreaLayoutInfo, lambda: Rituals.callFrom(
+        'QtWidgets',
         'ritual_ZN22QToolBarAreaLayoutInfoC1EN9QInternal12DockPositionE',
-        pos.value,
-    ))
+        pos.value))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayoutInfo) -> None:
@@ -464,9 +464,9 @@ class QToolBarAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutInfo::QToolBarAreaLayoutInfo(const
     #      QToolBarAreaLayoutInfo &other)
-    self._noteCreation(QToolBarAreaLayoutInfo, lambda: Rituals.call(
-        'ritual_ZN22QToolBarAreaLayoutInfoC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QToolBarAreaLayoutInfo, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutInfoC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

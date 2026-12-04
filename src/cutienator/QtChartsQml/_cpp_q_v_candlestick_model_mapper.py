@@ -134,9 +134,8 @@ class CppQVCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/cppqvcandlestickmodelmapper.html
     """
     #  CppQVCandlestickModelMapper::CppQVCandlestickModelMapper()
-    self._noteCreation(CppQVCandlestickModelMapper, lambda: Rituals.call(
-        'ritual_ZN27CppQVCandlestickModelMapperC1Ev',
-    ))
+    self._noteCreation(CppQVCandlestickModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN27CppQVCandlestickModelMapperC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: CppQVCandlestickModelMapper) -> None:
@@ -157,10 +156,9 @@ class CppQVCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
     """
     #  CppQVCandlestickModelMapper::CppQVCandlestickModelMapper(const
     #      CppQVCandlestickModelMapper &other)
-    self._noteCreation(CppQVCandlestickModelMapper, lambda: Rituals.call(
-        'ritual_ZN27CppQVCandlestickModelMapperC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(CppQVCandlestickModelMapper, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN27CppQVCandlestickModelMapperC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

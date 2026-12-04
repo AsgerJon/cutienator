@@ -163,10 +163,10 @@ class PreviewManager(QObject):
     """
     #  QString qdesigner_internal::PreviewManager::tr(const char *s, const
     #      char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,11 +392,10 @@ class PreviewManager(QObject):
     """
     #  qdesigner_internal::PreviewManager::PreviewManager(PreviewMode mode,
     #      QObject *parent)
-    self._noteCreation(PreviewManager, lambda: Rituals.call(
+    self._noteCreation(PreviewManager, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManagerC1ENS0_11PreviewModeE'
-        'P7QObject',
-        mode.value, self._addressOf(parent, 'QObject'),
-    ))
+        'P7QObject', mode.value, self._addressOf(parent, 'QObject')))
 
   @overload(THIS)
   def __init__(self, other: PreviewManager) -> None:
@@ -417,10 +416,10 @@ class PreviewManager(QObject):
     """
     #  qdesigner_internal::PreviewManager::PreviewManager(const
     #      PreviewManager &other)
-    self._noteCreation(PreviewManager, lambda: Rituals.call(
+    self._noteCreation(PreviewManager, lambda: Rituals.callFrom(
+        'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManagerC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -338,10 +338,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1)
-    address = Rituals.call(
-        'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QString',
-        CuteMixin._addressOf(object, 'QObject'), name,
-    )
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QString',
+        CuteMixin._addressOf(object, 'QObject'), name)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -383,11 +382,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1,
     #      QQmlContext *a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP11QQmlContext',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._addressOf(a2),
-    )
+        CuteMixin._addressOf(a2))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -427,11 +426,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1,
     #      QQmlEngine *a2)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP10QQmlEngine',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._addressOf(a2),
-    )
+        CuteMixin._addressOf(a2))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -480,11 +479,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlProperty::write(QObject *a0, const QString &a1, const
     #      QVariant &a2)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariant',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value),
-    )
+        CuteMixin._valueOf(value))
 
   @staticmethod
   @overload(QObject, str, QVariant, QQmlContext)
@@ -523,12 +522,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlProperty::write(QObject *a0, const QString &a1, const
     #      QVariant &a2, QQmlContext *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP11QQm'
-        'lContext',
-        CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
-    )
+        'lContext', CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3))
 
   @staticmethod
   @overload(QObject, str, QVariant, QQmlEngine)
@@ -565,12 +563,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlProperty::write(QObject *a0, const QString &a1, const
     #      QVariant &a2, QQmlEngine *a3)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP10QQm'
-        'lEngine',
-        CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
-    )
+        'lEngine', CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3))
 
   def reset(self) -> bool:
     """
@@ -839,9 +836,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
     """
     #  QQmlProperty::QQmlProperty()
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1Ev',
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1Ev'))
 
   @overload(QObject)
   @overload(NoneType)
@@ -860,10 +856,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1EP7QObject',
-        self._addressOf(a0, 'QObject'),
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObject',
+        self._addressOf(a0, 'QObject')))
 
   @overload(QObject, QQmlContext)
   @overload(QObject, NoneType)
@@ -892,10 +887,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1),
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
+        self._addressOf(obj, 'QObject'), self._addressOf(a1)))
 
   @overload(QObject, QQmlEngine)
   @overload(NoneType, QQmlEngine)
@@ -922,10 +916,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1),
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
+        self._addressOf(obj, 'QObject'), self._addressOf(a1)))
 
   @overload(QObject, str)
   @overload(NoneType, str)
@@ -947,10 +940,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
-        self._addressOf(obj, 'QObject'), a1,
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
+        self._addressOf(obj, 'QObject'), a1))
 
   @overload(QObject, str, QQmlContext)
   @overload(QObject, str, NoneType)
@@ -984,10 +976,10 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlContext
     #      *a2)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP11QQmlContext',
-        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
-    ))
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2)))
 
   @overload(QObject, str, QQmlEngine)
   @overload(NoneType, str, QQmlEngine)
@@ -1019,10 +1011,10 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlEngine
     #      *a2)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP10QQmlEngine',
-        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
-    ))
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2)))
 
   @overload(THIS)
   def __init__(self, a0: QQmlProperty) -> None:
@@ -1040,9 +1032,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQmlProperty::QQmlProperty(const QQmlProperty &a0)
-    self._noteCreation(QQmlProperty, lambda: Rituals.call(
-        'ritual_ZN12QQmlPropertyC1ERKS_', self._valueOf(a0),
-    ))
+    self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN12QQmlPropertyC1ERKS_', self._valueOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

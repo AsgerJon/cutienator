@@ -141,9 +141,9 @@ class QAudioDeviceDerived(QAudioDevice):
     https://doc.qt.io/qt-6/qtmultimediaprivate-qaudiodevicederived.html
     """
     #  QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived()
-    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.call(
-        'ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1Ev',
-    ))
+    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
+        'ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QAudioDeviceDerived) -> None:
@@ -165,10 +165,10 @@ class QAudioDeviceDerived(QAudioDevice):
     """
     #  QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived(const
     #      QtMultimediaPrivate::QAudioDeviceDerived &other)
-    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.call(
+    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.callFrom(
+        'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

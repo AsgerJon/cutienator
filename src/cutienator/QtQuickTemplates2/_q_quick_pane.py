@@ -131,10 +131,9 @@ class QQuickPane(QQuickControl):
       The text Qt gave back.
     """
     #  QString QQuickPane::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN10QQuickPane2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickPane2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,9 +303,9 @@ class QQuickPane(QQuickControl):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickPane::QQuickPane(QQuickItem *parent)
-    self._noteCreation(QQuickPane, lambda: Rituals.call(
-        'ritual_ZN10QQuickPaneC1EP10QQuickItem', self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickPane, lambda: Rituals.callFrom(
+        'QtQuickTemplates2', 'ritual_ZN10QQuickPaneC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   @overload(QQuickPanePrivate, QQuickItem)
   @overload(QQuickPanePrivate, NoneType)
@@ -333,10 +332,10 @@ class QQuickPane(QQuickControl):
       object.
     """
     #  QQuickPane::QQuickPane(QQuickPanePrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickPane, lambda: Rituals.call(
+    self._noteCreation(QQuickPane, lambda: Rituals.callFrom(
+        'QtQuickTemplates2',
         'ritual_ZN10QQuickPaneC1ER17QQuickPanePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
+        self._addressOf(dd), self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

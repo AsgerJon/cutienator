@@ -197,9 +197,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  QPalettePrivate::Data::Data(const Data &other)
-      self._noteCreation(QPalettePrivate.Data, lambda: Rituals.call(
-          'ritual_ZN15QPalettePrivate4DataC1ERKS0_', self._valueOf(other),
-      ))
+      self._noteCreation(QPalettePrivate.Data, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN15QPalettePrivate4DataC1ERKS0_',
+          self._valueOf(other)))
 
     @overload()
     def __init__(self) -> None:
@@ -210,9 +210,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qpaletteprivate-data.html#Data
       """
       #  QPalettePrivate::Data::Data()
-      self._noteCreation(QPalettePrivate.Data, lambda: Rituals.call(
-          'ritual_ZN15QPalettePrivate4DataC1Ev',
-      ))
+      self._noteCreation(QPalettePrivate.Data, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN15QPalettePrivate4DataC1Ev'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,11 +255,10 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPalette::ResolveMask
     #      QPalettePrivate::colorRoleOffset(QPalette::ColorGroup colorGroup)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPalettePrivate15colorRoleOffsetEN8QPalette10ColorGroup'
-        'E',
-        colorGroup.value,
-    )
+        'E', colorGroup.value)
 
   @staticmethod
   @overload(QPalette.ColorGroup, QPalette.ColorRole)
@@ -287,11 +285,10 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     #  QPalette::ResolveMask
     #      QPalettePrivate::bitPosition(QPalette::ColorGroup colorGroup,
     #      QPalette::ColorRole colorRole)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QPalettePrivate11bitPositionEN8QPalette10ColorGroupENS0'
-        '_9ColorRoleE',
-        colorGroup.value, colorRole.value,
-    )
+        '_9ColorRoleE', colorGroup.value, colorRole.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,9 +430,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qpaletteprivate.html#QPalettePrivate
     """
     #  QPalettePrivate::QPalettePrivate()
-    self._noteCreation(QPalettePrivate, lambda: Rituals.call(
-        'ritual_ZN15QPalettePrivateC1Ev',
-    ))
+    self._noteCreation(QPalettePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPalettePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QPalettePrivate) -> None:
@@ -454,9 +450,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QPalettePrivate::QPalettePrivate(const QPalettePrivate &other)
-    self._noteCreation(QPalettePrivate, lambda: Rituals.call(
-        'ritual_ZN15QPalettePrivateC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QPalettePrivate, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QPalettePrivateC1ERKS_', self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

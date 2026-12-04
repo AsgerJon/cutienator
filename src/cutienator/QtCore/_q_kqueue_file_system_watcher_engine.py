@@ -128,10 +128,9 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QString QKqueueFileSystemWatcherEngine::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
-        'ritual_ZN30QKqueueFileSystemWatcherEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN30QKqueueFileSystemWatcherEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(QObject)
@@ -162,10 +161,10 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QKqueueFileSystemWatcherEngine
     #      *QKqueueFileSystemWatcherEngine::create(QObject *parent)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtCore',
         'ritual_ZN30QKqueueFileSystemWatcherEngine6createEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
-    )
+        CuteMixin._addressOf(parent, 'QObject'))
     return QKqueueFileSystemWatcherEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,10 +282,11 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QKqueueFileSystemWatcherEngine::QKqueueFileSystemWatcherEngine(int
     #      kqfd, QObject *parent)
-    self._noteCreation(QKqueueFileSystemWatcherEngine, lambda: Rituals.call(
-        'ritual_ZN30QKqueueFileSystemWatcherEngineC1EiP7QObject',
-        kqfd, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QKqueueFileSystemWatcherEngine, lambda: Rituals.callFrom(
+            'QtCore',
+            'ritual_ZN30QKqueueFileSystemWatcherEngineC1EiP7QObject', kqfd,
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

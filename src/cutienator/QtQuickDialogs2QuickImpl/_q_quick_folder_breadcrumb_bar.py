@@ -141,10 +141,10 @@ class QQuickFolderBreadcrumbBar(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickFolderBreadcrumbBar::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickFolderBreadcrumbBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,10 +478,10 @@ class QQuickFolderBreadcrumbBar(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickFolderBreadcrumbBar::QQuickFolderBreadcrumbBar(QQuickItem
     #      *parent)
-    self._noteCreation(QQuickFolderBreadcrumbBar, lambda: Rituals.call(
+    self._noteCreation(QQuickFolderBreadcrumbBar, lambda: Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickFolderBreadcrumbBarC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

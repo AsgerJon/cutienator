@@ -414,9 +414,9 @@ class ClassData(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QRemoteObjectInternalTypes::ClassData::ClassData(bool _isSource)
-    self._noteCreation(ClassData, lambda: Rituals.call(
-        'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1Eb', _isSource,
-    ))
+    self._noteCreation(ClassData, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1Eb', _isSource))
 
   @overload(THIS)
   def __init__(self, other: ClassData) -> None:
@@ -438,10 +438,10 @@ class ClassData(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectInternalTypes::ClassData::ClassData(const
     #      QRemoteObjectInternalTypes::ClassData &other)
-    self._noteCreation(ClassData, lambda: Rituals.call(
+    self._noteCreation(ClassData, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

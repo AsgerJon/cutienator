@@ -178,10 +178,9 @@ class QAction(QObject):
       The text Qt gave back.
     """
     #  QString QAction::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN7QAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QAction2trEPKcS1_i', CuteMixin._bytesOf(s),
+        CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1048,9 +1047,9 @@ class QAction(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAction::QAction(QObject *parent)
-    self._noteCreation(QAction, lambda: Rituals.call(
-        'ritual_ZN7QActionC1EP7QObject', self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QActionC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -1073,10 +1072,9 @@ class QAction(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAction::QAction(const QString &text, QObject *parent)
-    self._noteCreation(QAction, lambda: Rituals.call(
-        'ritual_ZN7QActionC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QActionC1ERK7QStringP7QObject', text,
+        self._addressOf(parent, 'QObject')))
 
   @overload(QIcon, str)
   @overload(QIcon, str, QObject)
@@ -1108,10 +1106,9 @@ class QAction(QObject):
     """
     #  QAction::QAction(const QIcon &icon, const QString &text, QObject
     #      *parent)
-    self._noteCreation(QAction, lambda: Rituals.call(
-        'ritual_ZN7QActionC1ERK5QIconRK7QStringP7QObject',
-        self._valueOf(icon), text, self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QActionC1ERK5QIconRK7QStringP7QObject',
+        self._valueOf(icon), text, self._addressOf(parent, 'QObject')))
 
   @overload(QActionPrivate, QObject)
   @overload(QActionPrivate, NoneType)
@@ -1134,10 +1131,9 @@ class QAction(QObject):
       object.
     """
     #  QAction::QAction(QActionPrivate &dd, QObject *parent)
-    self._noteCreation(QAction, lambda: Rituals.call(
-        'ritual_ZN7QActionC1ER14QActionPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QAction, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN7QActionC1ER14QActionPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

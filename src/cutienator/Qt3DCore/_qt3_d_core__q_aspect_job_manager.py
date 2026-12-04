@@ -130,10 +130,9 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     """
     #  QString Qt3DCore::QAspectJobManager::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore17QAspectJobManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17QAspectJobManager2trEPKcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def idealThreadCount() -> int:
@@ -144,9 +143,9 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     https://doc.qt.io/qt-6/qt3dcore-qaspectjobmanager.html#idealThreadCount
     """
     #  int Qt3DCore::QAspectJobManager::idealThreadCount()
-    return Rituals.call(
-        'ritual_ZN8Qt3DCore17QAspectJobManager16idealThreadCountEv',
-    )
+    return Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore17QAspectJobManager16idealThreadCountEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,10 +300,10 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
       object. May be left out, as in Qt: it is then None.
     """
     #  Qt3DCore::QAspectJobManager::QAspectJobManager(QAspectManager *parent)
-    self._noteCreation(QAspectJobManager, lambda: Rituals.call(
+    self._noteCreation(QAspectJobManager, lambda: Rituals.callFrom(
+        'Qt3DCore',
         'ritual_ZN8Qt3DCore17QAspectJobManagerC1EPNS_14QAspectManagerE',
-        self._addressOf(parent),
-    ))
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -149,10 +149,9 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     """
     #  QString DeclarativeSplineSeries::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN23DeclarativeSplineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN23DeclarativeSplineSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   @overload(int, QObject)
@@ -184,11 +183,11 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     """
     #  void DeclarativeSplineSeries::appendDeclarativeChildren(
     #      QQmlListProperty<QObject> *list, QObject *element)
-    Rituals.call(
+    Rituals.callFrom(
+        'QtChartsQml',
         'ritual_ZN23DeclarativeSplineSeries25appendDeclarativeChildrenEP16Q'
-        'QmlListPropertyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(element, 'QObject'),
-    )
+        'QmlListPropertyI7QObjectEPS1_', list,
+        CuteMixin._addressOf(element, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,10 +567,9 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
       object. May be left out, as in Qt: it is then None.
     """
     #  DeclarativeSplineSeries::DeclarativeSplineSeries(QObject *parent)
-    self._noteCreation(DeclarativeSplineSeries, lambda: Rituals.call(
-        'ritual_ZN23DeclarativeSplineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(DeclarativeSplineSeries, lambda: Rituals.callFrom(
+        'QtChartsQml', 'ritual_ZN23DeclarativeSplineSeriesC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

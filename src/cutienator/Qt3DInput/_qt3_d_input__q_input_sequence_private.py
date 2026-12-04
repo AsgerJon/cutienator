@@ -210,9 +210,8 @@ class QInputSequencePrivate(Qt3DInput.QAbstractActionInputPrivate):
     https://doc.qt.io/qt-6/qt3dinput-qinputsequenceprivate.html
     """
     #  Qt3DInput::QInputSequencePrivate::QInputSequencePrivate()
-    self._noteCreation(QInputSequencePrivate, lambda: Rituals.call(
-        'ritual_ZN9Qt3DInput21QInputSequencePrivateC1Ev',
-    ))
+    self._noteCreation(QInputSequencePrivate, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_ZN9Qt3DInput21QInputSequencePrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

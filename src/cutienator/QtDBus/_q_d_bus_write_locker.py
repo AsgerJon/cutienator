@@ -215,11 +215,10 @@ class QDBusWriteLocker(QDBusLockerBase):
     """
     #  QDBusWriteLocker::QDBusWriteLocker(ThreadAction a,
     #      QDBusConnectionPrivate *s)
-    self._noteCreation(QDBusWriteLocker, lambda: Rituals.call(
+    self._noteCreation(QDBusWriteLocker, lambda: Rituals.callFrom(
+        'QtDBus',
         'ritual_ZN16QDBusWriteLockerC1E12ThreadActionP22QDBusConnectionPriv'
-        'ate',
-        a.value, self._addressOf(s),
-    ))
+        'ate', a.value, self._addressOf(s)))
 
   @overload(THIS)
   def __init__(self, other: QDBusWriteLocker) -> None:
@@ -238,9 +237,9 @@ class QDBusWriteLocker(QDBusLockerBase):
       Python's own.
     """
     #  QDBusWriteLocker::QDBusWriteLocker(const QDBusWriteLocker &other)
-    self._noteCreation(QDBusWriteLocker, lambda: Rituals.call(
-        'ritual_ZN16QDBusWriteLockerC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QDBusWriteLocker, lambda: Rituals.callFrom(
+        'QtDBus', 'ritual_ZN16QDBusWriteLockerC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

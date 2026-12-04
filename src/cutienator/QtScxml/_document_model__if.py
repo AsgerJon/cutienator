@@ -162,10 +162,9 @@ class If(DocumentModel.Instruction):
       which stays Python's own.
     """
     #  DocumentModel::If::If(const XmlLocation &xmlLocation)
-    self._noteCreation(If, lambda: Rituals.call(
-        'ritual_ZN13DocumentModel2IfC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation),
-    ))
+    self._noteCreation(If, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN13DocumentModel2IfC1ERKNS_11XmlLocationE',
+        self._valueOf(xmlLocation)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

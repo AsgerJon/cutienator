@@ -110,11 +110,11 @@ class LoadingInfo(CuteMixin, metaclass=MetaCute):
     #  QWebViewLoadingInfo QWebViewFactory::LoadingInfo::create(const QUrl
     #      &url, QWebViewLoadingInfo::LoadStatus status, const QString
     #      &errorString)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtWebView',
         'ritual_ZN15QWebViewFactory11LoadingInfo6createERK4QUrlN19QWebViewL'
-        'oadingInfo10LoadStatusERK7QString',
-        CuteMixin._valueOf(url), status.value, errorString,
-    )
+        'oadingInfo10LoadStatusERK7QString', CuteMixin._valueOf(url),
+        status.value, errorString)
     return QWebViewLoadingInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,9 +181,8 @@ class LoadingInfo(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebviewfactory-loadinginfo.html#LoadingInfo
     """
     #  QWebViewFactory::LoadingInfo::LoadingInfo()
-    self._noteCreation(LoadingInfo, lambda: Rituals.call(
-        'ritual_ZN15QWebViewFactory11LoadingInfoC1Ev',
-    ))
+    self._noteCreation(LoadingInfo, lambda: Rituals.callFrom(
+        'QtWebView', 'ritual_ZN15QWebViewFactory11LoadingInfoC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: LoadingInfo) -> None:
@@ -204,10 +203,9 @@ class LoadingInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebViewFactory::LoadingInfo::LoadingInfo(const
     #      QWebViewFactory::LoadingInfo &other)
-    self._noteCreation(LoadingInfo, lambda: Rituals.call(
-        'ritual_ZN15QWebViewFactory11LoadingInfoC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(LoadingInfo, lambda: Rituals.callFrom(
+        'QtWebView', 'ritual_ZN15QWebViewFactory11LoadingInfoC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

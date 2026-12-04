@@ -134,11 +134,10 @@ class QQuick3DShaderUtilsRenderPassDepthStencilAttachment(QQuick3DShaderUtilsRen
     """
     #  QString QQuick3DShaderUtilsRenderPassDepthStencilAttachment::tr(const
     #      char *s, const char *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtQuick3D',
         'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthStencilAttachment2trE'
-        'PKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        'PKcS1_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,10 +220,11 @@ class QQuick3DShaderUtilsRenderPassDepthStencilAttachment(QQuick3DShaderUtilsRen
     #  QQuick3DShaderUtilsRenderPassDepthStencilAttachment::
     #      QQuick3DShaderUtilsRenderPassDepthStencilAttachment()
     self._noteCreation(
-        QQuick3DShaderUtilsRenderPassDepthStencilAttachment, lambda: Rituals.call(
+        QQuick3DShaderUtilsRenderPassDepthStencilAttachment,
+        lambda: Rituals.callFrom(
+            'QtQuick3D',
             'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthStencilAttachment'
-            'C1Ev',
-        ))
+            'C1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

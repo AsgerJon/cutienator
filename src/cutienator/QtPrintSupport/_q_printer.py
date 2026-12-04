@@ -1115,9 +1115,9 @@ class QPrinter(QPagedPaintDevice):
       PrinterMode.ScreenResolution.
     """
     #  QPrinter::QPrinter(PrinterMode mode)
-    self._noteCreation(QPrinter, lambda: Rituals.call(
-        'ritual_ZN8QPrinterC1ENS_11PrinterModeE', mode.value,
-    ))
+    self._noteCreation(QPrinter, lambda: Rituals.callFrom(
+        'QtPrintSupport', 'ritual_ZN8QPrinterC1ENS_11PrinterModeE',
+        mode.value))
 
   @overload(QPrinterInfo)
   @overload(QPrinterInfo, PrinterMode)
@@ -1144,10 +1144,10 @@ class QPrinter(QPagedPaintDevice):
       PrinterMode.ScreenResolution.
     """
     #  QPrinter::QPrinter(const QPrinterInfo &printer, PrinterMode mode)
-    self._noteCreation(QPrinter, lambda: Rituals.call(
+    self._noteCreation(QPrinter, lambda: Rituals.callFrom(
+        'QtPrintSupport',
         'ritual_ZN8QPrinterC1ERK12QPrinterInfoNS_11PrinterModeE',
-        self._valueOf(printer), mode.value,
-    ))
+        self._valueOf(printer), mode.value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

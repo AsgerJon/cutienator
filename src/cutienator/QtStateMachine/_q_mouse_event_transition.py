@@ -134,10 +134,9 @@ class QMouseEventTransition(QEventTransition):
       The text Qt gave back.
     """
     #  QString QMouseEventTransition::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN21QMouseEventTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN21QMouseEventTransition2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,10 +351,9 @@ class QMouseEventTransition(QEventTransition):
       object. May be left out, as in Qt: it is then None.
     """
     #  QMouseEventTransition::QMouseEventTransition(QState *sourceState)
-    self._noteCreation(QMouseEventTransition, lambda: Rituals.call(
-        'ritual_ZN21QMouseEventTransitionC1EP6QState',
-        self._addressOf(sourceState),
-    ))
+    self._noteCreation(QMouseEventTransition, lambda: Rituals.callFrom(
+        'QtStateMachine', 'ritual_ZN21QMouseEventTransitionC1EP6QState',
+        self._addressOf(sourceState)))
 
   @overload(QObject, QEvent.Type, Qt.MouseButton)
   @overload(NoneType, QEvent.Type, Qt.MouseButton)
@@ -398,12 +396,11 @@ class QMouseEventTransition(QEventTransition):
     """
     #  QMouseEventTransition::QMouseEventTransition(QObject *object,
     #      QEvent::Type type, Qt::MouseButton button, QState *sourceState)
-    self._noteCreation(QMouseEventTransition, lambda: Rituals.call(
+    self._noteCreation(QMouseEventTransition, lambda: Rituals.callFrom(
+        'QtStateMachine',
         'ritual_ZN21QMouseEventTransitionC1EP7QObjectN6QEvent4TypeEN2Qt11Mo'
-        'useButtonEP6QState',
-        self._addressOf(object, 'QObject'), type.value, button.value,
-        self._addressOf(sourceState),
-    ))
+        'useButtonEP6QState', self._addressOf(object, 'QObject'), type.value,
+        button.value, self._addressOf(sourceState)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

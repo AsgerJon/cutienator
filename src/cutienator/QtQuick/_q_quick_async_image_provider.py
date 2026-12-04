@@ -159,9 +159,8 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
     https://doc.qt.io/qt-6/qquickasyncimageprovider.html
     """
     #  QQuickAsyncImageProvider::QQuickAsyncImageProvider()
-    self._noteCreation(QQuickAsyncImageProvider, lambda: Rituals.call(
-        'ritual_ZN24QQuickAsyncImageProviderC1Ev',
-    ))
+    self._noteCreation(QQuickAsyncImageProvider, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN24QQuickAsyncImageProviderC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

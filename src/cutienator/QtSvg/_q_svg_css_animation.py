@@ -130,9 +130,8 @@ class QSvgCssAnimation(QSvgAbstractAnimation):
     https://doc.qt.io/qt-6/qsvgcssanimation.html#QSvgCssAnimation
     """
     #  QSvgCssAnimation::QSvgCssAnimation()
-    self._noteCreation(QSvgCssAnimation, lambda: Rituals.call(
-        'ritual_ZN16QSvgCssAnimationC1Ev',
-    ))
+    self._noteCreation(QSvgCssAnimation, lambda: Rituals.callFrom(
+        'QtSvg', 'ritual_ZN16QSvgCssAnimationC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

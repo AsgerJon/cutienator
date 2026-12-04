@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand: the rituals of Qt's lists of lists that hold no",
+    "class, as QList<QStringList>. See q_list_of_lists.cpp."
+  ],
+  "sigils": {
+    "ritual_list_make_QList_QString": ["address"],
+    "ritual_list_add_QList_QString": ["nothing", "address", "address"],
+    "ritual_list_size_QList_QString": ["long long", "address"],
+    "ritual_list_at_QList_QString": ["address", "address", "long long"],
+    "ritual_list_drop_QList_QString": ["nothing", "address"]
+  }
+}

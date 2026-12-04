@@ -307,9 +307,9 @@ class QTextureDataUpdatePrivate(QSharedData):
     https://doc.qt.io/qt-6/qt3drender-qtexturedataupdateprivate.html
     """
     #  Qt3DRender::QTextureDataUpdatePrivate::QTextureDataUpdatePrivate()
-    self._noteCreation(QTextureDataUpdatePrivate, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1Ev',
-    ))
+    self._noteCreation(QTextureDataUpdatePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QTextureDataUpdatePrivate) -> None:
@@ -331,10 +331,10 @@ class QTextureDataUpdatePrivate(QSharedData):
     """
     #  Qt3DRender::QTextureDataUpdatePrivate::QTextureDataUpdatePrivate(const
     #      Qt3DRender::QTextureDataUpdatePrivate &other)
-    self._noteCreation(QTextureDataUpdatePrivate, lambda: Rituals.call(
+    self._noteCreation(QTextureDataUpdatePrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1ERKS0_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

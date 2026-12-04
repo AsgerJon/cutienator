@@ -71,7 +71,8 @@ class QJulianCalendar(QRomanCalendar):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QJulianCalendar::nameList()
-    address = Rituals.call('ritual_ZN15QJulianCalendar8nameListEv')
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJulianCalendar8nameListEv')
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,9 +234,8 @@ class QJulianCalendar(QRomanCalendar):
     https://doc.qt.io/qt-6/qjuliancalendar.html#QJulianCalendar
     """
     #  QJulianCalendar::QJulianCalendar()
-    self._noteCreation(QJulianCalendar, lambda: Rituals.call(
-        'ritual_ZN15QJulianCalendarC1Ev',
-    ))
+    self._noteCreation(QJulianCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN15QJulianCalendarC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

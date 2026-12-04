@@ -291,12 +291,11 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlV4Function::QQmlV4Function(QV4::CallData *callData, QV4::Value
     #      *retVal, QV4::ExecutionEngine *e)
-    self._noteCreation(QQmlV4Function, lambda: Rituals.call(
+    self._noteCreation(QQmlV4Function, lambda: Rituals.callFrom(
+        'QtQml',
         'ritual_ZN14QQmlV4FunctionC1EPN3QV48CallDataEPNS0_5ValueEPNS0_15Exe'
-        'cutionEngineE',
-        self._addressOf(callData), self._addressOf(retVal),
-        self._addressOf(e),
-    ))
+        'cutionEngineE', self._addressOf(callData), self._addressOf(retVal),
+        self._addressOf(e)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

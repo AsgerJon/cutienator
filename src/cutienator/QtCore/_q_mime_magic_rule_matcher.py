@@ -337,9 +337,9 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const QString &mime,
     #      unsigned int priority)
-    self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.call(
-        'ritual_ZN21QMimeMagicRuleMatcherC1ERK7QStringj', mime, priority,
-    ))
+    self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QMimeMagicRuleMatcherC1ERK7QStringj', mime,
+        priority))
 
   @overload(THIS)
   def __init__(self, other: QMimeMagicRuleMatcher) -> None:
@@ -360,9 +360,9 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const
     #      QMimeMagicRuleMatcher &other)
-    self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.call(
-        'ritual_ZN21QMimeMagicRuleMatcherC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN21QMimeMagicRuleMatcherC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

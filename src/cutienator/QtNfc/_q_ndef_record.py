@@ -371,9 +371,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#QNdefRecord
     """
     #  QNdefRecord::QNdefRecord()
-    self._noteCreation(QNdefRecord, lambda: Rituals.call(
-        'ritual_ZN11QNdefRecordC1Ev',
-    ))
+    self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN11QNdefRecordC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QNdefRecord) -> None:
@@ -391,9 +390,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other)
-    self._noteCreation(QNdefRecord, lambda: Rituals.call(
-        'ritual_ZN11QNdefRecordC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_', self._valueOf(other)))
 
   @overload(THIS, TypeNameFormat, QByteArray)
   def __init__(
@@ -425,10 +423,10 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
     #      typeNameFormat, const QByteArray &type)
-    self._noteCreation(QNdefRecord, lambda: Rituals.call(
+    self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
+        'QtNfc',
         'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatERK10QByteArray',
-        self._valueOf(other), typeNameFormat.value, self._valueOf(type),
-    ))
+        self._valueOf(other), typeNameFormat.value, self._valueOf(type)))
 
   @overload(THIS, TypeNameFormat)
   def __init__(
@@ -455,10 +453,9 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
     #      typeNameFormat)
-    self._noteCreation(QNdefRecord, lambda: Rituals.call(
-        'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatE',
-        self._valueOf(other), typeNameFormat.value,
-    ))
+    self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
+        'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatE',
+        self._valueOf(other), typeNameFormat.value))
 
   @overload(TypeNameFormat, QByteArray)
   def __init__(
@@ -485,10 +482,10 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(TypeNameFormat typeNameFormat, const
     #      QByteArray &type)
-    self._noteCreation(QNdefRecord, lambda: Rituals.call(
+    self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
+        'QtNfc',
         'ritual_ZN11QNdefRecordC1ENS_14TypeNameFormatERK10QByteArray',
-        typeNameFormat.value, self._valueOf(type),
-    ))
+        typeNameFormat.value, self._valueOf(type)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

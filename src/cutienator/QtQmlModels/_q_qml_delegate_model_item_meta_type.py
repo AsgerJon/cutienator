@@ -349,12 +349,13 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlDelegateModelItemMetaType::QQmlDelegateModelItemMetaType(
     #      QV4::ExecutionEngine *engine, QQmlDelegateModel *model, const
     #      QStringList &groupNames)
-    self._noteCreation(QQmlDelegateModelItemMetaType, lambda: Rituals.call(
-        'ritual_ZN29QQmlDelegateModelItemMetaTypeC1EPN3QV415ExecutionEngine'
-        'EP17QQmlDelegateModelRK5QListI7QStringE',
-        self._addressOf(engine), self._addressOf(model),
-        self._valueOf(groupNames),
-    ))
+    self._noteCreation(
+        QQmlDelegateModelItemMetaType, lambda: Rituals.callFrom(
+            'QtQmlModels',
+            'ritual_ZN29QQmlDelegateModelItemMetaTypeC1EPN3QV415ExecutionEng'
+            'ine' 'EP17QQmlDelegateModelRK5QListI7QStringE',
+            self._addressOf(engine), self._addressOf(model),
+            self._valueOf(groupNames)))
 
   @overload(WAIT['QV4.ExecutionEngine'], QQmlTableInstanceModel)
   @overload(WAIT['QV4.ExecutionEngine'], NoneType)
@@ -387,11 +388,12 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateModelItemMetaType::QQmlDelegateModelItemMetaType(
     #      QV4::ExecutionEngine *engine, QQmlTableInstanceModel *model)
-    self._noteCreation(QQmlDelegateModelItemMetaType, lambda: Rituals.call(
-        'ritual_ZN29QQmlDelegateModelItemMetaTypeC1EPN3QV415ExecutionEngine'
-        'EP22QQmlTableInstanceModel',
-        self._addressOf(engine), self._addressOf(model),
-    ))
+    self._noteCreation(
+        QQmlDelegateModelItemMetaType, lambda: Rituals.callFrom(
+            'QtQmlModels',
+            'ritual_ZN29QQmlDelegateModelItemMetaTypeC1EPN3QV415ExecutionEng'
+            'ine' 'EP22QQmlTableInstanceModel', self._addressOf(engine),
+            self._addressOf(model)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

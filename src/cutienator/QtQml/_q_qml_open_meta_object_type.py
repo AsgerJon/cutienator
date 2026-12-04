@@ -226,10 +226,9 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlOpenMetaObjectType::QQmlOpenMetaObjectType(const QMetaObject
     #      *base)
-    self._noteCreation(QQmlOpenMetaObjectType, lambda: Rituals.call(
-        'ritual_ZN22QQmlOpenMetaObjectTypeC1EPK11QMetaObject',
-        self._addressOf(base, 'QMetaObject'),
-    ))
+    self._noteCreation(QQmlOpenMetaObjectType, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN22QQmlOpenMetaObjectTypeC1EPK11QMetaObject',
+        self._addressOf(base, 'QMetaObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

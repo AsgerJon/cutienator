@@ -215,10 +215,10 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSoftwareHelpers::QTileRules::QTileRules(Qt::TileRule
     #      horizontalRule, Qt::TileRule verticalRule)
-    self._noteCreation(QTileRules, lambda: Rituals.call(
+    self._noteCreation(QTileRules, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1EN2Qt8TileRuleES2_',
-        horizontalRule.value, verticalRule.value,
-    ))
+        horizontalRule.value, verticalRule.value))
 
   @overload()
   @overload(Qt.TileRule)
@@ -239,10 +239,10 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
       Qt.TileRule.StretchTile.
     """
     #  QSGSoftwareHelpers::QTileRules::QTileRules(Qt::TileRule rule)
-    self._noteCreation(QTileRules, lambda: Rituals.call(
+    self._noteCreation(QTileRules, lambda: Rituals.callFrom(
+        'QtQuick',
         'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1EN2Qt8TileRuleE',
-        rule.value,
-    ))
+        rule.value))
 
   @overload(THIS)
   def __init__(self, other: QTileRules) -> None:
@@ -264,10 +264,9 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSoftwareHelpers::QTileRules::QTileRules(const
     #      QSGSoftwareHelpers::QTileRules &other)
-    self._noteCreation(QTileRules, lambda: Rituals.call(
-        'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QTileRules, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

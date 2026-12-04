@@ -161,10 +161,10 @@ class QSSGShaderKeyShadowSoftness(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderKeyShadowSoftness::QSSGShaderKeyShadowSoftness(const char
     #      *inName)
-    self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.call(
+    self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGShaderKeyShadowSoftnessC1EPKc',
-        self._bytesOf(inName),
-    ))
+        self._bytesOf(inName)))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyShadowSoftness) -> None:
@@ -185,10 +185,10 @@ class QSSGShaderKeyShadowSoftness(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderKeyShadowSoftness::QSSGShaderKeyShadowSoftness(const
     #      QSSGShaderKeyShadowSoftness &other)
-    self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.call(
+    self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGShaderKeyShadowSoftnessC1ERKS_',
-        self._valueOf(other),
-    ))
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

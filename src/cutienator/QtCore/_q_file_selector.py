@@ -121,10 +121,9 @@ class QFileSelector(QObject):
       The text Qt gave back.
     """
     #  QString QFileSelector::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN13QFileSelector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFileSelector2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,10 +310,9 @@ class QFileSelector(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QFileSelector::QFileSelector(QObject *parent)
-    self._noteCreation(QFileSelector, lambda: Rituals.call(
-        'ritual_ZN13QFileSelectorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QFileSelector, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QFileSelectorC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

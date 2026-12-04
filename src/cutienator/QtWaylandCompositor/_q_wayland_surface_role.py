@@ -180,9 +180,9 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QWaylandSurfaceRole::QWaylandSurfaceRole(const QByteArray &n)
-    self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.call(
-        'ritual_ZN19QWaylandSurfaceRoleC1ERK10QByteArray', self._valueOf(n),
-    ))
+    self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.callFrom(
+        'QtWaylandCompositor',
+        'ritual_ZN19QWaylandSurfaceRoleC1ERK10QByteArray', self._valueOf(n)))
 
   @overload(THIS)
   def __init__(self, other: QWaylandSurfaceRole) -> None:
@@ -203,9 +203,9 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandSurfaceRole::QWaylandSurfaceRole(const QWaylandSurfaceRole
     #      &other)
-    self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.call(
-        'ritual_ZN19QWaylandSurfaceRoleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.callFrom(
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandSurfaceRoleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -224,9 +224,8 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qqmlprivate-aotcompiledfunction.html
     """
     #  QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction()
-    self._noteCreation(AOTCompiledFunction, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1Ev',
-    ))
+    self._noteCreation(AOTCompiledFunction, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: AOTCompiledFunction) -> None:
@@ -248,10 +247,9 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction(const
     #      QQmlPrivate::AOTCompiledFunction &other)
-    self._noteCreation(AOTCompiledFunction, lambda: Rituals.call(
-        'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1ERKS0_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(AOTCompiledFunction, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1ERKS0_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -352,10 +352,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
     #  QDebug operator<<(QDebug debug, const QOpcUaGenericStructValue &s)
-    address = Rituals.call(
-        'ritual_Zls6QDebugRK24QOpcUaGenericStructValue',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
-    )
+    address = Rituals.callFrom(
+        'QtOpcUa', 'ritual_Zls6QDebugRK24QOpcUaGenericStructValue',
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -386,10 +385,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QOpcUaGenericStructValue &lhs, const
     #      QOpcUaGenericStructValue &rhs)
-    return Rituals.call(
-        'ritual_ZeqRK24QOpcUaGenericStructValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZeqRK24QOpcUaGenericStructValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -418,10 +416,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QOpcUaGenericStructValue &lhs, const
     #      QOpcUaGenericStructValue &rhs)
-    return Rituals.call(
-        'ritual_ZneRK24QOpcUaGenericStructValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-    )
+    return Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZneRK24QOpcUaGenericStructValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -447,9 +444,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qopcuagenericstructvalue.html
     """
     #  QOpcUaGenericStructValue::QOpcUaGenericStructValue()
-    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaGenericStructValueC1Ev',
-    ))
+    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1Ev'))
 
   @overload(str, str, QOpcUaStructureDefinition)
   def __init__(
@@ -483,11 +479,10 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #  QOpcUaGenericStructValue::QOpcUaGenericStructValue(const QString
     #      &typeName, const QString &typeId, const QOpcUaStructureDefinition
     #      &definition)
-    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.call(
+    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN24QOpcUaGenericStructValueC1ERK7QStringS2_RK25QOpcUaStruc'
-        'tureDefinition',
-        typeName, typeId, self._valueOf(definition),
-    ))
+        'tureDefinition', typeName, typeId, self._valueOf(definition)))
 
   @overload(str, str, QOpcUaStructureDefinition, QHash[str, QVariant])
   def __init__(
@@ -528,11 +523,11 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #  QOpcUaGenericStructValue::QOpcUaGenericStructValue(const QString
     #      &typeName, const QString &typeId, const QOpcUaStructureDefinition
     #      &definition, const QHash<QString, QVariant> &fields)
-    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.call(
+    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
+        'QtOpcUa',
         'ritual_ZN24QOpcUaGenericStructValueC1ERK7QStringS2_RK25QOpcUaStruc'
-        'tureDefinitionRK5QHashIS0_8QVariantE',
-        typeName, typeId, self._valueOf(definition), self._valueOf(fields),
-    ))
+        'tureDefinitionRK5QHashIS0_8QVariantE', typeName, typeId,
+        self._valueOf(definition), self._valueOf(fields)))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaGenericStructValue) -> None:
@@ -553,9 +548,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaGenericStructValue::QOpcUaGenericStructValue(const
     #      QOpcUaGenericStructValue &other)
-    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.call(
-        'ritual_ZN24QOpcUaGenericStructValueC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
+        'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

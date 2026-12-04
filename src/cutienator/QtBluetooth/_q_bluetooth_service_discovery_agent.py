@@ -165,10 +165,10 @@ class QBluetoothServiceDiscoveryAgent(QObject):
     """
     #  QString QBluetoothServiceDiscoveryAgent::tr(const char *s, const char
     #      *c, int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtBluetooth',
         'ritual_ZN31QBluetoothServiceDiscoveryAgent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,10 +487,11 @@ class QBluetoothServiceDiscoveryAgent(QObject):
     """
     #  QBluetoothServiceDiscoveryAgent::QBluetoothServiceDiscoveryAgent(
     #      QObject *parent)
-    self._noteCreation(QBluetoothServiceDiscoveryAgent, lambda: Rituals.call(
-        'ritual_ZN31QBluetoothServiceDiscoveryAgentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QBluetoothServiceDiscoveryAgent, lambda: Rituals.callFrom(
+            'QtBluetooth',
+            'ritual_ZN31QBluetoothServiceDiscoveryAgentC1EP7QObject',
+            self._addressOf(parent, 'QObject')))
 
   @overload(QBluetoothAddress)
   @overload(QBluetoothAddress, QObject)
@@ -522,11 +523,12 @@ class QBluetoothServiceDiscoveryAgent(QObject):
     """
     #  QBluetoothServiceDiscoveryAgent::QBluetoothServiceDiscoveryAgent(const
     #      QBluetoothAddress &deviceAdapter, QObject *parent)
-    self._noteCreation(QBluetoothServiceDiscoveryAgent, lambda: Rituals.call(
-        'ritual_ZN31QBluetoothServiceDiscoveryAgentC1ERK17QBluetoothAddress'
-        'P7QObject',
-        self._valueOf(deviceAdapter), self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(
+        QBluetoothServiceDiscoveryAgent, lambda: Rituals.callFrom(
+            'QtBluetooth',
+            'ritual_ZN31QBluetoothServiceDiscoveryAgentC1ERK17QBluetoothAddr'
+            'ess' 'P7QObject', self._valueOf(deviceAdapter),
+            self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

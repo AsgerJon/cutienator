@@ -620,9 +620,8 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qt3drender-raycasting-qray3d.html#QRay3D
     """
     #  Qt3DRender::RayCasting::QRay3D::QRay3D()
-    self._noteCreation(QRay3D, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1Ev',
-    ))
+    self._noteCreation(QRay3D, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1Ev'))
 
   @overload(QVector3D)
   @overload(QVector3D, QVector3D)
@@ -661,10 +660,10 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     if direction is None:
       from ..QtGui import QVector3D
       direction = QVector3D(0.0, 0.0, 1.0)
-    self._noteCreation(QRay3D, lambda: Rituals.call(
+    self._noteCreation(QRay3D, lambda: Rituals.callFrom(
+        'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERK9QVector3DS4_f',
-        self._valueOf(origin), self._valueOf(direction), distance,
-    ))
+        self._valueOf(origin), self._valueOf(direction), distance))
 
   @overload(THIS)
   def __init__(self, other: QRay3D) -> None:
@@ -686,10 +685,9 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::RayCasting::QRay3D::QRay3D(const
     #      Qt3DRender::RayCasting::QRay3D &other)
-    self._noteCreation(QRay3D, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(QRay3D, lambda: Rituals.callFrom(
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

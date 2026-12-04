@@ -162,10 +162,10 @@ class Settings(QObject):
     """
     #  QString QtVirtualKeyboard::Settings::tr(const char *s, const char *c,
     #      int n)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard8Settings2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def instance() -> Optional[Settings]:
@@ -183,9 +183,9 @@ class Settings(QObject):
       no object.
     """
     #  Settings *QtVirtualKeyboard::Settings::instance()
-    address = Rituals.call(
-        'ritual_ZN17QtVirtualKeyboard8Settings8instanceEv',
-    )
+    address = Rituals.callFrom(
+        'QtVirtualKeyboard',
+        'ritual_ZN17QtVirtualKeyboard8Settings8instanceEv')
     return Settings._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1082,10 +1082,10 @@ class Settings(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QtVirtualKeyboard::Settings::Settings(QObject *parent)
-    self._noteCreation(Settings, lambda: Rituals.call(
+    self._noteCreation(Settings, lambda: Rituals.callFrom(
+        'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard8SettingsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

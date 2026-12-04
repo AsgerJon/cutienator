@@ -196,10 +196,9 @@ class QQuickWebEngineProfile(QObject):
     """
     #  QString QQuickWebEngineProfile::tr(const char *s, const char *c, int
     #      n)
-    return Rituals.call(
-        'ritual_ZN22QQuickWebEngineProfile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN22QQuickWebEngineProfile2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   @staticmethod
   def defaultProfile() -> Optional[QQuickWebEngineProfile]:
@@ -218,9 +217,9 @@ class QQuickWebEngineProfile(QObject):
       no object.
     """
     #  QQuickWebEngineProfile *QQuickWebEngineProfile::defaultProfile()
-    address = Rituals.call(
-        'ritual_ZN22QQuickWebEngineProfile14defaultProfileEv',
-    )
+    address = Rituals.callFrom(
+        'QtWebEngineQuick',
+        'ritual_ZN22QQuickWebEngineProfile14defaultProfileEv')
     return QQuickWebEngineProfile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1164,10 +1163,9 @@ class QQuickWebEngineProfile(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickWebEngineProfile::QQuickWebEngineProfile(QObject *parent)
-    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.call(
-        'ritual_ZN22QQuickWebEngineProfileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineQuick', 'ritual_ZN22QQuickWebEngineProfileC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   @overload(str)
   @overload(str, QObject)
@@ -1197,10 +1195,10 @@ class QQuickWebEngineProfile(QObject):
     """
     #  QQuickWebEngineProfile::QQuickWebEngineProfile(const QString
     #      &storageName, QObject *parent)
-    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.call(
+    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN22QQuickWebEngineProfileC1ERK7QStringP7QObject',
-        storageName, self._addressOf(parent, 'QObject'),
-    ))
+        storageName, self._addressOf(parent, 'QObject')))
 
   @overload(int)
   @overload(int, QObject)
@@ -1235,11 +1233,10 @@ class QQuickWebEngineProfile(QObject):
     """
     #  QQuickWebEngineProfile::QQuickWebEngineProfile(
     #      QQuickWebEngineProfilePrivate *a0, QObject *parent)
-    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.call(
+    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
+        'QtWebEngineQuick',
         'ritual_ZN22QQuickWebEngineProfileC1EP29QQuickWebEngineProfilePriva'
-        'teP7QObject',
-        a0, self._addressOf(parent, 'QObject'),
-    ))
+        'teP7QObject', a0, self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -218,9 +218,10 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
     https://doc.qt.io/qt-6/qssgrenderablesfiltercommand.html
     """
     #  QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand()
-    self._noteCreation(QSSGRenderablesFilterCommand, lambda: Rituals.call(
-        'ritual_ZN28QSSGRenderablesFilterCommandC1Ev',
-    ))
+    self._noteCreation(
+        QSSGRenderablesFilterCommand, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGRenderablesFilterCommandC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderablesFilterCommand) -> None:
@@ -241,10 +242,11 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
     """
     #  QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand(const
     #      QSSGRenderablesFilterCommand &other)
-    self._noteCreation(QSSGRenderablesFilterCommand, lambda: Rituals.call(
-        'ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_',
-        self._valueOf(other),
-    ))
+    self._noteCreation(
+        QSSGRenderablesFilterCommand, lambda: Rituals.callFrom(
+            'QtQuick3DRuntimeRender',
+            'ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_',
+            self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -226,9 +226,8 @@ class QRhiIndirectDrawCommand(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qrhiindirectdrawcommand.html
     """
     #  QRhiIndirectDrawCommand::QRhiIndirectDrawCommand()
-    self._noteCreation(QRhiIndirectDrawCommand, lambda: Rituals.call(
-        'ritual_ZN23QRhiIndirectDrawCommandC1Ev',
-    ))
+    self._noteCreation(QRhiIndirectDrawCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiIndirectDrawCommandC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QRhiIndirectDrawCommand) -> None:
@@ -249,9 +248,9 @@ class QRhiIndirectDrawCommand(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiIndirectDrawCommand::QRhiIndirectDrawCommand(const
     #      QRhiIndirectDrawCommand &other)
-    self._noteCreation(QRhiIndirectDrawCommand, lambda: Rituals.call(
-        'ritual_ZN23QRhiIndirectDrawCommandC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QRhiIndirectDrawCommand, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN23QRhiIndirectDrawCommandC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -109,9 +109,8 @@ class QWebViewSettingsPrivate(QWebViewSettings):
     https://doc.qt.io/qt-6/qwebviewsettingsprivate.html
     """
     #  QWebViewSettingsPrivate::QWebViewSettingsPrivate()
-    self._noteCreation(QWebViewSettingsPrivate, lambda: Rituals.call(
-        'ritual_ZN23QWebViewSettingsPrivateC1Ev',
-    ))
+    self._noteCreation(QWebViewSettingsPrivate, lambda: Rituals.callFrom(
+        'QtWebView', 'ritual_ZN23QWebViewSettingsPrivateC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

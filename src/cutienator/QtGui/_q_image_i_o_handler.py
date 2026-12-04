@@ -161,11 +161,11 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     """
     #  bool QImageIOHandler::allocateImage(QSize size, QImage::Format format,
     #      QImage *image)
-    return Rituals.call(
+    return Rituals.callFrom(
+        'QtGui',
         'ritual_ZN15QImageIOHandler13allocateImageE5QSizeN6QImage6FormatEPS'
-        '1_',
-        CuteMixin._valueOf(size), format.value, CuteMixin._addressOf(image),
-    )
+        '1_', CuteMixin._valueOf(size), format.value,
+        CuteMixin._addressOf(image))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,9 +538,8 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qimageiohandler.html#QImageIOHandler
     """
     #  QImageIOHandler::QImageIOHandler()
-    self._noteCreation(QImageIOHandler, lambda: Rituals.call(
-        'ritual_ZN15QImageIOHandlerC1Ev',
-    ))
+    self._noteCreation(QImageIOHandler, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN15QImageIOHandlerC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

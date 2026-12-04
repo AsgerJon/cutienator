@@ -70,7 +70,8 @@ class QQuickItemsModule(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickitemsmodule.html#defineModule
     """
     #  void QQuickItemsModule::defineModule()
-    Rituals.call('ritual_ZN17QQuickItemsModule12defineModuleEv')
+    Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickItemsModule12defineModuleEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,9 +136,8 @@ class QQuickItemsModule(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qquickitemsmodule.html#QQuickItemsModule
     """
     #  QQuickItemsModule::QQuickItemsModule()
-    self._noteCreation(QQuickItemsModule, lambda: Rituals.call(
-        'ritual_ZN17QQuickItemsModuleC1Ev',
-    ))
+    self._noteCreation(QQuickItemsModule, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickItemsModuleC1Ev'))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemsModule) -> None:
@@ -157,9 +157,9 @@ class QQuickItemsModule(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QQuickItemsModule::QQuickItemsModule(const QQuickItemsModule &other)
-    self._noteCreation(QQuickItemsModule, lambda: Rituals.call(
-        'ritual_ZN17QQuickItemsModuleC1ERKS_', self._valueOf(other),
-    ))
+    self._noteCreation(QQuickItemsModule, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN17QQuickItemsModuleC1ERKS_',
+        self._valueOf(other)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

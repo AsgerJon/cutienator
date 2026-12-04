@@ -39,8 +39,9 @@ _SUPER = 'ritual_ZNK11QMetaObject10superClassEv'
 
 class _Calls:
   """
-  Stands in for 'Rituals.call': notes each ritual run, with what it was
-  handed, and answers from a table by the name of the ritual. An answer
+  Stands in for 'Rituals.callFrom', by the ritual alone: notes each
+  ritual run, with what it was handed, and answers from a table by the
+  name of the ritual. An answer
   that can be called is called with what the ritual was handed.
   """
 
@@ -131,6 +132,15 @@ class _Painter(_Widget):
     self.painted = event
 
 
+#  The made-up classes of Qt lie in the made-up part 'QtFake', as a cute
+#  class lies in the package of its part: an object runs its rituals as
+#  its part sees them, and one of no part runs none. worktoy keeps a body
+#  from binding '__module__', so it is put on each class once it is made.
+for _made in (_Root, _Base, _DeviceRoot, _Device, _Widget, _Value,
+              _Watched, _RealWatched):
+  type.__setattr__(_made, '__module__', 'cutienator.QtFake._made')
+
+
 class TestCuteCuteMixin(BaseTest):
   """
   Tests 'CuteMixin' through made-up classes of Qt built on it: what is
@@ -142,8 +152,8 @@ class TestCuteCuteMixin(BaseTest):
   What to know before adding a test
   ---------------------------------
 
-  - No ritual is run. 'Rituals.call' and 'Rituals.callFrom' are a
-    '_Calls' for each test ('self.calls'), which notes each ritual and
+  - No ritual is run. 'Rituals.callFrom' is a '_Calls' for each test
+    ('self.calls'), by the ritual alone, which notes each ritual and
     answers from 'self.calls.answers': a part of a '_Widget' is 8 and
     16 past its address, and the take ritual takes every function.
     Addresses are made up ('_address').
@@ -184,7 +194,6 @@ class TestCuteCuteMixin(BaseTest):
     fake.Base, fake.Device, fake.Mode = _Base, _Device, _Mode
     fake.Value, fake.RealWatched, fake.helper = _Value, _RealWatched, len
     for patcher in (
-        mock.patch.object(Rituals, 'call', calls),
         mock.patch.object(Rituals, 'callFrom', callFrom),
         mock.patch.object(Rituals, 'createCall', createCall),
         mock.patch.object(
@@ -325,11 +334,14 @@ class TestCuteCuteMixin(BaseTest):
                         (Other, 'cutienator.cute._other')):
       type.__setattr__(cls, '__module__', module)
     self.assertEqual(Mine._getPartName(), 'QtFake')
+    #  A module named only after the part, or of no part, is passed by:
+    #  the part is found further up, at '_Base'.
     for cls in (Short, Other, _Base):
       with self.subTest(cls=cls):
-        self.assertIsNone(cls._getPartName())
+        self.assertEqual(cls._getPartName(), 'QtFake')
+    self.assertIsNone(_NoQt._getPartName())
     self.assertEqual(Mine._createUgly().getPartName(), 'QtFake')
-    self.assertIsNone(_Base._createUgly().getPartName())
+    self.assertIsNone(_NoQt._createUgly().getPartName())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  MAKING THE C++ OBJECT  # # # # # # # # # # # # # # # # # # # # # # # # #

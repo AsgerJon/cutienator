@@ -129,10 +129,9 @@ class QQuickItemGroup(QQuickImplicitSizeItem, QQuickItemChangeListener):
       The text Qt gave back.
     """
     #  QString QQuickItemGroup::tr(const char *s, const char *c, int n)
-    return Rituals.call(
-        'ritual_ZN15QQuickItemGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
-    )
+    return Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickItemGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +241,9 @@ class QQuickItemGroup(QQuickImplicitSizeItem, QQuickItemChangeListener):
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItemGroup::QQuickItemGroup(QQuickItem *parent)
-    self._noteCreation(QQuickItemGroup, lambda: Rituals.call(
-        'ritual_ZN15QQuickItemGroupC1EP10QQuickItem',
-        self._addressOf(parent),
-    ))
+    self._noteCreation(QQuickItemGroup, lambda: Rituals.callFrom(
+        'QtQuickControls2Impl', 'ritual_ZN15QQuickItemGroupC1EP10QQuickItem',
+        self._addressOf(parent)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

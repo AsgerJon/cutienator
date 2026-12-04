@@ -98,10 +98,9 @@ class UrlObject(QV4.Object):
       object.
     """
     #  void QV4::UrlObject::virtualDestroy(QV4::Heap::Base *b)
-    Rituals.call(
-        'ritual_ZN3QV49UrlObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b),
-    )
+    Rituals.callFrom(
+        'QtQml', 'ritual_ZN3QV49UrlObject14virtualDestroyEPNS_4Heap4BaseE',
+        CuteMixin._addressOf(b))
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -131,10 +130,10 @@ class UrlObject(QV4.Object):
       no object.
     """
     #  QV4::Object *QV4::UrlObject::defaultPrototype(QV4::ExecutionEngine *e)
-    address = Rituals.call(
+    address = Rituals.callFrom(
+        'QtQml',
         'ritual_ZN3QV49UrlObject16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e),
-    )
+        CuteMixin._addressOf(e))
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

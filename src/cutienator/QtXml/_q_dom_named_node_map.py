@@ -438,9 +438,8 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qdomnamednodemap.html#QDomNamedNodeMap
     """
     #  QDomNamedNodeMap::QDomNamedNodeMap()
-    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.call(
-        'ritual_ZN16QDomNamedNodeMapC1Ev',
-    ))
+    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomNamedNodeMapC1Ev'))
 
   @overload(THIS)
   def __init__(self, namedNodeMap: QDomNamedNodeMap) -> None:
@@ -460,9 +459,9 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
     """
     #  QDomNamedNodeMap::QDomNamedNodeMap(const QDomNamedNodeMap
     #      &namedNodeMap)
-    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.call(
-        'ritual_ZN16QDomNamedNodeMapC1ERKS_', self._valueOf(namedNodeMap),
-    ))
+    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomNamedNodeMapC1ERKS_',
+        self._valueOf(namedNodeMap)))
 
   @overload(QDomNamedNodeMapPrivate)
   @overload(NoneType)
@@ -483,10 +482,9 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  QDomNamedNodeMap::QDomNamedNodeMap(QDomNamedNodeMapPrivate *a0)
-    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.call(
-        'ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate',
-        self._addressOf(a0),
-    ))
+    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.callFrom(
+        'QtXml', 'ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate',
+        self._addressOf(a0)))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
