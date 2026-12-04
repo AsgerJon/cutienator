@@ -7,7 +7,8 @@
 # can be, and the report names EVERYTHING left out and why. It
 # releases nothing, changes nothing on 'main' and reads no safety.
 # Each machine hands over what its build produced as an artifact of the
-# run, 'scrolls-linux' and so on, to download from the page of the run:
+# run, 'scrolls-YYYYMMDD-HHMM-linux' and so on (the time of the run,
+# UTC), to download from the page of the run:
 # the library of each part of Qt with its left-out file, which says what
 # was left out of it and why, the report, and every object file the
 # libraries were joined from (the folder 'demons'). WebEngine and Pdf
@@ -19,7 +20,17 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The time of the run, in UTC, once for all four machines, so the
+  # scrolls of one run carry the same stamp in their names.
+  stamp:
+    runs-on: ubuntu-latest
+    outputs:
+      stamp: ${{ steps.made.outputs.stamp }}
+    steps:
+      - id: made
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
   scrolls:
+    needs: stamp
     strategy:
       # One system refusing must not keep the others from reporting.
       fail-fast: false
@@ -293,7 +304,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-          name: scrolls-${{ matrix.name }}
+          name: scrolls-${{ needs.stamp.outputs.stamp }}-${{ matrix.name }}
           path: |
             src/cutienator/occult/demons/
             src/cutienator/occult/libcutienator_*

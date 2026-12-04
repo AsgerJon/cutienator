@@ -307,6 +307,12 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-04, D-Bus DONE: the short four horsemen of b8e474e0c and
+  after all green on Linux, macOS, Intel Mac and Windows. Count today
+  (tmp/keep/stubs/stubs_detail_20261204.tsv): 8,610 items, 1,447 public,
+  7,163 private (cycle 1 left 8,602; +8 from new hand classes' stubs
+  counted, none of D-Bus). Next: back to the table, one cause at a time.
+
 - 2026-12-04, the short run of a5c61cc43: Linux and macOS green.
   Intel Mac: registering 'org.mpris.MediaPlayer2.cute<pid>' on the
   carrier failed: the path of a local socket is at most 104 bytes on

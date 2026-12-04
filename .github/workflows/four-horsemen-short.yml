@@ -11,13 +11,24 @@
 # raises. On Linux, real programs talk to services of Python over
 # a D-Bus of the step's own. Everything else is the full run's.
 # Manual trigger only; it releases nothing and changes nothing on
-# 'main'. Each machine hands over 'scrolls-short-linux' and so on: the
-# three target files with their left-out files, and the reports.
+# 'main'. Each machine hands over 'scrolls-short-YYYYMMDD-HHMM-linux'
+# and so on (the time of the run, UTC): the three target files with
+# their left-out files, and the reports.
 on:
   workflow_dispatch:
 
 jobs:
+  # The time of the run, in UTC, once for all four machines, so the
+  # scrolls of one run carry the same stamp in their names.
+  stamp:
+    runs-on: ubuntu-latest
+    outputs:
+      stamp: ${{ steps.made.outputs.stamp }}
+    steps:
+      - id: made
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
   scrolls:
+    needs: stamp
     strategy:
       # One system refusing must not keep the others from reporting.
       fail-fast: false
@@ -177,7 +188,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-          name: scrolls-short-${{ matrix.name }}
+          name: scrolls-short-${{ needs.stamp.outputs.stamp }}-${{ matrix.name }}
           path: |
             src/cutienator/occult/libcutienator_*
             horsemen/
