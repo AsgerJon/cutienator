@@ -5,7 +5,8 @@ QmlProximitySensorReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlproximitysensor_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableNear', written by hand
+#  on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlProximitySensorReading to be private: it declares the class in
 #  a header it calls private. cutienator does not care. Qt hands objects of
@@ -24,10 +25,11 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QProximitySensor, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,11 +54,11 @@ class QmlProximitySensorReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlProximitySensorReading that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'near',
-  'nearChanged', 'reading', 'readingUpdate', '_qt_property_m_near_offset'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QmlProximitySensorReading that Python can read are attributes, 1 in all:
-  'm_sensor'; see the section 'NAMESPACE'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'near',
+  'nearChanged', 'reading', 'readingUpdate', '_qt_property_m_near_offset',
+  'bindableNear'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QmlProximitySensorReading that Python can read are
+  attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +71,6 @@ class QmlProximitySensorReading(QmlSensorReading):
     Qt's own inner workings.
   - Qt's 'QmlProximitySensorReading::~QmlProximitySensorReading()': the
     destructor: Python never removes a C++ QmlProximitySensorReading.
-  - Qt's 'QBindable<bool> QmlProximitySensorReading::bindableNear() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -375,16 +374,10 @@ class QmlProximitySensorReading(QmlSensorReading):
       ritual = 'ritual_own_ZN25QmlProximitySensorReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableNear(*__, **_) -> Never:
+  def bindableNear(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QmlProximitySensorReading::bindableNear() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'near', as Qt's 'QBindable<bool>
+    QmlProximitySensorReading::bindableNear() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlProximitySensorReading.bindableNear' has no cute function yet. "
-        "Qt's 'QBindable<bool> QmlProximitySensorReading::bindableNear() "
-        "const': gives a binding of Qt's properties, 'QBindable<bool>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'near')

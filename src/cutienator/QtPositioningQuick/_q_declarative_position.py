@@ -5,7 +5,16 @@ QDeclarativePosition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativeposition_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'binableVerticalAccuracy',
+#  'bindableAltitudeValid', 'bindableCoordinate', 'bindableDirection',
+#  'bindableDirectionAccuracy', 'bindableDirectionAccuracyValid',
+#  'bindableDirectionValid', 'bindableHorizontalAccuracy',
+#  'bindableHorizontalAccuracyValid', 'bindableLatitudeValid',
+#  'bindableLongitudeValid', 'bindableMagneticVariation',
+#  'bindableMagneticVariationValid', 'bindableSpeed', 'bindableSpeedValid',
+#  'bindableTimestamp', 'bindableVerticalAccuracyValid',
+#  'bindableVerticalSpeed', 'bindableVerticalSpeedValid', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QDeclarativePosition to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -23,10 +32,11 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDateTime, QMetaObject
   from ..QtPositioning import QGeoCoordinate, QGeoPositionInfo
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +60,7 @@ class QDeclarativePosition(QObject):
   -----------
 
   Every function of Qt's QDeclarativePosition that has a ritual and that
-  Python can call so far, 61 names in all: 'metaObject', 'tr',
+  Python can call so far, 80 names in all: 'metaObject', 'tr',
   'isLatitudeValid', 'isLongitudeValid', 'isAltitudeValid', 'timestamp',
   'speed', 'isSpeedValid', 'coordinate', 'isHorizontalAccuracyValid',
   'horizontalAccuracy', 'isVerticalAccuracyValid', 'verticalAccuracy',
@@ -88,10 +98,18 @@ class QDeclarativePosition(QObject):
   '_qt_property_m_computedMagneticVariation_offset',
   '_qt_property_m_computedMagneticVariationValid_offset',
   '_qt_property_m_computedDirectionAccuracy_offset',
-  '_qt_property_m_computedDirectionAccuracyValid_offset'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QDeclarativePosition that Python can read are attributes, 1 in all:
-  'm_info'; see the section 'NAMESPACE'.
+  '_qt_property_m_computedDirectionAccuracyValid_offset',
+  'binableVerticalAccuracy', 'bindableAltitudeValid', 'bindableCoordinate',
+  'bindableDirection', 'bindableDirectionAccuracy',
+  'bindableDirectionAccuracyValid', 'bindableDirectionValid',
+  'bindableHorizontalAccuracy', 'bindableHorizontalAccuracyValid',
+  'bindableLatitudeValid', 'bindableLongitudeValid',
+  'bindableMagneticVariation', 'bindableMagneticVariationValid',
+  'bindableSpeed', 'bindableSpeedValid', 'bindableTimestamp',
+  'bindableVerticalAccuracyValid', 'bindableVerticalSpeed',
+  'bindableVerticalSpeedValid'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QDeclarativePosition that Python can
+  read are attributes, 1 in all: 'm_info'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,81 +120,6 @@ class QDeclarativePosition(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativePosition::~QDeclarativePosition()': the destructor:
     Python never removes a C++ QDeclarativePosition.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableLatitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableLongitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableAltitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativePosition::bindableCoordinate() const': gives a binding of
-    Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QDateTime> QDeclarativePosition::bindableTimestamp()
-    const': gives a binding of Qt's properties, 'QBindable<QDateTime>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() const':
-    gives a binding of Qt's properties, 'QBindable<double>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableSpeedValid() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QDeclarativePosition::bindableHorizontalAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<qreal> QDeclarativePosition::binableVerticalAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableHorizontalAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableVerticalAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableDirectionValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() const':
-    gives a binding of Qt's properties, 'QBindable<double>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QDeclarativePosition::bindableVerticalSpeedValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<double> QDeclarativePosition::bindableVerticalSpeed()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<double> QDeclarativePosition::bindableMagneticVariation()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableMagneticVariationValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<double> QDeclarativePosition::bindableDirectionAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableDirectionAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -1272,302 +1215,170 @@ class QDeclarativePosition(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def binableVerticalAccuracy(*__, **_) -> Never:
+  def binableVerticalAccuracy(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QDeclarativePosition::binableVerticalAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'verticalAccuracy', as Qt's
+    'QBindable<qreal> QDeclarativePosition::binableVerticalAccuracy() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.binableVerticalAccuracy' has no cute "
-        "function yet. Qt's 'QBindable<qreal> "
-        "QDeclarativePosition::binableVerticalAccuracy() const': gives a "
-        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'verticalAccuracy')
 
-  @staticmethod
-  def bindableAltitudeValid(*__, **_) -> Never:
+  def bindableAltitudeValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableAltitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'altitudeValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableAltitudeValid() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableAltitudeValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableAltitudeValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'altitudeValid')
 
-  @staticmethod
-  def bindableCoordinate(*__, **_) -> Never:
+  def bindableCoordinate(self) -> QBindable:
     """
-    Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativePosition::bindableCoordinate() const': gives a binding of
-    Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'coordinate', as Qt's
+    'QBindable<QGeoCoordinate> QDeclarativePosition::bindableCoordinate()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableCoordinate' has no cute function "
-        "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QDeclarativePosition::bindableCoordinate() const': gives a binding "
-        "of Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'coordinate')
 
-  @staticmethod
-  def bindableDirection(*__, **_) -> Never:
+  def bindableDirection(self) -> QBindable:
     """
-    Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() const':
-    gives a binding of Qt's properties, 'QBindable<double>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'direction', as Qt's 'QBindable<double>
+    QDeclarativePosition::bindableDirection() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableDirection' has no cute function yet. "
-        "Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() "
-        "const': gives a binding of Qt's properties, 'QBindable<double>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'direction')
 
-  @staticmethod
-  def bindableDirectionAccuracy(*__, **_) -> Never:
+  def bindableDirectionAccuracy(self) -> QBindable:
     """
-    Qt's 'QBindable<double> QDeclarativePosition::bindableDirectionAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'directionAccuracy', as Qt's
+    'QBindable<double> QDeclarativePosition::bindableDirectionAccuracy()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableDirectionAccuracy' has no cute "
-        "function yet. Qt's 'QBindable<double> "
-        "QDeclarativePosition::bindableDirectionAccuracy() const': gives a "
-        "binding of Qt's properties, 'QBindable<double>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'directionAccuracy')
 
-  @staticmethod
-  def bindableDirectionAccuracyValid(*__, **_) -> Never:
+  def bindableDirectionAccuracyValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableDirectionAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'directionAccuracyValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableDirectionAccuracyValid()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableDirectionAccuracyValid' has no cute "
-        "function yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableDirectionAccuracyValid() const': "
-        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'directionAccuracyValid')
 
-  @staticmethod
-  def bindableDirectionValid(*__, **_) -> Never:
+  def bindableDirectionValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableDirectionValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'directionValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableDirectionValid() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableDirectionValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableDirectionValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'directionValid')
 
-  @staticmethod
-  def bindableHorizontalAccuracy(*__, **_) -> Never:
+  def bindableHorizontalAccuracy(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QDeclarativePosition::bindableHorizontalAccuracy()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'horizontalAccuracy', as Qt's
+    'QBindable<qreal> QDeclarativePosition::bindableHorizontalAccuracy()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableHorizontalAccuracy' has no cute "
-        "function yet. Qt's 'QBindable<qreal> "
-        "QDeclarativePosition::bindableHorizontalAccuracy() const': gives a "
-        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'horizontalAccuracy')
 
-  @staticmethod
-  def bindableHorizontalAccuracyValid(*__, **_) -> Never:
+  def bindableHorizontalAccuracyValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableHorizontalAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'horizontalAccuracyValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableHorizontalAccuracyValid()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableHorizontalAccuracyValid' has no cute "
-        "function yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableHorizontalAccuracyValid() const': "
-        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'horizontalAccuracyValid')
 
-  @staticmethod
-  def bindableLatitudeValid(*__, **_) -> Never:
+  def bindableLatitudeValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableLatitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'latitudeValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableLatitudeValid() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableLatitudeValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableLatitudeValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'latitudeValid')
 
-  @staticmethod
-  def bindableLongitudeValid(*__, **_) -> Never:
+  def bindableLongitudeValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableLongitudeValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'longitudeValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableLongitudeValid() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableLongitudeValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableLongitudeValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'longitudeValid')
 
-  @staticmethod
-  def bindableMagneticVariation(*__, **_) -> Never:
+  def bindableMagneticVariation(self) -> QBindable:
     """
-    Qt's 'QBindable<double> QDeclarativePosition::bindableMagneticVariation()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'magneticVariation', as Qt's
+    'QBindable<double> QDeclarativePosition::bindableMagneticVariation()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableMagneticVariation' has no cute "
-        "function yet. Qt's 'QBindable<double> "
-        "QDeclarativePosition::bindableMagneticVariation() const': gives a "
-        "binding of Qt's properties, 'QBindable<double>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'magneticVariation')
 
-  @staticmethod
-  def bindableMagneticVariationValid(*__, **_) -> Never:
+  def bindableMagneticVariationValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableMagneticVariationValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'magneticVariationValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableMagneticVariationValid()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableMagneticVariationValid' has no cute "
-        "function yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableMagneticVariationValid() const': "
-        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'magneticVariationValid')
 
-  @staticmethod
-  def bindableSpeed(*__, **_) -> Never:
+  def bindableSpeed(self) -> QBindable:
     """
-    Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() const':
-    gives a binding of Qt's properties, 'QBindable<double>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'speed', as Qt's 'QBindable<double>
+    QDeclarativePosition::bindableSpeed() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableSpeed' has no cute function yet. "
-        "Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() "
-        "const': gives a binding of Qt's properties, 'QBindable<double>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'speed')
 
-  @staticmethod
-  def bindableSpeedValid(*__, **_) -> Never:
+  def bindableSpeedValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableSpeedValid() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'speedValid', as Qt's 'QBindable<bool>
+    QDeclarativePosition::bindableSpeedValid() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableSpeedValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableSpeedValid() const': gives a binding "
-        "of Qt's properties, 'QBindable<bool>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'speedValid')
 
-  @staticmethod
-  def bindableTimestamp(*__, **_) -> Never:
+  def bindableTimestamp(self) -> QBindable:
     """
-    Qt's 'QBindable<QDateTime> QDeclarativePosition::bindableTimestamp()
-    const': gives a binding of Qt's properties, 'QBindable<QDateTime>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'timestamp', as Qt's
+    'QBindable<QDateTime> QDeclarativePosition::bindableTimestamp() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableTimestamp' has no cute function yet. "
-        "Qt's 'QBindable<QDateTime> "
-        "QDeclarativePosition::bindableTimestamp() const': gives a binding "
-        "of Qt's properties, 'QBindable<QDateTime>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'timestamp')
 
-  @staticmethod
-  def bindableVerticalAccuracyValid(*__, **_) -> Never:
+  def bindableVerticalAccuracyValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool>
-    QDeclarativePosition::bindableVerticalAccuracyValid() const': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'verticalAccuracyValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableVerticalAccuracyValid()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableVerticalAccuracyValid' has no cute "
-        "function yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableVerticalAccuracyValid() const': "
-        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'verticalAccuracyValid')
 
-  @staticmethod
-  def bindableVerticalSpeed(*__, **_) -> Never:
+  def bindableVerticalSpeed(self) -> QBindable:
     """
-    Qt's 'QBindable<double> QDeclarativePosition::bindableVerticalSpeed()
-    const': gives a binding of Qt's properties, 'QBindable<double>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'verticalSpeed', as Qt's
+    'QBindable<double> QDeclarativePosition::bindableVerticalSpeed() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableVerticalSpeed' has no cute function "
-        "yet. Qt's 'QBindable<double> "
-        "QDeclarativePosition::bindableVerticalSpeed() const': gives a "
-        "binding of Qt's properties, 'QBindable<double>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'verticalSpeed')
 
-  @staticmethod
-  def bindableVerticalSpeedValid(*__, **_) -> Never:
+  def bindableVerticalSpeedValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePosition::bindableVerticalSpeedValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'verticalSpeedValid', as Qt's
+    'QBindable<bool> QDeclarativePosition::bindableVerticalSpeedValid()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePosition.bindableVerticalSpeedValid' has no cute "
-        "function yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableVerticalSpeedValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'verticalSpeedValid')

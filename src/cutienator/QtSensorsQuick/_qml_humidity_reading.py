@@ -5,7 +5,9 @@ QmlHumidityReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlhumiditysensor_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableAbsoluteHumidity',
+#  'bindableRelativeHumidity', written by hand on 2026-12-04 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlHumidityReading to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -24,10 +26,11 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QHumiditySensor, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,13 +54,13 @@ class QmlHumidityReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlHumidityReading that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'relativeHumidity',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'relativeHumidity',
   'absoluteHumidity', 'relativeHumidityChanged', 'absoluteHumidityChanged',
   'reading', 'readingUpdate', '_qt_property_m_relativeHumidity_offset',
-  '_qt_property_m_absoluteHumidity_offset'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QmlHumidityReading that
-  Python can read are attributes, 1 in all: 'm_sensor'; see the section
-  'NAMESPACE'.
+  '_qt_property_m_absoluteHumidity_offset', 'bindableAbsoluteHumidity',
+  'bindableRelativeHumidity'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QmlHumidityReading that Python can
+  read are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,14 +73,6 @@ class QmlHumidityReading(QmlSensorReading):
     own inner workings.
   - Qt's 'QmlHumidityReading::~QmlHumidityReading()': the destructor: Python
     never removes a C++ QmlHumidityReading.
-  - Qt's 'QBindable<qreal> QmlHumidityReading::bindableRelativeHumidity()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<qreal> QmlHumidityReading::bindableAbsoluteHumidity()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
 
   What has no ritual
   ------------------
@@ -412,34 +407,20 @@ class QmlHumidityReading(QmlSensorReading):
       ritual = 'ritual_own_ZN18QmlHumidityReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableAbsoluteHumidity(*__, **_) -> Never:
+  def bindableAbsoluteHumidity(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlHumidityReading::bindableAbsoluteHumidity()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'absoluteHumidity', as Qt's
+    'QBindable<qreal> QmlHumidityReading::bindableAbsoluteHumidity() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlHumidityReading.bindableAbsoluteHumidity' has no cute function "
-        "yet. Qt's 'QBindable<qreal> "
-        "QmlHumidityReading::bindableAbsoluteHumidity() const': gives a "
-        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'absoluteHumidity')
 
-  @staticmethod
-  def bindableRelativeHumidity(*__, **_) -> Never:
+  def bindableRelativeHumidity(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlHumidityReading::bindableRelativeHumidity()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'relativeHumidity', as Qt's
+    'QBindable<qreal> QmlHumidityReading::bindableRelativeHumidity() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlHumidityReading.bindableRelativeHumidity' has no cute function "
-        "yet. Qt's 'QBindable<qreal> "
-        "QmlHumidityReading::bindableRelativeHumidity() const': gives a "
-        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'relativeHumidity')

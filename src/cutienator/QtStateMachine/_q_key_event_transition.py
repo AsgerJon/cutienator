@@ -5,7 +5,8 @@ QKeyEventTransition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qkeyeventtransition.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'bindableKey', 'bindableModifierMask', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,10 +19,11 @@ from ..QtCore import Qt, QEvent, QObject
 from . import QEventTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QState
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,9 +47,10 @@ class QKeyEventTransition(QEventTransition):
   -----------
 
   Every function of Qt's QKeyEventTransition that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'key',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'key',
   'setKey', 'modifierMask', 'setModifierMask', 'onTransition', 'eventTest',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'bindableKey', 'bindableModifierMask'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,13 +61,6 @@ class QKeyEventTransition(QEventTransition):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QKeyEventTransition::~QKeyEventTransition()': the destructor:
     Python never removes a C++ QKeyEventTransition.
-  - Qt's 'QBindable<int> QKeyEventTransition::bindableKey()': gives a binding
-    of Qt's properties, 'QBindable<int>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Qt::KeyboardModifiers>
-    QKeyEventTransition::bindableModifierMask()': gives a binding of Qt's
-    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
     const': takes in Python what 'QKeyEventTransitionPrivate
     *QKeyEventTransition::d_func()' takes.
@@ -425,32 +421,19 @@ class QKeyEventTransition(QEventTransition):
     #  QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
     return self.uglySide.call('ritual_ZN19QKeyEventTransition6d_funcEv')
 
-  @staticmethod
-  def bindableKey(*__, **_) -> Never:
+  def bindableKey(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QKeyEventTransition::bindableKey()': gives a binding
-    of Qt's properties, 'QBindable<int>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'key', as Qt's 'QBindable<int>
+    QKeyEventTransition::bindableKey()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QKeyEventTransition.bindableKey' has no cute function yet. Qt's "
-        "'QBindable<int> QKeyEventTransition::bindableKey()': gives a "
-        "binding of Qt's properties, 'QBindable<int>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'key')
 
-  @staticmethod
-  def bindableModifierMask(*__, **_) -> Never:
+  def bindableModifierMask(self) -> QBindable:
     """
-    Qt's 'QBindable<Qt::KeyboardModifiers>
-    QKeyEventTransition::bindableModifierMask()': gives a binding of Qt's
-    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'modifierMask', as Qt's
+    'QBindable<Qt::KeyboardModifiers>
+    QKeyEventTransition::bindableModifierMask()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QKeyEventTransition.bindableModifierMask' has no cute function "
-        "yet. Qt's 'QBindable<Qt::KeyboardModifiers> "
-        "QKeyEventTransition::bindableModifierMask()': gives a binding of "
-        "Qt's properties, 'QBindable<Qt::KeyboardModifiers>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'modifierMask')

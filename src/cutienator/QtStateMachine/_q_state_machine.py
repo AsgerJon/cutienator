@@ -4,7 +4,10 @@ QStateMachine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost.
+#  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost,
+#  save 'bindableAnimated', 'bindableErrorString',
+#  'bindableGlobalRestorePolicy', written by hand on 2026-12-04 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,9 +24,10 @@ from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractAnimation, QMetaObject, QVariant
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,7 +51,7 @@ class QStateMachine(QState):
   -----------
 
   Every function of Qt's QStateMachine that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'addState',
+  call so far, 37 names in all: 'metaObject', 'tr', 'addState',
   'removeState', 'error', 'errorString', 'clearError', 'isRunning',
   'isAnimated', 'setAnimated', 'addDefaultAnimation', 'defaultAnimations',
   'removeDefaultAnimation', 'globalRestorePolicy', 'setGlobalRestorePolicy',
@@ -55,7 +59,9 @@ class QStateMachine(QState):
   'eventFilter', 'start', 'stop', 'setRunning', 'started', 'stopped',
   'runningChanged', 'onEntry', 'onExit', 'beginSelectTransitions',
   'endSelectTransitions', 'beginMicrostep', 'endMicrostep', 'event',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'bindableAnimated', 'bindableErrorString',
+  'bindableGlobalRestorePolicy'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,17 +72,6 @@ class QStateMachine(QState):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStateMachine::~QStateMachine()': the destructor: Python never
     removes a C++ QStateMachine.
-  - Qt's 'QBindable<QString> QStateMachine::bindableErrorString() const':
-    gives a binding of Qt's properties, 'QBindable<QString>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a binding
-    of Qt's properties, 'QBindable<bool>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QState::RestorePolicy>
-    QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
-    properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'int QStateMachine::postDelayedEvent(QEvent *event,
     std::chrono::milliseconds delay)': takes in Python what 'int
     QStateMachine::postDelayedEvent(QEvent *event, int delay)' takes.
@@ -1611,47 +1606,28 @@ class QStateMachine(QState):
     #  QStateMachinePrivate *QStateMachine::d_func()
     return self.uglySide.call('ritual_ZN13QStateMachine6d_funcEv')
 
-  @staticmethod
-  def bindableAnimated(*__, **_) -> Never:
+  def bindableAnimated(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a binding
-    of Qt's properties, 'QBindable<bool>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'animated', as Qt's 'QBindable<bool>
+    QStateMachine::bindableAnimated()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QStateMachine.bindableAnimated' has no cute function yet. Qt's "
-        "'QBindable<bool> QStateMachine::bindableAnimated()': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'animated')
 
-  @staticmethod
-  def bindableErrorString(*__, **_) -> Never:
+  def bindableErrorString(self) -> QBindable:
     """
-    Qt's 'QBindable<QString> QStateMachine::bindableErrorString() const':
-    gives a binding of Qt's properties, 'QBindable<QString>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'errorString', as Qt's
+    'QBindable<QString> QStateMachine::bindableErrorString() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QStateMachine.bindableErrorString' has no cute function yet. Qt's "
-        "'QBindable<QString> QStateMachine::bindableErrorString() const': "
-        "gives a binding of Qt's properties, 'QBindable<QString>', which "
-        "has no cute class: the property is read and written by its own "
-        "getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'errorString')
 
-  @staticmethod
-  def bindableGlobalRestorePolicy(*__, **_) -> Never:
+  def bindableGlobalRestorePolicy(self) -> QBindable:
     """
-    Qt's 'QBindable<QState::RestorePolicy>
-    QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
-    properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'globalRestorePolicy', as Qt's
+    'QBindable<QState::RestorePolicy>
+    QStateMachine::bindableGlobalRestorePolicy()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QStateMachine.bindableGlobalRestorePolicy' has no cute function "
-        "yet. Qt's 'QBindable<QState::RestorePolicy> "
-        "QStateMachine::bindableGlobalRestorePolicy()': gives a binding of "
-        "Qt's properties, 'QBindable<QState::RestorePolicy>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'globalRestorePolicy')

@@ -4,7 +4,10 @@ QChronoTimer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qchronotimer.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qchronotimer.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableActive', 'bindableInterval', 'bindableSingleShot',
+#  'bindableTimerType', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QMetaObject, QTimerEvent, QTimerPrivate
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,10 +46,11 @@ class QChronoTimer(QObject):
   -----------
 
   Every function of Qt's QChronoTimer that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'isActive', 'id',
+  call so far, 20 names in all: 'metaObject', 'tr', 'isActive', 'id',
   'setInterval', 'interval', 'remainingTime', 'setTimerType', 'timerType',
   'setSingleShot', 'isSingleShot', 'start', 'stop', 'timeout', 'timerEvent',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'bindableActive', 'bindableInterval', 'bindableSingleShot',
+  'bindableTimerType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,20 +61,6 @@ class QChronoTimer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QChronoTimer::~QChronoTimer()': the destructor: Python never
     removes a C++ QChronoTimer.
-  - Qt's 'QBindable<bool> QChronoTimer::bindableActive()': gives a binding of
-    Qt's properties, 'QBindable<bool>', which has no cute class: the property
-    is read and written by its own getter and setter.
-  - Qt's 'QBindable<std::chrono::nanoseconds>
-    QChronoTimer::bindableInterval()': gives a binding of Qt's properties,
-    'QBindable<std::chrono::nanoseconds>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Qt::TimerType> QChronoTimer::bindableTimerType()': gives
-    a binding of Qt's properties, 'QBindable<Qt::TimerType>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<bool> QChronoTimer::bindableSingleShot()': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QTimerPrivate *QChronoTimer::d_func() const': takes in Python
     what 'QTimerPrivate *QChronoTimer::d_func()' takes.
 
@@ -493,63 +484,39 @@ class QChronoTimer(QObject):
     from . import QTimerPrivate
     return QTimerPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableActive(*__, **_) -> Never:
+  def bindableActive(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QChronoTimer::bindableActive()': gives a binding of
-    Qt's properties, 'QBindable<bool>', which has no cute class: the property
-    is read and written by its own getter and setter.
+    Gives the binding of the property 'active', as Qt's 'QBindable<bool>
+    QChronoTimer::bindableActive()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QChronoTimer.bindableActive' has no cute function yet. Qt's "
-        "'QBindable<bool> QChronoTimer::bindableActive()': gives a binding "
-        "of Qt's properties, 'QBindable<bool>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'active')
 
-  @staticmethod
-  def bindableInterval(*__, **_) -> Never:
+  def bindableInterval(self) -> QBindable:
     """
-    Qt's 'QBindable<std::chrono::nanoseconds>
-    QChronoTimer::bindableInterval()': gives a binding of Qt's properties,
-    'QBindable<std::chrono::nanoseconds>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'interval', as Qt's
+    'QBindable<std::chrono::nanoseconds> QChronoTimer::bindableInterval()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QChronoTimer.bindableInterval' has no cute function yet. Qt's "
-        "'QBindable<std::chrono::nanoseconds> "
-        "QChronoTimer::bindableInterval()': gives a binding of Qt's "
-        "properties, 'QBindable<std::chrono::nanoseconds>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'interval')
 
-  @staticmethod
-  def bindableSingleShot(*__, **_) -> Never:
+  def bindableSingleShot(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QChronoTimer::bindableSingleShot()': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'singleShot', as Qt's 'QBindable<bool>
+    QChronoTimer::bindableSingleShot()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QChronoTimer.bindableSingleShot' has no cute function yet. Qt's "
-        "'QBindable<bool> QChronoTimer::bindableSingleShot()': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'singleShot')
 
-  @staticmethod
-  def bindableTimerType(*__, **_) -> Never:
+  def bindableTimerType(self) -> QBindable:
     """
-    Qt's 'QBindable<Qt::TimerType> QChronoTimer::bindableTimerType()': gives
-    a binding of Qt's properties, 'QBindable<Qt::TimerType>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'timerType', as Qt's
+    'QBindable<Qt::TimerType> QChronoTimer::bindableTimerType()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QChronoTimer.bindableTimerType' has no cute function yet. Qt's "
-        "'QBindable<Qt::TimerType> QChronoTimer::bindableTimerType()': "
-        "gives a binding of Qt's properties, 'QBindable<Qt::TimerType>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'timerType')
 
   @staticmethod
   def callOnTimeout(*__, **_) -> Never:

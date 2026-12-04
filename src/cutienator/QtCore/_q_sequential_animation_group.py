@@ -4,7 +4,9 @@ QSequentialAnimationGroup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsequentialanimationgroup.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsequentialanimationgroup.h, Qt 6.12.0. Changes made here are lost,
+#  save 'bindableCurrentAnimation', written by hand on 2026-12-04 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,10 +18,11 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QAnimationGroup, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEvent, QMetaObject, QPauseAnimation
   from . import QSequentialAnimationGroupPrivate
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,10 +48,11 @@ class QSequentialAnimationGroup(QAnimationGroup):
   -----------
 
   Every function of Qt's QSequentialAnimationGroup that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'addPause',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'addPause',
   'insertPause', 'currentAnimation', 'duration', 'currentAnimationChanged',
-  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func',
+  'bindableCurrentAnimation'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +63,6 @@ class QSequentialAnimationGroup(QAnimationGroup):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSequentialAnimationGroup::~QSequentialAnimationGroup()': the
     destructor: Python never removes a C++ QSequentialAnimationGroup.
-  - Qt's 'QBindable<QAbstractAnimation *>
-    QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
-    binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
   - Qt's 'const QSequentialAnimationGroupPrivate
     *QSequentialAnimationGroup::d_func() const': takes in Python what
     'QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()'
@@ -545,19 +544,12 @@ class QSequentialAnimationGroup(QAnimationGroup):
     from . import QSequentialAnimationGroupPrivate
     return QSequentialAnimationGroupPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableCurrentAnimation(*__, **_) -> Never:
+  def bindableCurrentAnimation(self) -> QBindable:
     """
-    Qt's 'QBindable<QAbstractAnimation *>
-    QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
-    binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'currentAnimation', as Qt's
+    'QBindable<QAbstractAnimation *>
+    QSequentialAnimationGroup::bindableCurrentAnimation() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QSequentialAnimationGroup.bindableCurrentAnimation' has no cute "
-        "function yet. Qt's 'QBindable<QAbstractAnimation *> "
-        "QSequentialAnimationGroup::bindableCurrentAnimation() const': "
-        "gives a binding of Qt's properties, 'QBindable<QAbstractAnimation "
-        "*>', which has no cute class: the property is read and written by "
-        "its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'currentAnimation')

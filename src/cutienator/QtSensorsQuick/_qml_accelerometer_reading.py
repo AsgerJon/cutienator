@@ -5,7 +5,9 @@ QmlAccelerometerReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlaccelerometer_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableX', 'bindableY',
+#  'bindableZ', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlAccelerometerReading to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -24,10 +26,11 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QAccelerometer, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,12 +54,13 @@ class QmlAccelerometerReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlAccelerometerReading that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'x', 'y', 'z',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'x', 'y', 'z',
   'xChanged', 'yChanged', 'zChanged', 'reading', 'readingUpdate',
   '_qt_property_m_x_offset', '_qt_property_m_y_offset',
-  '_qt_property_m_z_offset'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QmlAccelerometerReading that Python
-  can read are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
+  '_qt_property_m_z_offset', 'bindableX', 'bindableY', 'bindableZ'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlAccelerometerReading that Python can read are attributes, 1 in all:
+  'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,15 +73,6 @@ class QmlAccelerometerReading(QmlSensorReading):
     Qt's own inner workings.
   - Qt's 'QmlAccelerometerReading::~QmlAccelerometerReading()': the
     destructor: Python never removes a C++ QmlAccelerometerReading.
-  - Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableX() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableY() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableZ() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -442,44 +437,26 @@ class QmlAccelerometerReading(QmlSensorReading):
       ritual = 'ritual_own_ZN23QmlAccelerometerReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableX(*__, **_) -> Never:
+  def bindableX(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableX() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'x', as Qt's 'QBindable<qreal>
+    QmlAccelerometerReading::bindableX() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlAccelerometerReading.bindableX' has no cute function yet. Qt's "
-        "'QBindable<qreal> QmlAccelerometerReading::bindableX() const': "
-        "gives a binding of Qt's properties, 'QBindable<qreal>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'x')
 
-  @staticmethod
-  def bindableY(*__, **_) -> Never:
+  def bindableY(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableY() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'y', as Qt's 'QBindable<qreal>
+    QmlAccelerometerReading::bindableY() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlAccelerometerReading.bindableY' has no cute function yet. Qt's "
-        "'QBindable<qreal> QmlAccelerometerReading::bindableY() const': "
-        "gives a binding of Qt's properties, 'QBindable<qreal>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'y')
 
-  @staticmethod
-  def bindableZ(*__, **_) -> Never:
+  def bindableZ(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlAccelerometerReading::bindableZ() const': gives
-    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'z', as Qt's 'QBindable<qreal>
+    QmlAccelerometerReading::bindableZ() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlAccelerometerReading.bindableZ' has no cute function yet. Qt's "
-        "'QBindable<qreal> QmlAccelerometerReading::bindableZ() const': "
-        "gives a binding of Qt's properties, 'QBindable<qreal>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'z')

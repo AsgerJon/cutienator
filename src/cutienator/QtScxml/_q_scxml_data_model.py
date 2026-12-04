@@ -4,7 +4,9 @@ QScxmlDataModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmldatamodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmldatamodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableStateMachine', written by hand on 2026-12-04 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,6 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from . import QScxmlDataModelPrivate, QScxmlEvent, QScxmlStateMachine
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,13 +49,14 @@ class QScxmlDataModel(QObject):
   -----------
 
   Every function of Qt's QScxmlDataModel that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 20 names in all: 'metaObject', 'tr', 'd_func',
   'createScxmlDataModel', 'setStateMachine', 'stateMachine', 'setup',
   'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
   'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization',
   'evaluateForeach', 'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
-  'setScxmlProperty', 'stateMachineChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'setScxmlProperty', 'stateMachineChanged', 'bindableStateMachine'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +68,6 @@ class QScxmlDataModel(QObject):
   - Qt's 'const QScxmlDataModelPrivate *QScxmlDataModel::d_func() const':
     takes in Python what 'QScxmlDataModelPrivate *QScxmlDataModel::d_func()'
     takes.
-  - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -948,18 +948,11 @@ class QScxmlDataModel(QObject):
         self._addressOf(stateMachine),
     )
 
-  @staticmethod
-  def bindableStateMachine(*__, **_) -> Never:
+  def bindableStateMachine(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'stateMachine', as Qt's
+    'QBindable<QScxmlStateMachine *> QScxmlDataModel::bindableStateMachine()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlDataModel.bindableStateMachine' has no cute function yet. "
-        "Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's "
-        "properties, 'QBindable<QScxmlStateMachine *>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'stateMachine')

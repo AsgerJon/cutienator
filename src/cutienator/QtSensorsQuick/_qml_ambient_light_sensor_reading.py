@@ -5,7 +5,8 @@ QmlAmbientLightSensorReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlambientlightsensor_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableLightLevel', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlAmbientLightSensorReading to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -26,10 +27,11 @@ from ..QtSensors import QAmbientLightReading
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QAmbientLightSensor, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,12 +56,12 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlAmbientLightSensorReading that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'lightLevel', 'lightLevelChanged', 'reading', 'readingUpdate',
-  '_qt_property_m_lightLevel_offset'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QmlAmbientLightSensorReading that
-  Python can read are attributes, 1 in all: 'm_sensor'; see the section
-  'NAMESPACE'.
+  '_qt_property_m_lightLevel_offset', 'bindableLightLevel'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlAmbientLightSensorReading that Python can read are attributes, 1 in all:
+  'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +74,6 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
     of Qt's own inner workings.
   - Qt's 'QmlAmbientLightSensorReading::~QmlAmbientLightSensorReading()': the
     destructor: Python never removes a C++ QmlAmbientLightSensorReading.
-  - Qt's 'QBindable<QAmbientLightReading::LightLevel>
-    QmlAmbientLightSensorReading::bindableLightLevel() const': gives a
-    binding of Qt's properties,
-    'QBindable<QAmbientLightReading::LightLevel>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -398,20 +395,12 @@ class QmlAmbientLightSensorReading(QmlSensorReading):
       ritual = 'ritual_own_ZN28QmlAmbientLightSensorReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableLightLevel(*__, **_) -> Never:
+  def bindableLightLevel(self) -> QBindable:
     """
-    Qt's 'QBindable<QAmbientLightReading::LightLevel>
-    QmlAmbientLightSensorReading::bindableLightLevel() const': gives a
-    binding of Qt's properties,
-    'QBindable<QAmbientLightReading::LightLevel>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'lightLevel', as Qt's
+    'QBindable<QAmbientLightReading::LightLevel>
+    QmlAmbientLightSensorReading::bindableLightLevel() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlAmbientLightSensorReading.bindableLightLevel' has no cute "
-        "function yet. Qt's 'QBindable<QAmbientLightReading::LightLevel> "
-        "QmlAmbientLightSensorReading::bindableLightLevel() const': gives a "
-        "binding of Qt's properties, "
-        "'QBindable<QAmbientLightReading::LightLevel>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'lightLevel')

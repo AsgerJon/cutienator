@@ -5,7 +5,10 @@ QDeclarativePositionSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepositionsource_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableActive',
+#  'bindableIsValid', 'bindableName', 'bindablePosition',
+#  'bindableSourceError', 'bindableSupportedPositioningMethods', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QDeclarativePositionSource to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -31,6 +34,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QVariant
   from ..QtPositioning import QGeoPositionInfo, QGeoPositionInfoSource
   from . import QDeclarativePluginParameter, QDeclarativePosition
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,7 +63,7 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativePositionSource that has a ritual and
-  that Python can call so far, 51 names in all: 'metaObject', 'tr',
+  that Python can call so far, 57 names in all: 'metaObject', 'tr',
   'setUpdateInterval', 'setActive', 'setPreferredPositioningMethods', 'name',
   'setName', 'updateInterval', 'isActive', 'isValid', 'position',
   'supportedPositioningMethods', 'preferredPositioningMethods',
@@ -76,9 +80,11 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   '_qt_property_m_sourceName_offset', '_qt_property_m_active_offset',
   '_qt_property_m_position_offset', '_qt_property_m_sourceError_offset',
   '_qt_property_m_supportedPositioningMethods_offset',
-  '_qt_property_m_isValid_offset'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QDeclarativePositionSource that Python
-  can read are attributes, 10 in all: 'm_positionSource',
+  '_qt_property_m_isValid_offset', 'bindableActive', 'bindableIsValid',
+  'bindableName', 'bindablePosition', 'bindableSourceError',
+  'bindableSupportedPositioningMethods'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QDeclarativePositionSource
+  that Python can read are attributes, 10 in all: 'm_positionSource',
   'm_preferredPositioningMethods', 'm_updateInterval', 'm_parameters',
   'm_singleUpdate', 'm_regularUpdates', 'm_componentComplete',
   'm_parametersInitialized', 'm_startRequested', 'm_defaultSourceUsed'; see
@@ -96,32 +102,6 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QDeclarativePluginParameter>
     QDeclarativePositionSource::parameters()': gives a type Python has no way
     to take yet.
-  - Qt's 'QBindable<PositioningMethods>
-    QDeclarativePositionSource::bindableSupportedPositioningMethods() const':
-    gives a binding of Qt's properties,
-    'QBindable<QDeclarativePositionSource::PositioningMethods>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<SourceError>
-    QDeclarativePositionSource::bindableSourceError() const': gives a binding
-    of Qt's properties, 'QBindable<QDeclarativePositionSource::SourceError>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
-  - Qt's 'QBindable<bool> QDeclarativePositionSource::bindableIsValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QString> QDeclarativePositionSource::bindableName()':
-    gives a binding of Qt's properties, 'QBindable<QString>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QDeclarativePosition *>
-    QDeclarativePositionSource::bindablePosition() const': gives a binding of
-    Qt's properties, 'QBindable<QDeclarativePosition *>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<bool> QDeclarativePositionSource::bindableActive()':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
   - Qt's 'void QDeclarativePositionSource::sourceErrorReceived(const
     QGeoPositionInfoSource::Error error)': takes a type Python has no way to
     hand over yet.
@@ -1562,103 +1542,59 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
         'ritual_ZN26QDeclarativePositionSource12executeStartEv',
     )
 
-  @staticmethod
-  def bindableActive(*__, **_) -> Never:
+  def bindableActive(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePositionSource::bindableActive()':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'active', as Qt's 'QBindable<bool>
+    QDeclarativePositionSource::bindableActive()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindableActive' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePositionSource::bindableActive()': gives a binding of "
-        "Qt's properties, 'QBindable<bool>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'active')
 
-  @staticmethod
-  def bindableIsValid(*__, **_) -> Never:
+  def bindableIsValid(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QDeclarativePositionSource::bindableIsValid()
-    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'valid', as Qt's 'QBindable<bool>
+    QDeclarativePositionSource::bindableIsValid() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindableIsValid' has no cute function "
-        "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePositionSource::bindableIsValid() const': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'valid')
 
-  @staticmethod
-  def bindableName(*__, **_) -> Never:
+  def bindableName(self) -> QBindable:
     """
-    Qt's 'QBindable<QString> QDeclarativePositionSource::bindableName()':
-    gives a binding of Qt's properties, 'QBindable<QString>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'name', as Qt's 'QBindable<QString>
+    QDeclarativePositionSource::bindableName()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindableName' has no cute function "
-        "yet. Qt's 'QBindable<QString> "
-        "QDeclarativePositionSource::bindableName()': gives a binding of "
-        "Qt's properties, 'QBindable<QString>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'name')
 
-  @staticmethod
-  def bindablePosition(*__, **_) -> Never:
+  def bindablePosition(self) -> QBindable:
     """
-    Qt's 'QBindable<QDeclarativePosition *>
-    QDeclarativePositionSource::bindablePosition() const': gives a binding of
-    Qt's properties, 'QBindable<QDeclarativePosition *>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'position', as Qt's
+    'QBindable<QDeclarativePosition *>
+    QDeclarativePositionSource::bindablePosition() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindablePosition' has no cute function "
-        "yet. Qt's 'QBindable<QDeclarativePosition *> "
-        "QDeclarativePositionSource::bindablePosition() const': gives a "
-        "binding of Qt's properties, 'QBindable<QDeclarativePosition *>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'position')
 
-  @staticmethod
-  def bindableSourceError(*__, **_) -> Never:
+  def bindableSourceError(self) -> QBindable:
     """
-    Qt's 'QBindable<SourceError>
-    QDeclarativePositionSource::bindableSourceError() const': gives a binding
-    of Qt's properties, 'QBindable<QDeclarativePositionSource::SourceError>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
+    Gives the binding of the property 'sourceError', as Qt's
+    'QBindable<SourceError> QDeclarativePositionSource::bindableSourceError()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindableSourceError' has no cute "
-        "function yet. Qt's 'QBindable<SourceError> "
-        "QDeclarativePositionSource::bindableSourceError() const': gives a "
-        "binding of Qt's properties, "
-        "'QBindable<QDeclarativePositionSource::SourceError>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'sourceError')
 
-  @staticmethod
-  def bindableSupportedPositioningMethods(*__, **_) -> Never:
+  def bindableSupportedPositioningMethods(self) -> QBindable:
     """
-    Qt's 'QBindable<PositioningMethods>
-    QDeclarativePositionSource::bindableSupportedPositioningMethods() const':
-    gives a binding of Qt's properties,
-    'QBindable<QDeclarativePositionSource::PositioningMethods>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'supportedPositioningMethods', as Qt's
+    'QBindable<PositioningMethods>
+    QDeclarativePositionSource::bindableSupportedPositioningMethods() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.bindableSupportedPositioningMethods' "
-        "has no cute function yet. Qt's 'QBindable<PositioningMethods> "
-        "QDeclarativePositionSource::bindableSupportedPositioningMethods() "
-        "const': gives a binding of Qt's properties, "
-        "'QBindable<QDeclarativePositionSource::PositioningMethods>', which "
-        "has no cute class: the property is read and written by its own "
-        "getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'supportedPositioningMethods')
 
   @staticmethod
   def parameters(*__, **_) -> Never:

@@ -4,7 +4,9 @@ QVariantAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableDuration', 'bindableEasingCurve', written by hand on 2026-12-04
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QEasingCurve, QEvent, QMetaObject, QVariant
   from . import QVariantAnimationPrivate
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,12 +49,13 @@ class QVariantAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QVariantAnimation that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'startValue',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'startValue',
   'setStartValue', 'endValue', 'setEndValue', 'keyValueAt', 'setKeyValueAt',
   'currentValue', 'duration', 'setDuration', 'easingCurve', 'setEasingCurve',
   'valueChanged', 'event', 'updateCurrentTime', 'updateState',
-  'updateCurrentValue', 'interpolated', 'registerInterpolator', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'updateCurrentValue', 'interpolated', 'registerInterpolator', 'd_func',
+  'bindableDuration', 'bindableEasingCurve'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,13 +70,6 @@ class QVariantAnimation(QAbstractAnimation):
     Python has no way to take yet.
   - Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
     names 'QVariantAnimation::KeyValues', which has no cute class yet.
-  - Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()':
-    gives a binding of Qt's properties, 'QBindable<QEasingCurve>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
   - Qt's 'const QVariantAnimationPrivate *QVariantAnimation::d_func() const':
     takes in Python what 'QVariantAnimationPrivate
     *QVariantAnimation::d_func()' takes.
@@ -755,34 +752,22 @@ class QVariantAnimation(QAbstractAnimation):
     from . import QVariantAnimationPrivate
     return QVariantAnimationPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableDuration(*__, **_) -> Never:
+  def bindableDuration(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'duration', as Qt's 'QBindable<int>
+    QVariantAnimation::bindableDuration()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QVariantAnimation.bindableDuration' has no cute function yet. "
-        "Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives "
-        "a binding of Qt's properties, 'QBindable<int>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'duration')
 
-  @staticmethod
-  def bindableEasingCurve(*__, **_) -> Never:
+  def bindableEasingCurve(self) -> QBindable:
     """
-    Qt's 'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()':
-    gives a binding of Qt's properties, 'QBindable<QEasingCurve>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'easingCurve', as Qt's
+    'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QVariantAnimation.bindableEasingCurve' has no cute function yet. "
-        "Qt's 'QBindable<QEasingCurve> "
-        "QVariantAnimation::bindableEasingCurve()': gives a binding of Qt's "
-        "properties, 'QBindable<QEasingCurve>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'easingCurve')
 
   @staticmethod
   def keyValues(*__, **_) -> Never:

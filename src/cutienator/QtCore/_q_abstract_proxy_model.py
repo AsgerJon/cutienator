@@ -4,7 +4,9 @@ QAbstractProxyModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableSourceModel', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,10 +19,11 @@ from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractProxyModelPrivate, QByteArray, QItemSelection
   from . import QMetaObject, QMimeData, QModelIndex, QSize, QVariant
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,7 +51,7 @@ class QAbstractProxyModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QAbstractProxyModel that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr',
+  Python can call so far, 36 names in all: 'metaObject', 'tr',
   'setSourceModel', 'sourceModel', 'mapToSource', 'mapFromSource',
   'mapSelectionToSource', 'mapSelectionFromSource', 'submit', 'revert',
   'data', 'headerData', 'itemData', 'flags', 'setData', 'setItemData',
@@ -56,8 +59,8 @@ class QAbstractProxyModel(QAbstractItemModel):
   'sort', 'span', 'hasChildren', 'sibling', 'mimeData', 'canDropMimeData',
   'dropMimeData', 'mimeTypes', 'supportedDragActions',
   'supportedDropActions', 'roleNames', 'sourceModelChanged',
-  'createSourceIndex', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'createSourceIndex', 'd_func', 'bindableSourceModel'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +71,6 @@ class QAbstractProxyModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractProxyModel::~QAbstractProxyModel()': the destructor:
     Python never removes a C++ QAbstractProxyModel.
-  - Qt's 'QBindable<QAbstractItemModel *>
-    QAbstractProxyModel::bindableSourceModel()': gives a binding of Qt's
-    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
     const': takes in Python what 'QAbstractProxyModelPrivate
     *QAbstractProxyModel::d_func()' takes.
@@ -1323,18 +1322,11 @@ class QAbstractProxyModel(QAbstractItemModel):
     from . import QAbstractProxyModelPrivate
     return QAbstractProxyModelPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableSourceModel(*__, **_) -> Never:
+  def bindableSourceModel(self) -> QBindable:
     """
-    Qt's 'QBindable<QAbstractItemModel *>
-    QAbstractProxyModel::bindableSourceModel()': gives a binding of Qt's
-    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'sourceModel', as Qt's
+    'QBindable<QAbstractItemModel *>
+    QAbstractProxyModel::bindableSourceModel()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractProxyModel.bindableSourceModel' has no cute function "
-        "yet. Qt's 'QBindable<QAbstractItemModel *> "
-        "QAbstractProxyModel::bindableSourceModel()': gives a binding of "
-        "Qt's properties, 'QBindable<QAbstractItemModel *>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'sourceModel')

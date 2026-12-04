@@ -4,7 +4,9 @@ QLocalServer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qlocalserver.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qlocalserver.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableSocketOptions', written by hand on 2026-12-04 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -18,10 +20,11 @@ from ..QtCore import QList, QObject
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QLocalServerPrivate, QLocalSocket
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,14 +48,15 @@ class QLocalServer(QObject):
   -----------
 
   Every function of Qt's QLocalServer that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
   'newConnection', 'close', 'errorString', 'hasPendingConnections',
   'isListening', 'listen', 'maxPendingConnections', 'nextPendingConnection',
   'serverName', 'fullServerName', 'removeServer', 'serverError',
   'setMaxPendingConnections', 'waitForNewConnection', 'setListenBacklogSize',
   'listenBacklogSize', 'setSocketOptions', 'socketOptions',
-  'socketDescriptor', 'incomingConnection', 'addPendingConnection'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'socketDescriptor', 'incomingConnection', 'addPendingConnection',
+  'bindableSocketOptions'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +69,6 @@ class QLocalServer(QObject):
     Python what 'QLocalServerPrivate *QLocalServer::d_func()' takes.
   - Qt's 'QLocalServer::~QLocalServer()': the destructor: Python never
     removes a C++ QLocalServer.
-  - Qt's 'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()':
-    gives a binding of Qt's properties,
-    'QBindable<QLocalServer::SocketOptions>', which has no cute class: the
-    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -673,21 +673,14 @@ class QLocalServer(QObject):
         self._addressOf(socket),
     )
 
-  @staticmethod
-  def bindableSocketOptions(*__, **_) -> Never:
+  def bindableSocketOptions(self) -> QBindable:
     """
-    Qt's 'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()':
-    gives a binding of Qt's properties,
-    'QBindable<QLocalServer::SocketOptions>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'socketOptions', as Qt's
+    'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QLocalServer.bindableSocketOptions' has no cute function yet. "
-        "Qt's 'QBindable<SocketOptions> "
-        "QLocalServer::bindableSocketOptions()': gives a binding of Qt's "
-        "properties, 'QBindable<QLocalServer::SocketOptions>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'socketOptions')
 
 
 #  Qt's 'QList<QLocalServer *>': the list of QLocalServer, which

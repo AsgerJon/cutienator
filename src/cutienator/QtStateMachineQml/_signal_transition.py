@@ -5,7 +5,8 @@ SignalTransition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachineQml/6.12.0/QtStateMachineQml/private/signaltransition_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableGuard', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means SignalTransition to be private: it declares the class in a header
 #  it calls private. cutienator does not care. Qt hands objects of the class
@@ -24,11 +25,12 @@ from ..QtQml import QQmlParserStatus
 from ..QtStateMachine import QSignalTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtQml import QJSValue, QQmlScriptString
   from ..QtStateMachine import QState
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -57,13 +59,14 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   -----------
 
   Every function of Qt's SignalTransition that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'guard', 'setGuard',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'guard', 'setGuard',
   'eventTest', 'onTransition', 'signal', 'setSignal', 'invoke',
   'guardChanged', 'invokeYourself', 'qmlSignalChanged', 'classBegin',
   'componentComplete', 'connectTriggered', '_qt_property_m_signal_offset',
-  '_qt_property_m_guard_offset'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's SignalTransition that Python can read
-  are attributes, 1 in all: 'm_complete'; see the section 'NAMESPACE'.
+  '_qt_property_m_guard_offset', 'bindableGuard'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's SignalTransition that
+  Python can read are attributes, 1 in all: 'm_complete'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,10 +75,6 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     own inner workings.
   - Qt's 'int SignalTransition::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QBindable<QQmlScriptString> SignalTransition::bindableGuard()':
-    gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
   - Qt's 'QBindable<QJSValue> SignalTransition::bindableSignal()': gives a
     binding of Qt's properties, 'QBindable<QJSValue>', which has no cute
     class: the property is read and written by its own getter and setter.
@@ -503,17 +502,11 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     #  void SignalTransition::connectTriggered()
     self.uglySide.call('ritual_ZN16SignalTransition16connectTriggeredEv')
 
-  @staticmethod
-  def bindableGuard(*__, **_) -> Never:
+  def bindableGuard(self) -> QBindable:
     """
-    Qt's 'QBindable<QQmlScriptString> SignalTransition::bindableGuard()':
-    gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', which
-    has no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'guard', as Qt's
+    'QBindable<QQmlScriptString> SignalTransition::bindableGuard()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'SignalTransition.bindableGuard' has no cute function yet. Qt's "
-        "'QBindable<QQmlScriptString> SignalTransition::bindableGuard()': "
-        "gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'guard')

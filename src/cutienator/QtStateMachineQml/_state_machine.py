@@ -5,7 +5,8 @@ StateMachine binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachineQml/6.12.0/QtStateMachineQml/private/statemachine_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableChildren', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means StateMachine to be private: it declares the class in a header it
 #  calls private. cutienator does not care. Qt hands objects of the class out
@@ -28,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtCore import QBindable
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,13 +50,13 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   -----------
 
   Every function of Qt's StateMachine that has a ritual and that Python can
-  call so far, 11 names in all: 'metaObject', 'tr', 'classBegin',
+  call so far, 12 names in all: 'metaObject', 'tr', 'classBegin',
   'componentComplete', 'isRunning', 'setRunning', 'checkChildMode',
   'childrenChanged', 'qmlRunningChanged', 'childrenContentChanged',
-  '_qt_property_m_childrenComputedProperty_offset'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's StateMachine
-  that Python can read are attributes, 2 in all: 'm_completed', 'm_running';
-  see the section 'NAMESPACE'.
+  '_qt_property_m_childrenComputedProperty_offset', 'bindableChildren'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  StateMachine that Python can read are attributes, 2 in all: 'm_completed',
+  'm_running'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +67,6 @@ class StateMachine(QStateMachine, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<QObject> StateMachine::children()': gives a type
     Python has no way to take yet.
-  - Qt's 'QBindable<QQmlListProperty<QObject>>
-    StateMachine::bindableChildren() const': gives a binding of Qt's
-    properties, 'QBindable<QQmlListProperty<QObject>>', which has no cute
-    class: the property is read and written by its own getter and setter.
   - Qt's 'QQmlListProperty<QObject> StateMachine::childrenActualCalculation()
     const': gives a type Python has no way to take yet.
 
@@ -399,21 +397,14 @@ class StateMachine(QStateMachine, QQmlParserStatus):
     #  void StateMachine::childrenContentChanged()
     self.uglySide.call('ritual_ZN12StateMachine22childrenContentChangedEv')
 
-  @staticmethod
-  def bindableChildren(*__, **_) -> Never:
+  def bindableChildren(self) -> QBindable:
     """
-    Qt's 'QBindable<QQmlListProperty<QObject>>
-    StateMachine::bindableChildren() const': gives a binding of Qt's
-    properties, 'QBindable<QQmlListProperty<QObject>>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'children', as Qt's
+    'QBindable<QQmlListProperty<QObject>> StateMachine::bindableChildren()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'StateMachine.bindableChildren' has no cute function yet. Qt's "
-        "'QBindable<QQmlListProperty<QObject>> "
-        "StateMachine::bindableChildren() const': gives a binding of Qt's "
-        "properties, 'QBindable<QQmlListProperty<QObject>>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'children')
 
   @staticmethod
   def childrenActualCalculation(*__, **_) -> Never:

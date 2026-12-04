@@ -5,7 +5,9 @@ QScxmlEventConnection binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtScxmlQml/6.12.0/QtScxmlQml/private/eventconnection_p.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'bindableEvents', 'bindableStateMachine',
+#  written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QScxmlEventConnection to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -22,10 +24,11 @@ from ..QtCore import QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtScxml import QScxmlEvent, QScxmlStateMachine
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,11 +55,12 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QScxmlEventConnection that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'events',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'events',
   'setEvents', 'stateMachine', 'setStateMachine', 'eventsChanged',
   'stateMachineChanged', 'occurred', '_qt_property_m_stateMachine_offset',
   '_qt_property_m_events_offset', 'doConnect', 'classBegin',
-  'componentComplete'. It can be made from Python, in 1 way; see '__init__'.
+  'componentComplete', 'bindableEvents', 'bindableStateMachine'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,14 +71,6 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QScxmlEventConnection::~QScxmlEventConnection()': the destructor:
     Python never removes a C++ QScxmlEventConnection.
-  - Qt's 'QBindable<QStringList> QScxmlEventConnection::bindableEvents()':
-    gives a binding of Qt's properties, 'QBindable<QStringList>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlEventConnection::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -474,33 +470,20 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
       ritual = 'ritual_own_ZN21QScxmlEventConnection17componentCompleteEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableEvents(*__, **_) -> Never:
+  def bindableEvents(self) -> QBindable:
     """
-    Qt's 'QBindable<QStringList> QScxmlEventConnection::bindableEvents()':
-    gives a binding of Qt's properties, 'QBindable<QStringList>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'events', as Qt's
+    'QBindable<QStringList> QScxmlEventConnection::bindableEvents()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlEventConnection.bindableEvents' has no cute function yet. "
-        "Qt's 'QBindable<QStringList> "
-        "QScxmlEventConnection::bindableEvents()': gives a binding of Qt's "
-        "properties, 'QBindable<QStringList>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'events')
 
-  @staticmethod
-  def bindableStateMachine(*__, **_) -> Never:
+  def bindableStateMachine(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlEventConnection::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'stateMachine', as Qt's
+    'QBindable<QScxmlStateMachine *>
+    QScxmlEventConnection::bindableStateMachine()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlEventConnection.bindableStateMachine' has no cute function "
-        "yet. Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlEventConnection::bindableStateMachine()': gives a binding of "
-        "Qt's properties, 'QBindable<QScxmlStateMachine *>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'stateMachine')

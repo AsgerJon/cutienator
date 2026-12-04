@@ -5,7 +5,8 @@ QQuickGeoCoordinateAnimation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioningQuick/6.12.0/QtPositioningQuick/private/qquickgeocoordinateanimation_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableDirection', written
+#  by hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QQuickGeoCoordinateAnimation to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -24,11 +25,12 @@ from ..QtCore import QObject
 from ..QtQuick import QQuickPropertyAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtPositioning import QGeoCoordinate
   from . import QQuickGeoCoordinateAnimationPrivate
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,9 +55,10 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   -----------
 
   Every function of Qt's QQuickGeoCoordinateAnimation that has a ritual and
-  that Python can call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
   'from_', 'setFrom', 'to', 'setTo', 'direction', 'setDirection',
-  'directionChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'directionChanged', 'bindableDirection'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +73,6 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     *QQuickGeoCoordinateAnimation::d_func()' takes.
   - Qt's 'QQuickGeoCoordinateAnimation::~QQuickGeoCoordinateAnimation()': the
     destructor: Python never removes a C++ QQuickGeoCoordinateAnimation.
-  - Qt's 'QBindable<Direction>
-    QQuickGeoCoordinateAnimation::bindableDirection()': gives a binding of
-    Qt's properties, 'QBindable<QQuickGeoCoordinateAnimation::Direction>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
 
   What has no ritual
   ------------------
@@ -442,20 +440,11 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
         'ritual_ZN28QQuickGeoCoordinateAnimation16directionChangedEv',
     )
 
-  @staticmethod
-  def bindableDirection(*__, **_) -> Never:
+  def bindableDirection(self) -> QBindable:
     """
-    Qt's 'QBindable<Direction>
-    QQuickGeoCoordinateAnimation::bindableDirection()': gives a binding of
-    Qt's properties, 'QBindable<QQuickGeoCoordinateAnimation::Direction>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
+    Gives the binding of the property 'direction', as Qt's
+    'QBindable<Direction> QQuickGeoCoordinateAnimation::bindableDirection()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QQuickGeoCoordinateAnimation.bindableDirection' has no cute "
-        "function yet. Qt's 'QBindable<Direction> "
-        "QQuickGeoCoordinateAnimation::bindableDirection()': gives a "
-        "binding of Qt's properties, "
-        "'QBindable<QQuickGeoCoordinateAnimation::Direction>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'direction')

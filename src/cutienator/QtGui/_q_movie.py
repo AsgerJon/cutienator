@@ -4,7 +4,9 @@ QMovie binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qmovie.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableCacheMode',
+#  'bindableSpeed', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,10 +20,11 @@ from ..QtCore import QList, QObject
 from . import QImageReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QRect, QSize
   from . import QColor, QImage, QPixmap
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,7 +52,7 @@ class QMovie(QObject):
   -----------
 
   Every function of Qt's QMovie that has a ritual and that Python can call so
-  far, 41 names in all: 'metaObject', 'tr', 'd_func', 'supportedFormats',
+  far, 43 names in all: 'metaObject', 'tr', 'd_func', 'supportedFormats',
   'setDevice', 'device', 'setFileName', 'fileName', 'setFormat', 'format',
   'setBackgroundColor', 'backgroundColor', 'state', 'frameRect',
   'currentImage', 'currentPixmap', 'isValid', 'lastError', 'lastErrorString',
@@ -57,7 +60,8 @@ class QMovie(QObject):
   'currentFrameNumber', 'speed', 'scaledSize', 'setScaledSize', 'cacheMode',
   'setCacheMode', 'started', 'resized', 'updated', 'stateChanged', 'error',
   'finished', 'frameChanged', 'start', 'jumpToNextFrame', 'setPaused',
-  'stop', 'setSpeed'. It can be made from Python, in 3 ways; see '__init__'.
+  'stop', 'setSpeed', 'bindableCacheMode', 'bindableSpeed'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +74,6 @@ class QMovie(QObject):
     'QMoviePrivate *QMovie::d_func()' takes.
   - Qt's 'QMovie::~QMovie()': the destructor: Python never removes a C++
     QMovie.
-  - Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's
-    properties, 'QBindable<int>', which has no cute class: the property is
-    read and written by its own getter and setter.
-  - Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a binding
-    of Qt's properties, 'QBindable<QMovie::CacheMode>', which has no cute
-    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -943,29 +941,18 @@ class QMovie(QObject):
     #  void QMovie::stop()
     self.uglySide.call('ritual_ZN6QMovie4stopEv')
 
-  @staticmethod
-  def bindableCacheMode(*__, **_) -> Never:
+  def bindableCacheMode(self) -> QBindable:
     """
-    Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a binding
-    of Qt's properties, 'QBindable<QMovie::CacheMode>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'cacheMode', as Qt's
+    'QBindable<CacheMode> QMovie::bindableCacheMode()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QMovie.bindableCacheMode' has no cute function yet. Qt's "
-        "'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a "
-        "binding of Qt's properties, 'QBindable<QMovie::CacheMode>', which "
-        "has no cute class: the property is read and written by its own "
-        "getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'cacheMode')
 
-  @staticmethod
-  def bindableSpeed(*__, **_) -> Never:
+  def bindableSpeed(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's
-    properties, 'QBindable<int>', which has no cute class: the property is
-    read and written by its own getter and setter.
+    Gives the binding of the property 'speed', as Qt's 'QBindable<int>
+    QMovie::bindableSpeed()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QMovie.bindableSpeed' has no cute function yet. Qt's "
-        "'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's "
-        "properties, 'QBindable<int>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'speed')

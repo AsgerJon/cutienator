@@ -4,7 +4,9 @@ QQuickItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -32,6 +34,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QTransform, QWheelEvent
   from ..QtQml import QJSValue, QQmlV4Function
   from . import QQuickItemPrivate, QQuickWindow, QSGNode, QSGTextureProvider
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -78,7 +81,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickItem that has a ritual and that Python can
-  call so far, 183 names in all: 'metaObject', 'tr', 'window', 'parentItem',
+  call so far, 187 names in all: 'metaObject', 'tr', 'window', 'parentItem',
   'setParentItem', 'stackBefore', 'stackAfter', 'childrenRect', 'childItems',
   'clip', 'setClip', 'state', 'setState', 'baselineOffset',
   'setBaselineOffset', 'x', 'y', 'position', 'setX', 'setY', 'setPosition',
@@ -122,8 +125,9 @@ class QQuickItem(QObject, QQmlParserStatus):
   'mouseUngrabEvent', 'touchUngrabEvent', 'wheelEvent', 'touchEvent',
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'dragEnterEvent',
   'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'childMouseEventFilter',
-  'updatePaintNode', 'releaseResources', 'updatePolish', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'updatePaintNode', 'releaseResources', 'updatePolish', 'd_func',
+  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,18 +140,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     C++ QQuickItem.
   - Qt's 'QQmlListProperty<QQuickTransform> QQuickItem::transform()': gives a
     type Python has no way to take yet.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a binding of Qt's
-    properties, 'QBindable<qreal>', which has no cute class: the property is
-    read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a binding of Qt's
-    properties, 'QBindable<qreal>', which has no cute class: the property is
-    read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of
-    Qt's properties, 'QBindable<qreal>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding of
-    Qt's properties, 'QBindable<qreal>', which has no cute class: the
-    property is read and written by its own getter and setter.
   - Qt's 'QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     QSize &targetSize)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
@@ -4710,57 +4702,37 @@ class QQuickItem(QObject, QQmlParserStatus):
     from . import QQuickItemPrivate
     return QQuickItemPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableHeight(*__, **_) -> Never:
+  def bindableHeight(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding of
-    Qt's properties, 'QBindable<qreal>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'height', as Qt's 'QBindable<qreal>
+    QQuickItem::bindableHeight()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QQuickItem.bindableHeight' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding "
-        "of Qt's properties, 'QBindable<qreal>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'height')
 
-  @staticmethod
-  def bindableWidth(*__, **_) -> Never:
+  def bindableWidth(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of
-    Qt's properties, 'QBindable<qreal>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'width', as Qt's 'QBindable<qreal>
+    QQuickItem::bindableWidth()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QQuickItem.bindableWidth' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of "
-        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'width')
 
-  @staticmethod
-  def bindableX(*__, **_) -> Never:
+  def bindableX(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a binding of Qt's
-    properties, 'QBindable<qreal>', which has no cute class: the property is
-    read and written by its own getter and setter.
+    Gives the binding of the property 'x', as Qt's 'QBindable<qreal>
+    QQuickItem::bindableX()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QQuickItem.bindableX' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableX()': gives a binding of "
-        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'x')
 
-  @staticmethod
-  def bindableY(*__, **_) -> Never:
+  def bindableY(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a binding of Qt's
-    properties, 'QBindable<qreal>', which has no cute class: the property is
-    read and written by its own getter and setter.
+    Gives the binding of the property 'y', as Qt's 'QBindable<qreal>
+    QQuickItem::bindableY()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QQuickItem.bindableY' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableY()': gives a binding of "
-        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'y')
 
   @staticmethod
   def transform(*__, **_) -> Never:

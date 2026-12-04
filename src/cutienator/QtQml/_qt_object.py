@@ -5,7 +5,8 @@ QtObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/6.12.0/QtQml/private/qqmlbuiltinfunctions_p.h, Qt 6.12.0. Changes
-#  made here are lost.
+#  made here are lost, save 'uiLanguageBindable', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QtObject to be private: it declares the class in a header it
 #  calls private. cutienator does not care. Qt hands objects of the class out
@@ -32,6 +33,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRectF, QSizeF, QTime, QUrl, QVariant
   from . import QJSEngine, QJSManagedValue, QJSValue, QQmlApplication
   from . import QQmlEngine, QQmlPlatform, QQmlV4Function
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -65,7 +67,7 @@ class QtObject(QObject):
   -----------
 
   Every function of Qt's QtObject that has a ritual and that Python can call
-  so far, 56 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
+  so far, 57 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
   'create', 'include', 'isQtObject', 'color', 'rgba', 'hsla', 'hsva',
   'colorEqual', 'rect', 'point', 'size', 'vector2d', 'vector3d', 'vector4d',
   'quaternion', 'matrix4x4', 'lighter', 'darker', 'alpha', 'tint',
@@ -75,10 +77,10 @@ class QtObject(QObject):
   'binding', 'callLater', 'enumStringToValue', 'enumValueToString',
   'enumValueToStrings', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'platform', 'application', 'inputMethod', 'styleHints', 'qmlEngine',
-  'jsEngine', 'v4Engine', 'getContexts'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QtObject that Python can read
-  are attributes, 3 in all: 'm_platform', 'm_application', 'm_engine'; see
-  the section 'NAMESPACE'.
+  'jsEngine', 'v4Engine', 'getContexts', 'uiLanguageBindable'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's QtObject
+  that Python can read are attributes, 3 in all: 'm_platform',
+  'm_application', 'm_engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +93,6 @@ class QtObject(QObject):
     workings.
   - Qt's 'void QtObject::qt_qmlMarker_extendedNamespace()': one of Qt's own
     inner workings.
-  - Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a binding
-    of Qt's properties, 'QBindable<QString>', which has no cute class: the
-    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -3109,16 +3108,11 @@ class QtObject(QObject):
         "'QtObject::retrieveFromEnum': a template: a pattern and no single "
         "function.")
 
-  @staticmethod
-  def uiLanguageBindable(*__, **_) -> Never:
+  def uiLanguageBindable(self) -> QBindable:
     """
-    Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a binding
-    of Qt's properties, 'QBindable<QString>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'uiLanguage', as Qt's
+    'QBindable<QString> QtObject::uiLanguageBindable()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QtObject.uiLanguageBindable' has no cute function yet. Qt's "
-        "'QBindable<QString> QtObject::uiLanguageBindable()': gives a "
-        "binding of Qt's properties, 'QBindable<QString>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'uiLanguage')

@@ -5,7 +5,8 @@ QmlIRProximitySensorReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlirproximitysensor_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableReflectance', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlIRProximitySensorReading to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -25,10 +26,11 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QIRProximitySensor, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,12 +55,12 @@ class QmlIRProximitySensorReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlIRProximitySensorReading that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'reflectance', 'reflectanceChanged', 'reading', 'readingUpdate',
-  '_qt_property_m_reflectance_offset'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QmlIRProximitySensorReading that
-  Python can read are attributes, 1 in all: 'm_sensor'; see the section
-  'NAMESPACE'.
+  '_qt_property_m_reflectance_offset', 'bindableReflectance'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlIRProximitySensorReading that Python can read are attributes, 1 in all:
+  'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +73,6 @@ class QmlIRProximitySensorReading(QmlSensorReading):
     of Qt's own inner workings.
   - Qt's 'QmlIRProximitySensorReading::~QmlIRProximitySensorReading()': the
     destructor: Python never removes a C++ QmlIRProximitySensorReading.
-  - Qt's 'QBindable<qreal> QmlIRProximitySensorReading::bindableReflectance()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
 
   What has no ritual
   ------------------
@@ -386,18 +384,11 @@ class QmlIRProximitySensorReading(QmlSensorReading):
       ritual = 'ritual_own_ZN27QmlIRProximitySensorReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableReflectance(*__, **_) -> Never:
+  def bindableReflectance(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal> QmlIRProximitySensorReading::bindableReflectance()
-    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'reflectance', as Qt's
+    'QBindable<qreal> QmlIRProximitySensorReading::bindableReflectance()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlIRProximitySensorReading.bindableReflectance' has no cute "
-        "function yet. Qt's 'QBindable<qreal> "
-        "QmlIRProximitySensorReading::bindableReflectance() const': gives a "
-        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'reflectance')

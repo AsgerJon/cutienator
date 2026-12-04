@@ -4,7 +4,9 @@ QPauseAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qpauseanimation.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qpauseanimation.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableDuration', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,9 +18,10 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEvent, QMetaObject
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,9 +45,9 @@ class QPauseAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QPauseAnimation that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'duration',
-  'setDuration', 'event', 'updateCurrentTime', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'duration',
+  'setDuration', 'event', 'updateCurrentTime', 'd_func', 'bindableDuration'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +58,6 @@ class QPauseAnimation(QAbstractAnimation):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPauseAnimation::~QPauseAnimation()': the destructor: Python never
     removes a C++ QPauseAnimation.
-  - Qt's 'QBindable<int> QPauseAnimation::bindableDuration()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QPauseAnimationPrivate *QPauseAnimation::d_func() const':
     takes in Python what 'QPauseAnimationPrivate *QPauseAnimation::d_func()'
     takes.
@@ -354,16 +354,10 @@ class QPauseAnimation(QAbstractAnimation):
     #  QPauseAnimationPrivate *QPauseAnimation::d_func()
     return self.uglySide.call('ritual_ZN15QPauseAnimation6d_funcEv')
 
-  @staticmethod
-  def bindableDuration(*__, **_) -> Never:
+  def bindableDuration(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QPauseAnimation::bindableDuration()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'duration', as Qt's 'QBindable<int>
+    QPauseAnimation::bindableDuration()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QPauseAnimation.bindableDuration' has no cute function yet. Qt's "
-        "'QBindable<int> QPauseAnimation::bindableDuration()': gives a "
-        "binding of Qt's properties, 'QBindable<int>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'duration')

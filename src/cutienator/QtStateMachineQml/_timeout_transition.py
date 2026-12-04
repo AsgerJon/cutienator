@@ -5,7 +5,8 @@ TimeoutTransition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachineQml/6.12.0/QtStateMachineQml/private/timeouttransition_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableTimeout', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means TimeoutTransition to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -24,10 +25,11 @@ from ..QtQml import QQmlParserStatus
 from ..QtStateMachine import QSignalTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtStateMachine import QState
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,9 +55,9 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
   -----------
 
   Every function of Qt's TimeoutTransition that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'timeout',
-  'setTimeout', 'classBegin', 'componentComplete'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  can call so far, 7 names in all: 'metaObject', 'tr', 'timeout',
+  'setTimeout', 'classBegin', 'componentComplete', 'bindableTimeout'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   TimeoutTransition that Python can read are attributes, 1 in all: 'm_timer';
   see the section 'NAMESPACE'.
 
@@ -68,9 +70,6 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'TimeoutTransition::~TimeoutTransition()': the destructor: Python
     never removes a C++ TimeoutTransition.
-  - Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -342,16 +341,10 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
       ritual = 'ritual_own_ZN17TimeoutTransition17componentCompleteEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableTimeout(*__, **_) -> Never:
+  def bindableTimeout(self) -> QBindable:
     """
-    Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'timeout', as Qt's 'QBindable<int>
+    TimeoutTransition::bindableTimeout()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'TimeoutTransition.bindableTimeout' has no cute function yet. Qt's "
-        "'QBindable<int> TimeoutTransition::bindableTimeout()': gives a "
-        "binding of Qt's properties, 'QBindable<int>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'timeout')

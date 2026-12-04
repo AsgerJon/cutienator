@@ -4,9 +4,12 @@ QUntypedBindable binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
+#  'addNotifier', 'onValueChanged', 'subscribe', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,11 +22,12 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaProperty, QMetaType, QObject
   from . import QPropertyBindingSourceLocation, QPropertyObserver
   from . import QUntypedPropertyBinding, QUntypedPropertyData
+  from . import QPropertyChangeHandler
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,9 +57,11 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUntypedBindable that has a ritual and that Python
-  can call so far, 10 names in all: 'isValid', 'isBindable', 'isReadOnly',
+  can call so far, 13 names in all: 'isValid', 'isBindable', 'isReadOnly',
   'makeBinding', 'takeBinding', 'observe', 'binding', 'setBinding',
-  'hasBinding', 'metaType'. It can be made from Python, in 5 ways; see
+  'hasBinding', 'metaType', and Qt's templates 'addNotifier',
+  'onValueChanged', 'subscribe', written by hand for a function of Python;
+  see 'QPropertyChangeHandler'. It can be made from Python, in 5 ways; see
   '__init__'. The data members of Qt's QUntypedBindable that Python can read
   are attributes, 2 in all: 'data', 'iface'; see the section 'NAMESPACE'.
 
@@ -68,7 +74,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 4 a template.
+  4 of the 20 functions Qt declares: 4 a template, 3 of them written by
+  hand.
 
   What to expect
   --------------
@@ -82,9 +89,6 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUntypedBindable back gives a copy the ritual made
     for Python, in a new cute QUntypedBindable.
-  - Each name of Qt's QUntypedBindable that has no cute function yet,
-    'addNotifier', 'onValueChanged', 'subscribe', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,35 +557,54 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
         self._addressOf(observer),
     )
 
-  @staticmethod
-  def addNotifier(*__, **_) -> Never:
+  @overload(Callable)
+  def addNotifier(self, f: Callable) -> QPropertyChangeHandler:
     """
-    Qt's 'QUntypedBindable::addNotifier': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QUntypedBindable.addNotifier' has no cute function yet. Qt's "
-        "'QUntypedBindable::addNotifier': a template: a pattern and no "
-        "single function.")
+    Calls the function with nothing each time the property changes, for
+    as long as what this gives is held, as Qt's template
+    'QPropertyNotifier QUntypedBindable::addNotifier(Functor f)' does;
+    see 'QPropertyChangeHandler'.
 
-  @staticmethod
-  def onValueChanged(*__, **_) -> Never:
-    """
-    Qt's 'QUntypedBindable::onValueChanged': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QUntypedBindable.onValueChanged' has no cute function yet. Qt's "
-        "'QUntypedBindable::onValueChanged': a template: a pattern and no "
-        "single function.")
+    Raises
+    ------
 
-  @staticmethod
-  def subscribe(*__, **_) -> Never:
+    ValueError
+      This is not valid: no property is behind it.
     """
-    Qt's 'QUntypedBindable::subscribe': a template: a pattern and no single
-    function.
+    from . import QPropertyChangeHandler
+    return QPropertyChangeHandler(self, f)
+
+  @overload(Callable)
+  def onValueChanged(self, f: Callable) -> QPropertyChangeHandler:
     """
-    raise NotImplementedError(
-        "'QUntypedBindable.subscribe' has no cute function yet. Qt's "
-        "'QUntypedBindable::subscribe': a template: a pattern and no single "
-        "function.")
+    Calls the function with nothing each time the property changes, for
+    as long as what this gives is held, as Qt's template
+    'QPropertyChangeHandler<Functor> QUntypedBindable::onValueChanged(
+    Functor f)' does; see 'QPropertyChangeHandler'.
+
+    Raises
+    ------
+
+    ValueError
+      This is not valid: no property is behind it.
+    """
+    from . import QPropertyChangeHandler
+    return QPropertyChangeHandler(self, f)
+
+  @overload(Callable)
+  def subscribe(self, f: Callable) -> QPropertyChangeHandler:
+    """
+    Calls the function with nothing at once, and each time the property
+    changes, for as long as what this gives is held, as Qt's template
+    'QPropertyChangeHandler<Functor> QUntypedBindable::subscribe(Functor
+    f)' does; see 'QPropertyChangeHandler'.
+
+    Raises
+    ------
+
+    ValueError
+      This is not valid: no property is behind it.
+    """
+    handler = self.onValueChanged(f)
+    f()
+    return handler

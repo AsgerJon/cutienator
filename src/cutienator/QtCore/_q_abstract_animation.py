@@ -4,7 +4,10 @@ QAbstractAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractanimation.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractanimation.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableCurrentLoop', 'bindableCurrentTime', 'bindableDirection',
+#  'bindableLoopCount', 'bindableState', written by hand on 2026-12-04 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,10 +20,11 @@ from ..occult import Rituals
 from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractAnimationPrivate, QAnimationGroup, QEvent
   from . import QMetaObject
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,13 +49,15 @@ class QAbstractAnimation(QObject):
   -----------
 
   Every function of Qt's QAbstractAnimation that has a ritual and that Python
-  can call so far, 28 names in all: 'metaObject', 'tr', 'state', 'group',
+  can call so far, 33 names in all: 'metaObject', 'tr', 'state', 'group',
   'direction', 'setDirection', 'currentTime', 'currentLoopTime', 'loopCount',
   'setLoopCount', 'currentLoop', 'duration', 'totalDuration', 'finished',
   'stateChanged', 'currentLoopChanged', 'directionChanged', 'start', 'pause',
   'resume', 'setPaused', 'stop', 'setCurrentTime', 'event',
-  'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'updateCurrentTime', 'updateState', 'updateDirection', 'd_func',
+  'bindableCurrentLoop', 'bindableCurrentTime', 'bindableDirection',
+  'bindableLoopCount', 'bindableState'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,23 +68,6 @@ class QAbstractAnimation(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractAnimation::~QAbstractAnimation()': the destructor: Python
     never removes a C++ QAbstractAnimation.
-  - Qt's 'QBindable<QAbstractAnimation::State>
-    QAbstractAnimation::bindableState() const': gives a binding of Qt's
-    properties, 'QBindable<QAbstractAnimation::State>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Direction> QAbstractAnimation::bindableDirection()':
-    gives a binding of Qt's properties,
-    'QBindable<QAbstractAnimation::Direction>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() const':
-    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
-    class: the property is read and written by its own getter and setter.
   - Qt's 'const QAbstractAnimationPrivate *QAbstractAnimation::d_func()
     const': takes in Python what 'QAbstractAnimationPrivate
     *QAbstractAnimation::d_func()' takes.
@@ -808,79 +797,47 @@ class QAbstractAnimation(QObject):
     from . import QAbstractAnimationPrivate
     return QAbstractAnimationPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableCurrentLoop(*__, **_) -> Never:
+  def bindableCurrentLoop(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() const':
-    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'currentLoop', as Qt's 'QBindable<int>
+    QAbstractAnimation::bindableCurrentLoop() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractAnimation.bindableCurrentLoop' has no cute function yet. "
-        "Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() "
-        "const': gives a binding of Qt's properties, 'QBindable<int>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'currentLoop')
 
-  @staticmethod
-  def bindableCurrentTime(*__, **_) -> Never:
+  def bindableCurrentTime(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'currentTime', as Qt's 'QBindable<int>
+    QAbstractAnimation::bindableCurrentTime()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractAnimation.bindableCurrentTime' has no cute function yet. "
-        "Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': "
-        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'currentTime')
 
-  @staticmethod
-  def bindableDirection(*__, **_) -> Never:
+  def bindableDirection(self) -> QBindable:
     """
-    Qt's 'QBindable<Direction> QAbstractAnimation::bindableDirection()':
-    gives a binding of Qt's properties,
-    'QBindable<QAbstractAnimation::Direction>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'direction', as Qt's
+    'QBindable<Direction> QAbstractAnimation::bindableDirection()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractAnimation.bindableDirection' has no cute function yet. "
-        "Qt's 'QBindable<Direction> "
-        "QAbstractAnimation::bindableDirection()': gives a binding of Qt's "
-        "properties, 'QBindable<QAbstractAnimation::Direction>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from . import QBindable
+    return QBindable(self, 'direction')
 
-  @staticmethod
-  def bindableLoopCount(*__, **_) -> Never:
+  def bindableLoopCount(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'loopCount', as Qt's 'QBindable<int>
+    QAbstractAnimation::bindableLoopCount()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractAnimation.bindableLoopCount' has no cute function yet. "
-        "Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': "
-        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'loopCount')
 
-  @staticmethod
-  def bindableState(*__, **_) -> Never:
+  def bindableState(self) -> QBindable:
     """
-    Qt's 'QBindable<QAbstractAnimation::State>
-    QAbstractAnimation::bindableState() const': gives a binding of Qt's
-    properties, 'QBindable<QAbstractAnimation::State>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'state', as Qt's
+    'QBindable<QAbstractAnimation::State> QAbstractAnimation::bindableState()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QAbstractAnimation.bindableState' has no cute function yet. Qt's "
-        "'QBindable<QAbstractAnimation::State> "
-        "QAbstractAnimation::bindableState() const': gives a binding of "
-        "Qt's properties, 'QBindable<QAbstractAnimation::State>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from . import QBindable
+    return QBindable(self, 'state')
 
 
 #  Qt's 'QList<QAbstractAnimation *>': the list of QAbstractAnimation, which

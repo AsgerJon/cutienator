@@ -233,7 +233,8 @@ jobs:
           python -B -m unittest -v tests.test_native tests.test_d_bus_wire \
             tests.test_d_bus_types tests.test_d_bus_bridge \
             tests.test_d_bus_translators tests.test_q_timer_single_shot \
-            tests.test_cute_qobject_removal 2>&1 | tee horsemen/bridges.txt
+            tests.test_cute_qobject_removal tests.test_q_bindable \
+            2>&1 | tee horsemen/bridges.txt
           exit ${PIPESTATUS[0]}
       # Real desktop programs over D-Bus, on Linux: 'notify-send' calls a
       # notification service of Python, 'playerctl' controls a media

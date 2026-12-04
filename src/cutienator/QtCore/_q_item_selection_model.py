@@ -4,7 +4,9 @@ QItemSelectionModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableModel', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,10 +18,11 @@ from ..occult import Rituals
 from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractItemModel, QItemSelection
   from . import QItemSelectionModelPrivate, QMetaObject, QModelIndex
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,15 +49,15 @@ class QItemSelectionModel(QObject):
   -----------
 
   Every function of Qt's QItemSelectionModel that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 29 names in all: 'metaObject', 'tr', 'd_func',
   'currentIndex', 'isSelected', 'isRowSelected', 'isColumnSelected',
   'rowIntersectsSelection', 'columnIntersectsSelection', 'hasSelection',
   'selectedIndexes', 'selectedRows', 'selectedColumns', 'selection', 'model',
   'setModel', 'setCurrentIndex', 'select', 'clear', 'reset',
   'clearSelection', 'clearCurrentIndex', 'selectionChanged',
   'currentChanged', 'currentRowChanged', 'currentColumnChanged',
-  'modelChanged', 'emitSelectionChanged'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'modelChanged', 'emitSelectionChanged', 'bindableModel'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +74,6 @@ class QItemSelectionModel(QObject):
   - Qt's 'QAbstractItemModel *QItemSelectionModel::model()': takes in Python
     what 'const QAbstractItemModel *QItemSelectionModel::model() const'
     takes.
-  - Qt's 'QBindable<QAbstractItemModel *>
-    QItemSelectionModel::bindableModel()': gives a binding of Qt's
-    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -1078,18 +1077,11 @@ class QItemSelectionModel(QObject):
         self._valueOf(newSelection), self._valueOf(oldSelection),
     )
 
-  @staticmethod
-  def bindableModel(*__, **_) -> Never:
+  def bindableModel(self) -> QBindable:
     """
-    Qt's 'QBindable<QAbstractItemModel *>
-    QItemSelectionModel::bindableModel()': gives a binding of Qt's
-    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'model', as Qt's
+    'QBindable<QAbstractItemModel *> QItemSelectionModel::bindableModel()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QItemSelectionModel.bindableModel' has no cute function yet. Qt's "
-        "'QBindable<QAbstractItemModel *> "
-        "QItemSelectionModel::bindableModel()': gives a binding of Qt's "
-        "properties, 'QBindable<QAbstractItemModel *>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'model')

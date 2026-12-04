@@ -4,7 +4,9 @@ QStandardItemModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableSortRole', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,11 +19,12 @@ from ..QtCore import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QMimeData, QModelIndex
   from ..QtCore import QModelRoleDataSpan, QVariant
   from . import QStandardItem, QStandardItemModelPrivate
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +54,7 @@ class QStandardItemModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QStandardItemModel that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'setItemRoleNames',
+  can call so far, 58 names in all: 'metaObject', 'tr', 'setItemRoleNames',
   'roleNames', 'index', 'parent', 'rowCount', 'columnCount', 'hasChildren',
   'data', 'multiData', 'setData', 'clearItemData', 'headerData',
   'setHeaderData', 'insertRows', 'insertColumns', 'removeRows',
@@ -64,8 +67,8 @@ class QStandardItemModel(QAbstractItemModel):
   'takeItem', 'takeRow', 'takeColumn', 'takeHorizontalHeaderItem',
   'takeVerticalHeaderItem', 'itemPrototype', 'setItemPrototype', 'findItems',
   'sortRole', 'setSortRole', 'mimeTypes', 'mimeData', 'dropMimeData',
-  'itemChanged', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'itemChanged', 'd_func', 'bindableSortRole'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +79,6 @@ class QStandardItemModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QStandardItemModel::~QStandardItemModel()': the destructor: Python
     never removes a C++ QStandardItemModel.
-  - Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QStandardItemModelPrivate *QStandardItemModel::d_func()
     const': takes in Python what 'QStandardItemModelPrivate
     *QStandardItemModel::d_func()' takes.
@@ -2089,16 +2089,10 @@ class QStandardItemModel(QAbstractItemModel):
     from . import QStandardItemModelPrivate
     return QStandardItemModelPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableSortRole(*__, **_) -> Never:
+  def bindableSortRole(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'sortRole', as Qt's 'QBindable<int>
+    QStandardItemModel::bindableSortRole()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QStandardItemModel.bindableSortRole' has no cute function yet. "
-        "Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': "
-        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'sortRole')

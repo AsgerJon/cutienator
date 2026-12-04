@@ -5,7 +5,8 @@ QRemoteObjectRegistry binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectregistry.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'bindableSourceLocations', written by hand on 2026-12-04 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,6 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QRemoteObjectNode, QRemoteObjectSourceLocationInfo
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +48,11 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   -----------
 
   Every function of Qt's QRemoteObjectRegistry that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  Python can call so far, 9 names in all: 'metaObject', 'tr',
   'registerMetatypes', 'sourceLocations', 'pushToRegistryIfNeeded',
-  'initialize', 'notifySourceLocationsChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'initialize', 'notifySourceLocationsChanged', 'd_func',
+  'bindableSourceLocations'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +63,6 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectRegistry::~QRemoteObjectRegistry()': the destructor:
     Python never removes a C++ QRemoteObjectRegistry.
-  - Qt's 'QBindable<QRemoteObjectSourceLocations>
-    QRemoteObjectRegistry::bindableSourceLocations() const': gives a binding
-    of Qt's properties, 'QBindable<QRemoteObjectSourceLocations>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
   - Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
     QRemoteObjectSourceLocation &entry)': names
     'QRemoteObjectSourceLocation', which has no cute class yet.
@@ -406,23 +404,15 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
         "QRemoteObjectSourceLocation &entry)': names "
         "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
-  @staticmethod
-  def bindableSourceLocations(*__, **_) -> Never:
+  def bindableSourceLocations(self) -> QBindable:
     """
-    Qt's 'QBindable<QRemoteObjectSourceLocations>
-    QRemoteObjectRegistry::bindableSourceLocations() const': gives a binding
-    of Qt's properties, 'QBindable<QRemoteObjectSourceLocations>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'sourceLocations', as Qt's
+    'QBindable<QRemoteObjectSourceLocations>
+    QRemoteObjectRegistry::bindableSourceLocations() const' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectRegistry.bindableSourceLocations' has no cute "
-        "function yet. Qt's 'QBindable<QRemoteObjectSourceLocations> "
-        "QRemoteObjectRegistry::bindableSourceLocations() const': gives a "
-        "binding of Qt's properties, "
-        "'QBindable<QRemoteObjectSourceLocations>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'sourceLocations')
 
   @staticmethod
   def remoteObjectAdded(*__, **_) -> Never:

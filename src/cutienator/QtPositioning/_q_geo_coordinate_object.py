@@ -5,7 +5,8 @@ QGeoCoordinateObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/6.12.0/QtPositioning/private/qgeocoordinateobject_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'bindableCoordinate', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QGeoCoordinateObject to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -22,10 +23,11 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QGeoCoordinate
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,10 +51,10 @@ class QGeoCoordinateObject(QObject):
   -----------
 
   Every function of Qt's QGeoCoordinateObject that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', '__eq__',
+  Python can call so far, 9 names in all: 'metaObject', 'tr', '__eq__',
   '__ne__', 'coordinate', 'setCoordinate', 'coordinateChanged',
-  '_qt_property_m_coordinate_offset'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  '_qt_property_m_coordinate_offset', 'bindableCoordinate'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,6 @@ class QGeoCoordinateObject(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoCoordinateObject::~QGeoCoordinateObject()': the destructor:
     Python never removes a C++ QGeoCoordinateObject.
-  - Qt's 'QBindable<QGeoCoordinate>
-    QGeoCoordinateObject::bindableCoordinate()': gives a binding of Qt's
-    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
-    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -466,18 +464,11 @@ class QGeoCoordinateObject(QObject):
         'ritual_ZN20QGeoCoordinateObject17coordinateChangedEv',
     )
 
-  @staticmethod
-  def bindableCoordinate(*__, **_) -> Never:
+  def bindableCoordinate(self) -> QBindable:
     """
-    Qt's 'QBindable<QGeoCoordinate>
-    QGeoCoordinateObject::bindableCoordinate()': gives a binding of Qt's
-    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'coordinate', as Qt's
+    'QBindable<QGeoCoordinate> QGeoCoordinateObject::bindableCoordinate()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QGeoCoordinateObject.bindableCoordinate' has no cute function "
-        "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QGeoCoordinateObject::bindableCoordinate()': gives a binding of "
-        "Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'coordinate')

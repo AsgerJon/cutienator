@@ -4,7 +4,10 @@ QDnsLookup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qdnslookup.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qdnslookup.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableName', 'bindableNameserver', 'bindableNameserverPort',
+#  'bindableNameserverProtocol', 'bindableType', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,13 +20,14 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QDnsDomainNameRecord, QDnsHostAddressRecord
   from . import QDnsLookupPrivate, QDnsMailExchangeRecord, QDnsServiceRecord
   from . import QDnsTextRecord, QDnsTlsAssociationRecord, QHostAddress
   from . import QSslConfiguration
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,7 +52,7 @@ class QDnsLookup(QObject):
   -----------
 
   Every function of Qt's QDnsLookup that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'isAuthenticData',
+  call so far, 42 names in all: 'metaObject', 'tr', 'isAuthenticData',
   'error', 'errorString', 'isFinished', 'name', 'setName', 'type', 'setType',
   'nameserver', 'setNameserver', 'nameserverPort', 'setNameserverPort',
   'nameserverProtocol', 'setNameserverProtocol', 'canonicalNameRecords',
@@ -57,8 +61,10 @@ class QDnsLookup(QObject):
   'setSslConfiguration', 'sslConfiguration', 'isProtocolSupported',
   'defaultPortForProtocol', 'abort', 'lookup', 'finished', 'nameChanged',
   'typeChanged', 'nameserverChanged', 'nameserverPortChanged',
-  'nameserverProtocolChanged', 'd_func'. It can be made from Python, in 5
-  ways; see '__init__'.
+  'nameserverProtocolChanged', 'd_func', 'bindableName',
+  'bindableNameserver', 'bindableNameserverPort',
+  'bindableNameserverProtocol', 'bindableType'. It can be made from Python,
+  in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,22 +75,6 @@ class QDnsLookup(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDnsLookup::~QDnsLookup()': the destructor: Python never removes a
     C++ QDnsLookup.
-  - Qt's 'QBindable<QString> QDnsLookup::bindableName()': gives a binding of
-    Qt's properties, 'QBindable<QString>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Type> QDnsLookup::bindableType()': gives a binding of
-    Qt's properties, 'QBindable<QDnsLookup::Type>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QHostAddress> QDnsLookup::bindableNameserver()': gives a
-    binding of Qt's properties, 'QBindable<QHostAddress>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<quint16> QDnsLookup::bindableNameserverPort()': gives a
-    binding of Qt's properties, 'QBindable<quint16>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Protocol> QDnsLookup::bindableNameserverProtocol()':
-    gives a binding of Qt's properties, 'QBindable<QDnsLookup::Protocol>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
   - Qt's 'const QDnsLookupPrivate *QDnsLookup::d_func() const': takes in
     Python what 'QDnsLookupPrivate *QDnsLookup::d_func()' takes.
 
@@ -1146,73 +1136,45 @@ class QDnsLookup(QObject):
     from . import QDnsLookupPrivate
     return QDnsLookupPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableName(*__, **_) -> Never:
+  def bindableName(self) -> QBindable:
     """
-    Qt's 'QBindable<QString> QDnsLookup::bindableName()': gives a binding of
-    Qt's properties, 'QBindable<QString>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'name', as Qt's 'QBindable<QString>
+    QDnsLookup::bindableName()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDnsLookup.bindableName' has no cute function yet. Qt's "
-        "'QBindable<QString> QDnsLookup::bindableName()': gives a binding "
-        "of Qt's properties, 'QBindable<QString>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'name')
 
-  @staticmethod
-  def bindableNameserver(*__, **_) -> Never:
+  def bindableNameserver(self) -> QBindable:
     """
-    Qt's 'QBindable<QHostAddress> QDnsLookup::bindableNameserver()': gives a
-    binding of Qt's properties, 'QBindable<QHostAddress>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'nameserver', as Qt's
+    'QBindable<QHostAddress> QDnsLookup::bindableNameserver()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDnsLookup.bindableNameserver' has no cute function yet. Qt's "
-        "'QBindable<QHostAddress> QDnsLookup::bindableNameserver()': gives "
-        "a binding of Qt's properties, 'QBindable<QHostAddress>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'nameserver')
 
-  @staticmethod
-  def bindableNameserverPort(*__, **_) -> Never:
+  def bindableNameserverPort(self) -> QBindable:
     """
-    Qt's 'QBindable<quint16> QDnsLookup::bindableNameserverPort()': gives a
-    binding of Qt's properties, 'QBindable<quint16>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'nameserverPort', as Qt's
+    'QBindable<quint16> QDnsLookup::bindableNameserverPort()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDnsLookup.bindableNameserverPort' has no cute function yet. Qt's "
-        "'QBindable<quint16> QDnsLookup::bindableNameserverPort()': gives a "
-        "binding of Qt's properties, 'QBindable<quint16>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'nameserverPort')
 
-  @staticmethod
-  def bindableNameserverProtocol(*__, **_) -> Never:
+  def bindableNameserverProtocol(self) -> QBindable:
     """
-    Qt's 'QBindable<Protocol> QDnsLookup::bindableNameserverProtocol()':
-    gives a binding of Qt's properties, 'QBindable<QDnsLookup::Protocol>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
+    Gives the binding of the property 'nameserverProtocol', as Qt's
+    'QBindable<Protocol> QDnsLookup::bindableNameserverProtocol()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDnsLookup.bindableNameserverProtocol' has no cute function yet. "
-        "Qt's 'QBindable<Protocol> "
-        "QDnsLookup::bindableNameserverProtocol()': gives a binding of Qt's "
-        "properties, 'QBindable<QDnsLookup::Protocol>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'nameserverProtocol')
 
-  @staticmethod
-  def bindableType(*__, **_) -> Never:
+  def bindableType(self) -> QBindable:
     """
-    Qt's 'QBindable<Type> QDnsLookup::bindableType()': gives a binding of
-    Qt's properties, 'QBindable<QDnsLookup::Type>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'type', as Qt's 'QBindable<Type>
+    QDnsLookup::bindableType()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDnsLookup.bindableType' has no cute function yet. Qt's "
-        "'QBindable<Type> QDnsLookup::bindableType()': gives a binding of "
-        "Qt's properties, 'QBindable<QDnsLookup::Type>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'type')

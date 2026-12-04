@@ -5,7 +5,8 @@ QmlSensor binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlsensor_p.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'bindableReading', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlSensor to be private: it declares the class in a header it
 #  calls private. cutienator does not care. Qt hands objects of the class out
@@ -30,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QMetaObject
   from ..QtSensors import QSensor
   from . import QmlSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -55,7 +57,7 @@ class QmlSensor(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QmlSensor that has a ritual and that Python can call
-  so far, 58 names in all: 'metaObject', 'tr', 'd_func', 'identifier',
+  so far, 59 names in all: 'metaObject', 'tr', 'd_func', 'identifier',
   'setIdentifier', 'type', 'isConnectedToBackend', 'isBusy', 'setActive',
   'isActive', 'isAlwaysOn', 'setAlwaysOn', 'skipDuplicates',
   'setSkipDuplicates', 'dataRate', 'setDataRate', 'outputRange',
@@ -71,10 +73,11 @@ class QmlSensor(QObject, QQmlParserStatus):
   'axesOrientationModeChanged', 'currentOrientationChanged',
   'userOrientationChanged', 'maxBufferSizeChanged',
   'efficientBufferSizeChanged', 'bufferSizeChanged', 'createReading',
-  'updateReading', 'classBegin', '_qt_property_m_reading_offset'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QmlSensor that Python can read are attributes, 2 in all:
-  'm_componentComplete', 'm_activateOnComplete'; see the section 'NAMESPACE'.
+  'updateReading', 'classBegin', '_qt_property_m_reading_offset',
+  'bindableReading'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QmlSensor that Python can read are attributes, 2
+  in all: 'm_componentComplete', 'm_activateOnComplete'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,10 +96,6 @@ class QmlSensor(QObject, QQmlParserStatus):
     const': gives a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QmlSensorOutputRange> QmlSensor::outputRanges()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QBindable<QmlSensorReading *> QmlSensor::bindableReading() const':
-    gives a binding of Qt's properties, 'QBindable<QmlSensorReading *>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
 
   What has no ritual
   ------------------
@@ -1152,20 +1151,14 @@ class QmlSensor(QObject, QQmlParserStatus):
         "'QQmlListProperty<QmlSensorRange> QmlSensor::availableDataRates() "
         "const': gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def bindableReading(*__, **_) -> Never:
+  def bindableReading(self) -> QBindable:
     """
-    Qt's 'QBindable<QmlSensorReading *> QmlSensor::bindableReading() const':
-    gives a binding of Qt's properties, 'QBindable<QmlSensorReading *>',
-    which has no cute class: the property is read and written by its own
-    getter and setter.
+    Gives the binding of the property 'reading', as Qt's
+    'QBindable<QmlSensorReading *> QmlSensor::bindableReading() const' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlSensor.bindableReading' has no cute function yet. Qt's "
-        "'QBindable<QmlSensorReading *> QmlSensor::bindableReading() "
-        "const': gives a binding of Qt's properties, "
-        "'QBindable<QmlSensorReading *>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'reading')
 
   @staticmethod
   def outputRanges(*__, **_) -> Never:

@@ -4,7 +4,9 @@ QWebChannel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebChannel/qwebchannel.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebChannel/qwebchannel.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableBlockUpdates', 'bindablePropertyUpdateInterval', written by hand
+#  on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,10 +18,11 @@ from ..occult import Rituals
 from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWebChannelAbstractTransport, QWebChannelPrivate
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,11 +47,12 @@ class QWebChannel(QObject):
   -----------
 
   Every function of Qt's QWebChannel that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'registerObjects',
+  call so far, 16 names in all: 'metaObject', 'tr', 'registerObjects',
   'registeredObjects', 'registerObject', 'deregisterObject', 'blockUpdates',
   'setBlockUpdates', 'propertyUpdateInterval', 'setPropertyUpdateInterval',
-  'blockUpdatesChanged', 'connectTo', 'disconnectFrom', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'blockUpdatesChanged', 'connectTo', 'disconnectFrom', 'd_func',
+  'bindableBlockUpdates', 'bindablePropertyUpdateInterval'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,12 +63,6 @@ class QWebChannel(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebChannel::~QWebChannel()': the destructor: Python never removes
     a C++ QWebChannel.
-  - Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QWebChannel::bindablePropertyUpdateInterval()':
-    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
-    class: the property is read and written by its own getter and setter.
   - Qt's 'const QWebChannelPrivate *QWebChannel::d_func() const': takes in
     Python what 'QWebChannelPrivate *QWebChannel::d_func()' takes.
 
@@ -516,30 +514,20 @@ class QWebChannel(QObject):
     from . import QWebChannelPrivate
     return QWebChannelPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindableBlockUpdates(*__, **_) -> Never:
+  def bindableBlockUpdates(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a
-    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'blockUpdates', as Qt's
+    'QBindable<bool> QWebChannel::bindableBlockUpdates()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QWebChannel.bindableBlockUpdates' has no cute function yet. Qt's "
-        "'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a "
-        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'blockUpdates')
 
-  @staticmethod
-  def bindablePropertyUpdateInterval(*__, **_) -> Never:
+  def bindablePropertyUpdateInterval(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QWebChannel::bindablePropertyUpdateInterval()':
-    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'propertyUpdateInterval', as Qt's
+    'QBindable<int> QWebChannel::bindablePropertyUpdateInterval()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QWebChannel.bindablePropertyUpdateInterval' has no cute function "
-        "yet. Qt's 'QBindable<int> "
-        "QWebChannel::bindablePropertyUpdateInterval()': gives a binding of "
-        "Qt's properties, 'QBindable<int>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'propertyUpdateInterval')

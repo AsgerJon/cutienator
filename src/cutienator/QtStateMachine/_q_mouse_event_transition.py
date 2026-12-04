@@ -5,7 +5,8 @@ QMouseEventTransition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qmouseeventtransition.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'bindableButton', 'bindableModifierMask', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,11 +19,12 @@ from ..QtCore import Qt, QEvent, QObject
 from . import QEventTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QPainterPath
   from . import QState
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,10 +49,11 @@ class QMouseEventTransition(QEventTransition):
   -----------
 
   Every function of Qt's QMouseEventTransition that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'button',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'button',
   'setButton', 'modifierMask', 'setModifierMask', 'hitTestPath',
-  'setHitTestPath', 'onTransition', 'eventTest', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setHitTestPath', 'onTransition', 'eventTest', 'd_func', 'bindableButton',
+  'bindableModifierMask'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +64,6 @@ class QMouseEventTransition(QEventTransition):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QMouseEventTransition::~QMouseEventTransition()': the destructor:
     Python never removes a C++ QMouseEventTransition.
-  - Qt's 'QBindable<Qt::MouseButton>
-    QMouseEventTransition::bindableButton()': gives a binding of Qt's
-    properties, 'QBindable<Qt::MouseButton>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<Qt::KeyboardModifiers>
-    QMouseEventTransition::bindableModifierMask()': gives a binding of Qt's
-    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'const QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
     const': takes in Python what 'QMouseEventTransitionPrivate
     *QMouseEventTransition::d_func()' takes.
@@ -491,33 +486,20 @@ class QMouseEventTransition(QEventTransition):
     #  QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
     return self.uglySide.call('ritual_ZN21QMouseEventTransition6d_funcEv')
 
-  @staticmethod
-  def bindableButton(*__, **_) -> Never:
+  def bindableButton(self) -> QBindable:
     """
-    Qt's 'QBindable<Qt::MouseButton>
-    QMouseEventTransition::bindableButton()': gives a binding of Qt's
-    properties, 'QBindable<Qt::MouseButton>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'button', as Qt's
+    'QBindable<Qt::MouseButton> QMouseEventTransition::bindableButton()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QMouseEventTransition.bindableButton' has no cute function yet. "
-        "Qt's 'QBindable<Qt::MouseButton> "
-        "QMouseEventTransition::bindableButton()': gives a binding of Qt's "
-        "properties, 'QBindable<Qt::MouseButton>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'button')
 
-  @staticmethod
-  def bindableModifierMask(*__, **_) -> Never:
+  def bindableModifierMask(self) -> QBindable:
     """
-    Qt's 'QBindable<Qt::KeyboardModifiers>
-    QMouseEventTransition::bindableModifierMask()': gives a binding of Qt's
-    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'modifierMask', as Qt's
+    'QBindable<Qt::KeyboardModifiers>
+    QMouseEventTransition::bindableModifierMask()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QMouseEventTransition.bindableModifierMask' has no cute function "
-        "yet. Qt's 'QBindable<Qt::KeyboardModifiers> "
-        "QMouseEventTransition::bindableModifierMask()': gives a binding of "
-        "Qt's properties, 'QBindable<Qt::KeyboardModifiers>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'modifierMask')

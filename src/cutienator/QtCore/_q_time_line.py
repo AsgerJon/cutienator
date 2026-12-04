@@ -4,7 +4,11 @@ QTimeLine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtimeline.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtimeline.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableCurrentTime', 'bindableDirection', 'bindableDuration',
+#  'bindableEasingCurve', 'bindableLoopCount', 'bindableUpdateInterval',
+#  written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,9 +21,10 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEasingCurve, QMetaObject, QTimerEvent
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,15 +49,17 @@ class QTimeLine(QObject):
   -----------
 
   Every function of Qt's QTimeLine that has a ritual and that Python can call
-  so far, 35 names in all: 'metaObject', 'tr', 'state', 'loopCount',
+  so far, 41 names in all: 'metaObject', 'tr', 'state', 'loopCount',
   'setLoopCount', 'direction', 'setDirection', 'duration', 'setDuration',
   'startFrame', 'setStartFrame', 'endFrame', 'setEndFrame', 'setFrameRange',
   'updateInterval', 'setUpdateInterval', 'easingCurve', 'setEasingCurve',
   'currentTime', 'currentFrame', 'currentValue', 'frameForTime',
   'valueForTime', 'start', 'resume', 'stop', 'setPaused', 'setCurrentTime',
   'toggleDirection', 'valueChanged', 'frameChanged', 'stateChanged',
-  'finished', 'timerEvent', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'finished', 'timerEvent', 'd_func', 'bindableCurrentTime',
+  'bindableDirection', 'bindableDuration', 'bindableEasingCurve',
+  'bindableLoopCount', 'bindableUpdateInterval'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,25 +70,6 @@ class QTimeLine(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTimeLine::~QTimeLine()': the destructor: Python never removes a
     C++ QTimeLine.
-  - Qt's 'QBindable<int> QTimeLine::bindableLoopCount()': gives a binding of
-    Qt's properties, 'QBindable<int>', which has no cute class: the property
-    is read and written by its own getter and setter.
-  - Qt's 'QBindable<Direction> QTimeLine::bindableDirection()': gives a
-    binding of Qt's properties, 'QBindable<QTimeLine::Direction>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<int> QTimeLine::bindableDuration()': gives a binding of
-    Qt's properties, 'QBindable<int>', which has no cute class: the property
-    is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QTimeLine::bindableUpdateInterval()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QEasingCurve> QTimeLine::bindableEasingCurve()': gives a
-    binding of Qt's properties, 'QBindable<QEasingCurve>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<int> QTimeLine::bindableCurrentTime()': gives a binding
-    of Qt's properties, 'QBindable<int>', which has no cute class: the
-    property is read and written by its own getter and setter.
   - Qt's 'const QTimeLinePrivate *QTimeLine::d_func() const': takes in Python
     what 'QTimeLinePrivate *QTimeLine::d_func()' takes.
 
@@ -773,84 +761,53 @@ class QTimeLine(QObject):
     #  QTimeLinePrivate *QTimeLine::d_func()
     return self.uglySide.call('ritual_ZN9QTimeLine6d_funcEv')
 
-  @staticmethod
-  def bindableCurrentTime(*__, **_) -> Never:
+  def bindableCurrentTime(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QTimeLine::bindableCurrentTime()': gives a binding
-    of Qt's properties, 'QBindable<int>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'currentTime', as Qt's 'QBindable<int>
+    QTimeLine::bindableCurrentTime()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableCurrentTime' has no cute function yet. Qt's "
-        "'QBindable<int> QTimeLine::bindableCurrentTime()': gives a binding "
-        "of Qt's properties, 'QBindable<int>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'currentTime')
 
-  @staticmethod
-  def bindableDirection(*__, **_) -> Never:
+  def bindableDirection(self) -> QBindable:
     """
-    Qt's 'QBindable<Direction> QTimeLine::bindableDirection()': gives a
-    binding of Qt's properties, 'QBindable<QTimeLine::Direction>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'direction', as Qt's
+    'QBindable<Direction> QTimeLine::bindableDirection()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableDirection' has no cute function yet. Qt's "
-        "'QBindable<Direction> QTimeLine::bindableDirection()': gives a "
-        "binding of Qt's properties, 'QBindable<QTimeLine::Direction>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'direction')
 
-  @staticmethod
-  def bindableDuration(*__, **_) -> Never:
+  def bindableDuration(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QTimeLine::bindableDuration()': gives a binding of
-    Qt's properties, 'QBindable<int>', which has no cute class: the property
-    is read and written by its own getter and setter.
+    Gives the binding of the property 'duration', as Qt's 'QBindable<int>
+    QTimeLine::bindableDuration()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableDuration' has no cute function yet. Qt's "
-        "'QBindable<int> QTimeLine::bindableDuration()': gives a binding of "
-        "Qt's properties, 'QBindable<int>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'duration')
 
-  @staticmethod
-  def bindableEasingCurve(*__, **_) -> Never:
+  def bindableEasingCurve(self) -> QBindable:
     """
-    Qt's 'QBindable<QEasingCurve> QTimeLine::bindableEasingCurve()': gives a
-    binding of Qt's properties, 'QBindable<QEasingCurve>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'easingCurve', as Qt's
+    'QBindable<QEasingCurve> QTimeLine::bindableEasingCurve()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableEasingCurve' has no cute function yet. Qt's "
-        "'QBindable<QEasingCurve> QTimeLine::bindableEasingCurve()': gives "
-        "a binding of Qt's properties, 'QBindable<QEasingCurve>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from . import QBindable
+    return QBindable(self, 'easingCurve')
 
-  @staticmethod
-  def bindableLoopCount(*__, **_) -> Never:
+  def bindableLoopCount(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QTimeLine::bindableLoopCount()': gives a binding of
-    Qt's properties, 'QBindable<int>', which has no cute class: the property
-    is read and written by its own getter and setter.
+    Gives the binding of the property 'loopCount', as Qt's 'QBindable<int>
+    QTimeLine::bindableLoopCount()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableLoopCount' has no cute function yet. Qt's "
-        "'QBindable<int> QTimeLine::bindableLoopCount()': gives a binding "
-        "of Qt's properties, 'QBindable<int>', which has no cute class: the "
-        "property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'loopCount')
 
-  @staticmethod
-  def bindableUpdateInterval(*__, **_) -> Never:
+  def bindableUpdateInterval(self) -> QBindable:
     """
-    Qt's 'QBindable<int> QTimeLine::bindableUpdateInterval()': gives a
-    binding of Qt's properties, 'QBindable<int>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'updateInterval', as Qt's
+    'QBindable<int> QTimeLine::bindableUpdateInterval()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QTimeLine.bindableUpdateInterval' has no cute function yet. Qt's "
-        "'QBindable<int> QTimeLine::bindableUpdateInterval()': gives a "
-        "binding of Qt's properties, 'QBindable<int>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from . import QBindable
+    return QBindable(self, 'updateInterval')

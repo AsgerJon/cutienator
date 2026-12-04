@@ -5,7 +5,8 @@ State binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachineQml/6.12.0/QtStateMachineQml/private/state_p.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'bindableChildren', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means State to be private: it declares the class in a header it calls
 #  private. cutienator does not care. Qt hands objects of the class out all
@@ -25,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtCore import QBindable
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,10 +47,10 @@ class State(QState, QQmlParserStatus):
   -----------
 
   Every function of Qt's State that has a ritual and that Python can call so
-  far, 7 names in all: 'metaObject', 'tr', 'classBegin', 'componentComplete',
+  far, 8 names in all: 'metaObject', 'tr', 'classBegin', 'componentComplete',
   'childrenChanged', 'childrenContentChanged',
-  '_qt_property_m_childrenComputedProperty_offset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  '_qt_property_m_childrenComputedProperty_offset', 'bindableChildren'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +61,6 @@ class State(QState, QQmlParserStatus):
     one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<QObject> State::children()': gives a type Python
     has no way to take yet.
-  - Qt's 'QBindable<QQmlListProperty<QObject>> State::bindableChildren()
-    const': gives a binding of Qt's properties,
-    'QBindable<QQmlListProperty<QObject>>', which has no cute class: the
-    property is read and written by its own getter and setter.
   - Qt's 'QQmlListProperty<QObject> State::childrenActualCalculation()
     const': gives a type Python has no way to take yet.
 
@@ -298,20 +296,14 @@ class State(QState, QQmlParserStatus):
     #  void State::childrenContentChanged()
     self.uglySide.call('ritual_ZN5State22childrenContentChangedEv')
 
-  @staticmethod
-  def bindableChildren(*__, **_) -> Never:
+  def bindableChildren(self) -> QBindable:
     """
-    Qt's 'QBindable<QQmlListProperty<QObject>> State::bindableChildren()
-    const': gives a binding of Qt's properties,
-    'QBindable<QQmlListProperty<QObject>>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'children', as Qt's
+    'QBindable<QQmlListProperty<QObject>> State::bindableChildren() const'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'State.bindableChildren' has no cute function yet. Qt's "
-        "'QBindable<QQmlListProperty<QObject>> State::bindableChildren() "
-        "const': gives a binding of Qt's properties, "
-        "'QBindable<QQmlListProperty<QObject>>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'children')
 
   @staticmethod
   def childrenActualCalculation(*__, **_) -> Never:

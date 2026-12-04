@@ -54,7 +54,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | generator fails to name                                    |        |         |       |       |
 | 12 | C++ iterators                                              |    150 |      48 |   198 | open  |
 | 13 | QQmlListProperty                                           |     16 |     161 |   177 | open  |
-| 14 | QBindable (bindable properties)                            |     91 |      78 |   169 | open  |
+| 14 | QBindable (bindable properties)                            |     91 |      78 |   169 | done  |
 | 15 | Standard-library types (std::string, vector, optional)     |     38 |      93 |   131 | open  |
 | 16 | Methods Qt calls that Python cannot take over: cause not   |     27 |      54 |    81 | open  |
 |    | recorded                                                   |        |         |       |       |
@@ -306,6 +306,23 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-04, gap category 14 QBindable DONE, by hand (his pick): the
+  hand class QtCore/_q_bindable.py, QBindable on QUntypedBindable, made
+  of a QObject and a property (QMetaProperty::bindable): value and
+  setValue in the getter's types (numbers, text, enums and flags,
+  QObjects, value classes, durations as a number), setBinding of a
+  function of Python as a real Qt binding (a BindingFunctionVTable of
+  ctypes functions; its reads of other bindable properties are the
+  dependencies), setBinding of a taken binding. QUntypedBindable's
+  templates onValueChanged, subscribe, addNotifier give the hand class
+  QPropertyChangeHandler (a C++ QPropertyObserver calling the function).
+  The 169 'bindable...' stubs of 67 class files give a QBindable
+  (one-off script, each file in by_hand.txt). Checked here on one core:
+  tests/test_q_bindable.py (7 tests) and QtCore, QtGui, QtNetwork,
+  QtDBus by hand. Count (stubs_detail_20261204b.tsv): 8,438 items, 1,353
+  public, 7,085 private (was 8,610 / 1,447): -172. Six QML binding items
+  stay, under 'not exported' and smart pointers.
 
 - 2026-12-04, D-Bus DONE: the short four horsemen of b8e474e0c and
   after all green on Linux, macOS, Intel Mac and Windows. Count today

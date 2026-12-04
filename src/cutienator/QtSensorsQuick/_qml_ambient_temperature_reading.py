@@ -5,7 +5,8 @@ QmlAmbientTemperatureReading binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlambienttemperaturesensor_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableTemperature', written
+#  by hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QmlAmbientTemperatureReading to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -25,10 +26,11 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QAmbientTemperatureSensor, QSensorReading
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,12 +55,12 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlAmbientTemperatureReading that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'temperature', 'temperatureChanged', 'reading', 'readingUpdate',
-  '_qt_property_m_temperature_offset'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QmlAmbientTemperatureReading that
-  Python can read are attributes, 1 in all: 'm_sensor'; see the section
-  'NAMESPACE'.
+  '_qt_property_m_temperature_offset', 'bindableTemperature'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlAmbientTemperatureReading that Python can read are attributes, 1 in all:
+  'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +73,6 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     of Qt's own inner workings.
   - Qt's 'QmlAmbientTemperatureReading::~QmlAmbientTemperatureReading()': the
     destructor: Python never removes a C++ QmlAmbientTemperatureReading.
-  - Qt's 'QBindable<qreal>
-    QmlAmbientTemperatureReading::bindableTemperature() const': gives a
-    binding of Qt's properties, 'QBindable<qreal>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -388,18 +386,11 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
       ritual = 'ritual_own_ZN28QmlAmbientTemperatureReading13readingUpdateEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableTemperature(*__, **_) -> Never:
+  def bindableTemperature(self) -> QBindable:
     """
-    Qt's 'QBindable<qreal>
-    QmlAmbientTemperatureReading::bindableTemperature() const': gives a
-    binding of Qt's properties, 'QBindable<qreal>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'temperature', as Qt's
+    'QBindable<qreal> QmlAmbientTemperatureReading::bindableTemperature()
+    const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QmlAmbientTemperatureReading.bindableTemperature' has no cute "
-        "function yet. Qt's 'QBindable<qreal> "
-        "QmlAmbientTemperatureReading::bindableTemperature() const': gives "
-        "a binding of Qt's properties, 'QBindable<qreal>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'temperature')

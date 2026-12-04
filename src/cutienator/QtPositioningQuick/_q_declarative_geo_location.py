@@ -5,7 +5,10 @@ QDeclarativeGeoLocation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativegeolocation_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bindableAddress',
+#  'bindableBoundingShape', 'bindableCoordinate',
+#  'bindableExtendedAttributes', written by hand on 2026-12-04 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QDeclarativeGeoLocation to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -21,11 +24,12 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtPositioning import QGeoCoordinate, QGeoLocation, QGeoShape
   from . import QDeclarativeGeoAddress
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,14 +57,16 @@ class QDeclarativeGeoLocation(QObject):
   -----------
 
   Every function of Qt's QDeclarativeGeoLocation that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'location',
+  Python can call so far, 21 names in all: 'metaObject', 'tr', 'location',
   'setLocation', 'address', 'setAddress', 'coordinate', 'setCoordinate',
   'boundingShape', 'setBoundingShape', 'extendedAttributes',
   'setExtendedAttributes', 'setLocationInternal',
   '_qt_property_m_address_offset', '_qt_property_m_boundingShape_offset',
   '_qt_property_m_coordinate_offset',
-  '_qt_property_m_extendedAttributes_offset'. It can be made from Python, in
-  2 ways; see '__init__'.
+  '_qt_property_m_extendedAttributes_offset', 'bindableAddress',
+  'bindableBoundingShape', 'bindableCoordinate',
+  'bindableExtendedAttributes'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,22 +77,6 @@ class QDeclarativeGeoLocation(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoLocation::~QDeclarativeGeoLocation()': the
     destructor: Python never removes a C++ QDeclarativeGeoLocation.
-  - Qt's 'QBindable<QDeclarativeGeoAddress *>
-    QDeclarativeGeoLocation::bindableAddress()': gives a binding of Qt's
-    properties, 'QBindable<QDeclarativeGeoAddress *>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of Qt's
-    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QGeoShape>
-    QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding of
-    Qt's properties, 'QBindable<QGeoShape>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QVariantMap>
-    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a binding
-    of Qt's properties, 'QBindable<QVariantMap>', which has no cute class:
-    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -610,69 +600,42 @@ class QDeclarativeGeoLocation(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def bindableAddress(*__, **_) -> Never:
+  def bindableAddress(self) -> QBindable:
     """
-    Qt's 'QBindable<QDeclarativeGeoAddress *>
-    QDeclarativeGeoLocation::bindableAddress()': gives a binding of Qt's
-    properties, 'QBindable<QDeclarativeGeoAddress *>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'address', as Qt's
+    'QBindable<QDeclarativeGeoAddress *>
+    QDeclarativeGeoLocation::bindableAddress()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativeGeoLocation.bindableAddress' has no cute function "
-        "yet. Qt's 'QBindable<QDeclarativeGeoAddress *> "
-        "QDeclarativeGeoLocation::bindableAddress()': gives a binding of "
-        "Qt's properties, 'QBindable<QDeclarativeGeoAddress *>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'address')
 
-  @staticmethod
-  def bindableBoundingShape(*__, **_) -> Never:
+  def bindableBoundingShape(self) -> QBindable:
     """
-    Qt's 'QBindable<QGeoShape>
-    QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding of
-    Qt's properties, 'QBindable<QGeoShape>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'boundingShape', as Qt's
+    'QBindable<QGeoShape> QDeclarativeGeoLocation::bindableBoundingShape()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativeGeoLocation.bindableBoundingShape' has no cute "
-        "function yet. Qt's 'QBindable<QGeoShape> "
-        "QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding "
-        "of Qt's properties, 'QBindable<QGeoShape>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'boundingShape')
 
-  @staticmethod
-  def bindableCoordinate(*__, **_) -> Never:
+  def bindableCoordinate(self) -> QBindable:
     """
-    Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of Qt's
-    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'coordinate', as Qt's
+    'QBindable<QGeoCoordinate> QDeclarativeGeoLocation::bindableCoordinate()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativeGeoLocation.bindableCoordinate' has no cute function "
-        "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of "
-        "Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'coordinate')
 
-  @staticmethod
-  def bindableExtendedAttributes(*__, **_) -> Never:
+  def bindableExtendedAttributes(self) -> QBindable:
     """
-    Qt's 'QBindable<QVariantMap>
-    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a binding
-    of Qt's properties, 'QBindable<QVariantMap>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'extendedAttributes', as Qt's
+    'QBindable<QVariantMap>
+    QDeclarativeGeoLocation::bindableExtendedAttributes()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QDeclarativeGeoLocation.bindableExtendedAttributes' has no cute "
-        "function yet. Qt's 'QBindable<QVariantMap> "
-        "QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a "
-        "binding of Qt's properties, 'QBindable<QVariantMap>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'extendedAttributes')
 
 
 #  Qt's 'QList<QDeclarativeGeoLocation *>': the list of

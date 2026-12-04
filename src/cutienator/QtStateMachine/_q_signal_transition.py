@@ -4,7 +4,9 @@ QSignalTransition binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are lost.
+#  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are lost,
+#  save 'bindableSenderObject', 'bindableSignal', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,10 +19,11 @@ from ..QtCore import QObject
 from . import QAbstractTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject
   from . import QState
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +49,11 @@ class QSignalTransition(QAbstractTransition):
   -----------
 
   Every function of Qt's QSignalTransition that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'senderObject',
+  can call so far, 14 names in all: 'metaObject', 'tr', 'senderObject',
   'setSenderObject', 'signal', 'setSignal', 'eventTest', 'onTransition',
-  'event', 'senderObjectChanged', 'signalChanged', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'event', 'senderObjectChanged', 'signalChanged', 'd_func',
+  'bindableSenderObject', 'bindableSignal'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +64,6 @@ class QSignalTransition(QAbstractTransition):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSignalTransition::~QSignalTransition()': the destructor: Python
     never removes a C++ QSignalTransition.
-  - Qt's 'QBindable<const QObject *>
-    QSignalTransition::bindableSenderObject()': gives a binding of Qt's
-    properties, 'QBindable<const QObject *>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives a
-    binding of Qt's properties, 'QBindable<QByteArray>', which has no cute
-    class: the property is read and written by its own getter and setter.
   - Qt's 'const QSignalTransitionPrivate *QSignalTransition::d_func() const':
     takes in Python what 'QSignalTransitionPrivate
     *QSignalTransition::d_func()' takes.
@@ -491,32 +488,20 @@ class QSignalTransition(QAbstractTransition):
     #  QSignalTransitionPrivate *QSignalTransition::d_func()
     return self.uglySide.call('ritual_ZN17QSignalTransition6d_funcEv')
 
-  @staticmethod
-  def bindableSenderObject(*__, **_) -> Never:
+  def bindableSenderObject(self) -> QBindable:
     """
-    Qt's 'QBindable<const QObject *>
-    QSignalTransition::bindableSenderObject()': gives a binding of Qt's
-    properties, 'QBindable<const QObject *>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'senderObject', as Qt's
+    'QBindable<const QObject *> QSignalTransition::bindableSenderObject()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QSignalTransition.bindableSenderObject' has no cute function yet. "
-        "Qt's 'QBindable<const QObject *> "
-        "QSignalTransition::bindableSenderObject()': gives a binding of "
-        "Qt's properties, 'QBindable<const QObject *>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'senderObject')
 
-  @staticmethod
-  def bindableSignal(*__, **_) -> Never:
+  def bindableSignal(self) -> QBindable:
     """
-    Qt's 'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives a
-    binding of Qt's properties, 'QBindable<QByteArray>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'signal', as Qt's
+    'QBindable<QByteArray> QSignalTransition::bindableSignal()' does; see
+    'QBindable'.
     """
-    raise NotImplementedError(
-        "'QSignalTransition.bindableSignal' has no cute function yet. Qt's "
-        "'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives "
-        "a binding of Qt's properties, 'QBindable<QByteArray>', which has "
-        "no cute class: the property is read and written by its own getter "
-        "and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'signal')

@@ -4,7 +4,9 @@ QLocalSocket binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qlocalsocket.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qlocalsocket.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableSocketOptions', written by hand on 2026-12-04 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -18,10 +20,11 @@ from ..occult import Rituals
 from ..QtCore import QIODevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QLocalSocketPrivate
+  from ..QtCore import QBindable
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,7 +43,7 @@ class QLocalSocket(QIODevice):
   -----------
 
   Every function of Qt's QLocalSocket that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 38 names in all: 'metaObject', 'tr', 'd_func',
   'connectToServer', 'disconnectFromServer', 'setServerName', 'serverName',
   'fullServerName', 'abort', 'isSequential', 'bytesAvailable',
   'bytesToWrite', 'canReadLine', 'open', 'close', 'error', 'flush',
@@ -48,8 +51,9 @@ class QLocalSocket(QIODevice):
   'socketDescriptor', 'setSocketOptions', 'socketOptions', 'state',
   'waitForBytesWritten', 'waitForConnected', 'waitForDisconnected',
   'waitForReadyRead', 'connected', 'disconnected', 'errorOccurred',
-  'stateChanged', 'readData', 'readLineData', 'skipData', 'writeData'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'stateChanged', 'readData', 'readLineData', 'skipData', 'writeData',
+  'bindableSocketOptions'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +66,6 @@ class QLocalSocket(QIODevice):
     Python what 'QLocalSocketPrivate *QLocalSocket::d_func()' takes.
   - Qt's 'QLocalSocket::~QLocalSocket()': the destructor: Python never
     removes a C++ QLocalSocket.
-  - Qt's 'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()':
-    gives a binding of Qt's properties,
-    'QBindable<QLocalSocket::SocketOptions>', which has no cute class: the
-    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -926,18 +926,11 @@ class QLocalSocket(QIODevice):
         'ritual_ZN12QLocalSocket9writeDataEPKcx', self._bytesOf(data), a1,
     )
 
-  @staticmethod
-  def bindableSocketOptions(*__, **_) -> Never:
+  def bindableSocketOptions(self) -> QBindable:
     """
-    Qt's 'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()':
-    gives a binding of Qt's properties,
-    'QBindable<QLocalSocket::SocketOptions>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'socketOptions', as Qt's
+    'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QLocalSocket.bindableSocketOptions' has no cute function yet. "
-        "Qt's 'QBindable<SocketOptions> "
-        "QLocalSocket::bindableSocketOptions()': gives a binding of Qt's "
-        "properties, 'QBindable<QLocalSocket::SocketOptions>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'socketOptions')

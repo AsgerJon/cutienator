@@ -446,6 +446,8 @@ __all__ = (
     'QTemporaryFilePrivate',
     'QUnifiedTimer',
     'QUntypedBindable',
+    'QBindable',
+    'QPropertyChangeHandler',
     'QZipWriter',
     'QAbstractFileEngineIterator',
     'QCoreApplication',
@@ -985,6 +987,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_temporary_file_private import QTemporaryFilePrivate
   from ._q_unified_timer import QUnifiedTimer
   from ._q_untyped_bindable import QUntypedBindable
+  from ._q_bindable import QBindable
+  from ._q_property_change_handler import QPropertyChangeHandler
   from ._q_zip_writer import QZipWriter
   from ._q_abstract_file_engine_iterator import QAbstractFileEngineIterator
   from ._q_core_application import QCoreApplication
@@ -1523,6 +1527,8 @@ else:
       'QTemporaryFilePrivate': '_q_temporary_file_private',
       'QUnifiedTimer': '_q_unified_timer',
       'QUntypedBindable': '_q_untyped_bindable',
+      'QBindable': '_q_bindable',
+      'QPropertyChangeHandler': '_q_property_change_handler',
       'QZipWriter': '_q_zip_writer',
       'QAbstractFileEngineIterator': '_q_abstract_file_engine_iterator',
       'QCoreApplication': '_q_core_application',

@@ -5,7 +5,9 @@ QScxmlInvokedServices binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtScxmlQml/6.12.0/QtScxmlQml/private/invokedservices_p.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'bindableChildren',
+#  'bindableStateMachine', written by hand on 2026-12-04 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QScxmlInvokedServices to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -28,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QVariant
   from ..QtScxml import QScxmlStateMachine
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,11 +56,12 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QScxmlInvokedServices that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'children',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'children',
   'stateMachine', 'setStateMachine', 'childrenChanged',
   'stateMachineChanged', 'classBegin', 'componentComplete',
   'childrenActualCalculation', '_qt_property_m_stateMachine_offset',
-  '_qt_property_m_children_offset'. It can be made from Python, in 1 way; see
+  '_qt_property_m_children_offset', 'bindableChildren',
+  'bindableStateMachine'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QScxmlInvokedServices that Python can
   read are attributes, 2 in all: 'm_serviceConnection', 'm_qmlChildren'; see
   the section 'NAMESPACE'.
@@ -69,14 +73,6 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     Qt's own inner workings.
   - Qt's 'int QScxmlInvokedServices::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QBindable<QVariantMap> QScxmlInvokedServices::bindableChildren()':
-    gives a binding of Qt's properties, 'QBindable<QVariantMap>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlInvokedServices::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
   - Qt's 'QQmlListProperty<QObject> QScxmlInvokedServices::qmlChildren()':
     gives a type Python has no way to take yet.
 
@@ -512,37 +508,23 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
       ritual = 'ritual_own_ZN21QScxmlInvokedServices17componentCompleteEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def bindableChildren(*__, **_) -> Never:
+  def bindableChildren(self) -> QBindable:
     """
-    Qt's 'QBindable<QVariantMap> QScxmlInvokedServices::bindableChildren()':
-    gives a binding of Qt's properties, 'QBindable<QVariantMap>', which has
-    no cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'children', as Qt's
+    'QBindable<QVariantMap> QScxmlInvokedServices::bindableChildren()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlInvokedServices.bindableChildren' has no cute function yet. "
-        "Qt's 'QBindable<QVariantMap> "
-        "QScxmlInvokedServices::bindableChildren()': gives a binding of "
-        "Qt's properties, 'QBindable<QVariantMap>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'children')
 
-  @staticmethod
-  def bindableStateMachine(*__, **_) -> Never:
+  def bindableStateMachine(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlInvokedServices::bindableStateMachine()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
-    the property is read and written by its own getter and setter.
+    Gives the binding of the property 'stateMachine', as Qt's
+    'QBindable<QScxmlStateMachine *>
+    QScxmlInvokedServices::bindableStateMachine()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlInvokedServices.bindableStateMachine' has no cute function "
-        "yet. Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlInvokedServices::bindableStateMachine()': gives a binding of "
-        "Qt's properties, 'QBindable<QScxmlStateMachine *>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'stateMachine')
 
   @staticmethod
   def qmlChildren(*__, **_) -> Never:

@@ -4,7 +4,9 @@ QPropertyAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindablePropertyName', 'bindableTargetObject', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,10 +18,11 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject, QVariantAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QEvent, QMetaObject, QPropertyAnimationPrivate
   from . import QVariant
+  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,10 +48,11 @@ class QPropertyAnimation(QVariantAnimation):
   -----------
 
   Every function of Qt's QPropertyAnimation that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'targetObject',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'targetObject',
   'setTargetObject', 'propertyName', 'setPropertyName', 'event',
-  'updateCurrentValue', 'updateState', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'updateCurrentValue', 'updateState', 'd_func', 'bindablePropertyName',
+  'bindableTargetObject'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +63,6 @@ class QPropertyAnimation(QVariantAnimation):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPropertyAnimation::~QPropertyAnimation()': the destructor: Python
     never removes a C++ QPropertyAnimation.
-  - Qt's 'QBindable<QObject *> QPropertyAnimation::bindableTargetObject()':
-    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QByteArray> QPropertyAnimation::bindablePropertyName()':
-    gives a binding of Qt's properties, 'QBindable<QByteArray>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
   - Qt's 'const QPropertyAnimationPrivate *QPropertyAnimation::d_func()
     const': takes in Python what 'QPropertyAnimationPrivate
     *QPropertyAnimation::d_func()' takes.
@@ -479,32 +475,20 @@ class QPropertyAnimation(QVariantAnimation):
     from . import QPropertyAnimationPrivate
     return QPropertyAnimationPrivate._cuteAt(address)
 
-  @staticmethod
-  def bindablePropertyName(*__, **_) -> Never:
+  def bindablePropertyName(self) -> QBindable:
     """
-    Qt's 'QBindable<QByteArray> QPropertyAnimation::bindablePropertyName()':
-    gives a binding of Qt's properties, 'QBindable<QByteArray>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'propertyName', as Qt's
+    'QBindable<QByteArray> QPropertyAnimation::bindablePropertyName()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QPropertyAnimation.bindablePropertyName' has no cute function "
-        "yet. Qt's 'QBindable<QByteArray> "
-        "QPropertyAnimation::bindablePropertyName()': gives a binding of "
-        "Qt's properties, 'QBindable<QByteArray>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'propertyName')
 
-  @staticmethod
-  def bindableTargetObject(*__, **_) -> Never:
+  def bindableTargetObject(self) -> QBindable:
     """
-    Qt's 'QBindable<QObject *> QPropertyAnimation::bindableTargetObject()':
-    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'targetObject', as Qt's
+    'QBindable<QObject *> QPropertyAnimation::bindableTargetObject()' does;
+    see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QPropertyAnimation.bindableTargetObject' has no cute function "
-        "yet. Qt's 'QBindable<QObject *> "
-        "QPropertyAnimation::bindableTargetObject()': gives a binding of "
-        "Qt's properties, 'QBindable<QObject *>', which has no cute class: "
-        "the property is read and written by its own getter and setter.")
+    from . import QBindable
+    return QBindable(self, 'targetObject')

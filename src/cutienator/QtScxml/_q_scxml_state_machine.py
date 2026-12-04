@@ -4,7 +4,10 @@ QScxmlStateMachine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlstatemachine.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlstatemachine.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindableDataModel', 'bindableInitialValues', 'bindableInitialized',
+#  'bindableInvokedServices', 'bindableLoader', 'bindableTableData', written
+#  by hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QScxmlDataModel, QScxmlError, QScxmlEvent
   from . import QScxmlInvokableService, QScxmlStateMachinePrivate
   from . import QScxmlTableData
+  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,7 +58,7 @@ class QScxmlStateMachine(QObject):
   -----------
 
   Every function of Qt's QScxmlStateMachine that has a ritual and that Python
-  can call so far, 44 names in all: 'd_func', 'metaObject', 'tr', 'fromFile',
+  can call so far, 50 names in all: 'd_func', 'metaObject', 'tr', 'fromFile',
   'fromData', 'parseErrors', 'sessionId', 'isInvoked', 'isInitialized',
   'setDataModel', 'dataModel', 'setLoader', 'loader', 'isRunning',
   'setRunning', 'initialValues', 'setInitialValues', 'name', 'stateNames',
@@ -64,8 +68,10 @@ class QScxmlStateMachine(QObject):
   'invokedServicesChanged', 'log', 'reachedStableState', 'finished',
   'dataModelChanged', 'initialValuesChanged', 'initializedChanged',
   'loaderChanged', 'tableDataChanged', 'start', 'stop', 'init',
-  'connectToStateImpl', 'connectToEventImpl'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'connectToStateImpl', 'connectToEventImpl', 'bindableDataModel',
+  'bindableInitialValues', 'bindableInitialized', 'bindableInvokedServices',
+  'bindableLoader', 'bindableTableData'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,36 +83,12 @@ class QScxmlStateMachine(QObject):
     own inner workings.
   - Qt's 'int QScxmlStateMachine::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
-    property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QScxmlCompiler::Loader *>
-    QScxmlStateMachine::bindableLoader()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlCompiler::Loader *>', which has no cute
-    class: the property is read and written by its own getter and setter.
-  - Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachine::bindableInitialValues()': gives a binding of Qt's
-    properties, 'QBindable<QVariantMap>', which has no cute class: the
-    property is read and written by its own getter and setter.
   - Qt's 'std::function<void (bool)> QScxmlStateMachine::onEntry(const
     QObject *receiver, const char *method)': gives a type Python has no way
     to take yet.
   - Qt's 'std::function<void (bool)> QScxmlStateMachine::onExit(const QObject
     *receiver, const char *method)': gives a type Python has no way to take
     yet.
-  - Qt's 'QBindable<QList<QScxmlInvokableService *>>
-    QScxmlStateMachine::bindableInvokedServices()': gives a binding of Qt's
-    properties, 'QBindable<QList<QScxmlInvokableService *>>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
-  - Qt's 'QBindable<QScxmlTableData *>
-    QScxmlStateMachine::bindableTableData()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlTableData *>', which has no cute class: the
-    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -1420,100 +1402,58 @@ class QScxmlStateMachine(QObject):
     )
     return QMetaObject.Connection._cuteOwning(address)
 
-  @staticmethod
-  def bindableDataModel(*__, **_) -> Never:
+  def bindableDataModel(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'dataModel', as Qt's
+    'QBindable<QScxmlDataModel *> QScxmlStateMachine::bindableDataModel()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableDataModel' has no cute function yet. "
-        "Qt's 'QBindable<QScxmlDataModel *> "
-        "QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's "
-        "properties, 'QBindable<QScxmlDataModel *>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'dataModel')
 
-  @staticmethod
-  def bindableInitialValues(*__, **_) -> Never:
+  def bindableInitialValues(self) -> QBindable:
     """
-    Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachine::bindableInitialValues()': gives a binding of Qt's
-    properties, 'QBindable<QVariantMap>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'initialValues', as Qt's
+    'QBindable<QVariantMap> QScxmlStateMachine::bindableInitialValues()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableInitialValues' has no cute function "
-        "yet. Qt's 'QBindable<QVariantMap> "
-        "QScxmlStateMachine::bindableInitialValues()': gives a binding of "
-        "Qt's properties, 'QBindable<QVariantMap>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'initialValues')
 
-  @staticmethod
-  def bindableInitialized(*__, **_) -> Never:
+  def bindableInitialized(self) -> QBindable:
     """
-    Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() const':
-    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'initialized', as Qt's 'QBindable<bool>
+    QScxmlStateMachine::bindableInitialized() const' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableInitialized' has no cute function yet. "
-        "Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() "
-        "const': gives a binding of Qt's properties, 'QBindable<bool>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'initialized')
 
-  @staticmethod
-  def bindableInvokedServices(*__, **_) -> Never:
+  def bindableInvokedServices(self) -> QBindable:
     """
-    Qt's 'QBindable<QList<QScxmlInvokableService *>>
-    QScxmlStateMachine::bindableInvokedServices()': gives a binding of Qt's
-    properties, 'QBindable<QList<QScxmlInvokableService *>>', which has no
-    cute class: the property is read and written by its own getter and
-    setter.
+    Gives the binding of the property 'invokedServices', as Qt's
+    'QBindable<QList<QScxmlInvokableService *>>
+    QScxmlStateMachine::bindableInvokedServices()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableInvokedServices' has no cute function "
-        "yet. Qt's 'QBindable<QList<QScxmlInvokableService *>> "
-        "QScxmlStateMachine::bindableInvokedServices()': gives a binding of "
-        "Qt's properties, 'QBindable<QList<QScxmlInvokableService *>>', "
-        "which has no cute class: the property is read and written by its "
-        "own getter and setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'invokedServices')
 
-  @staticmethod
-  def bindableLoader(*__, **_) -> Never:
+  def bindableLoader(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlCompiler::Loader *>
-    QScxmlStateMachine::bindableLoader()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlCompiler::Loader *>', which has no cute
-    class: the property is read and written by its own getter and setter.
+    Gives the binding of the property 'loader', as Qt's
+    'QBindable<QScxmlCompiler::Loader *>
+    QScxmlStateMachine::bindableLoader()' does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableLoader' has no cute function yet. Qt's "
-        "'QBindable<QScxmlCompiler::Loader *> "
-        "QScxmlStateMachine::bindableLoader()': gives a binding of Qt's "
-        "properties, 'QBindable<QScxmlCompiler::Loader *>', which has no "
-        "cute class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'loader')
 
-  @staticmethod
-  def bindableTableData(*__, **_) -> Never:
+  def bindableTableData(self) -> QBindable:
     """
-    Qt's 'QBindable<QScxmlTableData *>
-    QScxmlStateMachine::bindableTableData()': gives a binding of Qt's
-    properties, 'QBindable<QScxmlTableData *>', which has no cute class: the
-    property is read and written by its own getter and setter.
+    Gives the binding of the property 'tableData', as Qt's
+    'QBindable<QScxmlTableData *> QScxmlStateMachine::bindableTableData()'
+    does; see 'QBindable'.
     """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.bindableTableData' has no cute function yet. "
-        "Qt's 'QBindable<QScxmlTableData *> "
-        "QScxmlStateMachine::bindableTableData()': gives a binding of Qt's "
-        "properties, 'QBindable<QScxmlTableData *>', which has no cute "
-        "class: the property is read and written by its own getter and "
-        "setter.")
+    from ..QtCore import QBindable
+    return QBindable(self, 'tableData')
 
   @staticmethod
   def onEntry(*__, **_) -> Never:
