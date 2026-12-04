@@ -7,6 +7,12 @@ Qt named QtDBus, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Beside Qt's classes, cutienator's own of D-Bus a program uses, written
+by hand: 'DBusFault', the error a call of another program raises;
+'DBusTyped', a value sent as exactly a type of D-Bus; 'DBusTranslator'
+and 'DBusTranslators', to have a service of D-Bus spoken for where no
+D-Bus runs, as on Windows and macOS; see 'DBusTranslators'.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -66,6 +72,12 @@ __all__ = (
     'ThreadAction',
     'QDBus',
     'QDBusUtil',
+    #  Written by hand, kept by hand (bin/dev_tooling/by_hand.txt): the
+    #  classes of cutienator's own a program of D-Bus uses.
+    'DBusFault',
+    'DBusTyped',
+    'DBusTranslator',
+    'DBusTranslators',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -121,6 +133,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._top_enums import ThreadAction
   from . import QDBus
   from . import QDBusUtil
+  from ._d_bus_fault import DBusFault
+  from ._d_bus_typed import DBusTyped
+  from ._d_bus_translator import DBusTranslator
+  from ._d_bus_translators import DBusTranslators
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -173,6 +189,11 @@ else:
       'QDBusPendingCallWatcherHelper': '_q_d_bus_pending_call_watcher_helper',
       'ServiceDataList': '_q_d_bus_variant',
       'ThreadAction': '_top_enums',
+      #  Written by hand, kept by hand; see '__all__'.
+      'DBusFault': '_d_bus_fault',
+      'DBusTyped': '_d_bus_typed',
+      'DBusTranslator': '_d_bus_translator',
+      'DBusTranslators': '_d_bus_translators',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDBus', 'QDBusUtil',)

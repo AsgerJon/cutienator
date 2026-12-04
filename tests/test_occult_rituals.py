@@ -118,6 +118,19 @@ class TestOccultRituals(BaseTest):
     for patcher in patches:
       patcher.start()
       self.addCleanup(patcher.stop)
+    #  Run first, as cleanups run last to first: before the made-up
+    #  folder goes, and while 'Rituals' still holds what it opened there.
+    self.addCleanup(self._closeOpened)
+
+  @staticmethod
+  def _closeOpened() -> None:
+    """Lets go of each made-up target file opened, on Windows, which
+    deletes no library still loaded; elsewhere a loaded file goes."""
+    if sys.platform != 'win32':
+      return
+    import _ctypes
+    for opened in Rituals.__opened_targets__.values():
+      _ctypes.FreeLibrary(opened._handle)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  HELPERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

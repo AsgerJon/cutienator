@@ -48,6 +48,37 @@ class DBusTranslators:
   '/org/mpris/MediaPlayer2', is shown by the system as playing, through
   'NowPlayingPublisher'; see 'publish'.
 
+  A program speaks for another service by a translator of its own, a
+  'DBusTranslator' registered by the name of the service; on Linux the
+  real service answers, and the code of the program is the same:
+
+    from cutienator.QtDBus import DBusTranslator, DBusTranslators
+
+    UPOWER = 'org.freedesktop.UPower.Device'
+
+    class BatteryTranslator(DBusTranslator):
+      __offered_properties__ = {'Percentage': (UPOWER, 'd', False)}
+      __offered_signals__ = {}
+      __offered_methods__ = {}
+
+      def readProperty(self, name):
+        return 87.0  # asked of the system, as through ctypes
+
+    DBusTranslators.register('org.freedesktop.UPower',
+                             BatteryTranslator())
+
+  - '__offered_methods__', '__offered_signals__' and
+    '__offered_properties__' say what the service offers, each member
+    with its interface and signatures, as 'DBusTranslator' tells.
+  - 'callMethod' answers the methods, 'readProperty' and
+    'writeProperty' the properties; 'emitSignal' and 'emitChanged'
+    send signals to the functions 'QDBusConnection.connect' listened
+    with; 'listenersChanged' says when to start watching the system.
+  - The system's own libraries are brought in by 'NativeLibrary', and
+    what they tell in threads of their own is brought to Qt's thread by
+    'MainThread' ('cutienator.native').
+  - Registering is by the exact name of the service.
+
   This file is written by hand.
   """
 
