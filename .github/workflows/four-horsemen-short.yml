@@ -1,17 +1,18 @@
 # Four horsemen, the short run: the same four machines as
-# 'four-horsemen.yml' (Linux, Windows, Apple silicon Mac, Intel Mac), the
-# same Qt, the same steps, but 'bin/check_summon.py' builds only the
-# parts 'bin/four_horsemen_short.txt' names for the machine: QtCore,
-# QtGui and QtWidgets, which 'bin/check_cute.py' makes objects of, and
-# any part whose ritual files changed since the last run built it.
-# Every other part built there in the last full run, so the run skips
-# it. A part is joined whole, so it is the smallest piece that can be
-# built apart. Manual trigger only;
-# it releases nothing and changes nothing on 'main'. After the build,
-# 'bin/check_cute.py' brings in every cute class and makes a few objects
-# on each machine. Each machine hands over 'scrolls-short-linux' and so
-# on: the libraries of the parts it built with their left-out files, the
-# two reports, and the folder 'demons'.
+# 'four-horsemen.yml' (Linux, Windows, Apple silicon Mac, Intel Mac) and
+# the same Qt, for what changed lately only: D-Bus and the system's own
+# libraries. Each machine installs Qt's base alone, builds the target
+# files of QtCore, QtNetwork and QtDBus with 'bin/check_summon.py', and
+# runs their tests: D-Bus where no D-Bus runs (the carrier between two
+# programs, QDBusContext, adaptors, 'call' and 'asyncCall', the
+# translators of the system's services: notifications, sleep, the
+# screen lock, the media players, and a player of Python shown by the
+# system), 'cutienator.native', QTimer.singleShot, and what a slot
+# raises. On Linux, real programs talk to services of Python over
+# a D-Bus of the step's own. Everything else is the full run's.
+# Manual trigger only; it releases nothing and changes nothing on
+# 'main'. Each machine hands over 'scrolls-short-linux' and so on: the
+# three target files with their left-out files, and the reports.
 on:
   workflow_dispatch:
 
@@ -29,84 +30,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      # Linux only. Qt's own header 'QtGui/qopengl.h' pulls in the
-      # OpenGL header 'GL/gl.h'. That file is no part of Qt, and a
-      # Linux machine of GitHub does not carry it by itself: the image
-      # 'ubuntu-26.04' has none. 'libgl-dev' alone did not bring it
-      # there; 'mesa-common-dev' is the package that has always carried
-      # it. It is the one header of the system the ritual files need
-      # beside the C and C++ libraries. When it is still missing, the
-      # step warns, naming it, and the run goes on: the rituals that
-      # need it are left out, each alone, and the report lists them.
-      #
-      # The same step installs what Qt's own 'libQt6Gui.so.6',
-      # 'libQt6Widgets.so.6' and the off screen plugin 'libqoffscreen.so'
-      # need of the system to open at all, which a Linux desktop has
-      # and the image of GitHub does not all have: 'libEGL.so.1' and
-      # 'libGL.so.1' (libegl1, libgl1), 'libX11.so.6' (libx11-6),
-      # 'libxkbcommon.so.0' (libxkbcommon0), 'libfontconfig.so.1' and
-      # 'libfreetype.so.6' (libfontconfig1, libfreetype6). Without them
-      # the target file of QtGui does not open, and the first
-      # QApplication of 'bin/check_cute.py' raised OSError. When one is
-      # still missing, the step warns, naming it, and the run goes on.
-      - name: Install the OpenGL headers, and what Qt's GUI needs
-        if: ${{ runner.os == 'Linux' }}
-        run: |
-          sudo apt-get update || true
-          sudo apt-get install -y libgl-dev mesa-common-dev || true
-          test -f /usr/include/GL/gl.h \
-            || echo "::warning title=linux::GL/gl.h is still missing: the rituals that need OpenGL's header are left out"
-          sudo apt-get install -y libegl1 libgl1 libx11-6 libxkbcommon0 \
-            libfontconfig1 libfreetype6 || true
-          for library in libEGL.so.1 libGL.so.1 libX11.so.6 \
-              libxkbcommon.so.0 libfontconfig.so.1 libfreetype.so.6; do
-            ldconfig -p | grep -q "$library" \
-              || echo "::warning title=linux::$library is still missing: the target file of QtGui does not open here"
-          done
-      # Linux and Windows, where Qt is built with Vulkan. Qt's headers
-      # take Vulkan's types from Vulkan's own header 'vulkan/vulkan.h'
-      # when the machine has it, else stand-ins of their own, which no
-      # function of Qt's library takes: a number for 'VkImage', where
-      # the library takes a pointer. A machine of GitHub has no such
-      # header, so the rituals of every Vulkan function of Qt were
-      # compiled out, or refused by the linker. This step fetches
-      # Khronos' headers, at the commit of their tag 'v1.4.363', into
-      # the folder 'vulkan-headers', and has 'clang++' look in them
-      # through 'CPLUS_INCLUDE_PATH', in the form of the path the
-      # system has ('pwd -W' on Windows). Qt for macOS is built
-      # without Vulkan. When the headers cannot be fetched, the step
-      # warns and the run goes on: every Vulkan ritual stands under
-      # '__has_include(<vulkan/vulkan.h>)', so they are compiled out.
-      - name: Fetch the Vulkan headers
-        if: ${{ runner.os != 'macOS' }}
-        shell: bash
-        run: |
-          mkdir -p vulkan-headers
-          curl -sSfL https://github.com/KhronosGroup/Vulkan-Headers/archive/7feeb71f59b8c1531ef5f7bb4b36e1aac46a0acb.tar.gz \
-            | tar -xz -C vulkan-headers --strip-components=1 || true
-          if test -f vulkan-headers/include/vulkan/vulkan.h; then
-            here=$(pwd -W 2>/dev/null || pwd)
-            echo "CPLUS_INCLUDE_PATH=$here/vulkan-headers/include" >> "$GITHUB_ENV"
-          else
-            echo "::warning title=${{ matrix.name }}::vulkan/vulkan.h could not be fetched: the Vulkan rituals are compiled out here"
-          fi
-      # The same Qt, fetched the same way, as the release workflows
-      # fetch it; see 'micro-dev.yml' for why each line is there. Here
-      # every part of Qt this machine can have, not qtbase alone, so
-      # that every ritual file of every part is compiled: no 'archives'
-      # line, and 'modules: all', which aqt takes as every add-on. Qt
-      # gives out WebEngine and Pdf (the modules 'qtwebengine' and
-      # 'qtpdf') apart from the rest of Qt 6.12.0, as extensions of its
-      # installer, and aqt lists both among the modules of 6.12.0 on
-      # all three systems, so 'all' brings them; the step after the
-      # next warns, naming the part, when it did not.
+      # The same Qt as the full run, fetched the same way, but its base
+      # alone ('qtbase' and the tools that come with it), which holds
+      # QtCore, QtNetwork and QtDBus on every system: no 'modules'.
       - name: Install Qt 6.12.0
         # A download of Qt that hangs fails here, not the runner.
         timeout-minutes: 20
         uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.12.0'
-          modules: 'all'
           install-deps: false
           aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7'
       - name: Set up Python 3.14
@@ -136,81 +68,23 @@ jobs:
         run: |
           qmake6 -query QT_VERSION | tr -d '\r' | grep -Fx '6.12.0'
           clang++ --version
-      # The ritual files of WebEngine and Pdf are built only where Qt
-      # has those parts. This step asks 'Rituals', as 'check_summon.py'
-      # asks it, which parts it builds here, and puts a warning on the
-      # page of the run, naming the part, when one of the five is not
-      # among them. The run goes on: a part this Qt lacks costs that
-      # part alone, and the report lists it.
-      - name: Say whether Qt has WebEngine and Pdf
-        shell: bash
-        env:
-          PYTHONPATH: ${{ github.workspace }}/src
-        run: |
-          parts=$(python -B -c "from cutienator.occult import Rituals; print(' '.join(Rituals.getBuiltParts()))" | tr -d '\r')
-          for part in QtWebEngineCore QtWebEngineQuick QtWebEngineWidgets QtPdf QtPdfWidgets; do
-            echo " $parts " | grep -q " $part " \
-              || echo "::warning title=${{ matrix.name }}::Qt here has no $part, or it has no ritual files: it is not built here"
-          done
-      # The report is written whatever the check finds, and the step
-      # passes when the check ran to its end: what was left out is a gap
-      # of that machine, which fails only where it is used, and the
-      # report names it, its verdict GAPS. As it
-      # works, the check prints a line of progress at most every half
-      # minute, and one as each part begins: a bar, how many of all the
-      # ritual files are compiled, the part, the time gone and the time
-      # left at the pace so far. '-u' has Python print each line at
-      # once, so the log of the step shows it as it comes.
-      # The parts after '${{ matrix.name }}:' in the list, and no other.
-      # A machine whose line names none has nothing to see again: its
-      # report says so, with the verdict OK, and nothing is built.
-      - name: Compile and join the ritual files of the parts named
+      # The target files of QtCore, QtNetwork and QtDBus, and no other.
+      # The report is written whatever the build finds; what was left
+      # out is a gap of that machine, which fails only where it is used,
+      # and the report names it.
+      - name: Build QtCore, QtNetwork and QtDBus
         shell: bash
         env:
           PYTHONPATH: ${{ github.workspace }}/src
         run: |
           mkdir -p horsemen
-          parts=$(tr -d '\r' < bin/four_horsemen_short.txt | sed -n 's/^${{ matrix.name }}: *//p')
-          if [ -z "$parts" ]; then
-            {
-              echo "machine: ${{ matrix.name }}"
-              echo 'parts named: none: nothing to build here'
-              echo 'seconds: 0'
-              echo 'verdict: OK'
-            } > horsemen/report.txt
-            cat horsemen/report.txt
-            exit 0
-          fi
-          echo "parts: $parts"
-          python -u -B bin/check_summon.py horsemen/report.txt $parts
-      # The Python side on this machine: 'bin/check_cute.py' brings in
-      # every cute class of every part, which runs no ritual, and then
-      # makes a QObject, a QSize, a QPoint, a QTimer, and a QWidget with
-      # a QPushButton under a QApplication, and uses them, against the
-      # target files of QtCore, QtGui and QtWidgets the step above
-      # built. Qt draws off screen. The step passes once the check ran
-      # to its end; its verdict says OK, GAPS or FAILED, and its report
-      # names every name that could not be brought in and every step
-      # that went wrong.
-      - name: Bring in every cute class, and make a few objects
-        if: ${{ always() }}
-        shell: bash
-        env:
-          PYTHONPATH: ${{ github.workspace }}/src
-          QT_QPA_PLATFORM: offscreen
-        run: |
-          mkdir -p horsemen
-          python -u -B bin/check_cute.py horsemen/cute.txt
-      # D-Bus where no D-Bus runs, and the system's own libraries, on
-      # this machine: the carrier between two programs of cutienator,
-      # the translator of the desktop's notifications (on Windows a
-      # toast, on macOS a notification of Notification Center, shown for
-      # real), 'cutienator.native' with PyObjC or PyWinRT, installed
-      # here as optional, and QIODevices removed by Qt alone. The target files of QtCore, QtNetwork and QtDBus are made
-      # first: built here where the step above did not build them, as
-      # in the short run, else joined again from what it compiled. The
-      # lines of the tests go to 'horsemen/bridges.txt'; the step fails
-      # when a test fails.
+          python -u -B bin/check_summon.py horsemen/report.txt QtCore QtNetwork QtDBus
+      # The tests of what changed lately, on this machine. The optional
+      # libraries of the system, 'cutienator[native]', are tried first,
+      # with a warning on the page of the run where pip cannot install
+      # them; the tests that need them then fail, naming them. The lines
+      # of the tests go to 'horsemen/bridges.txt'; the step fails when a
+      # test fails.
       - name: Test D-Bus where none runs, and the system's own libraries
         if: ${{ always() }}
         shell: bash
@@ -219,9 +93,6 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: |
           mkdir -p horsemen
-          # The optional libraries of the system, 'cutienator[native]':
-          # tried, and a warning on the page of the run where pip cannot
-          # install them; the tests that need them then fail, naming them.
           python -m pip install \
               'pyobjc-core>=10.0; sys_platform == "darwin"' \
               'pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"' \
@@ -233,10 +104,10 @@ jobs:
               'winrt-Windows.Media.Control; sys_platform == "win32"' \
               'winrt-Windows.Media.Playback; sys_platform == "win32"' \
             || echo "::warning title=${{ matrix.name }}::the optional libraries of the system could not be installed"
-          python -u -B bin/check_summon.py horsemen/bridges-build.txt QtCore QtNetwork QtDBus
           python -B -m unittest -v tests.test_native tests.test_d_bus_wire \
             tests.test_d_bus_types tests.test_d_bus_bridge \
             tests.test_d_bus_translators tests.test_q_timer_single_shot \
+            tests.test_occult_rituals \
             tests.test_cute_qobject_removal 2>&1 | tee horsemen/bridges.txt
           exit ${PIPESTATUS[0]}
       # Real desktop programs over D-Bus, on Linux: 'notify-send' calls a
@@ -273,9 +144,8 @@ jobs:
             2>&1 | tee -a horsemen/apps.txt
           serving=${PIPESTATUS[0]}
           [ "$apps" -eq 0 ] && [ "$serving" -eq 0 ]
-      # The head of each report and its verdict, on the page of the run,
-      # one block for each machine, so that how each system did shows
-      # without opening a log or an artifact.
+      # How each system did, on the page of the run, one block for each
+      # machine, so it shows without opening a log or an artifact.
       - name: Say how it went
         if: ${{ always() }}
         shell: bash
@@ -284,19 +154,12 @@ jobs:
             echo "### ${{ matrix.name }}"
             echo '```'
             if [ -f horsemen/report.txt ]; then
-              head -5 horsemen/report.txt
+              head -1 horsemen/report.txt
               grep -E '^(seconds|verdict):' horsemen/report.txt
             else
-              echo 'no report: the check ended before it wrote one'
+              echo 'no report: the build ended before it wrote one'
             fi
-            echo 'the Python side:'
-            if [ -f horsemen/cute.txt ]; then
-              grep -E '^(parts|names|parts that|seconds|verdict)' horsemen/cute.txt
-              grep -E '^(GAP|RAISED|WRONG) ' horsemen/cute.txt || true
-            else
-              echo 'no report: the check of the cute classes did not run'
-            fi
-            echo 'D-Bus where none runs, and the system libraries:'
+            echo 'tests:'
             if [ -f horsemen/bridges.txt ]; then
               grep -E '^(Ran|OK|FAILED)' horsemen/bridges.txt || true
               grep -E '(FAIL|ERROR): ' horsemen/bridges.txt || true
@@ -309,15 +172,13 @@ jobs:
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      # Also when the step above failed. The object files lie in
-      # 'demons', one for each ritual file that compiled.
-      - name: Hand over what the compile produced
+      # Also when a step above failed.
+      - name: Hand over the target files and the reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: scrolls-short-${{ matrix.name }}
           path: |
-            src/cutienator/occult/demons/
             src/cutienator/occult/libcutienator_*
             horsemen/
           if-no-files-found: warn
