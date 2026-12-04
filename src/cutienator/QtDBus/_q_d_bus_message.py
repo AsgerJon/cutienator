@@ -4,7 +4,9 @@ QDBusMessage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusmessage.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusmessage.h, Qt 6.12.0. Changes made here are lost, save
+#  'createReply', 'createErrorReply', written by hand on 2026-12-04 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -400,7 +402,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QDBusMessage11createReplyERK5QListI8QVariantE',
         self._valueOf(arguments),
     )
-    return QDBusMessage._cuteOwning(address)
+    reply = QDBusMessage._cuteOwning(address)
+    #  Written by hand: a reply to a call come over the carrier goes
+    #  back to that call when sent; see 'DBusCall'.
+    from ._d_bus_call import DBusCall
+    DBusCall.noteReply(self, reply)
+    return reply
 
   @overload(QVariant)
   def createReply(self, argument: QVariant) -> QDBusMessage:
@@ -428,7 +435,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QDBusMessage11createReplyERK8QVariant',
         self._valueOf(argument),
     )
-    return QDBusMessage._cuteOwning(address)
+    reply = QDBusMessage._cuteOwning(address)
+    #  Written by hand: a reply to a call come over the carrier goes
+    #  back to that call when sent; see 'DBusCall'.
+    from ._d_bus_call import DBusCall
+    DBusCall.noteReply(self, reply)
+    return reply
 
   @overload(str, str)
   def createErrorReply(self, name: str, msg: str) -> QDBusMessage:
@@ -459,7 +471,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QDBusMessage16createErrorReplyERK7QStringS2_',
         name, msg,
     )
-    return QDBusMessage._cuteOwning(address)
+    reply = QDBusMessage._cuteOwning(address)
+    #  Written by hand: a reply to a call come over the carrier goes
+    #  back to that call when sent; see 'DBusCall'.
+    from ._d_bus_call import DBusCall
+    DBusCall.noteReply(self, reply)
+    return reply
 
   @overload(QDBusError)
   def createErrorReply(self, err: QDBusError) -> QDBusMessage:
@@ -488,7 +505,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QDBusMessage16createErrorReplyERK10QDBusError',
         self._valueOf(err),
     )
-    return QDBusMessage._cuteOwning(address)
+    reply = QDBusMessage._cuteOwning(address)
+    #  Written by hand: a reply to a call come over the carrier goes
+    #  back to that call when sent; see 'DBusCall'.
+    from ._d_bus_call import DBusCall
+    DBusCall.noteReply(self, reply)
+    return reply
 
   @overload(QDBusError.ErrorType, str)
   def createErrorReply(
@@ -525,7 +547,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ERK7QString',
         type.value, msg,
     )
-    return QDBusMessage._cuteOwning(address)
+    reply = QDBusMessage._cuteOwning(address)
+    #  Written by hand: a reply to a call come over the carrier goes
+    #  back to that call when sent; see 'DBusCall'.
+    from ._d_bus_call import DBusCall
+    DBusCall.noteReply(self, reply)
+    return reply
 
   def service(self) -> str:
     """

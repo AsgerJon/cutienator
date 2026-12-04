@@ -4,7 +4,10 @@ QDBusContext binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbuscontext.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbuscontext.h, Qt 6.12.0. Changes made here are lost, save
+#  'calledFromDBus', 'connection', 'message', 'isDelayedReply',
+#  'setDelayedReply', 'sendErrorReply', '_servedCall', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..occult import Rituals
 from . import QDBusError
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QDBusConnection, QDBusMessage
 
@@ -118,6 +121,14 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbuscontext.html#calledFromDBus
     """
     #  bool QDBusContext::calledFromDBus() const
+    #  Written by hand: an object of a class of a program is served by
+    #  'DBusExporter', which holds the call; see '_servedCall'.
+    from ._d_bus_call import DBusCall
+    from ._d_bus_exporter import DBusExporter
+    if DBusCall.of(self) is not None:
+      return True
+    if DBusExporter.isOfProgram(self):
+      return False
     return self._callAs(
         'QDBusContext', 'ritual_ZNK12QDBusContext14calledFromDBusEv',
     )
@@ -136,6 +147,9 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QDBusConnection QDBusContext::connection() const
+    call = self._servedCall('connection')
+    if call is not None:
+      return call.connection()
     address = self._callAs(
         'QDBusContext', 'ritual_ZNK12QDBusContext10connectionEv',
     )
@@ -155,6 +169,9 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
       A new cute QDBusMessage around the copy Qt gave back. Python owns it.
     """
     #  const QDBusMessage &QDBusContext::message() const
+    call = self._servedCall('message')
+    if call is not None:
+      return call.message()
     address = self._callAs(
         'QDBusContext', 'ritual_ZNK12QDBusContext7messageEv',
     )
@@ -168,6 +185,9 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbuscontext.html#isDelayedReply
     """
     #  bool QDBusContext::isDelayedReply() const
+    call = self._servedCall('isDelayedReply')
+    if call is not None:
+      return call.isDelayedReply()
     return self._callAs(
         'QDBusContext', 'ritual_ZNK12QDBusContext14isDelayedReplyEv',
     )
@@ -205,6 +225,10 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QDBusContext::setDelayedReply(bool enable) const
+    call = self._servedCall('setDelayedReply')
+    if call is not None:
+      call.setDelayedReply(enable)
+      return
     self._callAs(
         'QDBusContext', 'ritual_ZNK12QDBusContext15setDelayedReplyEb',
         enable,
@@ -267,6 +291,37 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
         self._valueOf(other, 'QDBusContext'),
     ))
 
+  def _servedCall(self, name: str) -> Any:
+    """
+    Gives the call of D-Bus this object is serving, held by
+    'DBusExporter' while a slot of a class of a program runs; None for
+    an object of a class of Qt, which Qt serves and holds the call of.
+
+    Written by hand: Qt's own functions read the call from the C++
+    object, and for an object of a class of a program, which Qt does
+    not serve, they read memory that holds no call and crash.
+
+    Raises
+    ------
+
+    RuntimeError
+      No call is being served: 'name' is only for the slot answering a
+      call of D-Bus.
+    """
+    from ._d_bus_call import DBusCall
+    from ._d_bus_exporter import DBusExporter
+    call = DBusCall.of(self)
+    if call is not None:
+      return call
+    if not DBusExporter.isOfProgram(self) and self._callAs(
+        'QDBusContext', 'ritual_ZNK12QDBusContext14calledFromDBusEv'):
+      return None
+    infoSpec = """'%s' of QDBusContext tells of the call of D-Bus the
+    object is answering, and '%s' answers none now: call it in a slot
+    called over D-Bus, or check 'calledFromDBus' first."""
+    info = infoSpec % (name, type(self).__name__)
+    raise RuntimeError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +363,10 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusContext::sendErrorReply(const QString &name, const QString
     #      &msg) const
+    call = self._servedCall('sendErrorReply')
+    if call is not None:
+      call.sendErrorReply(name, msg)
+      return
     self._callAs(
         'QDBusContext',
         'ritual_ZNK12QDBusContext14sendErrorReplyERK7QStringS2_',
@@ -339,6 +398,10 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusContext::sendErrorReply(QDBusError::ErrorType type, const
     #      QString &msg) const
+    call = self._servedCall('sendErrorReply')
+    if call is not None:
+      call.sendErrorReply(QDBusError.errorString(type), msg)
+      return
     self._callAs(
         'QDBusContext',
         'ritual_ZNK12QDBusContext14sendErrorReplyEN10QDBusError9ErrorTypeER'

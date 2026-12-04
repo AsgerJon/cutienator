@@ -303,6 +303,14 @@ class DBusTypes:
     return CuteValue.toVariant(value)
 
   @staticmethod
+  def plain(value: Any, hint: Any) -> Any:
+    """Gives a new QVariant holding a value of Python plainly, as Qt
+    holds a value it read of a message: for a reply made in this program
+    and read here, as for a call over the carrier, which no message of
+    D-Bus carries."""
+    return DBusTypes._plainOf(value, hint)
+
+  @staticmethod
   def marshal(value: Any, hint: Any) -> Any:
     """
     Gives a new QVariant holding a QDBusArgument with a value of Python

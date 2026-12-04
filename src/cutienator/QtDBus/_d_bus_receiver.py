@@ -141,6 +141,9 @@ class DBusReceiver(QObject):
   #  Where no D-Bus runs, the function the carrier hands each signal to;
   #  see 'DBusCarrier.subscribe'.
   __carrier_handler__ = None
+  #  Where no D-Bus runs and a translator speaks for the service: the
+  #  translator, and the function handed to it.
+  __translator_handler__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,8 +348,17 @@ class DBusReceiver(QObject):
       infoSpec = """A function taking the QDBusMessage listens on D-Bus
       only: over the carrier the values of the signal come alone."""
       raise TypeError(' '.join(infoSpec.split()))
+    from ._d_bus_translators import DBusTranslators
     service, path, interface, name = match[:4]
     handler = receiver._deliverPlain
+    translator = DBusTranslators.find(service) if service else None
+    if translator is not None:
+      #  A service of the system a translator speaks for, as the
+      #  screen lock of 'org.freedesktop.ScreenSaver'.
+      translator.subscribe(path, interface, name, handler)
+      receiver.__translator_handler__ = (translator, handler)
+      cls.__live_receivers__[key] = receiver
+      return True
     receiver.__carrier_handler__ = handler
     try:
       DBusCarrier.of(bus).subscribe(service, path, interface, name,
@@ -465,6 +477,9 @@ class DBusReceiver(QObject):
     if receiver is None:
       return False
     bus = receiver.__receiver_bus__
+    if receiver.__translator_handler__ is not None:
+      translator, handler = receiver.__translator_handler__
+      return translator.unsubscribe(handler)
     if receiver.__carrier_handler__ is not None:
       return DBusCarrier.of(bus).unsubscribe(receiver.__carrier_handler__)
     return bus.disconnect(*receiver.__receiver_match__, receiver, DELIVERED)

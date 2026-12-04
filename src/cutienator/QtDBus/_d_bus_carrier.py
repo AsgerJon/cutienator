@@ -16,6 +16,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
 
   from . import QDBusConnection
+  from ._d_bus_call import DBusCall
   from ._d_bus_exporter import DBusExporter
 
 #  The errors of D-Bus the carrier answers or raises with.
@@ -84,6 +85,10 @@ class DBusCarrier:
   __later_calls__ = None
   __signal_handlers__ = None
   __next_keys__ = None
+  #  The connection this carrier carries for; the number naming each
+  #  program connected to a service of this one, by its socket.
+  __carrier_bus__ = None
+  __socket_numbers__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +107,7 @@ class DBusCarrier:
     self.__later_calls__ = {}
     self.__signal_handlers__ = []
     self.__next_keys__ = itertools.count(1)
+    self.__socket_numbers__ = {}
 
   @classmethod
   def of(cls, bus: QDBusConnection) -> DBusCarrier:
@@ -110,6 +116,7 @@ class DBusCarrier:
     found = cls.__bus_carriers__.get(name, None)
     if found is None:
       found = cls.__bus_carriers__[name] = cls()
+      found.__carrier_bus__ = bus
     return found
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +218,7 @@ class DBusCarrier:
     if socket in self.__served_sockets__:
       self.__served_sockets__.remove(socket)
     self.__read_buffers__.pop(id(socket), None)
+    self.__socket_numbers__.pop(id(socket), None)
 
   def _answer(self, socket: Any, message: Dict[str, Any]) -> None:
     """Sends a message back to the program that asked."""
@@ -239,22 +247,64 @@ class DBusCarrier:
       answer.update(DBusWire.writeValues([text], [str]))
       self._answer(socket, answer)
       return
+    given = DBusWire.readValues(message)
+    call = self._callOf(socket, key, message, given)
     try:
       values, hints = exporter.serveCall(
           path, message.get('interface', ''), message.get('member', ''),
-          DBusWire.readValues(message))
+          given, call)
+      if call.isDelayedReply():
+        return
       answer = {'kind': 'reply', 'id': key}
       answer.update(DBusWire.writeValues(values, hints))
     except DBusFault as fault:
-      self._answer(socket, {'kind': 'error', 'id': key,
-                            'name': fault.getName(),
-                            'text': fault.getText()})
+      if not call.isDelayedReply():
+        self._answer(socket, {'kind': 'error', 'id': key,
+                              'name': fault.getName(),
+                              'text': fault.getText()})
       fault.keepProgramError()
       return
     except TypeError as typeError:
       answer = {'kind': 'error', 'id': key, 'name': FAILED,
                 'text': str(typeError)}
     self._answer(socket, answer)
+
+  def _callOf(self, socket: Any, key: Any, message: Dict[str, Any],
+              given: List[Any]) -> DBusCall:
+    """
+    Gives the call a message of another program makes, as 'QDBusContext'
+    tells it to the slot: its message is a QDBusMessage made of it, whose
+    'service()' names the calling program as ':carrier.N', N the same
+    for each call of that program; a reply made of it and sent through
+    the connection goes back to that program.
+    """
+    from ..QtCore import QList, QVariant
+    from . import QDBusMessage
+    from ._d_bus_call import DBusCall
+    from ._d_bus_types import DBusTypes
+    number = self.__socket_numbers__.get(id(socket), None)
+    if number is None:
+      number = self.__socket_numbers__[id(socket)] = next(
+          self.__next_keys__)
+    made = QDBusMessage.createMethodCall(
+        ':carrier.%d' % number, message.get('path', ''),
+        message.get('interface', ''), message.get('member', ''))
+    made.setArguments(QList[QVariant](
+        [DBusTypes.plain(value, DBusTypes.guessHint(value))
+         for value in given]))
+
+    def answer(kind: str, *rest: Any) -> None:
+      if kind == 'reply':
+        values, hints = rest
+        sent = {'kind': 'reply', 'id': key}
+        sent.update(DBusWire.writeValues(values, hints))
+      else:
+        sent = {'kind': 'error', 'id': key, 'name': rest[0],
+                'text': rest[1]}
+      if socket in self.__served_sockets__:
+        self._answer(socket, sent)
+
+    return DBusCall(self.__carrier_bus__, made, answer)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE CALLING SIDE   # # # # # # # # # # # # # # # # # # # # # # # # # # #

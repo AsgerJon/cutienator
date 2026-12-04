@@ -115,6 +115,44 @@ class TestDBusBridge(BaseTest):
     with self.assertRaises(AttributeError):
       notes.NoSuchMethod()
 
+  def test_context(self) -> None:
+    """A slot asks QDBusContext about the call, answers with an error,
+    and answers later, over the carrier."""
+    from cutienator.QtDBus import QDBusInterface
+    context = QDBusInterface(SERVICE, '/context', 'org.cutienator.Context',
+                             self._bus())
+    called, sender = context.Who().split(' ')
+    self.assertEqual(called, 'True')
+    self.assertTrue(sender.startswith(':carrier.'))
+    with self.assertRaises(Exception) as caught:
+      context.Fail()
+    self.assertIn('not today', str(caught.exception))
+    self.assertEqual(context.Later(41), 42)
+
+  def test_adaptor(self) -> None:
+    """The adaptor of a plain QObject, over the carrier."""
+    from cutienator.QtDBus import QDBusInterface
+    plain = QDBusInterface(SERVICE, '/plain', 'org.cutienator.Adapted',
+                           self._bus())
+    self.assertEqual(plain.Hello('x'), 'hi x from QObject')
+
+  def test_call_and_async_call(self) -> None:
+    """Qt's 'call' and 'asyncCall' with plain values, over the carrier:
+    a reply, an error, and a pending call already complete."""
+    from cutienator.QtDBus import QDBusMessage, QDBusPendingCallWatcher
+    notes = self._notes()
+    reply = notes.call('TakeStruct', ('hi', 3))
+    self.assertEqual(reply.type(), QDBusMessage.MessageType.ReplyMessage)
+    self.assertEqual(reply.arguments()[0].toString(), 'hi:3')
+    failed = notes.call('NoSuchMethod')
+    self.assertEqual(failed.type(), QDBusMessage.MessageType.ErrorMessage)
+    got = []  # type: List[Any]
+    watcher = QDBusPendingCallWatcher(notes.asyncCall('Notify', 'app', 0))
+    watcher.finished.connect(lambda done: got.append(
+        done.reply().arguments()[0].toUInt()))
+    _pumpUntil(lambda: got)
+    self.assertEqual(got[0][0], 7)
+
   def test_errors(self) -> None:
     """A method of the other program that fails, and no program."""
     from cutienator.QtDBus import QDBusInterface

@@ -7,7 +7,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Tuple
 
 
 class DBusTranslators:
@@ -31,6 +31,20 @@ class DBusTranslators:
 
   - 'org.freedesktop.Notifications': a notification of the system, a
     toast on Windows, a notification of Notification Center on macOS.
+  - 'org.freedesktop.login1' (on the system bus): going to sleep,
+    waking and shutting down; see 'LoginTranslator'.
+  - 'org.freedesktop.ScreenSaver': the screen locking; see
+    'ScreenSaverTranslator'.
+  - 'org.mpris.MediaPlayer2.*': each media player of the system; see
+    'MprisTranslator'. Only a player there is spoken for: a name no
+    player of the system has is left to the carrier, for a player
+    another program of cutienator runs.
+  - 'org.freedesktop.DBus': the bus itself, listing the names here; see
+    'BusTranslator'.
+
+  A player a program of cutienator puts on the carrier, at
+  '/org/mpris/MediaPlayer2', is shown by the system as playing, through
+  'NowPlayingPublisher'; see 'publish'.
 
   This file is written by hand.
   """
@@ -44,7 +58,20 @@ class DBusTranslators:
   __known_translators__ = {
       'org.freedesktop.Notifications': (
           '._notifications_translator', 'NotificationsTranslator'),
+      'org.freedesktop.login1': (
+          '._login_translator', 'LoginTranslator'),
+      'org.freedesktop.ScreenSaver': (
+          '._screen_saver_translator', 'ScreenSaverTranslator'),
+      'org.freedesktop.DBus': ('._bus_translator', 'BusTranslator'),
   }  # type: Dict[str, Tuple[str, str]]
+  #  The start of the names of the media players, each spoken for by a
+  #  translator of its own while the player is there.
+  __mpris_start__ = 'org.mpris.MediaPlayer2.'
+  #  The services of the system spoken for on Windows and macOS, as the
+  #  bus lists them.
+  __system_services__ = ('org.freedesktop.Notifications',
+                         'org.freedesktop.login1',
+                         'org.freedesktop.ScreenSaver')
   __made_translators__ = dict()  # type: Dict[str, Any]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -55,6 +82,8 @@ class DBusTranslators:
   def find(cls, service: str) -> Optional[Any]:
     """Gives the translator of a service, made at the first ask; None
     for a service none speaks for."""
+    if service.startswith(cls.__mpris_start__):
+      return cls._findPlayer(service)
     made = cls.__made_translators__.get(service, None)
     if made is not None:
       return made
@@ -64,6 +93,52 @@ class DBusTranslators:
     module = importlib.import_module(known[0], __package__)
     made = cls.__made_translators__[service] = getattr(module, known[1])()
     return made
+
+  @classmethod
+  def _findPlayer(cls, service: str) -> Optional[Any]:
+    """Gives the translator of a media player of the system, while it
+    is there; None else, as for a player on the carrier."""
+    from ._mpris_translator import MprisTranslator
+    made = cls.__made_translators__.get(service, None)
+    if made is not None and not isinstance(made, MprisTranslator):
+      return made
+    if not MprisTranslator.speaksFor(service):
+      return None
+    if made is None:
+      made = cls.__made_translators__[service] = MprisTranslator(service)
+    return made
+
+  @classmethod
+  def namesHere(cls) -> List[str]:
+    """Gives the names the translators speak for on this system: its
+    services, on Windows and macOS, and each media player there."""
+    import sys
+    from ._media_sessions import MediaSessions
+    names = []  # type: List[str]
+    if sys.platform in ('win32', 'darwin'):
+      names.extend(cls.__system_services__)
+    names.extend(sorted(MediaSessions.shared().players()))
+    return names
+
+  @classmethod
+  def publish(cls, path: str, interface: str, offer: Dict[str, Any],
+              ) -> None:
+    """Has the system show a player a program of cutienator put on the
+    carrier: the object offering 'org.mpris.MediaPlayer2.Player' at
+    '/org/mpris/MediaPlayer2'; see 'NowPlayingPublisher'."""
+    if path != '/org/mpris/MediaPlayer2' or interface != (
+        'org.mpris.MediaPlayer2.Player'):
+      return
+    from ._now_playing_publisher import NowPlayingPublisher
+    NowPlayingPublisher.shared().attach(offer['target'])
+
+  @classmethod
+  def unpublish(cls, path: str) -> None:
+    """Stops showing the player at the path, if any."""
+    if path != '/org/mpris/MediaPlayer2':
+      return
+    from ._now_playing_publisher import NowPlayingPublisher
+    NowPlayingPublisher.shared().detach()
 
   @classmethod
   def register(cls, service: str, translator: Any) -> None:

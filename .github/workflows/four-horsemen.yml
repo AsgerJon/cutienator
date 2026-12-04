@@ -209,13 +209,19 @@ jobs:
           # install them; the tests that need them then fail, naming them.
           python -m pip install \
               'pyobjc-core>=10.0; sys_platform == "darwin"' \
+              'pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"' \
+              'pyobjc-framework-MediaPlayer>=10.0; sys_platform == "darwin"' \
               'winrt-runtime>=2.0; sys_platform == "win32"' \
               'winrt-Windows.UI.Notifications; sys_platform == "win32"' \
               'winrt-Windows.Data.Xml.Dom; sys_platform == "win32"' \
+              'winrt-Windows.Media; sys_platform == "win32"' \
+              'winrt-Windows.Media.Control; sys_platform == "win32"' \
+              'winrt-Windows.Media.Playback; sys_platform == "win32"' \
             || echo "::warning title=${{ matrix.name }}::the optional libraries of the system could not be installed"
           python -u -B bin/check_summon.py horsemen/bridges-build.txt QtCore QtNetwork QtDBus
           python -B -m unittest -v tests.test_native tests.test_d_bus_wire \
             tests.test_d_bus_types tests.test_d_bus_bridge \
+            tests.test_d_bus_translators tests.test_q_timer_single_shot \
             tests.test_cute_qobject_removal 2>&1 | tee horsemen/bridges.txt
           exit ${PIPESTATUS[0]}
       # Real desktop programs over D-Bus, on Linux: 'notify-send' calls a
@@ -242,9 +248,16 @@ jobs:
                 || echo "::warning title=${{ matrix.name }}::the AppArmor profile $profile could not be taken off"
             fi
           done
+          # Both checks run, also when the first fails; the step fails
+          # when either does.
+          set +e
           dbus-run-session -- python -u -B tests/d_bus_apps_check.py \
             2>&1 | tee horsemen/apps.txt
-          exit ${PIPESTATUS[0]}
+          apps=${PIPESTATUS[0]}
+          dbus-run-session -- python -u -B tests/d_bus_serving_check.py \
+            2>&1 | tee -a horsemen/apps.txt
+          serving=${PIPESTATUS[0]}
+          [ "$apps" -eq 0 ] && [ "$serving" -eq 0 ]
       # The head of the report and its verdict, on the page of the run,
       # one block for each machine, so that how each system did shows
       # without opening a log or an artifact.

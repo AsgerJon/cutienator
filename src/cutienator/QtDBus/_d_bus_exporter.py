@@ -12,7 +12,9 @@ from ..cute import Property, Signal, Slot
 from ..occult import Rituals
 from ..QtCore import QList, QVariant
 from . import QDBusConnection, QDBusMessage, QDBusVirtualObject
+from ._d_bus_call import DBusCall
 from ._d_bus_fault import DBusFault
+from ._d_bus_translators import DBusTranslators
 from ._d_bus_typed import DBusTyped
 from ._d_bus_types import DBusTypes
 
@@ -24,6 +26,11 @@ PROPERTIES = 'org.freedesktop.DBus.Properties'
 #  The option of 'registerObject' putting the named children of an
 #  object on the bus too, 'ExportChildObjects'.
 CHILDREN = 0x1000
+#  The option putting the adaptors of an object on the bus,
+#  'ExportAdaptors'; and what an adaptor offers, all its contents, as Qt
+#  exports an adaptor, 'ExportAllContents'.
+ADAPTORS = 0x01
+CONTENTS = 0xff0
 #  The interfaces Qt answers for every object itself, after asking the
 #  exporter: its description, through 'introspect', and 'Ping'.
 LEFT_TO_QT = ('org.freedesktop.DBus.Introspectable',
@@ -77,6 +84,11 @@ class DBusExporter(QDBusVirtualObject):
   - Several objects at one path, each with its own interface, as MPRIS
     asks: one path, 'org.mpris.MediaPlayer2' and
     'org.mpris.MediaPlayer2.Player'.
+  - With 'ExportAdaptors', the default of 'registerObject', as in Qt:
+    each adaptor of the object, a child of a class of the program built
+    on QDBusAbstractAdaptor, under the interface its class info 'D-Bus
+    Interface' names, with all its slots, signals and properties. The
+    object itself may then be a plain QObject.
   - With 'ExportChildObjects', as in Qt, each child of the object with
     an 'objectName', and each of its children so on, at the path and
     the names: '/app/kid/grandkid', offering what the same options say
@@ -175,6 +187,43 @@ class DBusExporter(QDBusVirtualObject):
                        for part in reversed(parts))
     return '%s%s' % (composed, name)
 
+  @classmethod
+  def adaptorsOf(cls, target: Any) -> List[Any]:
+    """Gives the adaptors of an object that are of a class of a program:
+    its children built on QDBusAbstractAdaptor."""
+    from . import QDBusAbstractAdaptor
+    if target is None:
+      return []
+    return [child for child in target.children()
+            if isinstance(child, QDBusAbstractAdaptor)
+            and cls.isOfProgram(child)]
+
+  @classmethod
+  def servesTarget(cls, target: Any, options: int) -> bool:
+    """Says whether an exporter serves an object put on the bus with the
+    options, rather than Qt: an object of a class of a program, or one
+    with adaptors of a class of a program, put there with them."""
+    if cls.isOfProgram(target):
+      return True
+    return bool(options & ADAPTORS) and bool(cls.adaptorsOf(target))
+
+  @classmethod
+  def _offersOf(cls, target: Any, interface: Optional[str],
+                options: int) -> List[Tuple[str, Dict[str, Any]]]:
+    """Gives what an object put on the bus with the options offers, each
+    interface with its offer: the object itself, when it is of a class
+    of a program, and its adaptors, with 'ExportAdaptors'."""
+    offers = []  # type: List[Tuple[str, Dict[str, Any]]]
+    if cls.isOfProgram(target) and (interface or options & CONTENTS):
+      offers.append((interface or cls.interfaceOf(target),
+                     cls._findOffer(target, options)))
+    if options & ADAPTORS:
+      for adaptor in cls.adaptorsOf(target):
+        offer = cls._findOffer(adaptor, CONTENTS)
+        offer['adaptor'] = True
+        offers.append((cls.interfaceOf(adaptor), offer))
+    return offers
+
   @staticmethod
   def _findOffer(target: Any, options: int) -> Dict[str, Any]:
     """
@@ -237,8 +286,7 @@ class DBusExporter(QDBusVirtualObject):
     from ._d_bus_carrier import DBusCarrier
     key = (bus.name(), path)
     exporter = cls.__path_exporters__.get(key, None)
-    name = interface or cls.interfaceOf(target)
-    offer = cls._findOffer(target, options)
+    offers = cls._offersOf(target, interface, options)
     children = bool(options & CHILDREN)
     if exporter is None:
       exporter = cls()
@@ -258,12 +306,16 @@ class DBusExporter(QDBusVirtualObject):
         exporter.__exporter_carrier__ = carrier
         carrier.addExporter(path, exporter)
       cls.__path_exporters__[key] = exporter
-    elif name in exporter.__exporter_offers__:
+    elif any(name in exporter.__exporter_offers__ for name, _ in offers):
       return False
     elif children and not exporter.__exporter_subpath__:
       return False
-    exporter.__exporter_offers__[name] = offer
-    exporter._linkOffer(path, name, offer)
+    for name, offer in offers:
+      exporter.__exporter_offers__[name] = offer
+      exporter._linkOffer(path, name, offer)
+      if exporter.__exporter_carrier__ is not None:
+        #  Where no D-Bus runs, a media player is shown by the system.
+        DBusTranslators.publish(path, name, offer)
     if children:
       exporter._reachChildren(path, target, options)
     return True
@@ -284,6 +336,7 @@ class DBusExporter(QDBusVirtualObject):
     carrier = exporter.__exporter_carrier__
     if carrier is not None:
       carrier.removeExporter(path)
+      DBusTranslators.unpublish(path)
     return True
 
   def hasSubPaths(self) -> bool:
@@ -337,14 +390,24 @@ class DBusExporter(QDBusVirtualObject):
     if interface in LEFT_TO_QT:
       return False
     given = message.arguments()
+    #  Qt lends the message and the connection for this call only: the
+    #  call keeps copies, for a slot answering later, made now, as a cute
+    #  object makes its C++ object at its first use.
+    keptConnection = QDBusConnection(connection)
+    keptMessage = QDBusMessage(message)
+    keptConnection.uglySide, keptMessage.uglySide
+    call = DBusCall(keptConnection, keptMessage)
     try:
       values, hints = self.serveCall(
           message.path(), interface, member,
-          [given[index] for index in range(len(given))])
+          [given[index] for index in range(len(given))], call)
     except DBusFault as fault:
-      self._answerError(message, connection, fault.getName(),
-                        fault.getText())
+      if not call.isDelayedReply():
+        self._answerError(message, connection, fault.getName(),
+                          fault.getText())
       fault.keepProgramError()
+      return True
+    if call.isDelayedReply():
       return True
     try:
       self._answerValues(message, connection, values, hints)
@@ -355,12 +418,16 @@ class DBusExporter(QDBusVirtualObject):
     return True
 
   def serveCall(self, path: str, interface: str, member: str,
-                given: List[Any]) -> Tuple[List[Any], List[Any]]:
+                given: List[Any], call: Optional[DBusCall] = None,
+                ) -> Tuple[List[Any], List[Any]]:
     """
     Serves a call, from D-Bus or the carrier: the method or property of
     the object at the path it names, with its arguments, each a value of
     Python or a QVariant; gives the values to answer with and the hint
-    of each.
+    of each. While the method runs, 'call' is the call the object, and
+    the parent of an adaptor, serve, as 'QDBusContext' tells it; when
+    the method answers later ('setDelayedReply'), nothing is given back
+    to answer with.
 
     Raises
     ------
@@ -387,8 +454,17 @@ class DBusExporter(QDBusVirtualObject):
       arguments = self._readArguments(given, [*form])
     except TypeError as typeError:
       raise DBusFault(INVALID_ARGS, str(typeError))
+    if call is not None:
+      call.setReplyHints([*outputs])
+    target = offer['target']
+    targets = [target]
+    if offer.get('adaptor', False) and target.parent() is not None:
+      targets.append(target.parent())
     try:
-      answer = getattr(offer['target'], member)(*arguments)
+      with DBusCall.serving(targets, call):
+        answer = getattr(target, member)(*arguments)
+      if call is not None and call.isDelayedReply():
+        return [], []
       values = [] if not outputs else (
           [*answer] if len(outputs) > 1 else [answer])
       if len(values) != len(outputs):
@@ -442,9 +518,19 @@ class DBusExporter(QDBusVirtualObject):
     """Gives the child of an object of the 'objectName', when it is of
     a class of a program, which the exporter can serve."""
     for child in parent.children():
-      if child.objectName() == name and DBusExporter.isOfProgram(child):
+      if child.objectName() == name and DBusExporter._isServedChild(child):
         return child
     return None
+
+  @classmethod
+  def _isServedChild(cls, child: Any) -> bool:
+    """Says whether a child is served at a path of its own: one of a
+    class of a program, or with adaptors of one; an adaptor is not, as
+    it is offered at the path of its object."""
+    from . import QDBusAbstractAdaptor
+    if isinstance(child, QDBusAbstractAdaptor):
+      return False
+    return cls.servesTarget(child, ADAPTORS)
 
   def _childNamesAt(self, offers: Dict[str, Any]) -> List[str]:
     """Gives the names of the children of the objects of the offers that
@@ -455,7 +541,7 @@ class DBusExporter(QDBusVirtualObject):
         continue
       for child in offer['target'].children():
         name = child.objectName()
-        if name and self.isOfProgram(child) and name not in names:
+        if name and self._isServedChild(child) and name not in names:
           names.append(name)
     return names
 
@@ -463,11 +549,10 @@ class DBusExporter(QDBusVirtualObject):
                   options: int) -> Dict[str, Any]:
     """Gives what a child offers at its path, made once and kept, with
     its signals sent out from then on."""
-    offer = self._findOffer(child, options)
-    name = self.interfaceOf(child)
-    offers = {name: offer}
+    offers = dict(self._offersOf(child, None, options))
     self.__child_offers__[path] = offers
-    self._linkOffer(path, name, offer)
+    for name, offer in offers.items():
+      self._linkOffer(path, name, offer)
     return offers
 
   def _reachChildren(self, path: str, target: Any, options: int) -> None:
@@ -476,7 +561,7 @@ class DBusExporter(QDBusVirtualObject):
     prefix = path if path.endswith('/') else path + '/'
     for child in target.children():
       name = child.objectName()
-      if not name or not self.isOfProgram(child):
+      if not name or not self._isServedChild(child):
         continue
       childPath = prefix + name
       if childPath not in self.__child_offers__:

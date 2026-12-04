@@ -25,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 INTROSPECTABLE = 'org.freedesktop.DBus.Introspectable'
 PROPERTIES = 'org.freedesktop.DBus.Properties'
 
+#  The error a call of a method the other program does not offer is
+#  answered with.
+UNKNOWN_METHOD = 'org.freedesktop.DBus.Error.UnknownMethod'
+
 
 class DBusRemote:
   """
@@ -205,6 +209,86 @@ class DBusRemote:
       callback(*values)
 
     watcher.finished.connect(finished)
+
+  def callMessage(self, mode: Any, name: str, args: tuple) -> QDBusMessage:
+    """
+    Calls a method of the other program with plain values, as Qt's
+    template 'QDBusAbstractInterface::call(mode, method, args...)' does,
+    and gives the answer as a QDBusMessage, a reply or an error, as Qt
+    does: each value written as the type the method takes, when the
+    other program describes it, else as its own type. Where no D-Bus
+    runs, the call goes over the carrier or a translator, waiting for its
+    answer.
+
+    Raises
+    ------
+
+    TypeError
+      A value is not of the type the method takes.
+    """
+    remote = self.__remote_interface__
+    if self._mode() == 'dbus':
+      return remote.callWithArgumentList(
+          mode, name, self._argumentList(name, args))
+    base = QDBusMessage.createMethodCall(
+        remote.service(), remote.path(), remote.interface(), name)
+    try:
+      interface, hints, outputs = self._prepare(name, args)
+    except AttributeError as attributeError:
+      return base.createErrorReply(UNKNOWN_METHOD, str(attributeError))
+    try:
+      values = self._send(interface, name, [*args], hints, outputs)
+    except DBusFault as fault:
+      return base.createErrorReply(fault.getName(), fault.getText())
+    return base.createReply(QList[QVariant](
+        [DBusTypes.plain(value, DBusTypes.hintOf(signature))
+         for value, signature in zip(values, outputs)]))
+
+  def pendingCall(self, name: str, args: tuple) -> Any:
+    """
+    Calls a method of the other program with plain values without
+    waiting, as Qt's template 'QDBusAbstractInterface::asyncCall(method,
+    args...)' does, and gives the QDBusPendingCall, for a
+    QDBusPendingCallWatcher. Where no D-Bus runs, the call goes over
+    the carrier or a translator and is answered before this returns:
+    the pending call is complete, and a watcher of it says so at once.
+
+    Raises
+    ------
+
+    TypeError
+      A value is not of the type the method takes.
+    """
+    from . import QDBusPendingCall
+    remote = self.__remote_interface__
+    if self._mode() == 'dbus':
+      return remote.asyncCallWithArgumentList(
+          name, self._argumentList(name, args))
+    return QDBusPendingCall.fromCompletedCall(
+        self.callMessage(QDBus.CallMode.Block, name, args))
+
+  def _argumentList(self, name: str, args: tuple) -> Any:
+    """
+    Gives the arguments of a call as Qt sends them: a QVariant as it is,
+    each other value written as the type the method takes, or, for a
+    method the other program does not describe, as its own type.
+
+    Raises
+    ------
+
+    TypeError
+      A value is not of the type the method takes.
+    """
+    hints = [None] * len(args)  # type: List[Any]
+    if not any(isinstance(arg, QVariant) for arg in args):
+      try:
+        _, hints, _ = self._prepare(name, args)
+      except AttributeError:
+        pass
+    return QList[QVariant](
+        [arg if isinstance(arg, QVariant) else DBusTypes.marshal(
+            arg, DBusTypes.guessHint(arg) if hint is None else hint)
+         for arg, hint in zip(args, hints)])
 
   def getProperty(self, name: str) -> Any:
     """

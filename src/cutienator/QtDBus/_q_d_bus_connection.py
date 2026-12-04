@@ -6,12 +6,12 @@ QDBusConnection binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost,
 #  save 'connect', 'disconnect', 'registerObject', 'unregisterObject',
-#  'registerService', 'unregisterService', written by hand on 2026-12-03
-#  and kept by hand: a slot named as text, and a function, are connected
-#  through a DBusReceiver, see QtDBus/_d_bus_receiver.py; an object of a
-#  program is served by a DBusExporter, see QtDBus/_d_bus_exporter.py;
-#  where no D-Bus runs, a service runs on the carrier, see
-#  QtDBus/_d_bus_carrier.py.
+#  'send', 'registerService', 'unregisterService', written by hand on
+#  2026-12-03 and kept by hand: a slot named as text, and a function, are
+#  connected through a DBusReceiver, see QtDBus/_d_bus_receiver.py; an
+#  object of a program is served by a DBusExporter, see
+#  QtDBus/_d_bus_exporter.py; where no D-Bus runs, a service runs on the
+#  carrier, see QtDBus/_d_bus_carrier.py.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -507,6 +507,13 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QDBusConnection::send(const QDBusMessage &message) const
+    if not self.isConnected():
+      #  Written by hand: a reply to a call come over the carrier, where
+      #  no D-Bus runs, goes back to it; see 'DBusCall'.
+      from ._d_bus_call import DBusCall
+      call = DBusCall.takeReply(message)
+      if call is not None:
+        return call.answerCarrier(message)
     return self.uglySide.call(
         'ritual_ZNK15QDBusConnection4sendERK12QDBusMessage',
         self._valueOf(message),
@@ -1459,9 +1466,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::registerObject(const QString &path, QObject
     #      *object, RegisterOptions options)
     from ._d_bus_exporter import DBusExporter
-    if DBusExporter.isOfProgram(object):
+    if DBusExporter.servesTarget(object, options.value):
       #  Written by hand: Qt serves what moc wrote of a class, and a class
-      #  of Python has its type hints instead.
+      #  of Python, or an adaptor of one, has its type hints instead.
       return DBusExporter.registerTarget(
           self, path, None, object, options.value)
     return self.uglySide.call(
@@ -1508,7 +1515,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::registerObject(const QString &path, const
     #      QString &interface, QObject *object, RegisterOptions options)
     from ._d_bus_exporter import DBusExporter
-    if DBusExporter.isOfProgram(object):
+    if DBusExporter.servesTarget(object, options.value):
       #  Written by hand: see the other 'registerObject'.
       return DBusExporter.registerTarget(
           self, path, interface, object, options.value)

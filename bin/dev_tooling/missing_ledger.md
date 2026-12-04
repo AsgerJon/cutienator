@@ -74,6 +74,40 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 29 | QDBusReply<T>                                              |     10 |       2 |    12 | open  |
 |    | Total                                                      |  1,658 |   7,583 | 9,241 |       |
 
+## Left out on the four systems (scrolls, 2026-12-03)
+
+What Summon left out of the target files, read from the scrolls of the
+full four-horsemen run 47139951222 (4118ef883): every target file built
+(Linux 147, macOS 145, Intel Mac 145, Windows 145), all tests green.
+Counted apart from the table above, which counts stubs.
+
+| #  | Left out                                         | Linux | macOS | Intel | Windows | State |
+|----|--------------------------------------------------|------:|------:|------:|--------:|-------|
+| S1 | Method lists of private classes: Qt's library    |   120 |   103 |   103 |     103 | accepted |
+|    | exports no 'staticMetaObject'; the first object  |       |       |       |         |       |
+|    | gives the list instead (cycle 0)                 |       |       |       |         |       |
+| S2 | QPulseAudioDevices.findAudioInputs and           |     2 |     - |     - |       - | open  |
+|    | findAudioOutputs (QtMultimedia): the class is    |       |       |       |         |       |
+|    | unknown where the ritual names it                |       |       |       |         |       |
+| S3 | ritual_take_QAxFactory (QtAxServer): names the   |     - |     - |     - |       1 | open  |
+|    | Cute++ class CuteQAxFactory, which is not there  |       |       |       |         |       |
+| S4 | Copied code, inline copies after the whole .cpp  |     - |    54 |    54 |      60 | open  |
+|    | copied by hand (QtQuickNativeStyle 53-54,        |       |       |       |         |       |
+|    | QtSerialPort 7 on Windows): the regeneration     |       |       |       |         |       |
+|    | put them back, the compiler drops them, the one  |       |       |       |         |       |
+|    | definition stays; same cause as the Windows      |       |       |       |         |       |
+|    | file watcher (by_hand.txt 1110-1112)             |       |       |       |         |       |
+| S5 | Copied code the compiler refuses: qCbrt          |     - |     6 |     5 |       5 | open  |
+|    | (Qt3DAnimation, 2), loadRulesFromFile (QtCore    |       |       |       |         |       |
+|    | logging registry), q_jp_unicode_conv             |       |       |       |         |       |
+|    | (QtCore5Compat, redefinition), GL_COMPUTE_SHADER |       |       |       |         |       |
+|    | (QtGui gles2, Macs), FDot16FixedDiv (QtGui       |       |       |       |         |       |
+|    | cosmetic stroker, macOS), QAxFactory (too few    |       |       |       |         |       |
+|    | arguments, Windows)                              |       |       |       |         |       |
+| S6 | The tooling: a regeneration does not keep code   |     - |     - |     - |       - | open  |
+|    | taken out of a ritual file by hand (cause of S4  |       |       |       |         |       |
+|    | and of the broken Windows link of 2026-12-03)    |       |       |       |         |       |
+
 ## One example of each (public)
 
 1. `void QCanvasCustomBrush::detach()`
@@ -272,6 +306,35 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-04, his "finish dbus", items 1-4 (his order): (1) QDBusContext
+  for slots of Python: who called, sendErrorReply, delayed replies, on
+  D-Bus and over the carrier (DBusCall; hand QDBusContext, QDBusMessage
+  replies, QDBusConnection.send); it crashed before. (2) Adaptors:
+  QDBusAbstractAdaptor of Python, of a plain QObject too, with
+  ExportAdaptors, signals relayed. (3) call/asyncCall(method, args...)
+  with plain values (hand QDBusAbstractInterface, DBusRemote). (4)
+  Translators send signals now (DBusTranslator); new: login1 sleep and
+  shutdown, ScreenSaver lock (SessionEvents: hidden window on Windows,
+  NSWorkspace on macOS), MPRIS of the system's players (MediaSessions:
+  media sessions of Windows, Music and Spotify on macOS), the bus
+  listing names (BusTranslator), a player of Python shown by the system
+  (NowPlayingPublisher: Windows' media controls, macOS Now Playing).
+  Tests: d_bus_serving_check (21 of 21 here), test_d_bus_bridge (+3),
+  test_d_bus_translators (system means only on Windows and macOS); the
+  extra 'native' and both workflows install the new packages.
+  Found on the way: an exception raised in a slot while no loop of Qt
+  ran (Python itself called into Qt) told Qt to quit, and Qt then ended
+  every loop started later at once (QEventLoop.exec gave -1): only
+  with a loop running is it told now (Rituals.keepException,
+  _loopRuns), test_an_exception_with_no_loop_running.
+
+- 2026-12-03 night, his word "add them": the scrolls of the full run
+  (47139951222, 4118ef883) read: every target file on all four, all
+  tests green (D-Bus where none runs 25 OK each, real programs 33 of 33
+  on Linux). What Summon left out goes in the new table 'Left out on
+  the four systems' (S1-S6); reader in the scratchpad, the zips in
+  tmp/scrolls-*.zip.
 
 - 2026-12-03, first short four-horsemen run of 32dffb470: macOS and
   Intel Mac pass every step. Windows: QtCore's target file was not

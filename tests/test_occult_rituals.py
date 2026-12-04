@@ -918,6 +918,8 @@ class TestOccultRituals(BaseTest):
     """The first exception is kept and Qt's loop is told to stop; a
     later one is not kept; raising it gives it back once."""
     opened = mock.Mock()
+    getattr(opened, Rituals.__thread_ritual__).return_value = 1234
+    getattr(opened, Rituals.__loop_level_ritual__).return_value = 1
     first, later = ValueError('first'), ValueError('later')
     with mock.patch.object(Rituals, 'getOpened', return_value=opened):
       self.assertIs(Rituals.hasKeptException(), False)
@@ -930,6 +932,19 @@ class TestOccultRituals(BaseTest):
     self.assertIs(caught.exception, first)
     self.assertIs(Rituals.hasKeptException(), False)
     Rituals._raiseKept()
+
+  def test_an_exception_with_no_loop_running(self) -> None:
+    """With no loop of Qt running, as when Python itself called into
+    Qt, the exception is kept and Qt is not told to stop: that would
+    end every loop started later at once."""
+    opened = mock.Mock()
+    getattr(opened, Rituals.__thread_ritual__).return_value = 1234
+    getattr(opened, Rituals.__loop_level_ritual__).return_value = 0
+    with mock.patch.object(Rituals, 'getOpened', return_value=opened):
+      Rituals.keepException(ValueError('alone'))
+    getattr(opened, _STOP).assert_not_called()
+    with self.assertRaises(ValueError):
+      Rituals._raiseKept()
 
   def test_what_a_python_function_gave(self) -> None:
     """What a function called by Qt gave is kept."""

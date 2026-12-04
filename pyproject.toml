@@ -41,8 +41,10 @@ classifiers = [
 
 # Optional: the system's own libraries, for 'cutienator.native' and the
 # translators of D-Bus where no D-Bus runs, installed by
-# 'pip install cutienator[native]': PyObjC on macOS, PyWinRT on Windows
-# (its runtime, and Windows' toasts for the desktop's notifications);
+# 'pip install cutienator[native]': PyObjC on macOS (its core, Cocoa for
+# the events of sleep and the screen lock, MediaPlayer for Now Playing),
+# PyWinRT on Windows (its runtime, toasts for the desktop's
+# notifications, and the media sessions and controls of Windows);
 # Linux has D-Bus in cutienator itself. Both need Python 3.9 or newer.
 # Without them cutienator works, and only what uses them raises
 # NotImplementedError, naming the package; see 'NativeLibrary'.
@@ -52,6 +54,11 @@ native = [
     'winrt-runtime>=2.0; sys_platform == "win32" and python_version >= "3.9"',
     'winrt-Windows.UI.Notifications; sys_platform == "win32" and python_version >= "3.9"',
     'winrt-Windows.Data.Xml.Dom; sys_platform == "win32" and python_version >= "3.9"',
+    'winrt-Windows.Media; sys_platform == "win32" and python_version >= "3.9"',
+    'winrt-Windows.Media.Control; sys_platform == "win32" and python_version >= "3.9"',
+    'winrt-Windows.Media.Playback; sys_platform == "win32" and python_version >= "3.9"',
+    'pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin" and python_version >= "3.9"',
+    'pyobjc-framework-MediaPlayer>=10.0; sys_platform == "darwin" and python_version >= "3.9"',
 ]
 
 [project.urls]

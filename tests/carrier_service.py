@@ -2,7 +2,8 @@
 A service for TestDBusBridge, run as a program of its own: it puts an
 object on the carrier, on a connection never connected to D-Bus, under
 the name the test gives, prints READY, and serves until its 'Quit' is
-called or a minute is gone.
+called or a minute is gone. Also an object that asks QDBusContext
+about the call it answers, and an adaptor of a plain QObject.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -13,8 +14,10 @@ import time
 from typing import List, Tuple
 
 from cutienator.cute import Property, Signal, Slot, qint32, quint8, quint32
-from cutienator.QtCore import QCoreApplication, QObject
-from cutienator.QtDBus import QDBusConnection, QDBusObjectPath
+from cutienator.QtCore import QCoreApplication, QList, QObject, QTimer
+from cutienator.QtCore import QVariant
+from cutienator.QtDBus import (QDBusAbstractAdaptor, QDBusConnection,
+                               QDBusContext, QDBusObjectPath)
 
 app = QCoreApplication([])
 bus = QDBusConnection(sys.argv[1])
@@ -69,11 +72,48 @@ class Notes(QObject, **{'D-Bus Interface': 'org.cutienator.Notes'}):
             'mpris:length': 180000000, 'xesam:artist': ['Someone']}
 
 
+class Context(QObject, QDBusContext,
+              **{'D-Bus Interface': 'org.cutienator.Context'}):
+  """Asks QDBusContext about the call it answers."""
+
+  @Slot
+  def Who(self) -> str:
+    return '%s %s' % (self.calledFromDBus(), self.message().service())
+
+  @Slot
+  def Fail(self) -> str:
+    self.sendErrorReply('org.cutienator.Error.Nope', 'not today')
+    return 'not sent'
+
+  @Slot
+  def Later(self, number: int) -> int:
+    self.setDelayedReply(True)
+    connection, message = self.connection(), self.message()
+    QTimer.singleShot(100, lambda: connection.send(message.createReply(
+        QList[QVariant]([QVariant(number + 1)]))))
+    return 0
+
+
+class Adaptor(QDBusAbstractAdaptor,
+              **{'D-Bus Interface': 'org.cutienator.Adapted'}):
+  """The adaptor of a plain QObject."""
+
+  @Slot
+  def Hello(self, name: str) -> str:
+    return 'hi %s from %s' % (name, type(self.parent()).__name__)
+
+
 notes = Notes()
+context = Context()
+plain = QObject()
+adaptor = Adaptor(plain)
 assert not bus.isConnected()
 assert bus.registerService(sys.argv[2])
 assert bus.registerObject('/notes', notes,
                           QDBusConnection.RegisterOption.ExportAllContents)
+assert bus.registerObject('/context', context,
+                          QDBusConnection.RegisterOption.ExportAllSlots)
+assert bus.registerObject('/plain', plain)
 print('READY', flush=True)
 began = time.time()
 while not stop and time.time() - began < 60:

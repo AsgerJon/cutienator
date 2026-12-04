@@ -4,11 +4,14 @@ QDBusAbstractInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusabstractinterface.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusabstractinterface.h, Qt 6.12.0. Changes made here are lost,
+#  save 'call', 'asyncCall', written by hand on 2026-12-04 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import ARGS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -17,7 +20,7 @@ from ..QtCore import QList, QObject
 from . import QDBus, QDBusAbstractInterfaceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaMethod, QMetaObject, QVariant
   from . import QDBusAbstractInterfacePrivate, QDBusConnection, QDBusError
@@ -556,64 +559,72 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str)
-  def call(self, method: str) -> QDBusMessage:
+  @overload(str, ARGS[object])
+  def call(self, method: str, *args: Any) -> QDBusMessage:
     """
-    Calls Qt's 'QDBusMessage QDBusAbstractInterface::call(const QString
-    &method)'.
+    Calls a method of the other program with the values given, and waits
+    for its answer, as Qt's template 'QDBusMessage
+    QDBusAbstractInterface::call(const QString &method, Args &&...args)'
+    does.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusabstractinterface.html#call
+
+    Written by hand: a template is no single function the generator can
+    call. Each value is written as the type the method takes, when the
+    other program describes the method, else as its own type, and a
+    QVariant as it is; see 'DBusRemote.callMessage'. Where no D-Bus
+    runs, the call goes over the carrier, or to a translator.
 
     Parameters
     ----------
 
     method : str
-      Passed on as it is: a QString is made of it for the call.
+      The name of the method.
+
+    args : Any
+      The values the method takes.
 
     Returns
     -------
 
     QDBusMessage
-      A new cute QDBusMessage around the copy Qt gave back. Python owns it.
+      The answer: a reply, or an error, as Qt gives it.
     """
-    #  QDBusMessage QDBusAbstractInterface::call(const QString &method)
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface4callERK7QString', method,
-    )
-    from . import QDBusMessage
-    return QDBusMessage._cuteOwning(address)
+    return self.call(QDBus.CallMode.AutoDetect, method, *args)
 
-  @overload(QDBus.CallMode, str)
-  def call(self, mode: QDBus.CallMode, method: str) -> QDBusMessage:
+  @overload(QDBus.CallMode, str, ARGS[object])
+  def call(self, mode: QDBus.CallMode, method: str,
+           *args: Any) -> QDBusMessage:
     """
-    Calls Qt's 'QDBusMessage QDBusAbstractInterface::call(QDBus::CallMode
-    mode, const QString &method)'.
+    Calls a method of the other program with the values given, as Qt's
+    template 'QDBusMessage QDBusAbstractInterface::call(QDBus::CallMode
+    mode, const QString &method, Args &&...args)' does; see the other
+    'call'.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusabstractinterface.html#call
+
+    Written by hand, as the other 'call'.
 
     Parameters
     ----------
 
     mode : QDBus.CallMode
-      Passed on as its number.
+      Whether to wait for the answer, as in Qt.
 
     method : str
-      Passed on as it is: a QString is made of it for the call.
+      The name of the method.
+
+    args : Any
+      The values the method takes.
 
     Returns
     -------
 
     QDBusMessage
-      A new cute QDBusMessage around the copy Qt gave back. Python owns it.
+      The answer: a reply, or an error, as Qt gives it.
     """
-    #  QDBusMessage QDBusAbstractInterface::call(QDBus::CallMode mode, const
-    #      QString &method)
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface4callEN5QDBus8CallModeERK7QString',
-        mode.value, method,
-    )
-    from . import QDBusMessage
-    return QDBusMessage._cuteOwning(address)
+    from ._d_bus_remote import DBusRemote
+    return DBusRemote.of(self).callMessage(mode, method, args)
 
   @overload(QDBus.CallMode, str, QList[QVariant])
   def callWithArgumentList(
@@ -763,35 +774,39 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
         self._bytesOf(member),
     )
 
-  @overload(str)
-  def asyncCall(self, method: str) -> QDBusPendingCall:
+  @overload(str, ARGS[object])
+  def asyncCall(self, method: str, *args: Any) -> QDBusPendingCall:
     """
-    Calls Qt's 'QDBusPendingCall QDBusAbstractInterface::asyncCall(const
-    QString &method)'.
+    Calls a method of the other program with the values given without
+    waiting, as Qt's template 'QDBusPendingCall
+    QDBusAbstractInterface::asyncCall(const QString &method, Args
+    &&...args)' does: a QDBusPendingCallWatcher of what it gives says
+    when the answer comes.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusabstractinterface.html#asyncCall
+
+    Written by hand, as 'call'. Where no D-Bus runs, the call goes over
+    the carrier, or to a translator, and is answered before this
+    returns; see 'DBusRemote.pendingCall'.
 
     Parameters
     ----------
 
     method : str
-      Passed on as it is: a QString is made of it for the call.
+      The name of the method.
+
+    args : Any
+      The values the method takes.
 
     Returns
     -------
 
     QDBusPendingCall
-      A new cute QDBusPendingCall around the copy Qt gave back. Python owns
-      it.
+      The call, its answer to come.
     """
-    #  QDBusPendingCall QDBusAbstractInterface::asyncCall(const QString
-    #      &method)
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface9asyncCallERK7QString', method,
-    )
-    from . import QDBusPendingCall
-    return QDBusPendingCall._cuteOwning(address)
+    from ._d_bus_remote import DBusRemote
+    return DBusRemote.of(self).pendingCall(method, args)
 
   @overload(str, QList[QVariant])
   def asyncCallWithArgumentList(

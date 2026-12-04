@@ -200,6 +200,10 @@ class Rituals:
   #  The ritual of Qt's 'QCoreApplication::exit(int)', which tells the
   #  loop of events to stop. See 'keepException'.
   __loop_stop_ritual__ = 'ritual_ZN16QCoreApplication4exitEi'
+  #  Qt's 'QThread::currentThread()' and 'QThread::loopLevel()', asking
+  #  whether a loop runs before it is told to stop.
+  __thread_ritual__ = 'ritual_ZN7QThread13currentThreadEv'
+  __loop_level_ritual__ = 'ritual_ZNK7QThread9loopLevelEv'
 
   #  The exception a Python function raised while Qt was calling it,
   #  until it is raised where Python was. Kept on 'Rituals' itself and
@@ -1483,7 +1487,10 @@ class Rituals:
     2. While it is kept, no further Python function is asked by Qt: Qt
        runs its own in the place of each.
     3. Qt's loop of events is told to stop, by 'QCoreApplication::exit'
-       with the number 1. Without an application that does nothing.
+       with the number 1, when one runs in this thread. Without one it is
+       not: 'exit' then leaves a mark in Qt that ends every loop started
+       later at once, and the exception is raised as the call returns
+       anyway.
     4. 'call' raises it as soon as the ritual Python was in returns, as
        'app.exec()' or 'widget.grab()', and keeps it no more.
 
@@ -1496,9 +1503,28 @@ class Rituals:
     """
     if Rituals.__kept_exception__ is not None:
       return
+    #  Asked before the exception is kept, as the stop is, straight from
+    #  the target file of QtCore.
+    runs = cls._loopRuns()
     Rituals.__kept_exception__ = exception
+    if not runs:
+      return
     stop = cls.__loop_stop_ritual__
     getattr(cls.getOpened(cls.__text_part__), stop)(1)
+
+  @classmethod
+  def _loopRuns(cls) -> bool:
+    """Says whether a loop of events of Qt runs in this thread: the
+    'exec' of an application, of a QEventLoop or of a dialog. Calls
+    from Python to 'processEvents' are none."""
+    opened = cls.getOpened(cls.__text_part__)
+    current = getattr(opened, cls.__thread_ritual__)
+    current.restype = ctypes.c_void_p
+    level = getattr(opened, cls.__loop_level_ritual__)
+    level.restype = ctypes.c_int
+    level.argtypes = (ctypes.c_void_p,)
+    thread = current()
+    return bool(thread) and level(thread) > 0
 
   @classmethod
   def _raiseKept(cls) -> None:

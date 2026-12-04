@@ -10,18 +10,20 @@ import sys
 from typing import TYPE_CHECKING
 
 from ._d_bus_fault import DBusFault
+from ._d_bus_translator import DBusTranslator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional
 
 #  The service, its interface and errors.
 SERVICE = 'org.freedesktop.Notifications'
+PATH = '/org/freedesktop/Notifications'
 UNKNOWN_METHOD = 'org.freedesktop.DBus.Error.UnknownMethod'
 SERVICE_UNKNOWN = 'org.freedesktop.DBus.Error.ServiceUnknown'
 FAILED = 'org.freedesktop.DBus.Error.Failed'
 
 
-class NotificationsTranslator:
+class NotificationsTranslator(DBusTranslator):
   """
   Speaks for 'org.freedesktop.Notifications', the notifications of the
   desktop on Linux, where no D-Bus runs; see 'DBusTranslators'. It
@@ -44,8 +46,12 @@ class NotificationsTranslator:
   'Notify' gives the number of the notification, or the one it replaces.
   'CloseNotification' takes a toast away on Windows; macOS does not let
   a notification 'osascript' showed be taken away, and the call does
-  nothing there. The signals of the standard are described, and not
-  sent yet.
+  nothing there but send the signal. The signals of the standard go to
+  each function listening: 'NotificationClosed' as a notification is
+  closed by 'CloseNotification' (reason 3), and on Windows as the user
+  dismisses a toast (2) or its time runs out (1); 'ActionInvoked' with
+  the action 'default' as the user clicks a toast, as the standard
+  names a click on the notification itself.
 
   'setBackend' puts other functions in the place of the system's, as
   tests do.
@@ -85,6 +91,7 @@ class NotificationsTranslator:
 
   def __init__(self) -> None:
     """The translator, showing with the means of the system it runs on."""
+    self.__signal_listeners__ = None
     self.__next_numbers__ = itertools.count(1)
     self.__shown_toasts__ = {}
     if sys.platform == 'win32':
@@ -104,14 +111,6 @@ class NotificationsTranslator:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def describe(self, interface: str) -> Dict[str, Dict[str, Any]]:
-    """Gives what the service offers, as 'DBusRemote' reads it, for its
-    interface or none named."""
-    if interface and interface != SERVICE:
-      return dict(methods={}, properties={}, signals={})
-    return dict(methods=dict(self.__offered_methods__), properties={},
-                signals=dict(self.__offered_signals__))
 
   def call(self, interface: str, member: str,
            values: List[Any]) -> List[Any]:
@@ -138,6 +137,8 @@ class NotificationsTranslator:
       return [number]
     if member == 'CloseNotification':
       self.__close_function__(values[0])
+      self.emitSignal(PATH, SERVICE, 'NotificationClosed',
+                      [int(values[0]), 3])
       return []
     if member == 'GetCapabilities':
       return [['body']]
@@ -197,8 +198,32 @@ class NotificationsTranslator:
           datetime.timezone.utc) + datetime.timedelta(milliseconds=timeout)
     notifier = ToastNotificationManager.create_toast_notifier(
         self._appName(app))
+    self._watchToast(number, toast)
     notifier.show(toast)
     self.__shown_toasts__[number] = (notifier, toast)
+
+  def _watchToast(self, number: int, toast: Any) -> None:
+    """Sends the signals of the standard as the user clicks or dismisses
+    a toast, or its time runs out; queued to the thread of Qt's loop, as
+    Windows tells it in a thread of its own."""
+    from ..native import MainThread
+
+    def closed(reason: int) -> None:
+      self.__shown_toasts__.pop(number, None)
+      self.emitSignal(PATH, SERVICE, 'NotificationClosed',
+                      [number, reason])
+
+    def activated(*_: Any) -> None:
+      MainThread.call(self.emitSignal, PATH, SERVICE, 'ActionInvoked',
+                      [number, 'default'])
+      MainThread.call(closed, 2)
+
+    def dismissed(sender: Any, arguments: Any) -> None:
+      reason = int(getattr(arguments.reason, 'value', arguments.reason))
+      MainThread.call(closed, {0: 2, 1: 3, 2: 1}.get(reason, 4))
+
+    toast.add_activated(activated)
+    toast.add_dismissed(dismissed)
 
   def _closeWindows(self, number: int) -> None:
     """Takes a toast of Windows away."""
