@@ -6,12 +6,13 @@ QDBusConnection binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost,
 #  save 'connect', 'disconnect', 'registerObject', 'unregisterObject',
-#  'send', 'registerService', 'unregisterService', written by hand on
-#  2026-12-03 and kept by hand: a slot named as text, and a function, are
-#  connected through a DBusReceiver, see QtDBus/_d_bus_receiver.py; an
-#  object of a program is served by a DBusExporter, see
-#  QtDBus/_d_bus_exporter.py; where no D-Bus runs, a service runs on the
-#  carrier, see QtDBus/_d_bus_carrier.py.
+#  'send', 'interface', 'registerService', 'unregisterService', written
+#  by hand on 2026-12-03 and kept by hand: a slot named as text, and a
+#  function, are connected through a DBusReceiver, see
+#  QtDBus/_d_bus_receiver.py; an object of a program is served by a
+#  DBusExporter, see QtDBus/_d_bus_exporter.py; where no D-Bus runs, a
+#  service runs on the carrier, see QtDBus/_d_bus_carrier.py, and
+#  'interface' gives a CarrierBusInterface.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -758,6 +759,11 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QDBusConnectionInterface *QDBusConnection::interface() const
+    if not self.isConnected():
+      #  Written by hand: Qt gives None where no D-Bus runs; the stand-in
+      #  answers for the names there are; see 'CarrierBusInterface'.
+      from ._carrier_bus_interface import CarrierBusInterface
+      return CarrierBusInterface.of(self)
     address = self.uglySide.call('ritual_ZNK15QDBusConnection9interfaceEv')
     from . import QDBusConnectionInterface
     return QDBusConnectionInterface._cuteAt(address)

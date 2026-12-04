@@ -267,6 +267,69 @@ class DBusRemote:
     return QDBusPendingCall.fromCompletedCall(
         self.callMessage(QDBus.CallMode.Block, name, args))
 
+  def callWithCallback(self, name: str, args: tuple, returned: Callable,
+                       failed: Optional[Callable]) -> bool:
+    """
+    Calls a method of the other program without waiting, as Qt's
+    'QDBusAbstractInterface::callWithCallback' does: 'returned' gets the
+    values of the answer, as many as it takes, read as the types it
+    names, and the QDBusMessage last when it takes one; 'failed', when
+    given, gets the QDBusError of an answer that is an error, and the
+    QDBusMessage last when it takes one. Each is a function, or a method
+    found by 'DBusCallback'. Gives True, the call sent.
+
+    Raises
+    ------
+
+    TypeError
+      A value is not of the type the method takes.
+    """
+    from . import QDBusError
+    pending = QDBusPendingCallWatcher(self.pendingCall(name, args))
+    waiting = DBusRemote.__waiting_calls__
+    waiting.add(pending)
+
+    def finished(*_: Any) -> None:
+      waiting.discard(pending)
+      reply = pending.reply()
+      if reply.type() == QDBusMessage.MessageType.ErrorMessage:
+        if failed is not None:
+          self._deliverError(failed, QDBusError(reply), reply)
+        return
+      given = reply.arguments()
+      self._deliver(returned, name,
+                    [given[index] for index in range(len(given))], reply)
+
+    pending.finished.connect(finished)
+    return True
+
+  @staticmethod
+  def _deliver(function: Callable, name: str, values: List[Any],
+               reply: Any) -> None:
+    """Hands the values of an answer to a function as a D-Bus signal's
+    are handed, through a DBusReceiver never connected: as many as it
+    takes, each read as the type it names, and the message last when
+    it takes one."""
+    from ._d_bus_receiver import DBusReceiver
+    DBusReceiver.deliverOnce(function, name, values, reply)
+
+  @staticmethod
+  def _deliverError(function: Any, error: Any, reply: Any) -> None:
+    """Hands the QDBusError of an answer to a function, and the message
+    last when it takes one, as Qt hands them to the error method of
+    'callWithCallback'."""
+    from ..cute import Signal
+    target, textTypes = function if isinstance(function, tuple) else (
+        function, None)
+    if textTypes is not None:
+      takesMessage = bool(textTypes) and textTypes[-1] is QDBusMessage
+    else:
+      takesMessage = Signal._countTaken(target, 2) >= 2
+    if takesMessage:
+      target(error, reply)
+    else:
+      target(error)
+
   def _argumentList(self, name: str, args: tuple) -> Any:
     """
     Gives the arguments of a call as Qt sends them: a QVariant as it is,

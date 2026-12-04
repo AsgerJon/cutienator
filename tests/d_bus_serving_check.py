@@ -12,6 +12,10 @@ with 'gdbus' as the other program. Run under a session bus of its own:
    the signals of the object relayed through its adaptor.
 3. Qt's 'call' and 'asyncCall' with plain values, through a
    QDBusPendingCallWatcher.
+4. A property with 'notify' sends 'PropertiesChanged' as its signal is
+   emitted, with no setter called.
+5. Qt's 'callWithCallback': a method named as text, with no '@Slot', a
+   function, and the error method.
 
 TestDBusServing runs it; the four-horsemen workflows run it on Linux.
 """
@@ -25,7 +29,7 @@ import threading
 import time
 from typing import Any, List, Tuple
 
-from cutienator.cute import Signal, Slot
+from cutienator.cute import Property, Signal, Slot
 from cutienator.QtCore import QCoreApplication, QList, QObject, QTimer
 from cutienator.QtCore import QVariant
 from cutienator.QtDBus import (QDBus, QDBusAbstractAdaptor, QDBusConnection,
@@ -225,6 +229,80 @@ while not got and time.time() - began < 5:
   pump(0.02)
 check('3. asyncCall answers through a QDBusPendingCallWatcher',
       got and got[0].startswith(':'), got)
+
+#  4. A property with 'notify'.
+
+
+class Status(QObject, **{'D-Bus Interface': 'org.cutienator.Status'}):
+  """A status that changes with no setter called."""
+  statusChanged = Signal()
+
+  def __init__(self) -> None:
+    QObject.__init__(self)
+    self.status = 'Stopped'
+
+  @Property(str, notify=statusChanged)
+  def PlaybackStatus(self) -> str:
+    return self.status
+
+
+status = Status()
+check('4. an object with a notified property is on the bus',
+      bus.registerObject('/status', status,
+                         QDBusConnection.RegisterOption.ExportAllContents))
+seen = {}
+
+
+def watchChanged() -> None:
+  result = subprocess.run(
+      ('timeout', '3', 'dbus-monitor', '--session',
+       "type='signal',member='PropertiesChanged',path='/status'"),
+      stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+      universal_newlines=True)
+  seen['out'] = result.stdout
+
+
+watcher = threading.Thread(target=watchChanged)
+watcher.start()
+pump(1)
+status.status = 'Playing'
+status.statusChanged.emit()
+while watcher.is_alive():
+  pump(0.02)
+out = seen.get('out', '')
+check('4. PropertiesChanged goes out as the notify signal is emitted',
+      'PlaybackStatus' in out and '"Playing"' in out, out[-400:])
+
+#  5. 'callWithCallback'.
+answered = []  # type: List[Any]
+
+
+class Answers(QObject):
+  """Takes the answers."""
+
+  def onOwner(self, owner: str) -> None:
+    answered.append(('method', owner))
+
+  def onError(self, error: Any, message: Any) -> None:
+    answered.append(('error', error.name()))
+
+
+answers = Answers()
+check('5. callWithCallback to a method named as text', dbus.callWithCallback(
+    'GetNameOwner', QList[QVariant]([QVariant(SERVICE)]), answers,
+    '1onOwner(QString)'))
+check('5. ... to a function', dbus.callWithCallback(
+    'GetNameOwner', [SERVICE], lambda owner: answered.append(
+        ('function', owner))))
+check('5. ... with an error method', dbus.callWithCallback(
+    'GetNameOwner', ['org.nobody.here'], answers, '1onOwner(QString)',
+    '1onError(QDBusError,QDBusMessage)'))
+began = time.time()
+while len(answered) < 3 and time.time() - began < 5:
+  pump(0.02)
+kinds = sorted(each[0] for each in answered)
+check('5. each answer reached its callback',
+      kinds == ['error', 'function', 'method'], answered)
 
 check('nothing raised', not raisedHere, raisedHere)
 print('%d of %d checks pass' % (sum(checks), len(checks)), flush=True)

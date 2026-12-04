@@ -153,6 +153,60 @@ class TestDBusBridge(BaseTest):
     _pumpUntil(lambda: got)
     self.assertEqual(got[0][0], 7)
 
+  def test_names(self) -> None:
+    """The services there are, over the carrier: the other program's,
+    by 'interface()' and by the bus; a watcher of services hears one
+    come and go."""
+    from cutienator.QtDBus import (QDBusConnection, QDBusInterface,
+                                   QDBusServiceWatcher)
+    bus = self._bus()
+    names = bus.interface()
+    self.assertIn(SERVICE, names.registeredServiceNames().value())
+    self.assertIs(names.isServiceRegistered(SERVICE).value(), True)
+    self.assertEqual(names.serviceOwner(SERVICE).value(), SERVICE)
+    self.assertTrue(names.serviceOwner('org.nobody').error().isValid())
+    dbus = QDBusInterface('org.freedesktop.DBus', '/org/freedesktop/DBus',
+                          'org.freedesktop.DBus', bus)
+    self.assertIn(SERVICE, dbus.ListNames())
+    heard = []  # type: List[Any]
+    watched = SERVICE + '.watched'
+    watcher = QDBusServiceWatcher(
+        watched, bus, QDBusServiceWatcher.WatchModeFlag.WatchForOwnerChange)
+    watcher.serviceRegistered.connect(lambda name: heard.append(('+', name)))
+    watcher.serviceUnregistered.connect(
+        lambda name: heard.append(('-', name)))
+    other = QDBusConnection(BUS + '-other')
+    self.assertTrue(other.registerService(watched))
+    self.assertTrue(other.unregisterService(watched))
+    _pumpUntil(lambda: len(heard) >= 2)
+    self.assertEqual(heard, [('+', watched), ('-', watched)])
+
+  def test_call_with_callback(self) -> None:
+    """Qt's 'callWithCallback' over the carrier: a method named as text,
+    and the error method."""
+    from cutienator.QtCore import QObject
+    got = []  # type: List[Any]
+
+    class Answers(QObject):
+      """Takes the answers."""
+
+      def onReply(self, text: str) -> None:
+        got.append(text)
+
+      def onError(self, error: Any) -> None:
+        got.append(error.name())
+
+    answers = Answers()
+    notes = self._notes()
+    self.assertTrue(notes.callWithCallback(
+        'TakeStruct', [('hi', 3)], answers, '1onReply(QString)'))
+    self.assertTrue(notes.callWithCallback(
+        'NoSuchMethod', [], answers, '1onReply(QString)',
+        '1onError(QDBusError)'))
+    _pumpUntil(lambda: len(got) >= 2)
+    self.assertEqual(got[0], 'hi:3')
+    self.assertTrue(got[1].endswith('UnknownMethod'))
+
   def test_errors(self) -> None:
     """A method of the other program that fails, and no program."""
     from cutienator.QtDBus import QDBusInterface

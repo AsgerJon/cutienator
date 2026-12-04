@@ -228,6 +228,51 @@ class TestDBusTranslators(BaseTest):
     finally:
       publisher.setBackend(None)
 
+  def test_inhibit(self) -> None:
+    """Keeping the screen saver and sleep away: by the screen saver,
+    power management and login1, given back by number and by closing
+    the file login1 gives."""
+    from cutienator.QtDBus import QDBusInterface
+    from cutienator.QtDBus._inhibitions import Inhibitions
+    applied = []  # type: List[Any]
+    inhibitions = Inhibitions.shared()
+    inhibitions.setBackend(applied.append)
+    try:
+      bus = _bus()
+      saver = QDBusInterface(SCREEN_SAVER, '/org/freedesktop/ScreenSaver',
+                             SCREEN_SAVER, bus)
+      power = QDBusInterface(
+          'org.freedesktop.PowerManagement',
+          '/org/freedesktop/PowerManagement/Inhibit',
+          'org.freedesktop.PowerManagement.Inhibit', bus)
+      told = []  # type: List[Any]
+      self.assertTrue(bus.connect(
+          'org.freedesktop.PowerManagement',
+          '/org/freedesktop/PowerManagement/Inhibit',
+          'org.freedesktop.PowerManagement.Inhibit', 'HasInhibitChanged',
+          told.append))
+      self.assertIs(power.HasInhibit(), False)
+      film = saver.Inhibit('player', 'a film')
+      self.assertEqual(applied[-1], {'idle'})
+      upload = power.Inhibit('uploader', 'a long upload')
+      self.assertEqual(applied[-1], {'idle', 'sleep'})
+      self.assertIs(power.HasInhibit(), True)
+      self.assertEqual(told, [True])
+      saver.UnInhibit(film)
+      power.UnInhibit(upload)
+      self.assertEqual(applied[-1], set())
+      self.assertEqual(told, [True, False])
+      login = QDBusInterface(LOGIN, '/org/freedesktop/login1', MANAGER, bus)
+      held = login.Inhibit('sleep', 'backup', 'copying', 'block')
+      self.assertEqual(applied[-1], {'sleep'})
+      os.close(held)
+      began = time.time()
+      while applied[-1] and time.time() - began < 5:
+        _pump(0.05)
+      self.assertEqual(applied[-1], set())
+    finally:
+      inhibitions.setBackend(None)
+
   def test_means_of_the_system(self) -> None:
     """On Windows and macOS the system's own means start: the events of
     the session are watched, the players of the system are asked, and a
@@ -266,3 +311,10 @@ class TestDBusTranslators(BaseTest):
     _pump()
     publisher.detach()
     self.assertIsNone(publisher.player())
+    from cutienator.QtDBus._inhibitions import Inhibitions
+    inhibitions = Inhibitions.shared()
+    for kind in ('idle', 'sleep'):
+      number = inhibitions.inhibit(kind, 'cutienator', 'a test')
+      self.assertTrue(inhibitions.isHeld(kind))
+      self.assertTrue(inhibitions.release(number))
+    self.assertEqual(inhibitions.kindsHeld(), set())

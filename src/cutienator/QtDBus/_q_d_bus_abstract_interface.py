@@ -5,10 +5,11 @@ QDBusAbstractInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDBus/qdbusabstractinterface.h, Qt 6.12.0. Changes made here are lost,
-#  save 'call', 'asyncCall', written by hand on 2026-12-04 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  save 'call', 'asyncCall', 'callWithCallback', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import ARGS
@@ -672,107 +673,70 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     from . import QDBusMessage
     return QDBusMessage._cuteOwning(address)
 
-  @overload(str, QList[QVariant], QObject, str, str)
-  @overload(str, QList[QVariant], QObject, str, NoneType)
-  @overload(str, QList[QVariant], QObject, NoneType, str)
-  @overload(str, QList[QVariant], QObject, NoneType, NoneType)
-  @overload(str, QList[QVariant], NoneType, str, str)
-  @overload(str, QList[QVariant], NoneType, str, NoneType)
-  @overload(str, QList[QVariant], NoneType, NoneType, str)
-  @overload(str, QList[QVariant], NoneType, NoneType, NoneType)
-  def callWithCallback(
-      self,
-      method: str,
-      args: QList[QVariant],
-      receiver: Optional[QObject],
-      member: Optional[str],
-      errorSlot: Optional[str],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QDBusAbstractInterface::callWithCallback(const QString
-    &method, const QList<QVariant> &args, QObject *receiver, const char
-    *member, const char *errorSlot)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusabstractinterface.html#callWithCallback
-
-    Parameters
-    ----------
-
-    method : str
-      Passed on as it is: a QString is made of it for the call.
-
-    args : QList[QVariant]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    member : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    errorSlot : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-    """
-    #  bool QDBusAbstractInterface::callWithCallback(const QString &method,
-    #      const QList<QVariant> &args, QObject *receiver, const char
-    #      *member, const char *errorSlot)
-    return self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface16callWithCallbackERK7QStringRK5Q'
-        'ListI8QVariantEP7QObjectPKcSB_',
-        method, self._valueOf(args), self._addressOf(receiver, 'QObject'),
-        self._bytesOf(member), self._bytesOf(errorSlot),
-    )
-
   @overload(str, QList[QVariant], QObject, str)
-  @overload(str, QList[QVariant], QObject, NoneType)
-  @overload(str, QList[QVariant], NoneType, str)
-  @overload(str, QList[QVariant], NoneType, NoneType)
-  def callWithCallback(
-      self,
-      method: str,
-      args: QList[QVariant],
-      receiver: Optional[QObject],
-      member: Optional[str],
-  ) -> bool:
+  @overload(str, list, QObject, str)
+  @overload(str, tuple, QObject, str)
+  @overload(str, QList[QVariant], QObject, str, str)
+  @overload(str, list, QObject, str, str)
+  @overload(str, tuple, QObject, str, str)
+  @overload(str, QList[QVariant], Callable)
+  @overload(str, list, Callable)
+  @overload(str, tuple, Callable)
+  @overload(str, QList[QVariant], Callable, Callable)
+  @overload(str, list, Callable, Callable)
+  @overload(str, tuple, Callable, Callable)
+  def callWithCallback(self, method: str, args: Any, *callbacks: Any,
+                       ) -> bool:
     """
-    Calls Qt's 'bool QDBusAbstractInterface::callWithCallback(const QString
-    &method, const QList<QVariant> &args, QObject *receiver, const char
-    *member)'.
+    Calls a method of the other program without waiting, and hands its
+    answer to a method of an object, as Qt's 'bool
+    QDBusAbstractInterface::callWithCallback(const QString &method,
+    const QList<QVariant> &args, QObject *receiver, const char
+    *returnMethod[, const char *errorMethod])' does; or to functions.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusabstractinterface.html#callWithCallback
+
+    Written by hand: Qt finds the method by the text in the method list
+    of the object, and calls a method of Python only when it is a slot
+    there; here the method is found as 'QDBusConnection.connect' finds
+    one, and the answer handed as a D-Bus signal is: as many values as
+    it takes, each read as the type it names, the QDBusMessage last
+    when it takes one. The error method gets the QDBusError, and the
+    QDBusMessage last when it takes one. Where no D-Bus runs, the call
+    goes over the carrier, or to a translator.
 
     Parameters
     ----------
 
     method : str
-      Passed on as it is: a QString is made of it for the call.
+      The name of the method.
 
-    args : QList[QVariant]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+    args : Any
+      Its arguments: a QList[QVariant], as Qt takes them, or a list or
+      tuple of plain values.
 
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    callbacks : Any
+      An object and the text of its method, '1onReply(QString)', and
+      of its error method; or a function, and a function for the error.
 
-    member : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    Returns
+    -------
+
+    bool
+      True: the call is sent.
     """
-    #  bool QDBusAbstractInterface::callWithCallback(const QString &method,
-    #      const QList<QVariant> &args, QObject *receiver, const char
-    #      *member)
-    return self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface16callWithCallbackERK7QStringRK5Q'
-        'ListI8QVariantEP7QObjectPKc',
-        method, self._valueOf(args), self._addressOf(receiver, 'QObject'),
-        self._bytesOf(member),
-    )
+    from ._d_bus_receiver import DBusReceiver
+    from ._d_bus_remote import DBusRemote
+    if isinstance(callbacks[0], QObject):
+      found = [DBusReceiver.findCallback(callbacks[0], each)
+               for each in callbacks[1:]]
+    else:
+      found = [(each, None) for each in callbacks]
+    values = tuple(args[index] for index in range(len(args))) \
+        if isinstance(args, QList) else tuple(args)
+    return DBusRemote.of(self).callWithCallback(
+        method, values, found[0], found[1] if len(found) > 1 else None)
 
   @overload(str, ARGS[object])
   def asyncCall(self, method: str, *args: Any) -> QDBusPendingCall:

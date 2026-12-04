@@ -33,8 +33,10 @@ class DBusTranslators:
     toast on Windows, a notification of Notification Center on macOS.
   - 'org.freedesktop.login1' (on the system bus): going to sleep,
     waking and shutting down; see 'LoginTranslator'.
-  - 'org.freedesktop.ScreenSaver': the screen locking; see
-    'ScreenSaverTranslator'.
+  - 'org.freedesktop.ScreenSaver': the screen locking, and keeping the
+    screen saver away; see 'ScreenSaverTranslator'.
+  - 'org.freedesktop.PowerManagement': keeping the computer from
+    sleeping; see 'PowerManagementTranslator' and 'Inhibitions'.
   - 'org.mpris.MediaPlayer2.*': each media player of the system; see
     'MprisTranslator'. Only a player there is spoken for: a name no
     player of the system has is left to the carrier, for a player
@@ -63,6 +65,8 @@ class DBusTranslators:
       'org.freedesktop.ScreenSaver': (
           '._screen_saver_translator', 'ScreenSaverTranslator'),
       'org.freedesktop.DBus': ('._bus_translator', 'BusTranslator'),
+      'org.freedesktop.PowerManagement': (
+          '._power_management_translator', 'PowerManagementTranslator'),
   }  # type: Dict[str, Tuple[str, str]]
   #  The start of the names of the media players, each spoken for by a
   #  translator of its own while the player is there.
@@ -71,7 +75,8 @@ class DBusTranslators:
   #  bus lists them.
   __system_services__ = ('org.freedesktop.Notifications',
                          'org.freedesktop.login1',
-                         'org.freedesktop.ScreenSaver')
+                         'org.freedesktop.ScreenSaver',
+                         'org.freedesktop.PowerManagement')
   __made_translators__ = dict()  # type: Dict[str, Any]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

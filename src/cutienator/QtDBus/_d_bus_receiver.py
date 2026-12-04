@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from ..cute import CuteValue, Signal
 from ._signal_emitter import SignalEmitter
 from ..QtCore import QObject, QVariant
-from . import QDBusMessage
+from . import QDBusError, QDBusMessage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -65,6 +65,8 @@ TEXT_TYPES = {
     'QVariantMap': dict,
     'QVariant': QVariant,
     'QDBusMessage': QDBusMessage,
+    #  Only the error method of 'callWithCallback' takes one.
+    'QDBusError': QDBusError,
 }
 
 class DBusReceiver(QObject):
@@ -367,6 +369,60 @@ class DBusReceiver(QObject):
       return False
     cls.__live_receivers__[key] = receiver
     return True
+
+  @classmethod
+  def agreeTypes(cls, function: Callable,
+                 textTypes: Optional[List[type]]) -> Tuple[Types, bool]:
+    """Gives the types a function takes and whether it takes the
+    message last; see '_agreeTypes'."""
+    return cls._agreeTypes(function, textTypes)
+
+  @classmethod
+  def findCallback(cls, receiver: Optional[QObject],
+                   slot: Any) -> Tuple[Callable, Optional[List[type]]]:
+    """
+    Gives the function an answer is handed to, and the types of the
+    text naming it: a function as it is, or the method of the object a
+    slot named as text names, as Qt's 'callWithCallback' takes it.
+
+    Raises
+    ------
+
+    TypeError
+      The text names no method of the object, or no object is given for
+      it.
+    """
+    if callable(slot):
+      return slot, None
+    if receiver is None:
+      infoSpec = """The slot '%s' is named as text, and no object is
+      given to find it on."""
+      raise TypeError(' '.join((infoSpec % (slot,)).split()))
+    return cls._findSlot(receiver, slot)
+
+  @classmethod
+  def deliverOnce(cls, function: Any, member: str, given: List[Any],
+                  message: Optional[QDBusMessage]) -> None:
+    """
+    Hands values to a function once, as a D-Bus signal's are handed:
+    as many as it takes, each read as the type it names, the message
+    last when it takes one. 'function' is a function, or a function and
+    the types of the text naming it, as 'findCallback' gives.
+
+    Raises
+    ------
+
+    TypeError
+      Fewer values than the function names, or one of another type.
+    """
+    target, textTypes = function if isinstance(function, tuple) else (
+        function, None)
+    types, takesMessage = cls._agreeTypes(target, textTypes)
+    receiver = cls()
+    receiver.__receiver_target__ = Signal._holdSlot(target)
+    receiver.__receiver_types__ = types
+    receiver.__receiver_takes_message__ = takesMessage
+    receiver._deliverValues(member, given, message)
 
   @classmethod
   def _findSlot(cls, receiver: QObject, slot: str) -> Tuple[Any, list]:

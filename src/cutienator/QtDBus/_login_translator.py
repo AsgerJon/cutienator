@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ._d_bus_translator import DBusTranslator
+from ._inhibitions import Inhibitions
 from ._session_events import SessionEvents
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,6 +34,12 @@ class LoginTranslator(DBusTranslator):
     it wakes.
   - 'PrepareForShutdown(b)': True as it shuts down.
   - 'LockSessions()': locks the screen.
+  - 'Inhibit(s what, s who, s why, s mode) h': keeps the computer from
+    sleeping ('sleep' in 'what', its kinds parted by ':'), and its
+    screen from going dark ('idle'), until the file whose number it
+    gives is closed ('os.close'): where no D-Bus runs, the number of a
+    file of this program, as no other program holds it. 'shutdown' and
+    the other kinds keep nothing here; see 'Inhibitions'.
 
   This file is written by hand.
   """
@@ -43,6 +50,7 @@ class LoginTranslator(DBusTranslator):
 
   __offered_methods__ = {
       'LockSessions': [(MANAGER, [], [])],
+      'Inhibit': [(MANAGER, ['s', 's', 's', 's'], ['h'])],
   }
   __offered_signals__ = {
       'PrepareForSleep': (MANAGER, ['b']),
@@ -62,6 +70,11 @@ class LoginTranslator(DBusTranslator):
     if member == 'LockSessions':
       SessionEvents.lockScreen()
       return []
+    if member == 'Inhibit':
+      kinds = values[0].split(':')
+      kind = 'idle' if 'idle' in kinds else 'sleep'
+      return [Inhibitions.shared().releaseOnClose(kind, values[1],
+                                                  values[2])]
     return DBusTranslator.callMethod(self, member, values)
 
   def listenersChanged(self) -> None:

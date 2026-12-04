@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ._d_bus_translator import DBusTranslator
+from ._inhibitions import Inhibitions
 from ._session_events import SessionEvents
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,6 +35,10 @@ class ScreenSaverTranslator(DBusTranslator):
     first lock while the program runs, as the systems do not say it
     before.
   - 'Lock()': locks the screen.
+  - 'Inhibit(s application, s reason) u': keeps the screen saver, the
+    screen going dark and the computer going to sleep away, as a player
+    of video asks, until 'UnInhibit(u)' with the number given; see
+    'Inhibitions'.
 
   This file is written by hand.
   """
@@ -45,6 +50,8 @@ class ScreenSaverTranslator(DBusTranslator):
   __offered_methods__ = {
       'GetActive': [(SERVICE, [], ['b'])],
       'Lock': [(SERVICE, [], [])],
+      'Inhibit': [(SERVICE, ['s', 's'], ['u'])],
+      'UnInhibit': [(SERVICE, ['u'], [])],
   }
   __offered_signals__ = {
       'ActiveChanged': (SERVICE, ['b']),
@@ -65,6 +72,11 @@ class ScreenSaverTranslator(DBusTranslator):
       return [SessionEvents.shared().isLocked()]
     if member == 'Lock':
       SessionEvents.lockScreen()
+      return []
+    if member == 'Inhibit':
+      return [Inhibitions.shared().inhibit('idle', values[0], values[1])]
+    if member == 'UnInhibit':
+      Inhibitions.shared().release(int(values[0]))
       return []
     return DBusTranslator.callMethod(self, member, values)
 

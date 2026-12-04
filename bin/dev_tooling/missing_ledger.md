@@ -307,6 +307,23 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-04, his "1 through 4" of what was left of D-Bus: (1) Property
+  takes 'notify', as Qt's NOTIFY: a property changing with no setter
+  called sends PropertiesChanged as its signal is emitted. (2) Where no
+  D-Bus runs the names of the carrier's services are found (local
+  servers: named pipes on Windows, files of Qt's temporary folder
+  elsewhere, each probed): DBusNames, ListNames/NameOwnerChanged of the
+  bus translator, 'interface()' gives CarrierBusInterface (Qt gives
+  None), QDBusServiceWatcher's signals emitted. (3) callWithCallback by
+  hand: the method named as text needs no @Slot, a function works,
+  error method gets QDBusError. (4) Inhibit: ScreenSaver Inhibit and
+  UnInhibit, org.freedesktop.PowerManagement (new translator), login1
+  Inhibit giving a file closed to release (Inhibitions:
+  SetThreadExecutionState on Windows, IOKit assertions on macOS).
+  Tests: d_bus_serving_check 27 of 27 here, test_d_bus_bridge +2,
+  test_d_bus_translators +1 (system means on Windows/macOS),
+  test_cute_property +1. Windows/macOS untested until a run.
+
 - 2026-12-04, his "finish dbus", items 1-4 (his order): (1) QDBusContext
   for slots of Python: who called, sendErrorReply, delayed replies, on
   D-Bus and over the carrier (DBusCall; hand QDBusContext, QDBusMessage

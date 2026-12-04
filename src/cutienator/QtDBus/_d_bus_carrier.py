@@ -130,6 +130,44 @@ class DBusCarrier:
     user = re.sub(r'[^A-Za-z0-9_.-]', '_', getpass.getuser())
     return 'cutienator-dbus-%s-%s' % (user, service)
 
+  @classmethod
+  def servicesRunning(cls) -> List[str]:
+    """
+    Gives the services the programs of cutienator of this user run on
+    the carrier, this one's too, each once, sorted: found as their local
+    servers, named pipes on Windows, files of the folder of temporary
+    files of Qt elsewhere, each that answers.
+    """
+    import os
+    import sys
+    from ..QtCore import QDir
+    from ..QtNetwork import QLocalSocket
+    prefix = cls.serverNameOf('')
+    own = set()
+    for carrier in cls.__bus_carriers__.values():
+      own.update(carrier.__service_servers__)
+    if sys.platform == 'win32':
+      folder, probe = '\\\\.\\pipe\\', False
+    else:
+      folder, probe = QDir.tempPath(), True
+    try:
+      entries = os.listdir(folder)
+    except OSError:
+      entries = []
+    found = set(own)
+    for entry in entries:
+      if not entry.startswith(prefix) or entry[len(prefix):] in own:
+        continue
+      service = entry[len(prefix):]
+      if probe:
+        socket = QLocalSocket()
+        socket.connectToServer(entry)
+        if not socket.waitForConnected(100):
+          continue
+        socket.disconnectFromServer()
+      found.add(service)
+    return sorted(found)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE SERVICE SIDE   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +191,7 @@ class DBusCarrier:
       return False
     server.newConnection.connect(lambda: self._takeConnections(server))
     self.__service_servers__[service] = server
+    self._namesChanged()
     return True
 
   def unregisterService(self, service: str) -> bool:
@@ -162,7 +201,14 @@ class DBusCarrier:
     if server is None:
       return False
     server.close()
+    self._namesChanged()
     return True
+
+  @staticmethod
+  def _namesChanged() -> None:
+    """Tells those watching the names on the carrier at once."""
+    from ._d_bus_names import DBusNames
+    DBusNames.shared().check()
 
   def addExporter(self, path: str, exporter: DBusExporter) -> None:
     """Serves the objects an exporter holds at a path."""

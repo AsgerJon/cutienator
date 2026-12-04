@@ -4,7 +4,9 @@ QDBusServiceWatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusservicewatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusservicewatcher.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', 'setConnection', '_watchWhereNoBus', written by hand
+#  on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -338,6 +340,22 @@ class QDBusServiceWatcher(QObject):
         'ritual_ZN19QDBusServiceWatcher13setConnectionERK15QDBusConnection',
         self._valueOf(connection),
     )
+    self._watchWhereNoBus(connection)
+
+  def _watchWhereNoBus(self, connection: QDBusConnection) -> None:
+    """
+    Has the signals of this watcher emitted where no D-Bus runs, as on
+    Windows and macOS: Qt emits them as the bus tells it, and on a
+    connection that is not connected none does; 'DBusNames' emits them
+    as the services of the translators and of the carrier come and go.
+
+    Written by hand.
+    """
+    from ._d_bus_names import DBusNames
+    if connection.isConnected():
+      DBusNames.shared().unwatchService(self)
+    else:
+      DBusNames.shared().watchService(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,6 +440,8 @@ class QDBusServiceWatcher(QObject):
         service, self._valueOf(connection), watchMode.value,
         self._addressOf(parent, 'QObject'),
     ))
+    #  Written by hand: see '_watchWhereNoBus'.
+    self._watchWhereNoBus(connection)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

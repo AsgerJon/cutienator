@@ -81,3 +81,57 @@ class TestCuteProperty(BaseTest):
     prop.unwatch(holder, watcher)
     holder.count = 3
     self.assertEqual(heard, [('count', holder)])
+
+  def test_notify(self) -> None:
+    """With 'notify', each emission of the signal tells the watchers,
+    and setting tells nothing more; the object can still go; anything
+    but a signal is refused."""
+    import gc
+    import sys
+    import weakref
+    from worktoy.waitaminute import TypeException
+    from cutienator.cute import Signal
+    from cutienator.QtCore import QCoreApplication, QObject
+    if QCoreApplication.instance() is None:
+      QCoreApplication(sys.argv[:1])
+
+    class Player(QObject):
+      """A status changing with no setter, and one with."""
+      statusChanged = Signal()
+
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.status = 'Stopped'
+
+      @Property(str, notify=statusChanged)
+      def PlaybackStatus(self) -> str:
+        return self.status
+
+      @PlaybackStatus.setter
+      def PlaybackStatus(self, value: str) -> None:
+        self.status = value
+        self.statusChanged.emit()
+
+    player = Player()
+    prop = Property.findProperties(Player)['PlaybackStatus']
+    self.assertIs(prop.getNotify(), vars(Player)['statusChanged'])
+    heard = []  # type: List[Any]
+
+    def watcher(name: str, instance: Any) -> None:
+      heard.append(name)
+
+    prop.watch(player, watcher)
+    player.status = 'Playing'
+    player.statusChanged.emit()
+    player.PlaybackStatus = 'Paused'
+    self.assertEqual(heard, ['PlaybackStatus', 'PlaybackStatus'])
+    prop.unwatch(player, watcher)
+    player.statusChanged.emit()
+    self.assertEqual(len(heard), 2)
+    prop.watch(player, watcher)
+    held = weakref.ref(player)
+    del player
+    gc.collect()
+    self.assertIsNone(held())
+    with self.assertRaises(TypeException):
+      Property(str, notify='statusChanged')
