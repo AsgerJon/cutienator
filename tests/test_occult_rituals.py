@@ -122,14 +122,23 @@ class TestOccultRituals(BaseTest):
     #  folder goes, and while 'Rituals' still holds what it opened there.
     self.addCleanup(self._closeOpened)
 
-  @staticmethod
-  def _closeOpened() -> None:
-    """Lets go of each made-up target file opened, on Windows, which
-    deletes no library still loaded; elsewhere a loaded file goes."""
+  def _closeOpened(self) -> None:
+    """Lets go of each made-up target file opened in the made-up folder,
+    each once, on Windows, which deletes no library still loaded;
+    elsewhere a loaded file goes. A target file of cutienator's own a
+    test opened, as QtCore's, stays loaded."""
     if sys.platform != 'win32':
       return
     import _ctypes
+    root = os.path.normcase(os.path.abspath(self.root))
+    freed = set()
     for opened in Rituals.__opened_targets__.values():
+      if not isinstance(opened, ctypes.CDLL):
+        continue
+      path = os.path.normcase(os.path.abspath(opened._name))
+      if not path.startswith(root) or opened._handle in freed:
+        continue
+      freed.add(opened._handle)
       _ctypes.FreeLibrary(opened._handle)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
